@@ -9,7 +9,7 @@ const refs = {
   garak: { id: "garak", label: "NVIDIA garak", url: "https://github.com/NVIDIA/garak" },
 };
 
-const refIds = (...ids) => ids.filter((id) => Boolean(refs[id]));
+const refIds = (...ids) => ids.filter((id) => Boolean(refs[id])).map((id) => refs[id].id);
 
 function note(what, why, learn, exercise, insight, citations = []) {
   // Topic notes pass exercise/insight directly and let t() fill learn from subs.
@@ -1683,7 +1683,7 @@ export default {
                 "Retest note",
                 note(
                   "The record that compares the original result with the fixed result.",
-                  "Retest evidence proves that a repair worked on the same case.",
+                  "Retest evidence shows whether a repair changed the same case.",
                   ["original result", "fix applied", "retest result", "closure"],
                   "Add a retest section to one local report using the original scenario file.",
                   "A before-and-after pair is stronger evidence than a single polished demo.",
