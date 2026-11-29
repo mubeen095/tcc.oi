@@ -7,8 +7,9 @@
  *   Round 2  Technical  — CS fundamentals MCQ (unlocks after Round 1)
  *   Round 3  Coding     — 1+ coding problems with a live compiler
  *
- * The aptitude and technical rounds are auto-scored. The coding round is
- * graded on sample test cases. A combined result then reports the score, the
+ * The aptitude and technical rounds are auto-scored. The coding round checks
+ * every visible test case when live execution is available, or asks for a
+ * pasted self-check when it is not. A combined result reports the score, the
  * per-topic breakdown, a readiness band and the topics to improve.
  *
  * Deterministic: the same company/year always produces the same paper.
@@ -100,7 +101,7 @@ function buildRound(kind, companyId, year) {
       kind: 'apt',
       index: 1,
       name: 'Aptitude Round',
-      blurb: 'Numerical, reasoning and verbal — the first filter in most processes.',
+      blurb: 'Numerical, reasoning and verbal questions written by TCC for general practice.',
       minutes: Math.max(12, Math.round(sections.reduce((n, s) => n + s.questions.length, 0) * 1.1)),
       sections
     };
@@ -138,7 +139,7 @@ function buildRound(kind, companyId, year) {
       kind: 'code',
       index: 3,
       name: 'Coding Round',
-      blurb: 'Write real code and run it. Graded on the sample test cases shown.',
+      blurb: 'Write code and run it against every visible test case in this TCC edition.',
       minutes: 45,
       problems
     };

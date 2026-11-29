@@ -120,24 +120,41 @@ for (const file of walk(PUBLIC)) {
   const html = fs.readFileSync(file, 'utf8');
   let next = html;
 
+  let finalTitle = null;
   const tm = next.match(/<title>([\s\S]*?)<\/title>/);
   if (tm) {
     const current = decode(tm[1]);
     const fixed = clampTitle(current);
+    finalTitle = fixed;
     if (fixed !== current.trim()) {
       next = next.replace(tm[0], `<title>${encode(fixed)}</title>`);
       titlesFixed++;
     }
   }
 
+  let finalDesc = null;
   const dm = next.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/);
   if (dm) {
     const current = decode(dm[1]);
     const fixed = clampDesc(current);
+    finalDesc = fixed;
     if (fixed !== current.trim()) {
       next = next.replace(dm[0], `<meta name="description" content="${encode(fixed)}" />`);
       descsFixed++;
     }
+  }
+
+  /* Social cards must say exactly what search sees. The generator writes the
+     same string into all four tags; this keeps them aligned after a clamp. */
+  if (finalTitle) {
+    next = next
+      .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${encode(finalTitle)}" />`)
+      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${encode(finalTitle)}" />`);
+  }
+  if (finalDesc) {
+    next = next
+      .replace(/<meta property="og:description" content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${encode(finalDesc)}" />`)
+      .replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${encode(finalDesc)}" />`);
   }
 
   if (next !== html) fs.writeFileSync(file, next, 'utf8');

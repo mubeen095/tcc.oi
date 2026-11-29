@@ -80,11 +80,11 @@ This document lists every item that requires a business decision, legal confirma
 
 | # | Issue | Scale | Options |
 |---|---|---|---|
-| 1 | 323 `/prep+/companies/` pages generated from data | All generated from `data/companies-full.js` + `scripts/build-prep-pages.js` | **Owner must choose one:**<br>• **Option A: Noindex** — Add `noindex` meta robots to all 323 pages; they remain live but won't appear in Google index. Zero development work.<br>• **Option B: Rewrite all** — Rewrite every company page with unique, valuable content. Significant content writer effort; 2+ weeks minimum.<br>• **Option C: Leave as-is** — Keep generating; accept that 323 thin pages may dilute search equity. Risk of Google flagging as scaled content.<br>• **Option D: Remove entirely** — Delete the `/prep+/companies/` directory and redirect to `/prep+/` hub. Requires redirect plan. |
+| 1 | ~~323 thin `/prep+/companies/` pages~~ | **Resolved in Phase 3:** 285 pages generated from `data/companies-v3.js` + `scripts/build-prep-pages-v2.js` | Each hub now carries company-specific topic counts and practice-round detail. Employer facts render as `not published` until an official source and verification date are recorded. No owner decision is pending. |
 
-**Why this matters:** 323 auto-generated company pages with minimal unique content are a scaled-content risk. Google's guidelines throttle or devalue pages with little added value.
+**Resolution:** The section was rebuilt around a sourced-fact schema. All 71 slugs and 213 practice editions are retained; unsourced hiring claims were removed rather than indexed as fact.
 
-**Action:** Owner must decide Option A, B, C, or D. This is a strategic decision affecting the entire `/prep+/` architecture.
+**Status:** Closed. Reopen only if verified official sources are added and the rendered fact grid needs review.
 
 ---
 

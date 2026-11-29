@@ -241,7 +241,7 @@ export function renderGraphSvg(graph, layout) {
     graph.mapDescription || `Open any ${graph.title} node to read its concept, run its exercise and mark your status.`;
 
   parts.push(
-    `<svg class="rmg-svg" viewBox="${layout.viewBox}" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">`
+    `<svg class="rmg-svg rmg-svg-desktop" viewBox="${layout.viewBox}" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">`
   );
   parts.push(`<title id="rmg-svg-title">Interactive map: ${esc(graph.title)}</title>`);
   parts.push(`<desc id="rmg-svg-desc">${esc(description)}</desc>`);
@@ -249,7 +249,7 @@ export function renderGraphSvg(graph, layout) {
   // sections first (behind everything)
   for (const s of layout.sections) {
     parts.push(
-      `<g class="rmg-section" id="rmg-phase-${s.index}" data-section-index="${s.index}">
+      `<g class="rmg-section" id="rmg-phase-${s.index}" data-section-index="${s.index}" data-phase-index="${s.index}">
         <rect x="${round(s.x)}" y="${round(s.y)}" width="${round(s.w)}" height="${round(s.h)}" rx="16" fill="${PALETTE.sectionFill}" stroke="${PALETTE.sectionStroke}" stroke-width="1.4"></rect>
         <text x="${round(s.x + 26)}" y="${round(s.y + 34)}" class="rmg-section-label" font-size="21">${esc(String(s.index).padStart(2, "0"))}. ${esc(s.label)}</text>
         ${s.outcome ? `<text x="${round(s.x + 26)}" y="${round(s.y + 58)}" class="rmg-section-outcome" font-size="12.5">${esc(String(s.outcome).slice(0, 112))}</text>` : ""}
@@ -295,6 +295,212 @@ export function renderGraphSvg(graph, layout) {
           <text x="${round(node.x)}" y="${round(node.y + 1)}" text-anchor="middle" dominant-baseline="middle" font-size="14.5">${esc(
           node.label
         )}</text>
+        </g>`
+      );
+    }
+  }
+
+  parts.push(`</svg>`);
+  return parts.join("\n");
+}
+
+// Narrow, single-column layout used below the mobile breakpoint. It carries
+// the same phases, nodes, ids and edge count as the desktop tree; only the
+// geometry changes so labels wrap and every node remains a comfortable tap
+// target without sideways page scrolling.
+const NARROW = {
+  width: 320,
+  sectionX: 8,
+  sectionW: 304,
+  spineX: 26,
+  labelX: 52,
+  centerX: 176,
+  subX: 184,
+  topicW: 264,
+  topicH: 58,
+  subW: 248,
+  subH: 54,
+  subGap: 12,
+  topicGap: 22,
+};
+
+function wrapLabel(label, maxChars) {
+  const words = String(label).trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+  words.forEach((word) => {
+    while (word.length > maxChars) {
+      if (line) { lines.push(line); line = ""; }
+      lines.push(word.slice(0, maxChars));
+      word = word.slice(maxChars);
+    }
+    if (!line) line = word;
+    else if ((line + " " + word).length <= maxChars) line += " " + word;
+    else { lines.push(line); line = word; }
+  });
+  if (line) lines.push(line);
+  return lines.length ? lines : [""];
+}
+
+function narrowText(x, yCenter, label, maxChars, lineHeight, attrs) {
+  const lines = wrapLabel(label, maxChars);
+  const spans = lines
+    .map((line, i) => {
+      const ty = round(yCenter + (i - (lines.length - 1) / 2) * lineHeight);
+      return `<tspan x="${round(x)}" y="${ty}">${esc(line)}</tspan>`;
+    })
+    .join("");
+  return `<text x="${round(x)}" y="${round(yCenter)}" text-anchor="${attrs.anchor || "middle"}" dominant-baseline="middle" class="${attrs.class || ""}" font-size="${attrs.size}">${spans}</text>`;
+}
+
+export function layoutGraphNarrow(graph) {
+  const nodes = [];
+  const edges = [];
+  const sections = [];
+
+  nodes.push({ kind: "title", label: graph.title, x: NARROW.spineX, y: 0, w: 0, h: 46 });
+  let y = 78;
+  const spineStart = y - 12;
+
+  graph.phases.forEach((phase, pi) => {
+    const sectionTop = y;
+    y = sectionTop + 78;
+    let phaseBottom = y;
+
+    phase.topics.forEach((topic) => {
+      const topicTop = y;
+      const topicCenter = topicTop + NARROW.topicH / 2;
+      const topicLeft = NARROW.centerX - NARROW.topicW / 2;
+      const topicBottom = topicTop + NARROW.topicH;
+
+      nodes.push({
+        kind: "topic",
+        id: topic.id,
+        label: topic.label,
+        summary: topic.summary,
+        subs: topic.subs,
+        phase: phase.title,
+        x: NARROW.centerX,
+        y: topicCenter,
+        w: NARROW.topicW,
+        h: NARROW.topicH,
+      });
+      edges.push({
+        d: `M${NARROW.spineX},${round(topicCenter)} L${round(topicLeft)},${round(topicCenter)}`,
+        dashed: false,
+      });
+
+      const subCenters = topic.subs.map(
+        (_, si) => topicBottom + 16 + NARROW.subH / 2 + si * (NARROW.subH + NARROW.subGap)
+      );
+      const subLeft = NARROW.subX - NARROW.subW / 2;
+      topic.subs.forEach((sub, si) => {
+        const subCenter = subCenters[si];
+        nodes.push({
+          kind: "subtopic",
+          id: sub.id,
+          label: sub.label,
+          summary: sub.summary,
+          parent: topic.label,
+          parentId: topic.id,
+          phase: phase.title,
+          x: NARROW.subX,
+          y: subCenter,
+          w: NARROW.subW,
+          h: NARROW.subH,
+        });
+        edges.push({
+          d: `M${round(NARROW.centerX)},${round(topicBottom)} C${round(NARROW.centerX)},${round(topicBottom + 12)} ${round(subLeft - 12)},${round(subCenter - 12)} ${round(subLeft)},${round(subCenter)}`,
+          dashed: true,
+        });
+      });
+
+      phaseBottom = topic.subs.length
+        ? subCenters[subCenters.length - 1] + NARROW.subH / 2
+        : topicBottom;
+      y = phaseBottom + NARROW.topicGap;
+    });
+
+    const sectionBottom = y - NARROW.topicGap + 28;
+    sections.push({
+      x: NARROW.sectionX,
+      y: sectionTop,
+      w: NARROW.sectionW,
+      h: sectionBottom - sectionTop,
+      label: phase.title,
+      outcome: phase.outcome || "",
+      index: pi + 1,
+      count: phase.topics.length + phase.topics.reduce((n, t) => n + t.subs.length, 0),
+    });
+    y = sectionBottom + 18;
+  });
+
+  const spineEnd = y - 28;
+  edges.unshift({
+    d: `M${NARROW.spineX},${round(spineStart)} L${NARROW.spineX},${round(spineEnd)}`,
+    dashed: false,
+  });
+
+  return {
+    width: NARROW.width,
+    height: y + 20,
+    viewBox: `0 -30 ${NARROW.width} ${y + 60}`,
+    sections,
+    nodes,
+    edges,
+  };
+}
+
+export function renderGraphSvgNarrow(graph, layout) {
+  const parts = [];
+  const description =
+    graph.mapDescription || `Open any ${graph.title} node to read its concept, run its exercise and mark your status.`;
+
+  parts.push(
+    `<svg class="rmg-svg rmg-svg-mobile" viewBox="${layout.viewBox}" role="group" aria-labelledby="rmg-m-svg-title rmg-m-svg-desc" preserveAspectRatio="xMidYMin meet">`
+  );
+  parts.push(`<title id="rmg-m-svg-title">Interactive map: ${esc(graph.title)}</title>`);
+  parts.push(`<desc id="rmg-m-svg-desc">${esc(description)}</desc>`);
+
+  for (const s of layout.sections) {
+    const label = `${String(s.index).padStart(2, "0")}. ${s.label}`;
+    parts.push(
+      `<g class="rmg-section" id="rmg-phase-m-${s.index}" data-phase-index="${s.index}">
+        <rect x="${round(s.x)}" y="${round(s.y)}" width="${round(s.w)}" height="${round(s.h)}" rx="16" fill="${PALETTE.sectionFill}" stroke="${PALETTE.sectionStroke}" stroke-width="1.4"></rect>
+        ${narrowText(NARROW.labelX, s.y + 30, label, 26, 18, { anchor: "start", size: 18, class: "rmg-section-label" })}
+        ${s.outcome ? `<text x="${NARROW.labelX}" y="${round(s.y + 66)}" class="rmg-section-outcome" font-size="15">${esc(String(s.outcome).slice(0, 112))}</text>` : ""}
+        <text x="300" y="${round(s.y + 30)}" text-anchor="end" class="rmg-phase-count" data-phase-count="${s.index}" font-size="15">0/${s.count}</text>
+      </g>`
+    );
+  }
+
+  for (const e of layout.edges) {
+    parts.push(
+      `<path d="${e.d}" fill="none" stroke="${PALETTE.edge}" stroke-width="2.2" stroke-linecap="round"${
+        e.dashed ? ' stroke-dasharray="0.8 8"' : ""
+      }></path>`
+    );
+  }
+
+  parts.push(`<g class="rmg-title">${narrowText(NARROW.spineX, 0, graph.title, 34, 26, { anchor: "start", size: 24, class: "rmg-title-text" })}</g>`);
+
+  for (const node of layout.nodes) {
+    if (node.kind === "topic") {
+      const x = round(node.x - node.w / 2);
+      const y = round(node.y - node.h / 2);
+      parts.push(
+        `<g class="rmg-node rmg-topic" ${nodeAttrs(node)}>
+          <rect x="${x}" y="${y}" width="${node.w}" height="${node.h}" rx="8" fill="${PALETTE.topic}" stroke="#ffffff" stroke-width="1.5"></rect>
+          ${narrowText(node.x, node.y, node.label, 28, 19, { size: 16.5 })}
+        </g>`
+      );
+    } else if (node.kind === "subtopic") {
+      const x = round(node.x - node.w / 2);
+      const y = round(node.y - node.h / 2);
+      parts.push(
+        `<g class="rmg-node rmg-subtopic" ${nodeAttrs(node)}>
+          <rect x="${x}" y="${y}" width="${node.w}" height="${node.h}" rx="8" fill="${PALETTE.subtopic}" stroke="${PALETTE.subtopicStroke}" stroke-width="1.4"></rect>
+          ${narrowText(node.x, node.y, node.label, 30, 17, { size: 14.5 })}
         </g>`
       );
     }
@@ -356,6 +562,8 @@ export function graphDataForClient(graph) {
 export function renderGraphSection({ graph, item }) {
   const layout = layoutGraph(graph);
   const svg = renderGraphSvg(graph, layout);
+  const narrowLayout = layoutGraphNarrow(graph);
+  const narrowSvg = renderGraphSvgNarrow(graph, narrowLayout);
   const data = graphDataForClient(graph);
   const mapDescription =
     graph.mapDescription || `Open any ${graph.title} node to read its concept, run its exercise and mark your status.`;
@@ -363,35 +571,6 @@ export function renderGraphSection({ graph, item }) {
     (n, p) => n + p.topics.length + p.topics.reduce((m, t) => m + t.subs.length, 0),
     0
   );
-
-  const list = graph.phases
-    .map(
-      (phase, pi) => `            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">${String(pi + 1).padStart(2, "0")}</span>
-                <h3>${esc(phase.title)}</h3>
-                <span class="rmg-list-count" data-phase-count="${pi + 1}">0/${phase.topics.length + phase.topics.reduce((n, t) => n + t.subs.length, 0)}</span>
-              </div>
-              ${phase.outcome ? `<p class="rmg-list-outcome">${esc(phase.outcome)}</p>` : ""}
-              <ul class="rmg-list-topics">
-${phase.topics
-  .map(
-    (t) => `                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="${esc(t.id)}">${esc(t.label)}</button>
-                  <ul class="rmg-list-subs">
-${t.subs
-  .map(
-    (s) => `                    <li><button type="button" class="rmg-list-sub" data-node-id="${esc(s.id)}">${esc(s.label)}</button></li>`
-  )
-  .join("\n")}
-                  </ul>
-                </li>`
-  )
-  .join("\n")}
-              </ul>
-            </li>`
-    )
-    .join("\n");
 
   const chips = graph.phases
     .map(
@@ -452,13 +631,12 @@ ${t.subs
                   <span class="rmg-pan-hint" aria-hidden="true">Drag to pan · Ctrl/⌘ + scroll to zoom</span>
                 </div>
 
-                <div class="rmg-canvas" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
+                <div class="rmg-canvas rmg-canvas-desktop" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
 ${svg}
                 </div>
-
-                <ol class="rmg-list" aria-label="Roadmap topics">
-${list}
-                </ol>
+                <div class="rmg-canvas rmg-canvas-mobile" id="rmg-canvas-mobile" tabindex="0" aria-label="Scrollable roadmap diagram">
+${narrowSvg}
+                </div>
               </div>
 
               <p class="rmg-note">Drag to pan on desktop or tap a node on touch screens. Progress is stored in your browser only.</p>
@@ -590,24 +768,11 @@ export const GRAPH_STYLES = `
       .rmg-node[data-status="skip"] rect { fill: #141414; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-dasharray: 2 5; }
       .rmg-node[data-status="skip"] text { fill: rgba(255,255,255,0.62); text-decoration: line-through; }
 
-      .rmg-list { display: none; list-style: none; padding: 4px 16px 18px; background: #0a0a0a; }
-      .rmg-list-phase { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-      .rmg-list-phase:last-child { border-bottom: 0; }
-      .rmg-list-phase-head { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 6px; cursor: pointer; }
-      .rmg-list-phase-head::after { content: '▾'; margin-left: 2px; font-size: 12px; color: rgba(255,255,255,0.6); }
-      .rmg-list-phase.is-collapsed .rmg-list-phase-head::after { content: '▸'; }
-      .rmg-list-phase.is-collapsed .rmg-list-topics { display: none; }
-      .rmg-list-num { font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; color: #2f7bff; }
-      .rmg-list-phase-head h3 { font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 18px; font-weight: 400; letter-spacing: -0.01em; color: #fff; }
-      .rmg-list-count { margin-left: auto; font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.62); }
-      .rmg-list-outcome { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.62); }
-      .rmg-list-topics { list-style: none; display: grid; gap: 8px; }
-      .rmg-list-topic { width: 100%; text-align: left; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid #fff; background: #fff; color: #0a0a0a; font-family:inherit !important; font-size: 14.5px; font-weight: 600; cursor: pointer; }
-      .rmg-list-topic[data-status="done"], .rmg-list-sub[data-status="done"] { background: #0057DE; border: 3px solid #8fc0ff; color: #fff; }
-      .rmg-list-topic[data-status="learning"], .rmg-list-sub[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #dce9ff; }
-      .rmg-list-topic[data-status="skip"], .rmg-list-sub[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.62); text-decoration: line-through; }
-      .rmg-list-subs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-      .rmg-list-sub { min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24); background: #141414; color: #e6e6e6; font-family:inherit !important; font-size: 13px; cursor: pointer; }
+      .rmg-canvas-mobile { display: none; max-height: none; padding: 14px 8px 8px; overscroll-behavior-x: contain; overscroll-behavior-y: auto; touch-action: pan-y; }
+      .rmg-svg-mobile { width: 100%; height: auto; }
+      .rmg-svg-mobile .rmg-title-text { font-size: 24px; }
+      .rmg-svg-mobile .rmg-section-label { font-size: 18px; }
+      .rmg-phase-count { fill: rgba(255,255,255,0.62); font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; }
 
       .rmg-note { margin-top: 12px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.62); }
 
@@ -653,12 +818,12 @@ export const GRAPH_STYLES = `
       }
       @media (max-width: 767px) {
         .rmg-band { padding: 32px 16px 30px; }
-        .rmg-canvas { display: none; }
-        .rmg-list { display: block; }
+        .rmg-canvas-desktop { display: none; }
+        .rmg-canvas-mobile { display: block; }
         .rmg-toolbar { flex-wrap: wrap; padding: 10px 12px; }
         .rmg-find { flex: 1 1 100%; min-width: 0; }
-        .rmg-chips { display: none; }
-        .rmg-zoom { display: none; }
+        .rmg-zoom { order: 2; margin-left: 0; }
+        .rmg-chips { display: flex; order: 3; flex: 1 1 100%; padding-bottom: 2px; }
         .rmg-legendbar { padding: 10px 14px; }
         .rmg-legend { font-size: 11px; gap: 8px 14px; }
         .rmg-pan-hint { display: none; }
@@ -721,20 +886,29 @@ export const GRAPH_SCRIPT = `
         var noteEl = document.getElementById('rmg-progress-note');
         var resetEl = document.getElementById('rmg-reset');
         var nodes = Array.prototype.slice.call(document.querySelectorAll('.rmg-node[data-node-id]'));
-        var listButtons = Array.prototype.slice.call(document.querySelectorAll('.rmg-list-topic, .rmg-list-sub'));
-        Array.prototype.forEach.call(document.querySelectorAll('.rmg-list-phase-head'), function (head) {
-          head.setAttribute('role', 'button');
-          head.setAttribute('tabindex', '0');
-          head.setAttribute('aria-expanded', 'true');
-          function togglePhase() {
-            var collapsed = head.parentNode.classList.toggle('is-collapsed');
-            head.setAttribute('aria-expanded', String(!collapsed));
+        var mobileMQ = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobileLayout() { return !!(mobileMQ && mobileMQ.matches); }
+        function activeSvg() {
+          return document.querySelector(isMobileLayout() ? '.rmg-svg-mobile' : '.rmg-svg-desktop') || document.querySelector('.rmg-svg');
+        }
+        function activeCanvas() {
+          return document.getElementById(isMobileLayout() ? 'rmg-canvas-mobile' : 'rmg-canvas');
+        }
+        function activeNodes() {
+          var svg = activeSvg();
+          return svg ? Array.prototype.slice.call(svg.querySelectorAll('.rmg-node[data-node-id]')) : [];
+        }
+        function nodeInActive(id) {
+          var list = activeNodes();
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].getAttribute('data-node-id') === id) return list[i];
           }
-          head.addEventListener('click', togglePhase);
-          head.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhase(); }
-          });
-        });
+          return null;
+        }
+        function phaseSection(index) {
+          var svg = activeSvg();
+          return svg ? svg.querySelector('[data-phase-index="' + index + '"]') : null;
+        }
 
         function currentId(id) {
           return Object.prototype.hasOwnProperty.call(byId, id);
@@ -756,11 +930,13 @@ export const GRAPH_SCRIPT = `
             if (!done && !learning) noteEl.textContent = 'Nothing marked yet';
             else noteEl.textContent = done + ' done · ' + learning + ' learning · ' + pct + '%';
           }
-          phases.forEach(function (p, pi) {
+          Array.prototype.forEach.call(document.querySelectorAll('[data-phase-count]'), function (el) {
+            var idx = Number(el.getAttribute('data-phase-count')) - 1;
+            var p = phases[idx];
+            if (!p) return;
             var ids = phaseIds[p.title] || [];
             var d = ids.filter(function (id) { return state[id] === 'done'; }).length;
-            var el = document.querySelector('[data-phase-count="' + (pi + 1) + '"]');
-            if (el) el.textContent = d + '/' + ids.length;
+            el.textContent = d + '/' + ids.length;
           });
         }
         function paintNodes() {
@@ -769,12 +945,6 @@ export const GRAPH_SCRIPT = `
             var status = state[id];
             if (status) n.setAttribute('data-status', status);
             else n.removeAttribute('data-status');
-          });
-          listButtons.forEach(function (b) {
-            var id = b.getAttribute('data-node-id');
-            var status = state[id];
-            if (status) b.setAttribute('data-status', status);
-            else b.removeAttribute('data-status');
           });
         }
         function save() {
@@ -866,11 +1036,7 @@ export const GRAPH_SCRIPT = `
           var idx = -1;
           phases.forEach(function (p, i) { if (p.title === topic.phase) idx = i; });
           if (idx < 0) return;
-          var li = document.querySelectorAll('.rmg-list-phase')[idx];
-          if (!li) return;
-          li.classList.remove('is-collapsed');
-          var head = li.querySelector('.rmg-list-phase-head');
-          if (head) head.setAttribute('aria-expanded', 'true');
+          revealElement(phaseSection(idx + 1));
         }
         function paintNav() {
           var i = order.indexOf(openId);
@@ -946,7 +1112,8 @@ export const GRAPH_SCRIPT = `
           openTopic(target.getAttribute('data-node-id'));
         }
         document.addEventListener('click', function (e) {
-          var target = e.target.closest ? e.target.closest('.rmg-node[data-node-id], .rmg-list-topic, .rmg-list-sub') : null;
+          if (Date.now() < suppressClickUntil) return;
+          var target = e.target.closest ? e.target.closest('.rmg-node[data-node-id]') : null;
           if (target) openFromEvent(e);
         });
         document.addEventListener('keydown', function (e) {
@@ -1017,44 +1184,57 @@ export const GRAPH_SCRIPT = `
         // ---- filter ----
         var filter = document.getElementById('rmg-filter');
         var matchCountEl = document.getElementById('rmg-match-count');
-        var canvas = document.getElementById('rmg-canvas');
         function applyFilter() {
           var q = (filter ? filter.value : '').trim().toLowerCase();
-          var matches = 0;
+          var matchIds = {};
           nodes.forEach(function (n) {
             var label = (n.getAttribute('data-title') || '').toLowerCase();
             var match = !q || label.indexOf(q) !== -1;
             n.classList.toggle('is-dim', !!q && !match);
             n.classList.toggle('is-match', !!q && match);
-            if (q && match) matches++;
+            if (q && match) matchIds[n.getAttribute('data-node-id')] = 1;
           });
-          listButtons.forEach(function (b) {
-            var match = !q || (b.textContent || '').toLowerCase().indexOf(q) !== -1;
-            b.style.opacity = q && !match ? '0.3' : '';
-          });
+          var matches = Object.keys(matchIds).length;
           if (matchCountEl) matchCountEl.textContent = q ? matches + ' match' + (matches === 1 ? '' : 'es') : '';
           return matches;
         }
         function firstMatch() {
           var q = (filter ? filter.value : '').trim().toLowerCase();
           if (!q) return null;
-          for (var i = 0; i < nodes.length; i++) {
-            var label = (nodes[i].getAttribute('data-title') || '').toLowerCase();
-            if (label.indexOf(q) !== -1) return nodes[i];
+          var list = activeNodes();
+          for (var i = 0; i < list.length; i++) {
+            var label = (list[i].getAttribute('data-title') || '').toLowerCase();
+            if (label.indexOf(q) !== -1) return list[i];
           }
           return null;
         }
-        function revealNode(n) {
-          if (!n || !canvas) return;
-          var nr = n.getBoundingClientRect();
-          var cr = canvas.getBoundingClientRect();
-          var inside = nr.top >= cr.top && nr.bottom <= cr.bottom && nr.left >= cr.left && nr.right <= cr.right;
+        function pageScroller() {
+          return document.querySelector('.main-scroll') || document.scrollingElement || document.documentElement;
+        }
+        function revealElement(el) {
+          var c = activeCanvas();
+          if (!c || !el) return;
+          var er = el.getBoundingClientRect();
+          if (isMobileLayout()) {
+            var sc = pageScroller();
+            var sr = sc.getBoundingClientRect();
+            var target = sc.scrollTop + er.top - sr.top - 24;
+            if (sc.scrollTo) sc.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+            else sc.scrollTop = Math.max(0, target);
+            return;
+          }
+          var cr = c.getBoundingClientRect();
+          var inside = er.top >= cr.top && er.bottom <= cr.bottom && er.left >= cr.left && er.right <= cr.right;
           if (inside) return;
-          canvas.scrollTo({
-            top: canvas.scrollTop + (nr.top - cr.top) - cr.height / 2 + nr.height / 2,
-            left: canvas.scrollLeft + (nr.left - cr.left) - cr.width / 2 + nr.width / 2,
+          c.scrollTo({
+            top: c.scrollTop + (er.top - cr.top) - cr.height / 2 + er.height / 2,
+            left: c.scrollLeft + (er.left - cr.left) - cr.width / 2 + er.width / 2,
             behavior: 'smooth'
           });
+        }
+        function revealNode(n) {
+          if (!n) return;
+          revealElement(nodeInActive(n.getAttribute('data-node-id')) || n);
         }
         if (filter) {
           filter.addEventListener('input', applyFilter);
@@ -1072,9 +1252,7 @@ export const GRAPH_SCRIPT = `
         // ---- phase chips + scroll spy ----
         var chips = Array.prototype.slice.call(document.querySelectorAll('.rmg-chip'));
         function phaseSections() {
-          return chips.map(function (c) {
-            return document.getElementById('rmg-phase-' + c.getAttribute('data-phase'));
-          });
+          return chips.map(function (c, i) { return phaseSection(i + 1); });
         }
         function setActiveChip(index) {
           chips.forEach(function (c, i) {
@@ -1084,16 +1262,9 @@ export const GRAPH_SCRIPT = `
           });
         }
         function scrollToPhase(index) {
-          if (!canvas) return;
-          var sec = document.getElementById('rmg-phase-' + index);
-          if (!sec) return;
-          var cr = canvas.getBoundingClientRect();
-          var sr = sec.getBoundingClientRect();
-          canvas.scrollTo({
-            top: canvas.scrollTop + (sr.top - cr.top) - 24,
-            left: canvas.scrollLeft + (sr.left - cr.left) - 24,
-            behavior: 'smooth'
-          });
+          var c = activeCanvas();
+          if (!c) return;
+          revealElement(phaseSection(index));
         }
         chips.forEach(function (c, i) {
           c.addEventListener('click', function () { scrollToPhase(i + 1); });
@@ -1101,93 +1272,162 @@ export const GRAPH_SCRIPT = `
         var spyTick = false;
         function spy() {
           spyTick = false;
-          if (!canvas) return;
-          var cr = canvas.getBoundingClientRect();
+          var c = activeCanvas();
+          if (!c) return;
+          var ref = isMobileLayout() ? pageScroller().getBoundingClientRect() : c.getBoundingClientRect();
           var secs = phaseSections();
           var active = 0;
           secs.forEach(function (s, i) {
             if (!s) return;
             var r = s.getBoundingClientRect();
-            if (r.top - cr.top <= 90) active = i;
+            if (r.top - ref.top <= 90) active = i;
           });
-          if (canvas.scrollTop + canvas.clientHeight >= canvas.scrollHeight - 4) active = chips.length - 1;
+          if (isMobileLayout()) {
+            var sc = pageScroller();
+            if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) active = chips.length - 1;
+          } else if (c.scrollTop + c.clientHeight >= c.scrollHeight - 4) {
+            active = chips.length - 1;
+          }
           setActiveChip(active);
         }
-        if (canvas) {
-          canvas.addEventListener('scroll', function () {
-            if (spyTick) return;
+        Array.prototype.forEach.call(document.querySelectorAll('.rmg-canvas'), function (c) {
+          c.addEventListener('scroll', function () {
+            if (spyTick || c !== activeCanvas()) return;
             spyTick = true;
             window.requestAnimationFrame(spy);
           }, { passive: true });
-          spy();
+        });
+        function onPageScroll() {
+          if (!isMobileLayout() || spyTick) return;
+          spyTick = true;
+          window.requestAnimationFrame(spy);
         }
+        var scroller = pageScroller();
+        if (scroller && scroller !== window) scroller.addEventListener('scroll', onPageScroll, { passive: true });
+        window.addEventListener('scroll', onPageScroll, { passive: true });
+        spy();
 
         // ---- zoom + expand ----
-        var svg = document.querySelector('.rmg-svg');
-        var zoom = 1;
+        var zoomByMode = { desktop: 1, mobile: 1 };
         var MIN_SVG_W = 900;
-        function svgNaturalWidth() {
-          if (!canvas) return MIN_SVG_W;
-          var avail = Math.max(1, canvas.clientWidth - 24);
-          return Math.max(avail, MIN_SVG_W);
+        var canvases = Array.prototype.slice.call(document.querySelectorAll('.rmg-canvas'));
+        function currentZoom() { return zoomByMode[isMobileLayout() ? 'mobile' : 'desktop']; }
+        function naturalWidth(c, svg) {
+          if (!c) return MIN_SVG_W;
+          var isMobileSvg = !!(svg && svg.classList.contains('rmg-svg-mobile'));
+          var avail = Math.max(1, c.clientWidth - (isMobileSvg ? 16 : 24));
+          return isMobileSvg ? avail : Math.max(avail, MIN_SVG_W);
         }
         function fitZoom() {
-          if (!canvas) return 1;
-          var avail = Math.max(1, canvas.clientWidth - 24);
+          var c = activeCanvas();
+          var svg = activeSvg();
+          if (!c) return 1;
+          if (svg && svg.classList.contains('rmg-svg-mobile')) return 1;
+          var avail = Math.max(1, c.clientWidth - 24);
           return Math.max(0.55, Math.min(1, avail / Math.max(avail, MIN_SVG_W)));
         }
-        function applyZoom(next, anchor) {
-          if (!svg || !canvas) return;
-          var cr = canvas.getBoundingClientRect();
+        function applyZoom(next, anchor, resetScroll) {
+          var c = activeCanvas();
+          var svg = activeSvg();
+          if (!svg || !c) return;
+          var isMobileSvg = svg.classList.contains('rmg-svg-mobile');
+          var cr = c.getBoundingClientRect();
           var ax = anchor ? anchor.x - cr.left : cr.width / 2;
           var ay = anchor ? anchor.y - cr.top : cr.height / 2;
-          var ratioX = (canvas.scrollLeft + ax) / Math.max(1, canvas.scrollWidth);
-          var ratioY = (canvas.scrollTop + ay) / Math.max(1, canvas.scrollHeight);
-          zoom = Math.max(0.55, Math.min(2.2, typeof next === 'number' ? next : zoom));
-          svg.style.width = Math.round(svgNaturalWidth() * zoom) + 'px';
+          var ratioX = (c.scrollLeft + ax) / Math.max(1, c.scrollWidth);
+          var ratioY = (c.scrollTop + ay) / Math.max(1, c.scrollHeight);
+          var z = typeof next === 'number' ? next : currentZoom();
+          z = isMobileSvg ? Math.max(1, Math.min(2.5, z)) : Math.max(0.55, Math.min(2.2, z));
+          zoomByMode[isMobileLayout() ? 'mobile' : 'desktop'] = z;
+          svg.style.width = Math.round(naturalWidth(c, svg) * z) + 'px';
           window.requestAnimationFrame(function () {
-            canvas.scrollLeft = ratioX * canvas.scrollWidth - ax;
-            canvas.scrollTop = ratioY * canvas.scrollHeight - ay;
+            if (resetScroll && isMobileSvg) {
+              c.scrollLeft = 0;
+              c.scrollTop = 0;
+              return;
+            }
+            c.scrollLeft = ratioX * c.scrollWidth - ax;
+            if (!isMobileSvg) c.scrollTop = ratioY * c.scrollHeight - ay;
           });
         }
         var zin = document.getElementById('rmg-zoom-in');
         var zout = document.getElementById('rmg-zoom-out');
         var zfit = document.getElementById('rmg-zoom-fit');
         var expandBtn = document.getElementById('rmg-expand');
-        if (zin) zin.addEventListener('click', function () { applyZoom(zoom + 0.15); });
-        if (zout) zout.addEventListener('click', function () { applyZoom(zoom - 0.15); });
-        if (zfit) zfit.addEventListener('click', function () { applyZoom(fitZoom()); });
-        if (expandBtn && canvas) {
+        if (zin) zin.addEventListener('click', function () { applyZoom(currentZoom() + 0.15); });
+        if (zout) zout.addEventListener('click', function () { applyZoom(currentZoom() - 0.15); });
+        if (zfit) zfit.addEventListener('click', function () { applyZoom(fitZoom(), null, true); });
+        if (expandBtn) {
           expandBtn.addEventListener('click', function () {
-            var open = canvas.classList.toggle('is-expanded');
+            var c = activeCanvas();
+            if (!c) return;
+            var open = c.classList.toggle('is-expanded');
             expandBtn.textContent = open ? 'Collapse' : 'Expand';
             expandBtn.setAttribute('aria-pressed', String(open));
           });
         }
 
         // ---- pan + pinch/ctrl zoom ----
-        if (canvas) {
-          var dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
-          canvas.addEventListener('pointerdown', function (e) {
-            if (e.target.closest && e.target.closest('.rmg-node')) return;
-            dragging = true; sx = e.clientX; sy = e.clientY; sl = canvas.scrollLeft; st = canvas.scrollTop;
-            canvas.classList.add('is-dragging');
-            if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+        var suppressClickUntil = 0;
+        var pointers = {};
+        var pinch = null;
+        var pan = null;
+        function pointerDistance(a, b) {
+          return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+        }
+        canvases.forEach(function (c) {
+          c.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            var ids = Object.keys(pointers);
+            if (ids.length === 2) {
+              var a = pointers[ids[0]], b = pointers[ids[1]];
+              pinch = {
+                distance: pointerDistance(a, b),
+                zoom: currentZoom(),
+                midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+              };
+              pan = null;
+              c.classList.remove('is-dragging');
+              return;
+            }
+            pan = { id: e.pointerId, canvas: c, x: e.clientX, y: e.clientY, sl: c.scrollLeft, st: c.scrollTop, moved: false };
           });
-          canvas.addEventListener('pointermove', function (e) {
-            if (!dragging) return;
-            canvas.scrollLeft = sl - (e.clientX - sx);
-            canvas.scrollTop = st - (e.clientY - sy);
+          c.addEventListener('pointermove', function (e) {
+            if (pointers[e.pointerId]) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            if (pinch && Object.keys(pointers).length >= 2) {
+              var ids = Object.keys(pointers);
+              var d = pointerDistance(pointers[ids[0]], pointers[ids[1]]);
+              var mid = { x: (pointers[ids[0]].x + pointers[ids[1]].x) / 2, y: (pointers[ids[0]].y + pointers[ids[1]].y) / 2 };
+              applyZoom(pinch.zoom * (d / Math.max(1, pinch.distance)), mid);
+              return;
+            }
+            if (!pan || pan.id !== e.pointerId) return;
+            var dx = e.clientX - pan.x;
+            var dy = e.clientY - pan.y;
+            if (!pan.moved && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            pan.moved = true;
+            pan.canvas.classList.add('is-dragging');
+            pan.canvas.scrollLeft = pan.sl - dx;
+            if (!pan.canvas.classList.contains('rmg-canvas-mobile')) pan.canvas.scrollTop = pan.st - dy;
           });
-          function stopPan() { dragging = false; canvas.classList.remove('is-dragging'); }
-          canvas.addEventListener('pointerup', stopPan);
-          canvas.addEventListener('pointercancel', stopPan);
-          canvas.addEventListener('wheel', function (e) {
+          function endPointer(e) {
+            delete pointers[e.pointerId];
+            if (pan && pan.id === e.pointerId) {
+              if (pan.moved) suppressClickUntil = Date.now() + 350;
+              pan.canvas.classList.remove('is-dragging');
+              pan = null;
+            }
+            if (Object.keys(pointers).length < 2) pinch = null;
+          }
+          c.addEventListener('pointerup', endPointer);
+          c.addEventListener('pointercancel', endPointer);
+          c.addEventListener('wheel', function (e) {
             if (!(e.ctrlKey || e.metaKey)) return;
             e.preventDefault();
-            applyZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1), { x: e.clientX, y: e.clientY });
+            applyZoom(currentZoom() + (e.deltaY < 0 ? 0.1 : -0.1), { x: e.clientX, y: e.clientY });
           }, { passive: false });
-        }
+        });
 
         // ---- keyboard node navigation ----
         document.addEventListener('keydown', function (e) {
@@ -1201,7 +1441,7 @@ export const GRAPH_SCRIPT = `
           var cy = cr.top + cr.height / 2;
           var best = null;
           var bestScore = Infinity;
-          nodes.forEach(function (n) {
+          activeNodes().forEach(function (n) {
             if (n === cur) return;
             var r = n.getBoundingClientRect();
             var nx = r.left + r.width / 2;
@@ -1237,11 +1477,14 @@ export const GRAPH_SCRIPT = `
         }
         window.addEventListener('hashchange', openHash);
         var zoomTick = false;
-        window.addEventListener('resize', function () {
+        function refreshZoom() {
           if (zoomTick) return;
           zoomTick = true;
-          window.requestAnimationFrame(function () { zoomTick = false; applyZoom(zoom); });
-        });
+          window.requestAnimationFrame(function () { zoomTick = false; applyZoom(currentZoom()); });
+        }
+        window.addEventListener('resize', refreshZoom);
+        if (mobileMQ && mobileMQ.addEventListener) mobileMQ.addEventListener('change', refreshZoom);
+        else if (mobileMQ && mobileMQ.addListener) mobileMQ.addListener(refreshZoom);
 
         paintNodes();
         paintProgress();

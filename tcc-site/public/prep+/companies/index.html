@@ -19,20 +19,22 @@
         meta.setAttribute('content', '#000000');
       })();
     </script>
-    <title>71 Companies That Hire in India | Practice Papers &amp; Patterns</title>
-    <meta name="description" content="Practice papers and hiring patterns for 71 of the companies that hire most in India, across IT services, product, GCC, Indian startups." />
+    <title>Company Practice Papers | TCC Prep+</title>
+    <meta name="description" content="Original TCC practice editions for 71 company patterns. Browse by sector, save companies on this device, and compare practice rounds." />
     
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://thecodingcompany.io/prep+/companies/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="71 Companies That Hire in India — Practice Papers &amp; Patterns | TCC Prep+" />
-    <meta property="og:description" content="Practice papers and hiring patterns for 71 of the companies that hire most in India, across IT services, product, GCC, Indian startups, consulting and finance tech. Aptitude, technical and coding rounds, scored in your browser. From TCC Prep+." />
+    <meta property="og:title" content="Company Practice Papers | TCC Prep+" />
+    <meta property="og:description" content="Original TCC practice editions for 71 company patterns. Browse by sector, save companies on this device, and compare practice rounds." />
     <meta property="og:url" content="https://thecodingcompany.io/prep+/companies/" />
     <meta property="og:site_name" content="The Coding Company (TCC)" />
-    <meta property="og:image" content="/vs-ig-posts-youtube-thumbnail.png" />
+    <meta property="og:image" content="https://thecodingcompany.io/assets/img/og/companies/index.svg" />
+    <meta property="article:modified_time" content="2026-11-29" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="71 Companies That Hire in India — Practice Papers &amp; Patterns | TCC Prep+" />
-    <meta name="twitter:description" content="Practice papers and hiring patterns for 71 of the companies that hire most in India, across IT services, product, GCC, Indian startups, consulting and finance tech. Aptitude, technical and coding rounds, scored in your browser. From TCC Prep+." />
+    <meta name="twitter:title" content="Company Practice Papers | TCC Prep+" />
+    <meta name="twitter:description" content="Original TCC practice editions for 71 company patterns. Browse by sector, save companies on this device, and compare practice rounds." />
+    <meta name="twitter:image" content="https://thecodingcompany.io/assets/img/og/companies/index.svg" />
     <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/tcc-favicon-96.png" />
@@ -48,8 +50,9 @@
       "@type": "WebPage",
       "@id": "/prep+/companies/",
       "url": "https://thecodingcompany.io/prep+/companies/",
-      "name": "71 Companies That Hire in India — Practice Papers & Patterns | TCC Prep+",
-      "description": "Practice papers and hiring patterns for 71 of the companies that hire most in India, across IT services, product, GCC, Indian startups, consulting and finance tech. Aptitude, technical and coding rounds, scored in your browser. From TCC Prep+.",
+      "name": "Company Practice Papers | TCC Prep+",
+      "description": "Original TCC practice editions for 71 company patterns. Browse by sector, save companies on this device, and compare practice rounds.",
+      "dateModified": "2026-11-29",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://thecodingcompany.io/#website"
@@ -85,7 +88,7 @@
     },
     {
       "@type": "ItemList",
-      "name": "Companies that hire in India",
+      "name": "TCC company practice editions",
       "numberOfItems": 71,
       "itemListElement": [
         {
@@ -621,6 +624,22 @@
       .hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 34px; }
       @media (min-width: 640px) { .hero-ctas { flex-direction: row; } }
 
+      /* ── CAPTURE FORM ── */
+      .capture-section { padding: clamp(24px, 8vw, 44px) 0; }
+      .capture-card { max-width: 760px; margin: 0 auto; padding: clamp(24px, 4.5vw, 40px); }
+      .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 8px; }
+      @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+      .form-grid .field { display: block; min-width: 0; }
+      .form-grid .field span { display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-bottom: 8px; }
+      .form-grid .field input { width: 100%; min-height: 50px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+      .form-grid .field input::placeholder { color: rgba(255,255,255,0.28); }
+      .form-grid .field input:focus { border-color: rgba(0,100,255,0.7); box-shadow: 0 0 0 3px rgba(0,87,222,0.18); }
+      .form-grid .field input[aria-invalid="true"] { border-color: rgba(255,95,95,0.75); }
+      .form-grid .field--wide { grid-column: 1 / -1; }
+      .form-actions { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 4px; }
+      @media (min-width: 640px) { .form-actions { flex-direction: row; align-items: center; } }
+      .status { font-size: 13.5px; color: rgba(255,255,255,0.58); min-height: 20px; line-height: 1.5; }
+
       /* ── STATS ── */
       .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
       @media (min-width: 900px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -1041,53 +1060,13 @@
          through it. Light mode needs a matching solid tint. */
       html[data-theme="light"] .cpu-bar.cpu-bar { background: #f3f3f1; }
       /* .btn sets display:inline-flex, which beats the UA [hidden] rule. */
-      .btn[hidden], .pt-submit[hidden] { display: none !important; }
+      .btn[hidden] { display: none !important; }
       .cpu-clock { font-family: 'DM Mono', monospace; font-size: 22px; color: #fff; }
       .cpu-prog { font-size: 13.5px; color: rgba(255,255,255,0.62); }
-      /* Land below the sticky bar when the gate or the result is scrolled to. */
-      #exam-gate, .result-hero, #cpu { scroll-margin-top: 92px; }
+      /* Land below the sticky bar when the result or paper is scrolled to. */
+      .result-hero, #cpu { scroll-margin-top: 92px; }
 
-
-      /* ── Post-test lead capture ── */
-      .pt-lead { margin-top: 28px; padding: clamp(22px, 3vw, 32px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); }
-      .pt-lead-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-      .pt-lead-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-      .pt-lead-title { font-size: clamp(18px, 2vw, 24px); font-weight: 800; letter-spacing: -0.03em; }
-      .pt-lead-sub { color: rgba(255,255,255,0.62); font-size: 13.5px; line-height: 1.6; max-width: 58ch; }
-      .pt-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .pt-full { grid-column: 1 / -1; }
-      .pt-field { display: flex; flex-direction: column; gap: 6px; }
-      .pt-label { font-size: 11.5px; color: rgba(255,255,255,0.64); }
-      .pt-input, .pt-select { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #fff; font-size: 14px; padding: 11px 12px; }
-      .pt-input:focus, .pt-select:focus { outline: none; border-color: rgba(120,170,255,0.9); box-shadow: 0 0 0 3px rgba(0,100,255,0.14); }
-      .pt-input[aria-invalid="true"], .pt-select[aria-invalid="true"] { border-color: #f87171; }
-      .pt-phone { display: flex; align-items: stretch; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.04); }
-      .pt-phone:focus-within { border-color: rgba(120,170,255,0.9); box-shadow: 0 0 0 3px rgba(0,100,255,0.14); }
-      .pt-phone[data-invalid="true"] { border-color: #f87171; }
-      .pt-prefix { display: flex; align-items: center; padding: 0 10px 0 12px; color: rgba(255,255,255,0.56); border-right: 1px solid rgba(255,255,255,0.1); }
-      .pt-phone .pt-input { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding-left: 10px; }
-      .pt-err { display: none; margin: 0; font-size: 11.5px; color: #fca5a5; }
-      .pt-err.on { display: block; }
-      .pt-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .pt-level { position: relative; }
-      .pt-level input { position: absolute; inset: 0; opacity: 0; }
-      .pt-level span { display: flex; flex-direction: column; gap: 2px; padding: 10px 11px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.03); font-size: 12.5px; color: rgba(255,255,255,0.76); }
-      .pt-level small { font-family: 'DM Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.5); }
-      .pt-level input:checked + span { border-color: rgba(120,170,255,0.9); background: rgba(0,100,255,0.16); color: #fff; }
-      .pt-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 999px; padding: 13px 18px; background: #fff; color: #000; font-weight: 600; cursor: pointer; }
-      .pt-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-      .pt-foot { margin: 10px 0 0; text-align: center; font-size: 11.5px; color: rgba(255,255,255,0.5); }
-      .pt-link { background: none; border: 0; color: #fff; text-decoration: underline; cursor: pointer; }
-      .pt-plan { display: grid; gap: 10px; }
-      .pt-plan-item { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.025); }
-      .pt-plan-item .n { color: #9dc0ff; font-family: 'DM Mono', monospace; font-size: 10px; padding-top: 2px; }
-      .pt-plan-item h4 { margin: 0 0 4px; font-size: 14px; }
-      .pt-plan-item p { margin: 0; color: rgba(255,255,255,0.62); font-size: 12.5px; line-height: 1.6; }
-      .pt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-      .pt-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); color: #fff; text-decoration: none; }
-      @media (max-width: 720px) { .pt-form { grid-template-columns: 1fr; } .pt-levels { grid-template-columns: 1fr; } }
-
-      /* ── signup gate + resume ── */
+      /* ── local resume and score status ── */
       .cpu-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(127,180,255,0.34); background: rgba(60,120,255,0.10); color: rgba(255,255,255,0.84); font-size: 13.5px; line-height: 1.55; }
       .cpu-resume[hidden] { display: none; }
       .cpu-resume button { flex-shrink: 0; background: none; border: 1px solid rgba(255,255,255,0.22); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; cursor: pointer; }
@@ -1104,17 +1083,12 @@
       html[data-theme="light"] .cpu-band-text { color: rgba(10,10,10,0.72); }
       html[data-theme="light"] .cpu-disclaimer { color: rgba(10,10,10,0.58); }
       html[data-theme="light"] .cpu-code-label { color: rgba(10,10,10,0.68); }
-      html[data-theme="light"] .eg-lock { color: #0057de; }
       html[data-theme="light"] .cpu-save.ok { color: #0f7a44; }
       html[data-theme="light"] .cpu-save.bad { color: #b42318; }
       html[data-theme="light"] .band-strong { background: rgba(15,122,68,0.10); border-color: rgba(15,122,68,0.45); color: #0f7a44; }
       html[data-theme="light"] .band-competitive { background: rgba(0,87,222,0.10); border-color: rgba(0,87,222,0.45); color: #0044b0; }
       html[data-theme="light"] .band-borderline { background: rgba(150,90,0,0.10); border-color: rgba(150,90,0,0.45); color: #8a5300; }
       html[data-theme="light"] .band-work { background: rgba(180,35,24,0.10); border-color: rgba(180,35,24,0.45); color: #b42318; }
-      /* A white pill disappears on the light canvas; use the site's primary. */
-      html[data-theme="light"] .pt-submit { background: #0057de; color: #fff; }
-      html[data-theme="light"] .pt-submit:hover { background: #0a63ea; }
-      .eg-lock { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #9dc0ff; }
 
       .result-hero { margin-top: 26px; padding: 34px 30px; border-radius: 20px; }
       .result-score { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(46px, 8vw, 74px); line-height: 1; color: #fff; }
@@ -1132,7 +1106,7 @@
       @media (max-width: 767px) {
         .round-chip, .improve-item { padding: 16px; }
         .cpu-bar { position: static; }
-        #exam-gate, .result-hero, #cpu { scroll-margin-top: 76px; }
+        .result-hero, #cpu { scroll-margin-top: 76px; }
         .code-editor { min-height: 240px; font-size: 13px; }
         .code-bar .btn { width: 100%; }
       }
@@ -1140,6 +1114,70 @@
         :root { --logo-tile: 86px; }
         .roster-grid { gap: 12px; }
       }
+
+      /* ── company discovery, local save and compare ── */
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .company-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+      .company-search { flex: 1 1 260px; min-width: 220px; min-height: 44px; padding: 11px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #fff; font: 13px 'DM Mono', monospace; }
+      .company-search::placeholder { color: rgba(255,255,255,0.46); }
+      .company-search:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      html[data-theme="light"] .company-search { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
+      html[data-theme="light"] .company-search::placeholder { color: rgba(10,10,10,0.5); }
+
+      .roster-item { display: flex; flex-direction: column; align-items: center; gap: 8px; width: var(--logo-tile); }
+      .rc-save { min-height: 32px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.7); font: 10px 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+      .rc-save:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+      .rc-save[aria-pressed="true"] { color: #05070c; background: #fff; border-color: #fff; }
+      .rc-save:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      html[data-theme="light"] .rc-save { color: rgba(10,10,10,0.7); border-color: rgba(10,10,10,0.2); background: #fff; }
+      html[data-theme="light"] .rc-save[aria-pressed="true"] { color: #fff; background: #0057de; border-color: #0057de; }
+
+      .starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
+      .starter-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); text-decoration: none; color: inherit; transition: transform 0.28s cubic-bezier(0.2,0.9,0.3,1), border-color 0.28s ease; }
+      .starter-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.34); }
+      .starter-card:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      .starter-card .sc-sector { font: 10px 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .starter-card .sc-name { font-size: 17px; font-weight: 700; color: #fff; }
+      html[data-theme="light"] .starter-card .sc-name { color: #0a0a0a; }
+
+      .compare-panel { margin-top: 26px; padding: 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; background: rgba(255,255,255,0.025); }
+      .compare-panel[hidden] { display: none; }
+      .compare-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .compare-head h3 { margin: 0; font-size: 19px; }
+      .clear-saved { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: none; color: #fff; cursor: pointer; }
+      .clear-saved:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      html[data-theme="light"] .clear-saved { color: #0a0a0a; border-color: rgba(10,10,10,0.24); }
+      .compare-scroll { overflow-x: auto; margin-top: 16px; }
+      .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13.5px; }
+      .compare-table th, .compare-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); vertical-align: top; }
+      .compare-table th { font: 10.5px 'DM Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.52); }
+      html[data-theme="light"] .compare-table th { color: rgba(10,10,10,0.56); }
+      html[data-theme="light"] .compare-table th, html[data-theme="light"] .compare-table td { border-color: rgba(10,10,10,0.12); }
+
+      .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 22px; }
+      .fact-card { padding: 18px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); }
+      .fact-card .fk { font: 10.5px 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .fact-card .fv { margin-top: 8px; font-size: 16px; font-weight: 700; color: #fff; }
+      .fact-card .fn { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.58); }
+      html[data-theme="light"] .fact-card .fv { color: #0a0a0a; }
+      html[data-theme="light"] .fact-card .fn { color: rgba(10,10,10,0.64); }
+      .status-pill { display: inline-flex; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); font: 10px 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.66); }
+      html[data-theme="light"] .status-pill { color: rgba(10,10,10,0.66); border-color: rgba(10,10,10,0.2); }
+      .source-note { margin-top: 16px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.52); }
+      html[data-theme="light"] .source-note { color: rgba(10,10,10,0.58); }
+
+      .eligibility-check { margin-top: 24px; padding: 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; background: rgba(255,255,255,0.025); }
+      .eligibility-check h3 { margin: 0 0 6px; font-size: 19px; }
+      .eligibility-check p { margin: 0; color: rgba(255,255,255,0.62); font-size: 13.5px; line-height: 1.6; }
+      .eligibility-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
+      .eligibility-form label { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: rgba(255,255,255,0.64); }
+      .eligibility-form input, .eligibility-form select { min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #fff; }
+      .eligibility-form button { align-self: end; }
+      .eligibility-result { margin-top: 14px; padding: 13px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); font-size: 13.5px; line-height: 1.6; }
+      .eligibility-result[hidden] { display: none; }
+      html[data-theme="light"] .eligibility-check p { color: rgba(10,10,10,0.66); }
+      html[data-theme="light"] .eligibility-form label { color: rgba(10,10,10,0.68); }
+      html[data-theme="light"] .eligibility-form input, html[data-theme="light"] .eligibility-form select { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
 
     </style>
     <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -1171,7 +1209,7 @@
         <nav class="sidebar-nav" aria-label="Primary">
           <a href="/" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">Home</span></a>
           <a href="/bootcamps" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5-4.6-1.3-8-4.5-8-9.5V6l8-3.5z" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">CERT+</span></a>
-          <a href="/placement/" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke-linecap="round"/></svg><span class="label">Placement</span></a>
+          <a href="/placement" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke-linecap="round"/></svg><span class="label">Placement</span></a>
           <a href="/100-club" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 21h8m-4-5v5M12 4a5 5 0 0 1 5 5c0 2.1-1.3 3.9-3 4.7V16H10v-2.3c-1.7-.8-3-2.6-3-4.7a5 5 0 0 1 5-5z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">100 Club</span></a>
           <a href="/domains" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="label">Domains</span></a>
           <a href="/roadmaps/" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">Roadmaps</span></a>
@@ -1195,19 +1233,57 @@
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <div class="prep-pill"><span class="dot"></span> 71 companies · 3 years each</div>
-              <h1 class="prep-h1">Know their pattern. <span class="accent">Then sit the paper.</span></h1>
-              <p class="prep-sub">Pick a company, see how its process actually runs, then take a year-wise paper that mirrors it: an aptitude round, a technical round and — for the firms that run one — a coding round you write and run in the browser. Scored instantly, with a readiness read and the topics to improve.</p>
+              <div class="prep-pill"><span class="dot"></span> 71 companies · 3 practice editions each</div>
+              <h1 class="prep-h1">Choose a target. <span class="accent">Sit an original paper.</span></h1>
+              <p class="prep-sub">Every edition is original TCC writing, not a transcribed company test. Official process, eligibility, salary and dates are shown as not published until a source is verified. Save up to three companies to compare their practice rounds on this device.</p>
               <div class="prep-ctas">
-                <a class="btn" href="/prep+/companies/tcs/2026/">Sit the TCS 2026 paper</a>
+                <a class="btn" href="/prep+/companies/tcs/2026/">Start a practice paper</a>
                 <a class="btn btn-ghost" href="/prep+/mock-tests/">Browse general mock tests</a>
               </div>
             </div>
           </section>
           <section class="section" style="padding-top:24px">
             <div class="container">
-              <h2 class="section-title reveal" style="margin-bottom:10px">Pick your target company</h2>
-              <p class="section-sub reveal">Filter by the kind of employer you are targeting. Each tile carries that company&rsquo;s own logo — these are unaffiliated study pages.</p>
+              <h2 class="section-title reveal" style="margin-bottom:10px">Start by category</h2>
+              <p class="section-sub reveal">One practice starting point from each sector. This is a navigation aid, not a ranking.</p>
+              <div class="starter-grid">
+              <a class="starter-card reveal" href="/prep+/companies/infosys/2026/">
+                <span class="sc-sector">IT Services</span>
+                <span class="sc-name">Infosys</span>
+                <span class="section-sub">Aptitude Round → Technical Round → Coding Round</span>
+              </a>
+              <a class="starter-card reveal" href="/prep+/companies/google/2026/">
+                <span class="sc-sector">Product &amp; GCC</span>
+                <span class="sc-name">Google</span>
+                <span class="section-sub">Technical Round → Coding Round</span>
+              </a>
+              <a class="starter-card reveal" href="/prep+/companies/zoho/2026/">
+                <span class="sc-sector">Indian Product</span>
+                <span class="sc-name">Zoho</span>
+                <span class="section-sub">Technical Round → Coding Round</span>
+              </a>
+              <a class="starter-card reveal" href="/prep+/companies/deloitte/2026/">
+                <span class="sc-sector">Consulting</span>
+                <span class="sc-name">Deloitte</span>
+                <span class="section-sub">Aptitude Round → Technical Round</span>
+              </a>
+              <a class="starter-card reveal" href="/prep+/companies/goldmansachs/2026/">
+                <span class="sc-sector">Finance Tech</span>
+                <span class="sc-name">Goldman Sachs</span>
+                <span class="section-sub">Technical Round → Coding Round</span>
+              </a>
+              </div>
+              <div class="source-note">Logos identify the companies. TCC is unaffiliated with every employer listed; no endorsement is implied.</div>
+            </div>
+          </section>
+          <section class="section band">
+            <div class="container">
+              <h2 class="section-title reveal" style="margin-bottom:10px">All companies</h2>
+              <p class="section-sub reveal">Search by name, or filter by the kind of employer you are targeting. The filter stays in the URL so you can share it.</p>
+              <div class="company-tools">
+                <label class="sr-only" for="company-search">Search companies by name</label>
+                <input class="company-search" id="company-search" type="search" placeholder="Search a company name" autocomplete="off" />
+              </div>
               <div class="sect-filter" role="group" aria-label="Filter companies by sector">
                 <button type="button" data-filter="all" aria-pressed="true">All <span class="sf-n">71</span></button>
                 <button type="button" data-filter="IT Services" aria-pressed="false">IT Services <span class="sf-n">16</span></button>
@@ -1217,248 +1293,461 @@
                 <button type="button" data-filter="Finance Tech" aria-pressed="false">Finance Tech <span class="sf-n">6</span></button>
               </div>
               <div class="roster-grid" id="roster">
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/tcs/" title="TCS — Previous Year Papers" aria-label="TCS">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/tcs.png" alt="TCS" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/infosys/" title="Infosys — Previous Year Papers" aria-label="Infosys">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/infosys.png" alt="Infosys" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/wipro/" title="Wipro — Previous Year Papers" aria-label="Wipro">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/wipro.png" alt="Wipro" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/ibm/" title="IBM — Previous Year Papers" aria-label="IBM">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ibm.png" alt="IBM" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/hcl/" title="HCLTech — Previous Year Papers" aria-label="HCLTech">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/hcl.png" alt="HCLTech" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/techmahindra/" title="Tech Mahindra — Previous Year Papers" aria-label="Tech Mahindra">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/techmahindra.png" alt="Tech Mahindra" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/ltimindtree/" title="LTIMindtree — Previous Year Papers" aria-label="LTIMindtree">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ltimindtree.png" alt="LTIMindtree" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/mphasis/" title="Mphasis — Previous Year Papers" aria-label="Mphasis">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/mphasis.png" alt="Mphasis" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/persistent/" title="Persistent Systems — Previous Year Papers" aria-label="Persistent Systems">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/persistent.png" alt="Persistent Systems" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/coforge/" title="Coforge — Previous Year Papers" aria-label="Coforge">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/coforge.png" alt="Coforge" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/capgemini/" title="Capgemini — Previous Year Papers" aria-label="Capgemini">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/capgemini.png" alt="Capgemini" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/cognizant/" title="Cognizant — Previous Year Papers" aria-label="Cognizant">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/cognizant.png" alt="Cognizant" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/genpact/" title="Genpact — Previous Year Papers" aria-label="Genpact">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/genpact.png" alt="Genpact" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/virtusa/" title="Virtusa — Previous Year Papers" aria-label="Virtusa">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/virtusa.png" alt="Virtusa" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/zensar/" title="Zensar — Previous Year Papers" aria-label="Zensar">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zensar.png" alt="Zensar" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="IT Services" href="/prep+/companies/birlasoft/" title="Birlasoft — Previous Year Papers" aria-label="Birlasoft">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/birlasoft.png" alt="Birlasoft" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/google/" title="Google — Previous Year Papers" aria-label="Google">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/google.png" alt="Google" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/microsoft/" title="Microsoft — Previous Year Papers" aria-label="Microsoft">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/microsoft.png" alt="Microsoft" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/amazon/" title="Amazon — Previous Year Papers" aria-label="Amazon">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/amazon.png" alt="Amazon" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/meta/" title="Meta — Previous Year Papers" aria-label="Meta">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/meta.png" alt="Meta" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/apple/" title="Apple — Previous Year Papers" aria-label="Apple">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/apple.png" alt="Apple" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/adobe/" title="Adobe — Previous Year Papers" aria-label="Adobe">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/adobe.png" alt="Adobe" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/nvidia/" title="Nvidia — Previous Year Papers" aria-label="Nvidia">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/nvidia.png" alt="Nvidia" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/intel/" title="Intel — Previous Year Papers" aria-label="Intel">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/intel.png" alt="Intel" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/qualcomm/" title="Qualcomm — Previous Year Papers" aria-label="Qualcomm">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/qualcomm.png" alt="Qualcomm" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/salesforce/" title="Salesforce — Previous Year Papers" aria-label="Salesforce">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/salesforce.png" alt="Salesforce" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/oracle/" title="Oracle — Previous Year Papers" aria-label="Oracle">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/oracle.png" alt="Oracle" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/sap/" title="SAP — Previous Year Papers" aria-label="SAP">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/sap.png" alt="SAP" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/servicenow/" title="ServiceNow — Previous Year Papers" aria-label="ServiceNow">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/servicenow.png" alt="ServiceNow" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/atlassian/" title="Atlassian — Previous Year Papers" aria-label="Atlassian">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/atlassian.png" alt="Atlassian" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/uber/" title="Uber — Previous Year Papers" aria-label="Uber">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/uber.png" alt="Uber" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/stripe/" title="Stripe — Previous Year Papers" aria-label="Stripe">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/stripe.png" alt="Stripe" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/paypal/" title="PayPal — Previous Year Papers" aria-label="PayPal">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/paypal.png" alt="PayPal" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/cisco/" title="Cisco — Previous Year Papers" aria-label="Cisco">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/cisco.png" alt="Cisco" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/vmware/" title="VMware — Previous Year Papers" aria-label="VMware">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/vmware.png" alt="VMware" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/dell/" title="Dell — Previous Year Papers" aria-label="Dell">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/dell.png" alt="Dell" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/hp/" title="HP — Previous Year Papers" aria-label="HP">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/hp.png" alt="HP" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/samsung/" title="Samsung — Previous Year Papers" aria-label="Samsung">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/samsung.png" alt="Samsung" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/bosch/" title="Bosch — Previous Year Papers" aria-label="Bosch">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/bosch.png" alt="Bosch" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Product &amp; GCC" href="/prep+/companies/siemens/" title="Siemens — Previous Year Papers" aria-label="Siemens">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/siemens.png" alt="Siemens" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/zoho/" title="Zoho — Previous Year Papers" aria-label="Zoho">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zoho.png" alt="Zoho" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/freshworks/" title="Freshworks — Previous Year Papers" aria-label="Freshworks">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/freshworks.png" alt="Freshworks" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/flipkart/" title="Flipkart — Previous Year Papers" aria-label="Flipkart">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/flipkart.png" alt="Flipkart" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/swiggy/" title="Swiggy — Previous Year Papers" aria-label="Swiggy">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/swiggy.png" alt="Swiggy" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/zomato/" title="Zomato — Previous Year Papers" aria-label="Zomato">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zomato.png" alt="Zomato" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/razorpay/" title="Razorpay — Previous Year Papers" aria-label="Razorpay">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/razorpay.png" alt="Razorpay" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/phonepe/" title="PhonePe — Previous Year Papers" aria-label="PhonePe">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/phonepe.png" alt="PhonePe" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/paytm/" title="Paytm — Previous Year Papers" aria-label="Paytm">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/paytm.png" alt="Paytm" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/meesho/" title="Meesho — Previous Year Papers" aria-label="Meesho">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/meesho.png" alt="Meesho" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/cred/" title="CRED — Previous Year Papers" aria-label="CRED">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/cred.png" alt="CRED" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/dream11/" title="Dream11 — Previous Year Papers" aria-label="Dream11">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/dream11.png" alt="Dream11" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/zerodha/" title="Zerodha — Previous Year Papers" aria-label="Zerodha">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zerodha.png" alt="Zerodha" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/groww/" title="Groww — Previous Year Papers" aria-label="Groww">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/groww.png" alt="Groww" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/ola/" title="Ola — Previous Year Papers" aria-label="Ola">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ola.png" alt="Ola" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/nykaa/" title="Nykaa — Previous Year Papers" aria-label="Nykaa">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/nykaa.png" alt="Nykaa" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/myntra/" title="Myntra — Previous Year Papers" aria-label="Myntra">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/myntra.png" alt="Myntra" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/inmobi/" title="InMobi — Previous Year Papers" aria-label="InMobi">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/inmobi.png" alt="InMobi" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/postman/" title="Postman — Previous Year Papers" aria-label="Postman">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/postman.png" alt="Postman" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/browserstack/" title="BrowserStack — Previous Year Papers" aria-label="BrowserStack">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/browserstack.png" alt="BrowserStack" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Indian Product" href="/prep+/companies/chargebee/" title="Chargebee — Previous Year Papers" aria-label="Chargebee">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/chargebee.png" alt="Chargebee" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Consulting" href="/prep+/companies/deloitte/" title="Deloitte — Previous Year Papers" aria-label="Deloitte">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/deloitte.png" alt="Deloitte" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Consulting" href="/prep+/companies/ey/" title="EY — Previous Year Papers" aria-label="EY">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ey.png" alt="EY" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Consulting" href="/prep+/companies/pwc/" title="PwC — Previous Year Papers" aria-label="PwC">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/pwc.png" alt="PwC" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Consulting" href="/prep+/companies/kpmg/" title="KPMG — Previous Year Papers" aria-label="KPMG">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/kpmg.png" alt="KPMG" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Consulting" href="/prep+/companies/accenture/" title="Accenture — Previous Year Papers" aria-label="Accenture">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/accenture.png" alt="Accenture" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Finance Tech" href="/prep+/companies/goldmansachs/" title="Goldman Sachs — Previous Year Papers" aria-label="Goldman Sachs">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/goldmansachs.png" alt="Goldman Sachs" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Finance Tech" href="/prep+/companies/jpmorgan/" title="JPMorgan Chase — Previous Year Papers" aria-label="JPMorgan Chase">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/jpmorgan.png" alt="JPMorgan Chase" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Finance Tech" href="/prep+/companies/morganstanley/" title="Morgan Stanley — Previous Year Papers" aria-label="Morgan Stanley">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/morganstanley.png" alt="Morgan Stanley" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Finance Tech" href="/prep+/companies/barclays/" title="Barclays — Previous Year Papers" aria-label="Barclays">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/barclays.png" alt="Barclays" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Finance Tech" href="/prep+/companies/deutschebank/" title="Deutsche Bank — Previous Year Papers" aria-label="Deutsche Bank">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/deutschebank.png" alt="Deutsche Bank" loading="lazy" decoding="async"></span>
-              </a>
-              <a class="roster-card reveal" data-sector="Finance Tech" href="/prep+/companies/wellsfargo/" title="Wells Fargo — Previous Year Papers" aria-label="Wells Fargo">
-                <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/wellsfargo.png" alt="Wells Fargo" loading="lazy" decoding="async"></span>
-              </a>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="tcs">
+                <a class="roster-card" href="/prep+/companies/tcs/" title="TCS practice papers" aria-label="TCS practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/tcs.png" alt="TCS" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="tcs" aria-pressed="false" aria-label="Save TCS for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="infosys">
+                <a class="roster-card" href="/prep+/companies/infosys/" title="Infosys practice papers" aria-label="Infosys practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/infosys.png" alt="Infosys" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="infosys" aria-pressed="false" aria-label="Save Infosys for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="wipro">
+                <a class="roster-card" href="/prep+/companies/wipro/" title="Wipro practice papers" aria-label="Wipro practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/wipro.png" alt="Wipro" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="wipro" aria-pressed="false" aria-label="Save Wipro for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="ibm">
+                <a class="roster-card" href="/prep+/companies/ibm/" title="IBM practice papers" aria-label="IBM practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ibm.png" alt="IBM" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="ibm" aria-pressed="false" aria-label="Save IBM for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="hcltech">
+                <a class="roster-card" href="/prep+/companies/hcl/" title="HCLTech practice papers" aria-label="HCLTech practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/hcl.png" alt="HCLTech" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="hcl" aria-pressed="false" aria-label="Save HCLTech for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="tech mahindra">
+                <a class="roster-card" href="/prep+/companies/techmahindra/" title="Tech Mahindra practice papers" aria-label="Tech Mahindra practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/techmahindra.png" alt="Tech Mahindra" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="techmahindra" aria-pressed="false" aria-label="Save Tech Mahindra for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="ltimindtree">
+                <a class="roster-card" href="/prep+/companies/ltimindtree/" title="LTIMindtree practice papers" aria-label="LTIMindtree practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ltimindtree.png" alt="LTIMindtree" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="ltimindtree" aria-pressed="false" aria-label="Save LTIMindtree for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="mphasis">
+                <a class="roster-card" href="/prep+/companies/mphasis/" title="Mphasis practice papers" aria-label="Mphasis practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/mphasis.png" alt="Mphasis" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="mphasis" aria-pressed="false" aria-label="Save Mphasis for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="persistent systems">
+                <a class="roster-card" href="/prep+/companies/persistent/" title="Persistent Systems practice papers" aria-label="Persistent Systems practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/persistent.png" alt="Persistent Systems" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="persistent" aria-pressed="false" aria-label="Save Persistent Systems for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="coforge">
+                <a class="roster-card" href="/prep+/companies/coforge/" title="Coforge practice papers" aria-label="Coforge practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/coforge.png" alt="Coforge" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="coforge" aria-pressed="false" aria-label="Save Coforge for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="capgemini">
+                <a class="roster-card" href="/prep+/companies/capgemini/" title="Capgemini practice papers" aria-label="Capgemini practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/capgemini.png" alt="Capgemini" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="capgemini" aria-pressed="false" aria-label="Save Capgemini for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="cognizant">
+                <a class="roster-card" href="/prep+/companies/cognizant/" title="Cognizant practice papers" aria-label="Cognizant practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/cognizant.png" alt="Cognizant" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="cognizant" aria-pressed="false" aria-label="Save Cognizant for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="genpact">
+                <a class="roster-card" href="/prep+/companies/genpact/" title="Genpact practice papers" aria-label="Genpact practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/genpact.png" alt="Genpact" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="genpact" aria-pressed="false" aria-label="Save Genpact for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="virtusa">
+                <a class="roster-card" href="/prep+/companies/virtusa/" title="Virtusa practice papers" aria-label="Virtusa practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/virtusa.png" alt="Virtusa" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="virtusa" aria-pressed="false" aria-label="Save Virtusa for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="zensar">
+                <a class="roster-card" href="/prep+/companies/zensar/" title="Zensar practice papers" aria-label="Zensar practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zensar.png" alt="Zensar" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="zensar" aria-pressed="false" aria-label="Save Zensar for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="IT Services" data-name="birlasoft">
+                <a class="roster-card" href="/prep+/companies/birlasoft/" title="Birlasoft practice papers" aria-label="Birlasoft practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/birlasoft.png" alt="Birlasoft" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="birlasoft" aria-pressed="false" aria-label="Save Birlasoft for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="google">
+                <a class="roster-card" href="/prep+/companies/google/" title="Google practice papers" aria-label="Google practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/google.png" alt="Google" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="google" aria-pressed="false" aria-label="Save Google for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="microsoft">
+                <a class="roster-card" href="/prep+/companies/microsoft/" title="Microsoft practice papers" aria-label="Microsoft practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/microsoft.png" alt="Microsoft" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="microsoft" aria-pressed="false" aria-label="Save Microsoft for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="amazon">
+                <a class="roster-card" href="/prep+/companies/amazon/" title="Amazon practice papers" aria-label="Amazon practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/amazon.png" alt="Amazon" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="amazon" aria-pressed="false" aria-label="Save Amazon for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="meta">
+                <a class="roster-card" href="/prep+/companies/meta/" title="Meta practice papers" aria-label="Meta practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/meta.png" alt="Meta" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="meta" aria-pressed="false" aria-label="Save Meta for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="apple">
+                <a class="roster-card" href="/prep+/companies/apple/" title="Apple practice papers" aria-label="Apple practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/apple.png" alt="Apple" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="apple" aria-pressed="false" aria-label="Save Apple for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="adobe">
+                <a class="roster-card" href="/prep+/companies/adobe/" title="Adobe practice papers" aria-label="Adobe practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/adobe.png" alt="Adobe" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="adobe" aria-pressed="false" aria-label="Save Adobe for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="nvidia">
+                <a class="roster-card" href="/prep+/companies/nvidia/" title="Nvidia practice papers" aria-label="Nvidia practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/nvidia.png" alt="Nvidia" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="nvidia" aria-pressed="false" aria-label="Save Nvidia for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="intel">
+                <a class="roster-card" href="/prep+/companies/intel/" title="Intel practice papers" aria-label="Intel practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/intel.png" alt="Intel" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="intel" aria-pressed="false" aria-label="Save Intel for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="qualcomm">
+                <a class="roster-card" href="/prep+/companies/qualcomm/" title="Qualcomm practice papers" aria-label="Qualcomm practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/qualcomm.png" alt="Qualcomm" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="qualcomm" aria-pressed="false" aria-label="Save Qualcomm for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="salesforce">
+                <a class="roster-card" href="/prep+/companies/salesforce/" title="Salesforce practice papers" aria-label="Salesforce practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/salesforce.png" alt="Salesforce" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="salesforce" aria-pressed="false" aria-label="Save Salesforce for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="oracle">
+                <a class="roster-card" href="/prep+/companies/oracle/" title="Oracle practice papers" aria-label="Oracle practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/oracle.png" alt="Oracle" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="oracle" aria-pressed="false" aria-label="Save Oracle for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="sap">
+                <a class="roster-card" href="/prep+/companies/sap/" title="SAP practice papers" aria-label="SAP practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/sap.png" alt="SAP" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="sap" aria-pressed="false" aria-label="Save SAP for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="servicenow">
+                <a class="roster-card" href="/prep+/companies/servicenow/" title="ServiceNow practice papers" aria-label="ServiceNow practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/servicenow.png" alt="ServiceNow" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="servicenow" aria-pressed="false" aria-label="Save ServiceNow for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="atlassian">
+                <a class="roster-card" href="/prep+/companies/atlassian/" title="Atlassian practice papers" aria-label="Atlassian practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/atlassian.png" alt="Atlassian" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="atlassian" aria-pressed="false" aria-label="Save Atlassian for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="uber">
+                <a class="roster-card" href="/prep+/companies/uber/" title="Uber practice papers" aria-label="Uber practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/uber.png" alt="Uber" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="uber" aria-pressed="false" aria-label="Save Uber for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="stripe">
+                <a class="roster-card" href="/prep+/companies/stripe/" title="Stripe practice papers" aria-label="Stripe practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/stripe.png" alt="Stripe" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="stripe" aria-pressed="false" aria-label="Save Stripe for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="paypal">
+                <a class="roster-card" href="/prep+/companies/paypal/" title="PayPal practice papers" aria-label="PayPal practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/paypal.png" alt="PayPal" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="paypal" aria-pressed="false" aria-label="Save PayPal for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="cisco">
+                <a class="roster-card" href="/prep+/companies/cisco/" title="Cisco practice papers" aria-label="Cisco practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/cisco.png" alt="Cisco" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="cisco" aria-pressed="false" aria-label="Save Cisco for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="vmware">
+                <a class="roster-card" href="/prep+/companies/vmware/" title="VMware practice papers" aria-label="VMware practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/vmware.png" alt="VMware" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="vmware" aria-pressed="false" aria-label="Save VMware for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="dell">
+                <a class="roster-card" href="/prep+/companies/dell/" title="Dell practice papers" aria-label="Dell practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/dell.png" alt="Dell" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="dell" aria-pressed="false" aria-label="Save Dell for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="hp">
+                <a class="roster-card" href="/prep+/companies/hp/" title="HP practice papers" aria-label="HP practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/hp.png" alt="HP" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="hp" aria-pressed="false" aria-label="Save HP for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="samsung">
+                <a class="roster-card" href="/prep+/companies/samsung/" title="Samsung practice papers" aria-label="Samsung practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/samsung.png" alt="Samsung" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="samsung" aria-pressed="false" aria-label="Save Samsung for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="bosch">
+                <a class="roster-card" href="/prep+/companies/bosch/" title="Bosch practice papers" aria-label="Bosch practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/bosch.png" alt="Bosch" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="bosch" aria-pressed="false" aria-label="Save Bosch for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Product &amp; GCC" data-name="siemens">
+                <a class="roster-card" href="/prep+/companies/siemens/" title="Siemens practice papers" aria-label="Siemens practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/siemens.png" alt="Siemens" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="siemens" aria-pressed="false" aria-label="Save Siemens for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="zoho">
+                <a class="roster-card" href="/prep+/companies/zoho/" title="Zoho practice papers" aria-label="Zoho practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zoho.png" alt="Zoho" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="zoho" aria-pressed="false" aria-label="Save Zoho for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="freshworks">
+                <a class="roster-card" href="/prep+/companies/freshworks/" title="Freshworks practice papers" aria-label="Freshworks practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/freshworks.png" alt="Freshworks" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="freshworks" aria-pressed="false" aria-label="Save Freshworks for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="flipkart">
+                <a class="roster-card" href="/prep+/companies/flipkart/" title="Flipkart practice papers" aria-label="Flipkart practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/flipkart.png" alt="Flipkart" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="flipkart" aria-pressed="false" aria-label="Save Flipkart for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="swiggy">
+                <a class="roster-card" href="/prep+/companies/swiggy/" title="Swiggy practice papers" aria-label="Swiggy practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/swiggy.png" alt="Swiggy" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="swiggy" aria-pressed="false" aria-label="Save Swiggy for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="zomato">
+                <a class="roster-card" href="/prep+/companies/zomato/" title="Zomato practice papers" aria-label="Zomato practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zomato.png" alt="Zomato" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="zomato" aria-pressed="false" aria-label="Save Zomato for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="razorpay">
+                <a class="roster-card" href="/prep+/companies/razorpay/" title="Razorpay practice papers" aria-label="Razorpay practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/razorpay.png" alt="Razorpay" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="razorpay" aria-pressed="false" aria-label="Save Razorpay for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="phonepe">
+                <a class="roster-card" href="/prep+/companies/phonepe/" title="PhonePe practice papers" aria-label="PhonePe practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/phonepe.png" alt="PhonePe" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="phonepe" aria-pressed="false" aria-label="Save PhonePe for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="paytm">
+                <a class="roster-card" href="/prep+/companies/paytm/" title="Paytm practice papers" aria-label="Paytm practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/paytm.png" alt="Paytm" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="paytm" aria-pressed="false" aria-label="Save Paytm for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="meesho">
+                <a class="roster-card" href="/prep+/companies/meesho/" title="Meesho practice papers" aria-label="Meesho practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/meesho.png" alt="Meesho" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="meesho" aria-pressed="false" aria-label="Save Meesho for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="cred">
+                <a class="roster-card" href="/prep+/companies/cred/" title="CRED practice papers" aria-label="CRED practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/cred.png" alt="CRED" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="cred" aria-pressed="false" aria-label="Save CRED for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="dream11">
+                <a class="roster-card" href="/prep+/companies/dream11/" title="Dream11 practice papers" aria-label="Dream11 practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/dream11.png" alt="Dream11" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="dream11" aria-pressed="false" aria-label="Save Dream11 for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="zerodha">
+                <a class="roster-card" href="/prep+/companies/zerodha/" title="Zerodha practice papers" aria-label="Zerodha practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/zerodha.png" alt="Zerodha" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="zerodha" aria-pressed="false" aria-label="Save Zerodha for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="groww">
+                <a class="roster-card" href="/prep+/companies/groww/" title="Groww practice papers" aria-label="Groww practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/groww.png" alt="Groww" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="groww" aria-pressed="false" aria-label="Save Groww for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="ola">
+                <a class="roster-card" href="/prep+/companies/ola/" title="Ola practice papers" aria-label="Ola practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ola.png" alt="Ola" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="ola" aria-pressed="false" aria-label="Save Ola for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="nykaa">
+                <a class="roster-card" href="/prep+/companies/nykaa/" title="Nykaa practice papers" aria-label="Nykaa practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/nykaa.png" alt="Nykaa" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="nykaa" aria-pressed="false" aria-label="Save Nykaa for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="myntra">
+                <a class="roster-card" href="/prep+/companies/myntra/" title="Myntra practice papers" aria-label="Myntra practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/myntra.png" alt="Myntra" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="myntra" aria-pressed="false" aria-label="Save Myntra for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="inmobi">
+                <a class="roster-card" href="/prep+/companies/inmobi/" title="InMobi practice papers" aria-label="InMobi practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/inmobi.png" alt="InMobi" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="inmobi" aria-pressed="false" aria-label="Save InMobi for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="postman">
+                <a class="roster-card" href="/prep+/companies/postman/" title="Postman practice papers" aria-label="Postman practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/postman.png" alt="Postman" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="postman" aria-pressed="false" aria-label="Save Postman for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="browserstack">
+                <a class="roster-card" href="/prep+/companies/browserstack/" title="BrowserStack practice papers" aria-label="BrowserStack practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/browserstack.png" alt="BrowserStack" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="browserstack" aria-pressed="false" aria-label="Save BrowserStack for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Indian Product" data-name="chargebee">
+                <a class="roster-card" href="/prep+/companies/chargebee/" title="Chargebee practice papers" aria-label="Chargebee practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/chargebee.png" alt="Chargebee" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="chargebee" aria-pressed="false" aria-label="Save Chargebee for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Consulting" data-name="deloitte">
+                <a class="roster-card" href="/prep+/companies/deloitte/" title="Deloitte practice papers" aria-label="Deloitte practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/deloitte.png" alt="Deloitte" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="deloitte" aria-pressed="false" aria-label="Save Deloitte for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Consulting" data-name="ey">
+                <a class="roster-card" href="/prep+/companies/ey/" title="EY practice papers" aria-label="EY practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/ey.png" alt="EY" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="ey" aria-pressed="false" aria-label="Save EY for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Consulting" data-name="pwc">
+                <a class="roster-card" href="/prep+/companies/pwc/" title="PwC practice papers" aria-label="PwC practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/pwc.png" alt="PwC" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="pwc" aria-pressed="false" aria-label="Save PwC for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Consulting" data-name="kpmg">
+                <a class="roster-card" href="/prep+/companies/kpmg/" title="KPMG practice papers" aria-label="KPMG practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/kpmg.png" alt="KPMG" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="kpmg" aria-pressed="false" aria-label="Save KPMG for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Consulting" data-name="accenture">
+                <a class="roster-card" href="/prep+/companies/accenture/" title="Accenture practice papers" aria-label="Accenture practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/accenture.png" alt="Accenture" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="accenture" aria-pressed="false" aria-label="Save Accenture for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Finance Tech" data-name="goldman sachs">
+                <a class="roster-card" href="/prep+/companies/goldmansachs/" title="Goldman Sachs practice papers" aria-label="Goldman Sachs practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/goldmansachs.png" alt="Goldman Sachs" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="goldmansachs" aria-pressed="false" aria-label="Save Goldman Sachs for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Finance Tech" data-name="jpmorgan chase">
+                <a class="roster-card" href="/prep+/companies/jpmorgan/" title="JPMorgan Chase practice papers" aria-label="JPMorgan Chase practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/jpmorgan.png" alt="JPMorgan Chase" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="jpmorgan" aria-pressed="false" aria-label="Save JPMorgan Chase for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Finance Tech" data-name="morgan stanley">
+                <a class="roster-card" href="/prep+/companies/morganstanley/" title="Morgan Stanley practice papers" aria-label="Morgan Stanley practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/morganstanley.png" alt="Morgan Stanley" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="morganstanley" aria-pressed="false" aria-label="Save Morgan Stanley for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Finance Tech" data-name="barclays">
+                <a class="roster-card" href="/prep+/companies/barclays/" title="Barclays practice papers" aria-label="Barclays practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/barclays.png" alt="Barclays" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="barclays" aria-pressed="false" aria-label="Save Barclays for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Finance Tech" data-name="deutsche bank">
+                <a class="roster-card" href="/prep+/companies/deutschebank/" title="Deutsche Bank practice papers" aria-label="Deutsche Bank practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/deutschebank.png" alt="Deutsche Bank" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="deutschebank" aria-pressed="false" aria-label="Save Deutsche Bank for comparison">Save</button>
+              </div>
+              <div class="roster-item reveal" data-sector="Finance Tech" data-name="wells fargo">
+                <a class="roster-card" href="/prep+/companies/wellsfargo/" title="Wells Fargo practice papers" aria-label="Wells Fargo practice papers">
+                  <span class="rc-mark rc-mark--logo"><img src="/assets/img/company/clean/wellsfargo.png" alt="Wells Fargo" loading="lazy" decoding="async"></span>
+                </a>
+                <button class="rc-save" type="button" data-save="wellsfargo" aria-pressed="false" aria-label="Save Wells Fargo for comparison">Save</button>
+              </div>
               </div>
               <p class="section-sub" id="roster-count" style="margin-top:20px"></p>
-
-            </div>
-          </section>
-          <section class="section band">
-            <div class="container">
-              <h2 class="section-title reveal" style="margin-bottom:10px">Official past papers</h2>
-              <p class="section-sub reveal">Private employers do not publish their hiring tests, but government recruitment bodies publish their own past papers publicly. If you are also preparing for a public-sector exam, start from the source.</p>
-              <div class="ref-list">
-                <div class="ref-item reveal"><div class="rb">Staff Selection Commission (SSC)</div><div class="rw">CGL, CHSL, MTS, GD Constable, CPO, JE, Stenographer — shift-wise papers</div><div class="rn">Official Government of India source. No registration. <a href="https://ssc.gov.in/for-candidates/previous-year-question-paper" target="_blank" rel="noopener nofollow">Open official source &rarr;</a></div></div>
-                <div class="ref-item reveal"><div class="rb">Union Public Service Commission (UPSC)</div><div class="rw">Civil Services Prelims (GS I / CSAT), Mains, NDA, CDS</div><div class="rn">Official UPSC source. No registration. <a href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener nofollow">Open official source &rarr;</a></div></div>
-                <div class="ref-item reveal"><div class="rb">Institute of Banking Personnel Selection (IBPS)</div><div class="rw">PO, Clerk, Specialist Officer, RRB — prelims and mains</div><div class="rn">Official IBPS source. Past papers are posted under each recruitment cycle. <a href="https://www.ibps.in/" target="_blank" rel="noopener nofollow">Open official source &rarr;</a></div></div>
-                <div class="ref-item reveal"><div class="rb">Railway Recruitment Board (RRB)</div><div class="rw">NTPC, Group D, ALP, JE — CBT papers by zone</div><div class="rn">Official Indian Railways source. Zone-wise archives. <a href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener nofollow">Open official source &rarr;</a></div></div>
+              <div class="compare-panel" id="compare-panel" hidden>
+                <div class="compare-head">
+                  <h3>Saved companies</h3>
+                  <button class="clear-saved" type="button" id="clear-saved">Clear saved companies</button>
+                </div>
+                <div class="compare-scroll">
+                  <table class="compare-table">
+                    <thead><tr><th>Company</th><th>Sector</th><th>TCC practice rounds</th><th>Editions</th><th>Official facts</th></tr></thead>
+                    <tbody id="compare-rows"></tbody>
+                  </table>
+                </div>
+                <div class="source-note">Saved and compared locally on this device. No account, email or phone number is required.</div>
               </div>
             </div>
           </section>
-      <section class="section">
-        <div class="container">
-          <div class="cta-band reveal">
-            <h2>Practise here. Get placed there.</h2>
-            <p>Prep+ is unlimited practice. When you are ready to turn it into an offer, TCC Placement Partner handles portfolio, resume and interviews.</p>
-            <div class="cta-row">
-              <a class="btn" href="/placement/">See the placement program</a>
-              <a class="btn btn-ghost" href="/bootcamps/">Explore CERT+ certifications</a>
+          <section class="section">
+            <div class="container">
+              <h2 class="section-title reveal" style="margin-bottom:10px">Public-sector past papers</h2>
+              <p class="section-sub reveal">These are separate government recruitment papers with published sources. They are not company tests and are not part of the TCC practice editions above.</p>
+              <div class="ref-list">
+                <div class="ref-item reveal"><div class="rb">Staff Selection Commission (SSC)</div><div class="rw">CGL, CHSL, MTS, GD Constable, CPO, JE, Stenographer — shift-wise papers</div><div class="rn">Official Government of India source. No registration. <a href="https://ssc.gov.in/for-candidates/previous-year-question-paper" target="_blank" rel="noopener nofollow">Open the Staff Selection Commission (SSC) source &rarr;</a></div></div>
+                <div class="ref-item reveal"><div class="rb">Union Public Service Commission (UPSC)</div><div class="rw">Civil Services Prelims (GS I / CSAT), Mains, NDA, CDS</div><div class="rn">Official UPSC source. No registration. <a href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener nofollow">Open the Union Public Service Commission (UPSC) source &rarr;</a></div></div>
+                <div class="ref-item reveal"><div class="rb">Institute of Banking Personnel Selection (IBPS)</div><div class="rw">PO, Clerk, Specialist Officer, RRB — prelims and mains</div><div class="rn">Official IBPS source. Past papers are posted under each recruitment cycle. <a href="https://www.ibps.in/" target="_blank" rel="noopener nofollow">Open the Institute of Banking Personnel Selection (IBPS) source &rarr;</a></div></div>
+                <div class="ref-item reveal"><div class="rb">Railway Recruitment Board (RRB)</div><div class="rw">NTPC, Group D, ALP, JE — CBT papers by zone</div><div class="rn">Official Indian Railways source. Zone-wise archives. <a href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener nofollow">Open the Railway Recruitment Board (RRB) source &rarr;</a></div></div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
         </div>
           <footer class="footer">
             <div class="footer-brand">
@@ -1535,24 +1824,79 @@
     </script>
     <script>
       (function () {
-        var grid = document.getElementById('roster');
-        var count = document.getElementById('roster-count');
-        var cards = Array.prototype.slice.call(grid.querySelectorAll('.roster-card'));
+        var SAVE_KEY = 'tcc_companies_saved_v1';
+        var DATA = [{"id":"tcs","name":"TCS","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"infosys","name":"Infosys","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"wipro","name":"Wipro","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"ibm","name":"IBM","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"hcl","name":"HCLTech","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"techmahindra","name":"Tech Mahindra","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"ltimindtree","name":"LTIMindtree","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"mphasis","name":"Mphasis","sector":"IT Services","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"persistent","name":"Persistent Systems","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"coforge","name":"Coforge","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"capgemini","name":"Capgemini","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"cognizant","name":"Cognizant","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"genpact","name":"Genpact","sector":"IT Services","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"virtusa","name":"Virtusa","sector":"IT Services","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"zensar","name":"Zensar","sector":"IT Services","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"birlasoft","name":"Birlasoft","sector":"IT Services","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"google","name":"Google","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"microsoft","name":"Microsoft","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"amazon","name":"Amazon","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"meta","name":"Meta","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"apple","name":"Apple","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"adobe","name":"Adobe","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"nvidia","name":"Nvidia","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"intel","name":"Intel","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"qualcomm","name":"Qualcomm","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"salesforce","name":"Salesforce","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"oracle","name":"Oracle","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"sap","name":"SAP","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"servicenow","name":"ServiceNow","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"atlassian","name":"Atlassian","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"uber","name":"Uber","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"stripe","name":"Stripe","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"paypal","name":"PayPal","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"cisco","name":"Cisco","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"vmware","name":"VMware","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"dell","name":"Dell","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"hp","name":"HP","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"samsung","name":"Samsung","sector":"Product & GCC","rounds":"Technical Round → Coding Round","editions":3},{"id":"bosch","name":"Bosch","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"siemens","name":"Siemens","sector":"Product & GCC","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"zoho","name":"Zoho","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"freshworks","name":"Freshworks","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"flipkart","name":"Flipkart","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"swiggy","name":"Swiggy","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"zomato","name":"Zomato","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"razorpay","name":"Razorpay","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"phonepe","name":"PhonePe","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"paytm","name":"Paytm","sector":"Indian Product","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"meesho","name":"Meesho","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"cred","name":"CRED","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"dream11","name":"Dream11","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"zerodha","name":"Zerodha","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"groww","name":"Groww","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"ola","name":"Ola","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"nykaa","name":"Nykaa","sector":"Indian Product","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"myntra","name":"Myntra","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"inmobi","name":"InMobi","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"postman","name":"Postman","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"browserstack","name":"BrowserStack","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"chargebee","name":"Chargebee","sector":"Indian Product","rounds":"Technical Round → Coding Round","editions":3},{"id":"deloitte","name":"Deloitte","sector":"Consulting","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"ey","name":"EY","sector":"Consulting","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"pwc","name":"PwC","sector":"Consulting","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"kpmg","name":"KPMG","sector":"Consulting","rounds":"Aptitude Round → Technical Round","editions":3},{"id":"accenture","name":"Accenture","sector":"Consulting","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"goldmansachs","name":"Goldman Sachs","sector":"Finance Tech","rounds":"Technical Round → Coding Round","editions":3},{"id":"jpmorgan","name":"JPMorgan Chase","sector":"Finance Tech","rounds":"Technical Round → Coding Round","editions":3},{"id":"morganstanley","name":"Morgan Stanley","sector":"Finance Tech","rounds":"Technical Round → Coding Round","editions":3},{"id":"barclays","name":"Barclays","sector":"Finance Tech","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"deutschebank","name":"Deutsche Bank","sector":"Finance Tech","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3},{"id":"wellsfargo","name":"Wells Fargo","sector":"Finance Tech","rounds":"Aptitude Round → Technical Round → Coding Round","editions":3}];
+        var byId = {};
+        DATA.forEach(function (c) { byId[c.id] = c; });
+        var items = Array.prototype.slice.call(document.querySelectorAll('#roster .roster-item'));
+        var saveButtons = Array.prototype.slice.call(document.querySelectorAll('.rc-save'));
         var buttons = Array.prototype.slice.call(document.querySelectorAll('.sect-filter button'));
-        function apply(f) {
-          var n = 0;
-          cards.forEach(function (c) {
-            var show = f === 'all' || c.getAttribute('data-sector') === f;
-            c.style.display = show ? '' : 'none';
-            if (show) n++;
+        var search = document.getElementById('company-search');
+        var count = document.getElementById('roster-count');
+        var panel = document.getElementById('compare-panel');
+        var rows = document.getElementById('compare-rows');
+        var params = new URLSearchParams(location.search);
+        var filter = params.get('sector') || 'all';
+        var query = params.get('q') || '';
+        if (!buttons.some(function (b) { return b.getAttribute('data-filter') === filter; })) filter = 'all';
+        search.value = query;
+
+        function syncUrl() {
+          var next = new URLSearchParams();
+          if (filter !== 'all') next.set('sector', filter);
+          if (query.trim()) next.set('q', query.trim());
+          var qs = next.toString();
+          history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+        }
+        function apply() {
+          var needle = query.trim().toLowerCase();
+          var shown = 0;
+          items.forEach(function (item) {
+            var sectorOk = filter === 'all' || item.getAttribute('data-sector') === filter;
+            var nameOk = !needle || item.getAttribute('data-name').indexOf(needle) !== -1;
+            item.hidden = !(sectorOk && nameOk);
+            if (sectorOk && nameOk) shown++;
           });
-          count.textContent = 'Showing ' + n + ' of ' + cards.length + ' companies.';
-          buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === f)); });
+          count.textContent = 'Showing ' + shown + ' of ' + items.length + ' companies.';
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === filter)); });
+        }
+        function saved() {
+          try {
+            var value = JSON.parse(localStorage.getItem(SAVE_KEY) || '[]');
+            return Array.isArray(value) ? value.filter(function (id) { return !!byId[id]; }).slice(0, 3) : [];
+          } catch (e) { return []; }
+        }
+        function persist(ids) {
+          try { localStorage.setItem(SAVE_KEY, JSON.stringify(ids)); } catch (e) {}
+          renderSaved();
+        }
+        function renderSaved() {
+          var ids = saved();
+          saveButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(ids.indexOf(b.getAttribute('data-save')) !== -1)); });
+          panel.hidden = ids.length === 0;
+          rows.innerHTML = ids.map(function (id) {
+            var c = byId[id];
+            return '<tr><td>' + c.name + '</td><td>' + c.sector + '</td><td>' + c.rounds + '</td><td>' + c.editions + '</td><td><span class="status-pill">not published</span></td></tr>';
+          }).join('');
         }
         buttons.forEach(function (b) {
-          b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
+          b.addEventListener('click', function () { filter = b.getAttribute('data-filter'); syncUrl(); apply(); });
         });
-        apply('all');
+        search.addEventListener('input', function () { query = search.value; syncUrl(); apply(); });
+        saveButtons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var id = b.getAttribute('data-save');
+            var ids = saved();
+            var at = ids.indexOf(id);
+            if (at !== -1) ids.splice(at, 1);
+            else if (ids.length >= 3) ids.shift();
+            ids.push(id);
+            persist(ids);
+          });
+        });
+        document.getElementById('clear-saved').addEventListener('click', function () { persist([]); });
+        apply();
+        renderSaved();
       })();
     </script>
       <!-- TCC theme: toggle, persistence and cross-tab sync -->

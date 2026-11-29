@@ -38,7 +38,7 @@ const keyPages = [
   '/verify/index.html',
   '/bootcamps/index.html',
   '/domains/cse/index.html',
-  '/prep+/companies/tcs/2027/index.html',
+  '/prep+/companies/tcs/2026/index.html',
 ];
 
 for (const rel of keyPages) {

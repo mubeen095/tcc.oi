@@ -230,7 +230,7 @@
 | 5 | Partner scope lines (beyond OpenAI/Lovable/Claude) | Not supplied | Provide verified partnership descriptions or keep at 3 partners only |
 | 6 | Gilroy WOFF2 self-hosting licence | Confirmed 7 TTF files; conversion unconfirmed | Verify licensing allows WOFF2 subsetting for web use |
 | 7 | "10,000 offer letters per year" goal interpretation | Present in `llms.json`, `ai.txt`, `faq.jsonl` | Ensure disclaimer "published goal, not a guarantee" remains visible |
-| 8 | Scaled-content strategy for `/prep+/companies/` (323 pages) | 323 generated pages | Decide: noindex thin pages, rewrite all, or leave as-is |
+| 8 | ~~Scaled-content strategy for `/prep+/companies/` (323 pages)~~ | **Resolved:** 285 pages from `data/companies-v3.js` | Rebuilt with company-specific practice content and a `not published` fact boundary; no owner decision pending |
 | 9 | Trailing-slash convention (slash vs no-slash) | Sitewide | Choose and enforce; update sitemap and canonicals consistently |
 | 10 | Additional partnership descriptions | Only 3 partners confirmed | Provide verified info or keep partner section to 3 logos only |
 

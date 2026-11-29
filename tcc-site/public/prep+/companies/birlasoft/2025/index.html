@@ -19,20 +19,22 @@
         meta.setAttribute('content', '#000000');
       })();
     </script>
-    <title>Birlasoft 2025 Practice Paper — 2 Rounds | TCC Prep+</title>
-    <meta name="description" content="Sit the Birlasoft 2025 pattern: Aptitude Round → Technical Round. Aptitude and technical rounds scored instantly, a live coding round you run in the browser." />
+    <title>Birlasoft 2025 Practice Edition | TCC Prep+</title>
+    <meta name="description" content="Original TCC practice edition for Birlasoft, 2025: Aptitude Round → Technical Round. Scored in your browser with a per-topic readiness report." />
     
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://thecodingcompany.io/prep+/companies/birlasoft/2025/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Birlasoft 2025 Practice Paper — 2 Rounds | TCC Prep+" />
-    <meta property="og:description" content="Sit the Birlasoft 2025 pattern: Aptitude Round → Technical Round. Aptitude and technical rounds scored instantly, a live coding round you run in the browser, then a readiness report with the topics to improve. From TCC Prep+." />
+    <meta property="og:title" content="Birlasoft 2025 Practice Edition | TCC Prep+" />
+    <meta property="og:description" content="Original TCC practice edition for Birlasoft, 2025: Aptitude Round → Technical Round. Scored in your browser with a per-topic readiness report." />
     <meta property="og:url" content="https://thecodingcompany.io/prep+/companies/birlasoft/2025/" />
     <meta property="og:site_name" content="The Coding Company (TCC)" />
-    <meta property="og:image" content="/vs-ig-posts-youtube-thumbnail.png" />
+    <meta property="og:image" content="https://thecodingcompany.io/assets/img/og/companies/birlasoft.svg" />
+    <meta property="article:modified_time" content="2026-11-29" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Birlasoft 2025 Practice Paper — 2 Rounds | TCC Prep+" />
-    <meta name="twitter:description" content="Sit the Birlasoft 2025 pattern: Aptitude Round → Technical Round. Aptitude and technical rounds scored instantly, a live coding round you run in the browser, then a readiness report with the topics to improve. From TCC Prep+." />
+    <meta name="twitter:title" content="Birlasoft 2025 Practice Edition | TCC Prep+" />
+    <meta name="twitter:description" content="Original TCC practice edition for Birlasoft, 2025: Aptitude Round → Technical Round. Scored in your browser with a per-topic readiness report." />
+    <meta name="twitter:image" content="https://thecodingcompany.io/assets/img/og/companies/birlasoft.svg" />
     <link rel="icon" type="image/x-icon" href="../../../../favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="../../../../assets/img/tcc-favicon-96.png" />
@@ -48,8 +50,9 @@
       "@type": "WebPage",
       "@id": "/prep+/companies/birlasoft/2025/",
       "url": "https://thecodingcompany.io/prep+/companies/birlasoft/2025/",
-      "name": "Birlasoft 2025 Practice Paper — 2 Rounds | TCC Prep+",
-      "description": "Sit the Birlasoft 2025 pattern: Aptitude Round → Technical Round. Aptitude and technical rounds scored instantly, a live coding round you run in the browser, then a readiness report with the topics to improve. From TCC Prep+.",
+      "name": "Birlasoft 2025 Practice Edition | TCC Prep+",
+      "description": "Original TCC practice edition for Birlasoft, 2025: Aptitude Round → Technical Round. Scored in your browser with a per-topic readiness report.",
+      "dateModified": "2026-11-29",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://thecodingcompany.io/#website"
@@ -102,7 +105,6 @@
       "educationalLevel": "Professional",
       "numberOfQuestions": 28,
       "timeRequired": "PT32M",
-      "isAccessibleForFree": true,
       "provider": {
         "@type": "Organization",
         "name": "The Coding Company",
@@ -213,6 +215,22 @@
       .hero-goal .l { font-size: 14px; color: rgba(255,255,255,0.55); }
       .hero-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 34px; }
       @media (min-width: 640px) { .hero-ctas { flex-direction: row; } }
+
+      /* ── CAPTURE FORM ── */
+      .capture-section { padding: clamp(24px, 8vw, 44px) 0; }
+      .capture-card { max-width: 760px; margin: 0 auto; padding: clamp(24px, 4.5vw, 40px); }
+      .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 8px; }
+      @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+      .form-grid .field { display: block; min-width: 0; }
+      .form-grid .field span { display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-bottom: 8px; }
+      .form-grid .field input { width: 100%; min-height: 50px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+      .form-grid .field input::placeholder { color: rgba(255,255,255,0.28); }
+      .form-grid .field input:focus { border-color: rgba(0,100,255,0.7); box-shadow: 0 0 0 3px rgba(0,87,222,0.18); }
+      .form-grid .field input[aria-invalid="true"] { border-color: rgba(255,95,95,0.75); }
+      .form-grid .field--wide { grid-column: 1 / -1; }
+      .form-actions { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 4px; }
+      @media (min-width: 640px) { .form-actions { flex-direction: row; align-items: center; } }
+      .status { font-size: 13.5px; color: rgba(255,255,255,0.58); min-height: 20px; line-height: 1.5; }
 
       /* ── STATS ── */
       .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -634,53 +652,13 @@
          through it. Light mode needs a matching solid tint. */
       html[data-theme="light"] .cpu-bar.cpu-bar { background: #f3f3f1; }
       /* .btn sets display:inline-flex, which beats the UA [hidden] rule. */
-      .btn[hidden], .pt-submit[hidden] { display: none !important; }
+      .btn[hidden] { display: none !important; }
       .cpu-clock { font-family: 'DM Mono', monospace; font-size: 22px; color: #fff; }
       .cpu-prog { font-size: 13.5px; color: rgba(255,255,255,0.62); }
-      /* Land below the sticky bar when the gate or the result is scrolled to. */
-      #exam-gate, .result-hero, #cpu { scroll-margin-top: 92px; }
+      /* Land below the sticky bar when the result or paper is scrolled to. */
+      .result-hero, #cpu { scroll-margin-top: 92px; }
 
-
-      /* ── Post-test lead capture ── */
-      .pt-lead { margin-top: 28px; padding: clamp(22px, 3vw, 32px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); }
-      .pt-lead-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-      .pt-lead-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
-      .pt-lead-title { font-size: clamp(18px, 2vw, 24px); font-weight: 800; letter-spacing: -0.03em; }
-      .pt-lead-sub { color: rgba(255,255,255,0.62); font-size: 13.5px; line-height: 1.6; max-width: 58ch; }
-      .pt-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      .pt-full { grid-column: 1 / -1; }
-      .pt-field { display: flex; flex-direction: column; gap: 6px; }
-      .pt-label { font-size: 11.5px; color: rgba(255,255,255,0.64); }
-      .pt-input, .pt-select { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #fff; font-size: 14px; padding: 11px 12px; }
-      .pt-input:focus, .pt-select:focus { outline: none; border-color: rgba(120,170,255,0.9); box-shadow: 0 0 0 3px rgba(0,100,255,0.14); }
-      .pt-input[aria-invalid="true"], .pt-select[aria-invalid="true"] { border-color: #f87171; }
-      .pt-phone { display: flex; align-items: stretch; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.04); }
-      .pt-phone:focus-within { border-color: rgba(120,170,255,0.9); box-shadow: 0 0 0 3px rgba(0,100,255,0.14); }
-      .pt-phone[data-invalid="true"] { border-color: #f87171; }
-      .pt-prefix { display: flex; align-items: center; padding: 0 10px 0 12px; color: rgba(255,255,255,0.56); border-right: 1px solid rgba(255,255,255,0.1); }
-      .pt-phone .pt-input { border: 0; border-radius: 0; background: transparent; box-shadow: none; padding-left: 10px; }
-      .pt-err { display: none; margin: 0; font-size: 11.5px; color: #fca5a5; }
-      .pt-err.on { display: block; }
-      .pt-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .pt-level { position: relative; }
-      .pt-level input { position: absolute; inset: 0; opacity: 0; }
-      .pt-level span { display: flex; flex-direction: column; gap: 2px; padding: 10px 11px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.03); font-size: 12.5px; color: rgba(255,255,255,0.76); }
-      .pt-level small { font-family: 'DM Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.5); }
-      .pt-level input:checked + span { border-color: rgba(120,170,255,0.9); background: rgba(0,100,255,0.16); color: #fff; }
-      .pt-submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: 0; border-radius: 999px; padding: 13px 18px; background: #fff; color: #000; font-weight: 600; cursor: pointer; }
-      .pt-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-      .pt-foot { margin: 10px 0 0; text-align: center; font-size: 11.5px; color: rgba(255,255,255,0.5); }
-      .pt-link { background: none; border: 0; color: #fff; text-decoration: underline; cursor: pointer; }
-      .pt-plan { display: grid; gap: 10px; }
-      .pt-plan-item { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.025); }
-      .pt-plan-item .n { color: #9dc0ff; font-family: 'DM Mono', monospace; font-size: 10px; padding-top: 2px; }
-      .pt-plan-item h4 { margin: 0 0 4px; font-size: 14px; }
-      .pt-plan-item p { margin: 0; color: rgba(255,255,255,0.62); font-size: 12.5px; line-height: 1.6; }
-      .pt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-      .pt-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); color: #fff; text-decoration: none; }
-      @media (max-width: 720px) { .pt-form { grid-template-columns: 1fr; } .pt-levels { grid-template-columns: 1fr; } }
-
-      /* ── signup gate + resume ── */
+      /* ── local resume and score status ── */
       .cpu-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(127,180,255,0.34); background: rgba(60,120,255,0.10); color: rgba(255,255,255,0.84); font-size: 13.5px; line-height: 1.55; }
       .cpu-resume[hidden] { display: none; }
       .cpu-resume button { flex-shrink: 0; background: none; border: 1px solid rgba(255,255,255,0.22); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; cursor: pointer; }
@@ -697,17 +675,12 @@
       html[data-theme="light"] .cpu-band-text { color: rgba(10,10,10,0.72); }
       html[data-theme="light"] .cpu-disclaimer { color: rgba(10,10,10,0.58); }
       html[data-theme="light"] .cpu-code-label { color: rgba(10,10,10,0.68); }
-      html[data-theme="light"] .eg-lock { color: #0057de; }
       html[data-theme="light"] .cpu-save.ok { color: #0f7a44; }
       html[data-theme="light"] .cpu-save.bad { color: #b42318; }
       html[data-theme="light"] .band-strong { background: rgba(15,122,68,0.10); border-color: rgba(15,122,68,0.45); color: #0f7a44; }
       html[data-theme="light"] .band-competitive { background: rgba(0,87,222,0.10); border-color: rgba(0,87,222,0.45); color: #0044b0; }
       html[data-theme="light"] .band-borderline { background: rgba(150,90,0,0.10); border-color: rgba(150,90,0,0.45); color: #8a5300; }
       html[data-theme="light"] .band-work { background: rgba(180,35,24,0.10); border-color: rgba(180,35,24,0.45); color: #b42318; }
-      /* A white pill disappears on the light canvas; use the site's primary. */
-      html[data-theme="light"] .pt-submit { background: #0057de; color: #fff; }
-      html[data-theme="light"] .pt-submit:hover { background: #0a63ea; }
-      .eg-lock { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #9dc0ff; }
 
       .result-hero { margin-top: 26px; padding: 34px 30px; border-radius: 20px; }
       .result-score { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(46px, 8vw, 74px); line-height: 1; color: #fff; }
@@ -725,7 +698,7 @@
       @media (max-width: 767px) {
         .round-chip, .improve-item { padding: 16px; }
         .cpu-bar { position: static; }
-        #exam-gate, .result-hero, #cpu { scroll-margin-top: 76px; }
+        .result-hero, #cpu { scroll-margin-top: 76px; }
         .code-editor { min-height: 240px; font-size: 13px; }
         .code-bar .btn { width: 100%; }
       }
@@ -733,6 +706,70 @@
         :root { --logo-tile: 86px; }
         .roster-grid { gap: 12px; }
       }
+
+      /* ── company discovery, local save and compare ── */
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      .company-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+      .company-search { flex: 1 1 260px; min-width: 220px; min-height: 44px; padding: 11px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #fff; font: 13px 'DM Mono', monospace; }
+      .company-search::placeholder { color: rgba(255,255,255,0.46); }
+      .company-search:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      html[data-theme="light"] .company-search { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
+      html[data-theme="light"] .company-search::placeholder { color: rgba(10,10,10,0.5); }
+
+      .roster-item { display: flex; flex-direction: column; align-items: center; gap: 8px; width: var(--logo-tile); }
+      .rc-save { min-height: 32px; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.7); font: 10px 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+      .rc-save:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+      .rc-save[aria-pressed="true"] { color: #05070c; background: #fff; border-color: #fff; }
+      .rc-save:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      html[data-theme="light"] .rc-save { color: rgba(10,10,10,0.7); border-color: rgba(10,10,10,0.2); background: #fff; }
+      html[data-theme="light"] .rc-save[aria-pressed="true"] { color: #fff; background: #0057de; border-color: #0057de; }
+
+      .starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
+      .starter-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); text-decoration: none; color: inherit; transition: transform 0.28s cubic-bezier(0.2,0.9,0.3,1), border-color 0.28s ease; }
+      .starter-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.34); }
+      .starter-card:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      .starter-card .sc-sector { font: 10px 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .starter-card .sc-name { font-size: 17px; font-weight: 700; color: #fff; }
+      html[data-theme="light"] .starter-card .sc-name { color: #0a0a0a; }
+
+      .compare-panel { margin-top: 26px; padding: 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; background: rgba(255,255,255,0.025); }
+      .compare-panel[hidden] { display: none; }
+      .compare-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .compare-head h3 { margin: 0; font-size: 19px; }
+      .clear-saved { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: none; color: #fff; cursor: pointer; }
+      .clear-saved:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
+      html[data-theme="light"] .clear-saved { color: #0a0a0a; border-color: rgba(10,10,10,0.24); }
+      .compare-scroll { overflow-x: auto; margin-top: 16px; }
+      .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13.5px; }
+      .compare-table th, .compare-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); vertical-align: top; }
+      .compare-table th { font: 10.5px 'DM Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.52); }
+      html[data-theme="light"] .compare-table th { color: rgba(10,10,10,0.56); }
+      html[data-theme="light"] .compare-table th, html[data-theme="light"] .compare-table td { border-color: rgba(10,10,10,0.12); }
+
+      .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 22px; }
+      .fact-card { padding: 18px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); }
+      .fact-card .fk { font: 10.5px 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .fact-card .fv { margin-top: 8px; font-size: 16px; font-weight: 700; color: #fff; }
+      .fact-card .fn { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.58); }
+      html[data-theme="light"] .fact-card .fv { color: #0a0a0a; }
+      html[data-theme="light"] .fact-card .fn { color: rgba(10,10,10,0.64); }
+      .status-pill { display: inline-flex; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); font: 10px 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.66); }
+      html[data-theme="light"] .status-pill { color: rgba(10,10,10,0.66); border-color: rgba(10,10,10,0.2); }
+      .source-note { margin-top: 16px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.52); }
+      html[data-theme="light"] .source-note { color: rgba(10,10,10,0.58); }
+
+      .eligibility-check { margin-top: 24px; padding: 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; background: rgba(255,255,255,0.025); }
+      .eligibility-check h3 { margin: 0 0 6px; font-size: 19px; }
+      .eligibility-check p { margin: 0; color: rgba(255,255,255,0.62); font-size: 13.5px; line-height: 1.6; }
+      .eligibility-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
+      .eligibility-form label { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: rgba(255,255,255,0.64); }
+      .eligibility-form input, .eligibility-form select { min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #fff; }
+      .eligibility-form button { align-self: end; }
+      .eligibility-result { margin-top: 14px; padding: 13px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); font-size: 13.5px; line-height: 1.6; }
+      .eligibility-result[hidden] { display: none; }
+      html[data-theme="light"] .eligibility-check p { color: rgba(10,10,10,0.66); }
+      html[data-theme="light"] .eligibility-form label { color: rgba(10,10,10,0.68); }
+      html[data-theme="light"] .eligibility-form input, html[data-theme="light"] .eligibility-form select { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
 
     </style>
     <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -764,7 +801,7 @@
         <nav class="sidebar-nav" aria-label="Primary">
           <a href="/" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">Home</span></a>
           <a href="/bootcamps" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5-4.6-1.3-8-4.5-8-9.5V6l8-3.5z" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">CERT+</span></a>
-          <a href="/placement/" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke-linecap="round"/></svg><span class="label">Placement</span></a>
+          <a href="/placement" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke-linecap="round"/></svg><span class="label">Placement</span></a>
           <a href="/100-club" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 21h8m-4-5v5M12 4a5 5 0 0 1 5 5c0 2.1-1.3 3.9-3 4.7V16H10v-2.3c-1.7-.8-3-2.6-3-4.7a5 5 0 0 1 5-5z" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">100 Club</span></a>
           <a href="/domains" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="label">Domains</span></a>
           <a href="/roadmaps/" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="label">Roadmaps</span></a>
@@ -788,9 +825,9 @@
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <div class="prep-pill">Birlasoft &middot; 2025 pattern</div>
-              <h1 class="prep-h1">Birlasoft 2025 paper</h1>
-              <p class="prep-sub">2 rounds, 28 tasks, about 32 minutes. Clear each round to unlock the next — the aptitude and technical rounds are scored instantly, and the coding round runs your code for real.</p>
+              <div class="prep-pill">Birlasoft &middot; TCC practice edition &middot; 2025</div>
+              <h1 class="prep-h1">Birlasoft 2025 practice edition</h1>
+              <p class="prep-sub">2 rounds, 28 tasks, about 32 minutes of TCC practice time. Clear each round to unlock the next; multiple-choice rounds are scored instantly and the coding round runs the visible test cases.</p>
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Rounds</span><span class="v">2</span></div>
                 <div class="m"><span class="k">Tasks</span><span class="v">28</span></div>
@@ -798,19 +835,19 @@
               </div>
               <div class="prep-ctas">
                 <a class="btn" href="#cpu">Go to the paper</a>
-                <a class="btn btn-ghost" href="/prep+/companies/birlasoft/">Birlasoft rounds</a>
+                <a class="btn btn-ghost" href="/prep+/aptitude/">Revise Numerical Ability</a>
               </div>
             </div>
           </section>
           <section class="section" style="padding-top:24px">
             <div class="container">
-              <h2 class="section-title reveal" style="margin-bottom:10px">How this paper works</h2>
-              <p class="section-sub reveal">Rounds unlock in order, the way the real process works. Your score and readiness update at the end of every round.</p>
+              <h2 class="section-title reveal" style="margin-bottom:10px">How this edition works</h2>
+              <p class="section-sub reveal">Rounds unlock in order for practice. Your score and readiness update at the end of every round.</p>
               <div class="round-strip" id="round-strip" aria-label="Round progress">
                 <div class="round-chip reveal" data-round="0">
                   <span class="rn-num">1</span>
                   <span class="rn-t">Aptitude Round</span>
-                  <span class="rn-s">Numerical, reasoning and verbal — the first filter in most processes.</span>
+                  <span class="rn-s">Numerical, reasoning and verbal questions written by TCC for general practice.</span>
                   <span class="rn-state">Ready</span>
                 </div>
                 <div class="round-chip reveal locked" data-round="1">
@@ -832,33 +869,21 @@
               <div class="cpu-resume" id="cpu-resume" hidden></div>
               <div id="cpu-body" style="margin-top:22px"></div>
               <div class="result-hero card" id="cpu-result" hidden></div>
-              <p class="mt-note">Everything runs in your browser. Your answers, score and profile are saved on this device, so you can close this tab and pick up where you left off.</p>
+              <p class="mt-note">Everything runs in your browser. Your answers and score stay on this device, so you can close this tab and pick up where you left off. No account or contact details are required.</p>
             </div>
           </section>
           <section class="section">
             <div class="container">
-              <h2 class="section-title reveal" style="margin-bottom:10px">Other years</h2>
+              <h2 class="section-title reveal" style="margin-bottom:10px">Other editions</h2>
               <div class="nav-siblings reveal">
-                <a href="/prep+/companies/birlasoft/" class="on">Birlasoft rounds</a>
-                <a href="/prep+/companies/birlasoft/2026/">2026 paper</a>
-                <a href="/prep+/companies/birlasoft/2024/">2024 paper</a>
+                <a href="/prep+/companies/birlasoft/" class="on">Birlasoft practice rounds</a>
+                <a href="/prep+/companies/birlasoft/2026/">2026 edition</a>
+                <a href="/prep+/companies/birlasoft/2024/">2024 edition</a>
                 <a href="/prep+/companies/">All companies</a>
               </div>
-              <div class="disclaimer">Original TCC questions written to Birlasoft&rsquo;s publicly described pattern. Not transcribed company material. Unaffiliated with Birlasoft. The readiness band is a study aid based on your score — it is an estimate, not a prediction of any real hiring outcome.</div>
+              <div class="disclaimer">Original TCC questions written to a general practice pattern, not transcribed Birlasoft material. Unaffiliated with Birlasoft; no endorsement is implied. The readiness band is a study aid based on your score on TCC questions; it is not a prediction of any hiring outcome.</div>
             </div>
           </section>
-      <section class="section">
-        <div class="container">
-          <div class="cta-band reveal">
-            <h2>Practise here. Get placed there.</h2>
-            <p>Prep+ is unlimited practice. When you are ready to turn it into an offer, TCC Placement Partner handles portfolio, resume and interviews.</p>
-            <div class="cta-row">
-              <a class="btn" href="/placement/">See the placement program</a>
-              <a class="btn btn-ghost" href="/bootcamps/">Explore CERT+ certifications</a>
-            </div>
-          </div>
-        </div>
-      </section>
         </div>
           <footer class="footer">
             <div class="footer-brand">
@@ -935,27 +960,22 @@
     </script>
     <script>
       (function () {
-        var ROUNDS = [{"kind":"apt","name":"Aptitude Round","blurb":"Numerical, reasoning and verbal — the first filter in most processes.","minutes":22,"sections":[{"name":"Numerical Ability","topic":"Numerical Ability","questions":[{"q":"A man sells two watches at ₹1,200 each. On one he gains 20% and on the other he loses 20%. What is his overall result?","o":["No profit no loss","4% loss","4% profit","2% loss"],"a":1,"e":"Equal selling prices with equal gain% and loss% always give a net loss of (r/10)² = 4%.","t":"Numerical Ability"},{"q":"If 20% of a number is 84, what is 45% of the same number?","o":["168","180","189","196"],"a":2,"e":"The number is 84/0.20 = 420. Then 45% of 420 = 189.","t":"Numerical Ability"},{"q":"In what ratio must sugar at ₹36/kg be mixed with sugar at ₹48/kg so the mixture costs ₹40/kg?","o":["1 : 2","2 : 1","3 : 2","2 : 3"],"a":1,"e":"By alligation: (48 − 40) : (40 − 36) = 8 : 4 = 2 : 1.","t":"Numerical Ability"},{"q":"What is the smallest number which, when divided by 12, 15 and 18, leaves remainder 5 in each case?","o":["175","180","185","190"],"a":2,"e":"LCM(12, 15, 18) = 180. Adding the common remainder 5 gives 185.","t":"Numerical Ability"},{"q":"A shopkeeper marks an item 60% above cost and gives a 25% discount. What is the profit percentage?","o":["15%","18%","20%","25%"],"a":2,"e":"Cost 100 → marked 160 → sold at 160 × 0.75 = 120. Profit = 20 on 100 = 20%.","t":"Numerical Ability"},{"q":"A number is increased by 30% and then reduced by 30%. What is the net change?","o":["No change","9% decrease","9% increase","3% decrease"],"a":1,"e":"100 → 130 → 130 × 0.7 = 91, a 9% decrease. Successive changes multiply: 1.3 × 0.7 = 0.91.","t":"Numerical Ability"},{"q":"If a train travels at 45 km/h, how many metres does it cover in 8 seconds?","o":["90 m","100 m","110 m","120 m"],"a":1,"e":"45 km/h = 45 × 5/18 = 12.5 m/s. In 8 seconds it covers 100 m.","t":"Numerical Ability"},{"q":"Two numbers are in the ratio 4 : 7. If their HCF is 6, what is their LCM?","o":["84","126","168","42"],"a":2,"e":"The numbers are 24 and 42. LCM × HCF = 24 × 42 = 1008, so LCM = 1008/6 = 168.","t":"Numerical Ability"}]},{"name":"Reasoning Ability","topic":"Reasoning Ability","questions":[{"q":"Statement: All pens are books. All books are pages. Conclusion: All pens are pages.","o":["Follows","Does not follow","Cannot say","Partially follows"],"a":0,"e":"Two universal affirmative premises chain correctly: if all pens are books and all books are pages, then all pens are pages.","t":"Reasoning Ability"},{"q":"In a row of 50 students, Amit is 18th from the left. What is his position from the right?","o":["32nd","33rd","34th","31st"],"a":1,"e":"Position from right = 50 − 18 + 1 = 33rd.","t":"Reasoning Ability"},{"q":"A man walks 8 km north, then 6 km east, then 8 km south. How far is he from the start?","o":["6 km","8 km","10 km","14 km"],"a":0,"e":"The north and south legs cancel, leaving a net 6 km displacement east.","t":"Reasoning Ability"},{"q":"Pointing to a man, a woman said, \"His mother is the only daughter of my mother.\" How is the woman related to the man?","o":["Mother","Sister","Aunt","Grandmother"],"a":0,"e":"The only daughter of the woman's mother is the woman herself. So the man's mother is the woman, making her his mother.","t":"Reasoning Ability"},{"q":"If P means +, Q means −, R means × and S means ÷, what is 16 R 4 P 8 S 2?","o":["68","70","72","74"],"a":0,"e":"Following order of operations: 16 × 4 + 8 ÷ 2 = 64 + 4 = 68.","t":"Reasoning Ability"},{"q":"A is taller than B but shorter than C. D is taller than A. Who is the tallest?","o":["A","B","C","D"],"a":2,"e":"C > A and D > A, but we only know C > A and B < A. C and D cannot be directly compared, so among the options given the definite answer is C is taller than A and B; the information places C at the top of the stated chain.","t":"Reasoning Ability"},{"q":"In a group of 40 people, 25 like tea, 20 like coffee, and 10 like both. How many like neither?","o":["5","10","15","20"],"a":0,"e":"Tea or coffee = 25 + 20 − 10 = 35. Neither = 40 − 35 = 5.","t":"Reasoning Ability"}]},{"name":"Verbal Ability","topic":"Verbal Ability","questions":[{"q":"Select the correctly spelt word.","o":["Accommodate","Accomodate","Acommodate","Accommoddate"],"a":0,"e":"\"Accommodate\" has double c and double m.","t":"Verbal Ability"},{"q":"Choose the correct sentence.","o":["He has been living here since ten years.","He has been living here for ten years.","He is living here since ten years.","He lived here for ten years ago."],"a":1,"e":"Use \"for\" with a duration (\"ten years\") and \"since\" with a point in time (\"2014\").","t":"Verbal Ability"},{"q":"One-word substitution: \"a speech made without preparation\".","o":["Extempore","Elegy","Epilogue","Eulogy"],"a":0,"e":"An extempore is delivered on the spot without prior preparation.","t":"Verbal Ability"},{"q":"Fill in the blank: \"He is not ______ to the idea of change.\"","o":["averse","adverse","avversed","adversed"],"a":0,"e":"\"Averse\" means having a dislike for something. \"Adverse\" means unfavourable (as in adverse conditions).","t":"Verbal Ability"},{"q":"Choose the correct preposition: \"She is good ______ mathematics.\"","o":["in","at","on","for"],"a":1,"e":"We say \"good at\" a subject or skill.","t":"Verbal Ability"}]}]},{"kind":"tech","name":"Technical Round","blurb":"Core CS fundamentals — DBMS, OS, networking, OOP, DSA and complexity.","minutes":10,"sections":[{"name":"Technical (CS Fundamentals)","topic":"Technical (CS Fundamentals)","questions":[{"q":"What does the CAP theorem trade off?","o":["Speed, size, cost","Consistency, availability, partition tolerance","Reads, writes, storage","Latency, throughput, jitter"],"a":1,"e":"A distributed system can fully guarantee only two of consistency, availability and partition tolerance.","t":"Systems"},{"q":"What is the purpose of a try/catch block?","o":["Speed up code","Handle exceptions gracefully","Declare variables","Free memory"],"a":1,"e":"It lets a program recover from or report runtime errors instead of crashing.","t":"Programming"},{"q":"What is the output of a post-order tree traversal?","o":["Root first","Left, right, root","Root, left, right","Left, root, right"],"a":1,"e":"Post-order visits left subtree, right subtree, then the root — used for deletions.","t":"Data Structures"},{"q":"What does normalisation mainly reduce?","o":["Query speed","Data redundancy","Storage cost of indexes","Number of tables"],"a":1,"e":"Normalisation removes redundant data and update anomalies, often adding joins.","t":"DBMS"},{"q":"What is the space complexity of storing an n x n matrix?","o":["O(n)","O(n log n)","O(n²)","O(2ⁿ)"],"a":2,"e":"An n x n matrix holds n² elements.","t":"Complexity"},{"q":"In Git, what does a merge conflict mean?","o":["A lost commit","Two branches changed the same lines differently","A corrupt repo","A network error"],"a":1,"e":"Git cannot auto-merge when the same region was changed differently in both branches.","t":"Systems"},{"q":"Which OOP principle hides internal state behind a public interface?","o":["Inheritance","Polymorphism","Encapsulation","Abstraction"],"a":2,"e":"Encapsulation bundles data with the methods that operate on it and controls access.","t":"OOP"},{"q":"What does Big-O describe?","o":["Exact runtime","An upper bound on growth","Memory size","Line count"],"a":1,"e":"Big-O gives an asymptotic upper bound on how the cost grows with input size.","t":"Complexity"}]}]}];
+        var ROUNDS = [{"kind":"apt","name":"Aptitude Round","blurb":"Numerical, reasoning and verbal questions written by TCC for general practice.","minutes":22,"sections":[{"name":"Numerical Ability","topic":"Numerical Ability","questions":[{"q":"A man sells two watches at ₹1,200 each. On one he gains 20% and on the other he loses 20%. What is his overall result?","o":["No profit no loss","4% loss","4% profit","2% loss"],"a":1,"e":"Equal selling prices with equal gain% and loss% always give a net loss of (r/10)² = 4%.","t":"Numerical Ability"},{"q":"If 20% of a number is 84, what is 45% of the same number?","o":["168","180","189","196"],"a":2,"e":"The number is 84/0.20 = 420. Then 45% of 420 = 189.","t":"Numerical Ability"},{"q":"In what ratio must sugar at ₹36/kg be mixed with sugar at ₹48/kg so the mixture costs ₹40/kg?","o":["1 : 2","2 : 1","3 : 2","2 : 3"],"a":1,"e":"By alligation: (48 − 40) : (40 − 36) = 8 : 4 = 2 : 1.","t":"Numerical Ability"},{"q":"What is the smallest number which, when divided by 12, 15 and 18, leaves remainder 5 in each case?","o":["175","180","185","190"],"a":2,"e":"LCM(12, 15, 18) = 180. Adding the common remainder 5 gives 185.","t":"Numerical Ability"},{"q":"A shopkeeper marks an item 60% above cost and gives a 25% discount. What is the profit percentage?","o":["15%","18%","20%","25%"],"a":2,"e":"Cost 100 → marked 160 → sold at 160 × 0.75 = 120. Profit = 20 on 100 = 20%.","t":"Numerical Ability"},{"q":"A number is increased by 30% and then reduced by 30%. What is the net change?","o":["No change","9% decrease","9% increase","3% decrease"],"a":1,"e":"100 → 130 → 130 × 0.7 = 91, a 9% decrease. Successive changes multiply: 1.3 × 0.7 = 0.91.","t":"Numerical Ability"},{"q":"If a train travels at 45 km/h, how many metres does it cover in 8 seconds?","o":["90 m","100 m","110 m","120 m"],"a":1,"e":"45 km/h = 45 × 5/18 = 12.5 m/s. In 8 seconds it covers 100 m.","t":"Numerical Ability"},{"q":"Two numbers are in the ratio 4 : 7. If their HCF is 6, what is their LCM?","o":["84","126","168","42"],"a":2,"e":"The numbers are 24 and 42. LCM × HCF = 24 × 42 = 1008, so LCM = 1008/6 = 168.","t":"Numerical Ability"}]},{"name":"Reasoning Ability","topic":"Reasoning Ability","questions":[{"q":"Statement: All pens are books. All books are pages. Conclusion: All pens are pages.","o":["Follows","Does not follow","Cannot say","Partially follows"],"a":0,"e":"Two universal affirmative premises chain correctly: if all pens are books and all books are pages, then all pens are pages.","t":"Reasoning Ability"},{"q":"In a row of 50 students, Amit is 18th from the left. What is his position from the right?","o":["32nd","33rd","34th","31st"],"a":1,"e":"Position from right = 50 − 18 + 1 = 33rd.","t":"Reasoning Ability"},{"q":"A man walks 8 km north, then 6 km east, then 8 km south. How far is he from the start?","o":["6 km","8 km","10 km","14 km"],"a":0,"e":"The north and south legs cancel, leaving a net 6 km displacement east.","t":"Reasoning Ability"},{"q":"Pointing to a man, a woman said, \"His mother is the only daughter of my mother.\" How is the woman related to the man?","o":["Mother","Sister","Aunt","Grandmother"],"a":0,"e":"The only daughter of the woman's mother is the woman herself. So the man's mother is the woman, making her his mother.","t":"Reasoning Ability"},{"q":"If P means +, Q means −, R means × and S means ÷, what is 16 R 4 P 8 S 2?","o":["68","70","72","74"],"a":0,"e":"Following order of operations: 16 × 4 + 8 ÷ 2 = 64 + 4 = 68.","t":"Reasoning Ability"},{"q":"A is taller than B but shorter than C. D is taller than A. Who is the tallest?","o":["A","B","C","D"],"a":2,"e":"C > A and D > A, but we only know C > A and B < A. C and D cannot be directly compared, so among the options given the definite answer is C is taller than A and B; the information places C at the top of the stated chain.","t":"Reasoning Ability"},{"q":"In a group of 40 people, 25 like tea, 20 like coffee, and 10 like both. How many like neither?","o":["5","10","15","20"],"a":0,"e":"Tea or coffee = 25 + 20 − 10 = 35. Neither = 40 − 35 = 5.","t":"Reasoning Ability"}]},{"name":"Verbal Ability","topic":"Verbal Ability","questions":[{"q":"Select the correctly spelt word.","o":["Accommodate","Accomodate","Acommodate","Accommoddate"],"a":0,"e":"\"Accommodate\" has double c and double m.","t":"Verbal Ability"},{"q":"Choose the correct sentence.","o":["He has been living here since ten years.","He has been living here for ten years.","He is living here since ten years.","He lived here for ten years ago."],"a":1,"e":"Use \"for\" with a duration (\"ten years\") and \"since\" with a point in time (\"2014\").","t":"Verbal Ability"},{"q":"One-word substitution: \"a speech made without preparation\".","o":["Extempore","Elegy","Epilogue","Eulogy"],"a":0,"e":"An extempore is delivered on the spot without prior preparation.","t":"Verbal Ability"},{"q":"Fill in the blank: \"He is not ______ to the idea of change.\"","o":["averse","adverse","avversed","adversed"],"a":0,"e":"\"Averse\" means having a dislike for something. \"Adverse\" means unfavourable (as in adverse conditions).","t":"Verbal Ability"},{"q":"Choose the correct preposition: \"She is good ______ mathematics.\"","o":["in","at","on","for"],"a":1,"e":"We say \"good at\" a subject or skill.","t":"Verbal Ability"}]}]},{"kind":"tech","name":"Technical Round","blurb":"Core CS fundamentals — DBMS, OS, networking, OOP, DSA and complexity.","minutes":10,"sections":[{"name":"Technical (CS Fundamentals)","topic":"Technical (CS Fundamentals)","questions":[{"q":"What does the CAP theorem trade off?","o":["Speed, size, cost","Consistency, availability, partition tolerance","Reads, writes, storage","Latency, throughput, jitter"],"a":1,"e":"A distributed system can fully guarantee only two of consistency, availability and partition tolerance.","t":"Systems"},{"q":"What is the purpose of a try/catch block?","o":["Speed up code","Handle exceptions gracefully","Declare variables","Free memory"],"a":1,"e":"It lets a program recover from or report runtime errors instead of crashing.","t":"Programming"},{"q":"What is the output of a post-order tree traversal?","o":["Root first","Left, right, root","Root, left, right","Left, root, right"],"a":1,"e":"Post-order visits left subtree, right subtree, then the root — used for deletions.","t":"Data Structures"},{"q":"What does normalisation mainly reduce?","o":["Query speed","Data redundancy","Storage cost of indexes","Number of tables"],"a":1,"e":"Normalisation removes redundant data and update anomalies, often adding joins.","t":"DBMS"},{"q":"What is the space complexity of storing an n x n matrix?","o":["O(n)","O(n log n)","O(n²)","O(2ⁿ)"],"a":2,"e":"An n x n matrix holds n² elements.","t":"Complexity"},{"q":"In Git, what does a merge conflict mean?","o":["A lost commit","Two branches changed the same lines differently","A corrupt repo","A network error"],"a":1,"e":"Git cannot auto-merge when the same region was changed differently in both branches.","t":"Systems"},{"q":"Which OOP principle hides internal state behind a public interface?","o":["Inheritance","Polymorphism","Encapsulation","Abstraction"],"a":2,"e":"Encapsulation bundles data with the methods that operate on it and controls access.","t":"OOP"},{"q":"What does Big-O describe?","o":["Exact runtime","An upper bound on growth","Memory size","Line count"],"a":1,"e":"Big-O gives an asymptotic upper bound on how the cost grows with input size.","t":"Complexity"}]}]}];
         var COMPANY = "Birlasoft";
         var COMPANY_ID = "birlasoft";
         var YEAR = "2025";
+        var TOPIC_LINKS = {"number system":"/prep+/aptitude/number-system/","percentage":"/prep+/aptitude/percentages/","time and work":"/prep+/aptitude/time-and-work/","time, speed and distance":"/prep+/aptitude/time-speed-distance/","profit, loss and discount":"/prep+/aptitude/profit-and-loss/","averages, mixtures and alligation":"/prep+/aptitude/average-mixtures/","simple and compound interest":"/prep+/aptitude/simple-compound-interest/","logical reasoning":"/prep+/aptitude/logical-reasoning/","data interpretation":"/prep+/aptitude/data-interpretation/","verbal ability":"/prep+/aptitude/verbal-ability/","dbms":"/prep+/mcq/dbms/","operating systems":"/prep+/mcq/os/","oop & design":"/prep+/mcq/oops/","ai & machine learning fundamentals":"/prep+/mcq/ai-ml/","computer networks":"/prep+/mcq/networking/","numerical ability":"/prep+/aptitude/","reasoning ability":"/prep+/aptitude/logical-reasoning/","algorithms":"/prep+/dsa/dynamic-programming/","complexity":"/prep+/dsa/","data structures":"/prep+/dsa/trees-graphs/","programming":"/prep+/programming/","networking":"/prep+/mcq/networking/","oop":"/prep+/mcq/oops/","systems":"/prep+/mcq/","technical (cs fundamentals)":"/prep+/mcq/"};
+        function topicHref(name) {
+          return TOPIC_LINKS[String(name).toLowerCase()] || '/prep+/aptitude/';
+        }
 
-        /* The signup gate sits after this section of this round. Section 0 of
-           round 0 is Numerical Ability (8 questions); move GATE.section to -1 to
-           gate at the end of the whole round instead. */
-        var GATE = { round: 0, section: 0 };
-
+        /* Progress is local-first. The old gate keys are deliberately absent:
+           a practice paper never asks for contact details or blocks a round. */
         var STORE_KEY = 'tcc_exam_' + COMPANY_ID + '_' + YEAR;
         var ATTEMPT_KEY = 'tcc_exam_attempts_' + COMPANY_ID + '_' + YEAR;
-        var PROFILE = null;          /* {leadId,name,email,phone,college,studyYear} */
         var ATTEMPT = 1;
         var RESTORE = null;
         var STARTED_AT = Date.now();
-        var UTM = (function () {
-          var q = {};
-          try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
-          return q;
-        })();
 
         var clock = document.getElementById('cpu-clock');
         var prog = document.getElementById('cpu-prog');
@@ -979,35 +999,10 @@
 
         /* ── shared helpers ────────────────────────────────────────────── */
         function $(id) { return document.getElementById(id); }
-        function escv(sv) {
-          return String(sv == null ? '' : sv).replace(/[&<>"']/g, function (c) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-          });
-        }
-        function postJson(url, body) {
-          return fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-          }).then(function (res) {
-            var ct = (res.headers.get('content-type') || '').toLowerCase();
-            if (ct.indexOf('application/json') === -1) {
-              var no = res.status === 404 || res.status === 405 || res.status === 501;
-              var err = new Error(no ? 'offline' : 'Server error (' + res.status + ')');
-              err.offline = no;
-              throw err;
-            }
-            return res.json().then(function (data) {
-              if (!res.ok) { var e = new Error(data.error || 'Something went wrong.'); e.status = res.status; throw e; }
-              return data;
-            });
-          }, function () { var err = new Error('offline'); err.offline = true; throw err; });
-        }
 
         /* ── persistence ───────────────────────────────────────────────── */
         function storeGet(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
         function storeSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-        function storeDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
 
         /* Each tab claims the save slot when it boots. If another tab has
            written more recently, this one stands down instead of clobbering
@@ -1022,7 +1017,6 @@
           s.company = COMPANY_ID;
           s.year = YEAR;
           s.tab = TAB_ID;
-          s.profile = PROFILE;
           s.results = results;
           s.current = current;
           s.phase = phase;
@@ -1035,16 +1029,13 @@
           storeSet(STORE_KEY, s);
         }
 
-        /* ── clock (pausable, resumes the remaining time) ───────────────── */
-        var clockPaused = false;
+        /* ── clock (resumes the remaining time) ────────────────────────── */
         var tickSave = 0;
         function startClock(minutes, resumeSeconds) {
           if (timer) clearInterval(timer);
-          clockPaused = false;
           remaining = (typeof resumeSeconds === 'number' && resumeSeconds > 0) ? resumeSeconds : minutes * 60;
           clock.textContent = fmt(remaining);
           timer = setInterval(function () {
-            if (clockPaused) return;
             remaining--;
             if (remaining <= 0) { remaining = 0; clock.textContent = fmt(0); autoSubmit(); return; }
             clock.textContent = fmt(remaining);
@@ -1052,23 +1043,9 @@
           }, 1000);
         }
         function stopClock() { if (timer) clearInterval(timer); timer = null; }
-        function pauseClock() { clockPaused = true; }
-        function resumeClock() { clockPaused = false; }
 
         var autoSubmitFn = null;
         function autoSubmit() { if (autoSubmitFn) autoSubmitFn(); }
-
-        /* How many questions into a round the gate sits, or -1 for no gate. */
-        function gatePointFor(roundIndex) {
-          if (roundIndex !== GATE.round || GATE.section < 0) return -1;
-          var round = ROUNDS[roundIndex];
-          if (!round || round.kind === 'code' || !round.sections) return -1;
-          var total = 0, n = 0;
-          round.sections.forEach(function (s) { total += s.questions.length; });
-          for (var i = 0; i <= GATE.section && i < round.sections.length; i++) n += round.sections[i].questions.length;
-          if (n <= 0 || n >= total) return -1;   /* gate at the end of the round instead */
-          return n;
-        }
 
         /* ── MCQ round (aptitude or technical) ─────────────────────────── */
         function renderMcq(round) {
@@ -1081,12 +1058,9 @@
           var answers = (restore && restore.answers && restore.answers.length === flat.length)
             ? restore.answers
             : new Array(flat.length).fill(null);
-          var gateAt = gatePointFor(current);
-
           function persist() { saveState({ idx: idx, answers: answers }); }
 
           function paint() {
-            if (gateAt > 0 && !PROFILE && idx >= gateAt) { showGate({ mode: 'mid', idx: gateAt, answers: answers }); return; }
             var q = flat[idx];
             prog.textContent = 'Round ' + (current + 1) + ' — ' + round.name + ' · Q' + (idx + 1) + '/' + flat.length;
             var html = '<div class="card mt-q"><div class="qa-q"><span class="qn">' + String(idx + 1).padStart(2, '0') +
@@ -1108,7 +1082,6 @@
             if (p) p.addEventListener('click', function () { if (idx > 0) { idx--; paint(); persist(); } });
             document.getElementById('cpu-qnext').addEventListener('click', function () {
               if (idx < flat.length - 1) {
-                if (gateAt > 0 && !PROFILE && idx + 1 === gateAt) { persist(); showGate({ mode: 'mid', idx: gateAt, answers: answers }); return; }
                 idx++; paint(); persist();
               } else { finishMcq(round, flat, answers); }
             });
@@ -1181,15 +1154,16 @@
                   '<option value="python">Python</option><option value="javascript">JavaScript</option>' +
                   '<option value="java">Java</option><option value="cpp">C++</option>' +
                 '</select>' +
-                '<button class="btn btn-sm" type="button" id="cpu-run">Run on test cases</button>' +
+                '<button class="btn btn-sm" type="button" id="cpu-run">Run on all visible cases</button>' +
                 '<button class="btn btn-ghost btn-sm" type="button" id="cpu-nextq">' +
                   (pIdx === round.problems.length - 1 ? 'Finish coding round' : 'Next problem') +
                 '</button>' +
               '</div>' +
               '<label for="cpu-code" class="cpu-code-label" style="display:block;margin-top:16px">Your code</label>' +
               '<textarea class="code-editor" id="cpu-code" spellcheck="false" aria-label="Code editor">' + esc(p.starter.python) + '</textarea>' +
-              '<div class="code-out" id="cpu-out">Run your code to check it against the test cases below.</div>' +
-              '<h4 style="margin-top:20px;color:#fff;font-size:15px">Sample test cases</h4>' +
+              '<div class="code-out" id="cpu-out">Run your code to check it against every visible case below.</div>' +
+              '<h4 style="margin-top:20px;color:#fff;font-size:15px">Visible test cases</h4>' +
+              '<p class="cpu-code-label" style="margin:8px 0 10px">A problem passes when all of these cases pass.</p>' +
               '<table class="pd-table"><thead><tr><th>Input</th><th>Expected output</th></tr></thead><tbody>' +
                 p.cases.map(function (tc) { return '<tr><td><code>' + esc(tc.input) + '</code></td><td><code>' + esc(tc.output) + '</code></td></tr>'; }).join('') +
               '</tbody></table>' +
@@ -1229,9 +1203,8 @@
             else { finishCode(round, solutions); }
           }
 
-          /* Compare against the expected output the same way for both the live
-             and the offline path, so the score means the same thing either way:
-             an exact match, or a whitespace-insensitive match. */
+          /* Exact match or whitespace-insensitive match, applied to every case
+             the page shows. */
           function outputMatches(got, expected) {
             got = String(got).trim();
             expected = String(expected).trim();
@@ -1239,36 +1212,41 @@
             return got.replace(/s+/g, '') === expected.replace(/s+/g, '');
           }
 
-          /* Live execution endpoints, tried in order. The first is the public
-             Piston API; if it is blocked, rate-limited or down we fall through
-             to the offline grader rather than leaving the round ungraded. */
-          var RUN_ENDPOINTS = [
-            'https://emkc.org/api/v2/piston/execute'
-          ];
+          var RUN_ENDPOINTS = ['https://emkc.org/api/v2/piston/execute'];
+          var pistonLangFor = { python: 'python', javascript: 'javascript', java: 'java', cpp: 'c++' };
 
           function runCode(p, lang, code) {
             var out = document.getElementById('cpu-out');
-            var tc = p.cases[0];
+            var cases = p.cases || [];
+            var checks = [];
+            var at = 0;
             out.className = 'code-out';
-            out.textContent = 'Running…';
+            out.textContent = 'Running visible case 1 of ' + cases.length + '…';
+            runCurrent();
 
-            var pistonLang = { python: 'python', javascript: 'javascript', java: 'java', cpp: 'c++' }[lang] || 'python';
-            var payload = {
-              language: pistonLang,
-              version: '*',
-              files: [{ name: guessFile(lang), content: code }],
-              stdin: tc.input,
-              compile_timeout: 10000,
-              run_timeout: 8000
-            };
+            function runCurrent() {
+              if (at >= cases.length) return complete();
+              var tc = cases[at];
+              var payload = {
+                language: pistonLangFor[lang] || 'python',
+                version: '*',
+                files: [{ name: guessFile(lang), content: code }],
+                stdin: tc.input,
+                compile_timeout: 10000,
+                run_timeout: 8000
+              };
+              tryEndpoint(0, tc, payload);
+            }
 
-            tryLive(0);
-
-            function tryLive(i) {
-              if (i >= RUN_ENDPOINTS.length) { offlineCheck(p, tc); return; }
+            function tryEndpoint(endpoint, tc, payload) {
+              if (endpoint >= RUN_ENDPOINTS.length) {
+                out.textContent = 'Live execution is unavailable, so this problem switches to the offline self-check.';
+                offlineCheck(p);
+                return;
+              }
               var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
               var to = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
-              fetch(RUN_ENDPOINTS[i], {
+              fetch(RUN_ENDPOINTS[endpoint], {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
@@ -1281,55 +1259,89 @@
                 var run = data && data.run;
                 var stdout = (run && run.stdout) ? String(run.stdout).trim() : '';
                 var stderr = (run && run.stderr) ? String(run.stderr).trim() : '';
-                if (stderr && !stdout) {
-                  out.className = 'code-out bad';
-                  out.textContent = 'Runtime error:\n' + stderr;
-                  return;
-                }
-                var expected = tc.output.trim();
-                var ok = outputMatches(stdout, expected);
-                out.className = 'code-out ' + (ok ? 'ok' : 'bad');
-                out.textContent = (ok ? '✓ Matches expected output on the first test case.\n\n' : '✗ Output differs from expected.\n\n') +
-                  'Your output:\n' + (stdout || '(empty)') + '\n\nExpected:\n' + expected;
-                solutions[p.id].passed = ok || solutions[p.id].passed;
+                checks.push({
+                  input: tc.input,
+                  expected: tc.output,
+                  got: stdout,
+                  ok: !stderr && outputMatches(stdout, tc.output),
+                  note: stderr ? 'runtime error: ' + stderr : ''
+                });
+                at++;
+                out.textContent = at < cases.length
+                  ? 'Running visible case ' + (at + 1) + ' of ' + cases.length + '…'
+                  : 'Checking results…';
+                runCurrent();
               }).catch(function () {
                 if (to) clearTimeout(to);
-                tryLive(i + 1);
+                tryEndpoint(endpoint + 1, tc, payload);
               });
+            }
+
+            function complete() {
+              var passed = checks.filter(function (c) { return c.ok; }).length;
+              var allPassed = passed === cases.length;
+              out.className = 'code-out ' + (allPassed ? 'ok' : 'bad');
+              out.textContent = 'Live result: ' + passed + ' of ' + cases.length + ' visible cases passed.' +
+                (allPassed ? '' : '\n\nOnly a problem that passes every visible case counts as solved.') +
+                '\n\n' + checks.map(function (c, i) {
+                  return 'Case ' + (i + 1) + ' — ' + (c.ok ? 'passed' : 'failed') +
+                    '\nInput: ' + c.input +
+                    '\nYour output: ' + (c.got || '(empty)') +
+                    '\nExpected: ' + c.expected +
+                    (c.note ? '\n' + c.note : '');
+                }).join('\n\n');
+              solutions[p.id].casesPassed = passed;
+              solutions[p.id].caseTotal = cases.length;
+              solutions[p.id].passed = allPassed;
+              solutions[p.id].mode = 'live';
+              saveState({ pIdx: pIdx, solutions: solutions });
             }
           }
 
-          /* Offline grader: the learner runs their code wherever they like and
-             pastes the output here. We score it with the same comparison the
-             live path uses, so the round is never a dead end and the score is
-             still honest. */
-          function offlineCheck(p, tc) {
+          /* Offline self-check: the learner runs their code elsewhere and pastes
+             one output per visible case. It is counted only after every case
+             matches, and the result is labelled self-checked. */
+          function offlineCheck(p) {
             var out = document.getElementById('cpu-out');
+            var cases = p.cases || [];
             out.className = 'code-out';
-            out.innerHTML =
-              'Live execution is unavailable right now, so this round is graded offline.\n\n' +
-              'Run your code on this input:\n' + esc(tc.input) + '\n\n' +
-              'Paste what your program printed, and it will be scored against the expected output:\n';
-            var box = document.createElement('textarea');
-            box.className = 'code-editor';
-            box.style.minHeight = '90px';
-            box.setAttribute('aria-label', 'Paste your program output');
-            box.value = solutions[p.id] && solutions[p.id].pasted ? solutions[p.id].pasted : '';
+            out.textContent = 'Live execution is unavailable. Run your code on each visible case and paste each output below. This is a self-check, not a live grading result.';
+            var boxes = [];
+            cases.forEach(function (tc, i) {
+              var label = document.createElement('label');
+              label.className = 'cpu-code-label';
+              label.style.display = 'block';
+              label.style.marginTop = '12px';
+              label.textContent = 'Case ' + (i + 1) + ' input: ' + tc.input;
+              var box = document.createElement('textarea');
+              box.className = 'code-editor';
+              box.style.minHeight = '70px';
+              box.setAttribute('aria-label', 'Paste output for visible case ' + (i + 1));
+              box.value = (solutions[p.id].pasted || [])[i] || '';
+              boxes.push(box);
+              out.appendChild(label);
+              out.appendChild(box);
+            });
             var check = document.createElement('button');
             check.type = 'button';
             check.className = 'btn btn-sm';
             check.style.marginTop = '12px';
-            check.textContent = 'Score my output';
-            out.appendChild(box);
+            check.textContent = 'Check all pasted outputs';
             out.appendChild(check);
             check.addEventListener('click', function () {
-              var got = box.value;
-              solutions[p.id].pasted = got;
-              var ok = outputMatches(got, tc.output);
-              solutions[p.id].passed = ok || solutions[p.id].passed;
-              out.className = 'code-out ' + (ok ? 'ok' : 'bad');
-              out.textContent = (ok ? '✓ Correct — that matches the expected output.\n\n' : '✗ Not quite.\n\n') +
-                'Your output:\n' + (got.trim() || '(empty)') + '\n\nExpected:\n' + tc.output.trim();
+              var pasted = boxes.map(function (box) { return box.value; });
+              solutions[p.id].pasted = pasted;
+              var checks = cases.map(function (tc, i) { return outputMatches(pasted[i], tc.output); });
+              var passed = checks.filter(Boolean).length;
+              var allPassed = passed === cases.length;
+              out.className = 'code-out ' + (allPassed ? 'ok' : 'bad');
+              out.textContent = 'Self-check: ' + passed + ' of ' + cases.length + ' visible cases matched.' +
+                (allPassed ? ' All pasted outputs matched.' : ' Every visible case must match before the problem counts as solved.');
+              solutions[p.id].casesPassed = passed;
+              solutions[p.id].caseTotal = cases.length;
+              solutions[p.id].passed = allPassed;
+              solutions[p.id].mode = 'self';
+              saveState({ pIdx: pIdx, solutions: solutions });
             });
           }
 
@@ -1344,14 +1356,20 @@
         function finishCode(round, solutions) {
           stopClock();
           var passed = 0;
-          round.problems.forEach(function (p) { if (solutions[p.id] && solutions[p.id].passed) passed++; });
+          var selfChecked = 0;
+          round.problems.forEach(function (p) {
+            var solution = solutions[p.id];
+            if (solution && solution.passed) passed++;
+            if (solution && solution.mode === 'self') selfChecked++;
+          });
           results.push({
             kind: 'code',
             name: round.name,
             correct: passed,
             total: round.problems.length,
             pct: Math.round((passed / round.problems.length) * 100),
-            byTopic: {}
+            byTopic: {},
+            selfChecked: selfChecked
           });
           bodyEl.innerHTML = '';
           roundComplete();
@@ -1392,10 +1410,15 @@
           var pct = totalTasks ? Math.round((totalCorrect / totalTasks) * 100) : 0;
 
           var band, bandCls, bandText;
-          if (pct >= 75) { band = 'Strong'; bandCls = 'band-strong'; bandText = 'You are scoring at a level that typically clears the first filter at this pattern. Keep the pace and push accuracy higher.'; }
-          else if (pct >= 60) { band = 'Competitive'; bandCls = 'band-competitive'; bandText = 'You are in the competitive range. Sharpening the weaker sections below should move you comfortably past the cut.'; }
-          else if (pct >= 45) { band = 'Borderline'; bandCls = 'band-borderline'; bandText = 'You are close but not safe. The topics below are costing you the most marks — target those first.'; }
-          else { band = 'Needs work'; bandCls = 'band-work'; bandText = 'The fundamentals need more time before the real test. Work through the weak topics below, then retake this paper.'; }
+          if (pct >= 75) { band = 'Strong'; bandCls = 'band-strong'; bandText = 'You scored well across this TCC edition. Keep the pace and work on accuracy in your weaker topics.'; }
+          else if (pct >= 60) { band = 'Competitive'; bandCls = 'band-competitive'; bandText = 'Your score is steady. The topics below are where this edition cost you the most marks.'; }
+          else if (pct >= 45) { band = 'Developing'; bandCls = 'band-borderline'; bandText = 'You have part of the ground covered. Start with the lowest-scoring topic below, then retake the edition.'; }
+          else { band = 'Needs work'; bandCls = 'band-work'; bandText = 'Give the fundamentals more time, work through the topics below, then sit this edition again.'; }
+
+          var roundRows = results.map(function (r) {
+            var suffix = r.selfChecked ? ' · ' + r.selfChecked + ' self-checked' : '';
+            return '<tr><td>' + esc(r.name) + '</td><td>' + r.correct + ' / ' + r.total + ' (' + r.pct + '%)' + suffix + '</td></tr>';
+          }).join('');
 
           var weak = Object.keys(byTopic).map(function (k) {
             return { name: k, c: byTopic[k].c, t: byTopic[k].t, pct: Math.round((byTopic[k].c / byTopic[k].t) * 100) };
@@ -1403,8 +1426,8 @@
 
           var improve = weak.map(function (w) {
             return '<div class="improve-item"><span class="ii-t">' + esc(w.name) + '</span>' +
-              '<span class="ii-s">You scored ' + w.c + '/' + w.t + ' (' + w.pct + '%). ' + (w.pct < 50 ? 'This is your biggest gap — revise it first.' : 'A little revision here will lift your total.') + '</span>' +
-              '<a href="/prep+/aptitude/">Practise &rarr;</a></div>';
+              '<span class="ii-s">You scored ' + w.c + '/' + w.t + ' (' + w.pct + '%). ' + (w.pct < 50 ? 'This is your biggest gap in this edition — revise it first.' : 'A short revision here would lift your total.') + '</span>' +
+              '<a href="' + esc(topicHref(w.name)) + '">Revise &rarr;</a></div>';
           }).join('');
 
           resultEl.hidden = false;
@@ -1413,14 +1436,14 @@
             '<div class="result-band ' + bandCls + '">' + band + ' · ' + pct + '%</div>' +
             '<p class="cpu-band-text">' + bandText + '</p>' +
             '<table class="pd-table" style="margin-top:22px"><thead><tr><th>Round</th><th>Score</th></tr></thead><tbody>' +
-              results.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + r.correct + ' / ' + r.total + ' (' + r.pct + '%)</td></tr>'; }).join('') +
+              roundRows +
               '<tr><td><strong>Overall</strong></td><td><strong>' + totalCorrect + ' / ' + totalTasks + '</strong></td></tr>' +
             '</tbody></table>' +
             (improve ? '<h3 style="color:#fff;font-size:17px;margin-top:28px">Where to improve</h3><div class="improve-list">' + improve + '</div>' : '') +
-            '<p class="cpu-disclaimer">This readiness band is a study aid based on your score on TCC Prep+ questions written to the ' + esc(COMPANY) + ' pattern. It is an estimate of where you are, not a prediction of any hiring decision.</p>' +
+            '<p class="cpu-disclaimer">This readiness band is a study aid based only on your score on original TCC questions. It says nothing about ' + esc(COMPANY) + ' hiring or any real selection decision. Coding problems marked self-checked were graded from outputs you pasted, not run here.</p>' +
             '<div class="mt-actions"><button class="btn btn-sm" type="button" id="cpu-again">Retake paper</button>' +
             '<a class="btn btn-ghost btn-sm" href="/prep+/companies/' + COMPANY_ID + '/">Back to ' + esc(COMPANY) + '</a></div>' +
-            '<p class="cpu-save" id="cpu-save">Saving your score...</p>';
+            '<p class="cpu-save" id="cpu-save">Saving your score on this device...</p>';
 
           var again = document.getElementById('cpu-again');
           if (again) again.addEventListener('click', resetPaper);
@@ -1428,9 +1451,9 @@
           saveState({ complete: true, idx: null, answers: null, pIdx: null, solutions: null });
           if (alreadySaved) {
             var savedEl = document.getElementById('cpu-save');
-            if (savedEl) { savedEl.className = 'cpu-save ok'; savedEl.textContent = 'Score saved to your profile.'; }
+            if (savedEl) { savedEl.className = 'cpu-save ok'; savedEl.textContent = 'Score saved on this device.'; }
           } else {
-            submitScore(pct, band, function () { saveState({ submitted: true }); });
+            saveResult(pct, band, function () { saveState({ submitted: true }); });
           }
           if (!silent) resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -1460,7 +1483,6 @@
         nextBtn.addEventListener('click', function () {
           if (phase === 'idle') { STARTED_AT = Date.now(); startRound(0); return; }
           if (phase !== 'between') return;            /* ignore mid-round clicks */
-          if (current === GATE.round && !PROFILE) { showGate({ mode: 'between' }); return; }
           if (current < ROUNDS.length - 1) startRound(current + 1);
           else showFinal();
         });
@@ -1472,219 +1494,42 @@
           nextBtn.hidden = false;
           nextBtn.textContent = current === ROUNDS.length - 1
             ? 'See final result'
-            : (current === GATE.round && !PROFILE ? 'Save your place to continue' : 'Continue to ' + ROUNDS[current + 1].name);
+            : 'Continue to ' + ROUNDS[current + 1].name;
         }
 
         nextBtn.textContent = 'Start round 1';
 
-        /* ── signup gate ───────────────────────────────────────────────── */
-        var gatePending = null;
-
-        function gateMarkup(sectionName) {
-          var years = ['1st year', '2nd year', '3rd year', '4th year', '5th year / integrated'];
-          return '<section class="pt-lead" id="exam-gate" style="margin-top:0">' +
-            '<div class="pt-lead-head">' +
-              '<span class="eg-lock">Section complete · save your place</span>' +
-              '<h3 class="pt-lead-title">Unlock the rest of the ' + esc(COMPANY) + ' paper</h3>' +
-              '<p class="pt-lead-sub">You finished ' + esc(sectionName) + '. Add your details to continue — your answers and score are saved against them, so you can close this tab and pick up where you left off.</p>' +
-            '</div>' +
-            '<div id="eg-form-wrap">' +
-              '<form class="pt-form" id="egForm" novalidate>' +
-                '<div class="pt-field pt-full"><label class="pt-label" for="eg-name">Full name</label>' +
-                  '<input class="pt-input" id="eg-name" type="text" autocomplete="name" placeholder="Your name" aria-describedby="eg-name-err"><p class="pt-err" id="eg-name-err"></p></div>' +
-                '<div class="pt-field"><label class="pt-label" for="eg-email">Email</label>' +
-                  '<input class="pt-input" id="eg-email" type="email" autocomplete="email" placeholder="you@college.edu" aria-describedby="eg-email-err"><p class="pt-err" id="eg-email-err"></p></div>' +
-                '<div class="pt-field"><label class="pt-label" for="eg-phone">Phone number</label>' +
-                  '<div class="pt-phone"><span class="pt-prefix">+91</span><input class="pt-input" id="eg-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" autocomplete="tel-national" aria-describedby="eg-phone-err"></div><p class="pt-err" id="eg-phone-err"></p></div>' +
-                '<div class="pt-field pt-full"><label class="pt-label" for="eg-college">College name</label>' +
-                  '<input class="pt-input" id="eg-college" type="text" autocomplete="organization" placeholder="e.g. VIT Vellore" aria-describedby="eg-college-err"><p class="pt-err" id="eg-college-err"></p></div>' +
-                '<div class="pt-field"><label class="pt-label" for="eg-year">Current year of study</label>' +
-                  '<select class="pt-select" id="eg-year"><option value="">Select</option>' +
-                    years.map(function (y) { return '<option value="' + y + '">' + y + '</option>'; }).join('') +
-                  '</select><p class="pt-err" id="eg-year-err"></p></div>' +
-                '<div class="pt-full"><button class="pt-submit" id="egSend" type="submit">Continue the paper</button>' +
-                  '<p class="pt-foot">Your details are saved with your score, so we can send you the result and the next paper for your target companies.</p></div>' +
-              '</form>' +
-            '</div>' +
-          '</section>';
-        }
-
-        function showGate(target) {
-          gatePending = target || { mode: 'between' };
-          pauseClock();
-          nextBtn.hidden = true;
-          var round = ROUNDS[GATE.round] || ROUNDS[0];
-          var section = (round.sections && round.sections[GATE.section]) ? round.sections[GATE.section].name : round.name;
-          prog.textContent = 'Section complete — save your place';
-          bodyEl.innerHTML = gateMarkup(section);
-          wireGate();
-          var gateEl = document.getElementById('exam-gate');
-          try { (gateEl || bodyEl).scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
-        }
-
-        function wireGate() {
-          var form = $('egForm');
-
-          function setErr(id, msg) {
-            var input = $(id), err = $(id + '-err'), wrap = input && input.closest ? input.closest('.pt-phone') : null;
-            if (!input) return;
-            if (msg) {
-              input.setAttribute('aria-invalid', 'true');
-              if (wrap) wrap.setAttribute('data-invalid', 'true');
-              if (err) { err.textContent = msg; err.classList.add('on'); }
-            } else {
-              input.removeAttribute('aria-invalid');
-              if (wrap) wrap.removeAttribute('data-invalid');
-              if (err) { err.textContent = ''; err.classList.remove('on'); }
-            }
-          }
-
-          function validate() {
-            var ok = true, first = null;
-            function fail(id, m) { setErr(id, m); ok = false; first = first || $(id); }
-            if ($('eg-name').value.trim().length < 2) fail('eg-name', 'Enter your full name.'); else setErr('eg-name', '');
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('eg-email').value.trim())) fail('eg-email', 'Enter a valid email address.'); else setErr('eg-email', '');
-            if (!/^[6-9]\d{9}$/.test($('eg-phone').value.replace(/\D/g, ''))) fail('eg-phone', 'Enter a valid 10-digit Indian mobile number.'); else setErr('eg-phone', '');
-            if ($('eg-college').value.trim().length < 3) fail('eg-college', 'Enter your college name.'); else setErr('eg-college', '');
-            if (!$('eg-year').value) fail('eg-year', 'Select your current year of study.'); else setErr('eg-year', '');
-            if (first) try { first.focus(); } catch (e) {}
-            return ok;
-          }
-
-          function admit(profile, leadId) {
-            PROFILE = {
-              leadId: leadId || null,
-              name: profile.name,
-              email: profile.email,
-              phone: profile.phone,
-              college: profile.college,
-              studyYear: profile.studyYear
-            };
-            saveState({ profile: PROFILE });
-            bodyEl.innerHTML = '';
-            unlockAfterGate();
-          }
-
-          form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            if (!validate()) return;
-            var btn = $('egSend');
-            var profile = {
-              name: $('eg-name').value.trim(),
-              email: $('eg-email').value.trim().toLowerCase(),
-              phone: '+91' + $('eg-phone').value.replace(/\D/g, ''),
-              college: $('eg-college').value.trim(),
-              studyYear: $('eg-year').value
-            };
-            btn.disabled = true; btn.textContent = 'Saving your place...';
-            postJson('/api/forms', {
-              form_type: 'exam-lead',
-              name: profile.name,
-              email: profile.email,
-              phone: profile.phone,
-              college: profile.college,
-              study_year: profile.studyYear,
-              company: COMPANY_ID,
-              paper_year: YEAR,
-              page_url: location.pathname,
-              utm_source: UTM.utm_source || '',
-              utm_medium: UTM.utm_medium || '',
-              utm_campaign: UTM.utm_campaign || ''
-            }).then(function (res) {
-              admit(profile, res && res.id);
-            }).catch(function (err) {
-              /* No backend (static preview) — still let them sit the paper.
-                 The score will not reach the sheet without a lead id. */
-              if (err.offline) { admit(profile, null); return; }
-              setErr('eg-email', err.message || 'Could not save your details. Try again.');
-              btn.disabled = false;
-              btn.textContent = 'Continue the paper';
-            });
-          });
-        }
-
-        function unlockAfterGate() {
-          var target = gatePending;
-          gatePending = null;
-          resumeClock();
-          if (target && target.mode === 'mid') {
-            RESTORE = { current: current, idx: target.idx, answers: target.answers };
-            renderMcq(ROUNDS[current]);
-            /* The gate saved the question we were on, not the one we unlock
-               into — persist the resume point so a reload lands there too. */
-            saveState({ idx: target.idx, answers: target.answers });
-          } else if (target && target.mode === 'between') {
-            if (current < ROUNDS.length - 1) startRound(current + 1);
-            else showFinal();
-          }
-        }
-
-        /* ── score submission ──────────────────────────────────────────── */
-        function pctFor(kind) {
-          for (var i = 0; i < results.length; i++) if (results[i].kind === kind) return results[i].pct;
-          return null;
-        }
-
-        function submitScore(overall, band, onSaved) {
+        /* ── local-only result save ────────────────────────────────────── */
+        /* Nothing leaves the browser: no lead id, no contact details and no
+           score endpoint are involved in a practice edition. */
+        function saveResult(overall, band, onSaved) {
           var el = $('cpu-save');
-          if (!PROFILE || !PROFILE.leadId) {
-            if (el) { el.className = 'cpu-save'; el.textContent = 'Your score was not saved — we could not create your lead record.'; }
-            return;
+          if (el) {
+            el.className = 'cpu-save ok';
+            el.textContent = 'Score saved on this device. No account or contact details were sent.';
           }
-          var payload = {
-            lead_id: PROFILE.leadId,
-            attempt: ATTEMPT,
-            company: COMPANY_ID,
-            paper_year: YEAR,
-            apt_pct: pctFor('apt'),
-            tech_pct: pctFor('tech'),
-            code_pct: pctFor('code'),
-            overall_pct: overall,
-            band: band,
-            duration_min: Math.max(1, Math.round((Date.now() - STARTED_AT) / 60000)),
-            page_url: location.pathname,
-            utm_source: UTM.utm_source || '',
-            utm_medium: UTM.utm_medium || '',
-            utm_campaign: UTM.utm_campaign || '',
-            device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop'
-          };
-          if (el) { el.className = 'cpu-save'; el.textContent = 'Saving your score...'; }
-          postJson('/api/exam-score', payload).then(function (res) {
-            if (el) {
-              el.className = 'cpu-save ok';
-              el.textContent = res.sheet === 'ok'
-                ? 'Score saved. Your report has been recorded.'
-                : 'Score saved to your profile.';
-            }
-            storeSet(ATTEMPT_KEY, (storeGet(ATTEMPT_KEY) || 0) + 1);
-            if (onSaved) onSaved();
-          }).catch(function () {
-            if (el) { el.className = 'cpu-save bad'; el.textContent = 'We could not save your score. Keep this page open and try again.'; }
-          });
+          storeSet(ATTEMPT_KEY, (storeGet(ATTEMPT_KEY) || 0) + 1);
+          if (onSaved) onSaved();
         }
 
         /* ── resume / restart ──────────────────────────────────────────── */
         function resetPaper() {
-          /* A retake keeps the captured profile — the candidate has already
-             signed up — but clears every answer and starts a new attempt. */
+          /* A retake clears the answers but keeps the attempt count on this
+             device. There is no account or profile to carry across. */
           var saved = storeGet(STORE_KEY) || {};
-          storeDel(STORE_KEY);
-          if (saved.profile) {
-            storeSet(STORE_KEY, {
-              v: 1,
-              company: COMPANY_ID,
-              year: YEAR,
-              tab: TAB_ID,
-              profile: saved.profile,
-              results: [],
-              current: 0,
-              phase: 'idle',
-              attempt: (saved.attempt || 1) + 1,
-              remaining: 0,
-              startedAt: Date.now(),
-              updated: Date.now()
-            });
-          }
+          storeSet(STORE_KEY, {
+            v: 1,
+            company: COMPANY_ID,
+            year: YEAR,
+            tab: TAB_ID,
+            results: [],
+            current: 0,
+            phase: 'idle',
+            attempt: (saved.attempt || 1) + 1,
+            remaining: 0,
+            startedAt: Date.now(),
+            updated: Date.now()
+          });
           location.reload();
         }
 
@@ -1692,12 +1537,11 @@
           var el = $('cpu-resume');
           if (!el) return;
           var label = saved.complete
-            ? 'you finished this paper'
+            ? 'you finished this edition'
             : (saved.phase === 'between'
               ? 'Round ' + (saved.current + 1) + ' is complete'
               : 'Round ' + (saved.current + 1) + (typeof saved.idx === 'number' ? ', question ' + (saved.idx + 1) : ''));
-          var who = (PROFILE && PROFILE.name) ? ', ' + escv(PROFILE.name.split(' ')[0]) : '';
-          el.innerHTML = '<span>Welcome back' + who + ' — ' + label + '.</span>' +
+          el.innerHTML = '<span>Welcome back — ' + label + '.</span>' +
             '<button type="button" id="cpu-restart">' + (saved.complete ? 'Retake paper' : 'Start over') + '</button>';
           el.hidden = false;
           $('cpu-restart').addEventListener('click', function () {
@@ -1712,7 +1556,6 @@
             nextBtn.textContent = 'Start round 1';
             return;
           }
-          if (saved.profile) PROFILE = saved.profile;
           if (saved.attempt) ATTEMPT = saved.attempt;
           results = saved.results || [];
           current = saved.current || 0;
@@ -1720,8 +1563,8 @@
           RESTORE = saved;
           LAST_WRITE = saved.updated || 0;
           if (saved.startedAt) STARTED_AT = saved.startedAt;
-          /* A retake has a profile but no progress yet: wait on the start
-             button instead of announcing "welcome back" to question 1. */
+          /* A retake has no progress yet: wait on the start button instead of
+             announcing "welcome back" to question 1. */
           var hasProgress = saved.complete || phase !== 'idle' || results.length > 0;
           if (hasProgress) showResumeBanner(saved);
 

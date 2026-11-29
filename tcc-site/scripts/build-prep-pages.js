@@ -18,7 +18,7 @@
  *   /prep+/dsa/<set>/                        problems with approaches
  *   /prep+/mcq/                              MCQ index
  *   /prep+/mcq/<set>/                        question set
- *   /prep+/companies/                        exam-pattern index (name tiles)
+ *   /prep+/companies/                        practice-paper index (company marks for identification)
  *   /prep+/companies/<id>/                   one company's rounds + focus
  *   /prep+/interview/                        role-based interview bank index
  *   /prep+/interview/<id>/                   one bank
@@ -85,9 +85,11 @@ function relPrefix(url) {
 /* extraCss lets page-specific generators (e.g. the multi-round company-paper
    generator) inject their own rules. Without it any CSS defined outside
    PREP_CSS is silently dropped and the page renders unstyled. */
-function page({ url, title, description, keywords, graph, body, extraScript = '', extraCss = '', activeNav = 'prep' }) {
+function page({ url, title, description, keywords, graph, body, extraScript = '', extraCss = '', activeNav = 'prep', ogImage = '/vs-ig-posts-youtube-thumbnail.png', dateModified = null }) {
   const p = relPrefix(url);
   const canonical = BASE + url;
+  const socialImage = /^https?:\/\//.test(ogImage) ? ogImage : BASE + (ogImage.startsWith('/') ? ogImage : '/' + ogImage);
+  const modifiedMeta = dateModified ? `<meta property="article:modified_time" content="${esc(dateModified)}" />` : '';
   const ld = graph
     ? `<script type="application/ld+json">\n    ${JSON.stringify(graph, null, 2)}\n    </script>`
     : '';
@@ -107,10 +109,12 @@ function page({ url, title, description, keywords, graph, body, extraScript = ''
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:site_name" content="The Coding Company (TCC)" />
-    <meta property="og:image" content="/vs-ig-posts-youtube-thumbnail.png" />
+    <meta property="og:image" content="${esc(socialImage)}" />
+    ${modifiedMeta}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
+    <meta name="twitter:image" content="${esc(socialImage)}" />
     <link rel="icon" type="image/x-icon" href="${p}favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="${p}assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="${p}assets/img/tcc-favicon-96.png" />
@@ -454,7 +458,7 @@ function breadcrumb(url, trail) {
   };
 }
 
-function webPage(url, title, desc, extra = []) {
+function webPage(url, title, desc, extra = [], dateModified = null) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -464,6 +468,7 @@ function webPage(url, title, desc, extra = []) {
         url: BASE + url,
         name: title,
         description: desc,
+        ...(dateModified ? { dateModified } : {}),
         inLanguage: 'en',
         isPartOf: { '@id': `${BASE}/#website` },
         publisher: { '@type': 'Organization', name: 'The Coding Company', url: BASE },
@@ -496,12 +501,12 @@ function hubPage() {
   const url = '/prep+/';
   const title = 'TCC Prep+ | Interview & Placement Preparation — Aptitude, DSA, Mock Tests';
   const desc =
-    'Interview and placement preparation from The Coding Company: aptitude and reasoning banks with worked solutions, programming drills, DSA patterns, technical MCQs, company exam patterns and timed mock tests.';
+    'Interview and placement preparation from The Coding Company: aptitude, DSA, programming, technical MCQs, original company practice and timed mock tests.';
 
   const faqs = [
     {
       q: 'What is TCC Prep+?',
-      a: 'Prep+ is The Coding Company\\u2019s interview and placement preparation library. It covers aptitude and reasoning, programming exercises, data structures and algorithms, technical multiple-choice questions, company exam patterns and timed mock tests — all with worked solutions rather than answer keys alone.',
+      a: 'Prep+ is The Coding Company\\u2019s interview and placement preparation library. It covers aptitude and reasoning, programming exercises, data structures and algorithms, technical multiple-choice questions, original company practice editions and timed mock tests — all with worked solutions rather than answer keys alone.',
     },
     {
       q: 'Do I need to pay for TCC Prep+?',
@@ -513,7 +518,7 @@ function hubPage() {
     },
     {
       q: 'Which companies does Prep+ cover exam patterns for?',
-      a: 'Prep+ documents round structure, syllabus focus, duration and eligibility for major IT services, product and consulting employers including TCS NQT, Infosys, Wipro, Cognizant, Accenture, Zoho, Amazon, Deloitte, HCLTech and IBM. Pattern pages are descriptive and use plain name tiles, not company logos.',
+      a: 'Prep+ has original TCC practice editions for 71 companies across IT services, product, consulting and finance technology. Each hub shows TCC practice rounds and topic counts; official process, eligibility, salary and dates stay marked not published until an official source is verified.',
     },
     {
       q: 'Who writes the Prep+ questions?',
@@ -559,8 +564,8 @@ function hubPage() {
     { v: String(P.PREP_LANGS.length), l: 'Programming languages with hands-on drills' },
     { v: String(P.PREP_DSA.reduce((n, s) => n + s.problems.length, 0)), l: 'DSA problems organised by pattern' },
     { v: String(P.PREP_MCQ.reduce((n, s) => n + s.questions.length, 0)), l: 'Technical MCQ concept checks' },
-    { v: String(require('../data/companies-full.js').COMPANIES.length), l: 'Companies with year-wise practice papers' },
-    { v: String(require('../data/companies-full.js').COMPANIES.length * require('../data/prep-papers-v2.js').YEARS.length), l: 'Timed multi-round company papers' },
+    { v: String(require('../data/companies-full.js').COMPANIES.length), l: 'Companies with original practice editions' },
+    { v: String(require('../data/companies-full.js').COMPANIES.length * require('../data/prep-papers-v2.js').YEARS.length), l: 'Timed practice papers across three TCC editions' },
     { v: String(P.PREP_MOCK_TESTS.length), l: 'General timed mock tests' },
   ];
 
@@ -570,10 +575,10 @@ function hubPage() {
             <div class="prep-hero-in reveal">
               <div class="prep-pill"><span class="dot"></span> TCC Prep+ · Practice</div>
               <h1 class="prep-h1">Clear the round. <span class="accent">Then the next one.</span></h1>
-              <p class="prep-sub">Aptitude, coding, DSA and technical rounds &mdash; plus 213 timed company papers built on real hiring patterns.</p>
+              <p class="prep-sub">Aptitude, coding, DSA and technical rounds &mdash; plus 213 original, timed company practice papers built from TCC question banks.</p>
               <div class="prep-ctas">
-                <a class="btn" href="/prep+/mock-tests/">Take a timed mock test</a>
-                <a class="btn btn-ghost" href="/prep+/aptitude/">Start with aptitude</a>
+                <a class="btn" href="#tracks">See the six tracks</a>
+                <a class="btn btn-ghost" href="#how-to-use">How to use Prep+</a>
               </div>
             </div>
           </section>
@@ -591,7 +596,7 @@ ${stats
             </div>
           </section>
 
-          <section class="section band">
+          <section class="section band" id="tracks">
             <div class="container">
               <div class="eyebrow reveal" style="margin-bottom:16px">Preparation tracks</div>
               <h2 class="section-title reveal" style="margin-bottom:10px">Six tracks. One goal: the offer.</h2>
@@ -602,7 +607,7 @@ ${cards}
             </div>
           </section>
 
-          <section class="section">
+          <section class="section" id="how-to-use">
             <div class="container">
               <div class="eyebrow reveal" style="margin-bottom:16px">How to use Prep+</div>
               <h2 class="section-title reveal" style="margin-bottom:10px">Practise, diagnose, repeat</h2>
@@ -610,7 +615,7 @@ ${cards}
                 <div class="card step-card reveal"><div class="step-num">01</div><div class="step-title">Sit a mock test</div><div class="step-desc">Start with a timed paper to get a baseline and see where the marks actually go.</div></div>
                 <div class="card step-card reveal"><div class="step-num">02</div><div class="step-title">Read the topic</div><div class="step-desc">Open the topics behind your weakest sections and work the solutions, not just the answers.</div></div>
                 <div class="card step-card reveal"><div class="step-num">03</div><div class="step-title">Drill the pattern</div><div class="step-desc">Programming and DSA pages give you the exercise and a hint — write the code before reading on.</div></div>
-                <div class="card step-card reveal"><div class="step-num">04</div><div class="step-title">Target the company</div><div class="step-desc">Read that employer\\u2019s round structure and weight your revision to what it actually tests.</div></div>
+                <div class="card step-card reveal"><div class="step-num">04</div><div class="step-title">Target the company</div><div class="step-desc">Use the TCC practice rounds and topic counts to choose what to revise before a timed run.</div></div>
               </div>
             </div>
           </section>
@@ -1246,7 +1251,7 @@ function companiesIndex() {
               <h1 class="prep-h1">Pick a company. <span class="accent">Sit its paper.</span></h1>
               <p class="prep-sub">Every employer weights its rounds differently. Choose a company to see its hiring structure, then open a year-wise paper and take it against the clock — auto-scored, with a full review of every answer.</p>
               <div class="prep-ctas">
-                <a class="btn" href="/prep+/companies/tcs-nqt/2026/">Sit the TCS NQT 2026 paper</a>
+                <a class="btn" href="/prep+/companies/tcs/2026/">Sit the TCS 2026 practice edition</a>
                 <a class="btn btn-ghost" href="/prep+/mock-tests/">Browse all mock tests</a>
               </div>
             </div>
@@ -1254,7 +1259,7 @@ function companiesIndex() {
           <section class="section" style="padding-top:24px">
             <div class="container">
               <h2 class="section-title reveal" style="margin-bottom:10px">Choose your company</h2>
-              <p class="section-sub reveal">Each card opens the company&rsquo;s exam pattern and its year-wise practice papers. Tiles show a typographic wordmark, not company artwork — these pages are unaffiliated study guides.</p>
+              <p class="section-sub reveal">Each card opens the company&rsquo;s practice rounds and TCC editions. Company marks identify employers only; TCC is unaffiliated and no endorsement is implied.</p>
               <div class="logo-grid">
 ${P.PREP_COMPANIES.map((c) => {
   const plan = PAPERS.COMPANY_PAPERS[c.id];

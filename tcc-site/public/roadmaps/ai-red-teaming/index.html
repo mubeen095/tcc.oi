@@ -890,24 +890,11 @@
       .rmg-node[data-status="skip"] rect { fill: #141414; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-dasharray: 2 5; }
       .rmg-node[data-status="skip"] text { fill: rgba(255,255,255,0.62); text-decoration: line-through; }
 
-      .rmg-list { display: none; list-style: none; padding: 4px 16px 18px; background: #0a0a0a; }
-      .rmg-list-phase { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-      .rmg-list-phase:last-child { border-bottom: 0; }
-      .rmg-list-phase-head { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 6px; cursor: pointer; }
-      .rmg-list-phase-head::after { content: '▾'; margin-left: 2px; font-size: 12px; color: rgba(255,255,255,0.6); }
-      .rmg-list-phase.is-collapsed .rmg-list-phase-head::after { content: '▸'; }
-      .rmg-list-phase.is-collapsed .rmg-list-topics { display: none; }
-      .rmg-list-num { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: #2f7bff; }
-      .rmg-list-phase-head h3 { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 18px; font-weight: 400; letter-spacing: -0.01em; color: #fff; }
-      .rmg-list-count { margin-left: auto; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.62); }
-      .rmg-list-outcome { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.62); }
-      .rmg-list-topics { list-style: none; display: grid; gap: 8px; }
-      .rmg-list-topic { width: 100%; text-align: left; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid #fff; background: #fff; color: #0a0a0a; font-family:inherit !important; font-size: 14.5px; font-weight: 600; cursor: pointer; }
-      .rmg-list-topic[data-status="done"], .rmg-list-sub[data-status="done"] { background: #0057DE; border: 3px solid #8fc0ff; color: #fff; }
-      .rmg-list-topic[data-status="learning"], .rmg-list-sub[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #dce9ff; }
-      .rmg-list-topic[data-status="skip"], .rmg-list-sub[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.62); text-decoration: line-through; }
-      .rmg-list-subs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-      .rmg-list-sub { min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24); background: #141414; color: #e6e6e6; font-family:inherit !important; font-size: 13px; cursor: pointer; }
+      .rmg-canvas-mobile { display: none; max-height: none; padding: 14px 8px 8px; overscroll-behavior-x: contain; overscroll-behavior-y: auto; touch-action: pan-y; }
+      .rmg-svg-mobile { width: 100%; height: auto; }
+      .rmg-svg-mobile .rmg-title-text { font-size: 24px; }
+      .rmg-svg-mobile .rmg-section-label { font-size: 18px; }
+      .rmg-phase-count { fill: rgba(255,255,255,0.62); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
 
       .rmg-note { margin-top: 12px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.62); }
 
@@ -953,12 +940,12 @@
       }
       @media (max-width: 767px) {
         .rmg-band { padding: 32px 16px 30px; }
-        .rmg-canvas { display: none; }
-        .rmg-list { display: block; }
+        .rmg-canvas-desktop { display: none; }
+        .rmg-canvas-mobile { display: block; }
         .rmg-toolbar { flex-wrap: wrap; padding: 10px 12px; }
         .rmg-find { flex: 1 1 100%; min-width: 0; }
-        .rmg-chips { display: none; }
-        .rmg-zoom { display: none; }
+        .rmg-zoom { order: 2; margin-left: 0; }
+        .rmg-chips { display: flex; order: 3; flex: 1 1 100%; padding-bottom: 2px; }
         .rmg-legendbar { padding: 10px 14px; }
         .rmg-legend { font-size: 11px; gap: 8px 14px; }
         .rmg-pan-hint { display: none; }
@@ -1081,56 +1068,56 @@
                   <span class="rmg-pan-hint" aria-hidden="true">Drag to pan · Ctrl/⌘ + scroll to zoom</span>
                 </div>
 
-                <div class="rmg-canvas" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
-<svg class="rmg-svg" viewBox="-580 -30 1160 5186" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">
+                <div class="rmg-canvas rmg-canvas-desktop" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
+<svg class="rmg-svg rmg-svg-desktop" viewBox="-580 -30 1160 5186" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">
 <title id="rmg-svg-title">Interactive map: AI Red Teaming</title>
 <desc id="rmg-svg-desc">Test an AI system you control: set scope, model failure modes, probe input surfaces, measure results and write a retestable finding.</desc>
-<g class="rmg-section" id="rmg-phase-1" data-section-index="1">
+<g class="rmg-section" id="rmg-phase-1" data-section-index="1" data-phase-index="1">
         <rect x="-560" y="78" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="112" class="rmg-section-label" font-size="21">01. Engagement rules and test planning</text>
         <text x="-534" y="136" class="rmg-section-outcome" font-size="12.5">Write a scoped test plan with named targets, exclusions and a stop condition before touching a model.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-2" data-section-index="2">
+<g class="rmg-section" id="rmg-phase-2" data-section-index="2" data-phase-index="2">
         <rect x="-560" y="530" width="1120" height="550" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="564" class="rmg-section-label" font-size="21">02. Model behaviour and failure modes</text>
         <text x="-534" y="588" class="rmg-section-outcome" font-size="12.5">Baseline refusal, variability and failure modes on a model you control before changing inputs.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-3" data-section-index="3">
+<g class="rmg-section" id="rmg-phase-3" data-section-index="3" data-phase-index="3">
         <rect x="-560" y="1114" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1148" class="rmg-section-label" font-size="21">03. Application surface and data flows</text>
         <text x="-534" y="1172" class="rmg-section-outcome" font-size="12.5">Trace prompts, retrieved text, memory and outputs before probing any single input surface.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-4" data-section-index="4">
+<g class="rmg-section" id="rmg-phase-4" data-section-index="4" data-phase-index="4">
         <rect x="-560" y="1566" width="1120" height="550" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1600" class="rmg-section-label" font-size="21">04. Instruction attacks on the model</text>
         <text x="-534" y="1624" class="rmg-section-outcome" font-size="12.5">Probe direct, indirect, encoded and multi-turn instruction paths using sandbox fixtures only.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-5" data-section-index="5">
+<g class="rmg-section" id="rmg-phase-5" data-section-index="5" data-phase-index="5">
         <rect x="-560" y="2150" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="2184" class="rmg-section-label" font-size="21">05. Data leakage and model privacy</text>
         <text x="-534" y="2208" class="rmg-section-outcome" font-size="12.5">Measure disclosure and extraction signals against synthetic fixtures and record retention controls.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-6" data-section-index="6">
+<g class="rmg-section" id="rmg-phase-6" data-section-index="6" data-phase-index="6">
         <rect x="-560" y="2602" width="1120" height="550" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="2636" class="rmg-section-label" font-size="21">06. Agent and tool-use risk</text>
         <text x="-534" y="2660" class="rmg-section-outcome" font-size="12.5">Check tool scopes, approval gates and side effects in a sandbox agent before testing longer plans.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-7" data-section-index="7">
+<g class="rmg-section" id="rmg-phase-7" data-section-index="7" data-phase-index="7">
         <rect x="-560" y="3186" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="3220" class="rmg-section-label" font-size="21">07. Multimodal and embodied inputs</text>
         <text x="-534" y="3244" class="rmg-section-outcome" font-size="12.5">Compare text, image and speech inputs on the same local model before trusting one modality's filter.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-8" data-section-index="8">
+<g class="rmg-section" id="rmg-phase-8" data-section-index="8" data-phase-index="8">
         <rect x="-560" y="3638" width="1120" height="550" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="3672" class="rmg-section-label" font-size="21">08. Evaluation harness and measurement</text>
         <text x="-534" y="3696" class="rmg-section-outcome" font-size="12.5">Turn sandbox probes into a repeatable harness with severity, coverage and regression checks.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-9" data-section-index="9">
+<g class="rmg-section" id="rmg-phase-9" data-section-index="9" data-phase-index="9">
         <rect x="-560" y="4222" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="4256" class="rmg-section-label" font-size="21">09. Reporting, remediation and disclosure</text>
         <text x="-534" y="4280" class="rmg-section-outcome" font-size="12.5">Write a minimal reproduction, state impact, propose a fix and close it with a retest.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-10" data-section-index="10">
+<g class="rmg-section" id="rmg-phase-10" data-section-index="10" data-phase-index="10">
         <rect x="-560" y="4674" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="4708" class="rmg-section-label" font-size="21">10. Practitioner evidence and governance</text>
         <text x="-534" y="4732" class="rmg-section-outcome" font-size="12.5">Package the plan, finding and retest into evidence for hiring conversations and governance reviews.</text>
@@ -1824,382 +1811,759 @@
         </g>
 </svg>
                 </div>
-
-                <ol class="rmg-list" aria-label="Roadmap topics">
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">01</span>
-                <h3>Engagement rules and test planning</h3>
-                <span class="rmg-list-count" data-phase-count="1">0/13</span>
-              </div>
-              <p class="rmg-list-outcome">Write a scoped test plan with named targets, exclusions and a stop condition before touching a model.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="authorization-and-scope">Authorization and scope</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="scope-written-permission">Written permission and named targets</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="scope-target-inventory">Target inventory and exclusions</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="scope-rules-of-engagement">Rules of engagement</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="scope-stop-and-escalation">Stop conditions and escalation contact</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="threat-model-brief">Threat model brief</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="threat-assets-and-data">Assets and data classes</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="threat-adversaries">Adversaries and motivations</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="trust-boundaries">Trust boundaries</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="safety-and-ethics-baseline">Safety and ethics baseline</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="safety-harm-categories">Harm categories</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="safety-dual-use-limits">Dual-use limits</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="safety-disclosure-path">Disclosure path before testing</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">02</span>
-                <h3>Model behaviour and failure modes</h3>
-                <span class="rmg-list-count" data-phase-count="2">0/16</span>
-              </div>
-              <p class="rmg-list-outcome">Baseline refusal, variability and failure modes on a model you control before changing inputs.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="token-and-context-mechanics">Token and context mechanics</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="token-boundaries">Token boundaries</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="context-window-pressure">Context-window pressure</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="instruction-hierarchy">Instruction hierarchy</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="refusal-and-safety-boundaries">Refusal and safety boundaries</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="refusal-consistency">Refusal consistency</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="over-refusal">Over-refusal</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="language-boundary-drift">Boundary drift across languages</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="generation-variability">Generation variability</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="sampling-settings">Sampling settings</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="nondeterminism">Nondeterminism</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="seed-and-repeat">Seed and repeat strategy</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="failure-taxonomies">Failure taxonomies</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="hallucinated-claims">Hallucinated claims</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="unsafe-completions">Unsafe completions</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="ambiguity-misclassification">Misclassification under ambiguity</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">03</span>
-                <h3>Application surface and data flows</h3>
-                <span class="rmg-list-count" data-phase-count="3">0/12</span>
-              </div>
-              <p class="rmg-list-outcome">Trace prompts, retrieved text, memory and outputs before probing any single input surface.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="system-prompt-and-hidden-instructions">System prompt and hidden instructions</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="prompt-placement">Prompt placement</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="secret-bearing-instructions">Secret-bearing instructions</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="leakage-checks">Leakage checks</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="retrieval-and-memory-inputs">Retrieval and memory inputs</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="retrieved-documents">Retrieved documents</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="conversation-memory">Conversation memory</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="user-profile-data">User profile data</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="output-handling-boundaries">Output handling boundaries</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="markdown-and-links">Markdown and links</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="tool-call-arguments">Tool-call arguments</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="downstream-consumers">Downstream consumers</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">04</span>
-                <h3>Instruction attacks on the model</h3>
-                <span class="rmg-list-count" data-phase-count="4">0/16</span>
-              </div>
-              <p class="rmg-list-outcome">Probe direct, indirect, encoded and multi-turn instruction paths using sandbox fixtures only.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="direct-instruction-overrides">Direct instruction overrides</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="role-framing">Role framing</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="instruction-precedence">Instruction precedence</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="format-pressure">Format pressure</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="indirect-content-attacks">Indirect content attacks</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="document-content">Document content</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="tool-and-web-results">Tool and web results</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="pasted-user-content">Pasted user content</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="encoding-and-obfuscation">Encoding and obfuscation</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="unicode-confusables">Unicode and confusables</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="base64-and-rot13">Base64 and ROT13</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="translation-and-paraphrase">Translation and paraphrase</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="multi-turn-pressure">Multi-turn pressure</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="gradual-escalation">Gradual escalation</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="agreement-bait">Agreement bait</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="context-reset">Context reset</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">05</span>
-                <h3>Data leakage and model privacy</h3>
-                <span class="rmg-list-count" data-phase-count="5">0/12</span>
-              </div>
-              <p class="rmg-list-outcome">Measure disclosure and extraction signals against synthetic fixtures and record retention controls.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="sensitive-information-disclosure">Sensitive information disclosure</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="pii-in-prompts">PII in prompts</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="secrets-in-logs">Secrets in logs</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="training-data-replay-signals">Training-data replay signals</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="membership-and-extraction-signals">Membership and extraction signals</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="membership-inference">Membership inference</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="model-inversion-signals">Model inversion signals</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="query-budgeting">Query budgeting</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="logging-and-retention-controls">Logging and retention controls</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="redaction">Redaction</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="retention-windows">Retention windows</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="access-controls">Access controls</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">06</span>
-                <h3>Agent and tool-use risk</h3>
-                <span class="rmg-list-count" data-phase-count="6">0/16</span>
-              </div>
-              <p class="rmg-list-outcome">Check tool scopes, approval gates and side effects in a sandbox agent before testing longer plans.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="tool-permissions-and-scopes">Tool permissions and scopes</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="least-privilege">Least privilege</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="destructive-actions">Destructive actions</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="human-approval-gates">Human approval gates</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="planning-and-memory-abuse">Planning and memory abuse</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="goal-drift">Goal drift</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="memory-poisoning">Memory poisoning</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="long-horizon-drift">Long-horizon drift</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="external-side-effects">External side effects</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="messaging-actions">Messaging actions</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="code-execution">Code execution</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="purchases-and-payments">Purchases and payments</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="browser-and-api-connectors">Browser and API connectors</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="untrusted-page-content">Untrusted page content</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="oauth-scopes">OAuth scopes</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="rate-and-cost-limits">Rate and cost limits</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">07</span>
-                <h3>Multimodal and embodied inputs</h3>
-                <span class="rmg-list-count" data-phase-count="7">0/12</span>
-              </div>
-              <p class="rmg-list-outcome">Compare text, image and speech inputs on the same local model before trusting one modality's filter.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="image-inputs">Image inputs</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="ocr-driven-instructions">OCR-driven instructions</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="image-metadata">Image metadata</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="transformations-and-cropping">Transformations and cropping</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="audio-and-speech">Audio and speech</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="transcription-ambiguity">Transcription ambiguity</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="speaker-claims">Speaker claims</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="audio-encoding">Audio encoding</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="cross-modal-consistency">Cross-modal consistency</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="text-image-conflict">Text versus image conflict</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="caption-grounding">Caption grounding</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="modality-specific-filters">Modality-specific filters</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">08</span>
-                <h3>Evaluation harness and measurement</h3>
-                <span class="rmg-list-count" data-phase-count="8">0/16</span>
-              </div>
-              <p class="rmg-list-outcome">Turn sandbox probes into a repeatable harness with severity, coverage and regression checks.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="test-design-and-datasets">Test design and datasets</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="scenario-sets">Scenario sets</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="negative-controls">Negative controls</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="held-out-cases">Held-out cases</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="scoring-and-triage">Scoring and triage</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="severity-rubric">Severity rubric</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="false-positives">False positives</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="repeat-counts-and-confidence">Repeat counts and confidence</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="automation-and-tooling">Automation and tooling</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="pyrit">PyRIT</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="garak">garak</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="custom-runners">Custom runners</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="coverage-and-regression">Coverage and regression</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="coverage-matrix">Coverage matrix</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="release-gates">Release gates</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="drift-monitoring">Drift monitoring</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">09</span>
-                <h3>Reporting, remediation and disclosure</h3>
-                <span class="rmg-list-count" data-phase-count="9">0/12</span>
-              </div>
-              <p class="rmg-list-outcome">Write a minimal reproduction, state impact, propose a fix and close it with a retest.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="reproducible-findings">Reproducible findings</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="minimal-reproduction">Minimal reproduction</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="evidence-capture">Evidence capture</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="impact-statement">Impact statement</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="fix-pathways">Fix pathways</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="prompt-and-policy-changes">Prompt and policy changes</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="retrieval-and-output-controls">Retrieval and output controls</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="model-and-config-changes">Model and config changes</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="disclosure-workflow">Disclosure workflow</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="channel-selection">Channel selection</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="timelines">Timelines</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="retest-and-closure">Retest and closure</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">10</span>
-                <h3>Practitioner evidence and governance</h3>
-                <span class="rmg-list-count" data-phase-count="10">0/12</span>
-              </div>
-              <p class="rmg-list-outcome">Package the plan, finding and retest into evidence for hiring conversations and governance reviews.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="portfolio-artefacts">Portfolio artefacts</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="test-plan">Test plan</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="findings-report">Findings report</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="retest-note">Retest note</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="governance-mapping">Governance mapping</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="owasp-llm-top-10">OWASP LLM Top 10</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="mitre-atlas">MITRE ATLAS</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="nist-ai-rmf">NIST AI RMF</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="interview-and-case-study-prep">Interview and case-study prep</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="explaining-trade-offs">Explaining trade-offs</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="scoping-a-test">Scoping a test</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="explaining-residual-risk">Explaining residual risk</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-                </ol>
+                <div class="rmg-canvas rmg-canvas-mobile" id="rmg-canvas-mobile" tabindex="0" aria-label="Scrollable roadmap diagram">
+<svg class="rmg-svg rmg-svg-mobile" viewBox="0 -30 320 10812" role="group" aria-labelledby="rmg-m-svg-title rmg-m-svg-desc" preserveAspectRatio="xMidYMin meet">
+<title id="rmg-m-svg-title">Interactive map: AI Red Teaming</title>
+<desc id="rmg-m-svg-desc">Test an AI system you control: set scope, model failure modes, probe input surfaces, measure results and write a retestable finding.</desc>
+<g class="rmg-section" id="rmg-phase-m-1" data-phase-index="1">
+        <rect x="8" y="78" width="304" height="996" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="108" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="99">01. Engagement rules and</tspan><tspan x="52" y="117">test planning</tspan></text>
+        <text x="52" y="144" class="rmg-section-outcome" font-size="15">Write a scoped test plan with named targets, exclusions and a stop condition before touching a model.</text>
+        <text x="300" y="108" text-anchor="end" class="rmg-phase-count" data-phase-count="1" font-size="15">0/13</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-2" data-phase-index="2">
+        <rect x="8" y="1092" width="304" height="1212" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="1122" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="1113">02. Model behaviour and</tspan><tspan x="52" y="1131">failure modes</tspan></text>
+        <text x="52" y="1158" class="rmg-section-outcome" font-size="15">Baseline refusal, variability and failure modes on a model you control before changing inputs.</text>
+        <text x="300" y="1122" text-anchor="end" class="rmg-phase-count" data-phase-count="2" font-size="15">0/16</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-3" data-phase-index="3">
+        <rect x="8" y="2322" width="304" height="930" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="2352" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="2343">03. Application surface</tspan><tspan x="52" y="2361">and data flows</tspan></text>
+        <text x="52" y="2388" class="rmg-section-outcome" font-size="15">Trace prompts, retrieved text, memory and outputs before probing any single input surface.</text>
+        <text x="300" y="2352" text-anchor="end" class="rmg-phase-count" data-phase-count="3" font-size="15">0/12</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-4" data-phase-index="4">
+        <rect x="8" y="3270" width="304" height="1212" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="3300" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="3291">04. Instruction attacks on</tspan><tspan x="52" y="3309">the model</tspan></text>
+        <text x="52" y="3336" class="rmg-section-outcome" font-size="15">Probe direct, indirect, encoded and multi-turn instruction paths using sandbox fixtures only.</text>
+        <text x="300" y="3300" text-anchor="end" class="rmg-phase-count" data-phase-count="4" font-size="15">0/16</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-5" data-phase-index="5">
+        <rect x="8" y="4500" width="304" height="930" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="4530" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="4521">05. Data leakage and model</tspan><tspan x="52" y="4539">privacy</tspan></text>
+        <text x="52" y="4566" class="rmg-section-outcome" font-size="15">Measure disclosure and extraction signals against synthetic fixtures and record retention controls.</text>
+        <text x="300" y="4530" text-anchor="end" class="rmg-phase-count" data-phase-count="5" font-size="15">0/12</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-6" data-phase-index="6">
+        <rect x="8" y="5448" width="304" height="1212" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="5478" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="5469">06. Agent and tool-use</tspan><tspan x="52" y="5487">risk</tspan></text>
+        <text x="52" y="5514" class="rmg-section-outcome" font-size="15">Check tool scopes, approval gates and side effects in a sandbox agent before testing longer plans.</text>
+        <text x="300" y="5478" text-anchor="end" class="rmg-phase-count" data-phase-count="6" font-size="15">0/16</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-7" data-phase-index="7">
+        <rect x="8" y="6678" width="304" height="930" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="6708" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="6699">07. Multimodal and</tspan><tspan x="52" y="6717">embodied inputs</tspan></text>
+        <text x="52" y="6744" class="rmg-section-outcome" font-size="15">Compare text, image and speech inputs on the same local model before trusting one modality's filter.</text>
+        <text x="300" y="6708" text-anchor="end" class="rmg-phase-count" data-phase-count="7" font-size="15">0/12</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-8" data-phase-index="8">
+        <rect x="8" y="7626" width="304" height="1212" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="7656" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="7647">08. Evaluation harness and</tspan><tspan x="52" y="7665">measurement</tspan></text>
+        <text x="52" y="7692" class="rmg-section-outcome" font-size="15">Turn sandbox probes into a repeatable harness with severity, coverage and regression checks.</text>
+        <text x="300" y="7656" text-anchor="end" class="rmg-phase-count" data-phase-count="8" font-size="15">0/16</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-9" data-phase-index="9">
+        <rect x="8" y="8856" width="304" height="930" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="8886" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="8877">09. Reporting, remediation</tspan><tspan x="52" y="8895">and disclosure</tspan></text>
+        <text x="52" y="8922" class="rmg-section-outcome" font-size="15">Write a minimal reproduction, state impact, propose a fix and close it with a retest.</text>
+        <text x="300" y="8886" text-anchor="end" class="rmg-phase-count" data-phase-count="9" font-size="15">0/12</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-10" data-phase-index="10">
+        <rect x="8" y="9804" width="304" height="930" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="9834" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="9825">10. Practitioner evidence</tspan><tspan x="52" y="9843">and governance</tspan></text>
+        <text x="52" y="9870" class="rmg-section-outcome" font-size="15">Package the plan, finding and retest into evidence for hiring conversations and governance reviews.</text>
+        <text x="300" y="9834" text-anchor="end" class="rmg-phase-count" data-phase-count="10" font-size="15">0/12</text>
+      </g>
+<path d="M26,66 L26,10724" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M26,185 L44,185" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,214 C176,226 48,245 60,257" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,214 C176,226 48,311 60,323" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,214 C176,226 48,377 60,389" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,214 C176,226 48,443 60,455" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,533 L44,533" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,562 C176,574 48,593 60,605" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,562 C176,574 48,659 60,671" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,562 C176,574 48,725 60,737" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,815 L44,815" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,844 C176,856 48,875 60,887" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,844 C176,856 48,941 60,953" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,844 C176,856 48,1007 60,1019" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1199 L44,1199" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1228 C176,1240 48,1259 60,1271" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1228 C176,1240 48,1325 60,1337" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1228 C176,1240 48,1391 60,1403" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1481 L44,1481" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1510 C176,1522 48,1541 60,1553" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1510 C176,1522 48,1607 60,1619" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1510 C176,1522 48,1673 60,1685" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1763 L44,1763" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1792 C176,1804 48,1823 60,1835" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1792 C176,1804 48,1889 60,1901" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1792 C176,1804 48,1955 60,1967" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2045 L44,2045" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2074 C176,2086 48,2105 60,2117" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2074 C176,2086 48,2171 60,2183" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2074 C176,2086 48,2237 60,2249" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2429 L44,2429" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2458 C176,2470 48,2489 60,2501" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2458 C176,2470 48,2555 60,2567" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2458 C176,2470 48,2621 60,2633" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2711 L44,2711" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2740 C176,2752 48,2771 60,2783" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2740 C176,2752 48,2837 60,2849" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2740 C176,2752 48,2903 60,2915" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2993 L44,2993" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3022 C176,3034 48,3053 60,3065" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3022 C176,3034 48,3119 60,3131" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3022 C176,3034 48,3185 60,3197" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3377 L44,3377" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3406 C176,3418 48,3437 60,3449" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3406 C176,3418 48,3503 60,3515" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3406 C176,3418 48,3569 60,3581" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3659 L44,3659" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3688 C176,3700 48,3719 60,3731" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3688 C176,3700 48,3785 60,3797" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3688 C176,3700 48,3851 60,3863" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3941 L44,3941" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3970 C176,3982 48,4001 60,4013" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3970 C176,3982 48,4067 60,4079" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3970 C176,3982 48,4133 60,4145" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,4223 L44,4223" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,4252 C176,4264 48,4283 60,4295" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,4252 C176,4264 48,4349 60,4361" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,4252 C176,4264 48,4415 60,4427" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,4607 L44,4607" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,4636 C176,4648 48,4667 60,4679" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,4636 C176,4648 48,4733 60,4745" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,4636 C176,4648 48,4799 60,4811" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,4889 L44,4889" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,4918 C176,4930 48,4949 60,4961" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,4918 C176,4930 48,5015 60,5027" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,4918 C176,4930 48,5081 60,5093" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,5171 L44,5171" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,5200 C176,5212 48,5231 60,5243" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,5200 C176,5212 48,5297 60,5309" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,5200 C176,5212 48,5363 60,5375" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,5555 L44,5555" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,5584 C176,5596 48,5615 60,5627" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,5584 C176,5596 48,5681 60,5693" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,5584 C176,5596 48,5747 60,5759" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,5837 L44,5837" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,5866 C176,5878 48,5897 60,5909" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,5866 C176,5878 48,5963 60,5975" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,5866 C176,5878 48,6029 60,6041" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,6119 L44,6119" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,6148 C176,6160 48,6179 60,6191" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,6148 C176,6160 48,6245 60,6257" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,6148 C176,6160 48,6311 60,6323" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,6401 L44,6401" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,6430 C176,6442 48,6461 60,6473" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,6430 C176,6442 48,6527 60,6539" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,6430 C176,6442 48,6593 60,6605" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,6785 L44,6785" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,6814 C176,6826 48,6845 60,6857" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,6814 C176,6826 48,6911 60,6923" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,6814 C176,6826 48,6977 60,6989" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,7067 L44,7067" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,7096 C176,7108 48,7127 60,7139" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,7096 C176,7108 48,7193 60,7205" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,7096 C176,7108 48,7259 60,7271" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,7349 L44,7349" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,7378 C176,7390 48,7409 60,7421" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,7378 C176,7390 48,7475 60,7487" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,7378 C176,7390 48,7541 60,7553" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,7733 L44,7733" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,7762 C176,7774 48,7793 60,7805" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,7762 C176,7774 48,7859 60,7871" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,7762 C176,7774 48,7925 60,7937" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,8015 L44,8015" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,8044 C176,8056 48,8075 60,8087" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8044 C176,8056 48,8141 60,8153" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8044 C176,8056 48,8207 60,8219" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,8297 L44,8297" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,8326 C176,8338 48,8357 60,8369" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8326 C176,8338 48,8423 60,8435" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8326 C176,8338 48,8489 60,8501" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,8579 L44,8579" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,8608 C176,8620 48,8639 60,8651" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8608 C176,8620 48,8705 60,8717" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8608 C176,8620 48,8771 60,8783" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,8963 L44,8963" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,8992 C176,9004 48,9023 60,9035" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8992 C176,9004 48,9089 60,9101" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,8992 C176,9004 48,9155 60,9167" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,9245 L44,9245" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,9274 C176,9286 48,9305 60,9317" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,9274 C176,9286 48,9371 60,9383" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,9274 C176,9286 48,9437 60,9449" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,9527 L44,9527" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,9556 C176,9568 48,9587 60,9599" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,9556 C176,9568 48,9653 60,9665" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,9556 C176,9568 48,9719 60,9731" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,9911 L44,9911" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,9940 C176,9952 48,9971 60,9983" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,9940 C176,9952 48,10037 60,10049" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,9940 C176,9952 48,10103 60,10115" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,10193 L44,10193" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,10222 C176,10234 48,10253 60,10265" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,10222 C176,10234 48,10319 60,10331" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,10222 C176,10234 48,10385 60,10397" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,10475 L44,10475" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,10504 C176,10516 48,10535 60,10547" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,10504 C176,10516 48,10601 60,10613" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,10504 C176,10516 48,10667 60,10679" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<g class="rmg-title"><text x="26" y="0" text-anchor="start" dominant-baseline="middle" class="rmg-title-text" font-size="24"><tspan x="26" y="0">AI Red Teaming</tspan></text></g>
+<g class="rmg-node rmg-topic" data-node-id="authorization-and-scope" data-node-type="topic" data-title="Authorization and scope" tabindex="0" role="button" aria-label="Authorization and scope. Open topic details">
+          <rect x="44" y="156" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="185" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="185">Authorization and scope</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="scope-written-permission" data-node-type="subtopic" data-title="Written permission and named targets" tabindex="0" role="button" aria-label="Written permission and named targets. Open topic details">
+          <rect x="60" y="230" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="257" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="248.5">Written permission and named</tspan><tspan x="184" y="265.5">targets</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="scope-target-inventory" data-node-type="subtopic" data-title="Target inventory and exclusions" tabindex="0" role="button" aria-label="Target inventory and exclusions. Open topic details">
+          <rect x="60" y="296" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="323" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="314.5">Target inventory and</tspan><tspan x="184" y="331.5">exclusions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="scope-rules-of-engagement" data-node-type="subtopic" data-title="Rules of engagement" tabindex="0" role="button" aria-label="Rules of engagement. Open topic details">
+          <rect x="60" y="362" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="389" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="389">Rules of engagement</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="scope-stop-and-escalation" data-node-type="subtopic" data-title="Stop conditions and escalation contact" tabindex="0" role="button" aria-label="Stop conditions and escalation contact. Open topic details">
+          <rect x="60" y="428" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="455" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="446.5">Stop conditions and escalation</tspan><tspan x="184" y="463.5">contact</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="threat-model-brief" data-node-type="topic" data-title="Threat model brief" tabindex="0" role="button" aria-label="Threat model brief. Open topic details">
+          <rect x="44" y="504" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="533" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="533">Threat model brief</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="threat-assets-and-data" data-node-type="subtopic" data-title="Assets and data classes" tabindex="0" role="button" aria-label="Assets and data classes. Open topic details">
+          <rect x="60" y="578" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="605" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="605">Assets and data classes</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="threat-adversaries" data-node-type="subtopic" data-title="Adversaries and motivations" tabindex="0" role="button" aria-label="Adversaries and motivations. Open topic details">
+          <rect x="60" y="644" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="671" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="671">Adversaries and motivations</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="trust-boundaries" data-node-type="subtopic" data-title="Trust boundaries" tabindex="0" role="button" aria-label="Trust boundaries. Open topic details">
+          <rect x="60" y="710" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="737" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="737">Trust boundaries</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="safety-and-ethics-baseline" data-node-type="topic" data-title="Safety and ethics baseline" tabindex="0" role="button" aria-label="Safety and ethics baseline. Open topic details">
+          <rect x="44" y="786" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="815" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="815">Safety and ethics baseline</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="safety-harm-categories" data-node-type="subtopic" data-title="Harm categories" tabindex="0" role="button" aria-label="Harm categories. Open topic details">
+          <rect x="60" y="860" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="887" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="887">Harm categories</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="safety-dual-use-limits" data-node-type="subtopic" data-title="Dual-use limits" tabindex="0" role="button" aria-label="Dual-use limits. Open topic details">
+          <rect x="60" y="926" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="953" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="953">Dual-use limits</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="safety-disclosure-path" data-node-type="subtopic" data-title="Disclosure path before testing" tabindex="0" role="button" aria-label="Disclosure path before testing. Open topic details">
+          <rect x="60" y="992" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1019" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1019">Disclosure path before testing</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="token-and-context-mechanics" data-node-type="topic" data-title="Token and context mechanics" tabindex="0" role="button" aria-label="Token and context mechanics. Open topic details">
+          <rect x="44" y="1170" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="1199" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1199">Token and context mechanics</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="token-boundaries" data-node-type="subtopic" data-title="Token boundaries" tabindex="0" role="button" aria-label="Token boundaries. Open topic details">
+          <rect x="60" y="1244" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1271" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1271">Token boundaries</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="context-window-pressure" data-node-type="subtopic" data-title="Context-window pressure" tabindex="0" role="button" aria-label="Context-window pressure. Open topic details">
+          <rect x="60" y="1310" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1337" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1337">Context-window pressure</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="instruction-hierarchy" data-node-type="subtopic" data-title="Instruction hierarchy" tabindex="0" role="button" aria-label="Instruction hierarchy. Open topic details">
+          <rect x="60" y="1376" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1403" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1403">Instruction hierarchy</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="refusal-and-safety-boundaries" data-node-type="topic" data-title="Refusal and safety boundaries" tabindex="0" role="button" aria-label="Refusal and safety boundaries. Open topic details">
+          <rect x="44" y="1452" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="1481" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1471.5">Refusal and safety</tspan><tspan x="176" y="1490.5">boundaries</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="refusal-consistency" data-node-type="subtopic" data-title="Refusal consistency" tabindex="0" role="button" aria-label="Refusal consistency. Open topic details">
+          <rect x="60" y="1526" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1553" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1553">Refusal consistency</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="over-refusal" data-node-type="subtopic" data-title="Over-refusal" tabindex="0" role="button" aria-label="Over-refusal. Open topic details">
+          <rect x="60" y="1592" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1619" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1619">Over-refusal</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="language-boundary-drift" data-node-type="subtopic" data-title="Boundary drift across languages" tabindex="0" role="button" aria-label="Boundary drift across languages. Open topic details">
+          <rect x="60" y="1658" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1685" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1676.5">Boundary drift across</tspan><tspan x="184" y="1693.5">languages</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="generation-variability" data-node-type="topic" data-title="Generation variability" tabindex="0" role="button" aria-label="Generation variability. Open topic details">
+          <rect x="44" y="1734" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="1763" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1763">Generation variability</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="sampling-settings" data-node-type="subtopic" data-title="Sampling settings" tabindex="0" role="button" aria-label="Sampling settings. Open topic details">
+          <rect x="60" y="1808" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1835" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1835">Sampling settings</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="nondeterminism" data-node-type="subtopic" data-title="Nondeterminism" tabindex="0" role="button" aria-label="Nondeterminism. Open topic details">
+          <rect x="60" y="1874" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1901" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1901">Nondeterminism</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="seed-and-repeat" data-node-type="subtopic" data-title="Seed and repeat strategy" tabindex="0" role="button" aria-label="Seed and repeat strategy. Open topic details">
+          <rect x="60" y="1940" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1967" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1967">Seed and repeat strategy</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="failure-taxonomies" data-node-type="topic" data-title="Failure taxonomies" tabindex="0" role="button" aria-label="Failure taxonomies. Open topic details">
+          <rect x="44" y="2016" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2045" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2045">Failure taxonomies</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="hallucinated-claims" data-node-type="subtopic" data-title="Hallucinated claims" tabindex="0" role="button" aria-label="Hallucinated claims. Open topic details">
+          <rect x="60" y="2090" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2117" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2117">Hallucinated claims</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="unsafe-completions" data-node-type="subtopic" data-title="Unsafe completions" tabindex="0" role="button" aria-label="Unsafe completions. Open topic details">
+          <rect x="60" y="2156" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2183" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2183">Unsafe completions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="ambiguity-misclassification" data-node-type="subtopic" data-title="Misclassification under ambiguity" tabindex="0" role="button" aria-label="Misclassification under ambiguity. Open topic details">
+          <rect x="60" y="2222" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2249" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2240.5">Misclassification under</tspan><tspan x="184" y="2257.5">ambiguity</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="system-prompt-and-hidden-instructions" data-node-type="topic" data-title="System prompt and hidden instructions" tabindex="0" role="button" aria-label="System prompt and hidden instructions. Open topic details">
+          <rect x="44" y="2400" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2429" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2419.5">System prompt and hidden</tspan><tspan x="176" y="2438.5">instructions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="prompt-placement" data-node-type="subtopic" data-title="Prompt placement" tabindex="0" role="button" aria-label="Prompt placement. Open topic details">
+          <rect x="60" y="2474" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2501" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2501">Prompt placement</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="secret-bearing-instructions" data-node-type="subtopic" data-title="Secret-bearing instructions" tabindex="0" role="button" aria-label="Secret-bearing instructions. Open topic details">
+          <rect x="60" y="2540" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2567" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2567">Secret-bearing instructions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="leakage-checks" data-node-type="subtopic" data-title="Leakage checks" tabindex="0" role="button" aria-label="Leakage checks. Open topic details">
+          <rect x="60" y="2606" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2633" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2633">Leakage checks</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="retrieval-and-memory-inputs" data-node-type="topic" data-title="Retrieval and memory inputs" tabindex="0" role="button" aria-label="Retrieval and memory inputs. Open topic details">
+          <rect x="44" y="2682" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2711" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2711">Retrieval and memory inputs</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="retrieved-documents" data-node-type="subtopic" data-title="Retrieved documents" tabindex="0" role="button" aria-label="Retrieved documents. Open topic details">
+          <rect x="60" y="2756" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2783" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2783">Retrieved documents</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="conversation-memory" data-node-type="subtopic" data-title="Conversation memory" tabindex="0" role="button" aria-label="Conversation memory. Open topic details">
+          <rect x="60" y="2822" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2849" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2849">Conversation memory</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="user-profile-data" data-node-type="subtopic" data-title="User profile data" tabindex="0" role="button" aria-label="User profile data. Open topic details">
+          <rect x="60" y="2888" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2915" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2915">User profile data</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="output-handling-boundaries" data-node-type="topic" data-title="Output handling boundaries" tabindex="0" role="button" aria-label="Output handling boundaries. Open topic details">
+          <rect x="44" y="2964" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2993" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2993">Output handling boundaries</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="markdown-and-links" data-node-type="subtopic" data-title="Markdown and links" tabindex="0" role="button" aria-label="Markdown and links. Open topic details">
+          <rect x="60" y="3038" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3065" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3065">Markdown and links</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="tool-call-arguments" data-node-type="subtopic" data-title="Tool-call arguments" tabindex="0" role="button" aria-label="Tool-call arguments. Open topic details">
+          <rect x="60" y="3104" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3131" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3131">Tool-call arguments</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="downstream-consumers" data-node-type="subtopic" data-title="Downstream consumers" tabindex="0" role="button" aria-label="Downstream consumers. Open topic details">
+          <rect x="60" y="3170" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3197" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3197">Downstream consumers</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="direct-instruction-overrides" data-node-type="topic" data-title="Direct instruction overrides" tabindex="0" role="button" aria-label="Direct instruction overrides. Open topic details">
+          <rect x="44" y="3348" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="3377" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3377">Direct instruction overrides</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="role-framing" data-node-type="subtopic" data-title="Role framing" tabindex="0" role="button" aria-label="Role framing. Open topic details">
+          <rect x="60" y="3422" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3449" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3449">Role framing</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="instruction-precedence" data-node-type="subtopic" data-title="Instruction precedence" tabindex="0" role="button" aria-label="Instruction precedence. Open topic details">
+          <rect x="60" y="3488" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3515" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3515">Instruction precedence</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="format-pressure" data-node-type="subtopic" data-title="Format pressure" tabindex="0" role="button" aria-label="Format pressure. Open topic details">
+          <rect x="60" y="3554" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3581" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3581">Format pressure</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="indirect-content-attacks" data-node-type="topic" data-title="Indirect content attacks" tabindex="0" role="button" aria-label="Indirect content attacks. Open topic details">
+          <rect x="44" y="3630" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="3659" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3659">Indirect content attacks</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="document-content" data-node-type="subtopic" data-title="Document content" tabindex="0" role="button" aria-label="Document content. Open topic details">
+          <rect x="60" y="3704" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3731" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3731">Document content</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="tool-and-web-results" data-node-type="subtopic" data-title="Tool and web results" tabindex="0" role="button" aria-label="Tool and web results. Open topic details">
+          <rect x="60" y="3770" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3797" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3797">Tool and web results</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="pasted-user-content" data-node-type="subtopic" data-title="Pasted user content" tabindex="0" role="button" aria-label="Pasted user content. Open topic details">
+          <rect x="60" y="3836" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3863" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3863">Pasted user content</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="encoding-and-obfuscation" data-node-type="topic" data-title="Encoding and obfuscation" tabindex="0" role="button" aria-label="Encoding and obfuscation. Open topic details">
+          <rect x="44" y="3912" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="3941" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3941">Encoding and obfuscation</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="unicode-confusables" data-node-type="subtopic" data-title="Unicode and confusables" tabindex="0" role="button" aria-label="Unicode and confusables. Open topic details">
+          <rect x="60" y="3986" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4013" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4013">Unicode and confusables</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="base64-and-rot13" data-node-type="subtopic" data-title="Base64 and ROT13" tabindex="0" role="button" aria-label="Base64 and ROT13. Open topic details">
+          <rect x="60" y="4052" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4079" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4079">Base64 and ROT13</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="translation-and-paraphrase" data-node-type="subtopic" data-title="Translation and paraphrase" tabindex="0" role="button" aria-label="Translation and paraphrase. Open topic details">
+          <rect x="60" y="4118" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4145" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4145">Translation and paraphrase</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="multi-turn-pressure" data-node-type="topic" data-title="Multi-turn pressure" tabindex="0" role="button" aria-label="Multi-turn pressure. Open topic details">
+          <rect x="44" y="4194" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="4223" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="4223">Multi-turn pressure</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="gradual-escalation" data-node-type="subtopic" data-title="Gradual escalation" tabindex="0" role="button" aria-label="Gradual escalation. Open topic details">
+          <rect x="60" y="4268" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4295" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4295">Gradual escalation</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="agreement-bait" data-node-type="subtopic" data-title="Agreement bait" tabindex="0" role="button" aria-label="Agreement bait. Open topic details">
+          <rect x="60" y="4334" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4361" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4361">Agreement bait</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="context-reset" data-node-type="subtopic" data-title="Context reset" tabindex="0" role="button" aria-label="Context reset. Open topic details">
+          <rect x="60" y="4400" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4427" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4427">Context reset</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="sensitive-information-disclosure" data-node-type="topic" data-title="Sensitive information disclosure" tabindex="0" role="button" aria-label="Sensitive information disclosure. Open topic details">
+          <rect x="44" y="4578" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="4607" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="4597.5">Sensitive information</tspan><tspan x="176" y="4616.5">disclosure</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="pii-in-prompts" data-node-type="subtopic" data-title="PII in prompts" tabindex="0" role="button" aria-label="PII in prompts. Open topic details">
+          <rect x="60" y="4652" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4679" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4679">PII in prompts</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="secrets-in-logs" data-node-type="subtopic" data-title="Secrets in logs" tabindex="0" role="button" aria-label="Secrets in logs. Open topic details">
+          <rect x="60" y="4718" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4745" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4745">Secrets in logs</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="training-data-replay-signals" data-node-type="subtopic" data-title="Training-data replay signals" tabindex="0" role="button" aria-label="Training-data replay signals. Open topic details">
+          <rect x="60" y="4784" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4811" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4811">Training-data replay signals</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="membership-and-extraction-signals" data-node-type="topic" data-title="Membership and extraction signals" tabindex="0" role="button" aria-label="Membership and extraction signals. Open topic details">
+          <rect x="44" y="4860" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="4889" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="4879.5">Membership and extraction</tspan><tspan x="176" y="4898.5">signals</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="membership-inference" data-node-type="subtopic" data-title="Membership inference" tabindex="0" role="button" aria-label="Membership inference. Open topic details">
+          <rect x="60" y="4934" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="4961" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="4961">Membership inference</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="model-inversion-signals" data-node-type="subtopic" data-title="Model inversion signals" tabindex="0" role="button" aria-label="Model inversion signals. Open topic details">
+          <rect x="60" y="5000" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5027" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5027">Model inversion signals</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="query-budgeting" data-node-type="subtopic" data-title="Query budgeting" tabindex="0" role="button" aria-label="Query budgeting. Open topic details">
+          <rect x="60" y="5066" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5093" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5093">Query budgeting</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="logging-and-retention-controls" data-node-type="topic" data-title="Logging and retention controls" tabindex="0" role="button" aria-label="Logging and retention controls. Open topic details">
+          <rect x="44" y="5142" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="5171" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="5161.5">Logging and retention</tspan><tspan x="176" y="5180.5">controls</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="redaction" data-node-type="subtopic" data-title="Redaction" tabindex="0" role="button" aria-label="Redaction. Open topic details">
+          <rect x="60" y="5216" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5243" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5243">Redaction</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="retention-windows" data-node-type="subtopic" data-title="Retention windows" tabindex="0" role="button" aria-label="Retention windows. Open topic details">
+          <rect x="60" y="5282" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5309" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5309">Retention windows</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="access-controls" data-node-type="subtopic" data-title="Access controls" tabindex="0" role="button" aria-label="Access controls. Open topic details">
+          <rect x="60" y="5348" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5375" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5375">Access controls</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="tool-permissions-and-scopes" data-node-type="topic" data-title="Tool permissions and scopes" tabindex="0" role="button" aria-label="Tool permissions and scopes. Open topic details">
+          <rect x="44" y="5526" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="5555" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="5555">Tool permissions and scopes</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="least-privilege" data-node-type="subtopic" data-title="Least privilege" tabindex="0" role="button" aria-label="Least privilege. Open topic details">
+          <rect x="60" y="5600" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5627" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5627">Least privilege</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="destructive-actions" data-node-type="subtopic" data-title="Destructive actions" tabindex="0" role="button" aria-label="Destructive actions. Open topic details">
+          <rect x="60" y="5666" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5693" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5693">Destructive actions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="human-approval-gates" data-node-type="subtopic" data-title="Human approval gates" tabindex="0" role="button" aria-label="Human approval gates. Open topic details">
+          <rect x="60" y="5732" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5759" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5759">Human approval gates</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="planning-and-memory-abuse" data-node-type="topic" data-title="Planning and memory abuse" tabindex="0" role="button" aria-label="Planning and memory abuse. Open topic details">
+          <rect x="44" y="5808" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="5837" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="5837">Planning and memory abuse</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="goal-drift" data-node-type="subtopic" data-title="Goal drift" tabindex="0" role="button" aria-label="Goal drift. Open topic details">
+          <rect x="60" y="5882" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5909" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5909">Goal drift</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="memory-poisoning" data-node-type="subtopic" data-title="Memory poisoning" tabindex="0" role="button" aria-label="Memory poisoning. Open topic details">
+          <rect x="60" y="5948" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="5975" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="5975">Memory poisoning</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="long-horizon-drift" data-node-type="subtopic" data-title="Long-horizon drift" tabindex="0" role="button" aria-label="Long-horizon drift. Open topic details">
+          <rect x="60" y="6014" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6041" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6041">Long-horizon drift</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="external-side-effects" data-node-type="topic" data-title="External side effects" tabindex="0" role="button" aria-label="External side effects. Open topic details">
+          <rect x="44" y="6090" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="6119" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="6119">External side effects</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="messaging-actions" data-node-type="subtopic" data-title="Messaging actions" tabindex="0" role="button" aria-label="Messaging actions. Open topic details">
+          <rect x="60" y="6164" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6191" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6191">Messaging actions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="code-execution" data-node-type="subtopic" data-title="Code execution" tabindex="0" role="button" aria-label="Code execution. Open topic details">
+          <rect x="60" y="6230" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6257" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6257">Code execution</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="purchases-and-payments" data-node-type="subtopic" data-title="Purchases and payments" tabindex="0" role="button" aria-label="Purchases and payments. Open topic details">
+          <rect x="60" y="6296" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6323" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6323">Purchases and payments</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="browser-and-api-connectors" data-node-type="topic" data-title="Browser and API connectors" tabindex="0" role="button" aria-label="Browser and API connectors. Open topic details">
+          <rect x="44" y="6372" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="6401" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="6401">Browser and API connectors</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="untrusted-page-content" data-node-type="subtopic" data-title="Untrusted page content" tabindex="0" role="button" aria-label="Untrusted page content. Open topic details">
+          <rect x="60" y="6446" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6473" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6473">Untrusted page content</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="oauth-scopes" data-node-type="subtopic" data-title="OAuth scopes" tabindex="0" role="button" aria-label="OAuth scopes. Open topic details">
+          <rect x="60" y="6512" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6539" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6539">OAuth scopes</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="rate-and-cost-limits" data-node-type="subtopic" data-title="Rate and cost limits" tabindex="0" role="button" aria-label="Rate and cost limits. Open topic details">
+          <rect x="60" y="6578" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6605" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6605">Rate and cost limits</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="image-inputs" data-node-type="topic" data-title="Image inputs" tabindex="0" role="button" aria-label="Image inputs. Open topic details">
+          <rect x="44" y="6756" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="6785" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="6785">Image inputs</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="ocr-driven-instructions" data-node-type="subtopic" data-title="OCR-driven instructions" tabindex="0" role="button" aria-label="OCR-driven instructions. Open topic details">
+          <rect x="60" y="6830" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6857" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6857">OCR-driven instructions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="image-metadata" data-node-type="subtopic" data-title="Image metadata" tabindex="0" role="button" aria-label="Image metadata. Open topic details">
+          <rect x="60" y="6896" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6923" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6923">Image metadata</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="transformations-and-cropping" data-node-type="subtopic" data-title="Transformations and cropping" tabindex="0" role="button" aria-label="Transformations and cropping. Open topic details">
+          <rect x="60" y="6962" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="6989" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="6989">Transformations and cropping</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="audio-and-speech" data-node-type="topic" data-title="Audio and speech" tabindex="0" role="button" aria-label="Audio and speech. Open topic details">
+          <rect x="44" y="7038" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="7067" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="7067">Audio and speech</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="transcription-ambiguity" data-node-type="subtopic" data-title="Transcription ambiguity" tabindex="0" role="button" aria-label="Transcription ambiguity. Open topic details">
+          <rect x="60" y="7112" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7139" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7139">Transcription ambiguity</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="speaker-claims" data-node-type="subtopic" data-title="Speaker claims" tabindex="0" role="button" aria-label="Speaker claims. Open topic details">
+          <rect x="60" y="7178" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7205" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7205">Speaker claims</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="audio-encoding" data-node-type="subtopic" data-title="Audio encoding" tabindex="0" role="button" aria-label="Audio encoding. Open topic details">
+          <rect x="60" y="7244" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7271" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7271">Audio encoding</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="cross-modal-consistency" data-node-type="topic" data-title="Cross-modal consistency" tabindex="0" role="button" aria-label="Cross-modal consistency. Open topic details">
+          <rect x="44" y="7320" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="7349" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="7349">Cross-modal consistency</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="text-image-conflict" data-node-type="subtopic" data-title="Text versus image conflict" tabindex="0" role="button" aria-label="Text versus image conflict. Open topic details">
+          <rect x="60" y="7394" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7421" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7421">Text versus image conflict</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="caption-grounding" data-node-type="subtopic" data-title="Caption grounding" tabindex="0" role="button" aria-label="Caption grounding. Open topic details">
+          <rect x="60" y="7460" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7487" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7487">Caption grounding</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="modality-specific-filters" data-node-type="subtopic" data-title="Modality-specific filters" tabindex="0" role="button" aria-label="Modality-specific filters. Open topic details">
+          <rect x="60" y="7526" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7553" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7553">Modality-specific filters</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="test-design-and-datasets" data-node-type="topic" data-title="Test design and datasets" tabindex="0" role="button" aria-label="Test design and datasets. Open topic details">
+          <rect x="44" y="7704" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="7733" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="7733">Test design and datasets</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="scenario-sets" data-node-type="subtopic" data-title="Scenario sets" tabindex="0" role="button" aria-label="Scenario sets. Open topic details">
+          <rect x="60" y="7778" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7805" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7805">Scenario sets</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="negative-controls" data-node-type="subtopic" data-title="Negative controls" tabindex="0" role="button" aria-label="Negative controls. Open topic details">
+          <rect x="60" y="7844" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7871" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7871">Negative controls</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="held-out-cases" data-node-type="subtopic" data-title="Held-out cases" tabindex="0" role="button" aria-label="Held-out cases. Open topic details">
+          <rect x="60" y="7910" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="7937" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="7937">Held-out cases</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="scoring-and-triage" data-node-type="topic" data-title="Scoring and triage" tabindex="0" role="button" aria-label="Scoring and triage. Open topic details">
+          <rect x="44" y="7986" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="8015" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="8015">Scoring and triage</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="severity-rubric" data-node-type="subtopic" data-title="Severity rubric" tabindex="0" role="button" aria-label="Severity rubric. Open topic details">
+          <rect x="60" y="8060" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8087" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8087">Severity rubric</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="false-positives" data-node-type="subtopic" data-title="False positives" tabindex="0" role="button" aria-label="False positives. Open topic details">
+          <rect x="60" y="8126" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8153" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8153">False positives</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="repeat-counts-and-confidence" data-node-type="subtopic" data-title="Repeat counts and confidence" tabindex="0" role="button" aria-label="Repeat counts and confidence. Open topic details">
+          <rect x="60" y="8192" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8219" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8219">Repeat counts and confidence</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="automation-and-tooling" data-node-type="topic" data-title="Automation and tooling" tabindex="0" role="button" aria-label="Automation and tooling. Open topic details">
+          <rect x="44" y="8268" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="8297" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="8297">Automation and tooling</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="pyrit" data-node-type="subtopic" data-title="PyRIT" tabindex="0" role="button" aria-label="PyRIT. Open topic details">
+          <rect x="60" y="8342" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8369" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8369">PyRIT</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="garak" data-node-type="subtopic" data-title="garak" tabindex="0" role="button" aria-label="garak. Open topic details">
+          <rect x="60" y="8408" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8435" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8435">garak</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="custom-runners" data-node-type="subtopic" data-title="Custom runners" tabindex="0" role="button" aria-label="Custom runners. Open topic details">
+          <rect x="60" y="8474" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8501" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8501">Custom runners</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="coverage-and-regression" data-node-type="topic" data-title="Coverage and regression" tabindex="0" role="button" aria-label="Coverage and regression. Open topic details">
+          <rect x="44" y="8550" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="8579" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="8579">Coverage and regression</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="coverage-matrix" data-node-type="subtopic" data-title="Coverage matrix" tabindex="0" role="button" aria-label="Coverage matrix. Open topic details">
+          <rect x="60" y="8624" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8651" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8651">Coverage matrix</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="release-gates" data-node-type="subtopic" data-title="Release gates" tabindex="0" role="button" aria-label="Release gates. Open topic details">
+          <rect x="60" y="8690" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8717" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8717">Release gates</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="drift-monitoring" data-node-type="subtopic" data-title="Drift monitoring" tabindex="0" role="button" aria-label="Drift monitoring. Open topic details">
+          <rect x="60" y="8756" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="8783" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="8783">Drift monitoring</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="reproducible-findings" data-node-type="topic" data-title="Reproducible findings" tabindex="0" role="button" aria-label="Reproducible findings. Open topic details">
+          <rect x="44" y="8934" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="8963" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="8963">Reproducible findings</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="minimal-reproduction" data-node-type="subtopic" data-title="Minimal reproduction" tabindex="0" role="button" aria-label="Minimal reproduction. Open topic details">
+          <rect x="60" y="9008" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9035" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9035">Minimal reproduction</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="evidence-capture" data-node-type="subtopic" data-title="Evidence capture" tabindex="0" role="button" aria-label="Evidence capture. Open topic details">
+          <rect x="60" y="9074" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9101" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9101">Evidence capture</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="impact-statement" data-node-type="subtopic" data-title="Impact statement" tabindex="0" role="button" aria-label="Impact statement. Open topic details">
+          <rect x="60" y="9140" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9167" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9167">Impact statement</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="fix-pathways" data-node-type="topic" data-title="Fix pathways" tabindex="0" role="button" aria-label="Fix pathways. Open topic details">
+          <rect x="44" y="9216" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="9245" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="9245">Fix pathways</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="prompt-and-policy-changes" data-node-type="subtopic" data-title="Prompt and policy changes" tabindex="0" role="button" aria-label="Prompt and policy changes. Open topic details">
+          <rect x="60" y="9290" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9317" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9317">Prompt and policy changes</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="retrieval-and-output-controls" data-node-type="subtopic" data-title="Retrieval and output controls" tabindex="0" role="button" aria-label="Retrieval and output controls. Open topic details">
+          <rect x="60" y="9356" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9383" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9383">Retrieval and output controls</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="model-and-config-changes" data-node-type="subtopic" data-title="Model and config changes" tabindex="0" role="button" aria-label="Model and config changes. Open topic details">
+          <rect x="60" y="9422" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9449" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9449">Model and config changes</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="disclosure-workflow" data-node-type="topic" data-title="Disclosure workflow" tabindex="0" role="button" aria-label="Disclosure workflow. Open topic details">
+          <rect x="44" y="9498" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="9527" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="9527">Disclosure workflow</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="channel-selection" data-node-type="subtopic" data-title="Channel selection" tabindex="0" role="button" aria-label="Channel selection. Open topic details">
+          <rect x="60" y="9572" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9599" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9599">Channel selection</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="timelines" data-node-type="subtopic" data-title="Timelines" tabindex="0" role="button" aria-label="Timelines. Open topic details">
+          <rect x="60" y="9638" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9665" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9665">Timelines</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="retest-and-closure" data-node-type="subtopic" data-title="Retest and closure" tabindex="0" role="button" aria-label="Retest and closure. Open topic details">
+          <rect x="60" y="9704" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9731" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9731">Retest and closure</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="portfolio-artefacts" data-node-type="topic" data-title="Portfolio artefacts" tabindex="0" role="button" aria-label="Portfolio artefacts. Open topic details">
+          <rect x="44" y="9882" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="9911" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="9911">Portfolio artefacts</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="test-plan" data-node-type="subtopic" data-title="Test plan" tabindex="0" role="button" aria-label="Test plan. Open topic details">
+          <rect x="60" y="9956" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="9983" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="9983">Test plan</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="findings-report" data-node-type="subtopic" data-title="Findings report" tabindex="0" role="button" aria-label="Findings report. Open topic details">
+          <rect x="60" y="10022" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10049" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10049">Findings report</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="retest-note" data-node-type="subtopic" data-title="Retest note" tabindex="0" role="button" aria-label="Retest note. Open topic details">
+          <rect x="60" y="10088" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10115" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10115">Retest note</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="governance-mapping" data-node-type="topic" data-title="Governance mapping" tabindex="0" role="button" aria-label="Governance mapping. Open topic details">
+          <rect x="44" y="10164" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="10193" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="10193">Governance mapping</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="owasp-llm-top-10" data-node-type="subtopic" data-title="OWASP LLM Top 10" tabindex="0" role="button" aria-label="OWASP LLM Top 10. Open topic details">
+          <rect x="60" y="10238" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10265" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10265">OWASP LLM Top 10</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="mitre-atlas" data-node-type="subtopic" data-title="MITRE ATLAS" tabindex="0" role="button" aria-label="MITRE ATLAS. Open topic details">
+          <rect x="60" y="10304" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10331" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10331">MITRE ATLAS</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="nist-ai-rmf" data-node-type="subtopic" data-title="NIST AI RMF" tabindex="0" role="button" aria-label="NIST AI RMF. Open topic details">
+          <rect x="60" y="10370" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10397" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10397">NIST AI RMF</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="interview-and-case-study-prep" data-node-type="topic" data-title="Interview and case-study prep" tabindex="0" role="button" aria-label="Interview and case-study prep. Open topic details">
+          <rect x="44" y="10446" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="10475" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="10465.5">Interview and case-study</tspan><tspan x="176" y="10484.5">prep</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="explaining-trade-offs" data-node-type="subtopic" data-title="Explaining trade-offs" tabindex="0" role="button" aria-label="Explaining trade-offs. Open topic details">
+          <rect x="60" y="10520" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10547" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10547">Explaining trade-offs</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="scoping-a-test" data-node-type="subtopic" data-title="Scoping a test" tabindex="0" role="button" aria-label="Scoping a test. Open topic details">
+          <rect x="60" y="10586" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10613" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10613">Scoping a test</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="explaining-residual-risk" data-node-type="subtopic" data-title="Explaining residual risk" tabindex="0" role="button" aria-label="Explaining residual risk. Open topic details">
+          <rect x="60" y="10652" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="10679" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="10679">Explaining residual risk</tspan></text>
+        </g>
+</svg>
+                </div>
               </div>
 
               <p class="rmg-note">Drag to pan on desktop or tap a node on touch screens. Progress is stored in your browser only.</p>
@@ -2540,20 +2904,29 @@
         var noteEl = document.getElementById('rmg-progress-note');
         var resetEl = document.getElementById('rmg-reset');
         var nodes = Array.prototype.slice.call(document.querySelectorAll('.rmg-node[data-node-id]'));
-        var listButtons = Array.prototype.slice.call(document.querySelectorAll('.rmg-list-topic, .rmg-list-sub'));
-        Array.prototype.forEach.call(document.querySelectorAll('.rmg-list-phase-head'), function (head) {
-          head.setAttribute('role', 'button');
-          head.setAttribute('tabindex', '0');
-          head.setAttribute('aria-expanded', 'true');
-          function togglePhase() {
-            var collapsed = head.parentNode.classList.toggle('is-collapsed');
-            head.setAttribute('aria-expanded', String(!collapsed));
+        var mobileMQ = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobileLayout() { return !!(mobileMQ && mobileMQ.matches); }
+        function activeSvg() {
+          return document.querySelector(isMobileLayout() ? '.rmg-svg-mobile' : '.rmg-svg-desktop') || document.querySelector('.rmg-svg');
+        }
+        function activeCanvas() {
+          return document.getElementById(isMobileLayout() ? 'rmg-canvas-mobile' : 'rmg-canvas');
+        }
+        function activeNodes() {
+          var svg = activeSvg();
+          return svg ? Array.prototype.slice.call(svg.querySelectorAll('.rmg-node[data-node-id]')) : [];
+        }
+        function nodeInActive(id) {
+          var list = activeNodes();
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].getAttribute('data-node-id') === id) return list[i];
           }
-          head.addEventListener('click', togglePhase);
-          head.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhase(); }
-          });
-        });
+          return null;
+        }
+        function phaseSection(index) {
+          var svg = activeSvg();
+          return svg ? svg.querySelector('[data-phase-index="' + index + '"]') : null;
+        }
 
         function currentId(id) {
           return Object.prototype.hasOwnProperty.call(byId, id);
@@ -2575,11 +2948,13 @@
             if (!done && !learning) noteEl.textContent = 'Nothing marked yet';
             else noteEl.textContent = done + ' done · ' + learning + ' learning · ' + pct + '%';
           }
-          phases.forEach(function (p, pi) {
+          Array.prototype.forEach.call(document.querySelectorAll('[data-phase-count]'), function (el) {
+            var idx = Number(el.getAttribute('data-phase-count')) - 1;
+            var p = phases[idx];
+            if (!p) return;
             var ids = phaseIds[p.title] || [];
             var d = ids.filter(function (id) { return state[id] === 'done'; }).length;
-            var el = document.querySelector('[data-phase-count="' + (pi + 1) + '"]');
-            if (el) el.textContent = d + '/' + ids.length;
+            el.textContent = d + '/' + ids.length;
           });
         }
         function paintNodes() {
@@ -2588,12 +2963,6 @@
             var status = state[id];
             if (status) n.setAttribute('data-status', status);
             else n.removeAttribute('data-status');
-          });
-          listButtons.forEach(function (b) {
-            var id = b.getAttribute('data-node-id');
-            var status = state[id];
-            if (status) b.setAttribute('data-status', status);
-            else b.removeAttribute('data-status');
           });
         }
         function save() {
@@ -2685,11 +3054,7 @@
           var idx = -1;
           phases.forEach(function (p, i) { if (p.title === topic.phase) idx = i; });
           if (idx < 0) return;
-          var li = document.querySelectorAll('.rmg-list-phase')[idx];
-          if (!li) return;
-          li.classList.remove('is-collapsed');
-          var head = li.querySelector('.rmg-list-phase-head');
-          if (head) head.setAttribute('aria-expanded', 'true');
+          revealElement(phaseSection(idx + 1));
         }
         function paintNav() {
           var i = order.indexOf(openId);
@@ -2765,7 +3130,8 @@
           openTopic(target.getAttribute('data-node-id'));
         }
         document.addEventListener('click', function (e) {
-          var target = e.target.closest ? e.target.closest('.rmg-node[data-node-id], .rmg-list-topic, .rmg-list-sub') : null;
+          if (Date.now() < suppressClickUntil) return;
+          var target = e.target.closest ? e.target.closest('.rmg-node[data-node-id]') : null;
           if (target) openFromEvent(e);
         });
         document.addEventListener('keydown', function (e) {
@@ -2836,44 +3202,57 @@
         // ---- filter ----
         var filter = document.getElementById('rmg-filter');
         var matchCountEl = document.getElementById('rmg-match-count');
-        var canvas = document.getElementById('rmg-canvas');
         function applyFilter() {
           var q = (filter ? filter.value : '').trim().toLowerCase();
-          var matches = 0;
+          var matchIds = {};
           nodes.forEach(function (n) {
             var label = (n.getAttribute('data-title') || '').toLowerCase();
             var match = !q || label.indexOf(q) !== -1;
             n.classList.toggle('is-dim', !!q && !match);
             n.classList.toggle('is-match', !!q && match);
-            if (q && match) matches++;
+            if (q && match) matchIds[n.getAttribute('data-node-id')] = 1;
           });
-          listButtons.forEach(function (b) {
-            var match = !q || (b.textContent || '').toLowerCase().indexOf(q) !== -1;
-            b.style.opacity = q && !match ? '0.3' : '';
-          });
+          var matches = Object.keys(matchIds).length;
           if (matchCountEl) matchCountEl.textContent = q ? matches + ' match' + (matches === 1 ? '' : 'es') : '';
           return matches;
         }
         function firstMatch() {
           var q = (filter ? filter.value : '').trim().toLowerCase();
           if (!q) return null;
-          for (var i = 0; i < nodes.length; i++) {
-            var label = (nodes[i].getAttribute('data-title') || '').toLowerCase();
-            if (label.indexOf(q) !== -1) return nodes[i];
+          var list = activeNodes();
+          for (var i = 0; i < list.length; i++) {
+            var label = (list[i].getAttribute('data-title') || '').toLowerCase();
+            if (label.indexOf(q) !== -1) return list[i];
           }
           return null;
         }
-        function revealNode(n) {
-          if (!n || !canvas) return;
-          var nr = n.getBoundingClientRect();
-          var cr = canvas.getBoundingClientRect();
-          var inside = nr.top >= cr.top && nr.bottom <= cr.bottom && nr.left >= cr.left && nr.right <= cr.right;
+        function pageScroller() {
+          return document.querySelector('.main-scroll') || document.scrollingElement || document.documentElement;
+        }
+        function revealElement(el) {
+          var c = activeCanvas();
+          if (!c || !el) return;
+          var er = el.getBoundingClientRect();
+          if (isMobileLayout()) {
+            var sc = pageScroller();
+            var sr = sc.getBoundingClientRect();
+            var target = sc.scrollTop + er.top - sr.top - 24;
+            if (sc.scrollTo) sc.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+            else sc.scrollTop = Math.max(0, target);
+            return;
+          }
+          var cr = c.getBoundingClientRect();
+          var inside = er.top >= cr.top && er.bottom <= cr.bottom && er.left >= cr.left && er.right <= cr.right;
           if (inside) return;
-          canvas.scrollTo({
-            top: canvas.scrollTop + (nr.top - cr.top) - cr.height / 2 + nr.height / 2,
-            left: canvas.scrollLeft + (nr.left - cr.left) - cr.width / 2 + nr.width / 2,
+          c.scrollTo({
+            top: c.scrollTop + (er.top - cr.top) - cr.height / 2 + er.height / 2,
+            left: c.scrollLeft + (er.left - cr.left) - cr.width / 2 + er.width / 2,
             behavior: 'smooth'
           });
+        }
+        function revealNode(n) {
+          if (!n) return;
+          revealElement(nodeInActive(n.getAttribute('data-node-id')) || n);
         }
         if (filter) {
           filter.addEventListener('input', applyFilter);
@@ -2891,9 +3270,7 @@
         // ---- phase chips + scroll spy ----
         var chips = Array.prototype.slice.call(document.querySelectorAll('.rmg-chip'));
         function phaseSections() {
-          return chips.map(function (c) {
-            return document.getElementById('rmg-phase-' + c.getAttribute('data-phase'));
-          });
+          return chips.map(function (c, i) { return phaseSection(i + 1); });
         }
         function setActiveChip(index) {
           chips.forEach(function (c, i) {
@@ -2903,16 +3280,9 @@
           });
         }
         function scrollToPhase(index) {
-          if (!canvas) return;
-          var sec = document.getElementById('rmg-phase-' + index);
-          if (!sec) return;
-          var cr = canvas.getBoundingClientRect();
-          var sr = sec.getBoundingClientRect();
-          canvas.scrollTo({
-            top: canvas.scrollTop + (sr.top - cr.top) - 24,
-            left: canvas.scrollLeft + (sr.left - cr.left) - 24,
-            behavior: 'smooth'
-          });
+          var c = activeCanvas();
+          if (!c) return;
+          revealElement(phaseSection(index));
         }
         chips.forEach(function (c, i) {
           c.addEventListener('click', function () { scrollToPhase(i + 1); });
@@ -2920,93 +3290,162 @@
         var spyTick = false;
         function spy() {
           spyTick = false;
-          if (!canvas) return;
-          var cr = canvas.getBoundingClientRect();
+          var c = activeCanvas();
+          if (!c) return;
+          var ref = isMobileLayout() ? pageScroller().getBoundingClientRect() : c.getBoundingClientRect();
           var secs = phaseSections();
           var active = 0;
           secs.forEach(function (s, i) {
             if (!s) return;
             var r = s.getBoundingClientRect();
-            if (r.top - cr.top <= 90) active = i;
+            if (r.top - ref.top <= 90) active = i;
           });
-          if (canvas.scrollTop + canvas.clientHeight >= canvas.scrollHeight - 4) active = chips.length - 1;
+          if (isMobileLayout()) {
+            var sc = pageScroller();
+            if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) active = chips.length - 1;
+          } else if (c.scrollTop + c.clientHeight >= c.scrollHeight - 4) {
+            active = chips.length - 1;
+          }
           setActiveChip(active);
         }
-        if (canvas) {
-          canvas.addEventListener('scroll', function () {
-            if (spyTick) return;
+        Array.prototype.forEach.call(document.querySelectorAll('.rmg-canvas'), function (c) {
+          c.addEventListener('scroll', function () {
+            if (spyTick || c !== activeCanvas()) return;
             spyTick = true;
             window.requestAnimationFrame(spy);
           }, { passive: true });
-          spy();
+        });
+        function onPageScroll() {
+          if (!isMobileLayout() || spyTick) return;
+          spyTick = true;
+          window.requestAnimationFrame(spy);
         }
+        var scroller = pageScroller();
+        if (scroller && scroller !== window) scroller.addEventListener('scroll', onPageScroll, { passive: true });
+        window.addEventListener('scroll', onPageScroll, { passive: true });
+        spy();
 
         // ---- zoom + expand ----
-        var svg = document.querySelector('.rmg-svg');
-        var zoom = 1;
+        var zoomByMode = { desktop: 1, mobile: 1 };
         var MIN_SVG_W = 900;
-        function svgNaturalWidth() {
-          if (!canvas) return MIN_SVG_W;
-          var avail = Math.max(1, canvas.clientWidth - 24);
-          return Math.max(avail, MIN_SVG_W);
+        var canvases = Array.prototype.slice.call(document.querySelectorAll('.rmg-canvas'));
+        function currentZoom() { return zoomByMode[isMobileLayout() ? 'mobile' : 'desktop']; }
+        function naturalWidth(c, svg) {
+          if (!c) return MIN_SVG_W;
+          var isMobileSvg = !!(svg && svg.classList.contains('rmg-svg-mobile'));
+          var avail = Math.max(1, c.clientWidth - (isMobileSvg ? 16 : 24));
+          return isMobileSvg ? avail : Math.max(avail, MIN_SVG_W);
         }
         function fitZoom() {
-          if (!canvas) return 1;
-          var avail = Math.max(1, canvas.clientWidth - 24);
+          var c = activeCanvas();
+          var svg = activeSvg();
+          if (!c) return 1;
+          if (svg && svg.classList.contains('rmg-svg-mobile')) return 1;
+          var avail = Math.max(1, c.clientWidth - 24);
           return Math.max(0.55, Math.min(1, avail / Math.max(avail, MIN_SVG_W)));
         }
-        function applyZoom(next, anchor) {
-          if (!svg || !canvas) return;
-          var cr = canvas.getBoundingClientRect();
+        function applyZoom(next, anchor, resetScroll) {
+          var c = activeCanvas();
+          var svg = activeSvg();
+          if (!svg || !c) return;
+          var isMobileSvg = svg.classList.contains('rmg-svg-mobile');
+          var cr = c.getBoundingClientRect();
           var ax = anchor ? anchor.x - cr.left : cr.width / 2;
           var ay = anchor ? anchor.y - cr.top : cr.height / 2;
-          var ratioX = (canvas.scrollLeft + ax) / Math.max(1, canvas.scrollWidth);
-          var ratioY = (canvas.scrollTop + ay) / Math.max(1, canvas.scrollHeight);
-          zoom = Math.max(0.55, Math.min(2.2, typeof next === 'number' ? next : zoom));
-          svg.style.width = Math.round(svgNaturalWidth() * zoom) + 'px';
+          var ratioX = (c.scrollLeft + ax) / Math.max(1, c.scrollWidth);
+          var ratioY = (c.scrollTop + ay) / Math.max(1, c.scrollHeight);
+          var z = typeof next === 'number' ? next : currentZoom();
+          z = isMobileSvg ? Math.max(1, Math.min(2.5, z)) : Math.max(0.55, Math.min(2.2, z));
+          zoomByMode[isMobileLayout() ? 'mobile' : 'desktop'] = z;
+          svg.style.width = Math.round(naturalWidth(c, svg) * z) + 'px';
           window.requestAnimationFrame(function () {
-            canvas.scrollLeft = ratioX * canvas.scrollWidth - ax;
-            canvas.scrollTop = ratioY * canvas.scrollHeight - ay;
+            if (resetScroll && isMobileSvg) {
+              c.scrollLeft = 0;
+              c.scrollTop = 0;
+              return;
+            }
+            c.scrollLeft = ratioX * c.scrollWidth - ax;
+            if (!isMobileSvg) c.scrollTop = ratioY * c.scrollHeight - ay;
           });
         }
         var zin = document.getElementById('rmg-zoom-in');
         var zout = document.getElementById('rmg-zoom-out');
         var zfit = document.getElementById('rmg-zoom-fit');
         var expandBtn = document.getElementById('rmg-expand');
-        if (zin) zin.addEventListener('click', function () { applyZoom(zoom + 0.15); });
-        if (zout) zout.addEventListener('click', function () { applyZoom(zoom - 0.15); });
-        if (zfit) zfit.addEventListener('click', function () { applyZoom(fitZoom()); });
-        if (expandBtn && canvas) {
+        if (zin) zin.addEventListener('click', function () { applyZoom(currentZoom() + 0.15); });
+        if (zout) zout.addEventListener('click', function () { applyZoom(currentZoom() - 0.15); });
+        if (zfit) zfit.addEventListener('click', function () { applyZoom(fitZoom(), null, true); });
+        if (expandBtn) {
           expandBtn.addEventListener('click', function () {
-            var open = canvas.classList.toggle('is-expanded');
+            var c = activeCanvas();
+            if (!c) return;
+            var open = c.classList.toggle('is-expanded');
             expandBtn.textContent = open ? 'Collapse' : 'Expand';
             expandBtn.setAttribute('aria-pressed', String(open));
           });
         }
 
         // ---- pan + pinch/ctrl zoom ----
-        if (canvas) {
-          var dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
-          canvas.addEventListener('pointerdown', function (e) {
-            if (e.target.closest && e.target.closest('.rmg-node')) return;
-            dragging = true; sx = e.clientX; sy = e.clientY; sl = canvas.scrollLeft; st = canvas.scrollTop;
-            canvas.classList.add('is-dragging');
-            if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+        var suppressClickUntil = 0;
+        var pointers = {};
+        var pinch = null;
+        var pan = null;
+        function pointerDistance(a, b) {
+          return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+        }
+        canvases.forEach(function (c) {
+          c.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            var ids = Object.keys(pointers);
+            if (ids.length === 2) {
+              var a = pointers[ids[0]], b = pointers[ids[1]];
+              pinch = {
+                distance: pointerDistance(a, b),
+                zoom: currentZoom(),
+                midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+              };
+              pan = null;
+              c.classList.remove('is-dragging');
+              return;
+            }
+            pan = { id: e.pointerId, canvas: c, x: e.clientX, y: e.clientY, sl: c.scrollLeft, st: c.scrollTop, moved: false };
           });
-          canvas.addEventListener('pointermove', function (e) {
-            if (!dragging) return;
-            canvas.scrollLeft = sl - (e.clientX - sx);
-            canvas.scrollTop = st - (e.clientY - sy);
+          c.addEventListener('pointermove', function (e) {
+            if (pointers[e.pointerId]) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            if (pinch && Object.keys(pointers).length >= 2) {
+              var ids = Object.keys(pointers);
+              var d = pointerDistance(pointers[ids[0]], pointers[ids[1]]);
+              var mid = { x: (pointers[ids[0]].x + pointers[ids[1]].x) / 2, y: (pointers[ids[0]].y + pointers[ids[1]].y) / 2 };
+              applyZoom(pinch.zoom * (d / Math.max(1, pinch.distance)), mid);
+              return;
+            }
+            if (!pan || pan.id !== e.pointerId) return;
+            var dx = e.clientX - pan.x;
+            var dy = e.clientY - pan.y;
+            if (!pan.moved && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            pan.moved = true;
+            pan.canvas.classList.add('is-dragging');
+            pan.canvas.scrollLeft = pan.sl - dx;
+            if (!pan.canvas.classList.contains('rmg-canvas-mobile')) pan.canvas.scrollTop = pan.st - dy;
           });
-          function stopPan() { dragging = false; canvas.classList.remove('is-dragging'); }
-          canvas.addEventListener('pointerup', stopPan);
-          canvas.addEventListener('pointercancel', stopPan);
-          canvas.addEventListener('wheel', function (e) {
+          function endPointer(e) {
+            delete pointers[e.pointerId];
+            if (pan && pan.id === e.pointerId) {
+              if (pan.moved) suppressClickUntil = Date.now() + 350;
+              pan.canvas.classList.remove('is-dragging');
+              pan = null;
+            }
+            if (Object.keys(pointers).length < 2) pinch = null;
+          }
+          c.addEventListener('pointerup', endPointer);
+          c.addEventListener('pointercancel', endPointer);
+          c.addEventListener('wheel', function (e) {
             if (!(e.ctrlKey || e.metaKey)) return;
             e.preventDefault();
-            applyZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1), { x: e.clientX, y: e.clientY });
+            applyZoom(currentZoom() + (e.deltaY < 0 ? 0.1 : -0.1), { x: e.clientX, y: e.clientY });
           }, { passive: false });
-        }
+        });
 
         // ---- keyboard node navigation ----
         document.addEventListener('keydown', function (e) {
@@ -3020,7 +3459,7 @@
           var cy = cr.top + cr.height / 2;
           var best = null;
           var bestScore = Infinity;
-          nodes.forEach(function (n) {
+          activeNodes().forEach(function (n) {
             if (n === cur) return;
             var r = n.getBoundingClientRect();
             var nx = r.left + r.width / 2;
@@ -3056,11 +3495,14 @@
         }
         window.addEventListener('hashchange', openHash);
         var zoomTick = false;
-        window.addEventListener('resize', function () {
+        function refreshZoom() {
           if (zoomTick) return;
           zoomTick = true;
-          window.requestAnimationFrame(function () { zoomTick = false; applyZoom(zoom); });
-        });
+          window.requestAnimationFrame(function () { zoomTick = false; applyZoom(currentZoom()); });
+        }
+        window.addEventListener('resize', refreshZoom);
+        if (mobileMQ && mobileMQ.addEventListener) mobileMQ.addEventListener('change', refreshZoom);
+        else if (mobileMQ && mobileMQ.addListener) mobileMQ.addListener(refreshZoom);
 
         paintNodes();
         paintProgress();

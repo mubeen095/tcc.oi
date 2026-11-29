@@ -889,24 +889,11 @@
       .rmg-node[data-status="skip"] rect { fill: #141414; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-dasharray: 2 5; }
       .rmg-node[data-status="skip"] text { fill: rgba(255,255,255,0.62); text-decoration: line-through; }
 
-      .rmg-list { display: none; list-style: none; padding: 4px 16px 18px; background: #0a0a0a; }
-      .rmg-list-phase { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-      .rmg-list-phase:last-child { border-bottom: 0; }
-      .rmg-list-phase-head { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 6px; cursor: pointer; }
-      .rmg-list-phase-head::after { content: '▾'; margin-left: 2px; font-size: 12px; color: rgba(255,255,255,0.6); }
-      .rmg-list-phase.is-collapsed .rmg-list-phase-head::after { content: '▸'; }
-      .rmg-list-phase.is-collapsed .rmg-list-topics { display: none; }
-      .rmg-list-num { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: #2f7bff; }
-      .rmg-list-phase-head h3 { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 18px; font-weight: 400; letter-spacing: -0.01em; color: #fff; }
-      .rmg-list-count { margin-left: auto; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.62); }
-      .rmg-list-outcome { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.62); }
-      .rmg-list-topics { list-style: none; display: grid; gap: 8px; }
-      .rmg-list-topic { width: 100%; text-align: left; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid #fff; background: #fff; color: #0a0a0a; font-family:inherit !important; font-size: 14.5px; font-weight: 600; cursor: pointer; }
-      .rmg-list-topic[data-status="done"], .rmg-list-sub[data-status="done"] { background: #0057DE; border: 3px solid #8fc0ff; color: #fff; }
-      .rmg-list-topic[data-status="learning"], .rmg-list-sub[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #dce9ff; }
-      .rmg-list-topic[data-status="skip"], .rmg-list-sub[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.62); text-decoration: line-through; }
-      .rmg-list-subs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-      .rmg-list-sub { min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24); background: #141414; color: #e6e6e6; font-family:inherit !important; font-size: 13px; cursor: pointer; }
+      .rmg-canvas-mobile { display: none; max-height: none; padding: 14px 8px 8px; overscroll-behavior-x: contain; overscroll-behavior-y: auto; touch-action: pan-y; }
+      .rmg-svg-mobile { width: 100%; height: auto; }
+      .rmg-svg-mobile .rmg-title-text { font-size: 24px; }
+      .rmg-svg-mobile .rmg-section-label { font-size: 18px; }
+      .rmg-phase-count { fill: rgba(255,255,255,0.62); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
 
       .rmg-note { margin-top: 12px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.62); }
 
@@ -952,12 +939,12 @@
       }
       @media (max-width: 767px) {
         .rmg-band { padding: 32px 16px 30px; }
-        .rmg-canvas { display: none; }
-        .rmg-list { display: block; }
+        .rmg-canvas-desktop { display: none; }
+        .rmg-canvas-mobile { display: block; }
         .rmg-toolbar { flex-wrap: wrap; padding: 10px 12px; }
         .rmg-find { flex: 1 1 100%; min-width: 0; }
-        .rmg-chips { display: none; }
-        .rmg-zoom { display: none; }
+        .rmg-zoom { order: 2; margin-left: 0; }
+        .rmg-chips { display: flex; order: 3; flex: 1 1 100%; padding-bottom: 2px; }
         .rmg-legendbar { padding: 10px 14px; }
         .rmg-legend { font-size: 11px; gap: 8px 14px; }
         .rmg-pan-hint { display: none; }
@@ -1080,31 +1067,31 @@
                   <span class="rmg-pan-hint" aria-hidden="true">Drag to pan · Ctrl/⌘ + scroll to zoom</span>
                 </div>
 
-                <div class="rmg-canvas" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
-<svg class="rmg-svg" viewBox="-580 -30 1160 2398" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">
+                <div class="rmg-canvas rmg-canvas-desktop" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
+<svg class="rmg-svg rmg-svg-desktop" viewBox="-580 -30 1160 2398" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">
 <title id="rmg-svg-title">Interactive map: Full Stack</title>
 <desc id="rmg-svg-desc">Open any Full Stack node to read its concept, run its exercise and mark your status.</desc>
-<g class="rmg-section" id="rmg-phase-1" data-section-index="1">
+<g class="rmg-section" id="rmg-phase-1" data-section-index="1" data-phase-index="1">
         <rect x="-560" y="78" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="112" class="rmg-section-label" font-size="21">01. Foundations</text>
         <text x="-534" y="136" class="rmg-section-outcome" font-size="12.5">Begin with HTML and CSS.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-2" data-section-index="2">
+<g class="rmg-section" id="rmg-phase-2" data-section-index="2" data-phase-index="2">
         <rect x="-560" y="530" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="564" class="rmg-section-label" font-size="21">02. Core skills</text>
         <text x="-534" y="588" class="rmg-section-outcome" font-size="12.5">Begin with Frontend framework.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-3" data-section-index="3">
+<g class="rmg-section" id="rmg-phase-3" data-section-index="3" data-phase-index="3">
         <rect x="-560" y="982" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1016" class="rmg-section-label" font-size="21">03. Build</text>
         <text x="-534" y="1040" class="rmg-section-outcome" font-size="12.5">Begin with Auth and sessions.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-4" data-section-index="4">
+<g class="rmg-section" id="rmg-phase-4" data-section-index="4" data-phase-index="4">
         <rect x="-560" y="1434" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1468" class="rmg-section-label" font-size="21">04. Specialize</text>
         <text x="-534" y="1492" class="rmg-section-outcome" font-size="12.5">Begin with Testing.</text>
       </g>
-<g class="rmg-section" id="rmg-phase-5" data-section-index="5">
+<g class="rmg-section" id="rmg-phase-5" data-section-index="5" data-phase-index="5">
         <rect x="-560" y="1886" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1920" class="rmg-section-label" font-size="21">05. Career</text>
         <text x="-534" y="1944" class="rmg-section-outcome" font-size="12.5">Begin with Portfolio.</text>
@@ -1338,164 +1325,269 @@
         </g>
 </svg>
                 </div>
-
-                <ol class="rmg-list" aria-label="Roadmap topics">
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">01</span>
-                <h3>Foundations</h3>
-                <span class="rmg-list-count" data-phase-count="1">0/9</span>
-              </div>
-              <p class="rmg-list-outcome">Begin with HTML and CSS.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="html-and-css">HTML and CSS</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="html-and-css-semantic-markup">Semantic markup</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="html-and-css-responsive-layout">Responsive layout</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="javascript">JavaScript</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="javascript-dom-and-events">DOM and events</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="javascript-fetch-and-apis">Fetch and APIs</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="git-and-github">Git and GitHub</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="git-and-github-branching">Branching</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="git-and-github-pull-requests">Pull requests</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">02</span>
-                <h3>Core skills</h3>
-                <span class="rmg-list-count" data-phase-count="2">0/9</span>
-              </div>
-              <p class="rmg-list-outcome">Begin with Frontend framework.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="frontend-framework">Frontend framework</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="frontend-framework-components">Components</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="frontend-framework-routing">Routing</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="backend-runtime">Backend runtime</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="backend-runtime-routes-and-middleware">Routes and middleware</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="backend-runtime-validation">Validation</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="databases">Databases</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="databases-sql-queries">SQL queries</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="databases-schema-design">Schema design</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">03</span>
-                <h3>Build</h3>
-                <span class="rmg-list-count" data-phase-count="3">0/9</span>
-              </div>
-              <p class="rmg-list-outcome">Begin with Auth and sessions.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="auth-and-sessions">Auth and sessions</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="auth-and-sessions-cookies">Cookies</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="auth-and-sessions-jwt">JWT</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="api-integration">API integration</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="api-integration-rest-calls">REST calls</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="api-integration-error-handling">Error handling</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="deployment">Deployment</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="deployment-environment-variables">Environment variables</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="deployment-hosting">Hosting</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">04</span>
-                <h3>Specialize</h3>
-                <span class="rmg-list-count" data-phase-count="4">0/9</span>
-              </div>
-              <p class="rmg-list-outcome">Begin with Testing.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="testing">Testing</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="testing-unit-tests">Unit tests</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="testing-end-to-end-flows">End-to-end flows</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="performance">Performance</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="performance-caching">Caching</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="performance-bundle-size">Bundle size</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="security">Security</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="security-input-validation">Input validation</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="security-cors-and-csrf">CORS and CSRF</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-            <li class="rmg-list-phase">
-              <div class="rmg-list-phase-head">
-                <span class="rmg-list-num">05</span>
-                <h3>Career</h3>
-                <span class="rmg-list-count" data-phase-count="5">0/9</span>
-              </div>
-              <p class="rmg-list-outcome">Begin with Portfolio.</p>
-              <ul class="rmg-list-topics">
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="portfolio">Portfolio</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="portfolio-full-stack-app">Full-stack app</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="portfolio-case-study">Case study</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="interviews">Interviews</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="interviews-coding-rounds">Coding rounds</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="interviews-system-design">System design</button></li>
-                  </ul>
-                </li>
-                <li>
-                  <button type="button" class="rmg-list-topic" data-node-id="collaboration">Collaboration</button>
-                  <ul class="rmg-list-subs">
-                    <li><button type="button" class="rmg-list-sub" data-node-id="collaboration-code-review">Code review</button></li>
-                    <li><button type="button" class="rmg-list-sub" data-node-id="collaboration-agile-delivery">Agile delivery</button></li>
-                  </ul>
-                </li>
-              </ul>
-            </li>
-                </ol>
+                <div class="rmg-canvas rmg-canvas-mobile" id="rmg-canvas-mobile" tabindex="0" aria-label="Scrollable roadmap diagram">
+<svg class="rmg-svg rmg-svg-mobile" viewBox="0 -30 320 3888" role="group" aria-labelledby="rmg-m-svg-title rmg-m-svg-desc" preserveAspectRatio="xMidYMin meet">
+<title id="rmg-m-svg-title">Interactive map: Full Stack</title>
+<desc id="rmg-m-svg-desc">Open any Full Stack node to read its concept, run its exercise and mark your status.</desc>
+<g class="rmg-section" id="rmg-phase-m-1" data-phase-index="1">
+        <rect x="8" y="78" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="108" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="108">01. Foundations</tspan></text>
+        <text x="52" y="144" class="rmg-section-outcome" font-size="15">Begin with HTML and CSS.</text>
+        <text x="300" y="108" text-anchor="end" class="rmg-phase-count" data-phase-count="1" font-size="15">0/9</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-2" data-phase-index="2">
+        <rect x="8" y="828" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="858" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="858">02. Core skills</tspan></text>
+        <text x="52" y="894" class="rmg-section-outcome" font-size="15">Begin with Frontend framework.</text>
+        <text x="300" y="858" text-anchor="end" class="rmg-phase-count" data-phase-count="2" font-size="15">0/9</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-3" data-phase-index="3">
+        <rect x="8" y="1578" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="1608" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="1608">03. Build</tspan></text>
+        <text x="52" y="1644" class="rmg-section-outcome" font-size="15">Begin with Auth and sessions.</text>
+        <text x="300" y="1608" text-anchor="end" class="rmg-phase-count" data-phase-count="3" font-size="15">0/9</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-4" data-phase-index="4">
+        <rect x="8" y="2328" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="2358" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="2358">04. Specialize</tspan></text>
+        <text x="52" y="2394" class="rmg-section-outcome" font-size="15">Begin with Testing.</text>
+        <text x="300" y="2358" text-anchor="end" class="rmg-phase-count" data-phase-count="4" font-size="15">0/9</text>
+      </g>
+<g class="rmg-section" id="rmg-phase-m-5" data-phase-index="5">
+        <rect x="8" y="3078" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="52" y="3108" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="3108">05. Career</tspan></text>
+        <text x="52" y="3144" class="rmg-section-outcome" font-size="15">Begin with Portfolio.</text>
+        <text x="300" y="3108" text-anchor="end" class="rmg-phase-count" data-phase-count="5" font-size="15">0/9</text>
+      </g>
+<path d="M26,66 L26,3800" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M26,185 L44,185" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,214 C176,226 48,245 60,257" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,214 C176,226 48,311 60,323" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,401 L44,401" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,430 C176,442 48,461 60,473" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,430 C176,442 48,527 60,539" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,617 L44,617" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,646 C176,658 48,677 60,689" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,646 C176,658 48,743 60,755" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,935 L44,935" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,964 C176,976 48,995 60,1007" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,964 C176,976 48,1061 60,1073" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1151 L44,1151" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1180 C176,1192 48,1211 60,1223" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1180 C176,1192 48,1277 60,1289" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1367 L44,1367" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1396 C176,1408 48,1427 60,1439" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1396 C176,1408 48,1493 60,1505" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1685 L44,1685" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1714 C176,1726 48,1745 60,1757" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1714 C176,1726 48,1811 60,1823" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1901 L44,1901" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1930 C176,1942 48,1961 60,1973" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1930 C176,1942 48,2027 60,2039" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2117 L44,2117" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2146 C176,2158 48,2177 60,2189" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2146 C176,2158 48,2243 60,2255" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2435 L44,2435" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2464 C176,2476 48,2495 60,2507" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2464 C176,2476 48,2561 60,2573" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2651 L44,2651" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2680 C176,2692 48,2711 60,2723" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2680 C176,2692 48,2777 60,2789" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2867 L44,2867" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2896 C176,2908 48,2927 60,2939" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2896 C176,2908 48,2993 60,3005" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3185 L44,3185" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3214 C176,3226 48,3245 60,3257" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3214 C176,3226 48,3311 60,3323" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3401 L44,3401" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3430 C176,3442 48,3461 60,3473" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3430 C176,3442 48,3527 60,3539" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3617 L44,3617" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3646 C176,3658 48,3677 60,3689" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3646 C176,3658 48,3743 60,3755" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<g class="rmg-title"><text x="26" y="0" text-anchor="start" dominant-baseline="middle" class="rmg-title-text" font-size="24"><tspan x="26" y="0">Full Stack</tspan></text></g>
+<g class="rmg-node rmg-topic" data-node-id="html-and-css" data-node-type="topic" data-title="HTML and CSS" tabindex="0" role="button" aria-label="HTML and CSS. Open topic details">
+          <rect x="44" y="156" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="185" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="185">HTML and CSS</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="html-and-css-semantic-markup" data-node-type="subtopic" data-title="Semantic markup" tabindex="0" role="button" aria-label="Semantic markup. Open topic details">
+          <rect x="60" y="230" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="257" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="257">Semantic markup</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="html-and-css-responsive-layout" data-node-type="subtopic" data-title="Responsive layout" tabindex="0" role="button" aria-label="Responsive layout. Open topic details">
+          <rect x="60" y="296" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="323" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="323">Responsive layout</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="javascript" data-node-type="topic" data-title="JavaScript" tabindex="0" role="button" aria-label="JavaScript. Open topic details">
+          <rect x="44" y="372" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="401" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="401">JavaScript</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="javascript-dom-and-events" data-node-type="subtopic" data-title="DOM and events" tabindex="0" role="button" aria-label="DOM and events. Open topic details">
+          <rect x="60" y="446" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="473" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="473">DOM and events</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="javascript-fetch-and-apis" data-node-type="subtopic" data-title="Fetch and APIs" tabindex="0" role="button" aria-label="Fetch and APIs. Open topic details">
+          <rect x="60" y="512" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="539" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="539">Fetch and APIs</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="git-and-github" data-node-type="topic" data-title="Git and GitHub" tabindex="0" role="button" aria-label="Git and GitHub. Open topic details">
+          <rect x="44" y="588" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="617" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="617">Git and GitHub</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="git-and-github-branching" data-node-type="subtopic" data-title="Branching" tabindex="0" role="button" aria-label="Branching. Open topic details">
+          <rect x="60" y="662" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="689" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="689">Branching</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="git-and-github-pull-requests" data-node-type="subtopic" data-title="Pull requests" tabindex="0" role="button" aria-label="Pull requests. Open topic details">
+          <rect x="60" y="728" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="755" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="755">Pull requests</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="frontend-framework" data-node-type="topic" data-title="Frontend framework" tabindex="0" role="button" aria-label="Frontend framework. Open topic details">
+          <rect x="44" y="906" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="935" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="935">Frontend framework</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="frontend-framework-components" data-node-type="subtopic" data-title="Components" tabindex="0" role="button" aria-label="Components. Open topic details">
+          <rect x="60" y="980" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1007" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1007">Components</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="frontend-framework-routing" data-node-type="subtopic" data-title="Routing" tabindex="0" role="button" aria-label="Routing. Open topic details">
+          <rect x="60" y="1046" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1073" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1073">Routing</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="backend-runtime" data-node-type="topic" data-title="Backend runtime" tabindex="0" role="button" aria-label="Backend runtime. Open topic details">
+          <rect x="44" y="1122" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="1151" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1151">Backend runtime</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="backend-runtime-routes-and-middleware" data-node-type="subtopic" data-title="Routes and middleware" tabindex="0" role="button" aria-label="Routes and middleware. Open topic details">
+          <rect x="60" y="1196" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1223" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1223">Routes and middleware</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="backend-runtime-validation" data-node-type="subtopic" data-title="Validation" tabindex="0" role="button" aria-label="Validation. Open topic details">
+          <rect x="60" y="1262" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1289" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1289">Validation</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="databases" data-node-type="topic" data-title="Databases" tabindex="0" role="button" aria-label="Databases. Open topic details">
+          <rect x="44" y="1338" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="1367" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1367">Databases</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="databases-sql-queries" data-node-type="subtopic" data-title="SQL queries" tabindex="0" role="button" aria-label="SQL queries. Open topic details">
+          <rect x="60" y="1412" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1439" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1439">SQL queries</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="databases-schema-design" data-node-type="subtopic" data-title="Schema design" tabindex="0" role="button" aria-label="Schema design. Open topic details">
+          <rect x="60" y="1478" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1505" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1505">Schema design</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="auth-and-sessions" data-node-type="topic" data-title="Auth and sessions" tabindex="0" role="button" aria-label="Auth and sessions. Open topic details">
+          <rect x="44" y="1656" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="1685" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1685">Auth and sessions</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="auth-and-sessions-cookies" data-node-type="subtopic" data-title="Cookies" tabindex="0" role="button" aria-label="Cookies. Open topic details">
+          <rect x="60" y="1730" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1757" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1757">Cookies</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="auth-and-sessions-jwt" data-node-type="subtopic" data-title="JWT" tabindex="0" role="button" aria-label="JWT. Open topic details">
+          <rect x="60" y="1796" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1823" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1823">JWT</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="api-integration" data-node-type="topic" data-title="API integration" tabindex="0" role="button" aria-label="API integration. Open topic details">
+          <rect x="44" y="1872" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="1901" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1901">API integration</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="api-integration-rest-calls" data-node-type="subtopic" data-title="REST calls" tabindex="0" role="button" aria-label="REST calls. Open topic details">
+          <rect x="60" y="1946" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="1973" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1973">REST calls</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="api-integration-error-handling" data-node-type="subtopic" data-title="Error handling" tabindex="0" role="button" aria-label="Error handling. Open topic details">
+          <rect x="60" y="2012" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2039" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2039">Error handling</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="deployment" data-node-type="topic" data-title="Deployment" tabindex="0" role="button" aria-label="Deployment. Open topic details">
+          <rect x="44" y="2088" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2117" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2117">Deployment</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="deployment-environment-variables" data-node-type="subtopic" data-title="Environment variables" tabindex="0" role="button" aria-label="Environment variables. Open topic details">
+          <rect x="60" y="2162" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2189" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2189">Environment variables</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="deployment-hosting" data-node-type="subtopic" data-title="Hosting" tabindex="0" role="button" aria-label="Hosting. Open topic details">
+          <rect x="60" y="2228" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2255" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2255">Hosting</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="testing" data-node-type="topic" data-title="Testing" tabindex="0" role="button" aria-label="Testing. Open topic details">
+          <rect x="44" y="2406" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2435" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2435">Testing</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="testing-unit-tests" data-node-type="subtopic" data-title="Unit tests" tabindex="0" role="button" aria-label="Unit tests. Open topic details">
+          <rect x="60" y="2480" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2507" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2507">Unit tests</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="testing-end-to-end-flows" data-node-type="subtopic" data-title="End-to-end flows" tabindex="0" role="button" aria-label="End-to-end flows. Open topic details">
+          <rect x="60" y="2546" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2573" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2573">End-to-end flows</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="performance" data-node-type="topic" data-title="Performance" tabindex="0" role="button" aria-label="Performance. Open topic details">
+          <rect x="44" y="2622" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2651" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2651">Performance</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="performance-caching" data-node-type="subtopic" data-title="Caching" tabindex="0" role="button" aria-label="Caching. Open topic details">
+          <rect x="60" y="2696" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2723" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2723">Caching</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="performance-bundle-size" data-node-type="subtopic" data-title="Bundle size" tabindex="0" role="button" aria-label="Bundle size. Open topic details">
+          <rect x="60" y="2762" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2789" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2789">Bundle size</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="security" data-node-type="topic" data-title="Security" tabindex="0" role="button" aria-label="Security. Open topic details">
+          <rect x="44" y="2838" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="2867" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2867">Security</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="security-input-validation" data-node-type="subtopic" data-title="Input validation" tabindex="0" role="button" aria-label="Input validation. Open topic details">
+          <rect x="60" y="2912" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="2939" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2939">Input validation</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="security-cors-and-csrf" data-node-type="subtopic" data-title="CORS and CSRF" tabindex="0" role="button" aria-label="CORS and CSRF. Open topic details">
+          <rect x="60" y="2978" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3005" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3005">CORS and CSRF</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="portfolio" data-node-type="topic" data-title="Portfolio" tabindex="0" role="button" aria-label="Portfolio. Open topic details">
+          <rect x="44" y="3156" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="3185" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3185">Portfolio</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="portfolio-full-stack-app" data-node-type="subtopic" data-title="Full-stack app" tabindex="0" role="button" aria-label="Full-stack app. Open topic details">
+          <rect x="60" y="3230" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3257" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3257">Full-stack app</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="portfolio-case-study" data-node-type="subtopic" data-title="Case study" tabindex="0" role="button" aria-label="Case study. Open topic details">
+          <rect x="60" y="3296" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3323" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3323">Case study</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="interviews" data-node-type="topic" data-title="Interviews" tabindex="0" role="button" aria-label="Interviews. Open topic details">
+          <rect x="44" y="3372" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="3401" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3401">Interviews</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="interviews-coding-rounds" data-node-type="subtopic" data-title="Coding rounds" tabindex="0" role="button" aria-label="Coding rounds. Open topic details">
+          <rect x="60" y="3446" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3473" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3473">Coding rounds</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="interviews-system-design" data-node-type="subtopic" data-title="System design" tabindex="0" role="button" aria-label="System design. Open topic details">
+          <rect x="60" y="3512" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3539" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3539">System design</tspan></text>
+        </g>
+<g class="rmg-node rmg-topic" data-node-id="collaboration" data-node-type="topic" data-title="Collaboration" tabindex="0" role="button" aria-label="Collaboration. Open topic details">
+          <rect x="44" y="3588" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="176" y="3617" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3617">Collaboration</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="collaboration-code-review" data-node-type="subtopic" data-title="Code review" tabindex="0" role="button" aria-label="Code review. Open topic details">
+          <rect x="60" y="3662" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3689" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3689">Code review</tspan></text>
+        </g>
+<g class="rmg-node rmg-subtopic" data-node-id="collaboration-agile-delivery" data-node-type="subtopic" data-title="Agile delivery" tabindex="0" role="button" aria-label="Agile delivery. Open topic details">
+          <rect x="60" y="3728" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="184" y="3755" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3755">Agile delivery</tspan></text>
+        </g>
+</svg>
+                </div>
               </div>
 
               <p class="rmg-note">Drag to pan on desktop or tap a node on touch screens. Progress is stored in your browser only.</p>
@@ -1778,20 +1870,29 @@
         var noteEl = document.getElementById('rmg-progress-note');
         var resetEl = document.getElementById('rmg-reset');
         var nodes = Array.prototype.slice.call(document.querySelectorAll('.rmg-node[data-node-id]'));
-        var listButtons = Array.prototype.slice.call(document.querySelectorAll('.rmg-list-topic, .rmg-list-sub'));
-        Array.prototype.forEach.call(document.querySelectorAll('.rmg-list-phase-head'), function (head) {
-          head.setAttribute('role', 'button');
-          head.setAttribute('tabindex', '0');
-          head.setAttribute('aria-expanded', 'true');
-          function togglePhase() {
-            var collapsed = head.parentNode.classList.toggle('is-collapsed');
-            head.setAttribute('aria-expanded', String(!collapsed));
+        var mobileMQ = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+        function isMobileLayout() { return !!(mobileMQ && mobileMQ.matches); }
+        function activeSvg() {
+          return document.querySelector(isMobileLayout() ? '.rmg-svg-mobile' : '.rmg-svg-desktop') || document.querySelector('.rmg-svg');
+        }
+        function activeCanvas() {
+          return document.getElementById(isMobileLayout() ? 'rmg-canvas-mobile' : 'rmg-canvas');
+        }
+        function activeNodes() {
+          var svg = activeSvg();
+          return svg ? Array.prototype.slice.call(svg.querySelectorAll('.rmg-node[data-node-id]')) : [];
+        }
+        function nodeInActive(id) {
+          var list = activeNodes();
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].getAttribute('data-node-id') === id) return list[i];
           }
-          head.addEventListener('click', togglePhase);
-          head.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhase(); }
-          });
-        });
+          return null;
+        }
+        function phaseSection(index) {
+          var svg = activeSvg();
+          return svg ? svg.querySelector('[data-phase-index="' + index + '"]') : null;
+        }
 
         function currentId(id) {
           return Object.prototype.hasOwnProperty.call(byId, id);
@@ -1813,11 +1914,13 @@
             if (!done && !learning) noteEl.textContent = 'Nothing marked yet';
             else noteEl.textContent = done + ' done · ' + learning + ' learning · ' + pct + '%';
           }
-          phases.forEach(function (p, pi) {
+          Array.prototype.forEach.call(document.querySelectorAll('[data-phase-count]'), function (el) {
+            var idx = Number(el.getAttribute('data-phase-count')) - 1;
+            var p = phases[idx];
+            if (!p) return;
             var ids = phaseIds[p.title] || [];
             var d = ids.filter(function (id) { return state[id] === 'done'; }).length;
-            var el = document.querySelector('[data-phase-count="' + (pi + 1) + '"]');
-            if (el) el.textContent = d + '/' + ids.length;
+            el.textContent = d + '/' + ids.length;
           });
         }
         function paintNodes() {
@@ -1826,12 +1929,6 @@
             var status = state[id];
             if (status) n.setAttribute('data-status', status);
             else n.removeAttribute('data-status');
-          });
-          listButtons.forEach(function (b) {
-            var id = b.getAttribute('data-node-id');
-            var status = state[id];
-            if (status) b.setAttribute('data-status', status);
-            else b.removeAttribute('data-status');
           });
         }
         function save() {
@@ -1923,11 +2020,7 @@
           var idx = -1;
           phases.forEach(function (p, i) { if (p.title === topic.phase) idx = i; });
           if (idx < 0) return;
-          var li = document.querySelectorAll('.rmg-list-phase')[idx];
-          if (!li) return;
-          li.classList.remove('is-collapsed');
-          var head = li.querySelector('.rmg-list-phase-head');
-          if (head) head.setAttribute('aria-expanded', 'true');
+          revealElement(phaseSection(idx + 1));
         }
         function paintNav() {
           var i = order.indexOf(openId);
@@ -2003,7 +2096,8 @@
           openTopic(target.getAttribute('data-node-id'));
         }
         document.addEventListener('click', function (e) {
-          var target = e.target.closest ? e.target.closest('.rmg-node[data-node-id], .rmg-list-topic, .rmg-list-sub') : null;
+          if (Date.now() < suppressClickUntil) return;
+          var target = e.target.closest ? e.target.closest('.rmg-node[data-node-id]') : null;
           if (target) openFromEvent(e);
         });
         document.addEventListener('keydown', function (e) {
@@ -2074,44 +2168,57 @@
         // ---- filter ----
         var filter = document.getElementById('rmg-filter');
         var matchCountEl = document.getElementById('rmg-match-count');
-        var canvas = document.getElementById('rmg-canvas');
         function applyFilter() {
           var q = (filter ? filter.value : '').trim().toLowerCase();
-          var matches = 0;
+          var matchIds = {};
           nodes.forEach(function (n) {
             var label = (n.getAttribute('data-title') || '').toLowerCase();
             var match = !q || label.indexOf(q) !== -1;
             n.classList.toggle('is-dim', !!q && !match);
             n.classList.toggle('is-match', !!q && match);
-            if (q && match) matches++;
+            if (q && match) matchIds[n.getAttribute('data-node-id')] = 1;
           });
-          listButtons.forEach(function (b) {
-            var match = !q || (b.textContent || '').toLowerCase().indexOf(q) !== -1;
-            b.style.opacity = q && !match ? '0.3' : '';
-          });
+          var matches = Object.keys(matchIds).length;
           if (matchCountEl) matchCountEl.textContent = q ? matches + ' match' + (matches === 1 ? '' : 'es') : '';
           return matches;
         }
         function firstMatch() {
           var q = (filter ? filter.value : '').trim().toLowerCase();
           if (!q) return null;
-          for (var i = 0; i < nodes.length; i++) {
-            var label = (nodes[i].getAttribute('data-title') || '').toLowerCase();
-            if (label.indexOf(q) !== -1) return nodes[i];
+          var list = activeNodes();
+          for (var i = 0; i < list.length; i++) {
+            var label = (list[i].getAttribute('data-title') || '').toLowerCase();
+            if (label.indexOf(q) !== -1) return list[i];
           }
           return null;
         }
-        function revealNode(n) {
-          if (!n || !canvas) return;
-          var nr = n.getBoundingClientRect();
-          var cr = canvas.getBoundingClientRect();
-          var inside = nr.top >= cr.top && nr.bottom <= cr.bottom && nr.left >= cr.left && nr.right <= cr.right;
+        function pageScroller() {
+          return document.querySelector('.main-scroll') || document.scrollingElement || document.documentElement;
+        }
+        function revealElement(el) {
+          var c = activeCanvas();
+          if (!c || !el) return;
+          var er = el.getBoundingClientRect();
+          if (isMobileLayout()) {
+            var sc = pageScroller();
+            var sr = sc.getBoundingClientRect();
+            var target = sc.scrollTop + er.top - sr.top - 24;
+            if (sc.scrollTo) sc.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+            else sc.scrollTop = Math.max(0, target);
+            return;
+          }
+          var cr = c.getBoundingClientRect();
+          var inside = er.top >= cr.top && er.bottom <= cr.bottom && er.left >= cr.left && er.right <= cr.right;
           if (inside) return;
-          canvas.scrollTo({
-            top: canvas.scrollTop + (nr.top - cr.top) - cr.height / 2 + nr.height / 2,
-            left: canvas.scrollLeft + (nr.left - cr.left) - cr.width / 2 + nr.width / 2,
+          c.scrollTo({
+            top: c.scrollTop + (er.top - cr.top) - cr.height / 2 + er.height / 2,
+            left: c.scrollLeft + (er.left - cr.left) - cr.width / 2 + er.width / 2,
             behavior: 'smooth'
           });
+        }
+        function revealNode(n) {
+          if (!n) return;
+          revealElement(nodeInActive(n.getAttribute('data-node-id')) || n);
         }
         if (filter) {
           filter.addEventListener('input', applyFilter);
@@ -2129,9 +2236,7 @@
         // ---- phase chips + scroll spy ----
         var chips = Array.prototype.slice.call(document.querySelectorAll('.rmg-chip'));
         function phaseSections() {
-          return chips.map(function (c) {
-            return document.getElementById('rmg-phase-' + c.getAttribute('data-phase'));
-          });
+          return chips.map(function (c, i) { return phaseSection(i + 1); });
         }
         function setActiveChip(index) {
           chips.forEach(function (c, i) {
@@ -2141,16 +2246,9 @@
           });
         }
         function scrollToPhase(index) {
-          if (!canvas) return;
-          var sec = document.getElementById('rmg-phase-' + index);
-          if (!sec) return;
-          var cr = canvas.getBoundingClientRect();
-          var sr = sec.getBoundingClientRect();
-          canvas.scrollTo({
-            top: canvas.scrollTop + (sr.top - cr.top) - 24,
-            left: canvas.scrollLeft + (sr.left - cr.left) - 24,
-            behavior: 'smooth'
-          });
+          var c = activeCanvas();
+          if (!c) return;
+          revealElement(phaseSection(index));
         }
         chips.forEach(function (c, i) {
           c.addEventListener('click', function () { scrollToPhase(i + 1); });
@@ -2158,93 +2256,162 @@
         var spyTick = false;
         function spy() {
           spyTick = false;
-          if (!canvas) return;
-          var cr = canvas.getBoundingClientRect();
+          var c = activeCanvas();
+          if (!c) return;
+          var ref = isMobileLayout() ? pageScroller().getBoundingClientRect() : c.getBoundingClientRect();
           var secs = phaseSections();
           var active = 0;
           secs.forEach(function (s, i) {
             if (!s) return;
             var r = s.getBoundingClientRect();
-            if (r.top - cr.top <= 90) active = i;
+            if (r.top - ref.top <= 90) active = i;
           });
-          if (canvas.scrollTop + canvas.clientHeight >= canvas.scrollHeight - 4) active = chips.length - 1;
+          if (isMobileLayout()) {
+            var sc = pageScroller();
+            if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) active = chips.length - 1;
+          } else if (c.scrollTop + c.clientHeight >= c.scrollHeight - 4) {
+            active = chips.length - 1;
+          }
           setActiveChip(active);
         }
-        if (canvas) {
-          canvas.addEventListener('scroll', function () {
-            if (spyTick) return;
+        Array.prototype.forEach.call(document.querySelectorAll('.rmg-canvas'), function (c) {
+          c.addEventListener('scroll', function () {
+            if (spyTick || c !== activeCanvas()) return;
             spyTick = true;
             window.requestAnimationFrame(spy);
           }, { passive: true });
-          spy();
+        });
+        function onPageScroll() {
+          if (!isMobileLayout() || spyTick) return;
+          spyTick = true;
+          window.requestAnimationFrame(spy);
         }
+        var scroller = pageScroller();
+        if (scroller && scroller !== window) scroller.addEventListener('scroll', onPageScroll, { passive: true });
+        window.addEventListener('scroll', onPageScroll, { passive: true });
+        spy();
 
         // ---- zoom + expand ----
-        var svg = document.querySelector('.rmg-svg');
-        var zoom = 1;
+        var zoomByMode = { desktop: 1, mobile: 1 };
         var MIN_SVG_W = 900;
-        function svgNaturalWidth() {
-          if (!canvas) return MIN_SVG_W;
-          var avail = Math.max(1, canvas.clientWidth - 24);
-          return Math.max(avail, MIN_SVG_W);
+        var canvases = Array.prototype.slice.call(document.querySelectorAll('.rmg-canvas'));
+        function currentZoom() { return zoomByMode[isMobileLayout() ? 'mobile' : 'desktop']; }
+        function naturalWidth(c, svg) {
+          if (!c) return MIN_SVG_W;
+          var isMobileSvg = !!(svg && svg.classList.contains('rmg-svg-mobile'));
+          var avail = Math.max(1, c.clientWidth - (isMobileSvg ? 16 : 24));
+          return isMobileSvg ? avail : Math.max(avail, MIN_SVG_W);
         }
         function fitZoom() {
-          if (!canvas) return 1;
-          var avail = Math.max(1, canvas.clientWidth - 24);
+          var c = activeCanvas();
+          var svg = activeSvg();
+          if (!c) return 1;
+          if (svg && svg.classList.contains('rmg-svg-mobile')) return 1;
+          var avail = Math.max(1, c.clientWidth - 24);
           return Math.max(0.55, Math.min(1, avail / Math.max(avail, MIN_SVG_W)));
         }
-        function applyZoom(next, anchor) {
-          if (!svg || !canvas) return;
-          var cr = canvas.getBoundingClientRect();
+        function applyZoom(next, anchor, resetScroll) {
+          var c = activeCanvas();
+          var svg = activeSvg();
+          if (!svg || !c) return;
+          var isMobileSvg = svg.classList.contains('rmg-svg-mobile');
+          var cr = c.getBoundingClientRect();
           var ax = anchor ? anchor.x - cr.left : cr.width / 2;
           var ay = anchor ? anchor.y - cr.top : cr.height / 2;
-          var ratioX = (canvas.scrollLeft + ax) / Math.max(1, canvas.scrollWidth);
-          var ratioY = (canvas.scrollTop + ay) / Math.max(1, canvas.scrollHeight);
-          zoom = Math.max(0.55, Math.min(2.2, typeof next === 'number' ? next : zoom));
-          svg.style.width = Math.round(svgNaturalWidth() * zoom) + 'px';
+          var ratioX = (c.scrollLeft + ax) / Math.max(1, c.scrollWidth);
+          var ratioY = (c.scrollTop + ay) / Math.max(1, c.scrollHeight);
+          var z = typeof next === 'number' ? next : currentZoom();
+          z = isMobileSvg ? Math.max(1, Math.min(2.5, z)) : Math.max(0.55, Math.min(2.2, z));
+          zoomByMode[isMobileLayout() ? 'mobile' : 'desktop'] = z;
+          svg.style.width = Math.round(naturalWidth(c, svg) * z) + 'px';
           window.requestAnimationFrame(function () {
-            canvas.scrollLeft = ratioX * canvas.scrollWidth - ax;
-            canvas.scrollTop = ratioY * canvas.scrollHeight - ay;
+            if (resetScroll && isMobileSvg) {
+              c.scrollLeft = 0;
+              c.scrollTop = 0;
+              return;
+            }
+            c.scrollLeft = ratioX * c.scrollWidth - ax;
+            if (!isMobileSvg) c.scrollTop = ratioY * c.scrollHeight - ay;
           });
         }
         var zin = document.getElementById('rmg-zoom-in');
         var zout = document.getElementById('rmg-zoom-out');
         var zfit = document.getElementById('rmg-zoom-fit');
         var expandBtn = document.getElementById('rmg-expand');
-        if (zin) zin.addEventListener('click', function () { applyZoom(zoom + 0.15); });
-        if (zout) zout.addEventListener('click', function () { applyZoom(zoom - 0.15); });
-        if (zfit) zfit.addEventListener('click', function () { applyZoom(fitZoom()); });
-        if (expandBtn && canvas) {
+        if (zin) zin.addEventListener('click', function () { applyZoom(currentZoom() + 0.15); });
+        if (zout) zout.addEventListener('click', function () { applyZoom(currentZoom() - 0.15); });
+        if (zfit) zfit.addEventListener('click', function () { applyZoom(fitZoom(), null, true); });
+        if (expandBtn) {
           expandBtn.addEventListener('click', function () {
-            var open = canvas.classList.toggle('is-expanded');
+            var c = activeCanvas();
+            if (!c) return;
+            var open = c.classList.toggle('is-expanded');
             expandBtn.textContent = open ? 'Collapse' : 'Expand';
             expandBtn.setAttribute('aria-pressed', String(open));
           });
         }
 
         // ---- pan + pinch/ctrl zoom ----
-        if (canvas) {
-          var dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
-          canvas.addEventListener('pointerdown', function (e) {
-            if (e.target.closest && e.target.closest('.rmg-node')) return;
-            dragging = true; sx = e.clientX; sy = e.clientY; sl = canvas.scrollLeft; st = canvas.scrollTop;
-            canvas.classList.add('is-dragging');
-            if (canvas.setPointerCapture) { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+        var suppressClickUntil = 0;
+        var pointers = {};
+        var pinch = null;
+        var pan = null;
+        function pointerDistance(a, b) {
+          return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+        }
+        canvases.forEach(function (c) {
+          c.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            var ids = Object.keys(pointers);
+            if (ids.length === 2) {
+              var a = pointers[ids[0]], b = pointers[ids[1]];
+              pinch = {
+                distance: pointerDistance(a, b),
+                zoom: currentZoom(),
+                midpoint: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+              };
+              pan = null;
+              c.classList.remove('is-dragging');
+              return;
+            }
+            pan = { id: e.pointerId, canvas: c, x: e.clientX, y: e.clientY, sl: c.scrollLeft, st: c.scrollTop, moved: false };
           });
-          canvas.addEventListener('pointermove', function (e) {
-            if (!dragging) return;
-            canvas.scrollLeft = sl - (e.clientX - sx);
-            canvas.scrollTop = st - (e.clientY - sy);
+          c.addEventListener('pointermove', function (e) {
+            if (pointers[e.pointerId]) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+            if (pinch && Object.keys(pointers).length >= 2) {
+              var ids = Object.keys(pointers);
+              var d = pointerDistance(pointers[ids[0]], pointers[ids[1]]);
+              var mid = { x: (pointers[ids[0]].x + pointers[ids[1]].x) / 2, y: (pointers[ids[0]].y + pointers[ids[1]].y) / 2 };
+              applyZoom(pinch.zoom * (d / Math.max(1, pinch.distance)), mid);
+              return;
+            }
+            if (!pan || pan.id !== e.pointerId) return;
+            var dx = e.clientX - pan.x;
+            var dy = e.clientY - pan.y;
+            if (!pan.moved && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            pan.moved = true;
+            pan.canvas.classList.add('is-dragging');
+            pan.canvas.scrollLeft = pan.sl - dx;
+            if (!pan.canvas.classList.contains('rmg-canvas-mobile')) pan.canvas.scrollTop = pan.st - dy;
           });
-          function stopPan() { dragging = false; canvas.classList.remove('is-dragging'); }
-          canvas.addEventListener('pointerup', stopPan);
-          canvas.addEventListener('pointercancel', stopPan);
-          canvas.addEventListener('wheel', function (e) {
+          function endPointer(e) {
+            delete pointers[e.pointerId];
+            if (pan && pan.id === e.pointerId) {
+              if (pan.moved) suppressClickUntil = Date.now() + 350;
+              pan.canvas.classList.remove('is-dragging');
+              pan = null;
+            }
+            if (Object.keys(pointers).length < 2) pinch = null;
+          }
+          c.addEventListener('pointerup', endPointer);
+          c.addEventListener('pointercancel', endPointer);
+          c.addEventListener('wheel', function (e) {
             if (!(e.ctrlKey || e.metaKey)) return;
             e.preventDefault();
-            applyZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1), { x: e.clientX, y: e.clientY });
+            applyZoom(currentZoom() + (e.deltaY < 0 ? 0.1 : -0.1), { x: e.clientX, y: e.clientY });
           }, { passive: false });
-        }
+        });
 
         // ---- keyboard node navigation ----
         document.addEventListener('keydown', function (e) {
@@ -2258,7 +2425,7 @@
           var cy = cr.top + cr.height / 2;
           var best = null;
           var bestScore = Infinity;
-          nodes.forEach(function (n) {
+          activeNodes().forEach(function (n) {
             if (n === cur) return;
             var r = n.getBoundingClientRect();
             var nx = r.left + r.width / 2;
@@ -2294,11 +2461,14 @@
         }
         window.addEventListener('hashchange', openHash);
         var zoomTick = false;
-        window.addEventListener('resize', function () {
+        function refreshZoom() {
           if (zoomTick) return;
           zoomTick = true;
-          window.requestAnimationFrame(function () { zoomTick = false; applyZoom(zoom); });
-        });
+          window.requestAnimationFrame(function () { zoomTick = false; applyZoom(currentZoom()); });
+        }
+        window.addEventListener('resize', refreshZoom);
+        if (mobileMQ && mobileMQ.addEventListener) mobileMQ.addEventListener('change', refreshZoom);
+        else if (mobileMQ && mobileMQ.addListener) mobileMQ.addListener(refreshZoom);
 
         paintNodes();
         paintProgress();

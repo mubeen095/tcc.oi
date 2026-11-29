@@ -32,15 +32,15 @@ const PREP_PILLARS = [
     name: 'Aptitude',
     href: '/prep+/aptitude/',
     tagline: 'Quant, reasoning, data interpretation and verbal ability.',
-    desc: 'The first gate in almost every campus and off-campus process. Work through each topic with worked solutions, not just answer keys.',
+    desc: 'Work through each topic with worked solutions, not just answer keys.',
     icon: 'chart'
   },
   {
     id: 'programming',
     name: 'Programming',
     href: '/prep+/programming/',
-    tagline: 'Coding exercises in the languages interviews actually use.',
-    desc: 'Python, Java, C++, JavaScript, SQL and C — language drills written to build the muscle you need for a live coding round.',
+    tagline: 'Hands-on language drills across six common stacks.',
+    desc: 'Python, Java, C++, JavaScript, SQL and C — short exercises you can write and run while you learn.',
     icon: 'code'
   },
   {
@@ -56,22 +56,22 @@ const PREP_PILLARS = [
     name: 'Technical MCQs',
     href: '/prep+/mcq/',
     tagline: 'Concept checks across CS fundamentals and AI.',
-    desc: 'DBMS, OS, networking, OOP, plus AI and machine-learning fundamentals — the theory rounds most candidates under-prepare.',
+    desc: 'DBMS, OS, networking, OOP, plus AI and machine-learning fundamentals — concept checks with explanations.',
     icon: 'check'
   },
   {
     id: 'companies',
     name: 'Company Patterns',
     href: '/prep+/companies/',
-    tagline: 'How each company actually runs its hiring round.',
-    desc: 'Round structure, syllabus, eligibility and the topics that carry the most weight — so you study for the test in front of you.',
+    tagline: 'Original TCC practice editions for 71 companies.',
+    desc: 'Practice rounds and topic counts for TCC papers. Official hiring facts stay marked not published until an official source is verified.',
     icon: 'building'
   },
   {
     id: 'mock-tests',
     name: 'Mock Tests',
     href: '/prep+/mock-tests/',
-    tagline: 'Timed, scored, and close to the real thing.',
+    tagline: 'Timed, scored and written by TCC.',
     desc: 'Sit a full timed paper, get a score and a per-topic breakdown, then revise the areas that cost you marks.',
     icon: 'clock'
   }
