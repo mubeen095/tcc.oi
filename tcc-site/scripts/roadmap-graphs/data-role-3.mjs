@@ -156,37 +156,6 @@ export default {
     ],
   },
 
-  "ai-red-teaming": {
-    title: "AI Red Teaming",
-    phases: [
-      ["Foundations", [
-        ["LLM behaviour", "Tokens, Failure modes"],
-        ["Threat modelling", "Assets, Attack surfaces"],
-        ["Safety policy", "Harm categories, Rules"],
-      ]],
-      ["Core skills", [
-        ["Prompt injection", "Direct, Indirect"],
-        ["Jailbreak testing", "Templates, Mutations"],
-        ["Data exfiltration", "Leakage, Canaries"],
-      ]],
-      ["Build", [
-        ["Test harnesses", "Automation, Suites"],
-        ["Evaluation", "Severity, Coverage"],
-        ["Reporting", "Reproduction, Remediation"],
-      ]],
-      ["Specialize", [
-        ["Agent risks", "Tool abuse, Memory"],
-        ["Multimodal", "Images, Audio"],
-        ["Model extraction", "Queries, Defences"],
-      ]],
-      ["Career", [
-        ["Responsible disclosure", "Process, Ethics"],
-        ["Interviews", "Scenarios, Write-ups"],
-        ["Governance", "Reviews, Monitoring"],
-      ]],
-    ],
-  },
-
   "network-engineer": {
     title: "Network Engineer",
     phases: [

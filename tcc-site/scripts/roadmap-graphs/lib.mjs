@@ -68,7 +68,7 @@ export function normalizeGraph(raw, fallbackTitle = "Roadmap") {
         ? { label: topic[0], subs: topic[1] || [], summary: topic[2] || "" }
         : topic;
       const label = t.label;
-      const id = uniqueId(label);
+      const id = uniqueId(t.id || label);
       const rawSubs = Array.isArray(t.subs)
         ? t.subs
         : String(t.subs || "")
@@ -77,12 +77,20 @@ export function normalizeGraph(raw, fallbackTitle = "Roadmap") {
             .filter(Boolean);
       const subs = rawSubs.map((sub) => {
         const s = Array.isArray(sub) ? { label: sub[0], summary: sub[1] || "" } : typeof sub === "string" ? { label: sub, summary: "" } : sub;
-        return { id: uniqueId(`${label} ${s.label}`), label: s.label, summary: s.summary || "" };
+        return {
+          id: uniqueId(s.id || `${label} ${s.label}`),
+          label: s.label,
+          summary: s.summary || "",
+          note: s.note || null,
+          refs: s.refs || [],
+        };
       });
       return {
         id,
         label,
         summary: t.summary || "",
+        note: t.note || null,
+        refs: t.refs || [],
         subs,
         phaseIndex: pi,
         phaseTitle: ph.title,
@@ -95,7 +103,15 @@ export function normalizeGraph(raw, fallbackTitle = "Roadmap") {
     };
   });
 
-  return { slug: raw.slug || "", title, phases };
+  return {
+    slug: raw.slug || "",
+    title,
+    mapDescription: raw.mapDescription || "",
+    reviewed: raw.reviewed || "",
+    references: raw.references || [],
+    legacyIdMap: raw.legacyIdMap || {},
+    phases,
+  };
 }
 
 function bezier(x1, y1, x2, y2) {
@@ -219,16 +235,16 @@ function nodeAttrs(node) {
   return `data-node-id="${esc(node.id)}" data-node-type="${node.kind}" data-title="${esc(node.label)}" tabindex="0" role="button" aria-label="${esc(node.label)}. Open topic details"`;
 }
 
-export function renderGraphSvg(graph, layout, related = []) {
+export function renderGraphSvg(graph, layout) {
   const parts = [];
+  const description =
+    graph.mapDescription || `Open a ${graph.title} node to read its concept, run its exercise and mark your status.`;
 
   parts.push(
     `<svg class="rmg-svg" viewBox="${layout.viewBox}" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">`
   );
   parts.push(`<title id="rmg-svg-title">Interactive map: ${esc(graph.title)}</title>`);
-  parts.push(
-    `<desc id="rmg-svg-desc">Interactive tree diagram of the ${esc(graph.title)} roadmap. Every node opens a TCC study note with practice links.</desc>`
-  );
+  parts.push(`<desc id="rmg-svg-desc">${esc(description)}</desc>`);
 
   // sections first (behind everything)
   for (const s of layout.sections) {
@@ -284,34 +300,6 @@ export function renderGraphSvg(graph, layout, related = []) {
     }
   }
 
-  // related roadmap buttons
-  if (related.length) {
-    const startY = layout.height + 24;
-    const perRow = 3;
-    const rows = Math.ceil(related.length / perRow);
-    const boxH = rows * 66 + 56;
-    parts.push(
-      `<g class="rmg-linksgroup">
-        <rect x="${-X.sectionHalf}" y="${round(startY)}" width="${X.sectionHalf * 2}" height="${boxH}" rx="16" fill="rgba(47,123,255,.04)" stroke="rgba(47,123,255,.35)" stroke-width="1.4" stroke-dasharray="5 5"></rect>
-        <text x="${-X.sectionHalf + 26}" y="${round(startY + 32)}" font-size="21" class="rmg-section-label">Keep going: related TCC roadmaps</text>
-      </g>`
-    );
-    related.forEach((r, i) => {
-      const col = i % perRow;
-      const row = Math.floor(i / perRow);
-      const cx = (col - (perRow - 1) / 2) * 350;
-      const cy = startY + 74 + row * 66;
-      parts.push(
-        `<a class="rmg-node rmg-button" href="/roadmaps/${esc(r.slug)}/" aria-label="${esc(r.title)} roadmap">
-          <rect x="${round(cx - 160)}" y="${round(cy - 21)}" width="320" height="42" rx="8" fill="${PALETTE.button}" stroke="${PALETTE.button}" stroke-width="1.5"></rect>
-          <text x="${round(cx)}" y="${round(cy + 1)}" text-anchor="middle" dominant-baseline="middle" font-size="15" fill="${PALETTE.buttonInk}">${esc(
-          r.title
-        )}</text>
-        </a>`
-      );
-    });
-  }
-
   parts.push(`</svg>`);
   return parts.join("\n");
 }
@@ -324,14 +312,24 @@ export function graphDataForClient(graph) {
         id: topic.id,
         label: topic.label,
         summary: topic.summary,
+        note: topic.note,
+        refs: topic.refs || [],
         phase: phase.title,
-        subs: topic.subs.map((s) => ({ id: s.id, label: s.label, summary: s.summary })),
+        subs: topic.subs.map((s) => ({
+          id: s.id,
+          label: s.label,
+          summary: s.summary,
+          note: s.note,
+          refs: s.refs || [],
+        })),
       });
       for (const sub of topic.subs) {
         topics.push({
           id: sub.id,
           label: sub.label,
           summary: sub.summary,
+          note: sub.note,
+          refs: sub.refs || [],
           phase: phase.title,
           parent: topic.label,
           parentId: topic.id,
@@ -342,18 +340,25 @@ export function graphDataForClient(graph) {
   return {
     slug: graph.slug,
     title: graph.title,
+    mapDescription: graph.mapDescription,
+    reviewed: graph.reviewed,
+    references: graph.references,
+    legacyIdMap: graph.legacyIdMap,
     phases: graph.phases.map((phase) => ({
       title: phase.title,
+      outcome: phase.outcome,
       count: phase.topics.length + phase.topics.reduce((n, t) => n + t.subs.length, 0),
     })),
     topics,
   };
 }
 
-export function renderGraphSection({ graph, related, total, item, section }) {
+export function renderGraphSection({ graph, item }) {
   const layout = layoutGraph(graph);
-  const svg = renderGraphSvg(graph, layout, related);
+  const svg = renderGraphSvg(graph, layout);
   const data = graphDataForClient(graph);
+  const mapDescription =
+    graph.mapDescription || `Open a ${graph.title} node to read its concept, run its exercise and mark your status.`;
   const topicCount = graph.phases.reduce(
     (n, p) => n + p.topics.length + p.topics.reduce((m, t) => m + t.subs.length, 0),
     0
@@ -402,7 +407,7 @@ ${t.subs
                 <div>
                   <p class="rmg-eyebrow">Interactive tree diagram</p>
                   <h2 class="rmg-heading" id="rmg-heading">The ${esc(item.title)} map</h2>
-                  <p class="rmg-sub">Every stage is a node. Click any topic to open its TCC study note, mark it Learning, Done, or Skip, and keep your progress on this device.</p>
+                  <p class="rmg-sub">${esc(mapDescription)} Mark nodes Learning, Done, or Skip; progress stays on this device.</p>
                 </div>
                 <div class="rmg-progress" aria-live="polite">
                   <div class="rmg-progress-top">
@@ -454,19 +459,9 @@ ${svg}
                 <ol class="rmg-list" aria-label="Roadmap topics">
 ${list}
                 </ol>
-                ${
-                  related.length
-                    ? `<div class="rmg-related-mobile" aria-label="Related TCC roadmaps">${related
-                        .map(
-                          (r) =>
-                            `<a href="/roadmaps/${esc(r.slug)}/">${esc(r.title)} <span aria-hidden="true">&rarr;</span></a>`
-                        )
-                        .join("")}</div>`
-                    : ""
-                }
               </div>
 
-              <p class="rmg-note"><span class="rmg-note-desktop">Tip: drag to pan, use the find box, or press <kbd>Enter</kbd> on a node.</span><span class="rmg-note-mobile">Tip: tap a topic to open its study note.</span> Progress is stored in your browser only.</p>
+              <p class="rmg-note">Drag to pan on desktop or tap a node on touch screens. Progress is stored in your browser only.</p>
             </div>
           </section>
 
@@ -479,7 +474,10 @@ ${list}
                   <h2 class="rmg-drawer-title" id="rmg-drawer-title">Topic</h2>
                   <p class="rmg-drawer-phase" id="rmg-drawer-phase"></p>
                 </div>
-                <button type="button" class="rmg-drawer-close" id="rmg-drawer-close" aria-label="Close topic details">&times;</button>
+                <div class="rmg-drawer-actions">
+                  <button type="button" class="rmg-drawer-copy" id="rmg-copy-link">Copy link</button>
+                  <button type="button" class="rmg-drawer-close" id="rmg-drawer-close" aria-label="Close topic details">&times;</button>
+                </div>
               </div>
               <div class="rmg-drawer-body">
                 <p class="rmg-drawer-summary" id="rmg-drawer-summary"></p>
@@ -489,22 +487,24 @@ ${list}
                   <button type="button" data-status="skip" id="rmg-status-skip">Skip <kbd>S</kbd></button>
                 </div>
                 <div class="rmg-drawer-block">
+                  <h3>Why it matters</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-why"></p>
+                </div>
+                <div class="rmg-drawer-block">
                   <h3>What to cover</h3>
                   <ul id="rmg-drawer-bullets"></ul>
                 </div>
                 <div class="rmg-drawer-block">
-                  <h3>Practice on TCC</h3>
-                  <div class="rmg-drawer-links">
-                    <a href="/prep+/">Prep+ drills <span aria-hidden="true">&rarr;</span></a>
-                    <a href="/domains/">Domain courses <span aria-hidden="true">&rarr;</span></a>
-                    <a href="/bootcamps/">CERT+ tracks <span aria-hidden="true">&rarr;</span></a>
-                  </div>
+                  <h3>Safe exercise</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-exercise"></p>
                 </div>
                 <div class="rmg-drawer-block">
-                  <h3>Keep moving</h3>
-                  <div class="rmg-drawer-links" id="rmg-drawer-related">
-                    <a href="/roadmaps/">All ${total} roadmaps <span aria-hidden="true">&rarr;</span></a>
-                  </div>
+                  <h3>Practitioner note</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-insight"></p>
+                </div>
+                <div class="rmg-drawer-block" id="rmg-refs-block" hidden>
+                  <h3>Primary references</h3>
+                  <div class="rmg-drawer-links" id="rmg-drawer-refs"></div>
                 </div>
                 <div class="rmg-drawer-nav">
                   <button type="button" id="rmg-prev">&larr; Previous</button>
@@ -580,9 +580,6 @@ export const GRAPH_STYLES = `
       .rmg-subtopic:hover rect { fill: #171717; stroke: rgba(255,255,255,0.55); }
       .rmg-topic text { fill: #0a0a0a; }
       .rmg-subtopic text { fill: #e6e6e6; }
-      .rmg-button text { fill: #0a0a0a; font-weight: 500; }
-      .rmg-button:hover rect { fill: #0057DE; stroke: #0057DE; }
-      .rmg-button:hover text { fill: #fff; }
       .rmg-node text { pointer-events: none; }
       .rmg-node.is-match rect { stroke: #2f7bff; stroke-width: 3.5; }
       .rmg-node.is-dim { opacity: 0.16; }
@@ -613,11 +610,7 @@ export const GRAPH_STYLES = `
       .rmg-list-sub { min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24); background: #141414; color: #e6e6e6; font-family:inherit !important; font-size: 13px; cursor: pointer; }
 
       .rmg-note { margin-top: 12px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.62); }
-      .rmg-note kbd { border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; padding: 0 4px; font-family:\'DM Mono\', ui-monospace, SFMono-Regular, Menlo, monospace !important; }
-      .rmg-note-mobile { display: none; }
-      .rmg-related-mobile { display: none; gap: 8px; padding: 4px 14px 18px; background: #0a0a0a; }
-      .rmg-related-mobile a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.88); text-decoration: none; font-size: 13px; }
-      .rmg-related-mobile a:hover { border-color: rgba(47,123,255,0.7); color: #fff; }
+
 
       .rmg-drawer[hidden] { display: none; }
       .rmg-drawer { position: fixed; inset: 0; z-index: 120; }
@@ -629,8 +622,12 @@ export const GRAPH_STYLES = `
       .rmg-drawer-phase { margin-top: 8px; font-size: 12.5px; color: rgba(255,255,255,0.62); }
       .rmg-drawer-close { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
       .rmg-drawer-close:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.7); }
+      .rmg-drawer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .rmg-drawer-copy { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); font-family:inherit !important; font-size: 12px; cursor: pointer; }
+      .rmg-drawer-copy:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.7); }
       .rmg-drawer-body { padding: 22px 24px 34px; display: grid; gap: 22px; }
       .rmg-drawer-summary { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.78); }
+      .rmg-drawer-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.74); }
       .rmg-status { display: flex; flex-wrap: wrap; gap: 8px; }
       .rmg-status button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); color: #fff; font-family:inherit !important; font-size: 13px; font-weight: 500; }
       .rmg-status button:hover { border-color: rgba(255,255,255,0.7); }
@@ -665,9 +662,6 @@ export const GRAPH_STYLES = `
         .rmg-legendbar { padding: 10px 14px; }
         .rmg-legend { font-size: 11px; gap: 8px 14px; }
         .rmg-pan-hint { display: none; }
-        .rmg-note-desktop { display: none; }
-        .rmg-note-mobile { display: inline; }
-        .rmg-related-mobile { display: grid; }
         .rmg-drawer-panel { width: 100%; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -702,6 +696,24 @@ export const GRAPH_SCRIPT = `
         var state = readAll()[slug] || {};
         if (typeof state !== 'object' || Array.isArray(state)) state = {};
 
+        // Label-derived ids from older pages become aliases of the authored ids.
+        // Migrate silently so saved statuses survive a renamed node; stale keys
+        // are ignored by the counters below.
+        var legacyIdMap = payload.legacyIdMap || {};
+        var migrated = false;
+        Object.keys(legacyIdMap).forEach(function (oldId) {
+          var newId = legacyIdMap[oldId];
+          if (state[oldId] === undefined || !byId[newId]) return;
+          if (state[newId] === undefined) state[newId] = state[oldId];
+          delete state[oldId];
+          migrated = true;
+        });
+        if (migrated) {
+          var all = readAll();
+          all[slug] = state;
+          writeAll(all);
+        }
+
         var total = payload.topics.length;
         var doneEl = document.getElementById('rmg-done');
         var barEl = document.getElementById('rmg-bar-fill');
@@ -724,11 +736,14 @@ export const GRAPH_SCRIPT = `
           });
         });
 
+        function currentId(id) {
+          return Object.prototype.hasOwnProperty.call(byId, id);
+        }
         function doneCount() {
-          return Object.keys(state).filter(function (k) { return state[k] === 'done'; }).length;
+          return Object.keys(state).filter(function (k) { return currentId(k) && state[k] === 'done'; }).length;
         }
         function learningCount() {
-          return Object.keys(state).filter(function (k) { return state[k] === 'learning'; }).length;
+          return Object.keys(state).filter(function (k) { return currentId(k) && state[k] === 'learning'; }).length;
         }
         function paintProgress() {
           var done = doneCount();
@@ -776,38 +791,67 @@ export const GRAPH_SCRIPT = `
         var drawer = document.getElementById('rmg-drawer');
         var backdrop = document.getElementById('rmg-backdrop');
         var closeBtn = document.getElementById('rmg-drawer-close');
+        var copyBtn = document.getElementById('rmg-copy-link');
         var titleEl = document.getElementById('rmg-drawer-title');
         var kickerEl = document.getElementById('rmg-drawer-kicker');
         var phaseEl = document.getElementById('rmg-drawer-phase');
         var summaryEl = document.getElementById('rmg-drawer-summary');
+        var whyEl = document.getElementById('rmg-drawer-why');
         var bulletsEl = document.getElementById('rmg-drawer-bullets');
-        var relatedEl = document.getElementById('rmg-drawer-related');
+        var exerciseEl = document.getElementById('rmg-drawer-exercise');
+        var insightEl = document.getElementById('rmg-drawer-insight');
+        var refsEl = document.getElementById('rmg-drawer-refs');
+        var refsBlock = document.getElementById('rmg-refs-block');
         var statusBtns = Array.prototype.slice.call(document.querySelectorAll('.rmg-status button'));
         var openId = null;
         var lastFocus = null;
 
-        function bulletsFor(topic) {
-          if (topic.subs && topic.subs.length) {
-            return topic.subs.map(function (s) { return s.label; });
-          }
+        function noteFor(topic) {
+          if (topic.note) return topic.note;
+          var subs = (topic.subs || []).map(function (s) { return s.label; });
           if (topic.parent) {
             var parent = byId[topic.parentId];
             var siblings = parent && parent.subs ? parent.subs.filter(function (s) { return s.id !== topic.id; }) : [];
-            return [
-              'Connect it back to ' + topic.parent + '.',
-              'Explain it out loud in two sentences.',
-              siblings.length ? 'Compare it with ' + siblings.map(function (s) { return s.label; }).join(' and ') + '.' : 'Use it in a small exercise today.'
-            ];
+            return {
+              what: topic.summary || topic.label + ' is the ' + topic.phase + ' check under ' + topic.parent + '.',
+              why: 'Use ' + topic.label + ' to decide whether ' + topic.parent + ' works as intended in ' + topic.phase + '.',
+              learn: [topic.parent, topic.phase].concat(subs),
+              exercise: 'Run one local example for ' + topic.label + ' and record the input, output and expected boundary.',
+              insight: 'Compare ' + topic.label + ' with ' + (siblings.length ? siblings[0].label : topic.parent) + ' before treating one result as a pattern.'
+            };
           }
-          return ['Read the core idea, then apply it in a small exercise.', 'Write down one question you still have.'];
+          return {
+            what: topic.summary || topic.label + ' is the ' + topic.phase + ' step in the ' + payload.title + ' roadmap.',
+            why: 'Use ' + topic.label + ' as the entry point for ' + topic.phase + ' practice.',
+            learn: subs.length ? subs : [topic.label],
+            exercise: 'Build one local example for ' + topic.label + ' and note the outcome against the phase goal.',
+            insight: 'Keep the example inside ' + topic.phase + '; a result from another phase rarely exposes the same gap.'
+          };
         }
-        function summaryFor(topic) {
-          if (topic.summary) return topic.summary;
-          if (topic.parent) {
-            return topic.label + ' is a working part of ' + topic.parent + ' in the ' + payload.title + ' roadmap. Get comfortable using it in context before moving on.';
-          }
-          var subs = (topic.subs || []).map(function (s) { return s.label; });
-          return topic.label + ' is a core part of the ' + payload.title + ' path. Work through ' + (subs.length ? subs.join(', ') : 'the fundamentals') + ', then prove it with a small build.';
+        function setText(el, value) {
+          if (!el) return;
+          el.textContent = value || '';
+        }
+        function renderRefs(topic) {
+          if (!refsEl || !refsBlock) return;
+          var registry = payload.references || [];
+          var ids = (topic.note && topic.note.refs) || topic.refs || [];
+          refsEl.innerHTML = '';
+          ids.forEach(function (id) {
+            var ref = registry.filter(function (r) { return r.id === id; })[0];
+            if (!ref) return;
+            var a = document.createElement('a');
+            a.href = ref.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = ref.label;
+            var arrow = document.createElement('span');
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '↗';
+            a.appendChild(arrow);
+            refsEl.appendChild(a);
+          });
+          refsBlock.hidden = refsEl.children.length === 0;
         }
         function paintStatusButtons(id) {
           var status = state[id];
@@ -833,23 +877,35 @@ export const GRAPH_SCRIPT = `
           if (prevBtn) prevBtn.disabled = i <= 0;
           if (nextBtn) nextBtn.disabled = i < 0 || i >= order.length - 1;
         }
+        function reviewedLabel() {
+          if (!payload.reviewed) return '';
+          var d = new Date(payload.reviewed + 'T00:00:00Z');
+          if (isNaN(d.getTime())) return payload.reviewed;
+          return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+        }
         function openTopic(id, pushHash) {
           var topic = byId[id];
           if (!topic) return;
+          var note = noteFor(topic);
           openId = id;
           expandFor(id);
           lastFocus = document.activeElement;
           kickerEl.textContent = topic.parent ? 'Subtopic · ' + topic.parent : 'Topic';
           titleEl.textContent = topic.label;
           phaseEl.textContent = topic.phase || '';
-          summaryEl.textContent = summaryFor(topic);
+          if (reviewedLabel()) phaseEl.textContent += ' · Reviewed ' + reviewedLabel();
+          setText(summaryEl, note.what);
+          setText(whyEl, note.why);
           bulletsEl.innerHTML = '';
-          bulletsFor(topic).forEach(function (b) {
+          (note.learn || []).forEach(function (b) {
             var li = document.createElement('li');
             li.textContent = b;
             bulletsEl.appendChild(li);
           });
-          relatedEl.innerHTML = '<a href="/roadmaps/">All roadmaps <span aria-hidden="true">&rarr;</span></a><a href="#roadmap-map">Back to the map <span aria-hidden="true">&uarr;</span></a>';
+          setText(exerciseEl, note.exercise);
+          setText(insightEl, note.insight);
+          renderRefs(topic);
+          setText(copyBtn, 'Copy link');
           paintStatusButtons(id);
           paintNav();
           drawer.hidden = false;
@@ -921,6 +977,29 @@ export const GRAPH_SCRIPT = `
         });
         closeBtn.addEventListener('click', function () { closeDrawer(); });
         backdrop.addEventListener('click', function () { closeDrawer(); });
+        if (copyBtn) copyBtn.addEventListener('click', function () {
+          if (!openId) return;
+          var url = location.href.split('#')[0] + '#topic-' + openId;
+          function done(ok) {
+            setText(copyBtn, ok ? 'Link copied' : 'Copy failed');
+            window.setTimeout(function () { setText(copyBtn, 'Copy link'); }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+            return;
+          }
+          var input = document.createElement('textarea');
+          input.value = url;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(input);
+          done(ok);
+        });
         statusBtns.forEach(function (b) {
           b.addEventListener('click', function () { toggleStatus(b.getAttribute('data-status')); });
         });
@@ -1146,7 +1225,11 @@ export const GRAPH_SCRIPT = `
         function openHash() {
           var h = location.hash || '';
           if (h.indexOf('#topic-') === 0) {
-            var id = h.slice(7);
+            var id = decodeURIComponent(h.slice(7));
+            if (legacyIdMap[id] && byId[legacyIdMap[id]]) {
+              id = legacyIdMap[id];
+              try { history.replaceState(null, '', '#topic-' + id); } catch (e) {}
+            }
             if (byId[id]) openTopic(id, false);
           } else if (!drawer.hidden) {
             closeDrawer(true);
