@@ -65,6 +65,7 @@ export default {
 
   devsecops: {
     title: "DevSecOps",
+    related: ["cyber-security", "api-security-best-practices", "docker", "kubernetes"],
     phases: [
       ["Foundations", [
         ["Linux and shell", "Permissions, Processes"],
@@ -189,6 +190,7 @@ export default {
 
   "ai-engineer": {
     title: "AI Engineer",
+    related: ["ai-red-teaming", "prompt-engineering", "machine-learning", "mlops"],
     phases: [
       ["Foundations", [
         ["Python for AI", "Async, Packaging"],

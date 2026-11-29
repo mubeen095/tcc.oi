@@ -189,6 +189,7 @@ export default {
 
   "prompt-engineering": {
     title: "Prompt Engineering",
+    related: ["ai-red-teaming", "ai-engineer", "ai-agents", "claude-code"],
     phases: [
       ["Foundations", [
         ["How LLMs respond", "Tokens, Temperature"],

@@ -158,6 +158,7 @@ export default {
 
   "api-security-best-practices": {
     title: "API Security Best Practices",
+    related: ["cyber-security", "devsecops", "api-design", "backend"],
     phases: [
       ["Assess", [
         ["Threat model", "Assets, Actors"],

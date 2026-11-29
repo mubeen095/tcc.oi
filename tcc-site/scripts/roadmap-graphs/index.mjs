@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { normalizeGraph, slugify } from "./lib.mjs";
+import { ROADMAP_ID_REGISTRY } from "./ids.mjs";
 
 const DIR = import.meta.dirname;
 
@@ -20,10 +21,17 @@ async function loadData() {
 
 const DATA = await loadData();
 
-export function getGraph(slug) {
+export function getGraph(slug, options = {}) {
   const raw = DATA[slug];
   if (!raw) return null;
-  return normalizeGraph({ slug, ...raw }, raw.title || slug);
+  return normalizeGraph(
+    { slug, ...raw, id: raw.id || `roadmap-${slug}` },
+    raw.title || slug,
+    {
+      idMap: ROADMAP_ID_REGISTRY[slug] || {},
+      strictIds: options.strictIds !== false,
+    },
+  );
 }
 
 export function hasGraph(slug) {

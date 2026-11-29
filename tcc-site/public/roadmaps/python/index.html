@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <!-- tcc-theme:boot: dark-only, applied before first paint -->
     <script>
@@ -20,7 +20,7 @@
       })();
     </script>
     <title>Python Roadmap | The Coding Company</title>
-    <meta name="description" content="Open the Python map to study its phases, complete a local exercise and track progress in your browser." />
+    <meta name="description" content="Foundations · Core skills · Build · Specialize · Career" />
     <meta name="keywords" content="Python roadmap, Python learning path, Skill based roadmap, TCC roadmaps" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/roadmaps/python/" />
@@ -28,7 +28,7 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:title" content="Python Roadmap | The Coding Company" />
-    <meta property="og:description" content="Open the Python map to study its phases, complete a local exercise and track progress in your browser." />
+    <meta property="og:description" content="Foundations · Core skills · Build · Specialize · Career" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://thecodingcompany.io/roadmaps/python/" />
     <meta property="og:image" content="/tcc-og.png" />
@@ -51,7 +51,7 @@
     {
       "@type": "WebPage",
       "name": "Python Roadmap | The Coding Company",
-      "description": "Open the Python map to study its phases, complete a local exercise and track progress in your browser.",
+      "description": "Foundations · Core skills · Build · Specialize · Career",
       "url": "https://thecodingcompany.io/roadmaps/python/",
       "isPartOf": {
         "@type": "CollectionPage",
@@ -64,7 +64,7 @@
       },
       "author": {
         "@type": "Organization",
-        "name": "The Coding Company"
+        "name": "TCC Learning Team"
       }
     },
     {
@@ -549,7 +549,7 @@
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       }
-    
+
       /* ── TCC mobile polish (generated) ── */
       @media (max-width: 767px) {
         html { -webkit-text-size-adjust: 100%; }
@@ -642,14 +642,14 @@
         }
       }
 
-    
+
       @keyframes bounce {
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-10px); }
       }
       .btn-bounce:hover { animation-play-state: paused; }
 
-    
+
       /* ── skip link (accessibility) ── */
       .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #3b82f6; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
@@ -751,6 +751,8 @@
       .rd-btn:focus-visible { outline: 2px solid #3096ff; outline-offset: 2px; }
       .rd-back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.68); border-bottom: 1px solid rgba(255,255,255,0.22); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
       .rd-back-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
+      .rd-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(255,255,255,0.58); }
+      .rd-meta span + span::before { content: "·"; margin-right: 18px; color: rgba(255,255,255,0.28); }
       .rd-attrib { margin-top: 20px; max-width: 54em; font-size: 11.5px; line-height: 1.6; color: rgba(255,255,255,0.38); }
       .rd-attrib a { color: rgba(255,255,255,0.62); text-decoration: underline; text-underline-offset: 2px; }
       .rd-attrib a:hover { color: #fff; }
@@ -899,6 +901,7 @@
 
 
       .rmg-drawer[hidden] { display: none; }
+      .rmg-drawer-block[hidden], .rmg-drawer-status[hidden] { display: none; }
       .rmg-drawer { position: fixed; inset: 0; z-index: 120; }
       .rmg-drawer-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(3px); }
       .rmg-drawer-panel { position: absolute; top: 0; right: 0; height: 100%; width: min(600px, 100%); display: flex; flex-direction: column; background: #000000; border-left: 1px solid rgba(255,255,255,0.12); box-shadow: -24px 0 60px rgba(0,0,0,0.55); overflow-y: auto; }
@@ -912,6 +915,7 @@
       .rmg-drawer-copy { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); font-family:inherit !important; font-size: 12px; cursor: pointer; }
       .rmg-drawer-copy:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.7); }
       .rmg-drawer-body { padding: 22px 24px 34px; display: grid; gap: 22px; }
+      .rmg-drawer-status { font-family:'DM Mono', ui-monospace, monospace !important; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fc0ff; }
       .rmg-drawer-summary { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.78); }
       .rmg-drawer-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.74); }
       .rmg-status { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1006,12 +1010,12 @@
               </nav>
               <p class="rd-eyebrow">Skill based roadmap</p>
               <h1 class="rd-title">Python <span class="serif-i">roadmap</span></h1>
-              <p class="rd-sub">Open the Python map to study its phases, complete a local exercise and track progress in your browser.</p>
+              <p class="rd-sub">Foundations · Core skills · Build · Specialize · Career</p>
+              <p class="rd-meta"><span>Author: TCC Learning Team</span><span>Last reviewed: pending</span><span>Study outline</span></p>
               <div class="rd-actions">
                 <a class="rd-btn" href="#roadmap-map">Open the map <span aria-hidden="true">&darr;</span></a>
-                <a class="rd-back-link" href="/roadmaps/"><span aria-hidden="true">&larr;</span> All 100 roadmaps</a>
               </div>
-              <p class="rd-attrib">Original TCC study plan. Each node names a topic, an exercise and a progress status.</p>
+
             </div>
           </section>
 
@@ -1045,7 +1049,7 @@
                     <span aria-hidden="true">&#8981;</span>
                     <span class="sr-only">Find a topic</span>
                     <input type="search" id="rmg-filter" placeholder="Find a topic in this map…" autocomplete="off" />
-                    <em id="rmg-match-count"></em>
+                    <em id="rmg-match-count" aria-live="polite"></em>
                   </label>
                   <div class="rmg-chips" role="group" aria-label="Jump to a stage"><button type="button" class="rmg-chip" data-phase="1">01 Foundations</button><button type="button" class="rmg-chip" data-phase="2">02 Core skills</button><button type="button" class="rmg-chip" data-phase="3">03 Build</button><button type="button" class="rmg-chip" data-phase="4">04 Specialize</button><button type="button" class="rmg-chip" data-phase="5">05 Career</button></div>
                   <div class="rmg-zoom" role="group" aria-label="Zoom">
@@ -1068,260 +1072,260 @@
                 </div>
 
                 <div class="rmg-canvas rmg-canvas-desktop" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
-<svg class="rmg-svg rmg-svg-desktop" viewBox="-580 -30 1160 2398" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">
+<svg class="rmg-svg rmg-svg-desktop" viewBox="-580 -30 1160 2538" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">
 <title id="rmg-svg-title">Interactive map: Python</title>
 <desc id="rmg-svg-desc">Open any Python node to read its concept, run its exercise and mark your status.</desc>
 <g class="rmg-section" id="rmg-phase-1" data-section-index="1" data-phase-index="1">
-        <rect x="-560" y="78" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <rect x="-560" y="78" width="1120" height="446" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="112" class="rmg-section-label" font-size="21">01. Foundations</text>
-        <text x="-534" y="136" class="rmg-section-outcome" font-size="12.5">Begin with Syntax and types.</text>
+
       </g>
 <g class="rmg-section" id="rmg-phase-2" data-section-index="2" data-phase-index="2">
-        <rect x="-560" y="530" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
-        <text x="-534" y="564" class="rmg-section-label" font-size="21">02. Core skills</text>
-        <text x="-534" y="588" class="rmg-section-outcome" font-size="12.5">Begin with Object-oriented Python.</text>
+        <rect x="-560" y="558" width="1120" height="446" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="-534" y="592" class="rmg-section-label" font-size="21">02. Core skills</text>
+
       </g>
 <g class="rmg-section" id="rmg-phase-3" data-section-index="3" data-phase-index="3">
-        <rect x="-560" y="982" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
-        <text x="-534" y="1016" class="rmg-section-label" font-size="21">03. Build</text>
-        <text x="-534" y="1040" class="rmg-section-outcome" font-size="12.5">Begin with Files and data.</text>
+        <rect x="-560" y="1038" width="1120" height="446" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="-534" y="1072" class="rmg-section-label" font-size="21">03. Build</text>
+
       </g>
 <g class="rmg-section" id="rmg-phase-4" data-section-index="4" data-phase-index="4">
-        <rect x="-560" y="1434" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
-        <text x="-534" y="1468" class="rmg-section-label" font-size="21">04. Specialize</text>
-        <text x="-534" y="1492" class="rmg-section-outcome" font-size="12.5">Begin with Data analysis.</text>
+        <rect x="-560" y="1518" width="1120" height="446" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="-534" y="1552" class="rmg-section-label" font-size="21">04. Specialize</text>
+
       </g>
 <g class="rmg-section" id="rmg-phase-5" data-section-index="5" data-phase-index="5">
-        <rect x="-560" y="1886" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
-        <text x="-534" y="1920" class="rmg-section-label" font-size="21">05. Career</text>
-        <text x="-534" y="1944" class="rmg-section-outcome" font-size="12.5">Begin with Python interviews.</text>
+        <rect x="-560" y="1998" width="1120" height="446" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
+        <text x="-534" y="2032" class="rmg-section-label" font-size="21">05. Career</text>
+
       </g>
-<path d="M0,70 L0,2298" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M0,70 L0,2438" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
 <path d="M0,174 C26.5,174 26.5,174 53,174" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,174 C327,174 249,147 293,147" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,174 C327,174 249,201 293,201" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,306 C-26.5,306 -26.5,306 -53,306" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,306 C-327,306 -249,279 -293,279" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,306 C-327,306 -249,333 -293,333" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,438 C26.5,438 26.5,438 53,438" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,438 C327,438 249,411 293,411" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,438 C327,438 249,465 293,465" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,626 C26.5,626 26.5,626 53,626" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,626 C327,626 249,599 293,599" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,626 C327,626 249,653 293,653" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,758 C-26.5,758 -26.5,758 -53,758" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,758 C-327,758 -249,731 -293,731" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,758 C-327,758 -249,785 -293,785" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,890 C26.5,890 26.5,890 53,890" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,890 C327,890 249,863 293,863" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,890 C327,890 249,917 293,917" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1078 C26.5,1078 26.5,1078 53,1078" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1078 C327,1078 249,1051 293,1051" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1078 C327,1078 249,1105 293,1105" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1210 C-26.5,1210 -26.5,1210 -53,1210" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,1210 C-327,1210 -249,1183 -293,1183" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,1210 C-327,1210 -249,1237 -293,1237" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1342 C26.5,1342 26.5,1342 53,1342" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1342 C327,1342 249,1315 293,1315" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1342 C327,1342 249,1369 293,1369" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1530 C26.5,1530 26.5,1530 53,1530" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1530 C327,1530 249,1503 293,1503" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1530 C327,1530 249,1557 293,1557" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1662 C-26.5,1662 -26.5,1662 -53,1662" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,1662 C-327,1662 -249,1635 -293,1635" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,1662 C-327,1662 -249,1689 -293,1689" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1794 C26.5,1794 26.5,1794 53,1794" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1794 C327,1794 249,1767 293,1767" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1794 C327,1794 249,1821 293,1821" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1982 C26.5,1982 26.5,1982 53,1982" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1982 C327,1982 249,1955 293,1955" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1982 C327,1982 249,2009 293,2009" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,2114 C-26.5,2114 -26.5,2114 -53,2114" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,2114 C-327,2114 -249,2087 -293,2087" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,2114 C-327,2114 -249,2141 -293,2141" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,2246 C26.5,2246 26.5,2246 53,2246" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,2246 C327,2246 249,2219 293,2219" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,2246 C327,2246 249,2273 293,2273" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,174 C327,174 249,146 293,146" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,174 C327,174 249,202 293,202" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,320 C-26.5,320 -26.5,320 -53,320" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,320 C-327,320 -249,292 -293,292" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,320 C-327,320 -249,348 -293,348" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,466 C26.5,466 26.5,466 53,466" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,466 C327,466 249,438 293,438" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,466 C327,466 249,494 293,494" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,654 C26.5,654 26.5,654 53,654" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,654 C327,654 249,626 293,626" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,654 C327,654 249,682 293,682" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,800 C-26.5,800 -26.5,800 -53,800" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,800 C-327,800 -249,772 -293,772" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,800 C-327,800 -249,828 -293,828" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,946 C26.5,946 26.5,946 53,946" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,946 C327,946 249,918 293,918" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,946 C327,946 249,974 293,974" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1134 C26.5,1134 26.5,1134 53,1134" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1134 C327,1134 249,1106 293,1106" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1134 C327,1134 249,1162 293,1162" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1280 C-26.5,1280 -26.5,1280 -53,1280" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,1280 C-327,1280 -249,1252 -293,1252" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,1280 C-327,1280 -249,1308 -293,1308" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1426 C26.5,1426 26.5,1426 53,1426" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1426 C327,1426 249,1398 293,1398" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1426 C327,1426 249,1454 293,1454" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1614 C26.5,1614 26.5,1614 53,1614" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1614 C327,1614 249,1586 293,1586" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1614 C327,1614 249,1642 293,1642" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1760 C-26.5,1760 -26.5,1760 -53,1760" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,1760 C-327,1760 -249,1732 -293,1732" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,1760 C-327,1760 -249,1788 -293,1788" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1906 C26.5,1906 26.5,1906 53,1906" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1906 C327,1906 249,1878 293,1878" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1906 C327,1906 249,1934 293,1934" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,2094 C26.5,2094 26.5,2094 53,2094" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,2094 C327,2094 249,2066 293,2066" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,2094 C327,2094 249,2122 293,2122" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,2240 C-26.5,2240 -26.5,2240 -53,2240" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,2240 C-327,2240 -249,2212 -293,2212" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,2240 C-327,2240 -249,2268 -293,2268" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,2386 C26.5,2386 26.5,2386 53,2386" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,2386 C327,2386 249,2358 293,2358" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,2386 C327,2386 249,2414 293,2414" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
 <g class="rmg-title"><text x="0" y="0" text-anchor="middle" font-size="30" class="rmg-title-text">Python</text></g>
 <g class="rmg-node rmg-topic" data-node-id="syntax-and-types" data-node-type="topic" data-title="Syntax and types" tabindex="0" role="button" aria-label="Syntax and types. Open topic details">
-          <rect x="53" y="151" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="175" text-anchor="middle" dominant-baseline="middle" font-size="17">Syntax and types</text>
+          <rect x="53" y="149" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="174" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="174">Syntax and types</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="syntax-and-types-variables-and-control-flow" data-node-type="subtopic" data-title="Variables and control flow" tabindex="0" role="button" aria-label="Variables and control flow. Open topic details">
-          <rect x="293" y="127" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="148" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Variables and control flow</text>
+          <rect x="293" y="124" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="146" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="138.5">Variables and control</tspan><tspan x="398" y="153.5">flow</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="syntax-and-types-type-hints" data-node-type="subtopic" data-title="Type hints" tabindex="0" role="button" aria-label="Type hints. Open topic details">
-          <rect x="293" y="181" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="202" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Type hints</text>
+          <rect x="293" y="180" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="202" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="202">Type hints</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="data-structures" data-node-type="topic" data-title="Data structures" tabindex="0" role="button" aria-label="Data structures. Open topic details">
-          <rect x="-283" y="283" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="-168" y="307" text-anchor="middle" dominant-baseline="middle" font-size="17">Data structures</text>
+          <rect x="-283" y="295" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="-168" y="320" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="320">Data structures</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="data-structures-lists-and-tuples" data-node-type="subtopic" data-title="Lists and tuples" tabindex="0" role="button" aria-label="Lists and tuples. Open topic details">
-          <rect x="-503" y="259" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="280" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Lists and tuples</text>
+          <rect x="-503" y="270" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="292" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="292">Lists and tuples</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="data-structures-dicts-and-sets" data-node-type="subtopic" data-title="Dicts and sets" tabindex="0" role="button" aria-label="Dicts and sets. Open topic details">
-          <rect x="-503" y="313" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="334" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Dicts and sets</text>
+          <rect x="-503" y="326" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="348" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="348">Dicts and sets</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="functions-and-modules" data-node-type="topic" data-title="Functions and modules" tabindex="0" role="button" aria-label="Functions and modules. Open topic details">
-          <rect x="53" y="415" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="439" text-anchor="middle" dominant-baseline="middle" font-size="17">Functions and modules</text>
+          <rect x="53" y="441" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="466" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="466">Functions and modules</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="functions-and-modules-arguments-and-scope" data-node-type="subtopic" data-title="Arguments and scope" tabindex="0" role="button" aria-label="Arguments and scope. Open topic details">
-          <rect x="293" y="391" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="412" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Arguments and scope</text>
+          <rect x="293" y="416" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="438" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="438">Arguments and scope</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="functions-and-modules-imports-and-packages" data-node-type="subtopic" data-title="Imports and packages" tabindex="0" role="button" aria-label="Imports and packages. Open topic details">
-          <rect x="293" y="445" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="466" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Imports and packages</text>
+          <rect x="293" y="472" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="494" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="494">Imports and packages</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="object-oriented-python" data-node-type="topic" data-title="Object-oriented Python" tabindex="0" role="button" aria-label="Object-oriented Python. Open topic details">
-          <rect x="53" y="603" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="627" text-anchor="middle" dominant-baseline="middle" font-size="17">Object-oriented Python</text>
+          <rect x="53" y="629" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="654" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="654">Object-oriented Python</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="object-oriented-python-classes" data-node-type="subtopic" data-title="Classes" tabindex="0" role="button" aria-label="Classes. Open topic details">
-          <rect x="293" y="579" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="600" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Classes</text>
+          <rect x="293" y="604" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="626" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="626">Classes</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="object-oriented-python-inheritance-and-composition" data-node-type="subtopic" data-title="Inheritance and composition" tabindex="0" role="button" aria-label="Inheritance and composition. Open topic details">
-          <rect x="293" y="633" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="654" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Inheritance and composition</text>
+          <rect x="293" y="660" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="682" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="674.5">Inheritance and</tspan><tspan x="398" y="689.5">composition</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="standard-library" data-node-type="topic" data-title="Standard library" tabindex="0" role="button" aria-label="Standard library. Open topic details">
-          <rect x="-283" y="735" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="-168" y="759" text-anchor="middle" dominant-baseline="middle" font-size="17">Standard library</text>
+          <rect x="-283" y="775" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="-168" y="800" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="800">Standard library</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="standard-library-pathlib-and-os" data-node-type="subtopic" data-title="pathlib and os" tabindex="0" role="button" aria-label="pathlib and os. Open topic details">
-          <rect x="-503" y="711" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="732" text-anchor="middle" dominant-baseline="middle" font-size="14.5">pathlib and os</text>
+          <rect x="-503" y="750" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="772" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="772">pathlib and os</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="standard-library-datetime-and-json" data-node-type="subtopic" data-title="datetime and json" tabindex="0" role="button" aria-label="datetime and json. Open topic details">
-          <rect x="-503" y="765" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="786" text-anchor="middle" dominant-baseline="middle" font-size="14.5">datetime and json</text>
+          <rect x="-503" y="806" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="828" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="828">datetime and json</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="errors-and-logging" data-node-type="topic" data-title="Errors and logging" tabindex="0" role="button" aria-label="Errors and logging. Open topic details">
-          <rect x="53" y="867" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="891" text-anchor="middle" dominant-baseline="middle" font-size="17">Errors and logging</text>
+          <rect x="53" y="921" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="946" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="946">Errors and logging</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="errors-and-logging-exceptions" data-node-type="subtopic" data-title="Exceptions" tabindex="0" role="button" aria-label="Exceptions. Open topic details">
-          <rect x="293" y="843" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="864" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Exceptions</text>
+          <rect x="293" y="896" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="918" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="918">Exceptions</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="errors-and-logging-structured-logging" data-node-type="subtopic" data-title="Structured logging" tabindex="0" role="button" aria-label="Structured logging. Open topic details">
-          <rect x="293" y="897" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="918" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Structured logging</text>
+          <rect x="293" y="952" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="974" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="974">Structured logging</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="files-and-data" data-node-type="topic" data-title="Files and data" tabindex="0" role="button" aria-label="Files and data. Open topic details">
-          <rect x="53" y="1055" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="1079" text-anchor="middle" dominant-baseline="middle" font-size="17">Files and data</text>
+          <rect x="53" y="1109" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="1134" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1134">Files and data</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="files-and-data-csv-and-json" data-node-type="subtopic" data-title="CSV and JSON" tabindex="0" role="button" aria-label="CSV and JSON. Open topic details">
-          <rect x="293" y="1031" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1052" text-anchor="middle" dominant-baseline="middle" font-size="14.5">CSV and JSON</text>
+          <rect x="293" y="1084" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1106" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1106">CSV and JSON</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="files-and-data-working-with-apis" data-node-type="subtopic" data-title="Working with APIs" tabindex="0" role="button" aria-label="Working with APIs. Open topic details">
-          <rect x="293" y="1085" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1106" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Working with APIs</text>
+          <rect x="293" y="1140" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1162" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1162">Working with APIs</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="testing" data-node-type="topic" data-title="Testing" tabindex="0" role="button" aria-label="Testing. Open topic details">
-          <rect x="-283" y="1187" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="-168" y="1211" text-anchor="middle" dominant-baseline="middle" font-size="17">Testing</text>
+          <rect x="-283" y="1255" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="-168" y="1280" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="1280">Testing</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="testing-pytest" data-node-type="subtopic" data-title="pytest" tabindex="0" role="button" aria-label="pytest. Open topic details">
-          <rect x="-503" y="1163" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="1184" text-anchor="middle" dominant-baseline="middle" font-size="14.5">pytest</text>
+          <rect x="-503" y="1230" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="1252" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1252">pytest</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="testing-fixtures-and-mocks" data-node-type="subtopic" data-title="Fixtures and mocks" tabindex="0" role="button" aria-label="Fixtures and mocks. Open topic details">
-          <rect x="-503" y="1217" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="1238" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Fixtures and mocks</text>
+          <rect x="-503" y="1286" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="1308" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1308">Fixtures and mocks</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="web-apis" data-node-type="topic" data-title="Web APIs" tabindex="0" role="button" aria-label="Web APIs. Open topic details">
-          <rect x="53" y="1319" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="1343" text-anchor="middle" dominant-baseline="middle" font-size="17">Web APIs</text>
+          <rect x="53" y="1401" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="1426" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1426">Web APIs</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="web-apis-fastapi-routes" data-node-type="subtopic" data-title="FastAPI routes" tabindex="0" role="button" aria-label="FastAPI routes. Open topic details">
-          <rect x="293" y="1295" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1316" text-anchor="middle" dominant-baseline="middle" font-size="14.5">FastAPI routes</text>
+          <rect x="293" y="1376" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1398" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1398">FastAPI routes</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="web-apis-validation-and-auth" data-node-type="subtopic" data-title="Validation and auth" tabindex="0" role="button" aria-label="Validation and auth. Open topic details">
-          <rect x="293" y="1349" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1370" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Validation and auth</text>
+          <rect x="293" y="1432" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1454" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1454">Validation and auth</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="data-analysis" data-node-type="topic" data-title="Data analysis" tabindex="0" role="button" aria-label="Data analysis. Open topic details">
-          <rect x="53" y="1507" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="1531" text-anchor="middle" dominant-baseline="middle" font-size="17">Data analysis</text>
+          <rect x="53" y="1589" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="1614" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1614">Data analysis</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="data-analysis-pandas" data-node-type="subtopic" data-title="pandas" tabindex="0" role="button" aria-label="pandas. Open topic details">
-          <rect x="293" y="1483" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1504" text-anchor="middle" dominant-baseline="middle" font-size="14.5">pandas</text>
+          <rect x="293" y="1564" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1586" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1586">pandas</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="data-analysis-numpy" data-node-type="subtopic" data-title="NumPy" tabindex="0" role="button" aria-label="NumPy. Open topic details">
-          <rect x="293" y="1537" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1558" text-anchor="middle" dominant-baseline="middle" font-size="14.5">NumPy</text>
+          <rect x="293" y="1620" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1642" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1642">NumPy</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="automation" data-node-type="topic" data-title="Automation" tabindex="0" role="button" aria-label="Automation. Open topic details">
-          <rect x="-283" y="1639" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="-168" y="1663" text-anchor="middle" dominant-baseline="middle" font-size="17">Automation</text>
+          <rect x="-283" y="1735" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="-168" y="1760" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="1760">Automation</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="automation-scripting-tasks" data-node-type="subtopic" data-title="Scripting tasks" tabindex="0" role="button" aria-label="Scripting tasks. Open topic details">
-          <rect x="-503" y="1615" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="1636" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Scripting tasks</text>
+          <rect x="-503" y="1710" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="1732" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1732">Scripting tasks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="automation-scheduling" data-node-type="subtopic" data-title="Scheduling" tabindex="0" role="button" aria-label="Scheduling. Open topic details">
-          <rect x="-503" y="1669" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="1690" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Scheduling</text>
+          <rect x="-503" y="1766" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="1788" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1788">Scheduling</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="packaging-and-performance" data-node-type="topic" data-title="Packaging and performance" tabindex="0" role="button" aria-label="Packaging and performance. Open topic details">
-          <rect x="53" y="1771" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="1795" text-anchor="middle" dominant-baseline="middle" font-size="17">Packaging and performance</text>
+          <rect x="53" y="1881" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="1906" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1897.5">Packaging and</tspan><tspan x="168" y="1914.5">performance</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="packaging-and-performance-venv-and-pip" data-node-type="subtopic" data-title="venv and pip" tabindex="0" role="button" aria-label="venv and pip. Open topic details">
-          <rect x="293" y="1747" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1768" text-anchor="middle" dominant-baseline="middle" font-size="14.5">venv and pip</text>
+          <rect x="293" y="1856" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1878" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1878">venv and pip</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="packaging-and-performance-profiling-and-async" data-node-type="subtopic" data-title="Profiling and async" tabindex="0" role="button" aria-label="Profiling and async. Open topic details">
-          <rect x="293" y="1801" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1822" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Profiling and async</text>
+          <rect x="293" y="1912" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="1934" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1934">Profiling and async</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="python-interviews" data-node-type="topic" data-title="Python interviews" tabindex="0" role="button" aria-label="Python interviews. Open topic details">
-          <rect x="53" y="1959" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="1983" text-anchor="middle" dominant-baseline="middle" font-size="17">Python interviews</text>
+          <rect x="53" y="2069" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="2094" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="2094">Python interviews</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="python-interviews-language-questions" data-node-type="subtopic" data-title="Language questions" tabindex="0" role="button" aria-label="Language questions. Open topic details">
-          <rect x="293" y="1935" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="1956" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Language questions</text>
+          <rect x="293" y="2044" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="2066" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2066">Language questions</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="python-interviews-dsa-in-python" data-node-type="subtopic" data-title="DSA in Python" tabindex="0" role="button" aria-label="DSA in Python. Open topic details">
-          <rect x="293" y="1989" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="2010" text-anchor="middle" dominant-baseline="middle" font-size="14.5">DSA in Python</text>
+          <rect x="293" y="2100" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="2122" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2122">DSA in Python</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="portfolio" data-node-type="topic" data-title="Portfolio" tabindex="0" role="button" aria-label="Portfolio. Open topic details">
-          <rect x="-283" y="2091" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="-168" y="2115" text-anchor="middle" dominant-baseline="middle" font-size="17">Portfolio</text>
+          <rect x="-283" y="2215" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="-168" y="2240" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="2240">Portfolio</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="portfolio-cli-tool" data-node-type="subtopic" data-title="CLI tool" tabindex="0" role="button" aria-label="CLI tool. Open topic details">
-          <rect x="-503" y="2067" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="2088" text-anchor="middle" dominant-baseline="middle" font-size="14.5">CLI tool</text>
+          <rect x="-503" y="2190" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="2212" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="2212">CLI tool</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="portfolio-api-project" data-node-type="subtopic" data-title="API project" tabindex="0" role="button" aria-label="API project. Open topic details">
-          <rect x="-503" y="2121" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="-398" y="2142" text-anchor="middle" dominant-baseline="middle" font-size="14.5">API project</text>
+          <rect x="-503" y="2246" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="-398" y="2268" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="2268">API project</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="open-source" data-node-type="topic" data-title="Open source" tabindex="0" role="button" aria-label="Open source. Open topic details">
-          <rect x="53" y="2223" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="168" y="2247" text-anchor="middle" dominant-baseline="middle" font-size="17">Open source</text>
+          <rect x="53" y="2361" width="230" height="50" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
+          <text x="168" y="2386" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="2386">Open source</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="open-source-reading-source" data-node-type="subtopic" data-title="Reading source" tabindex="0" role="button" aria-label="Reading source. Open topic details">
-          <rect x="293" y="2199" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="2220" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Reading source</text>
+          <rect x="293" y="2336" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="2358" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2358">Reading source</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="open-source-first-contribution" data-node-type="subtopic" data-title="First contribution" tabindex="0" role="button" aria-label="First contribution. Open topic details">
-          <rect x="293" y="2253" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
-          <text x="398" y="2274" text-anchor="middle" dominant-baseline="middle" font-size="14.5">First contribution</text>
+          <rect x="293" y="2392" width="210" height="44" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <text x="398" y="2414" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2414">First contribution</tspan></text>
         </g>
 </svg>
                 </div>
@@ -1332,31 +1336,31 @@
 <g class="rmg-section" id="rmg-phase-m-1" data-phase-index="1">
         <rect x="8" y="78" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="52" y="108" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="108">01. Foundations</tspan></text>
-        <text x="52" y="144" class="rmg-section-outcome" font-size="15">Begin with Syntax and types.</text>
+
         <text x="300" y="108" text-anchor="end" class="rmg-phase-count" data-phase-count="1" font-size="15">0/9</text>
       </g>
 <g class="rmg-section" id="rmg-phase-m-2" data-phase-index="2">
         <rect x="8" y="828" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="52" y="858" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="858">02. Core skills</tspan></text>
-        <text x="52" y="894" class="rmg-section-outcome" font-size="15">Begin with Object-oriented Python.</text>
+
         <text x="300" y="858" text-anchor="end" class="rmg-phase-count" data-phase-count="2" font-size="15">0/9</text>
       </g>
 <g class="rmg-section" id="rmg-phase-m-3" data-phase-index="3">
         <rect x="8" y="1578" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="52" y="1608" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="1608">03. Build</tspan></text>
-        <text x="52" y="1644" class="rmg-section-outcome" font-size="15">Begin with Files and data.</text>
+
         <text x="300" y="1608" text-anchor="end" class="rmg-phase-count" data-phase-count="3" font-size="15">0/9</text>
       </g>
 <g class="rmg-section" id="rmg-phase-m-4" data-phase-index="4">
         <rect x="8" y="2328" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="52" y="2358" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="2358">04. Specialize</tspan></text>
-        <text x="52" y="2394" class="rmg-section-outcome" font-size="15">Begin with Data analysis.</text>
+
         <text x="300" y="2358" text-anchor="end" class="rmg-phase-count" data-phase-count="4" font-size="15">0/9</text>
       </g>
 <g class="rmg-section" id="rmg-phase-m-5" data-phase-index="5">
         <rect x="8" y="3078" width="304" height="732" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="52" y="3108" text-anchor="start" dominant-baseline="middle" class="rmg-section-label" font-size="18"><tspan x="52" y="3108">05. Career</tspan></text>
-        <text x="52" y="3144" class="rmg-section-outcome" font-size="15">Begin with Python interviews.</text>
+
         <text x="300" y="3108" text-anchor="end" class="rmg-phase-count" data-phase-count="5" font-size="15">0/9</text>
       </g>
 <path d="M26,66 L26,3800" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
@@ -1594,97 +1598,48 @@
             </div>
           </section>
 
-          <div class="rmg-drawer" id="rmg-drawer" hidden>
-            <div class="rmg-drawer-backdrop" id="rmg-backdrop"></div>
-            <aside class="rmg-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="rmg-drawer-title">
-              <div class="rmg-drawer-head">
-                <div>
-                  <p class="rmg-drawer-kicker" id="rmg-drawer-kicker">Topic</p>
-                  <h2 class="rmg-drawer-title" id="rmg-drawer-title">Topic</h2>
-                  <p class="rmg-drawer-phase" id="rmg-drawer-phase"></p>
-                </div>
-                <div class="rmg-drawer-actions">
-                  <button type="button" class="rmg-drawer-copy" id="rmg-copy-link">Copy link</button>
-                  <button type="button" class="rmg-drawer-close" id="rmg-drawer-close" aria-label="Close topic details">&times;</button>
-                </div>
-              </div>
-              <div class="rmg-drawer-body">
-                <p class="rmg-drawer-summary" id="rmg-drawer-summary"></p>
-                <div class="rmg-status" role="group" aria-label="Topic status">
-                  <button type="button" data-status="learning" id="rmg-status-learning">Learning <kbd>L</kbd></button>
-                  <button type="button" data-status="done" id="rmg-status-done">Done <kbd>D</kbd></button>
-                  <button type="button" data-status="skip" id="rmg-status-skip">Skip <kbd>S</kbd></button>
-                </div>
-                <div class="rmg-drawer-block">
-                  <h3>Why it matters</h3>
-                  <p class="rmg-drawer-text" id="rmg-drawer-why"></p>
-                </div>
-                <div class="rmg-drawer-block">
-                  <h3>What to cover</h3>
-                  <ul id="rmg-drawer-bullets"></ul>
-                </div>
-                <div class="rmg-drawer-block">
-                  <h3>Safe exercise</h3>
-                  <p class="rmg-drawer-text" id="rmg-drawer-exercise"></p>
-                </div>
-                <div class="rmg-drawer-block">
-                  <h3>Practitioner note</h3>
-                  <p class="rmg-drawer-text" id="rmg-drawer-insight"></p>
-                </div>
-                <div class="rmg-drawer-block" id="rmg-refs-block" hidden>
-                  <h3>Primary references</h3>
-                  <div class="rmg-drawer-links" id="rmg-drawer-refs"></div>
-                </div>
-                <div class="rmg-drawer-nav">
-                  <button type="button" id="rmg-prev">&larr; Previous</button>
-                  <button type="button" id="rmg-next">Next &rarr;</button>
-                </div>
-              </div>
-            </aside>
-          </div>
-
-          <script type="application/json" id="rmg-data">{"slug":"python","title":"Python","mapDescription":"","reviewed":"","references":[],"legacyIdMap":{},"phases":[{"title":"Foundations","outcome":"Begin with Syntax and types.","count":9},{"title":"Core skills","outcome":"Begin with Object-oriented Python.","count":9},{"title":"Build","outcome":"Begin with Files and data.","count":9},{"title":"Specialize","outcome":"Begin with Data analysis.","count":9},{"title":"Career","outcome":"Begin with Python interviews.","count":9}],"topics":[{"id":"syntax-and-types","label":"Syntax and types","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"syntax-and-types-variables-and-control-flow","label":"Variables and control flow","summary":"","note":null,"refs":[]},{"id":"syntax-and-types-type-hints","label":"Type hints","summary":"","note":null,"refs":[]}]},{"id":"syntax-and-types-variables-and-control-flow","label":"Variables and control flow","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Syntax and types","parentId":"syntax-and-types"},{"id":"syntax-and-types-type-hints","label":"Type hints","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Syntax and types","parentId":"syntax-and-types"},{"id":"data-structures","label":"Data structures","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"data-structures-lists-and-tuples","label":"Lists and tuples","summary":"","note":null,"refs":[]},{"id":"data-structures-dicts-and-sets","label":"Dicts and sets","summary":"","note":null,"refs":[]}]},{"id":"data-structures-lists-and-tuples","label":"Lists and tuples","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Data structures","parentId":"data-structures"},{"id":"data-structures-dicts-and-sets","label":"Dicts and sets","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Data structures","parentId":"data-structures"},{"id":"functions-and-modules","label":"Functions and modules","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"functions-and-modules-arguments-and-scope","label":"Arguments and scope","summary":"","note":null,"refs":[]},{"id":"functions-and-modules-imports-and-packages","label":"Imports and packages","summary":"","note":null,"refs":[]}]},{"id":"functions-and-modules-arguments-and-scope","label":"Arguments and scope","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Functions and modules","parentId":"functions-and-modules"},{"id":"functions-and-modules-imports-and-packages","label":"Imports and packages","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Functions and modules","parentId":"functions-and-modules"},{"id":"object-oriented-python","label":"Object-oriented Python","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"object-oriented-python-classes","label":"Classes","summary":"","note":null,"refs":[]},{"id":"object-oriented-python-inheritance-and-composition","label":"Inheritance and composition","summary":"","note":null,"refs":[]}]},{"id":"object-oriented-python-classes","label":"Classes","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Object-oriented Python","parentId":"object-oriented-python"},{"id":"object-oriented-python-inheritance-and-composition","label":"Inheritance and composition","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Object-oriented Python","parentId":"object-oriented-python"},{"id":"standard-library","label":"Standard library","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"standard-library-pathlib-and-os","label":"pathlib and os","summary":"","note":null,"refs":[]},{"id":"standard-library-datetime-and-json","label":"datetime and json","summary":"","note":null,"refs":[]}]},{"id":"standard-library-pathlib-and-os","label":"pathlib and os","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Standard library","parentId":"standard-library"},{"id":"standard-library-datetime-and-json","label":"datetime and json","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Standard library","parentId":"standard-library"},{"id":"errors-and-logging","label":"Errors and logging","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"errors-and-logging-exceptions","label":"Exceptions","summary":"","note":null,"refs":[]},{"id":"errors-and-logging-structured-logging","label":"Structured logging","summary":"","note":null,"refs":[]}]},{"id":"errors-and-logging-exceptions","label":"Exceptions","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Errors and logging","parentId":"errors-and-logging"},{"id":"errors-and-logging-structured-logging","label":"Structured logging","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Errors and logging","parentId":"errors-and-logging"},{"id":"files-and-data","label":"Files and data","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"files-and-data-csv-and-json","label":"CSV and JSON","summary":"","note":null,"refs":[]},{"id":"files-and-data-working-with-apis","label":"Working with APIs","summary":"","note":null,"refs":[]}]},{"id":"files-and-data-csv-and-json","label":"CSV and JSON","summary":"","note":null,"refs":[],"phase":"Build","parent":"Files and data","parentId":"files-and-data"},{"id":"files-and-data-working-with-apis","label":"Working with APIs","summary":"","note":null,"refs":[],"phase":"Build","parent":"Files and data","parentId":"files-and-data"},{"id":"testing","label":"Testing","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"testing-pytest","label":"pytest","summary":"","note":null,"refs":[]},{"id":"testing-fixtures-and-mocks","label":"Fixtures and mocks","summary":"","note":null,"refs":[]}]},{"id":"testing-pytest","label":"pytest","summary":"","note":null,"refs":[],"phase":"Build","parent":"Testing","parentId":"testing"},{"id":"testing-fixtures-and-mocks","label":"Fixtures and mocks","summary":"","note":null,"refs":[],"phase":"Build","parent":"Testing","parentId":"testing"},{"id":"web-apis","label":"Web APIs","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"web-apis-fastapi-routes","label":"FastAPI routes","summary":"","note":null,"refs":[]},{"id":"web-apis-validation-and-auth","label":"Validation and auth","summary":"","note":null,"refs":[]}]},{"id":"web-apis-fastapi-routes","label":"FastAPI routes","summary":"","note":null,"refs":[],"phase":"Build","parent":"Web APIs","parentId":"web-apis"},{"id":"web-apis-validation-and-auth","label":"Validation and auth","summary":"","note":null,"refs":[],"phase":"Build","parent":"Web APIs","parentId":"web-apis"},{"id":"data-analysis","label":"Data analysis","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"data-analysis-pandas","label":"pandas","summary":"","note":null,"refs":[]},{"id":"data-analysis-numpy","label":"NumPy","summary":"","note":null,"refs":[]}]},{"id":"data-analysis-pandas","label":"pandas","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Data analysis","parentId":"data-analysis"},{"id":"data-analysis-numpy","label":"NumPy","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Data analysis","parentId":"data-analysis"},{"id":"automation","label":"Automation","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"automation-scripting-tasks","label":"Scripting tasks","summary":"","note":null,"refs":[]},{"id":"automation-scheduling","label":"Scheduling","summary":"","note":null,"refs":[]}]},{"id":"automation-scripting-tasks","label":"Scripting tasks","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Automation","parentId":"automation"},{"id":"automation-scheduling","label":"Scheduling","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Automation","parentId":"automation"},{"id":"packaging-and-performance","label":"Packaging and performance","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"packaging-and-performance-venv-and-pip","label":"venv and pip","summary":"","note":null,"refs":[]},{"id":"packaging-and-performance-profiling-and-async","label":"Profiling and async","summary":"","note":null,"refs":[]}]},{"id":"packaging-and-performance-venv-and-pip","label":"venv and pip","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Packaging and performance","parentId":"packaging-and-performance"},{"id":"packaging-and-performance-profiling-and-async","label":"Profiling and async","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Packaging and performance","parentId":"packaging-and-performance"},{"id":"python-interviews","label":"Python interviews","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"python-interviews-language-questions","label":"Language questions","summary":"","note":null,"refs":[]},{"id":"python-interviews-dsa-in-python","label":"DSA in Python","summary":"","note":null,"refs":[]}]},{"id":"python-interviews-language-questions","label":"Language questions","summary":"","note":null,"refs":[],"phase":"Career","parent":"Python interviews","parentId":"python-interviews"},{"id":"python-interviews-dsa-in-python","label":"DSA in Python","summary":"","note":null,"refs":[],"phase":"Career","parent":"Python interviews","parentId":"python-interviews"},{"id":"portfolio","label":"Portfolio","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"portfolio-cli-tool","label":"CLI tool","summary":"","note":null,"refs":[]},{"id":"portfolio-api-project","label":"API project","summary":"","note":null,"refs":[]}]},{"id":"portfolio-cli-tool","label":"CLI tool","summary":"","note":null,"refs":[],"phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"portfolio-api-project","label":"API project","summary":"","note":null,"refs":[],"phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"open-source","label":"Open source","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"open-source-reading-source","label":"Reading source","summary":"","note":null,"refs":[]},{"id":"open-source-first-contribution","label":"First contribution","summary":"","note":null,"refs":[]}]},{"id":"open-source-reading-source","label":"Reading source","summary":"","note":null,"refs":[],"phase":"Career","parent":"Open source","parentId":"open-source"},{"id":"open-source-first-contribution","label":"First contribution","summary":"","note":null,"refs":[],"phase":"Career","parent":"Open source","parentId":"open-source"}]}</script>
+          <script type="application/json" id="rmg-data">{"id":"roadmap-python","slug":"python","title":"Python","description":"","author":"TCC Learning Team","contentStatus":"outline","mapDescription":"","reviewed":"","references":[],"legacyIdMap":{},"phases":[{"id":"phase-python-1","title":"Foundations","outcome":"","count":9},{"id":"phase-python-2","title":"Core skills","outcome":"","count":9},{"id":"phase-python-3","title":"Build","outcome":"","count":9},{"id":"phase-python-4","title":"Specialize","outcome":"","count":9},{"id":"phase-python-5","title":"Career","outcome":"","count":9}],"topics":[{"id":"syntax-and-types","label":"Syntax and types","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"syntax-and-types-variables-and-control-flow","label":"Variables and control flow","summary":"","note":null,"refs":[]},{"id":"syntax-and-types-type-hints","label":"Type hints","summary":"","note":null,"refs":[]}]},{"id":"syntax-and-types-variables-and-control-flow","label":"Variables and control flow","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Syntax and types","parentId":"syntax-and-types"},{"id":"syntax-and-types-type-hints","label":"Type hints","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Syntax and types","parentId":"syntax-and-types"},{"id":"data-structures","label":"Data structures","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"data-structures-lists-and-tuples","label":"Lists and tuples","summary":"","note":null,"refs":[]},{"id":"data-structures-dicts-and-sets","label":"Dicts and sets","summary":"","note":null,"refs":[]}]},{"id":"data-structures-lists-and-tuples","label":"Lists and tuples","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Data structures","parentId":"data-structures"},{"id":"data-structures-dicts-and-sets","label":"Dicts and sets","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Data structures","parentId":"data-structures"},{"id":"functions-and-modules","label":"Functions and modules","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"functions-and-modules-arguments-and-scope","label":"Arguments and scope","summary":"","note":null,"refs":[]},{"id":"functions-and-modules-imports-and-packages","label":"Imports and packages","summary":"","note":null,"refs":[]}]},{"id":"functions-and-modules-arguments-and-scope","label":"Arguments and scope","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Functions and modules","parentId":"functions-and-modules"},{"id":"functions-and-modules-imports-and-packages","label":"Imports and packages","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Functions and modules","parentId":"functions-and-modules"},{"id":"object-oriented-python","label":"Object-oriented Python","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"object-oriented-python-classes","label":"Classes","summary":"","note":null,"refs":[]},{"id":"object-oriented-python-inheritance-and-composition","label":"Inheritance and composition","summary":"","note":null,"refs":[]}]},{"id":"object-oriented-python-classes","label":"Classes","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Object-oriented Python","parentId":"object-oriented-python"},{"id":"object-oriented-python-inheritance-and-composition","label":"Inheritance and composition","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Object-oriented Python","parentId":"object-oriented-python"},{"id":"standard-library","label":"Standard library","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"standard-library-pathlib-and-os","label":"pathlib and os","summary":"","note":null,"refs":[]},{"id":"standard-library-datetime-and-json","label":"datetime and json","summary":"","note":null,"refs":[]}]},{"id":"standard-library-pathlib-and-os","label":"pathlib and os","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Standard library","parentId":"standard-library"},{"id":"standard-library-datetime-and-json","label":"datetime and json","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Standard library","parentId":"standard-library"},{"id":"errors-and-logging","label":"Errors and logging","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"errors-and-logging-exceptions","label":"Exceptions","summary":"","note":null,"refs":[]},{"id":"errors-and-logging-structured-logging","label":"Structured logging","summary":"","note":null,"refs":[]}]},{"id":"errors-and-logging-exceptions","label":"Exceptions","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Errors and logging","parentId":"errors-and-logging"},{"id":"errors-and-logging-structured-logging","label":"Structured logging","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Errors and logging","parentId":"errors-and-logging"},{"id":"files-and-data","label":"Files and data","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"files-and-data-csv-and-json","label":"CSV and JSON","summary":"","note":null,"refs":[]},{"id":"files-and-data-working-with-apis","label":"Working with APIs","summary":"","note":null,"refs":[]}]},{"id":"files-and-data-csv-and-json","label":"CSV and JSON","summary":"","note":null,"refs":[],"phase":"Build","parent":"Files and data","parentId":"files-and-data"},{"id":"files-and-data-working-with-apis","label":"Working with APIs","summary":"","note":null,"refs":[],"phase":"Build","parent":"Files and data","parentId":"files-and-data"},{"id":"testing","label":"Testing","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"testing-pytest","label":"pytest","summary":"","note":null,"refs":[]},{"id":"testing-fixtures-and-mocks","label":"Fixtures and mocks","summary":"","note":null,"refs":[]}]},{"id":"testing-pytest","label":"pytest","summary":"","note":null,"refs":[],"phase":"Build","parent":"Testing","parentId":"testing"},{"id":"testing-fixtures-and-mocks","label":"Fixtures and mocks","summary":"","note":null,"refs":[],"phase":"Build","parent":"Testing","parentId":"testing"},{"id":"web-apis","label":"Web APIs","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"web-apis-fastapi-routes","label":"FastAPI routes","summary":"","note":null,"refs":[]},{"id":"web-apis-validation-and-auth","label":"Validation and auth","summary":"","note":null,"refs":[]}]},{"id":"web-apis-fastapi-routes","label":"FastAPI routes","summary":"","note":null,"refs":[],"phase":"Build","parent":"Web APIs","parentId":"web-apis"},{"id":"web-apis-validation-and-auth","label":"Validation and auth","summary":"","note":null,"refs":[],"phase":"Build","parent":"Web APIs","parentId":"web-apis"},{"id":"data-analysis","label":"Data analysis","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"data-analysis-pandas","label":"pandas","summary":"","note":null,"refs":[]},{"id":"data-analysis-numpy","label":"NumPy","summary":"","note":null,"refs":[]}]},{"id":"data-analysis-pandas","label":"pandas","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Data analysis","parentId":"data-analysis"},{"id":"data-analysis-numpy","label":"NumPy","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Data analysis","parentId":"data-analysis"},{"id":"automation","label":"Automation","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"automation-scripting-tasks","label":"Scripting tasks","summary":"","note":null,"refs":[]},{"id":"automation-scheduling","label":"Scheduling","summary":"","note":null,"refs":[]}]},{"id":"automation-scripting-tasks","label":"Scripting tasks","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Automation","parentId":"automation"},{"id":"automation-scheduling","label":"Scheduling","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Automation","parentId":"automation"},{"id":"packaging-and-performance","label":"Packaging and performance","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"packaging-and-performance-venv-and-pip","label":"venv and pip","summary":"","note":null,"refs":[]},{"id":"packaging-and-performance-profiling-and-async","label":"Profiling and async","summary":"","note":null,"refs":[]}]},{"id":"packaging-and-performance-venv-and-pip","label":"venv and pip","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Packaging and performance","parentId":"packaging-and-performance"},{"id":"packaging-and-performance-profiling-and-async","label":"Profiling and async","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Packaging and performance","parentId":"packaging-and-performance"},{"id":"python-interviews","label":"Python interviews","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"python-interviews-language-questions","label":"Language questions","summary":"","note":null,"refs":[]},{"id":"python-interviews-dsa-in-python","label":"DSA in Python","summary":"","note":null,"refs":[]}]},{"id":"python-interviews-language-questions","label":"Language questions","summary":"","note":null,"refs":[],"phase":"Career","parent":"Python interviews","parentId":"python-interviews"},{"id":"python-interviews-dsa-in-python","label":"DSA in Python","summary":"","note":null,"refs":[],"phase":"Career","parent":"Python interviews","parentId":"python-interviews"},{"id":"portfolio","label":"Portfolio","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"portfolio-cli-tool","label":"CLI tool","summary":"","note":null,"refs":[]},{"id":"portfolio-api-project","label":"API project","summary":"","note":null,"refs":[]}]},{"id":"portfolio-cli-tool","label":"CLI tool","summary":"","note":null,"refs":[],"phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"portfolio-api-project","label":"API project","summary":"","note":null,"refs":[],"phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"open-source","label":"Open source","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"open-source-reading-source","label":"Reading source","summary":"","note":null,"refs":[]},{"id":"open-source-first-contribution","label":"First contribution","summary":"","note":null,"refs":[]}]},{"id":"open-source-reading-source","label":"Reading source","summary":"","note":null,"refs":[],"phase":"Career","parent":"Open source","parentId":"open-source"},{"id":"open-source-first-contribution","label":"First contribution","summary":"","note":null,"refs":[],"phase":"Career","parent":"Open source","parentId":"open-source"}]}</script>
 
           <!-- ROADMAP GUIDE BODY -->
           <section class="rd-body">
             <div class="rd-wrap rd-layout">
               <div class="rd-main">
                 <h2 class="rd-h2">Phase outcomes</h2>
-                <p class="rd-lede">Each phase lists the topics and checks for that stage of the roadmap.</p>
+
                 <ol class="rd-steps">
                   <li>
                     <span class="rd-step-n">01</span>
                     <div>
                       <h3>Foundations</h3>
-                      <p>Begin with Syntax and types.</p>
+                      <p>Syntax and types · Data structures · Functions and modules</p>
                     </div>
                   </li>
                   <li>
                     <span class="rd-step-n">02</span>
                     <div>
                       <h3>Core skills</h3>
-                      <p>Begin with Object-oriented Python.</p>
+                      <p>Object-oriented Python · Standard library · Errors and logging</p>
                     </div>
                   </li>
                   <li>
                     <span class="rd-step-n">03</span>
                     <div>
                       <h3>Build</h3>
-                      <p>Begin with Files and data.</p>
+                      <p>Files and data · Testing · Web APIs</p>
                     </div>
                   </li>
                   <li>
                     <span class="rd-step-n">04</span>
                     <div>
                       <h3>Specialize</h3>
-                      <p>Begin with Data analysis.</p>
+                      <p>Data analysis · Automation · Packaging and performance</p>
                     </div>
                   </li>
                   <li>
                     <span class="rd-step-n">05</span>
                     <div>
                       <h3>Career</h3>
-                      <p>Begin with Python interviews.</p>
+                      <p>Python interviews · Portfolio · Open source</p>
                     </div>
                   </li>
                 </ol>
@@ -1717,12 +1672,8 @@
                 <p class="rm-footer-note">Placement practice, certifications, and career support for students and switchers.</p>
               </div>
               <div class="rm-footer-links">
-                <a href="/">Home</a>
-                <a href="/domains/">Domains</a>
-                <a href="/bootcamps/">CERT+</a>
-                <a href="/placement/">Placements</a>
-                <a href="/roadmaps/">Roadmaps</a>
-                <a href="/worksim/">WorkSim (pilot)</a>
+                <a href="/worksim/">WorkSim</a>
+                <a href="/prep+/">Prep+</a>
               </div>
             </div>
             <p class="rm-footer-legal">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a></p>
@@ -1742,6 +1693,56 @@
       </nav>
 
     </div>
+
+          <div class="rmg-drawer" id="rmg-drawer" hidden>
+            <div class="rmg-drawer-backdrop" id="rmg-backdrop"></div>
+            <aside class="rmg-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="rmg-drawer-title">
+              <div class="rmg-drawer-head">
+                <div>
+                  <p class="rmg-drawer-kicker" id="rmg-drawer-kicker">Topic</p>
+                  <h2 class="rmg-drawer-title" id="rmg-drawer-title">Topic</h2>
+                  <p class="rmg-drawer-phase" id="rmg-drawer-phase"></p>
+                </div>
+                <div class="rmg-drawer-actions">
+                  <button type="button" class="rmg-drawer-copy" id="rmg-copy-link">Copy link</button>
+                  <button type="button" class="rmg-drawer-close" id="rmg-drawer-close" aria-label="Close topic details">&times;</button>
+                </div>
+              </div>
+              <div class="rmg-drawer-body">
+                <p class="rmg-drawer-status" id="rmg-drawer-status" hidden></p>
+                <p class="rmg-drawer-summary" id="rmg-drawer-summary"></p>
+                <div class="rmg-status" role="group" aria-label="Topic status">
+                  <button type="button" data-status="learning" id="rmg-status-learning">Learning <kbd>L</kbd></button>
+                  <button type="button" data-status="done" id="rmg-status-done">Done <kbd>D</kbd></button>
+                  <button type="button" data-status="skip" id="rmg-status-skip">Skip <kbd>S</kbd></button>
+                </div>
+                <div class="rmg-drawer-block" id="rmg-why-block" hidden>
+                  <h3>Why it matters</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-why"></p>
+                </div>
+                <div class="rmg-drawer-block" id="rmg-bullets-block" hidden>
+                  <h3>What to cover</h3>
+                  <ul id="rmg-drawer-bullets"></ul>
+                </div>
+                <div class="rmg-drawer-block" id="rmg-exercise-block" hidden>
+                  <h3>Safe exercise</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-exercise"></p>
+                </div>
+                <div class="rmg-drawer-block" id="rmg-insight-block" hidden>
+                  <h3>Practitioner note</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-insight"></p>
+                </div>
+                <div class="rmg-drawer-block" id="rmg-refs-block" hidden>
+                  <h3>Primary references</h3>
+                  <div class="rmg-drawer-links" id="rmg-drawer-refs"></div>
+                </div>
+                <div class="rmg-drawer-nav">
+                  <button type="button" id="rmg-prev">&larr; Previous</button>
+                  <button type="button" id="rmg-next">Next &rarr;</button>
+                </div>
+              </div>
+            </aside>
+          </div>
 
     <script>
       (function () {
@@ -1929,6 +1930,11 @@
             var status = state[id];
             if (status) n.setAttribute('data-status', status);
             else n.removeAttribute('data-status');
+            var label = n.getAttribute('data-title') || id;
+            n.setAttribute(
+              'aria-label',
+              label + (status ? '. Status: ' + status : '') + '. Open topic details'
+            );
           });
         }
         function save() {
@@ -1956,31 +1962,27 @@
         var insightEl = document.getElementById('rmg-drawer-insight');
         var refsEl = document.getElementById('rmg-drawer-refs');
         var refsBlock = document.getElementById('rmg-refs-block');
+        var statusNoteEl = document.getElementById('rmg-drawer-status');
+        var noteBlocks = {
+          why: document.getElementById('rmg-why-block'),
+          bullets: document.getElementById('rmg-bullets-block'),
+          exercise: document.getElementById('rmg-exercise-block'),
+          insight: document.getElementById('rmg-insight-block'),
+        };
+        var appShell = document.querySelector('.app-shell');
         var statusBtns = Array.prototype.slice.call(document.querySelectorAll('.rmg-status button'));
         var openId = null;
         var lastFocus = null;
 
         function noteFor(topic) {
           if (topic.note) return topic.note;
-          var subs = (topic.subs || []).map(function (s) { return s.label; });
-          if (topic.parent) {
-            var parent = byId[topic.parentId];
-            var siblings = parent && parent.subs ? parent.subs.filter(function (s) { return s.id !== topic.id; }) : [];
-            return {
-              what: topic.summary || topic.label + ' is the ' + topic.phase + ' check under ' + topic.parent + '.',
-              why: 'Use ' + topic.label + ' to decide whether ' + topic.parent + ' works as intended in ' + topic.phase + '.',
-              learn: [topic.parent, topic.phase].concat(subs),
-              exercise: 'Run one local example for ' + topic.label + ' and record the input, output and expected boundary.',
-              insight: 'Compare ' + topic.label + ' with ' + (siblings.length ? siblings[0].label : topic.parent) + ' before treating one result as a pattern.'
-            };
-          }
-          return {
-            what: topic.summary || topic.label + ' is the ' + topic.phase + ' step in the ' + payload.title + ' roadmap.',
-            why: 'Use ' + topic.label + ' as the entry point for ' + topic.phase + ' practice.',
-            learn: subs.length ? subs : [topic.label],
-            exercise: 'Build one local example for ' + topic.label + ' and note the outcome against the phase goal.',
-            insight: 'Keep the example inside ' + topic.phase + '; a result from another phase rarely exposes the same gap.'
-          };
+          // No invented study advice for outline nodes. The panel shows the
+          // authored summary (if any) and an honest content-status label.
+          return { what: topic.summary || '', why: '', learn: [], exercise: '', insight: '', outline: true };
+        }
+        function setShown(el, value) {
+          if (!el) return;
+          el.hidden = !value;
         }
         function setText(el, value) {
           if (!el) return;
@@ -2033,6 +2035,12 @@
           if (isNaN(d.getTime())) return payload.reviewed;
           return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
         }
+        function setBackgroundInert(on) {
+          if (!appShell) return;
+          appShell.inert = on;
+          if (on) appShell.setAttribute('aria-hidden', 'true');
+          else appShell.removeAttribute('aria-hidden');
+        }
         function openTopic(id, pushHash) {
           var topic = byId[id];
           if (!topic) return;
@@ -2044,21 +2052,29 @@
           titleEl.textContent = topic.label;
           phaseEl.textContent = topic.phase || '';
           if (reviewedLabel()) phaseEl.textContent += ' · Reviewed ' + reviewedLabel();
+          setShown(statusNoteEl, Boolean(note.outline));
+          setText(statusNoteEl, note.outline ? 'Outline node: ' + topic.label : '');
           setText(summaryEl, note.what);
+          setShown(summaryEl, Boolean(note.what));
           setText(whyEl, note.why);
+          setShown(noteBlocks.why, Boolean(note.why));
           bulletsEl.innerHTML = '';
           (note.learn || []).forEach(function (b) {
             var li = document.createElement('li');
             li.textContent = b;
             bulletsEl.appendChild(li);
           });
+          setShown(noteBlocks.bullets, (note.learn || []).length > 0);
           setText(exerciseEl, note.exercise);
+          setShown(noteBlocks.exercise, Boolean(note.exercise));
           setText(insightEl, note.insight);
+          setShown(noteBlocks.insight, Boolean(note.insight));
           renderRefs(topic);
           setText(copyBtn, 'Copy link');
           paintStatusButtons(id);
           paintNav();
           drawer.hidden = false;
+          setBackgroundInert(true);
           document.body.style.overflow = 'hidden';
           if (pushHash !== false) {
             try { history.replaceState(null, '', '#topic-' + id); } catch (e) {}
@@ -2067,6 +2083,7 @@
         }
         function closeDrawer(skipHash) {
           drawer.hidden = true;
+          setBackgroundInert(false);
           document.body.style.overflow = '';
           openId = null;
           if (!skipHash) {
@@ -2075,7 +2092,7 @@
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
         function toggleStatus(status) {
-          if (!openId) return;
+          if (!openId || ['learning', 'done', 'skip'].indexOf(status) < 0) return;
           if (state[openId] === status) delete state[openId];
           else state[openId] = status;
           save();
@@ -2108,6 +2125,7 @@
             return;
           }
           if (drawer.hidden) return;
+          if (e.target && e.target.matches && e.target.matches('input,textarea,select,[contenteditable="true"]')) return;
           var k = e.key.toLowerCase();
           if (k === 'tab') {
             var panel = document.querySelector('.rmg-drawer-panel');

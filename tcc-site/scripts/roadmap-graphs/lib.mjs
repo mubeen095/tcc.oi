@@ -49,11 +49,16 @@ export function slugify(value) {
     .slice(0, 60) || "topic";
 }
 
-export function normalizeGraph(raw, fallbackTitle = "Roadmap") {
+export function normalizeGraph(raw, fallbackTitle = "Roadmap", options = {}) {
   const title = raw.title || fallbackTitle;
+  const { idMap = {}, strictIds = false } = options;
   const used = new Set();
-  const uniqueId = (label) => {
-    let base = slugify(label);
+  const uniqueId = (path, preferred, label) => {
+    const frozen = idMap[path];
+    if (!preferred && !frozen && strictIds) {
+      throw new Error(`Missing frozen ID for ${raw.slug || title} at ${path}`);
+    }
+    let base = preferred || frozen || slugify(label);
     let id = base;
     let n = 2;
     while (used.has(id)) id = `${base}-${n++}`;
@@ -63,22 +68,24 @@ export function normalizeGraph(raw, fallbackTitle = "Roadmap") {
 
   const phases = (raw.phases || []).map((phase, pi) => {
     const ph = Array.isArray(phase) ? { title: phase[0], topics: phase[1] || [] } : phase;
-    const topics = (ph.topics || []).map((topic) => {
+    const phasePath = `p${pi + 1}`;
+    const topics = (ph.topics || []).map((topic, ti) => {
       const t = Array.isArray(topic)
         ? { label: topic[0], subs: topic[1] || [], summary: topic[2] || "" }
         : topic;
       const label = t.label;
-      const id = uniqueId(t.id || label);
+      const topicPath = `${phasePath}.t${ti + 1}`;
+      const id = uniqueId(topicPath, t.id, label);
       const rawSubs = Array.isArray(t.subs)
         ? t.subs
         : String(t.subs || "")
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean);
-      const subs = rawSubs.map((sub) => {
+      const subs = rawSubs.map((sub, si) => {
         const s = Array.isArray(sub) ? { label: sub[0], summary: sub[1] || "" } : typeof sub === "string" ? { label: sub, summary: "" } : sub;
         return {
-          id: uniqueId(s.id || `${label} ${s.label}`),
+          id: uniqueId(`${topicPath}.s${si + 1}`, s.id, `${label} ${s.label}`),
           label: s.label,
           summary: s.summary || "",
           note: s.note || null,
@@ -97,6 +104,7 @@ export function normalizeGraph(raw, fallbackTitle = "Roadmap") {
       };
     });
     return {
+      id: ph.id || idMap[phasePath] || `phase-${raw.slug || slugify(title)}-${pi + 1}`,
       title: ph.title || `Phase ${pi + 1}`,
       outcome: ph.outcome || "",
       topics,
@@ -104,8 +112,15 @@ export function normalizeGraph(raw, fallbackTitle = "Roadmap") {
   });
 
   return {
+    id: raw.id || `roadmap-${raw.slug || slugify(title)}`,
     slug: raw.slug || "",
     title,
+    description: raw.description || raw.mapDescription || "",
+    author: raw.author || "TCC Learning Team",
+    contentStatus: raw.contentStatus || (raw.reviewed ? "curated" : "outline"),
+    attribution: raw.attribution || "",
+    phaseLede: raw.phaseLede || "",
+    related: (raw.related || []).slice(),
     mapDescription: raw.mapDescription || "",
     reviewed: raw.reviewed || "",
     references: raw.references || [],
@@ -125,7 +140,23 @@ export function layoutGraph(graph) {
   const nodes = [];
   const edges = [];
   const sections = [];
-  const links = [];
+  const allTopics = graph.phases.flatMap((phase) => phase.topics);
+  const allSubs = allTopics.flatMap((topic) => topic.subs);
+  const maxTopicLines = Math.max(1, ...allTopics.map((topic) => wrapLabel(topic.label, 22).length));
+  const maxSubLines = Math.max(1, ...allSubs.map((sub) => wrapLabel(sub.label, 23).length));
+  const maxOutcomeLines = Math.max(
+    1,
+    ...graph.phases.map((phase) => wrapLabel(phase.outcome || "", 62).length)
+  );
+  const topicH = Math.max(SIZES.topic.h, maxTopicLines * 17 + 16);
+  const subH = Math.max(SIZES.subtopic.h, maxSubLines * 15 + 14);
+  const subGap = Math.max(SUB_GAP, subH + 12);
+  const topicStep = Math.max(
+    TOPIC_STEP,
+    topicH + 46,
+    ...allTopics.map((topic) => (topic.subs.length - 1) * subGap + subH + 46)
+  );
+  const phasePadTop = PHASE_PAD_TOP + (maxOutcomeLines - 1) * 16;
 
   let y = 0;
   const titleNode = { kind: "title", label: graph.title, x: 0, y: 0, w: 0, h: SIZES.title.h };
@@ -144,7 +175,7 @@ export function layoutGraph(graph) {
       y: sectionTop + 34,
     };
     nodes.push(labelNode);
-    y = sectionTop + PHASE_PAD_TOP;
+    y = sectionTop + phasePadTop;
 
     phase.topics.forEach((topic, ti) => {
       const side = ti % 2 === 0 ? 1 : -1;
@@ -159,7 +190,7 @@ export function layoutGraph(graph) {
         x: topicX,
         y,
         w: SIZES.topic.w,
-        h: SIZES.topic.h,
+        h: topicH,
         side,
       };
       nodes.push(topicNode);
@@ -168,9 +199,9 @@ export function layoutGraph(graph) {
       edges.push({ d: bezier(0, y, innerX, y), dashed: false });
 
       const subCount = topic.subs.length;
-      const firstSubY = y - ((subCount - 1) * SUB_GAP) / 2;
+      const firstSubY = y - ((subCount - 1) * subGap) / 2;
       topic.subs.forEach((sub, si) => {
-        const subY = firstSubY + si * SUB_GAP;
+        const subY = firstSubY + si * subGap;
         const subX = X.subOffset * side;
         const subNode = {
           kind: "subtopic",
@@ -183,7 +214,7 @@ export function layoutGraph(graph) {
           x: subX,
           y: subY,
           w: SIZES.subtopic.w,
-          h: SIZES.subtopic.h,
+          h: subH,
           side,
         };
         nodes.push(subNode);
@@ -195,10 +226,10 @@ export function layoutGraph(graph) {
         });
       });
 
-      y += TOPIC_STEP;
+      y += topicStep;
     });
 
-    const sectionBottom = y - TOPIC_STEP + PHASE_PAD_BOTTOM;
+    const sectionBottom = y - topicStep + PHASE_PAD_BOTTOM;
     sections.push({
       x: -X.sectionHalf,
       y: sectionTop,
@@ -229,10 +260,40 @@ const esc = (s) =>
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 function nodeAttrs(node) {
   return `data-node-id="${esc(node.id)}" data-node-type="${node.kind}" data-title="${esc(node.label)}" tabindex="0" role="button" aria-label="${esc(node.label)}. Open topic details"`;
+}
+
+function wrapLabel(label, maxChars) {
+  const words = String(label).trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+  words.forEach((word) => {
+    while (word.length > maxChars) {
+      if (line) { lines.push(line); line = ""; }
+      lines.push(word.slice(0, maxChars));
+      word = word.slice(maxChars);
+    }
+    if (!line) line = word;
+    else if ((line + " " + word).length <= maxChars) line += " " + word;
+    else { lines.push(line); line = word; }
+  });
+  if (line) lines.push(line);
+  return lines.length ? lines : [""];
+}
+
+function svgText(x, yCenter, label, maxChars, lineHeight, attrs) {
+  const lines = wrapLabel(label, maxChars);
+  const spans = lines
+    .map((line, i) => {
+      const ty = round(yCenter + (i - (lines.length - 1) / 2) * lineHeight);
+      return `<tspan x="${round(x)}" y="${ty}">${esc(line)}</tspan>`;
+    })
+    .join("");
+  return `<text x="${round(x)}" y="${round(yCenter)}" text-anchor="${attrs.anchor || "middle"}" dominant-baseline="middle" class="${attrs.class || ""}" font-size="${attrs.size}">${spans}</text>`;
 }
 
 export function renderGraphSvg(graph, layout) {
@@ -252,7 +313,7 @@ export function renderGraphSvg(graph, layout) {
       `<g class="rmg-section" id="rmg-phase-${s.index}" data-section-index="${s.index}" data-phase-index="${s.index}">
         <rect x="${round(s.x)}" y="${round(s.y)}" width="${round(s.w)}" height="${round(s.h)}" rx="16" fill="${PALETTE.sectionFill}" stroke="${PALETTE.sectionStroke}" stroke-width="1.4"></rect>
         <text x="${round(s.x + 26)}" y="${round(s.y + 34)}" class="rmg-section-label" font-size="21">${esc(String(s.index).padStart(2, "0"))}. ${esc(s.label)}</text>
-        ${s.outcome ? `<text x="${round(s.x + 26)}" y="${round(s.y + 58)}" class="rmg-section-outcome" font-size="12.5">${esc(String(s.outcome).slice(0, 112))}</text>` : ""}
+        ${s.outcome ? svgText(s.x + 26, s.y + 58 + (wrapLabel(s.outcome, 62).length - 1) * 7.5, s.outcome, 62, 15, { anchor: "start", size: 12.5, class: "rmg-section-outcome" }) : ""}
       </g>`
     );
   }
@@ -281,9 +342,7 @@ export function renderGraphSvg(graph, layout) {
       parts.push(
         `<g class="rmg-node rmg-topic" ${nodeAttrs(node)}>
           <rect x="${round(x)}" y="${round(y)}" width="${node.w}" height="${node.h}" rx="8" fill="${PALETTE.topic}" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="${round(node.x)}" y="${round(node.y + 1)}" text-anchor="middle" dominant-baseline="middle" font-size="17">${esc(
-          node.label
-        )}</text>
+          ${svgText(node.x, node.y, node.label, 22, 17, { size: 17 })}
         </g>`
       );
     } else if (node.kind === "subtopic") {
@@ -292,9 +351,7 @@ export function renderGraphSvg(graph, layout) {
       parts.push(
         `<g class="rmg-node rmg-subtopic" ${nodeAttrs(node)}>
           <rect x="${round(x)}" y="${round(y)}" width="${node.w}" height="${node.h}" rx="8" fill="${PALETTE.subtopic}" stroke="${PALETTE.subtopicStroke}" stroke-width="1.4"></rect>
-          <text x="${round(node.x)}" y="${round(node.y + 1)}" text-anchor="middle" dominant-baseline="middle" font-size="14.5">${esc(
-          node.label
-        )}</text>
+          ${svgText(node.x, node.y, node.label, 23, 15, { size: 14.5 })}
         </g>`
       );
     }
@@ -324,39 +381,15 @@ const NARROW = {
   topicGap: 22,
 };
 
-function wrapLabel(label, maxChars) {
-  const words = String(label).trim().split(/\s+/).filter(Boolean);
-  const lines = [];
-  let line = "";
-  words.forEach((word) => {
-    while (word.length > maxChars) {
-      if (line) { lines.push(line); line = ""; }
-      lines.push(word.slice(0, maxChars));
-      word = word.slice(maxChars);
-    }
-    if (!line) line = word;
-    else if ((line + " " + word).length <= maxChars) line += " " + word;
-    else { lines.push(line); line = word; }
-  });
-  if (line) lines.push(line);
-  return lines.length ? lines : [""];
-}
-
-function narrowText(x, yCenter, label, maxChars, lineHeight, attrs) {
-  const lines = wrapLabel(label, maxChars);
-  const spans = lines
-    .map((line, i) => {
-      const ty = round(yCenter + (i - (lines.length - 1) / 2) * lineHeight);
-      return `<tspan x="${round(x)}" y="${ty}">${esc(line)}</tspan>`;
-    })
-    .join("");
-  return `<text x="${round(x)}" y="${round(yCenter)}" text-anchor="${attrs.anchor || "middle"}" dominant-baseline="middle" class="${attrs.class || ""}" font-size="${attrs.size}">${spans}</text>`;
-}
-
 export function layoutGraphNarrow(graph) {
   const nodes = [];
   const edges = [];
   const sections = [];
+  const maxOutcomeLines = Math.max(
+    1,
+    ...graph.phases.map((phase) => wrapLabel(phase.outcome || "", 30).length)
+  );
+  const phaseHeader = 78 + (maxOutcomeLines - 1) * 16;
 
   nodes.push({ kind: "title", label: graph.title, x: NARROW.spineX, y: 0, w: 0, h: 46 });
   let y = 78;
@@ -364,7 +397,7 @@ export function layoutGraphNarrow(graph) {
 
   graph.phases.forEach((phase, pi) => {
     const sectionTop = y;
-    y = sectionTop + 78;
+    y = sectionTop + phaseHeader;
     let phaseBottom = y;
 
     phase.topics.forEach((topic) => {
@@ -467,8 +500,8 @@ export function renderGraphSvgNarrow(graph, layout) {
     parts.push(
       `<g class="rmg-section" id="rmg-phase-m-${s.index}" data-phase-index="${s.index}">
         <rect x="${round(s.x)}" y="${round(s.y)}" width="${round(s.w)}" height="${round(s.h)}" rx="16" fill="${PALETTE.sectionFill}" stroke="${PALETTE.sectionStroke}" stroke-width="1.4"></rect>
-        ${narrowText(NARROW.labelX, s.y + 30, label, 26, 18, { anchor: "start", size: 18, class: "rmg-section-label" })}
-        ${s.outcome ? `<text x="${NARROW.labelX}" y="${round(s.y + 66)}" class="rmg-section-outcome" font-size="15">${esc(String(s.outcome).slice(0, 112))}</text>` : ""}
+        ${svgText(NARROW.labelX, s.y + 30, label, 26, 18, { anchor: "start", size: 18, class: "rmg-section-label" })}
+        ${s.outcome ? svgText(NARROW.labelX, s.y + 66 + (wrapLabel(s.outcome, 30).length - 1) * 8, s.outcome, 30, 16, { anchor: "start", size: 15, class: "rmg-section-outcome" }) : ""}
         <text x="300" y="${round(s.y + 30)}" text-anchor="end" class="rmg-phase-count" data-phase-count="${s.index}" font-size="15">0/${s.count}</text>
       </g>`
     );
@@ -482,7 +515,7 @@ export function renderGraphSvgNarrow(graph, layout) {
     );
   }
 
-  parts.push(`<g class="rmg-title">${narrowText(NARROW.spineX, 0, graph.title, 34, 26, { anchor: "start", size: 24, class: "rmg-title-text" })}</g>`);
+  parts.push(`<g class="rmg-title">${svgText(NARROW.spineX, 0, graph.title, 34, 26, { anchor: "start", size: 24, class: "rmg-title-text" })}</g>`);
 
   for (const node of layout.nodes) {
     if (node.kind === "topic") {
@@ -491,7 +524,7 @@ export function renderGraphSvgNarrow(graph, layout) {
       parts.push(
         `<g class="rmg-node rmg-topic" ${nodeAttrs(node)}>
           <rect x="${x}" y="${y}" width="${node.w}" height="${node.h}" rx="8" fill="${PALETTE.topic}" stroke="#ffffff" stroke-width="1.5"></rect>
-          ${narrowText(node.x, node.y, node.label, 28, 19, { size: 16.5 })}
+          ${svgText(node.x, node.y, node.label, 28, 19, { size: 16.5 })}
         </g>`
       );
     } else if (node.kind === "subtopic") {
@@ -500,7 +533,7 @@ export function renderGraphSvgNarrow(graph, layout) {
       parts.push(
         `<g class="rmg-node rmg-subtopic" ${nodeAttrs(node)}>
           <rect x="${x}" y="${y}" width="${node.w}" height="${node.h}" rx="8" fill="${PALETTE.subtopic}" stroke="${PALETTE.subtopicStroke}" stroke-width="1.4"></rect>
-          ${narrowText(node.x, node.y, node.label, 30, 17, { size: 14.5 })}
+          ${svgText(node.x, node.y, node.label, 30, 17, { size: 14.5 })}
         </g>`
       );
     }
@@ -544,13 +577,18 @@ export function graphDataForClient(graph) {
     }
   }
   return {
+    id: graph.id,
     slug: graph.slug,
     title: graph.title,
+    description: graph.description,
+    author: graph.author,
+    contentStatus: graph.contentStatus,
     mapDescription: graph.mapDescription,
     reviewed: graph.reviewed,
     references: graph.references,
     legacyIdMap: graph.legacyIdMap,
     phases: graph.phases.map((phase) => ({
+      id: phase.id,
       title: phase.title,
       outcome: phase.outcome,
       count: phase.topics.length + phase.topics.reduce((n, t) => n + t.subs.length, 0),
@@ -609,7 +647,7 @@ export function renderGraphSection({ graph, item }) {
                     <span aria-hidden="true">&#8981;</span>
                     <span class="sr-only">Find a topic</span>
                     <input type="search" id="rmg-filter" placeholder="Find a topic in this map…" autocomplete="off" />
-                    <em id="rmg-match-count"></em>
+                    <em id="rmg-match-count" aria-live="polite"></em>
                   </label>
                   <div class="rmg-chips" role="group" aria-label="Jump to a stage">${chips}</div>
                   <div class="rmg-zoom" role="group" aria-label="Zoom">
@@ -643,7 +681,11 @@ ${narrowSvg}
             </div>
           </section>
 
-          <div class="rmg-drawer" id="rmg-drawer" hidden>
+          <script type="application/json" id="rmg-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
+export function renderGraphDrawer() {
+  return `          <div class="rmg-drawer" id="rmg-drawer" hidden>
             <div class="rmg-drawer-backdrop" id="rmg-backdrop"></div>
             <aside class="rmg-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="rmg-drawer-title">
               <div class="rmg-drawer-head">
@@ -658,25 +700,26 @@ ${narrowSvg}
                 </div>
               </div>
               <div class="rmg-drawer-body">
+                <p class="rmg-drawer-status" id="rmg-drawer-status" hidden></p>
                 <p class="rmg-drawer-summary" id="rmg-drawer-summary"></p>
                 <div class="rmg-status" role="group" aria-label="Topic status">
                   <button type="button" data-status="learning" id="rmg-status-learning">Learning <kbd>L</kbd></button>
                   <button type="button" data-status="done" id="rmg-status-done">Done <kbd>D</kbd></button>
                   <button type="button" data-status="skip" id="rmg-status-skip">Skip <kbd>S</kbd></button>
                 </div>
-                <div class="rmg-drawer-block">
+                <div class="rmg-drawer-block" id="rmg-why-block" hidden>
                   <h3>Why it matters</h3>
                   <p class="rmg-drawer-text" id="rmg-drawer-why"></p>
                 </div>
-                <div class="rmg-drawer-block">
+                <div class="rmg-drawer-block" id="rmg-bullets-block" hidden>
                   <h3>What to cover</h3>
                   <ul id="rmg-drawer-bullets"></ul>
                 </div>
-                <div class="rmg-drawer-block">
+                <div class="rmg-drawer-block" id="rmg-exercise-block" hidden>
                   <h3>Safe exercise</h3>
                   <p class="rmg-drawer-text" id="rmg-drawer-exercise"></p>
                 </div>
-                <div class="rmg-drawer-block">
+                <div class="rmg-drawer-block" id="rmg-insight-block" hidden>
                   <h3>Practitioner note</h3>
                   <p class="rmg-drawer-text" id="rmg-drawer-insight"></p>
                 </div>
@@ -690,9 +733,7 @@ ${narrowSvg}
                 </div>
               </div>
             </aside>
-          </div>
-
-          <script type="application/json" id="rmg-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+          </div>`;
 }
 
 export const GRAPH_STYLES = `
@@ -778,6 +819,7 @@ export const GRAPH_STYLES = `
 
 
       .rmg-drawer[hidden] { display: none; }
+      .rmg-drawer-block[hidden], .rmg-drawer-status[hidden] { display: none; }
       .rmg-drawer { position: fixed; inset: 0; z-index: 120; }
       .rmg-drawer-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(3px); }
       .rmg-drawer-panel { position: absolute; top: 0; right: 0; height: 100%; width: min(600px, 100%); display: flex; flex-direction: column; background: #000000; border-left: 1px solid rgba(255,255,255,0.12); box-shadow: -24px 0 60px rgba(0,0,0,0.55); overflow-y: auto; }
@@ -791,6 +833,7 @@ export const GRAPH_STYLES = `
       .rmg-drawer-copy { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); font-family:inherit !important; font-size: 12px; cursor: pointer; }
       .rmg-drawer-copy:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.7); }
       .rmg-drawer-body { padding: 22px 24px 34px; display: grid; gap: 22px; }
+      .rmg-drawer-status { font-family:'DM Mono', ui-monospace, monospace !important; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fc0ff; }
       .rmg-drawer-summary { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.78); }
       .rmg-drawer-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.74); }
       .rmg-status { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -945,6 +988,11 @@ export const GRAPH_SCRIPT = `
             var status = state[id];
             if (status) n.setAttribute('data-status', status);
             else n.removeAttribute('data-status');
+            var label = n.getAttribute('data-title') || id;
+            n.setAttribute(
+              'aria-label',
+              label + (status ? '. Status: ' + status : '') + '. Open topic details'
+            );
           });
         }
         function save() {
@@ -972,31 +1020,27 @@ export const GRAPH_SCRIPT = `
         var insightEl = document.getElementById('rmg-drawer-insight');
         var refsEl = document.getElementById('rmg-drawer-refs');
         var refsBlock = document.getElementById('rmg-refs-block');
+        var statusNoteEl = document.getElementById('rmg-drawer-status');
+        var noteBlocks = {
+          why: document.getElementById('rmg-why-block'),
+          bullets: document.getElementById('rmg-bullets-block'),
+          exercise: document.getElementById('rmg-exercise-block'),
+          insight: document.getElementById('rmg-insight-block'),
+        };
+        var appShell = document.querySelector('.app-shell');
         var statusBtns = Array.prototype.slice.call(document.querySelectorAll('.rmg-status button'));
         var openId = null;
         var lastFocus = null;
 
         function noteFor(topic) {
           if (topic.note) return topic.note;
-          var subs = (topic.subs || []).map(function (s) { return s.label; });
-          if (topic.parent) {
-            var parent = byId[topic.parentId];
-            var siblings = parent && parent.subs ? parent.subs.filter(function (s) { return s.id !== topic.id; }) : [];
-            return {
-              what: topic.summary || topic.label + ' is the ' + topic.phase + ' check under ' + topic.parent + '.',
-              why: 'Use ' + topic.label + ' to decide whether ' + topic.parent + ' works as intended in ' + topic.phase + '.',
-              learn: [topic.parent, topic.phase].concat(subs),
-              exercise: 'Run one local example for ' + topic.label + ' and record the input, output and expected boundary.',
-              insight: 'Compare ' + topic.label + ' with ' + (siblings.length ? siblings[0].label : topic.parent) + ' before treating one result as a pattern.'
-            };
-          }
-          return {
-            what: topic.summary || topic.label + ' is the ' + topic.phase + ' step in the ' + payload.title + ' roadmap.',
-            why: 'Use ' + topic.label + ' as the entry point for ' + topic.phase + ' practice.',
-            learn: subs.length ? subs : [topic.label],
-            exercise: 'Build one local example for ' + topic.label + ' and note the outcome against the phase goal.',
-            insight: 'Keep the example inside ' + topic.phase + '; a result from another phase rarely exposes the same gap.'
-          };
+          // No invented study advice for outline nodes. The panel shows the
+          // authored summary (if any) and an honest content-status label.
+          return { what: topic.summary || '', why: '', learn: [], exercise: '', insight: '', outline: true };
+        }
+        function setShown(el, value) {
+          if (!el) return;
+          el.hidden = !value;
         }
         function setText(el, value) {
           if (!el) return;
@@ -1049,6 +1093,12 @@ export const GRAPH_SCRIPT = `
           if (isNaN(d.getTime())) return payload.reviewed;
           return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
         }
+        function setBackgroundInert(on) {
+          if (!appShell) return;
+          appShell.inert = on;
+          if (on) appShell.setAttribute('aria-hidden', 'true');
+          else appShell.removeAttribute('aria-hidden');
+        }
         function openTopic(id, pushHash) {
           var topic = byId[id];
           if (!topic) return;
@@ -1060,21 +1110,29 @@ export const GRAPH_SCRIPT = `
           titleEl.textContent = topic.label;
           phaseEl.textContent = topic.phase || '';
           if (reviewedLabel()) phaseEl.textContent += ' · Reviewed ' + reviewedLabel();
+          setShown(statusNoteEl, Boolean(note.outline));
+          setText(statusNoteEl, note.outline ? 'Outline node: ' + topic.label : '');
           setText(summaryEl, note.what);
+          setShown(summaryEl, Boolean(note.what));
           setText(whyEl, note.why);
+          setShown(noteBlocks.why, Boolean(note.why));
           bulletsEl.innerHTML = '';
           (note.learn || []).forEach(function (b) {
             var li = document.createElement('li');
             li.textContent = b;
             bulletsEl.appendChild(li);
           });
+          setShown(noteBlocks.bullets, (note.learn || []).length > 0);
           setText(exerciseEl, note.exercise);
+          setShown(noteBlocks.exercise, Boolean(note.exercise));
           setText(insightEl, note.insight);
+          setShown(noteBlocks.insight, Boolean(note.insight));
           renderRefs(topic);
           setText(copyBtn, 'Copy link');
           paintStatusButtons(id);
           paintNav();
           drawer.hidden = false;
+          setBackgroundInert(true);
           document.body.style.overflow = 'hidden';
           if (pushHash !== false) {
             try { history.replaceState(null, '', '#topic-' + id); } catch (e) {}
@@ -1083,6 +1141,7 @@ export const GRAPH_SCRIPT = `
         }
         function closeDrawer(skipHash) {
           drawer.hidden = true;
+          setBackgroundInert(false);
           document.body.style.overflow = '';
           openId = null;
           if (!skipHash) {
@@ -1091,7 +1150,7 @@ export const GRAPH_SCRIPT = `
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
         function toggleStatus(status) {
-          if (!openId) return;
+          if (!openId || ['learning', 'done', 'skip'].indexOf(status) < 0) return;
           if (state[openId] === status) delete state[openId];
           else state[openId] = status;
           save();
@@ -1124,6 +1183,7 @@ export const GRAPH_SCRIPT = `
             return;
           }
           if (drawer.hidden) return;
+          if (e.target && e.target.matches && e.target.matches('input,textarea,select,[contenteditable="true"]')) return;
           var k = e.key.toLowerCase();
           if (k === 'tab') {
             var panel = document.querySelector('.rmg-drawer-panel');

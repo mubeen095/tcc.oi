@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import themeTags from "./theme-tags.cjs";
 import { getGraph, fallbackGraph } from "./roadmap-graphs/index.mjs";
-import { renderGraphSection, GRAPH_STYLES, GRAPH_SCRIPT } from "./roadmap-graphs/lib.mjs";
+import { renderGraphSection, renderGraphDrawer, GRAPH_STYLES, GRAPH_SCRIPT } from "./roadmap-graphs/lib.mjs";
 
 const { withTheme } = themeTags;
 
@@ -147,17 +147,11 @@ function extractHomeParts(html) {
   return { styles, shell };
 }
 
-const ROADMAP_DESCRIPTIONS = {
-  "ai-red-teaming":
-    "Plan and run authorized tests against a model you control, measure failure modes and write a findings report with a retest.",
-};
-
 function descriptionFor(item, graph) {
-  if (ROADMAP_DESCRIPTIONS[item.slug]) return ROADMAP_DESCRIPTIONS[item.slug];
+  if (graph && graph.description) return graph.description;
   if (graph && graph.mapDescription) return graph.mapDescription;
-  const outcome = graph && graph.phases && graph.phases[0] && graph.phases[0].outcome;
-  if (outcome) return outcome;
-  return `Open the ${item.title} map to study its phases, complete a local exercise and track progress in your browser.`;
+  const stages = graph && graph.phases ? graph.phases.map((phase) => phase.title).join(" · ") : "";
+  return stages || `${item.title} study roadmap`;
 }
 
 function detailHref(item) {
@@ -180,16 +174,6 @@ function card(item, section) {
             </a>`;
 }
 
-const RELATED_OVERRIDES = {
-  "ai-red-teaming": ["cyber-security", "ai-engineer", "prompt-engineering", "ai-agents"],
-  "cyber-security": ["ai-red-teaming", "devsecops", "api-security-best-practices", "linux"],
-  "ai-engineer": ["ai-red-teaming", "prompt-engineering", "machine-learning", "mlops"],
-  "prompt-engineering": ["ai-red-teaming", "ai-engineer", "ai-agents", "claude-code"],
-  "ai-agents": ["ai-red-teaming", "prompt-engineering", "ai-engineer", "claude-code"],
-  devsecops: ["cyber-security", "api-security-best-practices", "docker", "kubernetes"],
-  "api-security-best-practices": ["cyber-security", "devsecops", "api-design", "backend"],
-};
-
 const RELATED_HINTS = {
   frontend: ["react", "nextjs", "vue", "angular", "css", "html", "javascript", "typescript", "frontend-beginner", "design-system"],
   backend: ["backend-beginner", "nodejs", "django", "spring-boot", "api-design", "postgresql-dba", "mongodb", "redis"],
@@ -207,10 +191,10 @@ const tokens = (value) =>
     .split(/[^a-z0-9]+/)
     .filter((word) => word.length > 2);
 
-function relatedItems(item, section, sections, limit = 4) {
+function relatedItems(item, section, sections, graph, limit = 4) {
   const all = sections.flatMap((s) => s.items.map((x) => ({ ...x, sectionKey: s.key })));
   const bySlug = new Map(all.map((x) => [x.slug, x]));
-  const override = (RELATED_OVERRIDES[item.slug] || [])
+  const override = (graph && graph.related ? graph.related : [])
     .map((slug) => bySlug.get(slug))
     .filter((x) => x && x.slug !== item.slug);
   if (override.length >= limit) return override.slice(0, limit);
@@ -231,15 +215,6 @@ function relatedItems(item, section, sections, limit = 4) {
     .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
 
   return override.concat(scored.map((x) => x.item)).slice(0, limit);
-}
-
-function phasesFromGraph(graph) {
-  return (graph.phases || []).map((phase) => ({
-    title: phase.title,
-    steps: phase.outcome
-      ? [phase.outcome, ...phase.topics.slice(0, 2).map((topic) => topic.label)]
-      : phase.topics.map((topic) => topic.label),
-  }));
 }
 
 function fallbackPhases(item) {
@@ -331,7 +306,7 @@ function buildDetailJsonLd(item, section, graph) {
             url: "https://thecodingcompany.io/roadmaps/",
           },
           about: { "@type": "Thing", name: item.title },
-          author: { "@type": "Organization", name: "The Coding Company" },
+          author: { "@type": "Organization", name: graph && graph.author ? graph.author : "TCC Learning Team" },
           ...reviewed,
         },
         {
@@ -355,7 +330,8 @@ function buildDetailJsonLd(item, section, graph) {
 }
 
 function buildDetailHtml(item, section, sections, total, ctx) {
-  const related = relatedItems(item, section, sections, 4);
+  const graph = getGraph(item.slug) || fallbackGraph(item, section, fallbackPhases(item));
+  const related = relatedItems(item, section, sections, graph, 4);
   const relatedLinks = related
     .map(
       (r) =>
@@ -363,21 +339,16 @@ function buildDetailHtml(item, section, sections, total, ctx) {
     )
     .join("\n");
 
-  const graph = getGraph(item.slug) || fallbackGraph(item, section, fallbackPhases(item));
-  const plan = phasesFromGraph(graph);
-  if (graph && Array.isArray(graph.phases)) {
-    graph.phases.forEach((phase, i) => {
-      if (!phase.outcome && plan[i] && plan[i].steps.length) {
-        phase.outcome = `Begin with ${plan[i].steps[0]}.`;
-      }
-    });
-  }
-  const attribution =
-    graph.slug === "ai-red-teaming"
-      ? "Original TCC study notes on authorization, failure modes, measurement and disclosure. Node notes name the test, sandbox exercise and primary source."
-      : graph.references && graph.references.length
-        ? "Original TCC study notes. Node notes name the concept, exercise and reference for this path."
-        : "Original TCC study plan. Each node names a topic, an exercise and a progress status.";
+  const attribution = graph.attribution || "";
+  const formatReviewed = (value) => {
+    const d = new Date(`${value}T00:00:00Z`);
+    return Number.isNaN(d.getTime())
+      ? value
+      : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  };
+  const reviewedText = graph.reviewed ? formatReviewed(graph.reviewed) : "pending";
+  const statusText = graph.contentStatus === "curated" ? "Curated guide" : "Study outline";
+  const metaHtml = `<p class="rd-meta"><span>Author: ${esc(graph.author)}</span><span>Last reviewed: ${esc(reviewedText)}</span><span>${esc(statusText)}</span></p>`;
   const graphHtml = renderGraphSection({ graph, item });
   const nodeCount = graph.phases.reduce(
     (n, phase) => n + phase.topics.reduce((total, topic) => total + 1 + topic.subs.length, 0),
@@ -389,7 +360,7 @@ function buildDetailHtml(item, section, sections, total, ctx) {
                     <span class="rd-step-n">${String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <h3>${esc(phase.title)}</h3>
-                      <p>${esc(phase.outcome)}</p>
+                      <p>${esc(phase.outcome || phase.topics.slice(0, 3).map((topic) => topic.label).join(" · "))}</p>
                     </div>
                   </li>`
     )
@@ -408,10 +379,7 @@ function buildDetailHtml(item, section, sections, total, ctx) {
                   </article>`;
     })
     .join("\n");
-  const phaseLede =
-    graph.slug === "ai-red-teaming"
-      ? "Each phase produces one reviewable artefact: a scope, baseline, data-flow trace, finding or retest note."
-      : "Each phase lists the topics and checks for that stage of the roadmap.";
+  const phaseLede = graph.phaseLede || "";
 
   const content = `          <!-- ROADMAP GUIDE HERO -->
           <section class="rd-hero">
@@ -424,11 +392,11 @@ function buildDetailHtml(item, section, sections, total, ctx) {
               <p class="rd-eyebrow">${esc(section.label)} roadmap</p>
               <h1 class="rd-title">${esc(item.title)} <span class="serif-i">roadmap</span></h1>
               <p class="rd-sub">${esc(item.desc)}</p>
+              ${metaHtml}
               <div class="rd-actions">
                 <a class="rd-btn" href="#roadmap-map">Open the map <span aria-hidden="true">&darr;</span></a>
-                <a class="rd-back-link" href="/roadmaps/"><span aria-hidden="true">&larr;</span> All ${total} roadmaps</a>
               </div>
-              <p class="rd-attrib">${esc(attribution)}</p>
+              ${attribution ? `<p class="rd-attrib">${esc(attribution)}</p>` : ""}
             </div>
           </section>
 
@@ -439,7 +407,7 @@ ${graphHtml}
             <div class="rd-wrap rd-layout">
               <div class="rd-main">
                 <h2 class="rd-h2">Phase outcomes</h2>
-                <p class="rd-lede">${esc(phaseLede)}</p>
+                ${phaseLede ? `<p class="rd-lede">${esc(phaseLede)}</p>` : ""}
                 <ol class="rd-steps">
 ${stepsHtml}
                 </ol>
@@ -473,7 +441,7 @@ ${ctx.siteFooter}`;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>${esc(item.title)} Roadmap | The Coding Company</title>
     <meta name="description" content="${esc(item.desc)}" />
     <meta name="keywords" content="${esc(item.title)} roadmap, ${esc(item.title)} learning path, ${esc(section.label)} roadmap, TCC roadmaps" />
@@ -526,6 +494,8 @@ ${content}
 
     </div>
 
+${renderGraphDrawer()}
+
     <script>${ctx.script}${GRAPH_SCRIPT}</script>
   </body>
 </html>
@@ -573,12 +543,8 @@ async function main() {
                 <p class="rm-footer-note">Placement practice, certifications, and career support for students and switchers.</p>
               </div>
               <div class="rm-footer-links">
-                <a href="/">Home</a>
-                <a href="/domains/">Domains</a>
-                <a href="/bootcamps/">CERT+</a>
-                <a href="/placement/">Placements</a>
-                <a href="/roadmaps/">Roadmaps</a>
-                <a href="/worksim/">WorkSim (pilot)</a>
+                <a href="/worksim/">WorkSim</a>
+                <a href="/prep+/">Prep+</a>
               </div>
             </div>
             <p class="rm-footer-legal">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a></p>
@@ -723,6 +689,8 @@ ${siteFooter}`;
       .rd-btn:focus-visible { outline: 2px solid #3096ff; outline-offset: 2px; }
       .rd-back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.68); border-bottom: 1px solid rgba(255,255,255,0.22); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
       .rd-back-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
+      .rd-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(255,255,255,0.58); }
+      .rd-meta span + span::before { content: "·"; margin-right: 18px; color: rgba(255,255,255,0.28); }
       .rd-attrib { margin-top: 20px; max-width: 54em; font-size: 11.5px; line-height: 1.6; color: rgba(255,255,255,0.38); }
       .rd-attrib a { color: rgba(255,255,255,0.62); text-decoration: underline; text-underline-offset: 2px; }
       .rd-attrib a:hover { color: #fff; }
@@ -871,7 +839,7 @@ ${siteFooter}`;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>All Developer Roadmaps | The Coding Company</title>
     <meta name="description" content="Browse ${total} TCC roadmaps across roles, skills, and best practices. Each guide has an interactive map, node notes and browser-only progress." />
     <meta name="keywords" content="developer roadmaps, career roadmap, placement preparation, frontend roadmap, backend roadmap, AI engineer roadmap, devops roadmap, coding career" />
@@ -929,8 +897,9 @@ ${content}
 </html>
 `);
 
+  const cleanHtml = (value) => value.replace(/[ \t]+$/gm, "");
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(OUT, html, "utf8");
+  fs.writeFileSync(OUT, cleanHtml(html), "utf8");
   console.log(`wrote ${OUT} (${(html.length / 1024).toFixed(1)} KB)`);
 
   let detailCount = 0;
@@ -946,7 +915,7 @@ ${content}
         script,
         siteFooter,
       });
-      fs.writeFileSync(path.join(dir, "index.html"), page, "utf8");
+      fs.writeFileSync(path.join(dir, "index.html"), cleanHtml(page), "utf8");
       detailCount++;
     }
   }

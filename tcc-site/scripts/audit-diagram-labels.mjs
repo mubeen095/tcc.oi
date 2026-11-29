@@ -8,16 +8,27 @@
  * rect. Also checks section headings/outcomes and the mobile list.
  */
 
+import fs from "node:fs";
+import path from "node:path";
+
 const CDP = process.env.CDP || 'http://localhost:9250';
 const BASE = process.env.BASE || 'http://localhost:3000';
 const WIDTHS = (process.env.WIDTHS || '1440,390').split(',').map(Number);
 
-const PAGES = [
+const ROOT = path.resolve(import.meta.dirname, '..');
+const CATALOG = path.join(ROOT, 'public/roadmaps/index.html');
+const BASE_PAGES = [
   { name: 'roadmap', url: '/roadmaps/frontend/', p: 'rmg' },
+  { name: 'ai-red-teaming', url: '/roadmaps/ai-red-teaming/', p: 'rmg' },
   { name: 'program', url: '/domains/cse/', p: 'tpr' },
   { name: 'course', url: '/domains/cse/fullstack/', p: 'tpr' },
   { name: 'overview', url: '/domains/', p: 'tpr' },
 ];
+const PAGES = process.env.ALL === '1'
+  ? [...new Set([...fs.readFileSync(CATALOG, 'utf8').matchAll(/href="\/roadmaps\/([a-z0-9][a-z0-9-]*)\/"/g)].map((m) => m[1]))]
+      .sort()
+      .map((slug) => ({ name: slug, url: `/roadmaps/${slug}/`, p: 'rmg' }))
+  : BASE_PAGES;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -58,52 +69,68 @@ const PROBE = (p) => {
   const issues = [];
   const round = (n) => Math.round(n * 10) / 10;
 
-  const nodes = [
-    ...document.querySelectorAll(`.${p}-topic, .${p}-subtopic, .${p}-button`),
-  ];
-  for (const g of nodes) {
-    const rect = g.querySelector('rect');
-    const text = g.querySelector('text');
-    if (!rect || !text || !text.textContent.trim()) continue;
-    // Hidden canvases (mobile uses the list view) report a zero bbox.
-    if (rect.getClientRects().length === 0) continue;
-    const rb = rect.getBBox();
-    const tb = text.getBBox();
-    if (rb.width === 0 || tb.width === 0) continue;
-    // Report real overflow as a failure; sub-8px margins as tight (warning).
-    const spare = rb.width - tb.width;
-    if (spare < 8) {
-      issues.push({
-        kind: 'node',
-        severity: spare < 0 ? 'overflow' : 'tight',
-        label: text.textContent.trim(),
-        text: round(tb.width),
-        box: round(rb.width),
-        spare: round(spare),
-      });
+  // Temporarily reveal the inactive canvas so the hidden tree reports real
+  // geometry, then restore it before the probe returns.
+  const revealed = [];
+  for (const canvas of document.querySelectorAll('.rmg-canvas')) {
+    if (getComputedStyle(canvas).display === 'none') {
+      canvas.style.setProperty('display', 'block', 'important');
+      revealed.push(canvas);
     }
   }
 
-  for (const sec of document.querySelectorAll(`.${p}-section`)) {
-    const rect = sec.querySelector('rect');
-    if (!rect || rect.getClientRects().length === 0) continue;
-    const rb = rect.getBBox();
-    if (rb.width === 0) continue;
-    for (const cls of [`${p}-section-label`, `${p}-section-outcome`]) {
-      const t = sec.querySelector('.' + cls);
-      if (!t || !t.textContent.trim()) continue;
-      const tb = t.getBBox();
-      if (tb.width === 0) continue;
-      const spare = rb.x + rb.width - 4 - (tb.x + tb.width);
+  // Roadmaps render two complete trees. Measure both even when one canvas is
+  // display:none at the current viewport; getBBox reports SVG geometry.
+  const trees = p === 'rmg'
+    ? [...document.querySelectorAll('.rmg-svg-desktop, .rmg-svg-mobile')]
+    : [...document.querySelectorAll('.tpr-svg')];
+
+  for (const tree of trees) {
+    const treeName = p === 'rmg'
+      ? (tree.classList.contains('rmg-svg-mobile') ? 'mobile tree' : 'desktop tree')
+      : 'program tree';
+    const nodes = tree.querySelectorAll(`.${p}-topic, .${p}-subtopic, .${p}-button`);
+    for (const g of nodes) {
+      const rect = g.querySelector('rect');
+      const text = g.querySelector('text');
+      if (!rect || !text || !text.textContent.trim()) continue;
+      const rb = rect.getBBox();
+      const tb = text.getBBox();
+      if (rb.width === 0 || tb.width === 0) continue;
+      const spare = rb.width - tb.width;
       if (spare < 8) {
         issues.push({
-          kind: cls.replace(`${p}-`, ''),
+          kind: `${treeName}: node`,
           severity: spare < 0 ? 'overflow' : 'tight',
-          label: t.textContent.trim(),
-          text: round(tb.x + tb.width - rb.x),
+          label: text.textContent.trim(),
+          text: round(tb.width),
           box: round(rb.width),
           spare: round(spare),
         });
+      }
+    }
+
+    for (const sec of tree.querySelectorAll(`.${p}-section`)) {
+      const rect = sec.querySelector('rect');
+      if (!rect) continue;
+      const rb = rect.getBBox();
+      if (rb.width === 0) continue;
+      for (const cls of [`${p}-section-label`, `${p}-section-outcome`]) {
+        const t = sec.querySelector('.' + cls);
+        if (!t || !t.textContent.trim()) continue;
+        const tb = t.getBBox();
+        if (tb.width === 0) continue;
+        const spare = rb.x + rb.width - 4 - (tb.x + tb.width);
+        if (spare < 8) {
+          issues.push({
+            kind: `${treeName}: ${cls.replace(`${p}-`, '')}`,
+            severity: spare < 0 ? 'overflow' : 'tight',
+            label: t.textContent.trim(),
+            text: round(tb.x + tb.width - rb.x),
+            box: round(rb.width),
+            spare: round(spare),
+          });
+        }
       }
     }
   }
@@ -121,6 +148,7 @@ const PROBE = (p) => {
     }
   }
 
+  for (const canvas of revealed) canvas.style.removeProperty('display');
   return issues;
 };
 

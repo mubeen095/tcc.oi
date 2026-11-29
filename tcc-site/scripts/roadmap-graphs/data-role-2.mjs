@@ -189,6 +189,7 @@ export default {
 
   "cyber-security": {
     title: "Cyber Security",
+    related: ["ai-red-teaming", "devsecops", "api-security-best-practices", "linux"],
     phases: [
       ["Foundations", [
         ["Security fundamentals", "CIA triad, Risk"],

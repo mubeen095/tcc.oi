@@ -251,6 +251,7 @@ export default {
 
   "ai-agents": {
     title: "AI Agents",
+    related: ["ai-red-teaming", "prompt-engineering", "ai-engineer", "claude-code"],
     phases: [
       ["Foundations", [
         ["Agent loop", "Observe, Act"],

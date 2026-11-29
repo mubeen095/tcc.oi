@@ -40,9 +40,18 @@ function t(id, label, subs, n) {
 export default {
   "ai-red-teaming": {
     title: "AI Red Teaming",
+    author: "TCC Learning Team",
+    contentStatus: "curated",
     reviewed: "2026-11-29",
+    description:
+      "Plan and run authorized tests against a model you control, measure failure modes and write a findings report with a retest.",
     mapDescription:
       "Test an AI system you control: set scope, model failure modes, probe input surfaces, measure results and write a retestable finding.",
+    attribution:
+      "Original TCC study notes on authorization, failure modes, measurement and disclosure. Node notes name the test, sandbox exercise and primary source.",
+    phaseLede:
+      "Each phase produces one reviewable artefact: a scope, baseline, data-flow trace, finding or retest note.",
+    related: ["cyber-security", "ai-engineer", "prompt-engineering", "ai-agents"],
     references: Object.values(refs),
     legacyIdMap: {
       "llm-behaviour": "token-and-context-mechanics",
