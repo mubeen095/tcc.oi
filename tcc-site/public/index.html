@@ -200,27 +200,7 @@
       /* ── Hero ── */
       .hero { position: relative; min-height: 78vh; min-height: 78dvh; display: flex; flex-direction: column; justify-content: flex-start; background: var(--tcc-canvas); overflow: hidden; }
       @media (max-width: 767px) { .hero { min-height: calc(70vh - 52px); min-height: calc(70dvh - 52px); } }
-      .hero-media {
-        --hero-feather-x: 10%;
-        --hero-feather-top: 16%;
-        --hero-feather-bottom: 20%;
-        position: relative;
-        aspect-ratio: 16 / 9;
-        width: min(100%, 960px);
-        max-width: 960px;
-        margin: clamp(28px, 5vw, 64px) auto 0;
-        overflow: hidden;
-        -webkit-mask-image:
-          linear-gradient(to bottom, transparent 0%, #000 var(--hero-feather-top), #000 calc(100% - var(--hero-feather-bottom)), transparent 100%),
-          linear-gradient(to right, transparent 0%, #000 var(--hero-feather-x), #000 calc(100% - var(--hero-feather-x)), transparent 100%),
-          radial-gradient(ellipse 82% 88% at 50% 46%, #000 45%, transparent 100%);
-        mask-image:
-          linear-gradient(to bottom, transparent 0%, #000 var(--hero-feather-top), #000 calc(100% - var(--hero-feather-bottom)), transparent 100%),
-          linear-gradient(to right, transparent 0%, #000 var(--hero-feather-x), #000 calc(100% - var(--hero-feather-x)), transparent 100%),
-          radial-gradient(ellipse 82% 88% at 50% 46%, #000 45%, transparent 100%);
-        -webkit-mask-composite: source-in;
-        mask-composite: intersect;
-      }
+      .hero-media { position: relative; aspect-ratio: 16 / 9; width: min(100%, 1000px); margin-inline: auto; overflow: hidden; }
       .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 0; }
       .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--tcc-canvas) 42%, transparent) 45%, color-mix(in srgb, var(--tcc-canvas) 88%, transparent) 80%, var(--tcc-canvas) 100%); }
       @media (prefers-reduced-motion: reduce) {
