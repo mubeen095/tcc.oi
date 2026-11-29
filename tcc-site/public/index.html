@@ -238,6 +238,34 @@
      overlay heroes on other pages; this zeroes the inset for the homepage only. */
       #hero-section.hero { padding: 0 0 40px; }
 
+      /* Laptop/tablet landscape: the video is the hero background, so let it
+         fill the full main-screen area instead of a capped 16:9 band. */
+      @media (min-width: 992px) {
+        #hero-section.hero {
+          min-height: 100vh;
+          min-height: 100dvh;
+          padding: 0;
+          justify-content: flex-end;
+        }
+        #hero-section.hero .hero-media {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          max-width: none;
+          aspect-ratio: auto;
+          margin: 0;
+        }
+        #hero-section.hero .hero-bg { object-fit: cover; object-position: center; }
+        #hero-section.hero .hero-fade { height: 55%; }
+        #hero-section.hero .hero-panel {
+          position: relative;
+          z-index: 3;
+          width: 100%;
+          margin: 0 auto clamp(48px, 8vh, 96px);
+        }
+      }
+
 /* Short viewports (small laptops, landscape phones): keep the copy clear of the subject */
       @media (max-height: 720px) {
         .hero-h1 { font-size: clamp(26px, 3.9vw, 46px); }
