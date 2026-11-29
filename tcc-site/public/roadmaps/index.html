@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <!-- tcc-theme:boot: dark-only, applied before first paint -->
     <script>
@@ -20,7 +20,7 @@
       })();
     </script>
     <title>All Developer Roadmaps | The Coding Company</title>
-    <meta name="description" content="Browse 100 step-by-step TCC roadmaps across roles, skills, and best practices. Each guide is an original five-phase study plan with practice and project…" />
+    <meta name="description" content="Browse 100 TCC roadmaps across roles, skills, and best practices. Each guide has an interactive map, node notes and browser-only progress." />
     <meta name="keywords" content="developer roadmaps, career roadmap, placement preparation, frontend roadmap, backend roadmap, AI engineer roadmap, devops roadmap, coding career" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/roadmaps/" />
@@ -28,7 +28,7 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:title" content="All Developer Roadmaps | The Coding Company" />
-    <meta property="og:description" content="Browse 100 step-by-step developer roadmaps across roles, skills, and best practices." />
+    <meta property="og:description" content="Browse 100 TCC roadmaps with interactive maps, node notes and browser-only progress." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thecodingcompany.io/roadmaps/" />
     <meta property="og:image" content="/tcc-og.png" />
@@ -49,7 +49,7 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "All developer roadmaps",
-  "description": "A catalog of 100 step-by-step TCC roadmaps across roles, skills, and best practices, each with a five-phase study plan.",
+  "description": "A catalog of 100 TCC roadmaps across roles, skills, and best practices, each with an interactive map and study notes.",
   "url": "https://thecodingcompany.io/roadmaps/",
   "mainEntity": {
     "@type": "ItemList",
@@ -663,7 +663,7 @@
       /* ── Base ── */
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
-      body { background: #000000; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow: hidden; }
+      body { background: var(--tcc-canvas); color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow: hidden; }
       img { display: block; max-width: 100%; }
       a { color: inherit; text-decoration: none; }
       button { font-family: inherit; cursor: pointer; }
@@ -676,7 +676,7 @@
       .mono { font-family: 'DM Mono', 'Roboto Mono', monospace; }
 
       /* ════════════════ TCC NAV LAYOUT ════════════════ */
-      .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: #000000; }
+      .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: var(--tcc-canvas); }
 
       /* Desktop sidebar (matches TCC aside) */
       .sidebar {
@@ -687,7 +687,7 @@
         flex-direction: column;
         flex-shrink: 0;
         border-right: 1px solid rgba(255,255,255,0.05);
-        background: #000000;
+        background: var(--tcc-canvas);
         overflow-y: auto; overflow-x: hidden;
       }
       @media (min-width: 768px) { .sidebar { display: flex; } }
@@ -730,28 +730,14 @@
       .mobile-login svg { width: 20px; height: 20px; stroke-width: 1.5; }
       .mobile-cta { font-size: 12px; font-weight: 600; background: #0064FF; color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; transition: background 0.2s; }
       .mobile-cta:hover { background: rgb(0,70,178); }
-      @media (max-width: 360px) { .mobile-header { padding: 8px 12px; gap: 8px; } .mobile-brand { font-size: 17px; } .mobile-cta { font-size: 11px; padding: 8px 12px; } }
-
-      /* Desktop top bar (matches growthx header: fixed right, 64px, scroll-reveal) */
-      .topbar {
-        display: none;
-        position: fixed; top: 0; right: 0; left: 200px; height: 64px; z-index: 120;
-        align-items: center; justify-content: flex-end;
-        padding: 10px 20px;
-        background: rgba(0,0,0,0.98); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-        border-bottom: 1px solid #1F1F1F;
-        opacity: 0; transform: translateY(-100%);
-        transition: all 0.25s ease-in-out;
+      @media (max-width: 430px) {
+        .mobile-header { padding: 0 12px; gap: 8px; }
+        .mobile-brand { font-size: 16px; }
+        .mobile-actions { gap: 8px; }
+        .mobile-login { width: 36px; height: 36px; }
+        .mobile-cta { font-size: 11px; padding: 8px 12px; }
       }
-      @media (min-width: 768px) { .topbar { display: flex; } }
-      .topbar.visible { opacity: 1; transform: translateY(0); }
-      .topbar-cta {
-        font-size: 14px; font-weight: 600; font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
-        background: #0064FF; color: #fff; border: 0; border-radius: 6px;
-        padding: 8px 18px; width: max-content; white-space: nowrap;
-        transition: background 0.2s; cursor: pointer;
-      }
-      .topbar-cta:hover { background: rgb(0,70,178); }
+      @media (max-width: 360px) { .mobile-header { padding: 8px 12px; gap: 8px; } .mobile-brand { font-size: 15px; } .mobile-cta { font-size: 10.5px; padding: 7px 10px; } }
 
       /* ── Collapsible sidebar (growthx: 200px open ⇄ 64px icon rail) ── */
       .sidebar { position: sticky; top: 0; transition: width 0.2s ease-in-out; }
@@ -775,10 +761,9 @@
       body.sidebar-collapsed .btn-login { width: 40px; height: 40px; padding: 0; border-radius: 999px; }
       body.sidebar-collapsed .btn-login .btn-login-label { display: none; }
       body.sidebar-collapsed .btn-login-icon { display: block; }
-      body.sidebar-collapsed .topbar { left: 64px; }
 
       /* Mobile bottom nav (matches TCC nav) */
-      .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; height: 76px; background: #000000; align-items: stretch; }
+      .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; height: 76px; background: var(--tcc-canvas); align-items: stretch; }
       @media (max-width: 767px) { .bottom-nav { display: flex; height: 52px; padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; } }
       @media (max-width: 767px) { .bottom-link svg { display: none; } }
       .bottom-nav-inner { display: flex; justify-content: space-around; align-items: stretch; width: 100%; height: 100%; }
@@ -826,15 +811,17 @@
       .reveal.in { opacity: 1; transform: none; }
 
       /* ── Hero ── */
-      .hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: flex-start; background: #000000; overflow: hidden; }
-      @media (max-width: 767px) { .hero { min-height: calc(100vh - 52px); min-height: calc(100dvh - 52px); } }
-      .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 81%; z-index: 0; }
-      .hero-glow { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 68% 26% at 49% 17%, rgba(18,87,165,0.79) 0%, rgba(18,87,165,0.42) 55%, rgba(18,87,165,0) 82%); }
-      .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.42) 45%, rgba(0,0,0,0.88) 80%, #000 100%); }
-      .hero-content { position: relative; z-index: 3; max-width: min(1090px, 94%); margin: 0 auto; padding: 128px 0 60px; width: 100%; }
-      @media (max-width: 767px) { .hero-content { padding-top: 92px; } }
-      .hero-panel { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); bottom: clamp(20px, 3vh, 32px); width: min(1020px, 92%); text-align: center; }
-      .hero-h1 { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; font-size: clamp(32px, 4.8vw, 56px); margin: 0 0 12px; text-shadow: 0 2px 26px rgba(0,0,0,0.6); }
+      .hero { position: relative; min-height: 78vh; min-height: 78dvh; display: flex; flex-direction: column; justify-content: flex-start; background: var(--tcc-canvas); overflow: hidden; }
+      @media (max-width: 767px) { .hero { min-height: calc(70vh - 52px); min-height: calc(70dvh - 52px); } }
+      .hero-media { position: relative; aspect-ratio: 16 / 9; width: min(100%, 1000px); margin-inline: auto; overflow: hidden; }
+      .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 0; }
+      .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--tcc-canvas) 42%, transparent) 45%, color-mix(in srgb, var(--tcc-canvas) 88%, transparent) 80%, var(--tcc-canvas) 100%); }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-bg { display: none; }
+        .hero-media { background-image: url('/bootcamp-hero-poster.webp'); background-size: cover; background-position: center center; }
+      }
+      .hero-panel { position: static; transform: none; margin: 28px auto 0; width: auto; max-width: 1020px; padding-inline: clamp(16px, 4vw, 32px); text-align: center; }
+      .hero-h1 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(32px, 4.4vw, 56px); margin: 0 0 12px; text-shadow: 0 2px 26px rgba(0,0,0,0.6); text-wrap: balance; overflow-wrap: break-word; }
       .hero-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.01em; color: rgba(255,255,255,0.82); text-shadow: 0 1px 14px rgba(0,0,0,0.7); font-size: clamp(13.5px, 1.35vw, 15.5px); line-height: 1.55; max-width: 66em; margin: 0 auto 14px; }
       .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
       .hero-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 28px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
@@ -846,35 +833,41 @@
       .hero-roadmap-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
       @media (max-width: 767px) { .hero-roadmap-link { margin-top: 12px; font-size: 12px; } }
       @media (max-width: 767px) {
-        .hero-panel { bottom: 16px; width: 92%; }
-        .hero-panel .hero-h1 { font-size: clamp(26px, 7.6vw, 38px); margin-bottom: 10px; }
-        .hero-panel .hero-sub { font-size: 13px; line-height: 1.55; max-width: 30em; margin-bottom: 12px; }
-        .hero-panel .hero-btn { padding: 12px 20px; font-size: 14px; }
-      }
-      @media (max-width: 400px) {
+        .hero-panel { margin: 20px auto 0; max-width: 1020px; }
+        .hero-panel .hero-h1 { font-size: clamp(22px, 6.4vw, 32px); margin-bottom: 8px; }
+        .hero-panel .hero-sub { font-size: 12.5px; line-height: 1.5; max-width: 100%; margin-bottom: 10px; }
+        .hero-panel .hero-btn { padding: 12px 18px; font-size: 13.5px; }
         .hero-panel .hero-actions { gap: 10px; }
-        .hero-panel .hero-btn { padding: 12px 15px; font-size: 13px; }
+      }
+      @media (max-width: 430px) {
+        .hero-panel .hero-actions { flex-direction: column; flex-wrap: nowrap; }
+        .hero-panel .hero-btn { width: 100%; padding: 12px 16px; font-size: 14px; }
       }
       @media (max-width: 340px) {
-        .hero-panel .hero-btn { padding: 11px 12px; font-size: 12px; }
+        .hero-panel .hero-btn { padding: 10px 8px; font-size: 11px; }
       }
-      /* Short viewports (small laptops, landscape phones): keep the copy clear of the subject */
+      /* ── Homepage opt-out: video is a full-bleed band, so the section must not
+     inset it. The generated mobile-polish layer pads .hero at <=480px for the
+     overlay heroes on other pages; this zeroes the inset for the homepage only. */
+      #hero-section.hero { padding: 0 0 40px; }
+
+/* Short viewports (small laptops, landscape phones): keep the copy clear of the subject */
       @media (max-height: 720px) {
-        .hero-panel .hero-h1 { font-size: clamp(26px, 3.9vw, 46px); }
-        .hero-panel .hero-sub { font-size: 13px; margin-bottom: 12px; }
+        .hero-h1 { font-size: clamp(26px, 3.9vw, 46px); }
+        .hero-sub { font-size: 13px; margin-bottom: 12px; }
         .hero-panel .hero-btn { padding: 11px 22px; font-size: 14px; }
-        .hero-fade { height: 50%; }
+        .hero-fade { height: 28%; }
       }
       .hero-after { position: relative; background: #000; border-top: 1px solid rgba(255,255,255,0.06); }
       .hero-after .hero-content { margin: 0 auto; max-width: min(1090px, 94%); }
 
       /* TCC Ecosystem — TCC-style interactive pillar grid */
-      .eco-sec { position: relative; background: #000000; padding: clamp(80px, 10vw, 130px) 0; overflow: hidden; }
+      .eco-sec { position: relative; background: var(--tcc-canvas); padding: clamp(80px, 10vw, 130px) 0; overflow: hidden; }
       .eco-sec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 240px; pointer-events: none; background: linear-gradient(180deg, rgba(113,113,122,0.10) 0%, rgba(113,113,122,0) 100%); }
       .eco-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
       .eco-head { margin-bottom: 56px; opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
       .eco-head.in { opacity: 1; transform: none; }
-      .eco-title { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em; color: #fff; line-height: 1.15; margin: 0 0 16px; text-align: left; }
+      .eco-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; color: #fff; line-height: 1.15; margin: 0 0 16px; text-align: left; }
       .eco-sub { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.5); font-weight: 300; max-width: 42rem; margin: 0; }
       @media (min-width: 768px) { .eco-sub { font-size: 16px; } }
       .eco-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.08); overflow: hidden; }
@@ -901,7 +894,7 @@
       @media (min-width: 768px) { .eco-icon svg { width: 22px; height: 22px; } }
       .eco-card:hover .eco-icon, .eco-card.active .eco-icon { transform: scale(1.12); }
       .eco-body { position: relative; z-index: 1; }
-      .eco-name { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 16px; letter-spacing: -0.02em; line-height: 1.375; color: rgba(255,255,255,0.88); margin: 0 0 6px; transition: color 0.25s; }
+      .eco-name { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; line-height: 1.375; color: rgba(255,255,255,0.88); margin: 0 0 6px; transition: color 0.25s; }
       @media (min-width: 768px) { .eco-name { font-size: 20px; } }
       .eco-desc { font-size: 12px; line-height: 1.625; font-weight: 300; letter-spacing: 0.02em; color: rgba(255,255,255,0.38); margin: 0; transition: color 0.25s; }
       @media (min-width: 768px) { .eco-desc { font-size: 13.5px; } }
@@ -939,6 +932,30 @@
       .trust-cell { display: flex; align-items: center; justify-content: center; height: 52px; background: transparent; }
       .trust-cell img { max-height: 26px; max-width: 80px; object-fit: contain; opacity: 0.9; filter: brightness(0) invert(1); }
       @media (max-width: 900px) { .trust-grid { display: none; } }
+      /* ── Official partner logos ── */
+      .partner-strip { overflow: hidden; }
+      .partner-strip .ps-item { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+      .partner-strip .ps-box { height: 56px; display: flex; align-items: center; justify-content: center; }
+      .partner-strip .ps-logo { display: block; max-width: 100%; height: 28px; width: auto; object-fit: contain; transition: transform .35s cubic-bezier(.16,1,.3,1), opacity .35s ease; }
+      .partner-strip .ps-item:hover .ps-logo { transform: scale(1.07); }
+      .partner-strip .ps-logo-for-light { display: none; }
+      html[data-theme="light"] .partner-strip .ps-logo-for-dark { display: none; }
+      html[data-theme="light"] .partner-strip .ps-logo-for-light { display: block; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-openai"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-emergent"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-webflow"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-wixstudio"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-lovable"] { filter: none !important; opacity: .95; }
+
+      /* Partner row: one slow, seamless loop at every width */
+      .ps-viewport { overflow: hidden; width: 100%; }
+      .ps-row { display: flex; width: max-content; align-items: center; animation: heroLogoMarquee 45s linear infinite; }
+      .ps-set { display: flex; align-items: center; gap: clamp(28px, 5vw, 72px); padding-inline: clamp(14px, 2.5vw, 36px); }
+      .ps-row .ps-item { flex: 0 0 auto; width: auto; }
+      @media (prefers-reduced-motion: reduce) { .ps-row { animation: none; } .ps-viewport { overflow-x: auto; } }
+      html[data-theme="light"] .trust-label { color: rgba(0,0,0,.6); }
+      html[data-theme="light"] .trust-grid { border-color: rgba(0,0,0,.14); }
+      html[data-theme="light"] .trust-cell img { filter: brightness(0); opacity: .8; }
       .logo-marquee-wrap { position: relative; display: none; overflow: hidden; margin-top: 24px; }
       @media (max-width: 900px) { .logo-marquee-wrap { display: block; } }
       .logo-marquee-wrap::before, .logo-marquee-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none; }
@@ -962,7 +979,7 @@
       .rec-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; background: rgba(255,255,255,0.025); text-decoration: none; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
       .rec-card:hover { transform: translateY(-3px); border-color: rgba(120,170,255,0.45); background: rgba(255,255,255,0.05); }
       .rec-logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-      .rec-logo img { width: 84%; height: 84%; object-fit: contain; object-position: center; display: block; }
+      .rec-logo img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
       .rec-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #fff; line-height: 1.25; }
       .rec-meta { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.58); line-height: 1.5; }
       @media (max-width: 1023px) { .rec-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -1010,7 +1027,7 @@
       .ladder-banner .btn-primary { font-size: 15px; padding: 16px 32px; }
 
       /* credits */
-      .credits-sec { background: #000000; overflow: hidden; }
+      .credits-sec { background: var(--tcc-canvas); overflow: hidden; }
       .credits-inner { position: relative; min-height: max(100vh, 1000px); display: flex; flex-direction: column; justify-content: flex-end; }
       .credits-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
       .credits-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 18%; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 75.6%); z-index: 1; }
@@ -1041,15 +1058,20 @@
       .price-digits { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 30px; line-height: 1; }
       .price-cell.black .price-digits { font-size: 23px; }
       .price-note { color: rgba(255,255,255,0.68); font-size: 12px; margin-top: 8px; }
-      .countdown { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
-      .cd-cell { border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 4px 5px; min-width: 38px; text-align: center; }
-      .cd-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 14px; line-height: 1.2; }
-      .cd-unit { font-family: 'DM Mono', monospace; font-size: 7px; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; }
       .price-benefits { display: flex; flex-direction: column; gap: 13px; }
-      .price-benefit { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+      .price-benefit { display: flex; align-items: flex-start; gap: 12px; white-space: normal; overflow-wrap: break-word; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
       .price-benefit svg { flex-shrink: 0; }
       .price-cta-wrap { margin-top: 36px; text-align: center; }
       .price-cta-wrap .btn-primary { font-size: 15px; min-width: 220px; padding: 16px 30px; }
+      @media (max-width: 600px) {
+        .pricing-card { padding: 18px; gap: 22px; border-radius: 20px; }
+        .price-panel { border-radius: 20px; }
+        .price-cell { padding: 18px; }
+        .price-digits { font-size: clamp(25px, 8vw, 30px); }
+        .price-benefits { gap: 11px; }
+        .price-benefit { font-size: 15px; }
+        .price-cta-wrap .btn-primary { width: 100%; min-width: 0; }
+      }
 
       /* not for everyone */
       .nfe-sec { background: #000; overflow: hidden; }
@@ -1073,7 +1095,7 @@
       .faq-a-inner { padding: 0 24px 24px; color: rgba(255,255,255,0.72); font-size: 14px; line-height: 1.65; max-width: 68em; }
 
       /* footer */
-      .footer { background: #000000; padding: 50px clamp(20px, 5vw, 60px) 30px; }
+      .footer { background: var(--tcc-canvas); padding: 50px clamp(20px, 5vw, 60px) 30px; }
       .footer-brand { text-align: center; margin-bottom: 50px; }
       .footer-brand img { height: 220px; margin: 0 auto 16px; }
       .footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px; padding-bottom: 50px; }
@@ -1085,9 +1107,9 @@
       .footer-bottom a:hover { color: #fff; }
 
       /* loader */
-      .loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1700; background: #000000; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
+      .loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1700; background: var(--tcc-canvas); display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.5s ease, visibility 0.5s ease; }
       .loader.hide { opacity: 0; visibility: hidden; }
-      .loader-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; color: rgba(153,153,153,0.65); letter-spacing: -0.08px; font-size: 16px; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
+      .loader-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; color: rgba(153,153,153,0.65); letter-spacing: -0.08px; font-size: clamp(13px, 4vw, 16px); text-align: center; max-width: 100%; overflow-wrap: break-word; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
       @keyframes shimmer { 0% { background-position: -152px 0; } 100% { background-position: 152px 0; } }
 
       @media (prefers-reduced-motion: reduce) {
@@ -1198,73 +1220,6 @@
       .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #3b82f6; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 
-      /* ── Home roadmap ── */
-      .rmp-sec { background: #000; padding: 58px clamp(20px, 6vw, 80px) 64px; border-top: 1px solid rgba(255,255,255,0.06); scroll-margin-top: 16px; }
-      .rmp-inner { max-width: 1180px; margin: 0 auto; }
-      .rmp-head { margin-bottom: 24px; }
-      .rmp-eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-bottom: 10px; }
-      .rmp-title { font-size: clamp(26px, 3.1vw, 44px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 10px; }
-      .rmp-title .serif-i { font-weight: 400; }
-      .rmp-sub { color: #a4a9b3; font-size: clamp(14px, 1.25vw, 17px); max-width: 42em; line-height: 1.5; }
-      .rmp-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: rgba(255,255,255,0.55); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
-      .rmp-all:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
-      .rmp-tracks { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 20px; }
-      .rmp-tab { border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.62); border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-      .rmp-tab:hover { color: #fff; border-color: rgba(255,255,255,0.34); background: rgba(255,255,255,0.06); }
-      .rmp-tab.is-active { color: #000; background: #fff; border-color: #fff; }
-      .rmp-track { display: none; position: relative; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-      .rmp-track.is-active { display: grid; }
-      .rmp-node { position: relative; display: flex; flex-direction: column; min-height: 186px; padding: 15px 15px 13px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
-      .rmp-node:hover { border-color: rgba(255,255,255,0.32); transform: translateY(-2px); }
-      .rmp-node.is-done { border-color: rgba(48,150,255,0.5); background: linear-gradient(180deg, rgba(48,150,255,0.11), rgba(48,150,255,0.03)); }
-      .rmp-node::after { content: ''; position: absolute; top: 32px; left: calc(100% + 1px); width: 12px; height: 1px; background: rgba(255,255,255,0.16); }
-      .rmp-node:last-child::after { display: none; }
-      .rmp-num { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-bottom: 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.7); transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-      .rmp-node.is-done .rmp-num { background: #3096ff; border-color: #3096ff; color: #fff; }
-      .rmp-body { display: flex; flex-direction: column; flex: 1; gap: 6px; }
-      .rmp-link { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
-      .rmp-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; z-index: 1; }
-      .rmp-link:focus-visible { outline: none; }
-      .rmp-link:focus-visible::after { outline: 2px solid #3096ff; outline-offset: 2px; }
-      .rmp-step-title { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.28; color: #fff; }
-      .rmp-step-desc { font-size: 12px; line-height: 1.45; color: #8b9099; }
-      .rmp-tag { align-self: flex-start; margin-top: auto; padding: 3px 8px; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
-      .rmp-toggle { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 10px; color: rgba(255,255,255,0.4); cursor: pointer; user-select: none; -webkit-user-select: none; }
-      .rmp-toggle:hover { color: rgba(255,255,255,0.72); }
-      .rmp-toggle input { width: 14px; height: 14px; margin: 0; accent-color: #3096ff; cursor: pointer; }
-      .rmp-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
-      .rmp-bar { flex: 1 1 160px; min-width: 110px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-      .rmp-bar-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0064FF, #3096ff); transition: width 0.35s ease; }
-      .rmp-count { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.55); white-space: nowrap; }
-      .rmp-reset { border: 0; background: none; padding: 0; font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: underline; text-underline-offset: 2px; }
-      .rmp-reset:hover { color: #fff; }
-      .rmp-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: #fff; color: #000; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; transition: background 0.2s ease; }
-      .rmp-cta:hover { background: #e6e6e6; }
-      @media (max-width: 1399px) {
-        .rmp-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .rmp-node { min-height: 172px; }
-        .rmp-node:nth-child(3n)::after { display: none; }
-      }
-      @media (max-width: 900px) {
-        .rmp-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .rmp-node::after { display: block; }
-        .rmp-node:nth-child(2n)::after { display: none; }
-        .rmp-node:last-child::after { display: none; }
-      }
-      @media (max-width: 640px) {
-        .rmp-sec { padding: 44px 20px 52px; scroll-margin-top: 64px; }
-        .rmp-track { grid-template-columns: 1fr; gap: 10px; padding-left: 24px; }
-        .rmp-track::before { content: ''; position: absolute; left: 14px; top: 16px; bottom: 16px; width: 1px; background: rgba(255,255,255,0.14); }
-        .rmp-node { min-height: 0; padding: 14px 14px 12px 16px; }
-        .rmp-node::after { display: none !important; }
-        .rmp-num { position: absolute; left: -24px; top: 14px; width: 28px; height: 28px; margin: 0; font-size: 10px; background: #000000; }
-        .rmp-node.is-done .rmp-num { background: #3096ff; }
-        .rmp-foot { gap: 12px; }
-        .rmp-cta { width: 100%; justify-content: center; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .rmp-node, .rmp-tab, .rmp-bar-fill, .rmp-cta { transition: none; }
-      }
 
       /* ── Roadmap catalog ── */
       .rm-hero { padding: 64px clamp(20px, 6vw, 80px) 34px; background: radial-gradient(ellipse at 20% 0%, rgba(48,150,255,0.14), transparent 55%), #000; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -1347,31 +1302,9 @@
   <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
-      <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
-    <link rel="alternate" type="text/plain" title="TCC full reference for AI assistants (llms-full.txt)" href="/llms-full.txt" />
-    <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
-    <link rel="alternate" type="application/jsonl" title="TCC Q&A bank (faq.jsonl)" href="/faq.jsonl" />
-    <link rel="alternate" type="text/plain" title="TCC AI crawler policy (ai.txt)" href="/ai.txt" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thecodingcompany.io/"},{"@type":"ListItem","position":2,"name":"Roadmaps","item":"https://thecodingcompany.io/roadmaps/"}]}</script>
-    <!-- tcc-ga4: G-PW4XP93899 · cookieless -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-            gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-        });
-      gtag('js', new Date());
-      gtag('config', 'G-PW4XP93899');
-    </script>
-  <noscript><style id="reveal-noscript">.reveal{opacity:1!important;transform:none!important}</style></noscript>
-</head>
+  </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="loader" id="loader"><p class="loader-text">Patience—you're about to be impressed.</p></div>
 
     <div class="app-shell baseline-root" id="app">
       <!-- Desktop sidebar nav (TCC aside) -->
@@ -1395,18 +1328,13 @@
         </div>
       </aside>
 
-      <!-- Desktop top bar (growthx header) -->
-      <header class="topbar" id="topbar">
-        <button class="topbar-cta" type="button" onclick="window.location.href='/become-a-member'">Become a member</button>
-      </header>
-
       <!-- Scrollable main -->
       <main class="main-scroll" id="main-content" tabindex="-1">
         <!-- Mobile top header -->
         <header class="mobile-header">
           <a href="/" class="brand-serif mobile-brand">thecodingcompany</a>
           <div class="mobile-actions">
-            <a href="/login" class="mobile-login" aria-label="Login"></a>
+            <a href="/login" class="mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
             <button class="mobile-cta" type="button" onclick="window.location.href='/become-a-member'">Become a member</button>
           </div>
         </header>
@@ -1418,12 +1346,12 @@
             <div class="rm-hero-inner">
               <p class="rm-eyebrow">All roadmaps</p>
               <h1 class="rm-hero-title" id="rm-hero-title">Every path. <span class="serif-i">One place.</span></h1>
-              <p class="rm-hero-sub">100 step-by-step roadmaps across roles, skills, and best practices. Every guide is a TCC-built five-phase study plan with practice, projects, and a clear next step.</p>
+              <p class="rm-hero-sub">100 TCC roadmaps across roles, skills, and best practices. Open a card to study an interactive map, read node notes, and track progress in your browser.</p>
               <div class="rm-hero-actions">
                 <a class="rm-hero-btn" href="/#home-roadmap">Take the guided path <span aria-hidden="true">&rarr;</span></a>
                 <a class="rm-hero-link" href="/prep+/">Start practising <span aria-hidden="true">&rarr;</span></a>
               </div>
-              <p class="rm-attrib">Built and maintained by The Coding Company for our students and anyone switching into tech. Pick a path, work the phases, and use TCC practice to keep momentum.</p>
+              <p class="rm-attrib">TCC authors these study plans. Node notes name the concept, exercise and outcome for each step; progress stays in your browser.</p>
             </div>
           </section>
 
@@ -1458,23 +1386,23 @@
               <span class="rm-group-count">2</span>
             </div>
             <div class="rm-grid">
-            <a class="rm-card" href="/roadmaps/codex/" data-section="new" data-search="codex a current path through codex, covering the core ideas and the tooling shaping it right now. new new roadmaps">
+            <a class="rm-card" href="/roadmaps/codex/" data-section="new" data-search="codex open the codex map to study its phases, complete a local exercise and track progress in your browser. new new roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Codex</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A current path through Codex, covering the core ideas and the tooling shaping it right now.</span>
+              <span class="rm-card-desc">Open the Codex map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">New</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/cloud-computing/" data-section="new" data-search="cloud computing a current path through cloud computing, covering the core ideas and the tooling shaping it right now. new new roadmaps">
+            <a class="rm-card" href="/roadmaps/cloud-computing/" data-section="new" data-search="cloud computing open the cloud computing map to study its phases, complete a local exercise and track progress in your browser. new new roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Cloud Computing</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A current path through Cloud Computing, covering the core ideas and the tooling shaping it right now.</span>
+              <span class="rm-card-desc">Open the Cloud Computing map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">New</span>
                 <span class="rm-card-domain">TCC guide</span>
@@ -1489,23 +1417,23 @@
               <span class="rm-group-count">2</span>
             </div>
             <div class="rm-grid">
-            <a class="rm-card" href="/roadmaps/claude-code/" data-section="revamped" data-search="claude code a refreshed path through claude code, covering the core ideas and the tooling shaping it right now. revamped revamped roadmaps">
+            <a class="rm-card" href="/roadmaps/claude-code/" data-section="revamped" data-search="claude code open the claude code map to study its phases, complete a local exercise and track progress in your browser. revamped revamped roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Claude Code</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A refreshed path through Claude Code, covering the core ideas and the tooling shaping it right now.</span>
+              <span class="rm-card-desc">Open the Claude Code map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Revamped</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/forward-deployed-engineer/" data-section="revamped" data-search="forward deployed engineer a refreshed path through forward deployed engineer, covering the core ideas and the tooling shaping it right now. revamped revamped roadmaps">
+            <a class="rm-card" href="/roadmaps/forward-deployed-engineer/" data-section="revamped" data-search="forward deployed engineer open the forward deployed engineer map to study its phases, complete a local exercise and track progress in your browser. revamped revamped roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Forward Deployed Engineer</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A refreshed path through Forward Deployed Engineer, covering the core ideas and the tooling shaping it right now.</span>
+              <span class="rm-card-desc">Open the Forward Deployed Engineer map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Revamped</span>
                 <span class="rm-card-domain">TCC guide</span>
@@ -1520,342 +1448,342 @@
               <span class="rm-group-count">31</span>
             </div>
             <div class="rm-grid">
-            <a class="rm-card" href="/roadmaps/frontend/" data-section="role" data-search="frontend a practical route through the concepts, tools, and projects that frontend roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/frontend/" data-section="role" data-search="frontend open the frontend map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Frontend</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Frontend roles use day to day.</span>
+              <span class="rm-card-desc">Open the Frontend map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/backend/" data-section="role" data-search="backend a practical route through the concepts, tools, and projects that backend roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/backend/" data-section="role" data-search="backend open the backend map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Backend</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Backend roles use day to day.</span>
+              <span class="rm-card-desc">Open the Backend map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/full-stack/" data-section="role" data-search="full stack a practical route through the concepts, tools, and projects that full stack roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/full-stack/" data-section="role" data-search="full stack open the full stack map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Full Stack</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Full Stack roles use day to day.</span>
+              <span class="rm-card-desc">Open the Full Stack map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/android/" data-section="role" data-search="android a practical route through the concepts, tools, and projects that android roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/android/" data-section="role" data-search="android open the android map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Android</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Android roles use day to day.</span>
+              <span class="rm-card-desc">Open the Android map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/devops/" data-section="role" data-search="devops a practical route through the concepts, tools, and projects that devops roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/devops/" data-section="role" data-search="devops open the devops map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">DevOps</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that DevOps roles use day to day.</span>
+              <span class="rm-card-desc">Open the DevOps map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/devsecops/" data-section="role" data-search="devsecops a practical route through the concepts, tools, and projects that devsecops roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/devsecops/" data-section="role" data-search="devsecops open the devsecops map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">DevSecOps</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that DevSecOps roles use day to day.</span>
+              <span class="rm-card-desc">Open the DevSecOps map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/data-analyst/" data-section="role" data-search="data analyst a practical route through the concepts, tools, and projects that data analyst roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/data-analyst/" data-section="role" data-search="data analyst open the data analyst map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Data Analyst</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Data Analyst roles use day to day.</span>
+              <span class="rm-card-desc">Open the Data Analyst map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/seo/" data-section="role" data-search="seo a practical route through the concepts, tools, and projects that seo roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/seo/" data-section="role" data-search="seo open the seo map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">SEO</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that SEO roles use day to day.</span>
+              <span class="rm-card-desc">Open the SEO map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/inference-engineering/" data-section="role" data-search="inference engineering a practical route through the concepts, tools, and projects that inference engineering roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/inference-engineering/" data-section="role" data-search="inference engineering open the inference engineering map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Inference Engineering</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Inference Engineering roles use day to day.</span>
+              <span class="rm-card-desc">Open the Inference Engineering map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ai-engineer/" data-section="role" data-search="ai engineer a practical route through the concepts, tools, and projects that ai engineer roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/ai-engineer/" data-section="role" data-search="ai engineer open the ai engineer map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">AI Engineer</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that AI Engineer roles use day to day.</span>
+              <span class="rm-card-desc">Open the AI Engineer map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ai-data-scientist/" data-section="role" data-search="ai and data scientist a practical route through the concepts, tools, and projects that ai and data scientist roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/ai-data-scientist/" data-section="role" data-search="ai and data scientist open the ai and data scientist map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">AI and Data Scientist</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that AI and Data Scientist roles use day to day.</span>
+              <span class="rm-card-desc">Open the AI and Data Scientist map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/data-engineer/" data-section="role" data-search="data engineer a practical route through the concepts, tools, and projects that data engineer roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/data-engineer/" data-section="role" data-search="data engineer open the data engineer map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Data Engineer</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Data Engineer roles use day to day.</span>
+              <span class="rm-card-desc">Open the Data Engineer map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/machine-learning/" data-section="role" data-search="machine learning a practical route through the concepts, tools, and projects that machine learning roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/machine-learning/" data-section="role" data-search="machine learning open the machine learning map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Machine Learning</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Machine Learning roles use day to day.</span>
+              <span class="rm-card-desc">Open the Machine Learning map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/postgresql-dba/" data-section="role" data-search="postgresql a practical route through the concepts, tools, and projects that postgresql roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/postgresql-dba/" data-section="role" data-search="postgresql open the postgresql map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">PostgreSQL</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that PostgreSQL roles use day to day.</span>
+              <span class="rm-card-desc">Open the PostgreSQL map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ios/" data-section="role" data-search="ios a practical route through the concepts, tools, and projects that ios roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/ios/" data-section="role" data-search="ios open the ios map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">iOS</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that iOS roles use day to day.</span>
+              <span class="rm-card-desc">Open the iOS map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/blockchain/" data-section="role" data-search="blockchain a practical route through the concepts, tools, and projects that blockchain roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/blockchain/" data-section="role" data-search="blockchain open the blockchain map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Blockchain</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Blockchain roles use day to day.</span>
+              <span class="rm-card-desc">Open the Blockchain map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/qa/" data-section="role" data-search="qa a practical route through the concepts, tools, and projects that qa roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/qa/" data-section="role" data-search="qa open the qa map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">QA</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that QA roles use day to day.</span>
+              <span class="rm-card-desc">Open the QA map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/software-architect/" data-section="role" data-search="software architect a practical route through the concepts, tools, and projects that software architect roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/software-architect/" data-section="role" data-search="software architect open the software architect map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Software Architect</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Software Architect roles use day to day.</span>
+              <span class="rm-card-desc">Open the Software Architect map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/api-design/" data-section="role" data-search="api design a practical route through the concepts, tools, and projects that api design roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/api-design/" data-section="role" data-search="api design open the api design map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">API Design</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that API Design roles use day to day.</span>
+              <span class="rm-card-desc">Open the API Design map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/cyber-security/" data-section="role" data-search="cyber security a practical route through the concepts, tools, and projects that cyber security roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/cyber-security/" data-section="role" data-search="cyber security open the cyber security map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Cyber Security</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Cyber Security roles use day to day.</span>
+              <span class="rm-card-desc">Open the Cyber Security map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ux-design/" data-section="role" data-search="ux design a practical route through the concepts, tools, and projects that ux design roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/ux-design/" data-section="role" data-search="ux design open the ux design map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">UX Design</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that UX Design roles use day to day.</span>
+              <span class="rm-card-desc">Open the UX Design map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/technical-writer/" data-section="role" data-search="technical writer a practical route through the concepts, tools, and projects that technical writer roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/technical-writer/" data-section="role" data-search="technical writer open the technical writer map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Technical Writer</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Technical Writer roles use day to day.</span>
+              <span class="rm-card-desc">Open the Technical Writer map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/game-developer/" data-section="role" data-search="game developer a practical route through the concepts, tools, and projects that game developer roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/game-developer/" data-section="role" data-search="game developer open the game developer map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Game Developer</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Game Developer roles use day to day.</span>
+              <span class="rm-card-desc">Open the Game Developer map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/server-side-game-developer/" data-section="role" data-search="server side game developer a practical route through the concepts, tools, and projects that server side game developer roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/server-side-game-developer/" data-section="role" data-search="server side game developer open the server side game developer map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Server Side Game Developer</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Server Side Game Developer roles use day to day.</span>
+              <span class="rm-card-desc">Open the Server Side Game Developer map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/mlops/" data-section="role" data-search="mlops a practical route through the concepts, tools, and projects that mlops roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/mlops/" data-section="role" data-search="mlops open the mlops map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">MLOps</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that MLOps roles use day to day.</span>
+              <span class="rm-card-desc">Open the MLOps map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/product-manager/" data-section="role" data-search="product manager a practical route through the concepts, tools, and projects that product manager roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/product-manager/" data-section="role" data-search="product manager open the product manager map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Product Manager</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Product Manager roles use day to day.</span>
+              <span class="rm-card-desc">Open the Product Manager map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/engineering-manager/" data-section="role" data-search="engineering manager a practical route through the concepts, tools, and projects that engineering manager roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/engineering-manager/" data-section="role" data-search="engineering manager open the engineering manager map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Engineering Manager</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Engineering Manager roles use day to day.</span>
+              <span class="rm-card-desc">Open the Engineering Manager map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/devrel/" data-section="role" data-search="developer relations a practical route through the concepts, tools, and projects that developer relations roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/devrel/" data-section="role" data-search="developer relations open the developer relations map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Developer Relations</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Developer Relations roles use day to day.</span>
+              <span class="rm-card-desc">Open the Developer Relations map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/bi-analyst/" data-section="role" data-search="bi analyst a practical route through the concepts, tools, and projects that bi analyst roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/bi-analyst/" data-section="role" data-search="bi analyst open the bi analyst map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">BI Analyst</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that BI Analyst roles use day to day.</span>
+              <span class="rm-card-desc">Open the BI Analyst map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ai-red-teaming/" data-section="role" data-search="ai red teaming a practical route through the concepts, tools, and projects that ai red teaming roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/ai-red-teaming/" data-section="role" data-search="ai red teaming plan and run authorized tests against a model you control, measure failure modes and write a findings report with a retest. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">AI Red Teaming</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that AI Red Teaming roles use day to day.</span>
+              <span class="rm-card-desc">Plan and run authorized tests against a model you control, measure failure modes and write a findings report with a retest.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/network-engineer/" data-section="role" data-search="network engineer a practical route through the concepts, tools, and projects that network engineer roles use day to day. role based role based roadmaps">
+            <a class="rm-card" href="/roadmaps/network-engineer/" data-section="role" data-search="network engineer open the network engineer map to study its phases, complete a local exercise and track progress in your browser. role based role based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Network Engineer</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A practical route through the concepts, tools, and projects that Network Engineer roles use day to day.</span>
+              <span class="rm-card-desc">Open the Network Engineer map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Role based</span>
                 <span class="rm-card-domain">TCC guide</span>
@@ -1870,617 +1798,617 @@
               <span class="rm-group-count">56</span>
             </div>
             <div class="rm-grid">
-            <a class="rm-card" href="/roadmaps/vibe-coding/" data-section="skill" data-search="vibe coding build working knowledge of vibe coding, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/vibe-coding/" data-section="skill" data-search="vibe coding open the vibe coding map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Vibe Coding</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Vibe Coding, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Vibe Coding map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/python/" data-section="skill" data-search="python build working knowledge of python, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/python/" data-section="skill" data-search="python open the python map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Python</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Python, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Python map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/python-data-analysis/" data-section="skill" data-search="python for data analysis build working knowledge of python for data analysis, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/python-data-analysis/" data-section="skill" data-search="python for data analysis open the python for data analysis map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Python for Data Analysis</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Python for Data Analysis, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Python for Data Analysis map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/r-programming/" data-section="skill" data-search="r programming build working knowledge of r programming, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/r-programming/" data-section="skill" data-search="r programming open the r programming map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">R Programming</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of R Programming, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the R Programming map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/computer-science/" data-section="skill" data-search="computer science build working knowledge of computer science, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/computer-science/" data-section="skill" data-search="computer science open the computer science map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Computer Science</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Computer Science, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Computer Science map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/sql/" data-section="skill" data-search="sql build working knowledge of sql, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/sql/" data-section="skill" data-search="sql open the sql map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">SQL</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of SQL, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the SQL map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/openclaw/" data-section="skill" data-search="openclaw build working knowledge of openclaw, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/openclaw/" data-section="skill" data-search="openclaw open the openclaw map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">OpenClaw</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of OpenClaw, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the OpenClaw map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/react/" data-section="skill" data-search="react build working knowledge of react, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/react/" data-section="skill" data-search="react open the react map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">React</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of React, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the React map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/vue/" data-section="skill" data-search="vue build working knowledge of vue, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/vue/" data-section="skill" data-search="vue open the vue map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Vue</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Vue, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Vue map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/angular/" data-section="skill" data-search="angular build working knowledge of angular, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/angular/" data-section="skill" data-search="angular open the angular map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Angular</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Angular, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Angular map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/javascript/" data-section="skill" data-search="javascript build working knowledge of javascript, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/javascript/" data-section="skill" data-search="javascript open the javascript map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">JavaScript</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of JavaScript, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the JavaScript map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/typescript/" data-section="skill" data-search="typescript build working knowledge of typescript, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/typescript/" data-section="skill" data-search="typescript open the typescript map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">TypeScript</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of TypeScript, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the TypeScript map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/nodejs/" data-section="skill" data-search="node.js build working knowledge of node.js, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/nodejs/" data-section="skill" data-search="node.js open the node.js map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Node.js</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Node.js, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Node.js map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/system-design/" data-section="skill" data-search="system design build working knowledge of system design, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/system-design/" data-section="skill" data-search="system design open the system design map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">System Design</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of System Design, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the System Design map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/leetcode/" data-section="skill" data-search="leetcode build working knowledge of leetcode, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/leetcode/" data-section="skill" data-search="leetcode open the leetcode map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">LeetCode</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of LeetCode, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the LeetCode map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/java/" data-section="skill" data-search="java build working knowledge of java, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/java/" data-section="skill" data-search="java open the java map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Java</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Java, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Java map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/aspnet-core/" data-section="skill" data-search="asp.net core build working knowledge of asp.net core, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/aspnet-core/" data-section="skill" data-search="asp.net core open the asp.net core map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">ASP.NET Core</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of ASP.NET Core, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the ASP.NET Core map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/power-bi/" data-section="skill" data-search="power bi build working knowledge of power bi, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/power-bi/" data-section="skill" data-search="power bi open the power bi map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Power BI</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Power BI, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Power BI map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/spring-boot/" data-section="skill" data-search="spring boot build working knowledge of spring boot, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/spring-boot/" data-section="skill" data-search="spring boot open the spring boot map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Spring Boot</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Spring Boot, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Spring Boot map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/flutter/" data-section="skill" data-search="flutter build working knowledge of flutter, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/flutter/" data-section="skill" data-search="flutter open the flutter map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Flutter</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Flutter, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Flutter map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/c/" data-section="skill" data-search="c programming build working knowledge of c programming, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/c/" data-section="skill" data-search="c programming open the c programming map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">C Programming</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of C Programming, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the C Programming map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/cpp/" data-section="skill" data-search="c++ build working knowledge of c++, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/cpp/" data-section="skill" data-search="c++ open the c++ map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">C++</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of C++, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the C++ map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/rust/" data-section="skill" data-search="rust build working knowledge of rust, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/rust/" data-section="skill" data-search="rust open the rust map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Rust</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Rust, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Rust map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/golang/" data-section="skill" data-search="go build working knowledge of go, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/golang/" data-section="skill" data-search="go open the go map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Go</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Go, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Go map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ai-product-builder/" data-section="skill" data-search="ai product builders build working knowledge of ai product builders, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/ai-product-builder/" data-section="skill" data-search="ai product builders open the ai product builders map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">AI Product Builders</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of AI Product Builders, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the AI Product Builders map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/software-design-architecture/" data-section="skill" data-search="design architecture build working knowledge of design architecture, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/software-design-architecture/" data-section="skill" data-search="design architecture open the design architecture map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Design Architecture</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Design Architecture, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Design Architecture map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/react-native/" data-section="skill" data-search="react native build working knowledge of react native, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/react-native/" data-section="skill" data-search="react native open the react native map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">React Native</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of React Native, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the React Native map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/design-system/" data-section="skill" data-search="design system build working knowledge of design system, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/design-system/" data-section="skill" data-search="design system open the design system map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Design System</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Design System, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Design System map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/prompt-engineering/" data-section="skill" data-search="prompt engineering build working knowledge of prompt engineering, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/prompt-engineering/" data-section="skill" data-search="prompt engineering open the prompt engineering map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Prompt Engineering</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Prompt Engineering, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Prompt Engineering map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/mongodb/" data-section="skill" data-search="mongodb build working knowledge of mongodb, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/mongodb/" data-section="skill" data-search="mongodb open the mongodb map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">MongoDB</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of MongoDB, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the MongoDB map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/linux/" data-section="skill" data-search="linux build working knowledge of linux, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/linux/" data-section="skill" data-search="linux open the linux map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Linux</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Linux, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Linux map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/kubernetes/" data-section="skill" data-search="kubernetes build working knowledge of kubernetes, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/kubernetes/" data-section="skill" data-search="kubernetes open the kubernetes map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Kubernetes</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Kubernetes, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Kubernetes map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/docker/" data-section="skill" data-search="docker build working knowledge of docker, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/docker/" data-section="skill" data-search="docker open the docker map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Docker</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Docker, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Docker map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/aws/" data-section="skill" data-search="aws build working knowledge of aws, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/aws/" data-section="skill" data-search="aws open the aws map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">AWS</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of AWS, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the AWS map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/terraform/" data-section="skill" data-search="terraform build working knowledge of terraform, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/terraform/" data-section="skill" data-search="terraform open the terraform map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Terraform</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Terraform, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Terraform map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/datastructures-and-algorithms/" data-section="skill" data-search="data structures &amp; algorithms build working knowledge of data structures &amp; algorithms, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/datastructures-and-algorithms/" data-section="skill" data-search="data structures &amp; algorithms open the data structures &amp; algorithms map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Data Structures &amp; Algorithms</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Data Structures &amp; Algorithms, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Data Structures &amp; Algorithms map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/redis/" data-section="skill" data-search="redis build working knowledge of redis, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/redis/" data-section="skill" data-search="redis open the redis map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Redis</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Redis, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Redis map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/git-github/" data-section="skill" data-search="git and github build working knowledge of git and github, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/git-github/" data-section="skill" data-search="git and github open the git and github map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Git and GitHub</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Git and GitHub, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Git and GitHub map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/php/" data-section="skill" data-search="php build working knowledge of php, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/php/" data-section="skill" data-search="php open the php map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">PHP</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of PHP, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the PHP map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/cloudflare/" data-section="skill" data-search="cloudflare build working knowledge of cloudflare, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/cloudflare/" data-section="skill" data-search="cloudflare open the cloudflare map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Cloudflare</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Cloudflare, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Cloudflare map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ai-agents/" data-section="skill" data-search="ai agents build working knowledge of ai agents, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/ai-agents/" data-section="skill" data-search="ai agents open the ai agents map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">AI Agents</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of AI Agents, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the AI Agents map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/nextjs/" data-section="skill" data-search="next.js build working knowledge of next.js, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/nextjs/" data-section="skill" data-search="next.js open the next.js map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Next.js</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Next.js, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Next.js map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/kotlin/" data-section="skill" data-search="kotlin build working knowledge of kotlin, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/kotlin/" data-section="skill" data-search="kotlin open the kotlin map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Kotlin</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Kotlin, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Kotlin map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/html/" data-section="skill" data-search="html build working knowledge of html, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/html/" data-section="skill" data-search="html open the html map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">HTML</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of HTML, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the HTML map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/css/" data-section="skill" data-search="css build working knowledge of css, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/css/" data-section="skill" data-search="css open the css map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">CSS</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of CSS, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the CSS map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/swift-ui/" data-section="skill" data-search="swift &amp; swift ui build working knowledge of swift &amp; swift ui, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/swift-ui/" data-section="skill" data-search="swift &amp; swift ui open the swift &amp; swift ui map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Swift &amp; Swift UI</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Swift &amp; Swift UI, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Swift &amp; Swift UI map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/shell-bash/" data-section="skill" data-search="shell / bash build working knowledge of shell / bash, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/shell-bash/" data-section="skill" data-search="shell / bash open the shell / bash map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Shell / Bash</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Shell / Bash, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Shell / Bash map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/laravel/" data-section="skill" data-search="laravel build working knowledge of laravel, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/laravel/" data-section="skill" data-search="laravel open the laravel map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Laravel</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Laravel, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Laravel map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/elasticsearch/" data-section="skill" data-search="elasticsearch build working knowledge of elasticsearch, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/elasticsearch/" data-section="skill" data-search="elasticsearch open the elasticsearch map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Elasticsearch</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Elasticsearch, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Elasticsearch map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/wordpress/" data-section="skill" data-search="wordpress build working knowledge of wordpress, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/wordpress/" data-section="skill" data-search="wordpress open the wordpress map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">WordPress</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of WordPress, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the WordPress map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/django/" data-section="skill" data-search="django build working knowledge of django, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/django/" data-section="skill" data-search="django open the django map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Django</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Django, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Django map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ruby/" data-section="skill" data-search="ruby build working knowledge of ruby, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/ruby/" data-section="skill" data-search="ruby open the ruby map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Ruby</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Ruby, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Ruby map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/ruby-on-rails/" data-section="skill" data-search="ruby on rails build working knowledge of ruby on rails, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/ruby-on-rails/" data-section="skill" data-search="ruby on rails open the ruby on rails map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Ruby on Rails</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Ruby on Rails, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Ruby on Rails map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/scala/" data-section="skill" data-search="scala build working knowledge of scala, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/scala/" data-section="skill" data-search="scala open the scala map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Scala</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Scala, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Scala map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/graphql/" data-section="skill" data-search="graphql build working knowledge of graphql, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/graphql/" data-section="skill" data-search="graphql open the graphql map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">GraphQL</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of GraphQL, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the GraphQL map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/product-design/" data-section="skill" data-search="product design build working knowledge of product design, from the fundamentals to the patterns teams use in production. skill based skill based roadmaps">
+            <a class="rm-card" href="/roadmaps/product-design/" data-section="skill" data-search="product design open the product design map to study its phases, complete a local exercise and track progress in your browser. skill based skill based roadmaps">
               <span class="rm-card-head">
                 <span class="rm-card-title">Product Design</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Build working knowledge of Product Design, from the fundamentals to the patterns teams use in production.</span>
+              <span class="rm-card-desc">Open the Product Design map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Skill based</span>
                 <span class="rm-card-domain">TCC guide</span>
@@ -2495,45 +2423,45 @@
               <span class="rm-group-count">4</span>
             </div>
             <div class="rm-grid">
-            <a class="rm-card" href="/roadmaps/frontend-beginner/" data-section="beginner" data-search="frontend beginner a gentle starting path for frontend beginner, sequenced for complete beginners. absolute beginners absolute beginners">
+            <a class="rm-card" href="/roadmaps/frontend-beginner/" data-section="beginner" data-search="frontend beginner open the frontend beginner map to study its phases, complete a local exercise and track progress in your browser. absolute beginners absolute beginners">
               <span class="rm-card-head">
                 <span class="rm-card-title">Frontend Beginner</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A gentle starting path for Frontend Beginner, sequenced for complete beginners.</span>
+              <span class="rm-card-desc">Open the Frontend Beginner map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Absolute beginners</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/backend-beginner/" data-section="beginner" data-search="backend beginner a gentle starting path for backend beginner, sequenced for complete beginners. absolute beginners absolute beginners">
+            <a class="rm-card" href="/roadmaps/backend-beginner/" data-section="beginner" data-search="backend beginner open the backend beginner map to study its phases, complete a local exercise and track progress in your browser. absolute beginners absolute beginners">
               <span class="rm-card-head">
                 <span class="rm-card-title">Backend Beginner</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A gentle starting path for Backend Beginner, sequenced for complete beginners.</span>
+              <span class="rm-card-desc">Open the Backend Beginner map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Absolute beginners</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/devops-beginner/" data-section="beginner" data-search="devops beginner a gentle starting path for devops beginner, sequenced for complete beginners. absolute beginners absolute beginners">
+            <a class="rm-card" href="/roadmaps/devops-beginner/" data-section="beginner" data-search="devops beginner open the devops beginner map to study its phases, complete a local exercise and track progress in your browser. absolute beginners absolute beginners">
               <span class="rm-card-head">
                 <span class="rm-card-title">DevOps Beginner</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A gentle starting path for DevOps Beginner, sequenced for complete beginners.</span>
+              <span class="rm-card-desc">Open the DevOps Beginner map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Absolute beginners</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/git-github-beginner/" data-section="beginner" data-search="git and github beginner a gentle starting path for git and github beginner, sequenced for complete beginners. absolute beginners absolute beginners">
+            <a class="rm-card" href="/roadmaps/git-github-beginner/" data-section="beginner" data-search="git and github beginner open the git and github beginner map to study its phases, complete a local exercise and track progress in your browser. absolute beginners absolute beginners">
               <span class="rm-card-head">
                 <span class="rm-card-title">Git and GitHub Beginner</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">A gentle starting path for Git and GitHub Beginner, sequenced for complete beginners.</span>
+              <span class="rm-card-desc">Open the Git and GitHub Beginner map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Absolute beginners</span>
                 <span class="rm-card-domain">TCC guide</span>
@@ -2548,56 +2476,56 @@
               <span class="rm-group-count">5</span>
             </div>
             <div class="rm-grid">
-            <a class="rm-card" href="/roadmaps/aws-best-practices/" data-section="practices" data-search="aws level-up guidance for aws, focused on the habits and standards that hold up on real projects. best practices best practices">
+            <a class="rm-card" href="/roadmaps/aws-best-practices/" data-section="practices" data-search="aws open the aws map to study its phases, complete a local exercise and track progress in your browser. best practices best practices">
               <span class="rm-card-head">
                 <span class="rm-card-title">AWS</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Level-up guidance for AWS, focused on the habits and standards that hold up on real projects.</span>
+              <span class="rm-card-desc">Open the AWS map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Best practices</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/api-security-best-practices/" data-section="practices" data-search="api security level-up guidance for api security, focused on the habits and standards that hold up on real projects. best practices best practices">
+            <a class="rm-card" href="/roadmaps/api-security-best-practices/" data-section="practices" data-search="api security open the api security map to study its phases, complete a local exercise and track progress in your browser. best practices best practices">
               <span class="rm-card-head">
                 <span class="rm-card-title">API Security</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Level-up guidance for API Security, focused on the habits and standards that hold up on real projects.</span>
+              <span class="rm-card-desc">Open the API Security map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Best practices</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/backend-performance-best-practices/" data-section="practices" data-search="backend performance level-up guidance for backend performance, focused on the habits and standards that hold up on real projects. best practices best practices">
+            <a class="rm-card" href="/roadmaps/backend-performance-best-practices/" data-section="practices" data-search="backend performance open the backend performance map to study its phases, complete a local exercise and track progress in your browser. best practices best practices">
               <span class="rm-card-head">
                 <span class="rm-card-title">Backend Performance</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Level-up guidance for Backend Performance, focused on the habits and standards that hold up on real projects.</span>
+              <span class="rm-card-desc">Open the Backend Performance map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Best practices</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/frontend-performance-best-practices/" data-section="practices" data-search="frontend performance level-up guidance for frontend performance, focused on the habits and standards that hold up on real projects. best practices best practices">
+            <a class="rm-card" href="/roadmaps/frontend-performance-best-practices/" data-section="practices" data-search="frontend performance open the frontend performance map to study its phases, complete a local exercise and track progress in your browser. best practices best practices">
               <span class="rm-card-head">
                 <span class="rm-card-title">Frontend Performance</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Level-up guidance for Frontend Performance, focused on the habits and standards that hold up on real projects.</span>
+              <span class="rm-card-desc">Open the Frontend Performance map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Best practices</span>
                 <span class="rm-card-domain">TCC guide</span>
               </span>
             </a>
-            <a class="rm-card" href="/roadmaps/code-review-best-practices/" data-section="practices" data-search="code review level-up guidance for code review, focused on the habits and standards that hold up on real projects. best practices best practices">
+            <a class="rm-card" href="/roadmaps/code-review-best-practices/" data-section="practices" data-search="code review open the code review map to study its phases, complete a local exercise and track progress in your browser. best practices best practices">
               <span class="rm-card-head">
                 <span class="rm-card-title">Code Review</span>
                 <span class="rm-card-arrow" aria-hidden="true">&rarr;</span>
               </span>
-              <span class="rm-card-desc">Level-up guidance for Code Review, focused on the habits and standards that hold up on real projects.</span>
+              <span class="rm-card-desc">Open the Code Review map to study its phases, complete a local exercise and track progress in your browser.</span>
               <span class="rm-card-foot">
                 <span class="rm-card-tag">Best practices</span>
                 <span class="rm-card-domain">TCC guide</span>
@@ -2606,7 +2534,7 @@
             </div>
           </section>
 
-            <p class="rm-source">Every card opens a TCC guide with an original five-phase study plan, related paths, and links to <a href="/prep+/">TCC practice</a>.</p>
+            <p class="rm-source">Every card opens a TCC guide with an interactive map, node notes, primary references where cited, and browser-only progress.</p>
           </section>
 
           <!-- FOOTER -->
@@ -2622,7 +2550,6 @@
                 <a href="/bootcamps/">CERT+</a>
                 <a href="/placement/">Placements</a>
                 <a href="/roadmaps/">Roadmaps</a>
-              
                 <a href="/worksim/">WorkSim (pilot)</a>
               </div>
             </div>
@@ -2664,12 +2591,6 @@
           topbar.classList.toggle('visible', scroller.scrollTop > 60);
         }
         if (topbar) { if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
-
-        var loader = document.getElementById('loader');
-        if (loader) {
-          window.addEventListener('load', function () { setTimeout(function () { loader.classList.add('hide'); }, 400); });
-          setTimeout(function () { loader.classList.add('hide'); }, 3000);
-        }
 
         // catalog search + filters
         var search = document.getElementById('rm-search');
@@ -2728,5 +2649,5 @@
 </script>
       <!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="/assets/js/tcc-theme.js" defer></script>
-</body>
+  </body>
 </html>
