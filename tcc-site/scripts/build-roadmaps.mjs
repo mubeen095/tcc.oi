@@ -13,6 +13,7 @@ const OUT_DIR = path.join(SITE, "roadmaps");
 const OUT = path.join(OUT_DIR, "index.html");
 
 const SOURCE = "https://roadmap.sh/roadmaps";
+const CATALOG_SNAPSHOT = OUT;
 
 const SECTION_META = {
   "NEW ROADMAPS": { key: "new", label: "New" },
@@ -106,6 +107,32 @@ function parseCatalog(html) {
   return sections;
 }
 
+// The committed catalog is the corpus snapshot. Reading it keeps generation
+// deterministic when the source site adds or renames roadmaps.
+function parseCatalogSnapshot(html) {
+  const metaByKey = new Map(
+    Object.entries(SECTION_META).map(([name, meta]) => [meta.key, { ...meta, name }])
+  );
+  const sections = [];
+  const groupRe = /<section class="rm-group" data-group="([a-z]+)"[^>]*>([\s\S]*?)<\/section>/g;
+  let group;
+  while ((group = groupRe.exec(html))) {
+    const meta = metaByKey.get(group[1]);
+    if (!meta) continue;
+    const items = [];
+    const cardRe =
+      /<a class="rm-card" href="\/roadmaps\/([a-z0-9][a-z0-9-]*)\/"[^>]*>[\s\S]*?<span class="rm-card-title">([^<]+)<\/span>/g;
+    let card;
+    while ((card = cardRe.exec(group[2]))) {
+      const slug = card[1];
+      const title = decode(card[2]);
+      if (slug && title) items.push({ slug, title });
+    }
+    if (items.length) sections.push({ ...meta, items });
+  }
+  return sections;
+}
+
 function extractHomeParts(html) {
   const styleStart = html.indexOf("<style>");
   const styleEnd = html.indexOf("</style>", styleStart);
@@ -120,18 +147,17 @@ function extractHomeParts(html) {
   return { styles, shell };
 }
 
-const SUMMARY = {
-  role: (t) => `A practical route through the concepts, tools, and projects that ${t} roles use day to day.`,
-  skill: (t) => `Build working knowledge of ${t}, from the fundamentals to the patterns teams use in production.`,
-  beginner: (t) => `A gentle starting path for ${t}, sequenced for complete beginners.`,
-  practices: (t) => `Level-up guidance for ${t}, focused on the habits and standards that hold up on real projects.`,
-  new: (t) => `A current path through ${t}, covering the core ideas and the tooling shaping it right now.`,
-  revamped: (t) => `A refreshed path through ${t}, covering the core ideas and the tooling shaping it right now.`,
+const ROADMAP_DESCRIPTIONS = {
+  "ai-red-teaming":
+    "Plan and run authorized tests against a model you control, measure failure modes and write a findings report with a retest.",
 };
 
-function summaryFor(item, section) {
-  const fn = SUMMARY[section.key] || SUMMARY.skill;
-  return fn(item.title);
+function descriptionFor(item, graph) {
+  if (ROADMAP_DESCRIPTIONS[item.slug]) return ROADMAP_DESCRIPTIONS[item.slug];
+  if (graph && graph.mapDescription) return graph.mapDescription;
+  const outcome = graph && graph.phases && graph.phases[0] && graph.phases[0].outcome;
+  if (outcome) return outcome;
+  return `Open the ${item.title} map to study its phases, complete a local exercise and track progress in your browser.`;
 }
 
 function detailHref(item) {
@@ -154,72 +180,76 @@ function card(item, section) {
             </a>`;
 }
 
-function relatedItems(item, section, sections, limit = 4) {
-  const out = section.items.filter((x) => x.slug !== item.slug).slice(0, limit);
-  if (out.length < limit) {
-    for (const s of sections) {
-      if (s.key === section.key) continue;
-      for (const x of s.items) {
-        if (out.length >= limit) break;
-        if (x.slug !== item.slug && !out.some((y) => y.slug === x.slug)) out.push(x);
-      }
-      if (out.length >= limit) break;
-    }
-  }
-  return out;
-}
-
-const PHASE_TEMPLATES = {
-  role: (t) => [
-    ["Foundations", [`Understand what a ${t} does day to day`, "Learn the core vocabulary and mental models", "Set up the tools you will use"]],
-    ["Core skills", ["Master the fundamentals with guided practice", `Read and explain real ${t} work`, "Build one small feature end to end"]],
-    ["Build", ["Ship a portfolio project", "Add tests, docs, and a README", "Refactor with feedback"]],
-    ["Specialize", [`Pick a specialization inside ${t}`, "Study production architectures", "Contribute to an open-source project"]],
-    ["Career", ["Turn projects into a portfolio", "Practice role-specific interviews", "Apply with a targeted resume"]],
-  ],
-  skill: (t) => [
-    ["Orientation", [`Learn what ${t} is used for`, "Install the standard toolchain", "Complete a hello-world exercise"]],
-    ["Fundamentals", ["Learn the syntax and core concepts", "Practice common patterns", "Debug a broken example"]],
-    ["Working knowledge", ["Structure a small project", "Add tests and error handling", "Cover performance and security basics"]],
-    ["Advanced", ["Study real-world patterns", `Integrate ${t} with adjacent tools`, "Read the official source or spec"]],
-    ["Mastery", ["Build a capstone project", "Write a short guide or teardown", "Teach or contribute back"]],
-  ],
-  beginner: (t) => [
-    ["Start here", [`Understand what ${t} is`, "Set up your environment", "Learn the first 20 terms"]],
-    ["First steps", ["Follow a guided tutorial", "Build a tiny project", "Review what worked"]],
-    ["Practice", ["Repeat with variations", "Learn to debug simple errors", "Ask for feedback"]],
-    ["Confidence", ["Build a small portfolio piece", "Document what you learned", "Explore the next topics"]],
-    ["What next", ["Choose a specialization", "Join a community", "Plan your next roadmap"]],
-  ],
-  practices: (t) => [
-    ["Assess", [`Audit your current ${t} setup`, "Identify the biggest gaps", "Define what success looks like"]],
-    ["Adopt", ["Learn the standard", "Apply it to one project", "Measure the impact"]],
-    ["Scale", ["Document the practice", "Train the people around you", "Automate the checks"]],
-    ["Harden", ["Review edge cases", "Add monitoring and alerts", "Run a retrospective"]],
-    ["Sustain", ["Create a checklist", "Schedule regular reviews", "Share the playbook"]],
-  ],
+const RELATED_OVERRIDES = {
+  "ai-red-teaming": ["cyber-security", "ai-engineer", "prompt-engineering", "ai-agents"],
+  "cyber-security": ["ai-red-teaming", "devsecops", "api-security-best-practices", "linux"],
+  "ai-engineer": ["ai-red-teaming", "prompt-engineering", "machine-learning", "mlops"],
+  "prompt-engineering": ["ai-red-teaming", "ai-engineer", "ai-agents", "claude-code"],
+  "ai-agents": ["ai-red-teaming", "prompt-engineering", "ai-engineer", "claude-code"],
+  devsecops: ["cyber-security", "api-security-best-practices", "docker", "kubernetes"],
+  "api-security-best-practices": ["cyber-security", "devsecops", "api-design", "backend"],
 };
 
-function roadmapPhases(item, section) {
-  const key = section.key === "new" || section.key === "revamped" ? "skill" : section.key;
-  const fn = PHASE_TEMPLATES[key] || PHASE_TEMPLATES.skill;
-  return fn(item.title).map(([title, steps]) => ({ title, steps }));
+const RELATED_HINTS = {
+  frontend: ["react", "nextjs", "vue", "angular", "css", "html", "javascript", "typescript", "frontend-beginner", "design-system"],
+  backend: ["backend-beginner", "nodejs", "django", "spring-boot", "api-design", "postgresql-dba", "mongodb", "redis"],
+  "full-stack": ["frontend", "backend", "react", "nodejs", "nextjs", "graphql", "typescript"],
+  android: ["kotlin", "java", "flutter", "react-native", "mobile"],
+  devops: ["devops-beginner", "docker", "kubernetes", "terraform", "linux", "aws", "cloud-computing"],
+  "machine-learning": ["ai-engineer", "ai-data-scientist", "mlops", "inference-engineering", "python-data-analysis"],
+  "data-engineer": ["sql", "postgresql-dba", "elasticsearch", "mongodb", "python", "power-bi"],
+  "system-design": ["software-design-architecture", "software-architect", "backend-performance-best-practices", "cloud-computing"],
+};
+
+const tokens = (value) =>
+  String(value || "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length > 2);
+
+function relatedItems(item, section, sections, limit = 4) {
+  const all = sections.flatMap((s) => s.items.map((x) => ({ ...x, sectionKey: s.key })));
+  const bySlug = new Map(all.map((x) => [x.slug, x]));
+  const override = (RELATED_OVERRIDES[item.slug] || [])
+    .map((slug) => bySlug.get(slug))
+    .filter((x) => x && x.slug !== item.slug);
+  if (override.length >= limit) return override.slice(0, limit);
+
+  const itemTokens = new Set(tokens(item.title));
+  const hints = RELATED_HINTS[item.slug] || [];
+  const scored = all
+    .filter((x) => x.slug !== item.slug && !override.some((o) => o.slug === x.slug))
+    .map((x) => {
+      const other = new Set(tokens(x.title));
+      let score = hints.includes(x.slug) ? 10 : 0;
+      itemTokens.forEach((word) => {
+        if (other.has(word)) score += 3;
+      });
+      if (x.sectionKey === section.key) score += 1;
+      return { item: x, score };
+    })
+    .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title));
+
+  return override.concat(scored.map((x) => x.item)).slice(0, limit);
 }
 
-function buildPathHtml(item, section) {
-  return roadmapPhases(item, section)
-    .map(
-      (phase, i) => `            <li class="rd-phase">
-              <div class="rd-phase-head">
-                <span class="rd-phase-num">${String(i + 1).padStart(2, "0")}</span>
-                <h3>${esc(phase.title)}</h3>
-              </div>
-              <ul class="rd-phase-steps">
-${phase.steps.map((step) => `                <li>${esc(step)}</li>`).join("\n")}
-              </ul>
-            </li>`
-    )
-    .join("\n");
+function phasesFromGraph(graph) {
+  return (graph.phases || []).map((phase) => ({
+    title: phase.title,
+    steps: phase.outcome
+      ? [phase.outcome, ...phase.topics.slice(0, 2).map((topic) => topic.label)]
+      : phase.topics.map((topic) => topic.label),
+  }));
+}
+
+function fallbackPhases(item) {
+  return [
+    { title: "Orientation", steps: [`${item.title} concepts`, "Core vocabulary", "First local exercise"] },
+    { title: "Fundamentals", steps: [`${item.title} basics`, "Common patterns", "Debug one example"] },
+    { title: "Practice", steps: [`${item.title} exercise`, "Review the result", "Record one question"] },
+    { title: "Application", steps: [`${item.title} in a small build`, "Add a check", "Write the outcome"] },
+    { title: "Review", steps: [`${item.title} checklist`, "Explain the result", "Plan the next topic"] },
+  ];
 }
 
 function buildSections(sections) {
@@ -271,7 +301,7 @@ function buildJsonLd(sections) {
       "@type": "CollectionPage",
       name: "All developer roadmaps",
       description:
-        `A catalog of ${position} step-by-step TCC roadmaps across roles, skills, and best practices, each with a five-phase study plan.`,
+        `A catalog of ${position} TCC roadmaps across roles, skills, and best practices, each with an interactive map and study notes.`,
       url: "https://thecodingcompany.io/roadmaps/",
       mainEntity: {
         "@type": "ItemList",
@@ -284,7 +314,8 @@ function buildJsonLd(sections) {
   );
 }
 
-function buildDetailJsonLd(item, section) {
+function buildDetailJsonLd(item, section, graph) {
+  const reviewed = graph && graph.reviewed ? { dateModified: graph.reviewed } : {};
   return JSON.stringify(
     {
       "@context": "https://schema.org",
@@ -300,6 +331,8 @@ function buildDetailJsonLd(item, section) {
             url: "https://thecodingcompany.io/roadmaps/",
           },
           about: { "@type": "Thing", name: item.title },
+          author: { "@type": "Organization", name: "The Coding Company" },
+          ...reviewed,
         },
         {
           "@type": "BreadcrumbList",
@@ -330,14 +363,55 @@ function buildDetailHtml(item, section, sections, total, ctx) {
     )
     .join("\n");
 
-  const graph = getGraph(item.slug) || fallbackGraph(item, section, roadmapPhases(item, section));
-  const plan = roadmapPhases(item, section);
+  const graph = getGraph(item.slug) || fallbackGraph(item, section, fallbackPhases(item));
+  const plan = phasesFromGraph(graph);
   if (graph && Array.isArray(graph.phases)) {
     graph.phases.forEach((phase, i) => {
-      if (!phase.outcome && plan[i]) phase.outcome = plan[i].steps[0] || "";
+      if (!phase.outcome && plan[i] && plan[i].steps.length) {
+        phase.outcome = `Begin with ${plan[i].steps[0]}.`;
+      }
     });
   }
-  const graphHtml = renderGraphSection({ graph, related, total, item, section });
+  const attribution =
+    graph.slug === "ai-red-teaming"
+      ? "Original TCC study notes on authorization, failure modes, measurement and disclosure. Node notes name the test, sandbox exercise and primary source."
+      : graph.references && graph.references.length
+        ? "Original TCC study notes. Node notes name the concept, exercise and reference for this path."
+        : "Original TCC study plan. Each node names a topic, an exercise and a progress status.";
+  const graphHtml = renderGraphSection({ graph, item });
+  const nodeCount = graph.phases.reduce(
+    (n, phase) => n + phase.topics.reduce((total, topic) => total + 1 + topic.subs.length, 0),
+    0
+  );
+  const stepsHtml = graph.phases
+    .map(
+      (phase, i) => `                  <li>
+                    <span class="rd-step-n">${String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3>${esc(phase.title)}</h3>
+                      <p>${esc(phase.outcome)}</p>
+                    </div>
+                  </li>`
+    )
+    .join("\n");
+  const referenceLabels = (graph.references || []).map((ref) => ref.label);
+  const refsHtml = (graph.references || [])
+    .slice(0, 6)
+    .map((ref) => {
+      const host = (() => {
+        try { return new URL(ref.url).hostname.replace(/^www\./, ""); }
+        catch { return ref.url; }
+      })();
+      return `                  <article>
+                    <h3><a href="${esc(ref.url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label)}</a></h3>
+                    <p>${esc(host)}</p>
+                  </article>`;
+    })
+    .join("\n");
+  const phaseLede =
+    graph.slug === "ai-red-teaming"
+      ? "Each phase produces one reviewable artefact: a scope, baseline, data-flow trace, finding or retest note."
+      : "Each phase lists the topics and checks for that stage of the roadmap.";
 
   const content = `          <!-- ROADMAP GUIDE HERO -->
           <section class="rd-hero">
@@ -351,10 +425,10 @@ function buildDetailHtml(item, section, sections, total, ctx) {
               <h1 class="rd-title">${esc(item.title)} <span class="serif-i">roadmap</span></h1>
               <p class="rd-sub">${esc(item.desc)}</p>
               <div class="rd-actions">
-                <a class="rd-btn" href="#roadmap-map">Start the TCC path <span aria-hidden="true">&darr;</span></a>
+                <a class="rd-btn" href="#roadmap-map">Open the map <span aria-hidden="true">&darr;</span></a>
                 <a class="rd-back-link" href="/roadmaps/"><span aria-hidden="true">&larr;</span> All ${total} roadmaps</a>
               </div>
-              <p class="rd-attrib">An original TCC study plan built for learners in India. Everything on this page stays on The Coding Company; nothing here sends you to a third-party roadmap site.</p>
+              <p class="rd-attrib">${esc(attribution)}</p>
             </div>
           </section>
 
@@ -364,80 +438,32 @@ ${graphHtml}
           <section class="rd-body">
             <div class="rd-wrap rd-layout">
               <div class="rd-main">
-                <h2 class="rd-h2">How to use this roadmap</h2>
+                <h2 class="rd-h2">Phase outcomes</h2>
+                <p class="rd-lede">${esc(phaseLede)}</p>
                 <ol class="rd-steps">
-                  <li>
-                    <span class="rd-step-n">01</span>
-                    <div>
-                      <h3>Follow the five phases</h3>
-                      <p>Work through the interactive map above in order. Each phase lists the concrete outcomes to hit before you move on, so you always know what "done" looks like.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="rd-step-n">02</span>
-                    <div>
-                      <h3>Practice the fundamentals</h3>
-                      <p>Use <a href="/prep+/">TCC Prep+</a> to drill aptitude, programming, DSA, and interview questions while the concepts are fresh.</p>
-                    </div>
-                  </li>
-                  <li>
-                    <span class="rd-step-n">03</span>
-                    <div>
-                      <h3>Build proof of work</h3>
-                      <p>Pair the roadmap with a <a href="/domains/">domain course</a> or <a href="/bootcamps/">CERT+ track</a> so you finish with projects and a credential, not just notes.</p>
-                    </div>
-                  </li>
+${stepsHtml}
                 </ol>
-
-                <h2 class="rd-h2">What to focus on</h2>
+${refsHtml
+  ? `                <h2 class="rd-h2">Primary references</h2>
+                <p class="rd-lede">The map cites ${esc(referenceLabels.join(", "))} in its node notes.</p>
                 <div class="rd-focus">
-                  <article>
-                    <h3>Fundamentals</h3>
-                    <p>The core ideas behind ${esc(item.title)}: vocabulary, mental models, and the concepts that show up in interviews.</p>
-                  </article>
-                  <article>
-                    <h3>Tooling</h3>
-                    <p>The tools, libraries, and workflows teams actually use, so your practice matches the job.</p>
-                  </article>
-                  <article>
-                    <h3>Projects</h3>
-                    <p>Small, shippable builds that turn the roadmap into evidence you can show a recruiter.</p>
-                  </article>
-                </div>
-
-                <div class="rd-official">
-                  <div>
-                    <h2 class="rd-h2">Want guided help?</h2>
-                    <p>Pair this plan with TCC mentorship, live cohorts, and placement support. We will review your progress and help you turn the phases into a portfolio.</p>
-                  </div>
-                  <a class="rd-btn" href="/placement/">See placements <span aria-hidden="true">&rarr;</span></a>
-                </div>
+${refsHtml}
+                </div>`
+  : ""}
               </div>
 
               <aside class="rd-side" aria-label="Roadmap details">
                 <div class="rd-panel">
                   <p class="rd-panel-label">Collection</p>
                   <p class="rd-panel-value">${esc(section.label)}</p>
-                  <p class="rd-panel-label">Practice with TCC</p>
-                  <a class="rd-side-link" href="/prep+/">Prep+ practice <span aria-hidden="true">&rarr;</span></a>
-                  <a class="rd-side-link" href="/domains/">Domain courses <span aria-hidden="true">&rarr;</span></a>
-                  <a class="rd-side-link" href="/bootcamps/">CERT+ certifications <span aria-hidden="true">&rarr;</span></a>
+                  <p class="rd-panel-label">Interactive nodes</p>
+                  <p class="rd-panel-value">${nodeCount}</p>
                 </div>
                 <div class="rd-panel">
                   <p class="rd-panel-label">Related roadmaps</p>
 ${relatedLinks}
                 </div>
-                <a class="rd-panel-cta" href="/roadmaps/">Browse all ${total} roadmaps <span aria-hidden="true">&rarr;</span></a>
               </aside>
-            </div>
-          </section>
-
-          <!-- BACK TO CATALOG -->
-          <section class="rd-footer-cta">
-            <div class="rd-wrap">
-              <h2>Keep going.</h2>
-              <p>Pick another roadmap, or go back to the full catalog and choose the path that matches your next role.</p>
-              <a class="rd-btn" href="/roadmaps/">Back to all roadmaps <span aria-hidden="true">&rarr;</span></a>
             </div>
           </section>
 
@@ -460,10 +486,10 @@ ${ctx.siteFooter}`;
     <meta property="og:description" content="${esc(item.desc)}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://thecodingcompany.io${detailHref(item)}" />
-    <meta property="og:image" content="/vs-ig-posts-youtube-thumbnail.png" />
+    <meta property="og:image" content="/tcc-og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@thecodingco" />
-    <meta name="twitter:image" content="/vs-ig-posts-youtube-thumbnail.png" />
+    <meta name="twitter:image" content="/tcc-og.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/tcc-favicon-96.png" />
@@ -474,13 +500,12 @@ ${ctx.siteFooter}`;
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
     <script type="application/ld+json">
-${buildDetailJsonLd(item, section)}
+${buildDetailJsonLd(item, section, graph)}
     </script>
     <style>${ctx.styles}${ctx.catalogStyles}${ctx.detailStyles}${GRAPH_STYLES}</style>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="loader" id="loader"><p class="loader-text">Patience—you're about to be impressed.</p></div>
 
     ${ctx.shell}
 
@@ -508,9 +533,10 @@ ${content}
 }
 
 async function main() {
-  console.log("fetching catalog…");
-  const catalogHtml = await getText(SOURCE);
-  const sections = parseCatalog(catalogHtml);
+  const snapshot = fs.existsSync(CATALOG_SNAPSHOT) ? fs.readFileSync(CATALOG_SNAPSHOT, "utf8") : "";
+  const sections = snapshot
+    ? parseCatalogSnapshot(snapshot)
+    : parseCatalog(await getText(SOURCE));
   const known = new Set(sections.flatMap((s) => s.items.map((i) => i.slug)));
   for (const extra of EXTRA_ROADMAPS) {
     if (known.has(extra.slug)) continue;
@@ -521,7 +547,11 @@ async function main() {
   console.log(`parsed ${sections.length} sections, ${total} roadmaps`);
 
   const flat = sections.flatMap((s) => s.items);
-  for (const s of sections) for (const item of s.items) item.desc = summaryFor(item, s);
+  for (const s of sections) {
+    for (const item of s.items) {
+      item.desc = descriptionFor(item, getGraph(item.slug));
+    }
+  }
 
   const home = fs.readFileSync(HOME, "utf8");
   const { styles, shell: rawShell } = extractHomeParts(home);
@@ -559,12 +589,12 @@ async function main() {
             <div class="rm-hero-inner">
               <p class="rm-eyebrow">All roadmaps</p>
               <h1 class="rm-hero-title" id="rm-hero-title">Every path. <span class="serif-i">One place.</span></h1>
-              <p class="rm-hero-sub">${total} step-by-step roadmaps across roles, skills, and best practices. Every guide is a TCC-built five-phase study plan with practice, projects, and a clear next step.</p>
+              <p class="rm-hero-sub">${total} TCC roadmaps across roles, skills, and best practices. Open a card to study an interactive map, read node notes, and track progress in your browser.</p>
               <div class="rm-hero-actions">
                 <a class="rm-hero-btn" href="/#home-roadmap">Take the guided path <span aria-hidden="true">&rarr;</span></a>
                 <a class="rm-hero-link" href="/prep+/">Start practising <span aria-hidden="true">&rarr;</span></a>
               </div>
-              <p class="rm-attrib">Built and maintained by The Coding Company for our students and anyone switching into tech. Pick a path, work the phases, and use TCC practice to keep momentum.</p>
+              <p class="rm-attrib">TCC authors these study plans. Node notes name the concept, exercise and outcome for each step; progress stays in your browser.</p>
             </div>
           </section>
 
@@ -589,7 +619,7 @@ async function main() {
 
 ${buildSections(sections)}
 
-            <p class="rm-source">Every card opens a TCC guide with an original five-phase study plan, related paths, and links to <a href="/prep+/">TCC practice</a>.</p>
+            <p class="rm-source">Every card opens a TCC guide with an interactive map, node notes, primary references where cited, and browser-only progress.</p>
           </section>
 
 ${siteFooter}`;
@@ -781,12 +811,6 @@ ${siteFooter}`;
         }
         if (topbar) { if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
-        var loader = document.getElementById('loader');
-        if (loader) {
-          window.addEventListener('load', function () { setTimeout(function () { loader.classList.add('hide'); }, 400); });
-          setTimeout(function () { loader.classList.add('hide'); }, 3000);
-        }
-
         // catalog search + filters
         var search = document.getElementById('rm-search');
         var chips = Array.prototype.slice.call(document.querySelectorAll('.rm-chip'));
@@ -849,7 +873,7 @@ ${siteFooter}`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>All Developer Roadmaps | The Coding Company</title>
-    <meta name="description" content="Browse ${total} step-by-step TCC roadmaps across roles, skills, and best practices. Each guide is an original five-phase study plan with practice and project milestones." />
+    <meta name="description" content="Browse ${total} TCC roadmaps across roles, skills, and best practices. Each guide has an interactive map, node notes and browser-only progress." />
     <meta name="keywords" content="developer roadmaps, career roadmap, placement preparation, frontend roadmap, backend roadmap, AI engineer roadmap, devops roadmap, coding career" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/roadmaps/" />
@@ -857,13 +881,13 @@ ${siteFooter}`;
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:title" content="All Developer Roadmaps | The Coding Company" />
-    <meta property="og:description" content="Browse ${total} step-by-step developer roadmaps across roles, skills, and best practices." />
+    <meta property="og:description" content="Browse ${total} TCC roadmaps with interactive maps, node notes and browser-only progress." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thecodingcompany.io/roadmaps/" />
-    <meta property="og:image" content="/vs-ig-posts-youtube-thumbnail.png" />
+    <meta property="og:image" content="/tcc-og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@thecodingco" />
-    <meta name="twitter:image" content="/vs-ig-posts-youtube-thumbnail.png" />
+    <meta name="twitter:image" content="/tcc-og.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/tcc-favicon-96.png" />
@@ -880,7 +904,6 @@ ${buildJsonLd(sections)}
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="loader" id="loader"><p class="loader-text">Patience—you're about to be impressed.</p></div>
 
     ${shell}
 
