@@ -238,7 +238,7 @@ function nodeAttrs(node) {
 export function renderGraphSvg(graph, layout) {
   const parts = [];
   const description =
-    graph.mapDescription || `Open a ${graph.title} node to read its concept, run its exercise and mark your status.`;
+    graph.mapDescription || `Open any ${graph.title} node to read its concept, run its exercise and mark your status.`;
 
   parts.push(
     `<svg class="rmg-svg" viewBox="${layout.viewBox}" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">`
@@ -358,7 +358,7 @@ export function renderGraphSection({ graph, item }) {
   const svg = renderGraphSvg(graph, layout);
   const data = graphDataForClient(graph);
   const mapDescription =
-    graph.mapDescription || `Open a ${graph.title} node to read its concept, run its exercise and mark your status.`;
+    graph.mapDescription || `Open any ${graph.title} node to read its concept, run its exercise and mark your status.`;
   const topicCount = graph.phases.reduce(
     (n, p) => n + p.topics.length + p.topics.reduce((m, t) => m + t.subs.length, 0),
     0
