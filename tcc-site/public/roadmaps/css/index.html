@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <!-- tcc-theme:boot: dark-only, applied before first paint -->
     <script>
@@ -20,7 +20,7 @@
       })();
     </script>
     <title>CSS Roadmap | The Coding Company</title>
-    <meta name="description" content="Build working knowledge of CSS, from the fundamentals to the patterns teams use in production." />
+    <meta name="description" content="Open the CSS map to study its phases, complete a local exercise and track progress in your browser." />
     <meta name="keywords" content="CSS roadmap, CSS learning path, Skill based roadmap, TCC roadmaps" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/roadmaps/css/" />
@@ -28,7 +28,7 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
     <meta property="og:title" content="CSS Roadmap | The Coding Company" />
-    <meta property="og:description" content="Build working knowledge of CSS, from the fundamentals to the patterns teams use in production." />
+    <meta property="og:description" content="Open the CSS map to study its phases, complete a local exercise and track progress in your browser." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://thecodingcompany.io/roadmaps/css/" />
     <meta property="og:image" content="/tcc-og.png" />
@@ -51,7 +51,7 @@
     {
       "@type": "WebPage",
       "name": "CSS Roadmap | The Coding Company",
-      "description": "Build working knowledge of CSS, from the fundamentals to the patterns teams use in production.",
+      "description": "Open the CSS map to study its phases, complete a local exercise and track progress in your browser.",
       "url": "https://thecodingcompany.io/roadmaps/css/",
       "isPartOf": {
         "@type": "CollectionPage",
@@ -61,6 +61,10 @@
       "about": {
         "@type": "Thing",
         "name": "CSS"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "The Coding Company"
       }
     },
     {
@@ -93,7 +97,7 @@
       /* ── Base ── */
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
-      body { background: #000000; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow: hidden; }
+      body { background: var(--tcc-canvas); color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow: hidden; }
       img { display: block; max-width: 100%; }
       a { color: inherit; text-decoration: none; }
       button { font-family: inherit; cursor: pointer; }
@@ -106,7 +110,7 @@
       .mono { font-family: 'DM Mono', 'Roboto Mono', monospace; }
 
       /* ════════════════ TCC NAV LAYOUT ════════════════ */
-      .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: #000000; }
+      .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: var(--tcc-canvas); }
 
       /* Desktop sidebar (matches TCC aside) */
       .sidebar {
@@ -117,7 +121,7 @@
         flex-direction: column;
         flex-shrink: 0;
         border-right: 1px solid rgba(255,255,255,0.05);
-        background: #000000;
+        background: var(--tcc-canvas);
         overflow-y: auto; overflow-x: hidden;
       }
       @media (min-width: 768px) { .sidebar { display: flex; } }
@@ -160,28 +164,14 @@
       .mobile-login svg { width: 20px; height: 20px; stroke-width: 1.5; }
       .mobile-cta { font-size: 12px; font-weight: 600; background: #0064FF; color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; transition: background 0.2s; }
       .mobile-cta:hover { background: rgb(0,70,178); }
-      @media (max-width: 360px) { .mobile-header { padding: 8px 12px; gap: 8px; } .mobile-brand { font-size: 17px; } .mobile-cta { font-size: 11px; padding: 8px 12px; } }
-
-      /* Desktop top bar (matches growthx header: fixed right, 64px, scroll-reveal) */
-      .topbar {
-        display: none;
-        position: fixed; top: 0; right: 0; left: 200px; height: 64px; z-index: 120;
-        align-items: center; justify-content: flex-end;
-        padding: 10px 20px;
-        background: rgba(0,0,0,0.98); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-        border-bottom: 1px solid #1F1F1F;
-        opacity: 0; transform: translateY(-100%);
-        transition: all 0.25s ease-in-out;
+      @media (max-width: 430px) {
+        .mobile-header { padding: 0 12px; gap: 8px; }
+        .mobile-brand { font-size: 16px; }
+        .mobile-actions { gap: 8px; }
+        .mobile-login { width: 36px; height: 36px; }
+        .mobile-cta { font-size: 11px; padding: 8px 12px; }
       }
-      @media (min-width: 768px) { .topbar { display: flex; } }
-      .topbar.visible { opacity: 1; transform: translateY(0); }
-      .topbar-cta {
-        font-size: 14px; font-weight: 600; font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
-        background: #0064FF; color: #fff; border: 0; border-radius: 6px;
-        padding: 8px 18px; width: max-content; white-space: nowrap;
-        transition: background 0.2s; cursor: pointer;
-      }
-      .topbar-cta:hover { background: rgb(0,70,178); }
+      @media (max-width: 360px) { .mobile-header { padding: 8px 12px; gap: 8px; } .mobile-brand { font-size: 15px; } .mobile-cta { font-size: 10.5px; padding: 7px 10px; } }
 
       /* ── Collapsible sidebar (growthx: 200px open ⇄ 64px icon rail) ── */
       .sidebar { position: sticky; top: 0; transition: width 0.2s ease-in-out; }
@@ -205,10 +195,9 @@
       body.sidebar-collapsed .btn-login { width: 40px; height: 40px; padding: 0; border-radius: 999px; }
       body.sidebar-collapsed .btn-login .btn-login-label { display: none; }
       body.sidebar-collapsed .btn-login-icon { display: block; }
-      body.sidebar-collapsed .topbar { left: 64px; }
 
       /* Mobile bottom nav (matches TCC nav) */
-      .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; height: 76px; background: #000000; align-items: stretch; }
+      .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; height: 76px; background: var(--tcc-canvas); align-items: stretch; }
       @media (max-width: 767px) { .bottom-nav { display: flex; height: 52px; padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; } }
       @media (max-width: 767px) { .bottom-link svg { display: none; } }
       .bottom-nav-inner { display: flex; justify-content: space-around; align-items: stretch; width: 100%; height: 100%; }
@@ -256,15 +245,17 @@
       .reveal.in { opacity: 1; transform: none; }
 
       /* ── Hero ── */
-      .hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: flex-start; background: #000000; overflow: hidden; }
-      @media (max-width: 767px) { .hero { min-height: calc(100vh - 52px); min-height: calc(100dvh - 52px); } }
-      .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 81%; z-index: 0; }
-      .hero-glow { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 68% 26% at 49% 17%, rgba(18,87,165,0.79) 0%, rgba(18,87,165,0.42) 55%, rgba(18,87,165,0) 82%); }
-      .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.42) 45%, rgba(0,0,0,0.88) 80%, #000 100%); }
-      .hero-content { position: relative; z-index: 3; max-width: min(1090px, 94%); margin: 0 auto; padding: 128px 0 60px; width: 100%; }
-      @media (max-width: 767px) { .hero-content { padding-top: 92px; } }
-      .hero-panel { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); bottom: clamp(20px, 3vh, 32px); width: min(1020px, 92%); text-align: center; }
-      .hero-h1 { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; line-height: 1.02; font-size: clamp(32px, 4.8vw, 56px); margin: 0 0 12px; text-shadow: 0 2px 26px rgba(0,0,0,0.6); }
+      .hero { position: relative; min-height: 78vh; min-height: 78dvh; display: flex; flex-direction: column; justify-content: flex-start; background: var(--tcc-canvas); overflow: hidden; }
+      @media (max-width: 767px) { .hero { min-height: calc(70vh - 52px); min-height: calc(70dvh - 52px); } }
+      .hero-media { position: relative; aspect-ratio: 16 / 9; width: min(100%, 1000px); margin-inline: auto; overflow: hidden; }
+      .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; z-index: 0; }
+      .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 2; pointer-events: none; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--tcc-canvas) 42%, transparent) 45%, color-mix(in srgb, var(--tcc-canvas) 88%, transparent) 80%, var(--tcc-canvas) 100%); }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-bg { display: none; }
+        .hero-media { background-image: url('/bootcamp-hero-poster.webp'); background-size: cover; background-position: center center; }
+      }
+      .hero-panel { position: static; transform: none; margin: 28px auto 0; width: auto; max-width: 1020px; padding-inline: clamp(16px, 4vw, 32px); text-align: center; }
+      .hero-h1 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(32px, 4.4vw, 56px); margin: 0 0 12px; text-shadow: 0 2px 26px rgba(0,0,0,0.6); text-wrap: balance; overflow-wrap: break-word; }
       .hero-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.01em; color: rgba(255,255,255,0.82); text-shadow: 0 1px 14px rgba(0,0,0,0.7); font-size: clamp(13.5px, 1.35vw, 15.5px); line-height: 1.55; max-width: 66em; margin: 0 auto 14px; }
       .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
       .hero-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 28px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
@@ -276,35 +267,41 @@
       .hero-roadmap-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
       @media (max-width: 767px) { .hero-roadmap-link { margin-top: 12px; font-size: 12px; } }
       @media (max-width: 767px) {
-        .hero-panel { bottom: 16px; width: 92%; }
-        .hero-panel .hero-h1 { font-size: clamp(26px, 7.6vw, 38px); margin-bottom: 10px; }
-        .hero-panel .hero-sub { font-size: 13px; line-height: 1.55; max-width: 30em; margin-bottom: 12px; }
-        .hero-panel .hero-btn { padding: 12px 20px; font-size: 14px; }
-      }
-      @media (max-width: 400px) {
+        .hero-panel { margin: 20px auto 0; max-width: 1020px; }
+        .hero-panel .hero-h1 { font-size: clamp(22px, 6.4vw, 32px); margin-bottom: 8px; }
+        .hero-panel .hero-sub { font-size: 12.5px; line-height: 1.5; max-width: 100%; margin-bottom: 10px; }
+        .hero-panel .hero-btn { padding: 12px 18px; font-size: 13.5px; }
         .hero-panel .hero-actions { gap: 10px; }
-        .hero-panel .hero-btn { padding: 12px 15px; font-size: 13px; }
+      }
+      @media (max-width: 430px) {
+        .hero-panel .hero-actions { flex-direction: column; flex-wrap: nowrap; }
+        .hero-panel .hero-btn { width: 100%; padding: 12px 16px; font-size: 14px; }
       }
       @media (max-width: 340px) {
-        .hero-panel .hero-btn { padding: 11px 12px; font-size: 12px; }
+        .hero-panel .hero-btn { padding: 10px 8px; font-size: 11px; }
       }
-      /* Short viewports (small laptops, landscape phones): keep the copy clear of the subject */
+      /* ── Homepage opt-out: video is a full-bleed band, so the section must not
+     inset it. The generated mobile-polish layer pads .hero at <=480px for the
+     overlay heroes on other pages; this zeroes the inset for the homepage only. */
+      #hero-section.hero { padding: 0 0 40px; }
+
+/* Short viewports (small laptops, landscape phones): keep the copy clear of the subject */
       @media (max-height: 720px) {
-        .hero-panel .hero-h1 { font-size: clamp(26px, 3.9vw, 46px); }
-        .hero-panel .hero-sub { font-size: 13px; margin-bottom: 12px; }
+        .hero-h1 { font-size: clamp(26px, 3.9vw, 46px); }
+        .hero-sub { font-size: 13px; margin-bottom: 12px; }
         .hero-panel .hero-btn { padding: 11px 22px; font-size: 14px; }
-        .hero-fade { height: 50%; }
+        .hero-fade { height: 28%; }
       }
       .hero-after { position: relative; background: #000; border-top: 1px solid rgba(255,255,255,0.06); }
       .hero-after .hero-content { margin: 0 auto; max-width: min(1090px, 94%); }
 
       /* TCC Ecosystem — TCC-style interactive pillar grid */
-      .eco-sec { position: relative; background: #000000; padding: clamp(80px, 10vw, 130px) 0; overflow: hidden; }
+      .eco-sec { position: relative; background: var(--tcc-canvas); padding: clamp(80px, 10vw, 130px) 0; overflow: hidden; }
       .eco-sec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 240px; pointer-events: none; background: linear-gradient(180deg, rgba(113,113,122,0.10) 0%, rgba(113,113,122,0) 100%); }
       .eco-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
       .eco-head { margin-bottom: 56px; opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
       .eco-head.in { opacity: 1; transform: none; }
-      .eco-title { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em; color: #fff; line-height: 1.15; margin: 0 0 16px; text-align: left; }
+      .eco-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; color: #fff; line-height: 1.15; margin: 0 0 16px; text-align: left; }
       .eco-sub { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.5); font-weight: 300; max-width: 42rem; margin: 0; }
       @media (min-width: 768px) { .eco-sub { font-size: 16px; } }
       .eco-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.08); overflow: hidden; }
@@ -331,7 +328,7 @@
       @media (min-width: 768px) { .eco-icon svg { width: 22px; height: 22px; } }
       .eco-card:hover .eco-icon, .eco-card.active .eco-icon { transform: scale(1.12); }
       .eco-body { position: relative; z-index: 1; }
-      .eco-name { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: 16px; letter-spacing: -0.02em; line-height: 1.375; color: rgba(255,255,255,0.88); margin: 0 0 6px; transition: color 0.25s; }
+      .eco-name { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; line-height: 1.375; color: rgba(255,255,255,0.88); margin: 0 0 6px; transition: color 0.25s; }
       @media (min-width: 768px) { .eco-name { font-size: 20px; } }
       .eco-desc { font-size: 12px; line-height: 1.625; font-weight: 300; letter-spacing: 0.02em; color: rgba(255,255,255,0.38); margin: 0; transition: color 0.25s; }
       @media (min-width: 768px) { .eco-desc { font-size: 13.5px; } }
@@ -369,6 +366,30 @@
       .trust-cell { display: flex; align-items: center; justify-content: center; height: 52px; background: transparent; }
       .trust-cell img { max-height: 26px; max-width: 80px; object-fit: contain; opacity: 0.9; filter: brightness(0) invert(1); }
       @media (max-width: 900px) { .trust-grid { display: none; } }
+      /* ── Official partner logos ── */
+      .partner-strip { overflow: hidden; }
+      .partner-strip .ps-item { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+      .partner-strip .ps-box { height: 56px; display: flex; align-items: center; justify-content: center; }
+      .partner-strip .ps-logo { display: block; max-width: 100%; height: 28px; width: auto; object-fit: contain; transition: transform .35s cubic-bezier(.16,1,.3,1), opacity .35s ease; }
+      .partner-strip .ps-item:hover .ps-logo { transform: scale(1.07); }
+      .partner-strip .ps-logo-for-light { display: none; }
+      html[data-theme="light"] .partner-strip .ps-logo-for-dark { display: none; }
+      html[data-theme="light"] .partner-strip .ps-logo-for-light { display: block; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-openai"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-emergent"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-webflow"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-wixstudio"] { filter: brightness(0) !important; opacity: .85; }
+      html[data-theme="light"] .partner-strip .ps-logo[src*="partner-logo-lovable"] { filter: none !important; opacity: .95; }
+
+      /* Partner row: one slow, seamless loop at every width */
+      .ps-viewport { overflow: hidden; width: 100%; }
+      .ps-row { display: flex; width: max-content; align-items: center; animation: heroLogoMarquee 45s linear infinite; }
+      .ps-set { display: flex; align-items: center; gap: clamp(28px, 5vw, 72px); padding-inline: clamp(14px, 2.5vw, 36px); }
+      .ps-row .ps-item { flex: 0 0 auto; width: auto; }
+      @media (prefers-reduced-motion: reduce) { .ps-row { animation: none; } .ps-viewport { overflow-x: auto; } }
+      html[data-theme="light"] .trust-label { color: rgba(0,0,0,.6); }
+      html[data-theme="light"] .trust-grid { border-color: rgba(0,0,0,.14); }
+      html[data-theme="light"] .trust-cell img { filter: brightness(0); opacity: .8; }
       .logo-marquee-wrap { position: relative; display: none; overflow: hidden; margin-top: 24px; }
       @media (max-width: 900px) { .logo-marquee-wrap { display: block; } }
       .logo-marquee-wrap::before, .logo-marquee-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none; }
@@ -392,7 +413,7 @@
       .rec-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; background: rgba(255,255,255,0.025); text-decoration: none; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
       .rec-card:hover { transform: translateY(-3px); border-color: rgba(120,170,255,0.45); background: rgba(255,255,255,0.05); }
       .rec-logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-      .rec-logo img { width: 84%; height: 84%; object-fit: contain; object-position: center; display: block; }
+      .rec-logo img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
       .rec-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #fff; line-height: 1.25; }
       .rec-meta { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.58); line-height: 1.5; }
       @media (max-width: 1023px) { .rec-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -440,7 +461,7 @@
       .ladder-banner .btn-primary { font-size: 15px; padding: 16px 32px; }
 
       /* credits */
-      .credits-sec { background: #000000; overflow: hidden; }
+      .credits-sec { background: var(--tcc-canvas); overflow: hidden; }
       .credits-inner { position: relative; min-height: max(100vh, 1000px); display: flex; flex-direction: column; justify-content: flex-end; }
       .credits-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
       .credits-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 18%; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 75.6%); z-index: 1; }
@@ -471,15 +492,20 @@
       .price-digits { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 30px; line-height: 1; }
       .price-cell.black .price-digits { font-size: 23px; }
       .price-note { color: rgba(255,255,255,0.68); font-size: 12px; margin-top: 8px; }
-      .countdown { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
-      .cd-cell { border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); padding: 4px 5px; min-width: 38px; text-align: center; }
-      .cd-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 14px; line-height: 1.2; }
-      .cd-unit { font-family: 'DM Mono', monospace; font-size: 7px; color: rgba(255,255,255,0.45); letter-spacing: 0.1em; text-transform: uppercase; }
       .price-benefits { display: flex; flex-direction: column; gap: 13px; }
-      .price-benefit { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+      .price-benefit { display: flex; align-items: flex-start; gap: 12px; white-space: normal; overflow-wrap: break-word; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
       .price-benefit svg { flex-shrink: 0; }
       .price-cta-wrap { margin-top: 36px; text-align: center; }
       .price-cta-wrap .btn-primary { font-size: 15px; min-width: 220px; padding: 16px 30px; }
+      @media (max-width: 600px) {
+        .pricing-card { padding: 18px; gap: 22px; border-radius: 20px; }
+        .price-panel { border-radius: 20px; }
+        .price-cell { padding: 18px; }
+        .price-digits { font-size: clamp(25px, 8vw, 30px); }
+        .price-benefits { gap: 11px; }
+        .price-benefit { font-size: 15px; }
+        .price-cta-wrap .btn-primary { width: 100%; min-width: 0; }
+      }
 
       /* not for everyone */
       .nfe-sec { background: #000; overflow: hidden; }
@@ -503,7 +529,7 @@
       .faq-a-inner { padding: 0 24px 24px; color: rgba(255,255,255,0.72); font-size: 14px; line-height: 1.65; max-width: 68em; }
 
       /* footer */
-      .footer { background: #000000; padding: 50px clamp(20px, 5vw, 60px) 30px; }
+      .footer { background: var(--tcc-canvas); padding: 50px clamp(20px, 5vw, 60px) 30px; }
       .footer-brand { text-align: center; margin-bottom: 50px; }
       .footer-brand img { height: 220px; margin: 0 auto 16px; }
       .footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px; padding-bottom: 50px; }
@@ -515,9 +541,9 @@
       .footer-bottom a:hover { color: #fff; }
 
       /* loader */
-      .loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1700; background: #000000; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
+      .loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1700; background: var(--tcc-canvas); display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.5s ease, visibility 0.5s ease; }
       .loader.hide { opacity: 0; visibility: hidden; }
-      .loader-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; color: rgba(153,153,153,0.65); letter-spacing: -0.08px; font-size: 16px; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
+      .loader-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; color: rgba(153,153,153,0.65); letter-spacing: -0.08px; font-size: clamp(13px, 4vw, 16px); text-align: center; max-width: 100%; overflow-wrap: break-word; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
       @keyframes shimmer { 0% { background-position: -152px 0; } 100% { background-position: 152px 0; } }
 
       @media (prefers-reduced-motion: reduce) {
@@ -628,73 +654,6 @@
       .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #3b82f6; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 
-      /* ── Home roadmap ── */
-      .rmp-sec { background: #000; padding: 58px clamp(20px, 6vw, 80px) 64px; border-top: 1px solid rgba(255,255,255,0.06); scroll-margin-top: 16px; }
-      .rmp-inner { max-width: 1180px; margin: 0 auto; }
-      .rmp-head { margin-bottom: 24px; }
-      .rmp-eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-bottom: 10px; }
-      .rmp-title { font-size: clamp(26px, 3.1vw, 44px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 10px; }
-      .rmp-title .serif-i { font-weight: 400; }
-      .rmp-sub { color: #a4a9b3; font-size: clamp(14px, 1.25vw, 17px); max-width: 42em; line-height: 1.5; }
-      .rmp-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: rgba(255,255,255,0.55); border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
-      .rmp-all:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
-      .rmp-tracks { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 20px; }
-      .rmp-tab { border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.62); border-radius: 999px; padding: 9px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-      .rmp-tab:hover { color: #fff; border-color: rgba(255,255,255,0.34); background: rgba(255,255,255,0.06); }
-      .rmp-tab.is-active { color: #000; background: #fff; border-color: #fff; }
-      .rmp-track { display: none; position: relative; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-      .rmp-track.is-active { display: grid; }
-      .rmp-node { position: relative; display: flex; flex-direction: column; min-height: 186px; padding: 15px 15px 13px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
-      .rmp-node:hover { border-color: rgba(255,255,255,0.32); transform: translateY(-2px); }
-      .rmp-node.is-done { border-color: rgba(48,150,255,0.5); background: linear-gradient(180deg, rgba(48,150,255,0.11), rgba(48,150,255,0.03)); }
-      .rmp-node::after { content: ''; position: absolute; top: 32px; left: calc(100% + 1px); width: 12px; height: 1px; background: rgba(255,255,255,0.16); }
-      .rmp-node:last-child::after { display: none; }
-      .rmp-num { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-bottom: 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.35); font-family: 'DM Mono', monospace; font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,0.7); transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-      .rmp-node.is-done .rmp-num { background: #3096ff; border-color: #3096ff; color: #fff; }
-      .rmp-body { display: flex; flex-direction: column; flex: 1; gap: 6px; }
-      .rmp-link { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; }
-      .rmp-link::after { content: ''; position: absolute; inset: 0; border-radius: 14px; z-index: 1; }
-      .rmp-link:focus-visible { outline: none; }
-      .rmp-link:focus-visible::after { outline: 2px solid #3096ff; outline-offset: 2px; }
-      .rmp-step-title { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.28; color: #fff; }
-      .rmp-step-desc { font-size: 12px; line-height: 1.45; color: #8b9099; }
-      .rmp-tag { align-self: flex-start; margin-top: auto; padding: 3px 8px; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
-      .rmp-toggle { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 10px; color: rgba(255,255,255,0.4); cursor: pointer; user-select: none; -webkit-user-select: none; }
-      .rmp-toggle:hover { color: rgba(255,255,255,0.72); }
-      .rmp-toggle input { width: 14px; height: 14px; margin: 0; accent-color: #3096ff; cursor: pointer; }
-      .rmp-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
-      .rmp-bar { flex: 1 1 160px; min-width: 110px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-      .rmp-bar-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0064FF, #3096ff); transition: width 0.35s ease; }
-      .rmp-count { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.55); white-space: nowrap; }
-      .rmp-reset { border: 0; background: none; padding: 0; font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: underline; text-underline-offset: 2px; }
-      .rmp-reset:hover { color: #fff; }
-      .rmp-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: #fff; color: #000; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; transition: background 0.2s ease; }
-      .rmp-cta:hover { background: #e6e6e6; }
-      @media (max-width: 1399px) {
-        .rmp-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .rmp-node { min-height: 172px; }
-        .rmp-node:nth-child(3n)::after { display: none; }
-      }
-      @media (max-width: 900px) {
-        .rmp-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .rmp-node::after { display: block; }
-        .rmp-node:nth-child(2n)::after { display: none; }
-        .rmp-node:last-child::after { display: none; }
-      }
-      @media (max-width: 640px) {
-        .rmp-sec { padding: 44px 20px 52px; scroll-margin-top: 64px; }
-        .rmp-track { grid-template-columns: 1fr; gap: 10px; padding-left: 24px; }
-        .rmp-track::before { content: ''; position: absolute; left: 14px; top: 16px; bottom: 16px; width: 1px; background: rgba(255,255,255,0.14); }
-        .rmp-node { min-height: 0; padding: 14px 14px 12px 16px; }
-        .rmp-node::after { display: none !important; }
-        .rmp-num { position: absolute; left: -24px; top: 14px; width: 28px; height: 28px; margin: 0; font-size: 10px; background: #000000; }
-        .rmp-node.is-done .rmp-num { background: #3096ff; }
-        .rmp-foot { gap: 12px; }
-        .rmp-cta { width: 100%; justify-content: center; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .rmp-node, .rmp-tab, .rmp-bar-fill, .rmp-cta { transition: none; }
-      }
 
       /* ── Roadmap catalog ── */
       .rm-hero { padding: 64px clamp(20px, 6vw, 80px) 34px; background: radial-gradient(ellipse at 20% 0%, rgba(48,150,255,0.14), transparent 55%), #000; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -862,36 +821,36 @@
       .rmg-band { padding: 46px clamp(16px, 5vw, 64px) 40px; background: #000000; border-bottom: 1px solid rgba(255,255,255,0.08); }
       .rmg-wrap { max-width: 1180px; margin: 0 auto; }
       .rmg-head { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: end; margin-bottom: 22px; }
-      .rmg-eyebrow { font-family:'DM Mono', monospace!important; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 12px; }
-      .rmg-heading { font-family: 'Newsreader', Georgia, serif !important; font-size: clamp(30px, 3.8vw, 46px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.04; margin-bottom: 12px; }
+      .rmg-eyebrow { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 12px; }
+      .rmg-heading { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: clamp(30px, 3.8vw, 46px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.04; margin-bottom: 12px; }
       .rmg-sub { max-width: 46em; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.66); }
       .rmg-progress { padding: 16px; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; background: rgba(255,255,255,0.02); }
       .rmg-progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-      .rmg-progress-label { font-family:'DM Mono', monospace!important; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
+      .rmg-progress-label { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
       .rmg-progress-count { font-size: 12px; color: rgba(255,255,255,0.66); }
       .rmg-progress-count strong { color: #fff; font-size: 14px; }
       .rmg-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
       .rmg-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #0057DE, #2f7bff); transition: width 0.25s ease; }
       .rmg-progress-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-      .rmg-progress-foot span { font-family:'DM Mono', monospace!important; font-size: 11px; color: rgba(255,255,255,0.62); }
-      .rmg-reset { border: 1px solid rgba(255,255,255,0.32); background: none; color: rgba(255,255,255,0.82); border-radius: 999px; min-height: 44px; padding: 0 16px; font-family:inherit!important; font-size: 12px; cursor: pointer; }
+      .rmg-progress-foot span { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.62); }
+      .rmg-reset { border: 1px solid rgba(255,255,255,0.32); background: none; color: rgba(255,255,255,0.82); border-radius: 999px; min-height: 44px; padding: 0 16px; font-family:inherit !important; font-size: 12px; cursor: pointer; }
       .rmg-reset:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
 
       .rmg-panel { border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; background: #0a0a0a; overflow: hidden; }
       .rmg-toolbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #0d0d0d; }
       .rmg-find { position: relative; flex: 0 1 240px; min-width: 150px; }
       .rmg-find span[aria-hidden] { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: rgba(255,255,255,0.6); pointer-events: none; }
-      .rmg-find input { width: 100%; height: 44px; padding: 0 74px 0 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24); background: #111; color: #fff; font-family:inherit!important; font-size: 13px; outline: none; }
+      .rmg-find input { width: 100%; height: 44px; padding: 0 74px 0 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24); background: #111; color: #fff; font-family:inherit !important; font-size: 13px; outline: none; }
       .rmg-find input::placeholder { color: rgba(255,255,255,0.6); }
       .rmg-find input:focus { border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47,123,255,0.2); }
-      .rmg-find em { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-family:'DM Mono', monospace!important; font-size: 11px; font-style: normal; color: rgba(255,255,255,0.62); }
+      .rmg-find em { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; font-style: normal; color: rgba(255,255,255,0.62); }
       .rmg-chips { display: flex; flex-wrap: nowrap; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
       .rmg-chips::-webkit-scrollbar { display: none; }
-      .rmg-chip { flex: 0 0 auto; white-space: nowrap; border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.8); border-radius: 999px; min-height: 44px; padding: 0 14px; font-family:'DM Mono', monospace!important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
+      .rmg-chip { flex: 0 0 auto; white-space: nowrap; border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.8); border-radius: 999px; min-height: 44px; padding: 0 14px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
       .rmg-chip:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
       .rmg-chip.is-active, .rmg-chip[aria-current="true"] { background: #fff; border-color: #fff; color: #0a0a0a; }
       .rmg-legendbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #0b0b0b; }
-      .rmg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family:'DM Mono', monospace!important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
+      .rmg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
       .rmg-legend span { display: inline-flex; align-items: center; gap: 6px; }
       .rmg-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28); display: inline-block; flex: 0 0 auto; }
       .rmg-swatch-topic { background: #fff; }
@@ -899,18 +858,18 @@
       .rmg-swatch-done { background: #0057DE; border: 2px solid #8fc0ff; }
       .rmg-swatch-learning { background: #0f2f66; border: 2px dashed #8fc0ff; }
       .rmg-swatch-skip { background: #141414; border: 2px dotted rgba(255,255,255,0.55); }
-      .rmg-pan-hint { margin-left: auto; font-family:'DM Mono', monospace!important; font-size: 11px; color: rgba(255,255,255,0.5); }
+      .rmg-pan-hint { margin-left: auto; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.5); }
       .rmg-zoom { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex: 0 0 auto; }
-      .rmg-zoom button { min-width: 44px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.88); font-family:'DM Mono', monospace!important; font-size: 13px; line-height: 1; cursor: pointer; }
+      .rmg-zoom button { min-width: 44px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.88); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 13px; line-height: 1; cursor: pointer; }
       .rmg-zoom button:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
 
       .rmg-canvas { overflow: auto; max-height: min(74vh, 860px); padding: 16px 12px 10px; background: #070707; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.28) transparent; overscroll-behavior: contain; cursor: grab; }
       .rmg-canvas.is-dragging { cursor: grabbing; }
       .rmg-canvas.is-expanded { max-height: none; }
-      .rmg-svg { display: block; width: 100%; height: auto; font-family: 'Gilroy', 'Inter', system-ui, sans-serif!important; }
-      .rmg-title-text { font-family: 'Newsreader', Georgia, serif !important; font-size: 30px; fill: #fff; font-weight: 400; letter-spacing: -0.01em; }
-      .rmg-section-label { font-family: 'Newsreader', Georgia, serif !important; font-size: 21px; fill: rgba(255,255,255,0.88); font-weight: 400; }
-      .rmg-section-outcome { fill: rgba(255,255,255,0.62); font-family: 'Gilroy', 'Inter', system-ui, sans-serif!important; }
+      .rmg-svg { display: block; width: 100%; height: auto; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+      .rmg-title-text { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 30px; fill: #fff; font-weight: 400; letter-spacing: -0.01em; }
+      .rmg-section-label { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 21px; fill: rgba(255,255,255,0.88); font-weight: 400; }
+      .rmg-section-outcome { fill: rgba(255,255,255,0.62); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
       .rmg-node { cursor: pointer; }
       .rmg-node:focus { outline: none; }
       .rmg-node:focus rect { stroke: #2f7bff; stroke-width: 3; }
@@ -920,9 +879,6 @@
       .rmg-subtopic:hover rect { fill: #171717; stroke: rgba(255,255,255,0.55); }
       .rmg-topic text { fill: #0a0a0a; }
       .rmg-subtopic text { fill: #e6e6e6; }
-      .rmg-button text { fill: #0a0a0a; font-weight: 500; }
-      .rmg-button:hover rect { fill: #0057DE; stroke: #0057DE; }
-      .rmg-button:hover text { fill: #fff; }
       .rmg-node text { pointer-events: none; }
       .rmg-node.is-match rect { stroke: #2f7bff; stroke-width: 3.5; }
       .rmg-node.is-dim { opacity: 0.16; }
@@ -940,45 +896,45 @@
       .rmg-list-phase-head::after { content: '▾'; margin-left: 2px; font-size: 12px; color: rgba(255,255,255,0.6); }
       .rmg-list-phase.is-collapsed .rmg-list-phase-head::after { content: '▸'; }
       .rmg-list-phase.is-collapsed .rmg-list-topics { display: none; }
-      .rmg-list-num { font-family:'DM Mono', monospace!important; font-size: 11px; color: #2f7bff; }
-      .rmg-list-phase-head h3 { font-family: 'Newsreader', Georgia, serif !important; font-size: 18px; font-weight: 400; letter-spacing: -0.01em; color: #fff; }
-      .rmg-list-count { margin-left: auto; font-family:'DM Mono', monospace!important; font-size: 11px; color: rgba(255,255,255,0.62); }
+      .rmg-list-num { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: #2f7bff; }
+      .rmg-list-phase-head h3 { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 18px; font-weight: 400; letter-spacing: -0.01em; color: #fff; }
+      .rmg-list-count { margin-left: auto; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.62); }
       .rmg-list-outcome { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,0.62); }
       .rmg-list-topics { list-style: none; display: grid; gap: 8px; }
-      .rmg-list-topic { width: 100%; text-align: left; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid #fff; background: #fff; color: #0a0a0a; font-family:inherit!important; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+      .rmg-list-topic { width: 100%; text-align: left; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid #fff; background: #fff; color: #0a0a0a; font-family:inherit !important; font-size: 14.5px; font-weight: 600; cursor: pointer; }
       .rmg-list-topic[data-status="done"], .rmg-list-sub[data-status="done"] { background: #0057DE; border: 3px solid #8fc0ff; color: #fff; }
       .rmg-list-topic[data-status="learning"], .rmg-list-sub[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #dce9ff; }
       .rmg-list-topic[data-status="skip"], .rmg-list-sub[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.62); text-decoration: line-through; }
       .rmg-list-subs { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-      .rmg-list-sub { min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24); background: #141414; color: #e6e6e6; font-family:inherit!important; font-size: 13px; cursor: pointer; }
+      .rmg-list-sub { min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24); background: #141414; color: #e6e6e6; font-family:inherit !important; font-size: 13px; cursor: pointer; }
 
-      .rmg-note { margin-top: 12px; font-family:'DM Mono', monospace!important; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.62); }
-      .rmg-note kbd { border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; padding: 0 4px; font-family:inherit!important; }
-      .rmg-note-mobile { display: none; }
-      .rmg-related-mobile { display: none; gap: 8px; padding: 4px 14px 18px; background: #0a0a0a; }
-      .rmg-related-mobile a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.88); text-decoration: none; font-size: 13px; }
-      .rmg-related-mobile a:hover { border-color: rgba(47,123,255,0.7); color: #fff; }
+      .rmg-note { margin-top: 12px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.62); }
+
 
       .rmg-drawer[hidden] { display: none; }
       .rmg-drawer { position: fixed; inset: 0; z-index: 120; }
       .rmg-drawer-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(3px); }
       .rmg-drawer-panel { position: absolute; top: 0; right: 0; height: 100%; width: min(600px, 100%); display: flex; flex-direction: column; background: #000000; border-left: 1px solid rgba(255,255,255,0.12); box-shadow: -24px 0 60px rgba(0,0,0,0.55); overflow-y: auto; }
       .rmg-drawer-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #000000; }
-      .rmg-drawer-kicker { font-family:'DM Mono', monospace!important; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #2f7bff; margin-bottom: 8px; }
-      .rmg-drawer-title { font-family: 'Newsreader', Georgia, serif !important; font-size: clamp(24px, 3.4vw, 32px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
+      .rmg-drawer-kicker { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #2f7bff; margin-bottom: 8px; }
+      .rmg-drawer-title { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: clamp(24px, 3.4vw, 32px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
       .rmg-drawer-phase { margin-top: 8px; font-size: 12.5px; color: rgba(255,255,255,0.62); }
       .rmg-drawer-close { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
       .rmg-drawer-close:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.7); }
+      .rmg-drawer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .rmg-drawer-copy { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); font-family:inherit !important; font-size: 12px; cursor: pointer; }
+      .rmg-drawer-copy:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.7); }
       .rmg-drawer-body { padding: 22px 24px 34px; display: grid; gap: 22px; }
       .rmg-drawer-summary { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.78); }
+      .rmg-drawer-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.74); }
       .rmg-status { display: flex; flex-wrap: wrap; gap: 8px; }
-      .rmg-status button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); color: #fff; font-family:inherit!important; font-size: 13px; font-weight: 500; }
+      .rmg-status button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); color: #fff; font-family:inherit !important; font-size: 13px; font-weight: 500; }
       .rmg-status button:hover { border-color: rgba(255,255,255,0.7); }
       .rmg-status button.is-active[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #dce9ff; }
       .rmg-status button.is-active[data-status="done"] { background: #0057DE; border: 3px solid #8fc0ff; color: #fff; }
       .rmg-status button.is-active[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.72); }
-      .rmg-status kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-family:'DM Mono', monospace!important; font-size: 10px; opacity: 0.75; }
-      .rmg-drawer-block h3 { font-size: 11px; font-family:'DM Mono', monospace!important; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px; }
+      .rmg-status kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-family:'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important; font-size: 10px; opacity: 0.75; }
+      .rmg-drawer-block h3 { font-size: 11px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px; }
       .rmg-drawer-block ul { list-style: none; display: grid; gap: 8px; }
       .rmg-drawer-block li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.74); }
       .rmg-drawer-block li::before { content: ""; position: absolute; left: 2px; top: 0.58em; width: 7px; height: 7px; border-radius: 2px; background: #2f7bff; }
@@ -986,7 +942,7 @@
       .rmg-drawer-links a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.02); font-size: 13px; color: rgba(255,255,255,0.88); }
       .rmg-drawer-links a:hover { border-color: rgba(47,123,255,0.7); background: rgba(47,123,255,0.06); color: #fff; }
       .rmg-drawer-nav { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
-      .rmg-drawer-nav button { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); border-radius: 999px; font-family:inherit!important; font-size: 13px; cursor: pointer; }
+      .rmg-drawer-nav button { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); border-radius: 999px; font-family:inherit !important; font-size: 13px; cursor: pointer; }
       .rmg-drawer-nav button:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
       .rmg-drawer-nav button[disabled] { opacity: 0.4; cursor: not-allowed; }
 
@@ -1005,9 +961,6 @@
         .rmg-legendbar { padding: 10px 14px; }
         .rmg-legend { font-size: 11px; gap: 8px 14px; }
         .rmg-pan-hint { display: none; }
-        .rmg-note-desktop { display: none; }
-        .rmg-note-mobile { display: inline; }
-        .rmg-related-mobile { display: grid; }
         .rmg-drawer-panel { width: 100%; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1017,30 +970,9 @@
   <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
-      <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
-    <link rel="alternate" type="text/plain" title="TCC full reference for AI assistants (llms-full.txt)" href="/llms-full.txt" />
-    <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
-    <link rel="alternate" type="application/jsonl" title="TCC Q&A bank (faq.jsonl)" href="/faq.jsonl" />
-    <link rel="alternate" type="text/plain" title="TCC AI crawler policy (ai.txt)" href="/ai.txt" />
-    <!-- tcc-ga4: G-PW4XP93899 · cookieless -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-            gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-        });
-      gtag('js', new Date());
-      gtag('config', 'G-PW4XP93899');
-    </script>
-  <noscript><style id="reveal-noscript">.reveal{opacity:1!important;transform:none!important}</style></noscript>
-</head>
+  </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <div class="loader" id="loader"><p class="loader-text">Patience—you're about to be impressed.</p></div>
 
     <div class="app-shell baseline-root" id="app">
       <!-- Desktop sidebar nav (TCC aside) -->
@@ -1064,18 +996,13 @@
         </div>
       </aside>
 
-      <!-- Desktop top bar (growthx header) -->
-      <header class="topbar" id="topbar">
-        <button class="topbar-cta" type="button" onclick="window.location.href='/become-a-member'">Become a member</button>
-      </header>
-
       <!-- Scrollable main -->
       <main class="main-scroll" id="main-content" tabindex="-1">
         <!-- Mobile top header -->
         <header class="mobile-header">
           <a href="/" class="brand-serif mobile-brand">thecodingcompany</a>
           <div class="mobile-actions">
-            <a href="/login" class="mobile-login" aria-label="Login"></a>
+            <a href="/login" class="mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
             <button class="mobile-cta" type="button" onclick="window.location.href='/become-a-member'">Become a member</button>
           </div>
         </header>
@@ -1092,12 +1019,12 @@
               </nav>
               <p class="rd-eyebrow">Skill based roadmap</p>
               <h1 class="rd-title">CSS <span class="serif-i">roadmap</span></h1>
-              <p class="rd-sub">Build working knowledge of CSS, from the fundamentals to the patterns teams use in production.</p>
+              <p class="rd-sub">Open the CSS map to study its phases, complete a local exercise and track progress in your browser.</p>
               <div class="rd-actions">
-                <a class="rd-btn" href="#roadmap-map">Start the TCC path <span aria-hidden="true">&darr;</span></a>
+                <a class="rd-btn" href="#roadmap-map">Open the map <span aria-hidden="true">&darr;</span></a>
                 <a class="rd-back-link" href="/roadmaps/"><span aria-hidden="true">&larr;</span> All 100 roadmaps</a>
               </div>
-              <p class="rd-attrib">An original TCC study plan built for learners in India. Everything on this page stays on The Coding Company; nothing here sends you to a third-party roadmap site.</p>
+              <p class="rd-attrib">Original TCC study plan. Each node names a topic, an exercise and a progress status.</p>
             </div>
           </section>
 
@@ -1108,7 +1035,7 @@
                 <div>
                   <p class="rmg-eyebrow">Interactive tree diagram</p>
                   <h2 class="rmg-heading" id="rmg-heading">The CSS map</h2>
-                  <p class="rmg-sub">Every stage is a node. Click any topic to open its TCC study note, mark it Learning, Done, or Skip, and keep your progress on this device.</p>
+                  <p class="rmg-sub">Open any CSS node to read its concept, run its exercise and mark your status. Mark nodes Learning, Done, or Skip; progress stays on this device.</p>
                 </div>
                 <div class="rmg-progress" aria-live="polite">
                   <div class="rmg-progress-top">
@@ -1156,31 +1083,31 @@
                 <div class="rmg-canvas" id="rmg-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">
 <svg class="rmg-svg" viewBox="-580 -30 1160 2398" role="group" aria-labelledby="rmg-svg-title rmg-svg-desc" preserveAspectRatio="xMidYMin meet">
 <title id="rmg-svg-title">Interactive map: CSS</title>
-<desc id="rmg-svg-desc">Interactive tree diagram of the CSS roadmap. Every node opens a TCC study note with practice links.</desc>
+<desc id="rmg-svg-desc">Open any CSS node to read its concept, run its exercise and mark your status.</desc>
 <g class="rmg-section" id="rmg-phase-1" data-section-index="1">
         <rect x="-560" y="78" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="112" class="rmg-section-label" font-size="21">01. Foundations</text>
-        <text x="-534" y="136" class="rmg-section-outcome" font-size="12.5">Learn what CSS is used for</text>
+        <text x="-534" y="136" class="rmg-section-outcome" font-size="12.5">Begin with Selectors.</text>
       </g>
 <g class="rmg-section" id="rmg-phase-2" data-section-index="2">
         <rect x="-560" y="530" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="564" class="rmg-section-label" font-size="21">02. Core skills</text>
-        <text x="-534" y="588" class="rmg-section-outcome" font-size="12.5">Learn the syntax and core concepts</text>
+        <text x="-534" y="588" class="rmg-section-outcome" font-size="12.5">Begin with Flexbox.</text>
       </g>
 <g class="rmg-section" id="rmg-phase-3" data-section-index="3">
         <rect x="-560" y="982" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1016" class="rmg-section-label" font-size="21">03. Build</text>
-        <text x="-534" y="1040" class="rmg-section-outcome" font-size="12.5">Structure a small project</text>
+        <text x="-534" y="1040" class="rmg-section-outcome" font-size="12.5">Begin with Design tokens.</text>
       </g>
 <g class="rmg-section" id="rmg-phase-4" data-section-index="4">
         <rect x="-560" y="1434" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1468" class="rmg-section-label" font-size="21">04. Specialize</text>
-        <text x="-534" y="1492" class="rmg-section-outcome" font-size="12.5">Study real-world patterns</text>
+        <text x="-534" y="1492" class="rmg-section-outcome" font-size="12.5">Begin with Performance.</text>
       </g>
 <g class="rmg-section" id="rmg-phase-5" data-section-index="5">
         <rect x="-560" y="1886" width="1120" height="418" rx="16" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"></rect>
         <text x="-534" y="1920" class="rmg-section-label" font-size="21">05. Career</text>
-        <text x="-534" y="1944" class="rmg-section-outcome" font-size="12.5">Build a capstone project</text>
+        <text x="-534" y="1944" class="rmg-section-outcome" font-size="12.5">Begin with Interviews.</text>
       </g>
 <path d="M0,70 L0,2298" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
 <path d="M0,174 C26.5,174 26.5,174 53,174" fill="none" stroke="rgba(47,123,255,.85)" stroke-width="2.2" stroke-linecap="round"></path>
@@ -1409,26 +1336,6 @@
           <rect x="293" y="2253" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="2274" text-anchor="middle" dominant-baseline="middle" font-size="14.5">Reviews</text>
         </g>
-<g class="rmg-linksgroup">
-        <rect x="-560" y="2382" width="1120" height="188" rx="16" fill="rgba(47,123,255,.04)" stroke="rgba(47,123,255,.35)" stroke-width="1.4" stroke-dasharray="5 5"></rect>
-        <text x="-534" y="2414" font-size="21" class="rmg-section-label">Keep going: related TCC roadmaps</text>
-      </g>
-<a class="rmg-node rmg-button" href="/roadmaps/vibe-coding/" aria-label="Vibe Coding roadmap">
-          <rect x="-510" y="2435" width="320" height="42" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="-350" y="2457" text-anchor="middle" dominant-baseline="middle" font-size="15" fill="#0a0a0a">Vibe Coding</text>
-        </a>
-<a class="rmg-node rmg-button" href="/roadmaps/python/" aria-label="Python roadmap">
-          <rect x="-160" y="2435" width="320" height="42" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="0" y="2457" text-anchor="middle" dominant-baseline="middle" font-size="15" fill="#0a0a0a">Python</text>
-        </a>
-<a class="rmg-node rmg-button" href="/roadmaps/python-data-analysis/" aria-label="Python for Data Analysis roadmap">
-          <rect x="190" y="2435" width="320" height="42" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="350" y="2457" text-anchor="middle" dominant-baseline="middle" font-size="15" fill="#0a0a0a">Python for Data Analysis</text>
-        </a>
-<a class="rmg-node rmg-button" href="/roadmaps/r-programming/" aria-label="R Programming roadmap">
-          <rect x="-510" y="2501" width="320" height="42" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
-          <text x="-350" y="2523" text-anchor="middle" dominant-baseline="middle" font-size="15" fill="#0a0a0a">R Programming</text>
-        </a>
 </svg>
                 </div>
 
@@ -1439,7 +1346,7 @@
                 <h3>Foundations</h3>
                 <span class="rmg-list-count" data-phase-count="1">0/9</span>
               </div>
-              <p class="rmg-list-outcome">Learn what CSS is used for</p>
+              <p class="rmg-list-outcome">Begin with Selectors.</p>
               <ul class="rmg-list-topics">
                 <li>
                   <button type="button" class="rmg-list-topic" data-node-id="selectors">Selectors</button>
@@ -1470,7 +1377,7 @@
                 <h3>Core skills</h3>
                 <span class="rmg-list-count" data-phase-count="2">0/9</span>
               </div>
-              <p class="rmg-list-outcome">Learn the syntax and core concepts</p>
+              <p class="rmg-list-outcome">Begin with Flexbox.</p>
               <ul class="rmg-list-topics">
                 <li>
                   <button type="button" class="rmg-list-topic" data-node-id="flexbox">Flexbox</button>
@@ -1501,7 +1408,7 @@
                 <h3>Build</h3>
                 <span class="rmg-list-count" data-phase-count="3">0/9</span>
               </div>
-              <p class="rmg-list-outcome">Structure a small project</p>
+              <p class="rmg-list-outcome">Begin with Design tokens.</p>
               <ul class="rmg-list-topics">
                 <li>
                   <button type="button" class="rmg-list-topic" data-node-id="design-tokens">Design tokens</button>
@@ -1532,7 +1439,7 @@
                 <h3>Specialize</h3>
                 <span class="rmg-list-count" data-phase-count="4">0/9</span>
               </div>
-              <p class="rmg-list-outcome">Study real-world patterns</p>
+              <p class="rmg-list-outcome">Begin with Performance.</p>
               <ul class="rmg-list-topics">
                 <li>
                   <button type="button" class="rmg-list-topic" data-node-id="performance">Performance</button>
@@ -1563,7 +1470,7 @@
                 <h3>Career</h3>
                 <span class="rmg-list-count" data-phase-count="5">0/9</span>
               </div>
-              <p class="rmg-list-outcome">Build a capstone project</p>
+              <p class="rmg-list-outcome">Begin with Interviews.</p>
               <ul class="rmg-list-topics">
                 <li>
                   <button type="button" class="rmg-list-topic" data-node-id="interviews">Interviews</button>
@@ -1589,10 +1496,9 @@
               </ul>
             </li>
                 </ol>
-                <div class="rmg-related-mobile" aria-label="Related TCC roadmaps"><a href="/roadmaps/vibe-coding/">Vibe Coding <span aria-hidden="true">&rarr;</span></a><a href="/roadmaps/python/">Python <span aria-hidden="true">&rarr;</span></a><a href="/roadmaps/python-data-analysis/">Python for Data Analysis <span aria-hidden="true">&rarr;</span></a><a href="/roadmaps/r-programming/">R Programming <span aria-hidden="true">&rarr;</span></a></div>
               </div>
 
-              <p class="rmg-note"><span class="rmg-note-desktop">Tip: drag to pan, use the find box, or press <kbd>Enter</kbd> on a node.</span><span class="rmg-note-mobile">Tip: tap a topic to open its study note.</span> Progress is stored in your browser only.</p>
+              <p class="rmg-note">Drag to pan on desktop or tap a node on touch screens. Progress is stored in your browser only.</p>
             </div>
           </section>
 
@@ -1605,7 +1511,10 @@
                   <h2 class="rmg-drawer-title" id="rmg-drawer-title">Topic</h2>
                   <p class="rmg-drawer-phase" id="rmg-drawer-phase"></p>
                 </div>
-                <button type="button" class="rmg-drawer-close" id="rmg-drawer-close" aria-label="Close topic details">&times;</button>
+                <div class="rmg-drawer-actions">
+                  <button type="button" class="rmg-drawer-copy" id="rmg-copy-link">Copy link</button>
+                  <button type="button" class="rmg-drawer-close" id="rmg-drawer-close" aria-label="Close topic details">&times;</button>
+                </div>
               </div>
               <div class="rmg-drawer-body">
                 <p class="rmg-drawer-summary" id="rmg-drawer-summary"></p>
@@ -1615,22 +1524,24 @@
                   <button type="button" data-status="skip" id="rmg-status-skip">Skip <kbd>S</kbd></button>
                 </div>
                 <div class="rmg-drawer-block">
+                  <h3>Why it matters</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-why"></p>
+                </div>
+                <div class="rmg-drawer-block">
                   <h3>What to cover</h3>
                   <ul id="rmg-drawer-bullets"></ul>
                 </div>
                 <div class="rmg-drawer-block">
-                  <h3>Practice on TCC</h3>
-                  <div class="rmg-drawer-links">
-                    <a href="/prep+/">Prep+ drills <span aria-hidden="true">&rarr;</span></a>
-                    <a href="/domains/">Domain courses <span aria-hidden="true">&rarr;</span></a>
-                    <a href="/bootcamps/">CERT+ tracks <span aria-hidden="true">&rarr;</span></a>
-                  </div>
+                  <h3>Safe exercise</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-exercise"></p>
                 </div>
                 <div class="rmg-drawer-block">
-                  <h3>Keep moving</h3>
-                  <div class="rmg-drawer-links" id="rmg-drawer-related">
-                    <a href="/roadmaps/">All 100 roadmaps <span aria-hidden="true">&rarr;</span></a>
-                  </div>
+                  <h3>Practitioner note</h3>
+                  <p class="rmg-drawer-text" id="rmg-drawer-insight"></p>
+                </div>
+                <div class="rmg-drawer-block" id="rmg-refs-block" hidden>
+                  <h3>Primary references</h3>
+                  <div class="rmg-drawer-links" id="rmg-drawer-refs"></div>
                 </div>
                 <div class="rmg-drawer-nav">
                   <button type="button" id="rmg-prev">&larr; Previous</button>
@@ -1640,89 +1551,69 @@
             </aside>
           </div>
 
-          <script type="application/json" id="rmg-data">{"slug":"css","title":"CSS","phases":[{"title":"Foundations","count":9},{"title":"Core skills","count":9},{"title":"Build","count":9},{"title":"Specialize","count":9},{"title":"Career","count":9}],"topics":[{"id":"selectors","label":"Selectors","summary":"","phase":"Foundations","subs":[{"id":"selectors-specificity","label":"Specificity","summary":""},{"id":"selectors-cascade","label":"Cascade","summary":""}]},{"id":"selectors-specificity","label":"Specificity","summary":"","phase":"Foundations","parent":"Selectors","parentId":"selectors"},{"id":"selectors-cascade","label":"Cascade","summary":"","phase":"Foundations","parent":"Selectors","parentId":"selectors"},{"id":"box-model","label":"Box model","summary":"","phase":"Foundations","subs":[{"id":"box-model-margin","label":"Margin","summary":""},{"id":"box-model-padding","label":"Padding","summary":""}]},{"id":"box-model-margin","label":"Margin","summary":"","phase":"Foundations","parent":"Box model","parentId":"box-model"},{"id":"box-model-padding","label":"Padding","summary":"","phase":"Foundations","parent":"Box model","parentId":"box-model"},{"id":"typography","label":"Typography","summary":"","phase":"Foundations","subs":[{"id":"typography-fonts","label":"Fonts","summary":""},{"id":"typography-line-height","label":"Line height","summary":""}]},{"id":"typography-fonts","label":"Fonts","summary":"","phase":"Foundations","parent":"Typography","parentId":"typography"},{"id":"typography-line-height","label":"Line height","summary":"","phase":"Foundations","parent":"Typography","parentId":"typography"},{"id":"flexbox","label":"Flexbox","summary":"","phase":"Core skills","subs":[{"id":"flexbox-alignment","label":"Alignment","summary":""},{"id":"flexbox-wrapping","label":"Wrapping","summary":""}]},{"id":"flexbox-alignment","label":"Alignment","summary":"","phase":"Core skills","parent":"Flexbox","parentId":"flexbox"},{"id":"flexbox-wrapping","label":"Wrapping","summary":"","phase":"Core skills","parent":"Flexbox","parentId":"flexbox"},{"id":"grid","label":"Grid","summary":"","phase":"Core skills","subs":[{"id":"grid-templates","label":"Templates","summary":""},{"id":"grid-areas","label":"Areas","summary":""}]},{"id":"grid-templates","label":"Templates","summary":"","phase":"Core skills","parent":"Grid","parentId":"grid"},{"id":"grid-areas","label":"Areas","summary":"","phase":"Core skills","parent":"Grid","parentId":"grid"},{"id":"responsive","label":"Responsive","summary":"","phase":"Core skills","subs":[{"id":"responsive-media-queries","label":"Media queries","summary":""},{"id":"responsive-container-queries","label":"Container queries","summary":""}]},{"id":"responsive-media-queries","label":"Media queries","summary":"","phase":"Core skills","parent":"Responsive","parentId":"responsive"},{"id":"responsive-container-queries","label":"Container queries","summary":"","phase":"Core skills","parent":"Responsive","parentId":"responsive"},{"id":"design-tokens","label":"Design tokens","summary":"","phase":"Build","subs":[{"id":"design-tokens-custom-properties","label":"Custom properties","summary":""},{"id":"design-tokens-themes","label":"Themes","summary":""}]},{"id":"design-tokens-custom-properties","label":"Custom properties","summary":"","phase":"Build","parent":"Design tokens","parentId":"design-tokens"},{"id":"design-tokens-themes","label":"Themes","summary":"","phase":"Build","parent":"Design tokens","parentId":"design-tokens"},{"id":"animations","label":"Animations","summary":"","phase":"Build","subs":[{"id":"animations-transitions","label":"Transitions","summary":""},{"id":"animations-keyframes","label":"Keyframes","summary":""}]},{"id":"animations-transitions","label":"Transitions","summary":"","phase":"Build","parent":"Animations","parentId":"animations"},{"id":"animations-keyframes","label":"Keyframes","summary":"","phase":"Build","parent":"Animations","parentId":"animations"},{"id":"architecture","label":"Architecture","summary":"","phase":"Build","subs":[{"id":"architecture-layers","label":"Layers","summary":""},{"id":"architecture-naming","label":"Naming","summary":""}]},{"id":"architecture-layers","label":"Layers","summary":"","phase":"Build","parent":"Architecture","parentId":"architecture"},{"id":"architecture-naming","label":"Naming","summary":"","phase":"Build","parent":"Architecture","parentId":"architecture"},{"id":"performance","label":"Performance","summary":"","phase":"Specialize","subs":[{"id":"performance-critical-css","label":"Critical CSS","summary":""},{"id":"performance-containment","label":"Containment","summary":""}]},{"id":"performance-critical-css","label":"Critical CSS","summary":"","phase":"Specialize","parent":"Performance","parentId":"performance"},{"id":"performance-containment","label":"Containment","summary":"","phase":"Specialize","parent":"Performance","parentId":"performance"},{"id":"accessibility","label":"Accessibility","summary":"","phase":"Specialize","subs":[{"id":"accessibility-contrast","label":"Contrast","summary":""},{"id":"accessibility-reduced-motion","label":"Reduced motion","summary":""}]},{"id":"accessibility-contrast","label":"Contrast","summary":"","phase":"Specialize","parent":"Accessibility","parentId":"accessibility"},{"id":"accessibility-reduced-motion","label":"Reduced motion","summary":"","phase":"Specialize","parent":"Accessibility","parentId":"accessibility"},{"id":"modern-css","label":"Modern CSS","summary":"","phase":"Specialize","subs":[{"id":"modern-css-nesting","label":"Nesting","summary":""},{"id":"modern-css-has","label":":has","summary":""}]},{"id":"modern-css-nesting","label":"Nesting","summary":"","phase":"Specialize","parent":"Modern CSS","parentId":"modern-css"},{"id":"modern-css-has","label":":has","summary":"","phase":"Specialize","parent":"Modern CSS","parentId":"modern-css"},{"id":"interviews","label":"Interviews","summary":"","phase":"Career","subs":[{"id":"interviews-layout","label":"Layout","summary":""},{"id":"interviews-specificity","label":"Specificity","summary":""}]},{"id":"interviews-layout","label":"Layout","summary":"","phase":"Career","parent":"Interviews","parentId":"interviews"},{"id":"interviews-specificity","label":"Specificity","summary":"","phase":"Career","parent":"Interviews","parentId":"interviews"},{"id":"portfolio","label":"Portfolio","summary":"","phase":"Career","subs":[{"id":"portfolio-ui-build","label":"UI build","summary":""},{"id":"portfolio-case-study","label":"Case study","summary":""}]},{"id":"portfolio-ui-build","label":"UI build","summary":"","phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"portfolio-case-study","label":"Case study","summary":"","phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"collaboration","label":"Collaboration","summary":"","phase":"Career","subs":[{"id":"collaboration-design-systems","label":"Design systems","summary":""},{"id":"collaboration-reviews","label":"Reviews","summary":""}]},{"id":"collaboration-design-systems","label":"Design systems","summary":"","phase":"Career","parent":"Collaboration","parentId":"collaboration"},{"id":"collaboration-reviews","label":"Reviews","summary":"","phase":"Career","parent":"Collaboration","parentId":"collaboration"}]}</script>
+          <script type="application/json" id="rmg-data">{"slug":"css","title":"CSS","mapDescription":"","reviewed":"","references":[],"legacyIdMap":{},"phases":[{"title":"Foundations","outcome":"Begin with Selectors.","count":9},{"title":"Core skills","outcome":"Begin with Flexbox.","count":9},{"title":"Build","outcome":"Begin with Design tokens.","count":9},{"title":"Specialize","outcome":"Begin with Performance.","count":9},{"title":"Career","outcome":"Begin with Interviews.","count":9}],"topics":[{"id":"selectors","label":"Selectors","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"selectors-specificity","label":"Specificity","summary":"","note":null,"refs":[]},{"id":"selectors-cascade","label":"Cascade","summary":"","note":null,"refs":[]}]},{"id":"selectors-specificity","label":"Specificity","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Selectors","parentId":"selectors"},{"id":"selectors-cascade","label":"Cascade","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Selectors","parentId":"selectors"},{"id":"box-model","label":"Box model","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"box-model-margin","label":"Margin","summary":"","note":null,"refs":[]},{"id":"box-model-padding","label":"Padding","summary":"","note":null,"refs":[]}]},{"id":"box-model-margin","label":"Margin","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Box model","parentId":"box-model"},{"id":"box-model-padding","label":"Padding","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Box model","parentId":"box-model"},{"id":"typography","label":"Typography","summary":"","note":null,"refs":[],"phase":"Foundations","subs":[{"id":"typography-fonts","label":"Fonts","summary":"","note":null,"refs":[]},{"id":"typography-line-height","label":"Line height","summary":"","note":null,"refs":[]}]},{"id":"typography-fonts","label":"Fonts","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Typography","parentId":"typography"},{"id":"typography-line-height","label":"Line height","summary":"","note":null,"refs":[],"phase":"Foundations","parent":"Typography","parentId":"typography"},{"id":"flexbox","label":"Flexbox","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"flexbox-alignment","label":"Alignment","summary":"","note":null,"refs":[]},{"id":"flexbox-wrapping","label":"Wrapping","summary":"","note":null,"refs":[]}]},{"id":"flexbox-alignment","label":"Alignment","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Flexbox","parentId":"flexbox"},{"id":"flexbox-wrapping","label":"Wrapping","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Flexbox","parentId":"flexbox"},{"id":"grid","label":"Grid","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"grid-templates","label":"Templates","summary":"","note":null,"refs":[]},{"id":"grid-areas","label":"Areas","summary":"","note":null,"refs":[]}]},{"id":"grid-templates","label":"Templates","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Grid","parentId":"grid"},{"id":"grid-areas","label":"Areas","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Grid","parentId":"grid"},{"id":"responsive","label":"Responsive","summary":"","note":null,"refs":[],"phase":"Core skills","subs":[{"id":"responsive-media-queries","label":"Media queries","summary":"","note":null,"refs":[]},{"id":"responsive-container-queries","label":"Container queries","summary":"","note":null,"refs":[]}]},{"id":"responsive-media-queries","label":"Media queries","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Responsive","parentId":"responsive"},{"id":"responsive-container-queries","label":"Container queries","summary":"","note":null,"refs":[],"phase":"Core skills","parent":"Responsive","parentId":"responsive"},{"id":"design-tokens","label":"Design tokens","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"design-tokens-custom-properties","label":"Custom properties","summary":"","note":null,"refs":[]},{"id":"design-tokens-themes","label":"Themes","summary":"","note":null,"refs":[]}]},{"id":"design-tokens-custom-properties","label":"Custom properties","summary":"","note":null,"refs":[],"phase":"Build","parent":"Design tokens","parentId":"design-tokens"},{"id":"design-tokens-themes","label":"Themes","summary":"","note":null,"refs":[],"phase":"Build","parent":"Design tokens","parentId":"design-tokens"},{"id":"animations","label":"Animations","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"animations-transitions","label":"Transitions","summary":"","note":null,"refs":[]},{"id":"animations-keyframes","label":"Keyframes","summary":"","note":null,"refs":[]}]},{"id":"animations-transitions","label":"Transitions","summary":"","note":null,"refs":[],"phase":"Build","parent":"Animations","parentId":"animations"},{"id":"animations-keyframes","label":"Keyframes","summary":"","note":null,"refs":[],"phase":"Build","parent":"Animations","parentId":"animations"},{"id":"architecture","label":"Architecture","summary":"","note":null,"refs":[],"phase":"Build","subs":[{"id":"architecture-layers","label":"Layers","summary":"","note":null,"refs":[]},{"id":"architecture-naming","label":"Naming","summary":"","note":null,"refs":[]}]},{"id":"architecture-layers","label":"Layers","summary":"","note":null,"refs":[],"phase":"Build","parent":"Architecture","parentId":"architecture"},{"id":"architecture-naming","label":"Naming","summary":"","note":null,"refs":[],"phase":"Build","parent":"Architecture","parentId":"architecture"},{"id":"performance","label":"Performance","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"performance-critical-css","label":"Critical CSS","summary":"","note":null,"refs":[]},{"id":"performance-containment","label":"Containment","summary":"","note":null,"refs":[]}]},{"id":"performance-critical-css","label":"Critical CSS","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Performance","parentId":"performance"},{"id":"performance-containment","label":"Containment","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Performance","parentId":"performance"},{"id":"accessibility","label":"Accessibility","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"accessibility-contrast","label":"Contrast","summary":"","note":null,"refs":[]},{"id":"accessibility-reduced-motion","label":"Reduced motion","summary":"","note":null,"refs":[]}]},{"id":"accessibility-contrast","label":"Contrast","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Accessibility","parentId":"accessibility"},{"id":"accessibility-reduced-motion","label":"Reduced motion","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Accessibility","parentId":"accessibility"},{"id":"modern-css","label":"Modern CSS","summary":"","note":null,"refs":[],"phase":"Specialize","subs":[{"id":"modern-css-nesting","label":"Nesting","summary":"","note":null,"refs":[]},{"id":"modern-css-has","label":":has","summary":"","note":null,"refs":[]}]},{"id":"modern-css-nesting","label":"Nesting","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Modern CSS","parentId":"modern-css"},{"id":"modern-css-has","label":":has","summary":"","note":null,"refs":[],"phase":"Specialize","parent":"Modern CSS","parentId":"modern-css"},{"id":"interviews","label":"Interviews","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"interviews-layout","label":"Layout","summary":"","note":null,"refs":[]},{"id":"interviews-specificity","label":"Specificity","summary":"","note":null,"refs":[]}]},{"id":"interviews-layout","label":"Layout","summary":"","note":null,"refs":[],"phase":"Career","parent":"Interviews","parentId":"interviews"},{"id":"interviews-specificity","label":"Specificity","summary":"","note":null,"refs":[],"phase":"Career","parent":"Interviews","parentId":"interviews"},{"id":"portfolio","label":"Portfolio","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"portfolio-ui-build","label":"UI build","summary":"","note":null,"refs":[]},{"id":"portfolio-case-study","label":"Case study","summary":"","note":null,"refs":[]}]},{"id":"portfolio-ui-build","label":"UI build","summary":"","note":null,"refs":[],"phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"portfolio-case-study","label":"Case study","summary":"","note":null,"refs":[],"phase":"Career","parent":"Portfolio","parentId":"portfolio"},{"id":"collaboration","label":"Collaboration","summary":"","note":null,"refs":[],"phase":"Career","subs":[{"id":"collaboration-design-systems","label":"Design systems","summary":"","note":null,"refs":[]},{"id":"collaboration-reviews","label":"Reviews","summary":"","note":null,"refs":[]}]},{"id":"collaboration-design-systems","label":"Design systems","summary":"","note":null,"refs":[],"phase":"Career","parent":"Collaboration","parentId":"collaboration"},{"id":"collaboration-reviews","label":"Reviews","summary":"","note":null,"refs":[],"phase":"Career","parent":"Collaboration","parentId":"collaboration"}]}</script>
 
           <!-- ROADMAP GUIDE BODY -->
           <section class="rd-body">
             <div class="rd-wrap rd-layout">
               <div class="rd-main">
-                <h2 class="rd-h2">How to use this roadmap</h2>
+                <h2 class="rd-h2">Phase outcomes</h2>
+                <p class="rd-lede">Each phase lists the topics and checks for that stage of the roadmap.</p>
                 <ol class="rd-steps">
                   <li>
                     <span class="rd-step-n">01</span>
                     <div>
-                      <h3>Follow the five phases</h3>
-                      <p>Work through the interactive map above in order. Each phase lists the concrete outcomes to hit before you move on, so you always know what "done" looks like.</p>
+                      <h3>Foundations</h3>
+                      <p>Begin with Selectors.</p>
                     </div>
                   </li>
                   <li>
                     <span class="rd-step-n">02</span>
                     <div>
-                      <h3>Practice the fundamentals</h3>
-                      <p>Use <a href="/prep+/">TCC Prep+</a> to drill aptitude, programming, DSA, and interview questions while the concepts are fresh.</p>
+                      <h3>Core skills</h3>
+                      <p>Begin with Flexbox.</p>
                     </div>
                   </li>
                   <li>
                     <span class="rd-step-n">03</span>
                     <div>
-                      <h3>Build proof of work</h3>
-                      <p>Pair the roadmap with a <a href="/domains/">domain course</a> or <a href="/bootcamps/">CERT+ track</a> so you finish with projects and a credential, not just notes.</p>
+                      <h3>Build</h3>
+                      <p>Begin with Design tokens.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="rd-step-n">04</span>
+                    <div>
+                      <h3>Specialize</h3>
+                      <p>Begin with Performance.</p>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="rd-step-n">05</span>
+                    <div>
+                      <h3>Career</h3>
+                      <p>Begin with Interviews.</p>
                     </div>
                   </li>
                 </ol>
 
-                <h2 class="rd-h2">What to focus on</h2>
-                <div class="rd-focus">
-                  <article>
-                    <h3>Fundamentals</h3>
-                    <p>The core ideas behind CSS: vocabulary, mental models, and the concepts that show up in interviews.</p>
-                  </article>
-                  <article>
-                    <h3>Tooling</h3>
-                    <p>The tools, libraries, and workflows teams actually use, so your practice matches the job.</p>
-                  </article>
-                  <article>
-                    <h3>Projects</h3>
-                    <p>Small, shippable builds that turn the roadmap into evidence you can show a recruiter.</p>
-                  </article>
-                </div>
-
-                <div class="rd-official">
-                  <div>
-                    <h2 class="rd-h2">Want guided help?</h2>
-                    <p>Pair this plan with TCC mentorship, live cohorts, and placement support. We will review your progress and help you turn the phases into a portfolio.</p>
-                  </div>
-                  <a class="rd-btn" href="/placement/">See placements <span aria-hidden="true">&rarr;</span></a>
-                </div>
               </div>
 
               <aside class="rd-side" aria-label="Roadmap details">
                 <div class="rd-panel">
                   <p class="rd-panel-label">Collection</p>
                   <p class="rd-panel-value">Skill based</p>
-                  <p class="rd-panel-label">Practice with TCC</p>
-                  <a class="rd-side-link" href="/prep+/">Prep+ practice <span aria-hidden="true">&rarr;</span></a>
-                  <a class="rd-side-link" href="/domains/">Domain courses <span aria-hidden="true">&rarr;</span></a>
-                  <a class="rd-side-link" href="/bootcamps/">CERT+ certifications <span aria-hidden="true">&rarr;</span></a>
+                  <p class="rd-panel-label">Interactive nodes</p>
+                  <p class="rd-panel-value">45</p>
                 </div>
                 <div class="rd-panel">
                   <p class="rd-panel-label">Related roadmaps</p>
-                  <a class="rd-side-link" href="/roadmaps/vibe-coding/">Vibe Coding <span aria-hidden="true">&rarr;</span></a>
-                  <a class="rd-side-link" href="/roadmaps/python/">Python <span aria-hidden="true">&rarr;</span></a>
-                  <a class="rd-side-link" href="/roadmaps/python-data-analysis/">Python for Data Analysis <span aria-hidden="true">&rarr;</span></a>
-                  <a class="rd-side-link" href="/roadmaps/r-programming/">R Programming <span aria-hidden="true">&rarr;</span></a>
+                  <a class="rd-side-link" href="/roadmaps/ai-agents/">AI Agents <span aria-hidden="true">&rarr;</span></a>
+                  <a class="rd-side-link" href="/roadmaps/ai-product-builder/">AI Product Builders <span aria-hidden="true">&rarr;</span></a>
+                  <a class="rd-side-link" href="/roadmaps/angular/">Angular <span aria-hidden="true">&rarr;</span></a>
+                  <a class="rd-side-link" href="/roadmaps/aspnet-core/">ASP.NET Core <span aria-hidden="true">&rarr;</span></a>
                 </div>
-                <a class="rd-panel-cta" href="/roadmaps/">Browse all 100 roadmaps <span aria-hidden="true">&rarr;</span></a>
               </aside>
-            </div>
-          </section>
-
-          <!-- BACK TO CATALOG -->
-          <section class="rd-footer-cta">
-            <div class="rd-wrap">
-              <h2>Keep going.</h2>
-              <p>Pick another roadmap, or go back to the full catalog and choose the path that matches your next role.</p>
-              <a class="rd-btn" href="/roadmaps/">Back to all roadmaps <span aria-hidden="true">&rarr;</span></a>
             </div>
           </section>
 
@@ -1739,7 +1630,6 @@
                 <a href="/bootcamps/">CERT+</a>
                 <a href="/placement/">Placements</a>
                 <a href="/roadmaps/">Roadmaps</a>
-              
                 <a href="/worksim/">WorkSim (pilot)</a>
               </div>
             </div>
@@ -1781,12 +1671,6 @@
           topbar.classList.toggle('visible', scroller.scrollTop > 60);
         }
         if (topbar) { if (scroller) scroller.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
-
-        var loader = document.getElementById('loader');
-        if (loader) {
-          window.addEventListener('load', function () { setTimeout(function () { loader.classList.add('hide'); }, 400); });
-          setTimeout(function () { loader.classList.add('hide'); }, 3000);
-        }
 
         // catalog search + filters
         var search = document.getElementById('rm-search');
@@ -1869,6 +1753,24 @@
         var state = readAll()[slug] || {};
         if (typeof state !== 'object' || Array.isArray(state)) state = {};
 
+        // Label-derived ids from older pages become aliases of the authored ids.
+        // Migrate silently so saved statuses survive a renamed node; stale keys
+        // are ignored by the counters below.
+        var legacyIdMap = payload.legacyIdMap || {};
+        var migrated = false;
+        Object.keys(legacyIdMap).forEach(function (oldId) {
+          var newId = legacyIdMap[oldId];
+          if (state[oldId] === undefined || !byId[newId]) return;
+          if (state[newId] === undefined) state[newId] = state[oldId];
+          delete state[oldId];
+          migrated = true;
+        });
+        if (migrated) {
+          var all = readAll();
+          all[slug] = state;
+          writeAll(all);
+        }
+
         var total = payload.topics.length;
         var doneEl = document.getElementById('rmg-done');
         var barEl = document.getElementById('rmg-bar-fill');
@@ -1891,11 +1793,14 @@
           });
         });
 
+        function currentId(id) {
+          return Object.prototype.hasOwnProperty.call(byId, id);
+        }
         function doneCount() {
-          return Object.keys(state).filter(function (k) { return state[k] === 'done'; }).length;
+          return Object.keys(state).filter(function (k) { return currentId(k) && state[k] === 'done'; }).length;
         }
         function learningCount() {
-          return Object.keys(state).filter(function (k) { return state[k] === 'learning'; }).length;
+          return Object.keys(state).filter(function (k) { return currentId(k) && state[k] === 'learning'; }).length;
         }
         function paintProgress() {
           var done = doneCount();
@@ -1943,38 +1848,67 @@
         var drawer = document.getElementById('rmg-drawer');
         var backdrop = document.getElementById('rmg-backdrop');
         var closeBtn = document.getElementById('rmg-drawer-close');
+        var copyBtn = document.getElementById('rmg-copy-link');
         var titleEl = document.getElementById('rmg-drawer-title');
         var kickerEl = document.getElementById('rmg-drawer-kicker');
         var phaseEl = document.getElementById('rmg-drawer-phase');
         var summaryEl = document.getElementById('rmg-drawer-summary');
+        var whyEl = document.getElementById('rmg-drawer-why');
         var bulletsEl = document.getElementById('rmg-drawer-bullets');
-        var relatedEl = document.getElementById('rmg-drawer-related');
+        var exerciseEl = document.getElementById('rmg-drawer-exercise');
+        var insightEl = document.getElementById('rmg-drawer-insight');
+        var refsEl = document.getElementById('rmg-drawer-refs');
+        var refsBlock = document.getElementById('rmg-refs-block');
         var statusBtns = Array.prototype.slice.call(document.querySelectorAll('.rmg-status button'));
         var openId = null;
         var lastFocus = null;
 
-        function bulletsFor(topic) {
-          if (topic.subs && topic.subs.length) {
-            return topic.subs.map(function (s) { return s.label; });
-          }
+        function noteFor(topic) {
+          if (topic.note) return topic.note;
+          var subs = (topic.subs || []).map(function (s) { return s.label; });
           if (topic.parent) {
             var parent = byId[topic.parentId];
             var siblings = parent && parent.subs ? parent.subs.filter(function (s) { return s.id !== topic.id; }) : [];
-            return [
-              'Connect it back to ' + topic.parent + '.',
-              'Explain it out loud in two sentences.',
-              siblings.length ? 'Compare it with ' + siblings.map(function (s) { return s.label; }).join(' and ') + '.' : 'Use it in a small exercise today.'
-            ];
+            return {
+              what: topic.summary || topic.label + ' is the ' + topic.phase + ' check under ' + topic.parent + '.',
+              why: 'Use ' + topic.label + ' to decide whether ' + topic.parent + ' works as intended in ' + topic.phase + '.',
+              learn: [topic.parent, topic.phase].concat(subs),
+              exercise: 'Run one local example for ' + topic.label + ' and record the input, output and expected boundary.',
+              insight: 'Compare ' + topic.label + ' with ' + (siblings.length ? siblings[0].label : topic.parent) + ' before treating one result as a pattern.'
+            };
           }
-          return ['Read the core idea, then apply it in a small exercise.', 'Write down one question you still have.'];
+          return {
+            what: topic.summary || topic.label + ' is the ' + topic.phase + ' step in the ' + payload.title + ' roadmap.',
+            why: 'Use ' + topic.label + ' as the entry point for ' + topic.phase + ' practice.',
+            learn: subs.length ? subs : [topic.label],
+            exercise: 'Build one local example for ' + topic.label + ' and note the outcome against the phase goal.',
+            insight: 'Keep the example inside ' + topic.phase + '; a result from another phase rarely exposes the same gap.'
+          };
         }
-        function summaryFor(topic) {
-          if (topic.summary) return topic.summary;
-          if (topic.parent) {
-            return topic.label + ' is a working part of ' + topic.parent + ' in the ' + payload.title + ' roadmap. Get comfortable using it in context before moving on.';
-          }
-          var subs = (topic.subs || []).map(function (s) { return s.label; });
-          return topic.label + ' is a core part of the ' + payload.title + ' path. Work through ' + (subs.length ? subs.join(', ') : 'the fundamentals') + ', then prove it with a small build.';
+        function setText(el, value) {
+          if (!el) return;
+          el.textContent = value || '';
+        }
+        function renderRefs(topic) {
+          if (!refsEl || !refsBlock) return;
+          var registry = payload.references || [];
+          var ids = (topic.note && topic.note.refs) || topic.refs || [];
+          refsEl.innerHTML = '';
+          ids.forEach(function (id) {
+            var ref = registry.filter(function (r) { return r.id === id; })[0];
+            if (!ref) return;
+            var a = document.createElement('a');
+            a.href = ref.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = ref.label;
+            var arrow = document.createElement('span');
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '↗';
+            a.appendChild(arrow);
+            refsEl.appendChild(a);
+          });
+          refsBlock.hidden = refsEl.children.length === 0;
         }
         function paintStatusButtons(id) {
           var status = state[id];
@@ -2000,23 +1934,35 @@
           if (prevBtn) prevBtn.disabled = i <= 0;
           if (nextBtn) nextBtn.disabled = i < 0 || i >= order.length - 1;
         }
+        function reviewedLabel() {
+          if (!payload.reviewed) return '';
+          var d = new Date(payload.reviewed + 'T00:00:00Z');
+          if (isNaN(d.getTime())) return payload.reviewed;
+          return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+        }
         function openTopic(id, pushHash) {
           var topic = byId[id];
           if (!topic) return;
+          var note = noteFor(topic);
           openId = id;
           expandFor(id);
           lastFocus = document.activeElement;
           kickerEl.textContent = topic.parent ? 'Subtopic · ' + topic.parent : 'Topic';
           titleEl.textContent = topic.label;
           phaseEl.textContent = topic.phase || '';
-          summaryEl.textContent = summaryFor(topic);
+          if (reviewedLabel()) phaseEl.textContent += ' · Reviewed ' + reviewedLabel();
+          setText(summaryEl, note.what);
+          setText(whyEl, note.why);
           bulletsEl.innerHTML = '';
-          bulletsFor(topic).forEach(function (b) {
+          (note.learn || []).forEach(function (b) {
             var li = document.createElement('li');
             li.textContent = b;
             bulletsEl.appendChild(li);
           });
-          relatedEl.innerHTML = '<a href="/roadmaps/">All roadmaps <span aria-hidden="true">&rarr;</span></a><a href="#roadmap-map">Back to the map <span aria-hidden="true">&uarr;</span></a>';
+          setText(exerciseEl, note.exercise);
+          setText(insightEl, note.insight);
+          renderRefs(topic);
+          setText(copyBtn, 'Copy link');
           paintStatusButtons(id);
           paintNav();
           drawer.hidden = false;
@@ -2088,6 +2034,29 @@
         });
         closeBtn.addEventListener('click', function () { closeDrawer(); });
         backdrop.addEventListener('click', function () { closeDrawer(); });
+        if (copyBtn) copyBtn.addEventListener('click', function () {
+          if (!openId) return;
+          var url = location.href.split('#')[0] + '#topic-' + openId;
+          function done(ok) {
+            setText(copyBtn, ok ? 'Link copied' : 'Copy failed');
+            window.setTimeout(function () { setText(copyBtn, 'Copy link'); }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+            return;
+          }
+          var input = document.createElement('textarea');
+          input.value = url;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(input);
+          done(ok);
+        });
         statusBtns.forEach(function (b) {
           b.addEventListener('click', function () { toggleStatus(b.getAttribute('data-status')); });
         });
@@ -2313,7 +2282,11 @@
         function openHash() {
           var h = location.hash || '';
           if (h.indexOf('#topic-') === 0) {
-            var id = h.slice(7);
+            var id = decodeURIComponent(h.slice(7));
+            if (legacyIdMap[id] && byId[legacyIdMap[id]]) {
+              id = legacyIdMap[id];
+              try { history.replaceState(null, '', '#topic-' + id); } catch (e) {}
+            }
             if (byId[id]) openTopic(id, false);
           } else if (!drawer.hidden) {
             closeDrawer(true);
@@ -2335,5 +2308,5 @@
 </script>
       <!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="/assets/js/tcc-theme.js" defer></script>
-</body>
+  </body>
 </html>
