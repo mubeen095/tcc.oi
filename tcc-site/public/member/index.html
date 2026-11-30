@@ -24,7 +24,7 @@
     </script>
     <title>Member Dashboard | The Coding Company</title>
     <meta name="description" content="Your TCC member dashboard — membership status, member ID and quick links to the 100 Club, CERT+ bootcamps and Prep+ practice papers." />
-    <link rel="canonical" href="https://thecodingcompany.io/member" />
+    <link rel="canonical" href="https://thecodingcompany.io/member/" />
     <meta name="theme-color" content="#000000" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +66,7 @@
       .guest-box h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.04em; }
       .guest-box p { color: rgba(255,255,255,0.55); margin: 14px 0 28px; }
       .admin-link { display: inline-block; margin-top: 24px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
-    
+
       /* ── skip link (accessibility) ── */
       .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #3b82f6; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
@@ -76,7 +76,26 @@
     <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
     <link rel="alternate" type="application/jsonl" title="TCC Q&A bank (faq.jsonl)" href="/faq.jsonl" />
     <link rel="alternate" type="text/plain" title="TCC AI crawler policy (ai.txt)" href="/ai.txt" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thecodingcompany.io/"},{"@type":"ListItem","position":2,"name":"Member","item":"https://thecodingcompany.io/member/"}]}</script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://thecodingcompany.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Member",
+          "item": "https://thecodingcompany.io/member/"
+        }
+      ]
+    }
+    </script>
 <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
@@ -94,7 +113,10 @@
       gtag('js', new Date());
       gtag('config', 'G-PW4XP93899');
     </script>
-</head>
+    <meta property="og:url" content="https://thecodingcompany.io/member/" />
+      <meta name="twitter:url" content="https://thecodingcompany.io/member/" />
+      <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
+  </head>
   <body>
     <a href="#view" class="skip-link">Skip to main content</a>
     <header>

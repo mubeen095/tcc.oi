@@ -15,6 +15,13 @@ const OUT = path.join(OUT_DIR, "index.html");
 const SOURCE = "https://roadmap.sh/roadmaps";
 const CATALOG_SNAPSHOT = OUT;
 
+/* The committed catalog uses the source site's short card labels. Keep the
+   public TCC guide specific when the source label collapses two distinct
+   roadmaps into the same title. */
+const TITLE_OVERRIDES = {
+  "aws-best-practices": "AWS Best Practices",
+};
+
 const SECTION_META = {
   "NEW ROADMAPS": { key: "new", label: "New" },
   "REVAMPED ROADMAPS": { key: "revamped", label: "Revamped" },
@@ -97,7 +104,7 @@ function parseCatalog(html) {
     let m;
     while ((m = anchorRe.exec(chunk))) {
       const slug = m[1];
-      const title = decode(m[2]);
+      const title = TITLE_OVERRIDES[slug] || decode(m[2]);
       if (!slug || !title || seen.has(slug)) continue;
       seen.add(slug);
       items.push({ slug, title });
@@ -125,7 +132,7 @@ function parseCatalogSnapshot(html) {
     let card;
     while ((card = cardRe.exec(group[2]))) {
       const slug = card[1];
-      const title = decode(card[2]);
+      const title = TITLE_OVERRIDES[slug] || decode(card[2]);
       if (slug && title) items.push({ slug, title });
     }
     if (items.length) sections.push({ ...meta, items });
@@ -137,7 +144,15 @@ function extractHomeParts(html) {
   const styleStart = html.indexOf("<style>");
   const styleEnd = html.indexOf("</style>", styleStart);
   if (styleStart < 0 || styleEnd < 0) throw new Error("homepage style block not found");
-  const styles = html.slice(styleStart + "<style>".length, styleEnd);
+  let styles = html.slice(styleStart + "<style>".length, styleEnd);
+
+  /* The full-bleed laptop hero is a homepage-only design decision. Roadmap
+     guides reuse the homepage shell for consistent navigation, but must not
+     inherit that visual rule. */
+  styles = styles.replace(
+    /      \/\* Laptop\/tablet landscape:[\s\S]*?\n      \}\n\n(?=\/\* Short viewports)/,
+    ""
+  );
 
   const shellStart = html.indexOf('<div class="app-shell');
   const contentStart = html.indexOf('<div class="content-wrap">', shellStart);
@@ -147,11 +162,29 @@ function extractHomeParts(html) {
   return { styles, shell };
 }
 
+function clipDescription(text, max = 158) {
+  if (text.length <= max) return text;
+  const slice = text.slice(0, max + 1);
+  const space = slice.lastIndexOf(" ");
+  return (space > max * 0.6 ? slice.slice(0, space) : slice.slice(0, max)).replace(/[\s,;:—–-]+$/, "") + ".";
+}
+
 function descriptionFor(item, graph) {
   if (graph && graph.description) return graph.description;
   if (graph && graph.mapDescription) return graph.mapDescription;
-  const stages = graph && graph.phases ? graph.phases.map((phase) => phase.title).join(" · ") : "";
-  return stages || `${item.title} study roadmap`;
+
+  const phases = (graph && graph.phases) || [];
+  const stages = phases.map((phase) => phase.title).filter(Boolean);
+  const topics = phases
+    .flatMap((phase) => (phase.topics || []).map((topic) => topic.label))
+    .filter(Boolean);
+  const sampleTopics = [...new Set(topics)].slice(0, 3);
+
+  const parts = [`${item.title} roadmap`];
+  if (stages.length) parts.push(`covering ${stages.join(" · ")}`);
+  if (sampleTopics.length) parts.push(`with topics such as ${sampleTopics.join(", ")}`);
+  parts.push("Open the interactive map, read TCC node notes and track progress in your browser.");
+  return clipDescription(parts.join(" "));
 }
 
 function detailHref(item) {

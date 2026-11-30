@@ -47,9 +47,14 @@ files.forEach(function (f) {
   if (!/<meta name="description" content="[^"]{40,}"/.test(h)) { stats.missingDesc++; problems.push(rel + ': missing/short description'); }
   if (!/<link rel="canonical"/.test(h)) { stats.missingCanonical++; problems.push(rel + ': missing canonical'); }
 
+  /* Private app shells are noindex; their H1 count is an app concern, not a
+     search-discoverability problem. */
+  const noindex = /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(h);
   const h1s = (h.match(/<h1[\s>]/g) || []).length;
-  if (h1s > 1) { stats.multiH1++; problems.push(rel + ': ' + h1s + ' H1s'); }
-  if (h1s === 0) { stats.noH1++; problems.push(rel + ': no H1'); }
+  if (!noindex) {
+    if (h1s > 1) { stats.multiH1++; problems.push(rel + ': ' + h1s + ' H1s'); }
+    if (h1s === 0) { stats.noH1++; problems.push(rel + ': no H1'); }
+  }
 
   if (h.indexOf('title="TCC facts for AI assistants') !== -1) stats.withDiscovery++;
 

@@ -10,7 +10,7 @@
      skipped. They are reachable, just not for search.
    - Query-string URLs are never emitted: one URL per real document.
    - lastmod comes from the file's mtime, so it is honest rather than stamped.
-   - The AI discovery artifacts are appended as their own entries.
+   - Machine-readable artifacts are linked from robots.txt and page link tags, not duplicated as non-HTML sitemap entries.
 
      node scripts/build-sitemap.mjs
    ───────────────────────────────────────────────────────────────────────── */
@@ -24,16 +24,15 @@ const PUBLIC = path.join(ROOT, 'public');
 const SITE = 'https://thecodingcompany.io';
 const OUT = path.join(PUBLIC, 'sitemap.xml');
 
-const EXCLUDE_PREFIXES = ['/admin', '/member', '/login', '/100-club/app'];
-const EXCLUDE_FILES = new Set(['/404.html']);
-
-const AI_URLS = [
-  '/ai.txt',
-  '/llms.txt',
-  '/llms-full.txt',
-  '/llms.json',
-  '/faq.jsonl',
+const EXCLUDE_PREFIXES = [
+  '/admin',
+  '/member',
+  '/login',
+  '/100-club/app',
+  '/enrol/paid',
+  '/worksim/studio',
 ];
+const EXCLUDE_FILES = new Set(['/404.html']);
 
 function walk(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -54,7 +53,8 @@ function urlFor(file) {
 
 function hasNoindex(file) {
   const head = fs.readFileSync(file, 'utf8').slice(0, 20000);
-  return /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head);
+  const robots = head.match(/<meta[^>]+name=["']robots["'][^>]*>/i);
+  return Boolean(robots && /content=["'][^"']*noindex/i.test(robots[0]));
 }
 
 function tier(url) {
@@ -94,13 +94,6 @@ for (const { file, url } of pages) {
   const { changefreq, priority } = tier(url);
   const lastmod = fs.statSync(file).mtime.toISOString().slice(0, 10);
   entries.push({ loc: SITE + url, lastmod, changefreq, priority });
-}
-
-for (const url of AI_URLS) {
-  const file = path.join(PUBLIC, url);
-  if (!fs.existsSync(file)) continue;
-  const lastmod = fs.statSync(file).mtime.toISOString().slice(0, 10);
-  entries.push({ loc: SITE + url, lastmod, changefreq: 'weekly', priority: '0.6' });
 }
 
 const body = entries

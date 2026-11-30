@@ -40,7 +40,7 @@ const PREP_PILLARS = [
     name: 'Programming',
     href: '/prep+/programming/',
     tagline: 'Hands-on language drills across six common stacks.',
-    desc: 'Python, Java, C++, JavaScript, SQL and C — short exercises you can write and run while you learn.',
+    desc: 'Python, Java, C++, JavaScript, SQL and C — language drills written to build the muscle you need for a live coding round.',
     icon: 'code'
   },
   {

@@ -10,7 +10,7 @@
    remaining segment at a word boundary. No ellipsis — titles read as complete
    phrases.
    Descriptions: cut at the last sentence, then clause, then word boundary and
-   mark the cut with an ellipsis.
+   finish as a complete readable phrase. No ellipsis or clipped tail.
 
      node scripts/fix-meta.mjs
    ───────────────────────────────────────────────────────────────────────── */
@@ -91,8 +91,9 @@ function clampDesc(raw) {
     }
   }
 
-  // 3. last word boundary
-  return cutWords(desc, DESC_MAX - 1) + '…';
+  // 3. last word boundary — keep the description readable, never clipped.
+  const cut = cutWords(desc, DESC_MAX - 1);
+  return /[.!?]$/.test(cut) ? cut : cut + '.';
 }
 
 function cutWords(s, max) {

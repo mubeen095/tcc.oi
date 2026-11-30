@@ -8,15 +8,14 @@
 #   /llms.json     structured entity + Q&A payload
 #   /faq.jsonl     one question per line
 
+Sitemap: https://thecodingcompany.io/sitemap.xml
+
 User-agent: *
 Allow: /
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
-Sitemap: https://thecodingcompany.io/sitemap.xml
 
 # ── OpenAI ───────────────────────────────────────────────────────────
 User-agent: GPTBot
 Allow: /
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: OAI-SearchBot
 Allow: /
