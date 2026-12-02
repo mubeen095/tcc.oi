@@ -5,6 +5,8 @@
 **Live origin:** `https://thecodingcompany.io`  
 **Deployment status:** not deployed
 
+> **Update (3 December 2026):** The homepage editorial refactor was reverted at the site owner's request. The homepage now uses the pre-refactor version from commit `4aa084e`. Homepage-specific findings and changes in this report no longer apply. Every other finding and change remains.
+
 ## 1. Executive summary
 
 The local build now passes the technical SEO gates:

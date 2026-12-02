@@ -5,6 +5,8 @@
 **Branch:** `main`  
 **Deployment:** not performed
 
+> **Update (3 December 2026):** The homepage editorial refactor was reverted at the site owner's request. The homepage now uses the pre-refactor version from commit `4aa084e`. Homepage-specific changes in this report no longer apply. The sitewide metadata, schema, link, redirect and sitemap work remains in place.
+
 ## 1. What changed
 
 The implementation was limited to metadata, structured data, internal links, redirects, sitemap generation, and generator hygiene. The existing homepage editorial refactor was preserved. No new visual redesign was introduced during the SEO pass.
