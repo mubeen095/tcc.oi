@@ -486,8 +486,8 @@ function page({ title, description, canonical, active = '/projects/', crumbs = [
     return value;
   };
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Coding Company (TCC)', url: `${SITE}/` },
-    { '@context': 'https://schema.org', '@type': 'Organization', name: 'The Coding Company (TCC)', url: `${SITE}/`, logo: `${SITE}/assets/img/tcc-logo.png` },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Coding Company', alternateName: 'TCC', url: `${SITE}/` },
+    { '@context': 'https://schema.org', '@type': 'Organization', name: 'The Coding Company', alternateName: 'TCC', url: `${SITE}/`, logo: `${SITE}/assets/img/tcc-logo.png`, sameAs: ['https://www.linkedin.com/company/112741155/', 'https://www.instagram.com/thecodingcompany.io/', 'https://lms.thecodingcompany.io/'] },
     ...jsonld,
     {
       '@context': 'https://schema.org',
@@ -511,7 +511,7 @@ function page({ title, description, canonical, active = '/projects/', crumbs = [
   <meta property="og:title" content="${attr(title)} | Projects | TCC" />
   <meta property="og:description" content="${attr(desc)}" />
   <meta property="og:url" content="${attr(canonical)}" />
-  <meta property="og:site_name" content="The Coding Company (TCC)" />
+  <meta property="og:site_name" content="The Coding Company" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="${attr(canonical)}" />

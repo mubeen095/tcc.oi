@@ -681,7 +681,7 @@ function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', b
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${canonical}">
-<meta property="og:site_name" content="The Coding Company (TCC)">
+<meta property="og:site_name" content="The Coding Company">
 <meta property="og:locale" content="en_IN">
 <meta property="og:image" content="${SITE}/tcc-og.png">
 <meta name="twitter:card" content="summary_large_image">

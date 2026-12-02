@@ -477,7 +477,6 @@ ${ctx.siteFooter}`;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>${esc(item.title)} Roadmap | The Coding Company</title>
     <meta name="description" content="${esc(item.desc)}" />
-    <meta name="keywords" content="${esc(item.title)} roadmap, ${esc(item.title)} learning path, ${esc(section.label)} roadmap, TCC roadmaps" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io${detailHref(item)}" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -489,7 +488,6 @@ ${ctx.siteFooter}`;
     <meta property="og:url" content="https://thecodingcompany.io${detailHref(item)}" />
     <meta property="og:image" content="/tcc-og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@thecodingco" />
     <meta name="twitter:image" content="/tcc-og.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png" />
@@ -518,7 +516,7 @@ ${content}
       <nav class="bottom-nav">
         <div class="bottom-nav-inner">
           <a href="/" class="bottom-link"><span>Home</span></a>
-          <a href="/bootcamps" class="bottom-link"><span>CERT+</span></a>
+          <a href="/bootcamps/" class="bottom-link"><span>CERT+</span></a>
           <a href="/placement/" class="bottom-link"><span>Placements</span></a>
           <a href="/projects/" class="bottom-link"><span>Projects</span></a>
           <a href="/roadmaps/" class="bottom-link active"><span>Roadmaps</span></a>
@@ -564,8 +562,8 @@ async function main() {
     '<a href="/" class="sidebar-link"><span class="label">Home</span></a>'
   );
   shell = shell.replace(
-    '<a href="/domains" class="sidebar-link"><span class="label">Domains</span></a>',
-    '<a href="/domains" class="sidebar-link"><span class="label">Domains</span></a>\n          <a href="/roadmaps/" class="sidebar-link active"><span class="label">Roadmaps</span></a>'
+    '<a href="/domains/" class="sidebar-link"><span class="label">Domains</span></a>',
+    '<a href="/domains/" class="sidebar-link"><span class="label">Domains</span></a>\n          <a href="/roadmaps/" class="sidebar-link active"><span class="label">Roadmaps</span></a>'
   );
 
   const siteFooter = `          <!-- FOOTER -->
@@ -875,7 +873,6 @@ ${siteFooter}`;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>All Developer Roadmaps | The Coding Company</title>
     <meta name="description" content="Browse ${total} TCC roadmaps across roles, skills, and best practices. Each guide has an interactive map, node notes and browser-only progress." />
-    <meta name="keywords" content="developer roadmaps, career roadmap, placement preparation, frontend roadmap, backend roadmap, AI engineer roadmap, devops roadmap, coding career" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/roadmaps/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -885,9 +882,9 @@ ${siteFooter}`;
     <meta property="og:description" content="Browse ${total} TCC roadmaps with interactive maps, node notes and browser-only progress." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thecodingcompany.io/roadmaps/" />
+    <meta property="og:site_name" content="The Coding Company" />
     <meta property="og:image" content="/tcc-og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@thecodingco" />
     <meta name="twitter:image" content="/tcc-og.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png" />
@@ -916,7 +913,7 @@ ${content}
       <nav class="bottom-nav">
         <div class="bottom-nav-inner">
           <a href="/" class="bottom-link"><span>Home</span></a>
-          <a href="/bootcamps" class="bottom-link"><span>CERT+</span></a>
+          <a href="/bootcamps/" class="bottom-link"><span>CERT+</span></a>
           <a href="/placement/" class="bottom-link"><span>Placements</span></a>
           <a href="/projects/" class="bottom-link"><span>Projects</span></a>
           <a href="/roadmaps/" class="bottom-link active"><span>Roadmaps</span></a>

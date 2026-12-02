@@ -14,6 +14,126 @@
       "permanent": true
     },
     {
+      "source": "/ai-courses-for",
+      "destination": "/ai-courses-for/",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/login/",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms-of-service/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/refund-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/enrol",
+      "destination": "/enrol/",
+      "permanent": true
+    },
+    {
+      "source": "/become-a-member",
+      "destination": "/become-a-member/",
+      "permanent": true
+    },
+    {
+      "source": "/worksim",
+      "destination": "/worksim/",
+      "permanent": true
+    },
+    {
+      "source": "/webinars",
+      "destination": "/webinars/",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/diagnostic",
+      "destination": "/diagnostic/",
+      "permanent": true
+    },
+    {
+      "source": "/partners",
+      "destination": "/partners/",
+      "permanent": true
+    },
+    {
+      "source": "/verify",
+      "destination": "/verify/",
+      "permanent": true
+    },
+    {
+      "source": "/outcomes",
+      "destination": "/outcomes/",
+      "permanent": true
+    },
+    {
+      "source": "/roadmaps",
+      "destination": "/roadmaps/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/placement",
+      "destination": "/placement/",
+      "permanent": true
+    },
+    {
+      "source": "/prep+",
+      "destination": "/prep+/",
+      "permanent": true
+    },
+    {
+      "source": "/100-club",
+      "destination": "/100-club/",
+      "permanent": true
+    },
+    {
+      "source": "/domains",
+      "destination": "/domains/",
+      "permanent": true
+    },
+    {
+      "source": "/gigs",
+      "destination": "/gigs/",
+      "permanent": true
+    },
+    {
+      "source": "/bootcamps",
+      "destination": "/bootcamps/",
+      "permanent": true
+    },
+    {
       "source": "/vybeclub",
       "destination": "/100-club/",
       "permanent": true

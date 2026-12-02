@@ -223,8 +223,8 @@ function render(a) {
     .join('\n');
 
   const sidebar = SIDEBAR.replace('class="sidebar-link active"', 'class="sidebar-link"').replace(
-    '<a href="/blog" class="sidebar-link"',
-    '<a href="/blog" class="sidebar-link active"'
+    '<a href="/blog/" class="sidebar-link"',
+    '<a href="/blog/" class="sidebar-link active"'
   );
 
   return withTheme(`<!doctype html>
@@ -234,16 +234,15 @@ function render(a) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${a.seoTitle}</title>
     <meta name="description" content="${a.description}" />
-    <meta name="keywords" content="${a.keywords.join(', ')}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="author" content="The Coding Company (TCC)" />
+    <meta name="author" content="The Coding Company" />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="${url}" />
     <meta property="og:title" content="${a.seoTitle}" />
     <meta property="og:description" content="${a.description}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:site_name" content="The Coding Company (TCC)" />
+    <meta property="og:site_name" content="The Coding Company" />
     <meta property="og:image" content="${img}" />
     <meta property="og:image:width" content="1600" />
     <meta property="og:image:height" content="900" />
@@ -910,7 +909,7 @@ const ARTICLES = [
         html: `<ul>
           <li><strong>Alumni from your college</strong> who now work at companies you are targeting. One message, one specific question about their role.</li>
           <li><strong>People who wrote or built something</strong> you used in one of your three projects. Reference the thing, ask a real question about it.</li>
-          <li><strong>Community events and webinars</strong> in your city. A five-minute conversation after a session routinely outperforms a hundred sent applications. TCC runs regular sessions — see <a href="/webinars">the webinars page</a>.</li>
+          <li><strong>Community events and webinars</strong> in your city. A five-minute conversation after a session routinely outperforms a hundred sent applications. TCC runs regular sessions — see <a href="/webinars/">the webinars page</a>.</li>
         </ul>`,
       },
       {

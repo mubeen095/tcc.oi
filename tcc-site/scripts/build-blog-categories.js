@@ -162,7 +162,7 @@ function render(c) {
     .map((o) => `                <a class="c-oth" href="/blog/category/${o.slug}">${o.name}</a>`)
     .join('\n');
 
-  const sidebar = SIDEBAR.replace('<a href="/blog" class="sidebar-link"', '<a href="/blog" class="sidebar-link active"');
+  const sidebar = SIDEBAR.replace('<a href="/blog/" class="sidebar-link"', '<a href="/blog/" class="sidebar-link active"');
 
   return withTheme(`<!doctype html>
 <html lang="en">
@@ -172,14 +172,14 @@ function render(c) {
 <title>${c.name} — TCC Blog</title>
     <meta name="description" content="${c.sub.replace(/"/g, '&quot;')}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="author" content="The Coding Company (TCC)" />
+    <meta name="author" content="The Coding Company" />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="${url}" />
     <meta property="og:title" content="${c.name} — TCC Blog" />
     <meta property="og:description" content="${c.sub.replace(/"/g, '&quot;')}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:site_name" content="The Coding Company (TCC)" />
+    <meta property="og:site_name" content="The Coding Company" />
     <meta property="og:image" content="${img}" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/rss+xml" title="TCC Blog — AI Courses, Certifications &amp; Placement" href="/feed.xml" />

@@ -42,6 +42,30 @@ const SECURITY_HEADERS = {
    Keys are paths without a trailing slash. Legacy brand routes and the old
    "Moved" stubs both land here so local dev matches production. */
 const REDIRECTS = new Map([
+  ['/bootcamps', '/bootcamps/'],
+  ['/gigs', '/gigs/'],
+  ['/domains', '/domains/'],
+  ['/100-club', '/100-club/'],
+  ['/prep+', '/prep+/'],
+  ['/placement', '/placement/'],
+  ['/projects', '/projects/'],
+  ['/roadmaps', '/roadmaps/'],
+  ['/outcomes', '/outcomes/'],
+  ['/verify', '/verify/'],
+  ['/partners', '/partners/'],
+  ['/diagnostic', '/diagnostic/'],
+  ['/blog', '/blog/'],
+  ['/contact', '/contact/'],
+  ['/careers', '/careers/'],
+  ['/webinars', '/webinars/'],
+  ['/worksim', '/worksim/'],
+  ['/become-a-member', '/become-a-member/'],
+  ['/enrol', '/enrol/'],
+  ['/refund-policy', '/refund-policy/'],
+  ['/privacy-policy', '/privacy-policy/'],
+  ['/terms-of-service', '/terms-of-service/'],
+  ['/login', '/login/'],
+  ['/ai-courses-for', '/ai-courses-for/'],
   ['/vybeclub', '/100-club/'],
   ['/vybing', '/100-club/app/'],
   ['/architecture', '/domains/architecture/'],
@@ -369,7 +393,7 @@ const server = http.createServer((req, res) => {
 
   /* Permanent redirects for retired routes (see REDIRECTS above). */
   const redirectTo = REDIRECTS.get(url.replace(/\/+$/, '') || '/');
-  if (redirectTo) {
+  if (redirectTo && redirectTo !== url) {
     res.writeHead(301, { Location: redirectTo, ...SECURITY_HEADERS });
     res.end();
     return;

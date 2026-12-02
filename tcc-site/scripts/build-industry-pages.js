@@ -188,7 +188,7 @@ function page(ind) {
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:site_name" content="The Coding Company (TCC)" />
+    <meta property="og:site_name" content="The Coding Company" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
     ${JSON.stringify(faqGraph, null, 2)}
