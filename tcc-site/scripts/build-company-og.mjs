@@ -2,7 +2,7 @@
    scripts/build-company-og.mjs
 
    Generates absolute, company-aware social artwork for the company section.
-   The artwork uses the existing TCC dark grid and DM Mono / Inter stack; it
+   The artwork uses the existing TCC dark grid and Gilroy / Inter stack; it
    does not introduce a new visual language. Company marks are identification
    only and carry the same unaffiliated notice as the pages.
    ───────────────────────────────────────────────────────────────────────── */
@@ -42,15 +42,15 @@ function svg({ mark, name, sector, tint, kicker, footer }) {
   <rect width="1200" height="630" fill="#05070c"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
   <circle cx="980" cy="120" r="380" fill="url(#wash)"/>
-  <text x="72" y="86" fill="rgba(255,255,255,0.58)" font-family="DM Mono, monospace" font-size="24" letter-spacing="6">${escXml(kicker)}</text>
+  <text x="72" y="86" fill="rgba(255,255,255,0.58)" font-family="Gilroy, Inter, sans-serif" font-size="24" letter-spacing="6">${escXml(kicker)}</text>
   <rect x="72" y="132" width="84" height="84" rx="22" fill="rgba(255,255,255,0.06)" stroke="${safeTint}" stroke-width="2"/>
   <text x="114" y="188" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="700" text-anchor="middle">${escXml(mark)}</text>
   <text x="72" y="300" fill="#ffffff" font-family="Inter, sans-serif" font-size="76" font-weight="800" letter-spacing="-3">${escXml(name)}</text>
   <text x="72" y="356" fill="rgba(255,255,255,0.68)" font-family="Inter, sans-serif" font-size="30">${escXml(sector)}</text>
-  <text x="72" y="438" fill="${safeTint}" font-family="DM Mono, monospace" font-size="25" letter-spacing="2">ORIGINAL TCC PRACTICE EDITIONS</text>
+  <text x="72" y="438" fill="${safeTint}" font-family="Gilroy, Inter, sans-serif" font-size="25" letter-spacing="2">ORIGINAL TCC PRACTICE EDITIONS</text>
   <line x1="72" y1="486" x2="1128" y2="486" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
   <text x="72" y="540" fill="rgba(255,255,255,0.72)" font-family="Inter, sans-serif" font-size="24">${escXml(footer)}</text>
-  <text x="1128" y="588" fill="rgba(255,255,255,0.44)" font-family="DM Mono, monospace" font-size="19" text-anchor="end">thecodingcompany.io</text>
+  <text x="1128" y="588" fill="rgba(255,255,255,0.44)" font-family="Gilroy, Inter, sans-serif" font-size="19" text-anchor="end">thecodingcompany.io</text>
 </svg>
 `;
 }

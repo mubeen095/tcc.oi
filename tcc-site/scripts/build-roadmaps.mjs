@@ -496,8 +496,8 @@ ${ctx.siteFooter}`;
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
     <script type="application/ld+json">
 ${buildDetailJsonLd(item, section, graph)}
     </script>
@@ -625,7 +625,7 @@ ${siteFooter}`;
       /* ── Roadmap catalog ── */
       .rm-hero { padding: 64px clamp(20px, 6vw, 80px) 34px; background: radial-gradient(ellipse at 20% 0%, rgba(48,150,255,0.14), transparent 55%), #000; border-bottom: 1px solid rgba(255,255,255,0.06); }
       .rm-hero-inner { max-width: 1180px; margin: 0 auto; }
-      .rm-eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+      .rm-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
       .rm-hero-title { font-size: clamp(34px, 5.4vw, 68px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.02; margin-bottom: 16px; }
       .rm-hero-title .serif-i { font-weight: 400; }
       .rm-hero-sub { max-width: 44em; color: #b7bcc5; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.55; }
@@ -647,18 +647,18 @@ ${siteFooter}`;
       .rm-search input:focus { border-color: rgba(48,150,255,0.8); background: rgba(255,255,255,0.06); }
       .rm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
       .rm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.62); font-family: inherit; font-size: 11.5px; font-weight: 600; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-      .rm-chip span { font-family: 'DM Mono', monospace; font-size: 9.5px; color: rgba(255,255,255,0.38); }
+      .rm-chip span { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9.5px; color: rgba(255,255,255,0.38); }
       .rm-chip:hover { color: #fff; border-color: rgba(255,255,255,0.32); }
       .rm-chip.is-active { background: #fff; border-color: #fff; color: #000; }
       .rm-chip.is-active span { color: rgba(0,0,0,0.5); }
-      .rm-result { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; color: rgba(255,255,255,0.42); white-space: nowrap; }
+      .rm-result { margin-left: auto; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.06em; color: rgba(255,255,255,0.42); white-space: nowrap; }
       .rm-empty { max-width: 1180px; margin: 0 auto 28px; padding: 26px; border: 1px dashed rgba(255,255,255,0.18); border-radius: 16px; text-align: center; color: rgba(255,255,255,0.6); }
       .rm-empty button { margin-top: 10px; border: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; font-size: 13px; }
 
       .rm-group { max-width: 1180px; margin: 0 auto 38px; }
       .rm-group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
       .rm-group-title { font-size: clamp(18px, 2vw, 26px); font-weight: 800; letter-spacing: -0.03em; }
-      .rm-group-count { font-family: 'DM Mono', monospace; font-size: 10.5px; color: rgba(255,255,255,0.4); }
+      .rm-group-count { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; color: rgba(255,255,255,0.4); }
       .rm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
       .rm-card { display: flex; flex-direction: column; gap: 10px; min-height: 138px; padding: 16px 16px 14px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
       .rm-card:hover { border-color: rgba(48,150,255,0.55); background: linear-gradient(180deg, rgba(48,150,255,0.1), rgba(48,150,255,0.03)); transform: translateY(-2px); }
@@ -669,8 +669,8 @@ ${siteFooter}`;
       .rm-card:hover .rm-card-arrow { color: #3096ff; transform: translate(2px, -2px); }
       .rm-card-desc { font-size: 12px; line-height: 1.5; color: #8f949d; }
       .rm-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
-      .rm-card-tag { padding: 3px 8px; border: 1px solid rgba(255,255,255,0.13); border-radius: 999px; font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
-      .rm-card-domain { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.06em; color: rgba(255,255,255,0.28); }
+      .rm-card-tag { padding: 3px 8px; border: 1px solid rgba(255,255,255,0.13); border-radius: 999px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .rm-card-domain { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9px; letter-spacing: 0.06em; color: rgba(255,255,255,0.28); }
       .rm-source { max-width: 1180px; margin: 8px auto 0; font-size: 11.5px; color: rgba(255,255,255,0.38); }
       .rm-source a { color: rgba(255,255,255,0.62); text-decoration: underline; text-underline-offset: 2px; }
 
@@ -705,12 +705,12 @@ ${siteFooter}`;
       /* ── Roadmap detail guide ── */
       .rd-wrap { width: 100%; max-width: 1180px; margin: 0 auto; }
       .rd-hero { padding: 52px clamp(20px, 6vw, 80px) 36px; background: radial-gradient(ellipse at 15% 0%, rgba(48,150,255,0.15), transparent 55%), #000; border-bottom: 1px solid rgba(255,255,255,0.06); }
-      .rd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+      .rd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
       .rd-crumbs a { color: rgba(255,255,255,0.64); transition: color 0.2s ease; }
       .rd-crumbs a:hover { color: #fff; }
       .rd-crumbs .rd-sep { color: rgba(255,255,255,0.24); }
       .rd-crumbs [aria-current="page"] { color: rgba(255,255,255,0.48); }
-      .rd-eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+      .rd-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
       .rd-title { font-size: clamp(34px, 5.2vw, 64px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.03; margin-bottom: 16px; }
       .rd-title .serif-i { font-weight: 400; }
       .rd-sub { max-width: 46em; color: #b7bcc5; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.55; }
@@ -720,7 +720,7 @@ ${siteFooter}`;
       .rd-btn:focus-visible { outline: 2px solid #3096ff; outline-offset: 2px; }
       .rd-back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.68); border-bottom: 1px solid rgba(255,255,255,0.22); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
       .rd-back-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
-      .rd-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(255,255,255,0.58); }
+      .rd-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(255,255,255,0.58); }
       .rd-meta span + span::before { content: "·"; margin-right: 18px; color: rgba(255,255,255,0.28); }
       .rd-attrib { margin-top: 20px; max-width: 54em; font-size: 11.5px; line-height: 1.6; color: rgba(255,255,255,0.38); }
       .rd-attrib a { color: rgba(255,255,255,0.62); text-decoration: underline; text-underline-offset: 2px; }
@@ -732,7 +732,7 @@ ${siteFooter}`;
       .rd-main > .rd-h2:not(:first-child) { margin-top: 38px; }
       .rd-steps { list-style: none; display: grid; gap: 12px; }
       .rd-steps li { display: flex; gap: 14px; padding: 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)); }
-      .rd-step-n { flex-shrink: 0; font-family: 'DM Mono', monospace; font-size: 11px; color: #3096ff; padding-top: 2px; }
+      .rd-step-n { flex-shrink: 0; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; color: #3096ff; padding-top: 2px; }
       .rd-steps h3 { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
       .rd-steps p { font-size: 12.5px; line-height: 1.6; color: #8f949d; }
       .rd-steps a { color: rgba(255,255,255,0.8); text-decoration: underline; text-underline-offset: 2px; }
@@ -741,7 +741,7 @@ ${siteFooter}`;
       .rd-path { list-style: none; display: grid; gap: 12px; counter-reset: none; }
       .rd-phase { padding: 18px; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); }
       .rd-phase-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-      .rd-phase-num { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #3096ff; }
+      .rd-phase-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #3096ff; }
       .rd-phase-head h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
       .rd-phase-steps { list-style: none; display: grid; gap: 6px; padding-left: 0; }
       .rd-phase-steps li { position: relative; padding-left: 18px; font-size: 12.5px; line-height: 1.6; color: #a4a9b3; }
@@ -756,7 +756,7 @@ ${siteFooter}`;
 
       .rd-side { display: grid; gap: 14px; position: sticky; top: 18px; }
       .rd-panel { padding: 18px; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: rgba(255,255,255,0.03); }
-      .rd-panel-label { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+      .rd-panel-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
       .rd-panel-value { font-size: 14px; font-weight: 700; margin-bottom: 18px; }
       .rd-side-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; color: rgba(255,255,255,0.7); transition: color 0.2s ease; }
       .rd-side-link:hover { color: #fff; }
@@ -893,8 +893,8 @@ ${siteFooter}`;
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
     <script type="application/ld+json">
 ${buildJsonLd(sections)}
     </script>

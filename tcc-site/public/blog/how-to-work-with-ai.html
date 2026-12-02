@@ -47,7 +47,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -196,7 +196,7 @@
       h1, h2 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
       .serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.02em; }
       .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
-      .mono { font-family: 'DM Mono', 'Roboto Mono', monospace; }
+      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
 
       /* ── SHELL ── */
       .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: #000000; }
@@ -251,7 +251,7 @@
       }
 
       /* ── TYPE / LAYOUT ── */
-      .eyebrow { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
       .section { padding: 72px 24px; position: relative; }
       @media (min-width: 768px) { .section { padding: 96px 40px; } }
       .container { max-width: 1400px; margin: 0 auto; }
@@ -286,7 +286,7 @@
       .hero-h1 .accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
       .hero-sub { margin-top: 20px; color: rgba(255,255,255,0.6); font-size: clamp(16px, 1.7vw, 19px); max-width: 54em; line-height: 1.65; }
       .hero-meta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-      .hero-chip { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); backdrop-filter: blur(8px); }
+      .hero-chip { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); backdrop-filter: blur(8px); }
 
       /* ── FEATURED ── */
       .feature { display: grid; grid-template-columns: 1fr; gap: 0; overflow: hidden; margin-top: 8px; }
@@ -296,7 +296,7 @@
       .feature-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(0,0,0,0.35) 0%, rgba(0,87,222,0.22) 100%); }
       .feature-body { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
       @media (min-width: 768px) { .feature-body { padding: 46px 44px; } }
-      .feature-tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb4ff; }
+      .feature-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb4ff; }
       .feature-title { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
       .feature-desc { color: rgba(255,255,255,0.55); font-size: 15.5px; line-height: 1.7; }
       .feature-read { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: 14.5px; margin-top: 4px; }
@@ -312,7 +312,7 @@
       .post-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.72) 100%); transition: opacity 0.5s; }
       .post:hover .post-media::after { opacity: 0.7; }
       .post-body { padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-      .post-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .post-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
       .post-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.32; color: #fff; }
       .post-desc { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.65; }
       .post-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,0.42); }
@@ -477,7 +477,7 @@
       .crumbs a:hover { color: #fff; }
       .crumbs .sep { opacity: 0.4; }
       .crumbs .cur { color: rgba(255,255,255,0.7); }
-      .a-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb4ff; background: rgba(0,100,255,0.1); border: 1px solid rgba(0,100,255,0.28); border-radius: 999px; padding: 8px 16px; margin-bottom: 20px; backdrop-filter: blur(8px); }
+      .a-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb4ff; background: rgba(0,100,255,0.1); border: 1px solid rgba(0,100,255,0.28); border-radius: 999px; padding: 8px 16px; margin-bottom: 20px; backdrop-filter: blur(8px); }
       .a-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.045em; line-height: 1.06; font-size: clamp(30px, 4.6vw, 54px); color: #fff; }
       .a-title .accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
       .a-standfirst { margin-top: 20px; color: rgba(255,255,255,0.6); font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.7; max-width: 44em; }
@@ -499,12 +499,12 @@
       .a-body ul li::before { content: ''; position: absolute; left: 4px; top: 12px; width: 7px; height: 7px; border-radius: 999px; background: #0064FF; box-shadow: 0 0 10px rgba(0,100,255,0.7); }
       .a-body ol { counter-reset: n; }
       .a-body ol li { padding-left: 40px; counter-increment: n; }
-      .a-body ol li::before { content: counter(n); position: absolute; left: 0; top: 1px; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: #7fb4ff; width: 26px; height: 26px; border-radius: 999px; background: rgba(0,100,255,0.12); border: 1px solid rgba(0,100,255,0.3); display: flex; align-items: center; justify-content: center; }
+      .a-body ol li::before { content: counter(n); position: absolute; left: 0; top: 1px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #7fb4ff; width: 26px; height: 26px; border-radius: 999px; background: rgba(0,100,255,0.12); border: 1px solid rgba(0,100,255,0.3); display: flex; align-items: center; justify-content: center; }
       .a-body hr { border: 0; border-top: 1px solid rgba(255,255,255,0.09); margin: 46px 0; }
       .a-lede { font-size: 20px !important; line-height: 1.75 !important; color: rgba(255,255,255,0.78) !important; }
 
       .a-callout { border: 1px solid rgba(0,100,255,0.28); background: linear-gradient(140deg, rgba(0,87,222,0.13), rgba(0,87,222,0.02)); border-radius: 18px; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; }
-      .a-callout .co-label { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #7fb4ff; }
+      .a-callout .co-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #7fb4ff; }
       .a-callout p { font-size: 16px !important; color: rgba(255,255,255,0.74) !important; line-height: 1.72 !important; }
 
       .a-quote { border-left: 2px solid #0064FF; padding: 6px 0 6px 24px; }
@@ -518,7 +518,7 @@
 
       .a-phases { display: flex; flex-direction: column; gap: 14px; }
       .a-phase { display: flex; gap: 18px; border: 1px solid rgba(255,255,255,0.09); background: rgba(255,255,255,0.03); border-radius: 16px; padding: 22px 24px; }
-      .a-phase .ph-n { font-family: 'DM Mono', monospace; font-size: 12px; color: #7fb4ff; flex-shrink: 0; padding-top: 3px; letter-spacing: 0.1em; }
+      .a-phase .ph-n { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: #7fb4ff; flex-shrink: 0; padding-top: 3px; letter-spacing: 0.1em; }
       .a-phase .ph-t { font-size: 16.5px; font-weight: 700; color: #fff; letter-spacing: -0.01em; margin-bottom: 6px; }
       .a-phase .ph-d { font-size: 15px !important; color: rgba(255,255,255,0.6) !important; line-height: 1.7 !important; }
       .a-phase .ph-d { margin: 0 !important; }
@@ -535,7 +535,7 @@
       .a-faq details { border-bottom: 1px solid rgba(255,255,255,0.08); }
       .a-faq summary { list-style: none; cursor: pointer; padding: 22px 44px 22px 0; position: relative; font-size: 17.5px; font-weight: 600; color: #fff; letter-spacing: -0.015em; line-height: 1.45; }
       .a-faq summary::-webkit-details-marker { display: none; }
-      .a-faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.45); transition: transform 0.3s; }
+      .a-faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.45); transition: transform 0.3s; }
       .a-faq details[open] summary::after { content: '−'; color: #7fb4ff; }
       .a-faq details p { padding: 0 0 24px; color: rgba(255,255,255,0.62); font-size: 16px; line-height: 1.78; margin: 0; }
 
@@ -547,7 +547,7 @@
       .a-related { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 30px; }
       @media (min-width: 760px) { .a-related { grid-template-columns: repeat(2, 1fr); } }
       .a-rel { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 26px; }
-      .a-rel .rl-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .a-rel .rl-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
       .a-rel .rl-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.34; color: #fff; }
       .a-rel .rl-desc { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.62; }
       .a-rel .rl-go { margin-top: auto; padding-top: 12px; color: #7fb4ff; font-weight: 600; font-size: 14px; }
@@ -777,7 +777,7 @@
               </div>
             </div>
             <div class="footer-bottom">
-              <p>&copy; <span id="year">2026</span> The Coding Company. All rights reserved.</p>
+              <p>&copy; <span id="year">2022</span> The Coding Company. All rights reserved.</p>
               <a href="/privacy-policy/">Privacy &middot; Terms</a>
             </div>
             <p style="margin-top:14px;font-size:12px;color:rgba(255,255,255,0.45);line-height:1.7">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io" style="color:inherit;text-decoration:underline">hello@thecodingcompany.io</a> &middot; <a href="https://wa.me/919182160152" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">+91 91821 60152</a></p>
@@ -797,7 +797,7 @@
     </div>
 
     <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('year').textContent = 2022;
 
       /* Scroll reveal — IntersectionObserver, with a scroll fallback for the
          nested .main-scroll container. */

@@ -7,7 +7,7 @@
  *   body / UI   Gilroy   (400 → Medium, 500 → Medium, 600 → SemiBold,
  *                        700 → Bold, 800 → ExtraBold, 900 → Black)
  *   headings    Newsreader (serif, weight 400)
- *   mono        DM Mono
+ *   labels      Gilroy   (the old monospace labels now use the body stack)
  *
  * The display serif rules are the ones the site already used a serif for, so
  * they are detected the same way the old sweep detected them: an Inter family
@@ -23,7 +23,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const APPLY = process.argv.includes('--apply');
 const THEME_CSS = path.join(ROOT, 'public/assets/css/tcc-theme.css?v=20261114a');
 
-const MARKER = '/* tcc-fonts: Gilroy + Newsreader + DM Mono (growthx.club stack) */';
+const MARKER = '/* tcc-fonts: Gilroy + Newsreader (growthx.club stack) */';
 
 const FONT_FACE = `${MARKER}
 @font-face { font-family: 'Gilroy'; font-style: normal; font-weight: 300; font-display: swap; src: url('/assets/fonts/gilroy/Gilroy-Light.ttf') format('truetype'); }

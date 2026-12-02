@@ -50,7 +50,7 @@ nav.top a:hover,nav.top a[aria-current="page"]{color:var(--v-ink)}
 main{padding:52px 0 84px}
 
 /* ── type ──────────────────────────────────────────────── */
-.eyebrow{font-family:'DM Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--v-ink3)}
+.eyebrow{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--v-ink3)}
 h1.display{
   font-family: 'Newsreader', Georgia, serif;font-weight:400;
   font-size:clamp(36px,5.6vw,58px);line-height:1.04;letter-spacing:-.025em;
@@ -64,7 +64,7 @@ p{margin:0 0 14px;color:var(--v-ink2)}
 ul,ol{margin:0 0 16px;padding-left:20px;color:var(--v-ink2)}
 li{margin-bottom:9px}
 strong{color:var(--v-ink);font-weight:650}
-code{font-family:'DM Mono',ui-monospace,monospace;font-size:.9em;background:var(--v-surface2);border:1px solid var(--v-line);border-radius:5px;padding:1px 5px}
+code{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:.9em;background:var(--v-surface2);border:1px solid var(--v-line);border-radius:5px;padding:1px 5px}
 hr.rule{height:1px;background:var(--v-line);border:0;margin:40px 0}
 
 /* ── links ─────────────────────────────────────────────── */
@@ -74,10 +74,10 @@ a.inline:hover{color:var(--v-ink2)}
 /* ── claim table ───────────────────────────────────────── */
 .claims{margin-top:30px;border-top:1px solid var(--v-line)}
 .claim{display:grid;grid-template-columns:28px 1fr auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--v-line)}
-.claim .idx{font-family:'DM Mono',monospace;font-size:11px;color:var(--v-ink3);padding-top:4px}
+.claim .idx{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:11px;color:var(--v-ink3);padding-top:4px}
 .claim .txt b{display:block;font-size:15.5px;font-weight:600;color:var(--v-ink);margin-bottom:3px}
 .claim .txt span{font-size:14px;color:var(--v-ink2)}
-.claim .ev{font-family:'DM Mono',monospace;font-size:11.5px;color:var(--v-ink3);white-space:nowrap;padding-top:4px}
+.claim .ev{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:11.5px;color:var(--v-ink3);white-space:nowrap;padding-top:4px}
 .claim a{text-decoration:none}
 .claim a:hover .txt b{text-decoration:underline;text-underline-offset:3px}
 .claim:hover{background:color-mix(in srgb,var(--v-surface) 60%,transparent)}
@@ -97,7 +97,7 @@ a.card span{font-size:13.5px;color:var(--v-ink3)}
 .callout p:last-child{margin-bottom:0}
 
 /* ── tags ──────────────────────────────────────────────── */
-.tag{display:inline-flex;align-items:center;gap:6px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--v-line);border-radius:999px;padding:5px 11px;color:var(--v-ink2)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--v-line);border-radius:999px;padding:5px 11px;color:var(--v-ink2)}
 .tag.good{border-color:color-mix(in srgb,var(--v-good) 55%,transparent);color:var(--v-good)}
 .tag.warn{border-color:color-mix(in srgb,var(--v-warn) 55%,transparent);color:var(--v-warn)}
 
@@ -105,11 +105,11 @@ a.card span{font-size:13.5px;color:var(--v-ink3)}
 .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--v-line);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--v-line);vertical-align:top}
-th{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--v-ink3);font-weight:500;background:var(--v-surface)}
+th{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--v-ink3);font-weight:500;background:var(--v-surface)}
 td{color:var(--v-ink2)}
 tr:last-child td{border-bottom:0}
 td b{color:var(--v-ink);font-weight:600}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:'DM Mono',monospace}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:'Gilroy', 'Inter', system-ui, sans-serif}
 
 /* ── sample answer blocks ──────────────────────────────── */
 .sample{border:1px solid var(--v-line);border-radius:16px;margin:22px 0;overflow:hidden}
@@ -118,7 +118,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:'DM
 .sample-body{padding:20px}
 .sample-body p:last-child{margin-bottom:0}
 .answer{background:var(--v-surface2);border:1px solid var(--v-line);border-radius:12px;padding:16px;font-size:14.5px;color:var(--v-ink2);margin:14px 0}
-.marks{font-family:'DM Mono',monospace;font-size:12.5px;color:var(--v-ink3);margin-top:10px}
+.marks{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:12.5px;color:var(--v-ink3);margin-top:10px}
 .marks b{color:var(--v-good)}
 
 /* ── buttons ───────────────────────────────────────────── */
@@ -136,7 +136,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:'DM
 
 /* ── toc ───────────────────────────────────────────────── */
 .toc{margin:30px 0 0;padding:18px 20px;background:var(--v-surface);border:1px solid var(--v-line);border-radius:14px}
-.toc p{margin:0 0 8px;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--v-ink3)}
+.toc p{margin:0 0 8px;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--v-ink3)}
 .toc ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .toc li{margin:0;font-size:14px}
 .toc a{text-decoration:none;color:var(--v-ink2)}
@@ -146,12 +146,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:'DM
 .pager{display:flex;justify-content:space-between;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--v-line);flex-wrap:wrap}
 .pager a{font-size:14px;color:var(--v-ink2);text-decoration:none}
 .pager a:hover{color:var(--v-ink)}
-.pager .dir{display:block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--v-ink3);margin-bottom:3px}
+.pager .dir{display:block;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--v-ink3);margin-bottom:3px}
 
 /* ── footer ────────────────────────────────────────────── */
 footer.site{border-top:1px solid var(--v-line);padding:32px 0 44px;color:var(--v-ink3);font-size:13px}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:22px;margin-bottom:26px}
-footer.site h3{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--v-ink3);margin:0 0 9px}
+footer.site h3{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--v-ink3);margin:0 0 9px}
 footer.site a{display:block;color:var(--v-ink3);text-decoration:none;margin-bottom:6px}
 footer.site a:hover{color:var(--v-ink)}
 footer.site .legal{border-top:1px solid var(--v-line);padding-top:18px;line-height:1.8}

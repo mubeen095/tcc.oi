@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
 <!-- tcc-theme:boot: dark-only, applied before first paint -->
     <script>
       (function () {
@@ -75,10 +75,10 @@ nav.top a{color:var(--ink3);text-decoration:none;font-size:13.5px;white-space:no
 nav.top a:hover,nav.top a[aria-current]{color:var(--ink)}
 
 main{padding:56px 0 96px}
-.eyebrow{font-family:'DM Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3)}
+.eyebrow{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3)}
 h1{font-family: 'Newsreader', Georgia, serif;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.03;letter-spacing:-.025em;margin:14px 0 0}
 .lede{color:var(--ink2);font-size:17.5px;line-height:1.65;margin:18px 0 0;max-width:58ch}
-.mono{font-family:'DM Mono',ui-monospace,monospace}
+.mono{font-family:'Gilroy', 'Inter', system-ui, sans-serif}
 
 /* ── intro ────────────────────────────────────────────── */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:36px 0 0}
@@ -105,22 +105,22 @@ ul{margin:0 0 16px;padding-left:20px;color:var(--ink2)}
 li{margin-bottom:8px}
 .sectionlist{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
 .sectionlist li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);margin:0;font-size:14.5px}
-.sectionlist .n{color:var(--ink3);font-family:'DM Mono',monospace;font-size:12px}
+.sectionlist .n{color:var(--ink3);font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:12px}
 
 /* ── test ─────────────────────────────────────────────── */
 .examhead{position:sticky;top:60px;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 0}
 .examhead .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .examhead .pos{font-size:13.5px;color:var(--ink2)}
 .examhead .pos b{color:var(--ink)}
-.timer{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:14px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface)}
+.timer{display:inline-flex;align-items:center;gap:8px;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:14px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface)}
 .timer.low{border-color:var(--bad);color:var(--bad)}
 .progress{height:3px;background:var(--line);margin-top:12px;border-radius:2px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s ease}
 
 .qcard{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px}
-.qsec{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+.qsec{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
 .qprompt{font-size:17.5px;line-height:1.55;letter-spacing:-.01em;margin:0 0 20px;color:var(--ink);white-space:pre-wrap}
-pre.code{font-family:'DM Mono',ui-monospace,monospace;font-size:13.5px;line-height:1.6;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 20px;color:var(--ink)}
+pre.code{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:13.5px;line-height:1.6;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 20px;color:var(--ink)}
 fieldset{border:0;margin:0;padding:0}
 legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .opt{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
@@ -134,7 +134,7 @@ legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0
 
 .navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px}
-.dots button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink3);font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;padding:0}
+.dots button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink3);font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:11px;cursor:pointer;padding:0}
 .dots button:hover{border-color:var(--lineStrong);color:var(--ink)}
 .dots button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dots button[aria-current="true"]{outline:2px solid var(--accent);outline-offset:2px}
@@ -151,14 +151,14 @@ legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0
 .ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
 .ring .val{position:relative;z-index:1;text-align:center;line-height:1}
 .ring .val b{display:block;font-size:38px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ring .val small{display:block;font-size:12px;color:var(--ink3);margin-top:4px;font-family:'DM Mono',monospace}
+.ring .val small{display:block;font-size:12px;color:var(--ink3);margin-top:4px;font-family:'Gilroy', 'Inter', system-ui, sans-serif}
 .verdict h2{font-family: 'Gilroy', 'Inter', system-ui, sans-serif;font-size:31px;font-weight:400;margin:0 0 6px;letter-spacing:-.02em}
 .verdict p{margin:0;max-width:40ch}
-.bandtag{display:inline-block;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-bottom:12px;color:var(--ink2)}
+.bandtag{display:inline-block;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-bottom:12px;color:var(--ink2)}
 
 .bars{margin-top:34px;display:grid;gap:14px}
 .bar .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:7px}
-.bar .top span:last-child{color:var(--ink3);font-family:'DM Mono',monospace;font-size:12.5px}
+.bar .top span:last-child{color:var(--ink3);font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:12.5px}
 .bar .track{height:7px;border-radius:999px;background:var(--line);overflow:hidden}
 .bar .fill{height:100%;border-radius:999px;background:var(--ink);width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .bar.weak .fill{background:var(--bad)}
@@ -168,10 +168,10 @@ details.review{border-top:1px solid var(--line);padding:16px 0}
 details.review:last-of-type{border-bottom:1px solid var(--line)}
 details.review summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:flex-start}
 details.review summary::-webkit-details-marker{display:none}
-details.review summary::before{content:"+";font-family:'DM Mono',monospace;color:var(--ink3);flex:0 0 auto}
+details.review summary::before{content:"+";font-family:'Gilroy', 'Inter', system-ui, sans-serif;color:var(--ink3);flex:0 0 auto}
 details.review[open] summary::before{content:"−"}
 details.review .body{padding:12px 0 2px 24px;font-size:14.5px;color:var(--ink2)}
-details.review .body .code{font-family:'DM Mono',monospace;font-size:13px;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;color:var(--ink)}
+details.review .body .code{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:13px;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;color:var(--ink)}
 details.review .ans{font-size:13.5px;margin:8px 0}
 details.review .ans b{color:var(--ink)}
 details.review .why{color:var(--ink2);font-size:14px}

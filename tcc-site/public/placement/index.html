@@ -37,7 +37,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -159,7 +159,7 @@
       h1, h2 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
       .serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.02em; }
       .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
-      .mono { font-family: 'DM Mono', 'Roboto Mono', monospace; }
+      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
 
       .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: #000000; }
 
@@ -224,7 +224,7 @@
       .btn-ghost:hover { background: rgba(255,255,255,0.1); }
       .btn-sm { padding: 12px 22px; font-size: 14px; }
 
-      .eyebrow { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
       .section { padding: 72px 24px; position: relative; }
       @media (min-width: 768px) { .section { padding: 96px 40px; } }
       .container { max-width: 1400px; margin: 0 auto; }
@@ -256,7 +256,7 @@
       .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 8px; }
       @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
       .form-grid .field { display: block; min-width: 0; }
-      .form-grid .field span { display: block; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-bottom: 8px; }
+      .form-grid .field span { display: block; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-bottom: 8px; }
       .form-grid .field input { width: 100%; min-height: 50px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
       .form-grid .field input::placeholder { color: rgba(255,255,255,0.28); }
       .form-grid .field input:focus { border-color: rgba(0,100,255,0.7); box-shadow: 0 0 0 3px rgba(0,87,222,0.18); }
@@ -288,16 +288,16 @@
       @media (min-width: 760px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (min-width: 1100px) { .steps-grid { grid-template-columns: repeat(4, 1fr); } }
       .step-card { padding: 30px 28px; display: flex; flex-direction: column; gap: 14px; }
-      .step-num { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: rgba(255,255,255,0.3); }
+      .step-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.28em; color: rgba(255,255,255,0.3); }
       .step-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
       .step-desc { color: rgba(255,255,255,0.5); font-size: 14.5px; line-height: 1.65; }
 
       /* ── ROADMAP ── */
       .roadmap { display: grid; gap: 16px; margin-top: 40px; max-width: 900px; }
       .phase { display: flex; gap: 20px; align-items: flex-start; padding: 26px 28px; }
-      .phase-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,87,222,0.16); border: 1px solid rgba(0,100,255,0.4); color: #7fb4ff; font-weight: 700; font-family: 'DM Mono', monospace; font-size: 15px; }
+      .phase-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(0,87,222,0.16); border: 1px solid rgba(0,100,255,0.4); color: #7fb4ff; font-weight: 700; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 15px; }
       .phase-title { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
-      .phase-meta { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.36); margin-bottom: 6px; }
+      .phase-meta { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.36); margin-bottom: 6px; }
       .phase-desc { color: rgba(255,255,255,0.5); font-size: 14.5px; line-height: 1.65; margin-top: 8px; }
 
       /* ── FAQ ── */
@@ -434,11 +434,11 @@
       .prep-topbar { max-width: 1400px; margin: 0 auto; padding: 96px 24px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
       @media (min-width: 768px) { .prep-topbar { padding: 110px 40px 0; } }
       @media (max-width: 767px) { .prep-topbar { padding: 20px 18px 0; } }
-      .prep-crumbs { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .prep-crumbs { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       .prep-crumbs a:hover { color: #fff; }
       .prep-crumbs .sep { opacity: 0.4; }
       .placement-subnav { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 999px; }
-      .placement-subnav a { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.62); padding: 8px 15px; border-radius: 999px; white-space: nowrap; transition: color .2s ease, background-color .2s ease; }
+      .placement-subnav a { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.62); padding: 8px 15px; border-radius: 999px; white-space: nowrap; transition: color .2s ease, background-color .2s ease; }
       .placement-subnav a:hover { color: #fff; background: rgba(255,255,255,0.07); }
       .placement-subnav a.active { color: #000000; background: #fff; }
       .prep-topbar + .hero { padding-top: 44px; }
@@ -449,10 +449,10 @@
       @media (min-width: 700px) { .track-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (min-width: 1100px) { .track-grid { grid-template-columns: repeat(3, 1fr); } }
       .track-card { display: flex; flex-direction: column; gap: 10px; padding: 26px 24px; text-decoration: none; color: inherit; }
-      .track-num { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+      .track-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
       .track-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
       .track-desc { color: rgba(255,255,255,0.58); font-size: 14px; line-height: 1.6; }
-      .track-go { margin-top: auto; padding-top: 8px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #7fb4ff; }
+      .track-go { margin-top: auto; padding-top: 8px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #7fb4ff; }
       .track-card:hover .track-go { color: #fff; }
       .track-ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 34px; }
       @media (min-width: 640px) { .track-ctas { flex-direction: row; } }
@@ -883,7 +883,7 @@
               </div>
             </div>
             <div class="footer-bottom">
-              <p>&copy; <span id="year">2026</span> The Coding Company. All rights reserved.</p>
+              <p>&copy; <span id="year">2022</span> The Coding Company. All rights reserved.</p>
               <a href="/privacy-policy/">Privacy &middot; Terms</a>
             </div>
             <p style="margin-top:14px;font-size:12px;color:rgba(255,255,255,0.45);line-height:1.7">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io" style="color:inherit;text-decoration:underline">hello@thecodingcompany.io</a> &middot; <a href="https://wa.me/919182160152" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">+91 91821 60152</a></p>
@@ -904,7 +904,7 @@
 
     <script>
       /* Footer year */
-      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('year').textContent = 2022;
 
       /* Scroll reveal — same IntersectionObserver pattern the homepage uses.
          A scroll/resize fallback covers browsers where the observer misses

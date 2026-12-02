@@ -19,7 +19,7 @@ button { font-family: inherit; cursor: pointer; }
 
 h1, h2, .font-extra { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
 .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
-.mono { font-family: 'DM Mono', 'Roboto Mono', monospace; }
+.mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
 
 
 .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: var(--tcc-canvas); }
@@ -366,7 +366,7 @@ body > .skip-link {
 .content-wrap .pj-breadcrumb {
   padding: 20px 0 2px;
   color: var(--tcc-ink-3);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: .02em;
 }
@@ -451,7 +451,7 @@ body > .skip-link {
 .content-wrap .pj-catalog-facts > div { display: flex; align-items: baseline; gap: 7px; }
 .content-wrap .pj-catalog-facts dt {
   color: var(--tcc-ink-3);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -459,7 +459,7 @@ body > .skip-link {
 .content-wrap .pj-catalog-facts dd {
   margin: 0;
   color: var(--tcc-ink);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -563,7 +563,7 @@ body > .skip-link {
   border-radius: 7px;
   background: var(--tcc-surface-3);
   color: var(--tcc-learning-ink);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 11px;
 }
 .content-wrap .pj-card h3 {
@@ -595,7 +595,7 @@ body > .skip-link {
   padding: 3px 8px;
   color: var(--tcc-ink-3);
   background: var(--tcc-surface-2);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 11px;
   line-height: 1.4;
 }
@@ -632,7 +632,7 @@ body > .skip-link {
   max-width: 100%;
   margin: 10px 0 0;
   color: var(--tcc-ink-3);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 12px;
   letter-spacing: .05em;
   overflow-wrap: anywhere;
@@ -665,7 +665,7 @@ body > .skip-link {
 .content-wrap .pj-stat-line span { color: var(--tcc-ink-3); }
 .content-wrap .pj-stat-line strong {
   color: var(--tcc-ink);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
@@ -715,7 +715,7 @@ body > .skip-link {
 .content-wrap .pj-clear:hover { border-color: var(--tcc-line-strong); }
 .content-wrap .pj-result-count {
   color: var(--tcc-ink-3);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -735,7 +735,7 @@ body > .skip-link {
   border: 1px solid var(--tcc-line);
   border-radius: 7px;
   color: var(--tcc-ink-2);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 11px;
   text-decoration: none;
 }

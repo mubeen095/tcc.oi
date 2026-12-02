@@ -152,13 +152,13 @@ for (const page of PAGES) {
     const tag = `${page.name}@${width}`;
     check(`${tag} section mounted`, m.sec, m);
     check(`${tag} no horizontal overflow`, m.overflow === 0, m.overflow);
-    check(`${tag} fonts loaded`, ['Instrument Serif', 'Inter', 'DM Mono'].every(f => m.loadedFonts.includes(f)), m.loadedFonts);
+    check(`${tag} fonts loaded`, ['Instrument Serif', 'Inter', 'Gilroy', 'Inter', system-ui, sans-serif].every(f => m.loadedFonts.includes(f)), m.loadedFonts);
     check(`${tag} heading font`, /Instrument Serif/.test(m.headingFont), m.headingFont);
     if (isRoadmap(page)) {
       check(`${tag} eyebrow font`, m.eyebrowFont.length > 0, m.eyebrowFont);
       check(`${tag} byline visible`, m.byline, m.byline);
     } else {
-      check(`${tag} eyebrow font`, /DM Mono/.test(m.eyebrowFont), m.eyebrowFont);
+      check(`${tag} eyebrow font`, /Gilroy/.test(m.eyebrowFont), m.eyebrowFont);
     }
     check(`${tag} body font`, /Inter/.test(m.subFont), m.subFont);
     check(`${tag} legend font >= 11`, m.legendFont >= 11, m.legendFont);

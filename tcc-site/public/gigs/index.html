@@ -29,8 +29,8 @@
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
     <meta property="og:title" content="Student Internships &amp; Freelance Gigs | TCC" />
     <meta property="og:description" content="The Coding Company connects student freelancers with founder-led brands. Clear scope, agreed pay terms, and a human who matches you — no ghosting." />
     <meta property="og:type" content="website" />
@@ -78,7 +78,7 @@
       h1, h2 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
       .serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.02em; }
       .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
-      .mono { font-family: 'DM Mono', 'Roboto Mono', monospace; }
+      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
 
       .loader { position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center; background: #000000; transition: opacity 0.5s; }
       .loader.hide { opacity: 0; pointer-events: none; }
@@ -197,7 +197,7 @@
       .btn-ghost:hover { background: rgba(255,255,255,0.1); }
       .btn-sm { padding: 12px 22px; font-size: 14px; }
 
-      .eyebrow { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+      .eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
       .section { padding: 72px 24px; position: relative; }
       @media (min-width: 768px) { .section { padding: 96px 40px; } }
       .container { max-width: 1400px; margin: 0 auto; }
@@ -233,33 +233,33 @@
       @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
       .card-pad { padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; }
-      .card-num { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .card-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
       .card-title { font-size: 17px; font-weight: 700; color: rgba(255,255,255,0.95); letter-spacing: -0.01em; }
       .card-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; }
 
       .section-head-row { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 44px; }
       @media (min-width: 768px) { .section-head-row { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
 
-      .side-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.3); font-weight: 700; margin-bottom: 18px; }
+      .side-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.3); font-weight: 700; margin-bottom: 18px; }
 
       .step-card { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s; }
       .step-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); transform: translateY(-4px); }
-      .step-num { font-family: 'DM Mono', monospace; font-style: italic; font-size: 34px; color: rgba(255,255,255,0.25); font-weight: 700; }
+      .step-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: italic; font-size: 34px; color: rgba(255,255,255,0.25); font-weight: 700; }
       .step-card:hover .step-num { color: #4D8DFF; }
       .step-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-      .step-sub { font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); font-weight: 700; }
+      .step-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); font-weight: 700; }
       .step-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; }
 
       .quote-card .q-mark { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 40px; color: #4D8DFF; line-height: 1; }
       .quote-card .q-text { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.7; }
-      .quote-card .q-who { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: auto; }
+      .quote-card .q-who { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: auto; }
 
       .final { position: relative; text-align: center; padding: 120px 24px; overflow: hidden; }
       .final-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.05; pointer-events: none; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.05em; font-size: clamp(80px, 16vw, 240px); white-space: nowrap; user-select: none; }
       .final-h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -0.03em; font-size: clamp(38px, 6vw, 72px); line-height: 1.05; position: relative; z-index: 2; }
       .final-h2 .accent { color: #4D8DFF; }
-      .final-note { margin: 22px auto 0; max-width: 480px; font-family: 'DM Mono', monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.55); line-height: 1.8; position: relative; z-index: 2; }
-      .final-warn { margin-top: 40px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.3); position: relative; z-index: 2; }
+      .final-note { margin: 22px auto 0; max-width: 480px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.55); line-height: 1.8; position: relative; z-index: 2; }
+      .final-warn { margin-top: 40px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.3); position: relative; z-index: 2; }
 
       .divider { height: 1px; background: rgba(255,255,255,0.06); border: 0; }
       .text-blue { color: #4D8DFF; }

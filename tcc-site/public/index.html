@@ -45,7 +45,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
     <style>
       /* ── Base ── */
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -60,7 +60,7 @@
 
       h1, h2, .font-extra { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
       .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
-      .mono { font-family: 'DM Mono', 'Roboto Mono', monospace; }
+      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
 
       /* ════════════════ TCC NAV LAYOUT ════════════════ */
       .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: var(--tcc-canvas); }
@@ -324,7 +324,7 @@
       .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
       .guide-card { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
       .guide-card:hover { transform: translateY(-4px); border-color: rgba(120,170,255,0.45); background: rgba(255,255,255,0.055); }
-      .guide-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+      .guide-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
       .guide-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
       .guide-desc { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.5; }
       /* ── PREP+ HOMEPAGE SECTION ── */
@@ -333,7 +333,7 @@
       @media (min-width: 900px) { .prep-cta-grid { grid-template-columns: repeat(3, 1fr); } }
       .prep-mini { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
       .prep-mini:hover { transform: translateY(-4px); border-color: rgba(120,170,255,0.45); background: rgba(255,255,255,0.055); }
-      .prep-mini .pm-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .prep-mini .pm-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
       .prep-mini .pm-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
       .prep-mini .pm-desc { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.55; }
       .prep-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
@@ -342,7 +342,7 @@
       .prep-cta-row .p-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-weight: 600; font-size: 15px; }
       .prep-cta-row .p-btn-ghost:hover { background: rgba(255,255,255,0.1); }
       .trust-bar { margin: 0 auto 56px; max-width: 1090px; }
-      .trust-label { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.7); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+      .trust-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,0.7); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
       .trust-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; overflow: hidden; background: transparent; }
       .trust-cell { display: flex; align-items: center; justify-content: center; height: 52px; background: transparent; }
       .trust-cell img { max-height: 26px; max-width: 80px; object-fit: contain; opacity: 0.9; filter: brightness(0) invert(1); }
@@ -390,10 +390,10 @@
       .rec-sec { background: #000; border-top: 1px solid rgba(255,255,255,0.06); padding: clamp(52px, 6vw, 84px) clamp(24px, 6vw, 80px) clamp(40px, 5vw, 64px); }
       .rec-inner { max-width: 1200px; margin: 0 auto; }
       .rec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-      .rec-eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.58); margin: 0 0 10px; }
+      .rec-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.58); margin: 0 0 10px; }
       .rec-title { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-size: clamp(26px, 3.2vw, 40px); margin: 0; }
       .rec-sub { color: #a4a9b3; font-size: clamp(14.5px, 1.5vw, 17px); line-height: 1.55; max-width: 52ch; margin: 12px 0 0; }
-      .rec-all { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 3px; white-space: nowrap; transition: border-color 0.2s ease; }
+      .rec-all { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 3px; white-space: nowrap; transition: border-color 0.2s ease; }
       .rec-all:hover { border-color: #fff; }
       .rec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; }
       .rec-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; background: rgba(255,255,255,0.025); text-decoration: none; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
@@ -401,7 +401,7 @@
       .rec-logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
       .rec-logo img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
       .rec-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #fff; line-height: 1.25; }
-      .rec-meta { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.58); line-height: 1.5; }
+      .rec-meta { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.58); line-height: 1.5; }
       @media (max-width: 1023px) { .rec-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 420px) {
         .rec-grid { gap: 10px; }
@@ -422,20 +422,20 @@
       .loop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
       .loop-card { border: 1px solid rgba(255,255,255,0.37); border-radius: 14px; padding: 16px 22px 30px; display: flex; flex-direction: column; }
       .loop-img { border-radius: 12px; object-fit: cover; width: 100%; aspect-ratio: 16/9; margin-bottom: 20px; }
-      .loop-num { font-family: 'DM Mono', monospace; font-weight: 500; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 16px; }
+      .loop-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 16px; }
       .loop-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 8px; }
       .loop-desc { color: #83888f; font-size: 14px; line-height: 1.55; }
       @media (max-width: 900px) { .loop-grid { grid-template-columns: 1fr; } }
 
       /* ladder */
       .ladder-steps { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-      .ladder-step { width: 36px; height: 36px; border-radius: 999px; background: #3096ff; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-weight: 500; letter-spacing: -0.02em; font-size: 14px; color: #fff; flex-shrink: 0; }
+      .ladder-step { width: 36px; height: 36px; border-radius: 999px; background: #3096ff; display: flex; align-items: center; justify-content: center; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.02em; font-size: 14px; color: #fff; flex-shrink: 0; }
       .ladder-line { flex: 1; height: 0; border-top: 2px dashed #fff; opacity: 0.5; }
       @media (max-width: 900px) { .ladder-steps { display: none; } }
       .ladder-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
       .ladder-card { background: #000; border: 1px solid rgba(255,255,255,0.37); border-radius: 14px; min-height: 240px; padding: 40px 18px 18px; display: flex; flex-direction: column; }
       .ladder-card.level5 { background: #0a0a0a; box-shadow: 0px 22px 50px 0px rgba(0,0,0,0.18); }
-      .ladder-level { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.6px; color: #3096ff; text-transform: uppercase; margin-bottom: 12px; }
+      .ladder-level { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 1.6px; color: #3096ff; text-transform: uppercase; margin-bottom: 12px; }
       .ladder-title { font-size: 22px; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 12px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; }
       .ladder-title .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
       .ladder-title .strong { font-weight: 800; }
@@ -473,7 +473,7 @@
       .price-cell { border-radius: 20px; padding: 22px; }
       .price-cell.gold { background: linear-gradient(105deg, rgba(233,194,90,0.55) 0%, rgba(160,120,45,0.22) 55%, rgba(0,0,0,0) 100%); }
       .price-cell.black { background: #000; border-radius: 20px; }
-      .price-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #E9C25A; margin-bottom: 12px; }
+      .price-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #E9C25A; margin-bottom: 12px; }
       .price-cell.black .price-tag { color: #0064FF; }
       .price-digits { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 30px; line-height: 1; }
       .price-cell.black .price-digits { font-size: 23px; }
@@ -1733,7 +1733,7 @@
               </div>
             </div>
             <div class="footer-bottom">
-              <p>&copy; 2026 The Coding Company. All rights reserved.</p>
+              <p>&copy; 2022 The Coding Company. All rights reserved.</p>
               <a href="/privacy-policy">Privacy &middot; Terms</a>
             </div>
             <p style="margin-top:14px;font-size:12px;color:rgba(255,255,255,0.45);line-height:1.7">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io" style="color:inherit;text-decoration:underline">hello@thecodingcompany.io</a> &middot; <a href="https://wa.me/919182160152" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">+91 91821 60152</a></p>

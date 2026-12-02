@@ -31,7 +31,7 @@
     <meta property="og:description" id="ogDesc" content="Role-based, framework-aligned, verifiable AI certification." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
     <style>
       :root { --bg: #000000; --line: rgba(255,255,255,0.09); --muted: rgba(255,255,255,0.62); --muted2: rgba(255,255,255,0.56); --accent: #4d8dff; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,8 +40,8 @@
       ::selection { background: rgba(0,100,255,0.35); }
       a { color: inherit; text-decoration: none; }
       .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-      .mono { font-family: 'DM Mono', monospace; }
-      .eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted2); }
+      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
+      .eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted2); }
 
       /* topbar */
       .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(0,0,0,0.78); border-bottom: 1px solid var(--line); }
@@ -64,7 +64,7 @@
       .back svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; }
 
       /* breadcrumb */
-      .crumbs { padding: 26px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted2); }
+      .crumbs { padding: 26px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted2); }
       .crumbs a:hover { color: #fff; }
       .crumbs .sep { opacity: 0.4; }
 
@@ -74,7 +74,7 @@
       @media (min-width: 940px) { .hero-grid { grid-template-columns: 1fr 320px; gap: 48px; align-items: start; } }
       .hero-main { min-width: 0; }
       .tier-line { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-      .tier-pill { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid; }
+      .tier-pill { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid; }
       h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -0.01em; }
       .role-line { margin-top: 14px; font-size: 17px; color: rgba(255,255,255,0.72); }
       .role-line strong { color: #fff; font-weight: 600; }
@@ -84,17 +84,17 @@
       .alias-line strong { color: rgba(255,255,255,0.74); font-weight: 600; }
       .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
       .meta-chip { display: flex; flex-direction: column; gap: 3px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.03); min-width: 108px; }
-      .meta-chip .k { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); }
+      .meta-chip .k { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); }
       .meta-chip .v { font-size: 14px; font-weight: 600; }
 
       /* badge */
       .cert-badge { position: relative; display: inline-flex; width: 60px; height: 72px; flex-shrink: 0; }
       .cert-badge svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35)); }
-      .cert-badge .init { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 18px; font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #fff; }
+      .cert-badge .init { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-bottom: 18px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #fff; }
 
       /* side card */
       .side { border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,0.035); padding: 24px; position: sticky; top: 84px; }
-      .side .price-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted2); }
+      .side .price-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted2); }
       .side .price { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 30px; margin: 4px 0 2px; }
       .side .price-note { font-size: 12.5px; color: var(--muted2); }
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 18px; padding: 14px 20px; border-radius: 999px; background: #fff; color: #000; font-weight: 700; font-size: 14px; border: 0; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
@@ -118,7 +118,7 @@
       .list li { display: flex; gap: 11px; font-size: 14.5px; color: rgba(255,255,255,0.78); }
       .tick { flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 1px solid rgba(120,170,255,0.5); background: rgba(0,100,255,0.12); display: flex; align-items: center; justify-content: center; }
       .tick svg { width: 10px; height: 10px; stroke: #8fbcff; stroke-width: 3; fill: none; }
-      .num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); margin-right: 10px; }
+      .num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; color: var(--accent); margin-right: 10px; }
 
       .cards-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 700px) { .cards-2 { grid-template-columns: repeat(2, 1fr); } }
@@ -129,13 +129,13 @@
       .company-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
       @media (min-width: 640px) { .company-grid { grid-template-columns: repeat(4, 1fr); } }
       .company { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 74px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.03); font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,0.82); }
-      .hiring-flag { display: inline-flex; align-items: center; gap: 7px; font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6ee7a8; }
+      .hiring-flag { display: inline-flex; align-items: center; gap: 7px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6ee7a8; }
       .hiring-flag .dot { width: 7px; height: 7px; border-radius: 50%; background: #6ee7a8; box-shadow: 0 0 0 4px rgba(110,231,168,0.16); }
 
       .pay-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
       @media (min-width: 720px) { .pay-grid { grid-template-columns: 1fr 1fr; } }
       .pay-card { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); }
-      .pay-card .region { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); }
+      .pay-card .region { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); }
       .pay-card .amount { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(28px, 3.4vw, 40px); margin: 8px 0 4px; }
       .pay-card .per { font-size: 12.5px; color: var(--muted2); }
 
@@ -148,10 +148,10 @@
       .tier-card { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s; }
       .tier-card:hover { transform: translateY(-3px); border-color: rgba(120,170,255,0.45); }
       .tier-card.on { border-color: rgba(120,170,255,0.6); background: rgba(0,100,255,0.08); }
-      .tier-card .t { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); }
+      .tier-card .t { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); }
       .tier-card .n { font-size: 15px; font-weight: 600; margin-top: 8px; }
       .tier-card .s { font-size: 12px; color: var(--muted2); margin-top: 6px; }
-      .tier-card .here { display: inline-block; margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+      .tier-card .here { display: inline-block; margin-top: 12px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 
       .h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(24px, 3vw, 32px); margin: 12px 0 6px; }
       .sub { color: var(--muted2); font-size: 14px; margin-bottom: 20px; }
@@ -373,7 +373,7 @@
 
     <footer>
       <div class="wrap foot-in">
-        <span>&copy; <span id="yr"></span> The Coding Company — TCC CERT+</span>
+        <span>&copy; <span id="yr">2022</span> The Coding Company — TCC CERT+</span>
         <nav class="foot-links">
           <a href="../">CERT+ catalogue</a>
           <a href="/learn">Learn</a>
@@ -419,7 +419,7 @@
         var id = params.get('id') || '';
         var cert = window.CERT ? CERT.find(id) : null;
 
-        document.getElementById('yr').textContent = new Date().getFullYear();
+        document.getElementById('yr').textContent = 2022;
         document.getElementById('backTop').setAttribute('href', backUrl());
         document.getElementById('backBottom').setAttribute('href', backUrl());
         document.getElementById('back404').setAttribute('href', backUrl());

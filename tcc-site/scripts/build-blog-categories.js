@@ -64,7 +64,7 @@ const CAT_CSS = `
       .c-title { font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; font-size: clamp(34px, 5.4vw, 66px); color: #fff; }
       .c-title .accent { font-style: italic; }
       .c-sub { margin-top: 18px; color: rgba(255,255,255,0.58); font-size: clamp(16px, 1.7vw, 19px); line-height: 1.68; max-width: 46em; }
-      .c-count { margin-top: 24px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .c-count { margin-top: 24px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
 
       .c-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 34px; }
       @media (min-width: 720px) { .c-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -90,7 +90,7 @@ const POST_GRID_CSS = `
       .post-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.72) 100%); transition: opacity 0.5s; }
       .post:hover .post-media::after { opacity: 0.7; }
       .post-body { padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-      .post-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .post-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
       .post-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.32; color: #fff; }
       .post-desc { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.65; }
       .post-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,0.42); }
@@ -189,7 +189,7 @@ function render(c) {
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
     <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2).replace(/\n/g, '\n    ')}
     </script>
@@ -261,7 +261,7 @@ ${NAV}
     </div>
 
     <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('year').textContent = 2022;
       (function () {
         var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
         if (!items.length) return;

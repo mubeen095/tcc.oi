@@ -1,6 +1,6 @@
 /* ==========================================================================
    WorkSim — standalone product stylesheet
-   Own identity, recognisably TCC: Instrument Serif / Inter / DM Mono.
+   Own identity, recognisably TCC: Instrument Serif / Inter / Gilroy.
    Does not load or modify the global theme.
    ========================================================================== */
 
@@ -20,7 +20,7 @@
   --bad: #b42318;
   --serif: 'Instrument Serif', Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --mono: 'DM Mono', ui-monospace, monospace;
+  --mono: 'Gilroy', 'Inter', system-ui, sans-serif;
   --r-sm: 10px;
   --r-md: 14px;
   --r-lg: 20px;

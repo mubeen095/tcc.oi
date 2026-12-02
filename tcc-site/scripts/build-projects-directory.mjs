@@ -374,7 +374,7 @@ function footer() {
         <a href="/careers/">Careers</a><a href="/verify/">Verify our claims</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of use</a>
       </div>
     </div>
-    <div class="footer-bottom"><p>&copy; 2026 The Coding Company. All rights reserved.</p><a href="/projects/about/">About this directory</a></div>
+    <div class="footer-bottom"><p>&copy; 2022 The Coding Company. All rights reserved.</p><a href="/projects/about/">About this directory</a></div>
   </footer>`;
 }
 
@@ -520,7 +520,7 @@ function page({ title, description, canonical, active = '/projects/', crumbs = [
   <meta name="twitter:image" content="${SITE}/tcc-og.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="/projects/assets/projects.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
   <script>

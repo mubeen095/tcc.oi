@@ -30,7 +30,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta name="theme-color" content="#000000">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
 
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png">
 <style>
@@ -59,7 +59,7 @@ header.site .bar{display:flex;align-items:center;justify-content:space-between;g
 nav.top{display:flex;gap:20px;flex-wrap:wrap}
 nav.top a{color:var(--muted);text-decoration:none;font-size:13.5px}
 nav.top a:hover{color:#fff}
-.eyebrow{font-family:'DM Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted2)}
+.eyebrow{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted2)}
 main{padding:64px 0 72px}
 h1{font-family: 'Newsreader', Georgia, serif;font-weight:400;font-size:clamp(38px,6vw,58px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 0}
 .lede{color:var(--muted);font-size:17px;line-height:1.7;margin:18px 0 0;max-width:60ch}
@@ -74,7 +74,7 @@ li{margin-bottom:8px}
 .channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
 .channel{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .2s ease,transform .2s ease}
 .channel:hover{border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
-.channel .label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
+.channel .label{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
 .channel .value{font-size:16px;font-weight:600;word-break:break-word}
 .channel .sub{color:var(--muted);font-size:13px;margin-top:6px}
 form.contact{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
@@ -90,7 +90,7 @@ form.contact button:hover{transform:translateY(-1px)}
 .form-note.err{color:#ff7b72}
 footer.site{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted2);font-size:13px}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;margin-bottom:26px}
-footer.site h3{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+footer.site h3{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 footer.site a{display:block;color:var(--muted);text-decoration:none;margin-bottom:6px}
 footer.site a:hover{color:#fff}
 footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid var(--line);padding-top:20px}
@@ -223,7 +223,7 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
 
 <style>
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-  .eyebrow { font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 40px 0 12px; }
+  .eyebrow { font-family: "Gilroy", "Inter", system-ui, sans-serif; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 40px 0 12px; }
   h1 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(40px, 6vw, 64px); line-height: 1.05; margin: 0 0 16px; }
   .lead { font-size: 18px; color: rgba(255,255,255,.72); max-width: 640px; margin: 0 0 32px; }
   .pending { border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 20px 22px; background: rgba(255,255,255,.03); margin: 0 0 32px; display: flex; flex-direction: column; gap: 6px; }
@@ -232,10 +232,10 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 0 0 16px; }
   @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, 1fr); } }
   .card { border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 18px 20px; background: rgba(255,255,255,.02); }
-  .card .k { font-family: "DM Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 8px; }
+  .card .k { font-family: "Gilroy", "Inter", system-ui, sans-serif; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 8px; }
   .card .v { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 34px; line-height: 1; margin-bottom: 6px; }
   .card .n { font-size: 12px; color: rgba(255,255,255,.5); }
-  .meta { font-family: "DM Mono", monospace; font-size: 11px; color: rgba(255,255,255,.45); margin: 0 0 36px; }
+  .meta { font-family: "Gilroy", "Inter", system-ui, sans-serif; font-size: 11px; color: rgba(255,255,255,.45); margin: 0 0 36px; }
   h2 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; font-size: 28px; margin: 36px 0 12px; }
   .list { padding-left: 20px; color: rgba(255,255,255,.78); }
   .list li { margin: 6px 0; }
@@ -321,7 +321,7 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
       </div>
     </div>
     <div class="legal-line">
-      &copy; 2026 The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io" style="display:inline">hello@thecodingcompany.io</a><br>
+      &copy; 2022 The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io" style="display:inline">hello@thecodingcompany.io</a><br>
       The Coding Company is an independent education company. We are not affiliated with, endorsed by, or sponsored by any of the employers named on this site. Employer and salary information is illustrative and is not a live job feed or a guarantee of employment.
     </div>
   </div>

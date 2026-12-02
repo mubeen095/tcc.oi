@@ -833,7 +833,7 @@ export const GRAPH_STYLES = `
       .rmg-drawer-copy { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); font-family:inherit !important; font-size: 12px; cursor: pointer; }
       .rmg-drawer-copy:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.7); }
       .rmg-drawer-body { padding: 22px 24px 34px; display: grid; gap: 22px; }
-      .rmg-drawer-status { font-family:'DM Mono', ui-monospace, monospace !important; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fc0ff; }
+      .rmg-drawer-status { font-family:'Gilroy', 'Inter', system-ui, sans-serif !important; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8fc0ff; }
       .rmg-drawer-summary { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.78); }
       .rmg-drawer-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.74); }
       .rmg-status { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -842,7 +842,7 @@ export const GRAPH_STYLES = `
       .rmg-status button.is-active[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #dce9ff; }
       .rmg-status button.is-active[data-status="done"] { background: #0057DE; border: 3px solid #8fc0ff; color: #fff; }
       .rmg-status button.is-active[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.72); }
-      .rmg-status kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-family:'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important; font-size: 10px; opacity: 0.75; }
+      .rmg-status kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-family:'Gilroy', 'Inter', system-ui, sans-serif !important; font-size: 10px; opacity: 0.75; }
       .rmg-drawer-block h3 { font-size: 11px; font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px; }
       .rmg-drawer-block ul { list-style: none; display: grid; gap: 8px; }
       .rmg-drawer-block li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.74); }
