@@ -16,3 +16,13 @@ node_modules/
 # Logs
 *.log
 npm-debug.log*
+
+# Projects directory: generated at build time from a public snapshot.
+# Keep the authored assets tracked; ignore snapshot data and generated pages.
+data/projects-directory/pages.jsonl
+data/projects-directory/feeds.jsonl
+data/projects-directory/manifest.json
+data/projects-directory/sitemap.json
+public/projects/*
+!public/projects/assets/
+

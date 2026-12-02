@@ -750,7 +750,7 @@ ${pager}
         <a href="/bootcamps/">CERT+</a>
         <a href="/prep+/companies/">Prep+</a>
         <a href="/placement/">Placements</a>
-        <a href="/100-club/">100 Club</a>
+        <a href="/projects/">Projects</a>
       </div>
       <div>
         <h3>Evidence</h3>

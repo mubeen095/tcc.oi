@@ -46,7 +46,9 @@
   var ogMetaConfig = {
     '/':        { title: 'The Coding Company | Learn AI, Build Real Skills, Get Ahead', desc: 'AI is changing everything. The Coding Company helps you learn AI engineering, build LLM-powered systems, and join an elite community of builders.' },
     '/bootcamps': { title: 'AI Bootcamps | The Coding Company', desc: 'Join our AI engineering bootcamps. Build real-world AI projects, learn from industry experts, and launch your career.' },
-    '/100-club':  { title: '100 Club | The Coding Company', desc: 'Join the exclusive 100 Club network for high-performing AI builders at The Coding Company.' },
+    '/projects':  { title: 'Open-source project directory | The Coding Company', desc: 'Browse open-source projects, categories, awesome lists, tags and stacks from the public catalog snapshot.' },
+    '/projects/': { title: 'Open-source project directory | The Coding Company', desc: 'Browse open-source projects, categories, awesome lists, tags and stacks from the public catalog snapshot.' },
+    '/100-club':  { title: '100 Club | The Coding Company', desc: 'The 100 Club campus community and events programme. This legacy route remains available.' },
     '/100-club/app':    { title: 'Vybing | The Coding Company', desc: 'Explore the Vybing experience at The Coding Company.' },
     '/learn':     { title: 'Learn | The Coding Company', desc: 'Access focused learning environments for AI theory, practical building, and hands-on experiments.' },
     '/login':     { title: 'Login | The Coding Company', desc: 'Sign in to your The Coding Company account.' },

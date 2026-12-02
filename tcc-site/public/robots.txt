@@ -9,6 +9,7 @@
 #   /faq.jsonl     one question per line
 
 Sitemap: https://thecodingcompany.io/sitemap.xml
+Sitemap: https://thecodingcompany.io/projects/sitemap.xml
 
 User-agent: *
 Allow: /

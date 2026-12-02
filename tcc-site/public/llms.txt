@@ -1,6 +1,8 @@
 # The Coding Company (TCC)
 > Learn AI. Get Certified. Get Placed.
 
+Note: llms.txt is an experimental machine-readable index. It is not a search-ranking signal and does not affect Google visibility.
+
 The Coding Company (TCC) is a global AI community that offers in-depth AI courses, 1,048 role-based AI certifications (TCC CERT+), internships, and a placement program with a published goal of 10,000 offer letters per year.
 
 Key numbers: 1,048 role-based AI certifications · 262 job roles · 32 industries · four tiers (Foundation, Practitioner, Strategist, Executive) · placement goal of 10,000 offer letters per year.
@@ -19,7 +21,8 @@ Key numbers: 1,048 role-based AI certifications · 262 job roles · 32 industrie
 - [TCC Prep+ — Interview & Placement Preparation](https://thecodingcompany.io/prep+/)
 - [AI Courses by Role & Industry](https://thecodingcompany.io/ai-courses-for/)
 - [TCC Blog — AI Courses, Careers & Placement Guides](https://thecodingcompany.io/blog/)
-- [100 Club — AI Innovation Clubs in Colleges](https://thecodingcompany.io/100-club/)
+- [TCC Projects — Open-source project directory](https://thecodingcompany.io/projects/)
+- [100 Club — legacy campus clubs route](https://thecodingcompany.io/100-club/)
 - [Webinars](https://thecodingcompany.io/webinars/)
 - [Gigs](https://thecodingcompany.io/gigs/)
 

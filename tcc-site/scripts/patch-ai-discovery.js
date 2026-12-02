@@ -59,6 +59,7 @@ function trailFor(file) {
     placement: 'Placement Partner',
     blog: 'Blog',
     'ai-courses-for': 'AI Courses by Role',
+    projects: 'Projects',
     '100-club': '100 Club',
     webinars: 'Webinars',
     gigs: 'Gigs',

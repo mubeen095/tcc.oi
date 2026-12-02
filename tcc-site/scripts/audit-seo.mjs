@@ -113,6 +113,16 @@ const descriptions = new Map();
 const sitemapPath = path.join(PUBLIC, 'sitemap.xml');
 const sitemap = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+
+/* Projects uses its own sitemap index (declared in robots.txt). Read its
+   shard manifest so the audit does not report every Projects URL as orphaned. */
+const projectPathsFile = path.join(PUBLIC, 'projects/sitemap-paths.txt');
+if (fs.existsSync(projectPathsFile)) {
+  for (const line of fs.readFileSync(projectPathsFile, 'utf8').split('\n')) {
+    const p = line.trim();
+    if (p.startsWith('/')) sitemapUrls.add(SITE + p);
+  }
+}
 stats.sitemapUrls = sitemapUrls.size;
 
 for (const loc of sitemapUrls) {
@@ -138,6 +148,16 @@ for (const file of files) {
   const canonicalTag = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i)?.[0] || '';
   const canonical = attr(canonicalTag, 'href');
   if (canonical !== expected) problems.push(`${rel}: canonical ${canonical || 'missing'} != ${expected}`);
+
+  /* 100 Club stays live as a legacy route, but primary navigation must not
+     present it as the current Projects destination. Check the rendered label,
+     not one exact anchor spelling, so styled nav/footer links are caught. */
+  const legacyNavLinks = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)]
+    .filter((m) => /href=["']\/100-club\/?["']/i.test(m[1]))
+    .filter((m) => m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() === '100 Club');
+  if (!url.startsWith('/100-club') && legacyNavLinks.length) {
+    problems.push(`${rel}: primary navigation still labels 100 Club as Projects`);
+  }
 
   const robots = metaContent(html, 'name', 'robots');
   if (!robots) problems.push(`${rel}: missing robots meta`);

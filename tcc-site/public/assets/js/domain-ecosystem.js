@@ -49,7 +49,7 @@
     { n: '03', t: 'Practise', d: 'Prep+ company patterns, DSA, aptitude and mock tests. Open to start, no sign-up wall.', href: '/prep+/' },
     { n: '04', t: 'Placements', d: 'Structured readiness, employer connections and interview prep. Support — not a job guarantee.', href: '/placement' },
     { n: '05', t: 'Earn', d: 'Paid, short-term gigs with scope and pay agreed in writing before work starts.', href: '/gigs' },
-    { n: '06', t: 'Stay in the room', d: 'The 100 Club — campus community, events and people who actually ship.', href: '/100-club' }
+    { n: '06', t: 'Explore', d: 'Open-source projects, awesome lists and stacks — browsable without a sign-up wall.', href: '/projects' }
   ];
 
   function cardHTML(c) {

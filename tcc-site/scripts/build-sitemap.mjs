@@ -29,6 +29,7 @@ const EXCLUDE_PREFIXES = [
   '/member',
   '/login',
   '/100-club/app',
+  '/projects',
   '/enrol/paid',
   '/worksim/studio',
 ];

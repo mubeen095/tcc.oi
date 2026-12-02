@@ -202,7 +202,7 @@ No verified volume, difficulty or competition data is available. Priority below 
 
 ## 4. Updated website architecture
 
-No new landing pages are implemented in this pass. Proposed routes were checked against existing equivalents:
+The original audit pass did not add landing pages. The later Projects build adds `/projects/` as the one new directory route. Proposed routes were checked against existing equivalents:
 
 | Proposed route | Existing equivalent | Decision |
 |---|---|---|
@@ -211,7 +211,8 @@ No new landing pages are implemented in this pass. Proposed routes were checked 
 | `/ai-certifications` | `/bootcamps/`, `/ai-courses-for/`, certification comparison article | Keep existing; avoid competing duplicate. |
 | `/ai-certifications/role-based` | `/ai-courses-for/`, `/blog/role-based-ai-certifications-vs-generic.html` | Keep existing. |
 | `/ai-community` | `/100-club/`, `/webinars/`, `/partners/` | Keep existing. |
-| `/100-club` | `/100-club/` | Keep. |
+| `/100-club` | `/100-club/` | Keep live as a legacy route; no longer the primary navigation destination. |
+| `/projects` | `/projects/` | Add the Projects directory; primary nav/footer now point here instead of 100 Club. |
 | `/bootcamps` | `/bootcamps/` | Keep. |
 | `/cert-plus` | `/bootcamps/cert/` where applicable | Keep existing. |
 | `/prep-plus` | `/prep+/` | Keep existing URL. |
@@ -235,6 +236,8 @@ No new landing pages are implemented in this pass. Proposed routes were checked 
 - Tighten `robots.txt` sitemap declaration and remove nonstandard lines.
 
 ### Phase 2 — metadata quality
+
+The expanded Phase 2 SEO/AEO report is in [`phase-2-seo-report.md`](phase-2-seo-report.md).
 
 - Fix `/blog/` clipped description at the generator source.
 - Shorten `/placement/` title at the source.
