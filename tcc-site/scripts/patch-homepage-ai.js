@@ -1,9 +1,8 @@
-/* Homepage JSON-LD maintenance.
-   - Replace the Organization/WebSite graph with one @graph
-     (Organization + EducationalOrganization + WebSite + WebPage).
-   - Rebuild FAQPage from the questions visible on the homepage only.
-   - Ensure head discovery links for the machine-readable artifacts exist.
-   Safe to run again: it replaces the existing graph instead of appending.
+/* One-off: upgrade homepage JSON-LD to the AI-search standard.
+   - Org → @graph (Organization + EducationalOrganization + WebSite)
+     with knowsAbout, audience, slogan, foundingLocation, contactPoint.
+   - FAQPage extended with high-value AI-search questions (dedup by name).
+   Adds head discovery <link>s for the machine-readable artifacts.
 */
 'use strict';
 const fs = require('fs');
@@ -36,14 +35,7 @@ const orgGraph = {
       knowsAbout: E.organization.knowsAbout,
       audience: E.organization.audience,
       sameAs: E.organization.sameAs,
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'customer support',
-        email: 'hello@thecodingcompany.io',
-        telephone: '+91-91821-60152',
-        areaServed: 'Worldwide',
-        availableLanguage: ['en']
-      }
+      contactPoint: E.organization.sameAs
     },
     {
       '@type': 'EducationalOrganization',
@@ -65,7 +57,7 @@ const orgGraph = {
     {
       '@type': 'WebSite',
       '@id': 'https://thecodingcompany.io/#website',
-      name: E.organization.name,
+      name: 'The Coding Company (TCC)',
       alternateName: 'TCC',
       url: 'https://thecodingcompany.io',
       publisher: { '@id': 'https://thecodingcompany.io/#organization' },
@@ -77,19 +69,6 @@ const orgGraph = {
           urlTemplate: 'https://thecodingcompany.io/bootcamps/?q={search_term_string}'
         },
         'query-input': 'required name=search_term_string'
-      }
-    },
-    {
-      '@type': 'WebPage',
-      '@id': 'https://thecodingcompany.io/#webpage',
-      url: 'https://thecodingcompany.io/',
-      name: 'The Coding Company | AI Certifications & Interview Prep',
-      isPartOf: { '@id': 'https://thecodingcompany.io/#website' },
-      about: { '@id': 'https://thecodingcompany.io/#organization' },
-      inLanguage: 'en',
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: 'https://thecodingcompany.io/tcc-og.png'
       }
     }
   ]
@@ -105,21 +84,16 @@ const found = [];
 let m;
 while ((m = blocksRe.exec(html)) !== null) {
   const body = m[0].replace(/^[\s\S]*?<script[^>]*>/, '').replace(/<\/script>[\s\S]*$/, '');
-  let parsed = null;
-  try { parsed = JSON.parse(body); } catch (e) { parsed = null; }
-  const type = parsed && parsed['@type'] ? parsed['@type'] : '';
-  const graphTypes = parsed && Array.isArray(parsed['@graph'])
-    ? parsed['@graph'].map(function (node) { return node['@type']; })
-    : [];
-  const isOrgGraph = type === 'Organization' || type === 'WebSite' || type === 'EducationalOrganization' ||
-    graphTypes.indexOf('Organization') !== -1 || graphTypes.indexOf('WebSite') !== -1 ||
-    graphTypes.indexOf('EducationalOrganization') !== -1;
-  found.push({ index: m.index, length: m[0].length, type: type, isOrgGraph: isOrgGraph, full: m[0] });
+  let type = '';
+  try { type = JSON.parse(body)['@type']; } catch (e) { type = 'INVALID'; }
+  found.push({ index: m.index, length: m[0].length, type: type, full: m[0] });
 }
 
-const targets = found.filter(function (b) { return b.isOrgGraph; });
-if (targets.length === 0) {
-  throw new Error('No Organization/WebSite JSON-LD block found');
+const targets = found.filter(function (b) {
+  return b.type === 'Organization' || b.type === 'WebSite' || b.type === 'EducationalOrganization';
+});
+if (targets.length !== 3) {
+  throw new Error('Expected 3 blocks (Organization/WebSite/EducationalOrganization), found ' + targets.length);
 }
 
 /* replace from the first target to the last target (they are contiguous) */
@@ -128,7 +102,7 @@ const end = targets[targets.length - 1].index + targets[targets.length - 1].leng
 const replacement = '    ' + block(orgGraph) + '\n';
 html = html.slice(0, start) + replacement + html.slice(end);
 
-/* ── 2. Keep the FAQPage aligned with the visible homepage FAQ ──────── */
+/* ── 2. Extend the FAQPage with the AI-search question bank ─────────── */
 const faqRe = /(<script type="application\/ld\+json">)([\s\S]*?)<\/script>/g;
 let faqBlock = null;
 let mm;
@@ -138,34 +112,16 @@ while ((mm = faqRe.exec(html)) !== null) {
 if (!faqBlock) throw new Error('FAQPage block not found');
 
 const faqObj = JSON.parse(faqBlock[2]);
-
-/* Keep FAQPage exactly aligned with the questions visible on the homepage.
-   Google's FAQ rich-result guidance does not allow markup for hidden Q&A. */
-function faqText(value) {
-  return value
-    .replace(/<[^>]+>/g, '')
-    .replace(/&amp;/g, '&')
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&mdash;/g, '\u2014')
-    .replace(/&ndash;/g, '\u2013')
-    .replace(/&middot;/g, '\u00b7')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-const visibleFaq = [];
-const faqPairRe = /<button class="faq-q"[^>]*>([\s\S]*?)<span class="plus"[\s\S]*?<\/button>\s*<div class="faq-a"[^>]*><div class="faq-a-inner">([\s\S]*?)<\/div><\/div>/g;
-let fq;
-while ((fq = faqPairRe.exec(html)) !== null) {
-  visibleFaq.push({
+const existing = new Set(faqObj.mainEntity.map(function (q) { return q.name; }));
+E.faq.forEach(function (item) {
+  if (existing.has(item.q)) return;
+  existing.add(item.q);
+  faqObj.mainEntity.push({
     '@type': 'Question',
-    name: faqText(fq[1]),
-    acceptedAnswer: { '@type': 'Answer', text: faqText(fq[2]) }
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
   });
-}
-if (visibleFaq.length === 0) throw new Error('No visible homepage FAQ found');
-faqObj.mainEntity = visibleFaq;
+});
 
 const newFaq = '<script type="application/ld+json">' + JSON.stringify(faqObj, null, 2) + '</script>';
 html = html.slice(0, faqBlock.index) + newFaq + html.slice(faqBlock.index + faqBlock[0].length);
@@ -173,17 +129,11 @@ html = html.slice(0, faqBlock.index) + newFaq + html.slice(faqBlock.index + faqB
 /* ── 3. Head discovery links for the machine-readable artifacts ─────── */
 const anchor = '<link rel="alternate" type="application/rss+xml" title="TCC Blog — AI Courses, Certifications & Placement" href="/feed.xml" />';
 if (html.indexOf(anchor) === -1) throw new Error('RSS link anchor not found');
-const discovery = [
-  '    <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />',
-  '    <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />',
-  '    <link rel="alternate" type="application/jsonl" title="TCC Q&A bank (faq.jsonl)" href="/faq.jsonl" />'
-];
-discovery.forEach(function (tag) {
-  const href = tag.match(/href="([^"]+)"/)[1];
-  if (html.indexOf('href="' + href + '"') === -1) {
-    html = html.replace(anchor, anchor + '\n' + tag);
-  }
-});
+const discovery = anchor + '\n' +
+  '    <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />\n' +
+  '    <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />\n' +
+  '    <link rel="alternate" type="application/jsonl" title="TCC Q&A bank (faq.jsonl)" href="/faq.jsonl" />';
+html = html.replace(anchor, discovery);
 
 fs.writeFileSync(file, html, 'utf8');
 

@@ -19,18 +19,18 @@
         meta.setAttribute('content', '#000000');
       })();
     </script>
-    <title>The Coding Company | AI Certifications &amp; Interview Prep</title>
-    <meta name="description" content="The Coding Company helps students and professionals build AI skills through role-based certifications, bootcamps, interview practice and a builder community." />
-    <meta property="og:title" content="The Coding Company | AI Certifications &amp; Interview Prep" />
-    <meta property="og:description" content="The Coding Company helps students and professionals build AI skills through role-based certifications, bootcamps, interview practice and a builder community." />
+    <title>AI Certifications, Projects and Interview Prep | TCC</title>
+    <meta name="description" content="AI courses, certifications and campus interview practice for Indian students and working professionals at The Coding Company." />
+    <meta property="og:title" content="AI Certifications, Projects and Interview Prep | TCC" />
+    <meta property="og:description" content="AI courses, certifications and campus interview practice for Indian students and working professionals at The Coding Company." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thecodingcompany.io/" />
     <meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />
-    <meta property="og:site_name" content="The Coding Company" />
+    <meta property="og:site_name" content="The Coding Company (TCC)" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="The Coding Company | AI Certifications &amp; Interview Prep" />
-    <meta name="twitter:description" content="The Coding Company helps students and professionals build AI skills through role-based certifications, bootcamps, interview practice and a builder community." />
+    <meta name="twitter:title" content="AI Certifications, Projects and Interview Prep | TCC" />
+    <meta name="twitter:description" content="AI courses, certifications and campus interview practice for Indian students and working professionals at The Coding Company." />
     <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large" />
@@ -193,10 +193,9 @@
       .btn-white:hover { box-shadow: 0px 6px 14px 0px rgba(0,0,0,0.4); transform: translateY(-1px); }
       .btn-white.pill-lg { font-size: 18px; padding: 20px 40px; }
 
-      /* ── Reveal (one short fade; no repeated fade-up on every card) ── */
-      .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+      /* ── Reveal ── */
+      .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
       .reveal.in { opacity: 1; transform: none; }
-      @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
       /* ── Hero ── */
       .hero { position: relative; min-height: 78vh; min-height: 78dvh; display: flex; flex-direction: column; justify-content: flex-start; background: var(--tcc-canvas); overflow: hidden; }
@@ -210,8 +209,7 @@
       }
       .hero-panel { position: static; transform: none; margin: 28px auto 0; width: auto; max-width: 1020px; padding-inline: clamp(16px, 4vw, 32px); text-align: center; }
       .hero-h1 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(32px, 4.4vw, 56px); margin: 0 0 12px; text-shadow: 0 2px 26px rgba(0,0,0,0.6); text-wrap: balance; overflow-wrap: break-word; }
-      .hero-kicker { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin: 0 0 14px; }
-      .hero-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.01em; color: rgba(255,255,255,0.82); text-shadow: 0 1px 14px rgba(0,0,0,0.7); font-size: clamp(14px, 1.35vw, 16px); line-height: 1.6; max-width: 54ch; margin: 0 auto 18px; }
+      .hero-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.01em; color: rgba(255,255,255,0.82); text-shadow: 0 1px 14px rgba(0,0,0,0.7); font-size: clamp(13.5px, 1.35vw, 15.5px); line-height: 1.55; max-width: 66em; margin: 0 auto 14px; }
       .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
       .hero-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 28px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
       .hero-btn-primary { background: #fff; color: #000; }
@@ -278,32 +276,71 @@
       .hero-after { position: relative; background: #000; border-top: 1px solid rgba(255,255,255,0.06); }
       .hero-after .hero-content { margin: 0 auto; max-width: min(1090px, 94%); }
 
-      /* ── Product index ── */
-      .eco-sec { position: relative; background: #000; padding: clamp(56px, 7vw, 100px) 0; }
-      .eco-inner { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 80px); }
-      .product-index { max-width: 1000px; margin-top: 34px; border-top: 1px solid rgba(255,255,255,0.16); }
-      .product-row { display: grid; grid-template-columns: 28px minmax(0,1fr) 16px; gap: 18px; align-items: start; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); text-decoration: none; }
-      .pi-icon { display: flex; align-items: flex-start; justify-content: center; padding-top: 2px; }
-      .pi-icon svg { width: 19px; height: 19px; stroke: rgba(255,255,255,0.6); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-      .pi-body { display: grid; gap: 3px; }
-      .pi-name { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-      .pi-desc { color: #8f949e; font-size: 13.5px; line-height: 1.45; }
-      .pi-arrow { color: rgba(255,255,255,0.35); justify-self: end; padding-top: 1px; }
-      .product-row:hover .pi-name { text-decoration: underline; text-underline-offset: 4px; }
-      @media (max-width: 560px) { .product-row { grid-template-columns: 24px 1fr 14px; gap: 12px; } .pi-desc { font-size: 12.5px; } }
+      /* TCC Ecosystem — TCC-style interactive pillar grid */
+      .eco-sec { position: relative; background: var(--tcc-canvas); padding: clamp(80px, 10vw, 130px) 0; overflow: hidden; }
+      .eco-sec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 240px; pointer-events: none; background: linear-gradient(180deg, rgba(113,113,122,0.10) 0%, rgba(113,113,122,0) 100%); }
+      .eco-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+      .eco-head { margin-bottom: 56px; opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+      .eco-head.in { opacity: 1; transform: none; }
+      .eco-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; color: #fff; line-height: 1.15; margin: 0 0 16px; text-align: left; }
+      .eco-sub { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.5); font-weight: 300; max-width: 42rem; margin: 0; }
+      @media (min-width: 768px) { .eco-sub { font-size: 16px; } }
+      .eco-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.08); overflow: hidden; }
+      .eco-card { position: relative; overflow: hidden; background: #070707; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; min-height: 170px; cursor: pointer; text-decoration: none; z-index: 1;
+        opacity: 0; transform: translateY(18px);
+        transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, background-color 0.3s ease, filter 0.25s ease-out; }
+      .eco-card.in { opacity: 1; transform: none; }
+      @media (min-width: 768px) { .eco-card { padding: 32px; min-height: 210px; } }
+      .eco-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 25% 25%, rgba(255,255,255,0.045) 0%, transparent 65%); }
+      .eco-grid.focused .eco-card { filter: blur(3px) brightness(0.35); }
+      .eco-grid.focused .eco-card.active { filter: blur(0) brightness(1); z-index: 10; background: #0d0d0d;
+        box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.35), 0 0 30px rgba(255,255,255,0.06), 0 0 60px rgba(255,255,255,0.03); }
+      .ec-s5 { grid-column: span 5; } .ec-s6 { grid-column: span 6; } .ec-s7 { grid-column: span 7; } .ec-s12 { grid-column: span 12; }
+      @media (min-width: 768px) { .md-3 { grid-column: span 3; } .md-4 { grid-column: span 4; } .md-6 { grid-column: span 6; } }
+      .eco-icon { width: 40px; height: 40px; border-radius: 12px; position: relative; overflow: hidden; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(to bottom, #27272a 0%, #18181b 55%, #000 100%);
+        border: 1px solid rgba(63,63,70,0.5); box-shadow: 0 4px 14px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+        transition: transform 0.3s ease; }
+      @media (min-width: 768px) { .eco-icon { width: 48px; height: 48px; } }
+      .eco-icon::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.07) 50%, transparent 100%); transform: translateX(-100%); animation: eco-shimmer 3.4s ease-in-out infinite; }
+      @keyframes eco-shimmer { 0% { transform: translateX(-100%); } 55%, 100% { transform: translateX(220%); } }
+      .eco-icon svg { width: 20px; height: 20px; position: relative; z-index: 1; stroke: rgba(255,255,255,0.8); fill: none; transition: transform 0.3s ease; }
+      @media (min-width: 768px) { .eco-icon svg { width: 22px; height: 22px; } }
+      .eco-card:hover .eco-icon, .eco-card.active .eco-icon { transform: scale(1.12); }
+      .eco-body { position: relative; z-index: 1; }
+      .eco-name { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; line-height: 1.375; color: rgba(255,255,255,0.88); margin: 0 0 6px; transition: color 0.25s; }
+      @media (min-width: 768px) { .eco-name { font-size: 20px; } }
+      .eco-desc { font-size: 12px; line-height: 1.625; font-weight: 300; letter-spacing: 0.02em; color: rgba(255,255,255,0.38); margin: 0; transition: color 0.25s; }
+      @media (min-width: 768px) { .eco-desc { font-size: 13.5px; } }
+      .eco-card.active .eco-name { color: #fff; } .eco-card.active .eco-desc { color: rgba(255,255,255,0.65); }
+      .eco-hair-t, .eco-hair-b { position: absolute; left: 0; right: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+      .eco-hair-t { top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); }
+      .eco-hair-b { bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); }
+      .eco-card.active .eco-hair-t, .eco-card.active .eco-hair-b { opacity: 1; }
+      @media (max-width: 767px) { .eco-desc { font-size: 12.5px; } }
 
-      /* ── Reading list ── */
-      .link-list { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.16); }
-      .link-list li { border-bottom: 1px solid rgba(255,255,255,0.1); }
-      .link-list a { display: grid; grid-template-columns: 116px minmax(0,1fr) 18px; gap: 20px; align-items: start; padding: 18px 0; text-decoration: none; }
-      .ll-tag { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.42); padding-top: 5px; }
-      .ll-main { display: grid; gap: 4px; }
-      .ll-title { color: #fff; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
-      .ll-desc { color: #8f949e; font-size: 13.5px; line-height: 1.5; }
-      .ll-arrow { color: rgba(255,255,255,0.4); padding-top: 2px; }
-      .link-list a:hover .ll-title { text-decoration: underline; text-underline-offset: 4px; }
-      @media (max-width: 620px) { .link-list a { grid-template-columns: 1fr 16px; gap: 6px 14px; } .ll-tag { grid-column: 1; padding-top: 0; } .ll-main { grid-column: 1; } .ll-arrow { grid-column: 2; grid-row: 1 / span 2; } }
-
+      /* Guides & resources */
+      .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
+      .guide-card { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
+      .guide-card:hover { transform: translateY(-4px); border-color: rgba(120,170,255,0.45); background: rgba(255,255,255,0.055); }
+      .guide-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+      .guide-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+      .guide-desc { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.5; }
+      /* ── PREP+ HOMEPAGE SECTION ── */
+      .prep-cta-sec { background: #000; border-top: 1px solid rgba(255,255,255,0.06); }
+      .prep-cta-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 34px; }
+      @media (min-width: 900px) { .prep-cta-grid { grid-template-columns: repeat(3, 1fr); } }
+      .prep-mini { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
+      .prep-mini:hover { transform: translateY(-4px); border-color: rgba(120,170,255,0.45); background: rgba(255,255,255,0.055); }
+      .prep-mini .pm-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .prep-mini .pm-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+      .prep-mini .pm-desc { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.55; }
+      .prep-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+      .prep-cta-row .p-btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 999px; background: #fff; color: #000; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+      .prep-cta-row .p-btn:hover { background: #e6e6e6; }
+      .prep-cta-row .p-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-weight: 600; font-size: 15px; }
+      .prep-cta-row .p-btn-ghost:hover { background: rgba(255,255,255,0.1); }
       .trust-bar { margin: 0 auto 56px; max-width: 1090px; }
       .trust-label { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.7); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
       .trust-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; overflow: hidden; background: transparent; }
@@ -349,96 +386,65 @@
       .logo-marquee-cell img { max-height: 24px; max-width: 72px; object-fit: contain; opacity: 0.85; filter: brightness(0) invert(1); }
       @keyframes heroLogoMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-      /* ── Section furniture ── */
-      section { position: relative; }
-      main section[id] { scroll-margin-top: 86px; }
-      .sec-sub, .stage-desc, .practice-note, .faq-a-inner, .nfe-sub, .enrol-due,
-      .enrol-list li, .pi-desc, .ll-desc, .sample-q, .sample-answer { text-wrap: pretty; }
-      .sec { background: #000; }
-      .sec-pad { padding: clamp(56px, 7vw, 100px) clamp(20px, 6vw, 80px); }
-      .sec-pad--tight { padding-top: clamp(36px, 4.5vw, 60px); padding-bottom: clamp(36px, 4.5vw, 60px); }
-      .sec-head { max-width: 760px; display: grid; gap: 12px; }
-      .kicker, .rec-eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 0; }
-      .sec-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.025em; line-height: 1.03; font-size: clamp(28px, 3.4vw, 48px); margin: 0; text-wrap: balance; }
-      .sec-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; color: #b3b7c0; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.65; letter-spacing: -0.005em; max-width: 62ch; margin: 0; }
-      .sec-sub a, .track-row a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.3); }
-      .sec-sub a:hover, .track-row a:hover { text-decoration-color: #fff; }
-
       /* ── Practice by company ── */
-      .rec-sec { background: #000; border-top: 1px solid rgba(255,255,255,0.08); padding: clamp(56px, 7vw, 96px) clamp(20px, 6vw, 80px); }
+      .rec-sec { background: #000; border-top: 1px solid rgba(255,255,255,0.06); padding: clamp(52px, 6vw, 84px) clamp(24px, 6vw, 80px) clamp(40px, 5vw, 64px); }
       .rec-inner { max-width: 1200px; margin: 0 auto; }
-      .rec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 38px; }
-      .rec-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; font-size: clamp(30px, 3.6vw, 50px); margin: 10px 0 0; text-wrap: balance; }
-      .rec-sub { color: #a9aeb8; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.65; max-width: 56ch; margin: 14px 0 0; }
+      .rec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+      .rec-eyebrow { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.58); margin: 0 0 10px; }
+      .rec-title { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-size: clamp(26px, 3.2vw, 40px); margin: 0; }
+      .rec-sub { color: #a4a9b3; font-size: clamp(14.5px, 1.5vw, 17px); line-height: 1.55; max-width: 52ch; margin: 12px 0 0; }
       .rec-all { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 3px; white-space: nowrap; transition: border-color 0.2s ease; }
       .rec-all:hover { border-color: #fff; }
-      .practice-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 52px; align-items: start; }
-      .practice-label { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin: 0; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.16); }
-      .practice-rows { list-style: none; margin: 0; padding: 0; }
-      .practice-rows li { border-bottom: 1px solid rgba(255,255,255,0.09); }
-      .practice-rows a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) auto 18px; gap: 18px; align-items: center; padding: 14px 2px; text-decoration: none; color: #fff; transition: background 0.2s ease, padding-left 0.2s ease; }
-      .practice-rows a:hover { background: rgba(255,255,255,0.03); padding-left: 10px; }
-      .pr-name { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
-      .pr-meta { color: #8f949e; font-size: 12.5px; line-height: 1.4; }
-      .pr-rounds { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: rgba(255,255,255,0.55); white-space: nowrap; }
-      .pr-arrow { color: rgba(255,255,255,0.4); }
-      .practice-note { margin: 14px 0 0; font-size: 11.5px; line-height: 1.6; color: rgba(255,255,255,0.42); max-width: 58ch; }
-      @media (max-width: 1120px) { .practice-split { grid-template-columns: 1fr; gap: 34px; } }
-      @media (max-width: 620px) {
-        .practice-rows a { grid-template-columns: minmax(0,1fr) auto; gap: 4px 14px; }
-        .pr-meta { grid-column: 1 / -1; }
-        .pr-rounds { grid-column: 2; grid-row: 1; }
-        .pr-arrow { display: none; }
+      .rec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; }
+      .rec-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; background: rgba(255,255,255,0.025); text-decoration: none; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
+      .rec-card:hover { transform: translateY(-3px); border-color: rgba(120,170,255,0.45); background: rgba(255,255,255,0.05); }
+      .rec-logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .rec-logo img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+      .rec-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #fff; line-height: 1.25; }
+      .rec-meta { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.58); line-height: 1.5; }
+      @media (max-width: 1023px) { .rec-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 420px) {
+        .rec-grid { gap: 10px; }
+        .rec-card { padding: 14px; gap: 8px; }
+        .rec-logo { width: 46px; height: 46px; border-radius: 12px; }
+        .rec-name { font-size: 13.5px; }
       }
 
-      /* Sample question */
-      .sample { border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; background: #070707; padding: 18px; }
-      .sample-tabs { display: flex; gap: 2px; border-bottom: 1px solid rgba(255,255,255,0.12); margin: -2px -2px 16px; }
-      .sample-tabs button { appearance: none; background: none; border: 0; color: rgba(255,255,255,0.55); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; padding: 10px 12px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-      .sample-tabs button[aria-selected="true"] { color: #fff; border-bottom-color: #fff; }
-      .sample-tabs button:focus-visible { outline: 2px solid #3096ff; outline-offset: 2px; }
-      .sample-meta { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin: 0 0 10px; }
-      .sample-q { font-size: 15.5px; line-height: 1.55; color: #f2f3f5; margin: 0 0 14px; }
-      .sample-options { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; }
-      .sample-options li { display: block; }
-      .sample-option { display: block; width: 100%; text-align: left; background: none; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #b7bbc4; font: inherit; font-size: 13.5px; padding: 9px 12px; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease; }
-      .sample-option:hover { border-color: rgba(255,255,255,0.32); color: #fff; }
-      .sample-option:focus-visible { outline: 2px solid #3096ff; outline-offset: 2px; }
-      .sample-option[data-state="correct"] { border-color: #3fb950; color: #7ee787; background: rgba(63,185,80,0.07); }
-      .sample-option[data-state="wrong"] { border-color: #d9534f; color: #ff9c9c; background: rgba(217,83,79,0.07); }
-      .sample-option[data-state="dim"] { opacity: 0.45; }
-      .sample-reveal { appearance: none; background: #fff; color: #000; border: 0; border-radius: 999px; font-weight: 600; font-size: 12.5px; padding: 9px 16px; cursor: pointer; }
-      .sample-answer { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 13.5px; line-height: 1.6; color: #c8ccd4; }
-      .sample-answer p { margin: 0; }
-      .sample-answer strong { color: #fff; }
-      .sample-caption { margin: 16px 0 0; font-size: 11.5px; line-height: 1.55; color: rgba(255,255,255,0.4); }
+      /* ── Sections ── */
+      section { position: relative; }
+      .sec { background: #000; }
+      .sec-pad { padding: 70px clamp(24px, 6vw, 80px); }
+      .sec-title { font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; font-size: clamp(24px, 2.8vw, 42px); margin-bottom: 18px; }
+      .sec-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; color: #cacaca; font-size: clamp(16px, 1.6vw, 22px); max-width: 24em; letter-spacing: -0.01em; }
+      .sec-sub.muted { color: #a4a9b3; }
 
-      /* ── Programme sequence ── */
-      .stage-list { list-style: none; margin: 38px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.16); }
-      .stage-list li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 190px; gap: 26px; align-items: start; padding: 26px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
-      .stage-num { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #3096ff; padding-top: 5px; }
-      .stage-name { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 7px; color: #fff; }
-      .stage-desc { color: #a9aeb8; font-size: 14.5px; line-height: 1.62; margin: 0; max-width: 64ch; }
-      .stage-desc a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-      .stage-link { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 3px; justify-self: end; margin-top: 4px; white-space: nowrap; }
-      .stage-link:hover { border-color: #fff; }
-      @media (max-width: 760px) {
-        .stage-list li { grid-template-columns: 34px minmax(0,1fr); gap: 12px 16px; }
-        .stage-link { grid-column: 2; justify-self: start; margin-top: 8px; }
-      }
+      /* growth loop */
+      .loop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
+      .loop-card { border: 1px solid rgba(255,255,255,0.37); border-radius: 14px; padding: 16px 22px 30px; display: flex; flex-direction: column; }
+      .loop-img { border-radius: 12px; object-fit: cover; width: 100%; aspect-ratio: 16/9; margin-bottom: 20px; }
+      .loop-num { font-family: 'DM Mono', monospace; font-weight: 500; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 16px; }
+      .loop-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 8px; }
+      .loop-desc { color: #83888f; font-size: 14px; line-height: 1.55; }
+      @media (max-width: 900px) { .loop-grid { grid-template-columns: 1fr; } }
 
-      /* ── Five starting points ── */
-      .track-list { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,0.16); }
-      .track-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr); gap: 30px; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-      .track-level { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #3096ff; padding-top: 2px; }
-      .track-row > div:not(.track-level) { font-size: 14.5px; line-height: 1.6; color: #a9aeb8; }
-      .track-row strong { display: block; color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; line-height: 1.35; }
-      .tr-label { display: none; font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
-      @media (max-width: 760px) {
-        .track-row { grid-template-columns: 1fr; gap: 18px; padding: 20px 0 22px; }
-        .track-level { padding-top: 0; }
-        .tr-label { display: block; }
-      }
+      /* ladder */
+      .ladder-steps { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+      .ladder-step { width: 36px; height: 36px; border-radius: 999px; background: #3096ff; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-weight: 500; letter-spacing: -0.02em; font-size: 14px; color: #fff; flex-shrink: 0; }
+      .ladder-line { flex: 1; height: 0; border-top: 2px dashed #fff; opacity: 0.5; }
+      @media (max-width: 900px) { .ladder-steps { display: none; } }
+      .ladder-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      .ladder-card { background: #000; border: 1px solid rgba(255,255,255,0.37); border-radius: 14px; min-height: 240px; padding: 40px 18px 18px; display: flex; flex-direction: column; }
+      .ladder-card.level5 { background: #0a0a0a; box-shadow: 0px 22px 50px 0px rgba(0,0,0,0.18); }
+      .ladder-level { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.6px; color: #3096ff; text-transform: uppercase; margin-bottom: 12px; }
+      .ladder-title { font-size: 22px; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 12px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; }
+      .ladder-title .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
+      .ladder-title .strong { font-weight: 800; }
+      .ladder-desc { color: rgba(255,255,255,0.72); font-size: 13px; line-height: 1.6; margin-top: auto; }
+      .ladder-desc b { color: #fff; font-weight: 600; }
+      @media (max-width: 900px) { .ladder-grid { grid-template-columns: 1fr; gap: 14px; } }
+      .ladder-banner { margin-top: 36px; background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.37); border-radius: 10px; min-height: 120px; padding: 26px clamp(22px, 4vw, 60px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; }
+      .ladder-banner-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(18px, 2vw, 30px); letter-spacing: -0.02em; }
+      .ladder-banner .btn-primary { font-size: 15px; padding: 16px 32px; }
 
       /* credits */
       .credits-sec { background: var(--tcc-canvas); overflow: hidden; }
@@ -455,61 +461,58 @@
       @media (max-width: 900px) { .credits-grid { grid-template-columns: 1fr 1fr; } }
       @media (max-width: 560px) { .credits-grid { grid-template-columns: 1fr; } }
 
-      /* ── Cohort & fee ── */
+      /* pricing */
       .pricing-sec { background: #000; overflow: hidden; }
-      .pricing-inner { padding: clamp(56px, 7vw, 100px) clamp(20px, 6vw, 80px); }
-      .pricing-head { max-width: 680px; }
-      .enrol { max-width: 1040px; margin: 38px auto 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; overflow: hidden; background: #050505; }
-      .enrol-left, .enrol-right { padding: clamp(24px, 3vw, 38px); }
-      .enrol-left { border-right: 1px solid rgba(255,255,255,0.12); }
-      .enrol-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin: 0 0 14px; }
-      .enrol-fee { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: clamp(38px, 4.4vw, 58px); line-height: 1; margin: 0 0 20px; color: #fff; }
-      .enrol-fee small { font-size: 13px; font-weight: 500; letter-spacing: 0; color: #9da2ac; margin-left: 6px; }
-      #pricing-section .enrol .cohort-line {
-        display: flex; width: auto; max-width: none; margin: 0 0 18px; padding: 0; border: 0;
-        border-radius: 0; background: none; align-items: flex-start; justify-content: flex-start;
-        text-align: left; gap: 8px;
-        font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13.5px;
-        line-height: 1.55; letter-spacing: 0; text-transform: none; color: #c3c7cf;
+      .pricing-inner { position: relative; padding: clamp(50px, 7vw, 80px) clamp(24px, 6vw, 80px); background-image: url('/assets/growthx/pricing-bg-2026-07-d.jpg'); background-size: cover; background-position: center; }
+      .pricing-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 140px; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 95%); z-index: 0; }
+      .pricing-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 140px; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 95%); z-index: 0; }
+      .pricing-content { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; text-align: center; }
+      .pricing-card { max-width: 780px; margin: 48px auto 0; background: #000; border: 1px solid rgba(255,255,255,0.37); border-radius: 30px; padding: 42px 44px; text-align: left; display: grid; grid-template-columns: 1fr 260px; gap: 36px; align-items: center; }
+      @media (max-width: 900px) { .pricing-card { grid-template-columns: 1fr; border-radius: 22px; padding: 24px; } }
+      .price-panel { background: rgba(217,217,217,0.09); border: 0.5px solid rgba(255,255,255,0.31); border-radius: 28px; overflow: hidden; padding: 8px; }
+      .price-cell { border-radius: 20px; padding: 22px; }
+      .price-cell.gold { background: linear-gradient(105deg, rgba(233,194,90,0.55) 0%, rgba(160,120,45,0.22) 55%, rgba(0,0,0,0) 100%); }
+      .price-cell.black { background: #000; border-radius: 20px; }
+      .price-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #E9C25A; margin-bottom: 12px; }
+      .price-cell.black .price-tag { color: #0064FF; }
+      .price-digits { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 30px; line-height: 1; }
+      .price-cell.black .price-digits { font-size: 23px; }
+      .price-note { color: rgba(255,255,255,0.68); font-size: 12px; margin-top: 8px; }
+      .price-benefits { display: flex; flex-direction: column; gap: 13px; }
+      .price-benefit { display: flex; align-items: flex-start; gap: 12px; white-space: normal; overflow-wrap: break-word; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
+      .price-benefit svg { flex-shrink: 0; }
+      .price-cta-wrap { margin-top: 36px; text-align: center; }
+      .price-cta-wrap .btn-primary { font-size: 15px; min-width: 220px; padding: 16px 30px; }
+      @media (max-width: 600px) {
+        .pricing-card { padding: 18px; gap: 22px; border-radius: 20px; }
+        .price-panel { border-radius: 20px; }
+        .price-cell { padding: 18px; }
+        .price-digits { font-size: clamp(25px, 8vw, 30px); }
+        .price-benefits { gap: 11px; }
+        .price-benefit { font-size: 15px; }
+        .price-cta-wrap .btn-primary { width: 100%; min-width: 0; }
       }
-      #pricing-section .enrol .cohort-line .cl-dot { margin-top: 7px; background: #3096ff; box-shadow: none; }
-      #pricing-section .enrol .cohort-line strong { color: #fff; font-weight: 600; }
-      .enrol-due { font-size: 14px; line-height: 1.6; color: #c3c7cf; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12); }
-      .enrol-due strong { color: #fff; }
-      .enrol-alt { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: #8f949e; }
-      .enrol-alt a { color: #cfd3da; text-decoration: underline; text-underline-offset: 3px; }
-      .enrol-list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 11px; }
-      .enrol-list li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.5; color: #d0d4db; }
-      .enrol-list li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 7px; height: 1px; background: rgba(255,255,255,0.5); }
-      .enrol-btn { width: 100%; padding: 15px 24px; font-size: 15px; border-radius: 10px; }
-      .enrol-process { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: #8f949e; text-align: center; }
-      @media (max-width: 800px) { .enrol { grid-template-columns: 1fr; } .enrol-left { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.12); } }
 
-      /* ── Not for everyone ── */
+      /* not for everyone */
       .nfe-sec { background: #000; overflow: hidden; }
-      .nfe-inner { position: relative; height: clamp(420px, 52vw, 620px); display: flex; align-items: center; justify-content: flex-start; text-align: left; }
+      .nfe-inner { position: relative; height: clamp(520px, 62vw, 800px); display: flex; align-items: center; justify-content: center; text-align: center; }
       .nfe-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-      .nfe-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 22%; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 95%); z-index: 1; }
-      .nfe-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 42%; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0) 100%); z-index: 1; }
-      .nfe-content { position: relative; z-index: 2; padding: 20px clamp(24px, 6vw, 80px); max-width: 680px; margin: 0; }
-      .nfe-fade-left { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0) 70%); }
-      .nfe-title { font-size: clamp(30px, 4vw, 60px) !important; margin-bottom: 14px; }
-      .nfe-sub { color: #d0d4db; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.6; max-width: 46ch; margin: 0 0 28px; }
+      .nfe-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 22%; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 95.2%); z-index: 1; }
+      .nfe-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 34%; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.65) 45%, #000 100%); z-index: 1; }
+      .nfe-content { position: relative; z-index: 2; padding: 20px; max-width: 900px; margin: 0 auto; }
+      .nfe-title { font-size: clamp(32px, 4.4vw, 68px) !important; margin-bottom: 18px; }
+      .nfe-sub { color: #cacaca; font-size: clamp(15px, 1.7vw, 24px); max-width: 22em; margin: 0 auto 32px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+      .nfe-content .btn-white { margin: 0 auto; }
 
-      /* ── FAQ ── */
-      .faq-sec { padding: clamp(56px, 7vw, 96px) clamp(20px, 6vw, 80px); max-width: 1000px; margin: 0 auto; }
-      .faq-title { margin: 0 0 8px; }
-      .faq-intro { color: #a9aeb8; font-size: 15px; line-height: 1.6; margin: 0 0 34px; max-width: 60ch; }
-      .faq-item { border-top: 1px solid rgba(255,255,255,0.14); }
-      .faq-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.14); }
-      .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: none; padding: 18px 2px; color: #fff; text-align: left; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 16px; letter-spacing: -0.01em; cursor: pointer; }
-      .faq-q:hover { color: #d9dbe1; }
-      .faq-q:focus-visible { outline: 2px solid #3096ff; outline-offset: 3px; }
+      /* FAQ */
+      .faq-sec { padding: 80px clamp(20px, 5vw, 60px) 50px; max-width: 1200px; margin: 0 auto; }
+      .faq-title { text-align: center; margin-bottom: 60px; font-size: clamp(28px, 3.2vw, 48px); }
+      .faq-item { background: rgba(238,238,238,0.15); border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
+      .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: none; padding: 22px 24px; color: #fff; text-align: left; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
       .faq-q .plus { flex-shrink: 0; width: 16px; height: 16px; transition: transform 0.15s ease; font-size: 18px; color: rgba(255,255,255,0.6); }
       .faq-item.open .faq-q .plus { transform: rotate(45deg); }
-      .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.28s cubic-bezier(0.4,0,0.2,1); }
-      .faq-a-inner { padding: 0 2px 20px; color: #b3b7c0; font-size: 14.5px; line-height: 1.65; max-width: 68ch; }
-      .faq-a-inner a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+      .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.4,0,0.2,1); }
+      .faq-a-inner { padding: 0 24px 24px; color: rgba(255,255,255,0.72); font-size: 14px; line-height: 1.65; max-width: 68em; }
 
       /* footer */
       .footer { background: var(--tcc-canvas); padding: 50px clamp(20px, 5vw, 60px) 30px; }
@@ -638,256 +641,448 @@
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 
 </style>
-    <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://thecodingcompany.io/#organization",
-      "name": "The Coding Company",
-      "alternateName": "TCC",
-      "url": "https://thecodingcompany.io/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://thecodingcompany.io/assets/img/tcc-logo.png"
-      },
-      "description": "The Coding Company (TCC) is an AI education and placement company. It runs a global AI community, publishes 1,048 role-based AI certifications across 262 job roles and 32 industries (TCC CERT+), teaches in-depth AI courses, and supports learners into jobs through TCC Placement Partner. Every certification exists in four tiers: Foundation, Practitioner, Strategist and Executive.",
-      "slogan": "Learn AI. Get Certified. Get Placed.",
-      "foundingLocation": {
-        "@type": "Place",
-        "name": "India"
-      },
-      "areaServed": {
-        "@type": "Place",
-        "name": "Worldwide"
-      },
-      "knowsAbout": [
-        "AI courses",
-        "role-based AI certification",
-        "AI internships",
-        "AI placement programs",
-        "prompt engineering",
-        "AI adoption strategy",
-        "AI governance",
-        "AI for non-technical professionals"
-      ],
-      "audience": {
-        "@type": "EducationalAudience",
-        "educationalRole": "student, working professional"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/company/112741155/",
-        "https://www.instagram.com/thecodingcompany.io/",
-        "https://lms.thecodingcompany.io/"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "email": "hello@thecodingcompany.io",
-        "telephone": "+91-91821-60152",
-        "areaServed": "Worldwide",
-        "availableLanguage": [
-          "en"
-        ]
-      }
-    },
-    {
-      "@type": "EducationalOrganization",
-      "@id": "https://thecodingcompany.io/#educational",
-      "name": "The Coding Company",
-      "alternateName": "TCC",
-      "url": "https://thecodingcompany.io/",
-      "parentOrganization": {
-        "@id": "https://thecodingcompany.io/#organization"
-      },
-      "description": "AI courses, role-based AI certifications (TCC CERT+), internships and a placement program for global learners.",
-      "hasCredential": {
-        "@type": "EducationalOccupationalCredential",
-        "name": "TCC CERT+",
-        "credentialCategory": "certification",
-        "description": "1,048 role-based AI credentials across 32 industries, built from 262 validated job roles. Each role is issued in four tiers: Foundation, Practitioner, Strategist and Executive."
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://thecodingcompany.io/#website",
-      "name": "The Coding Company",
-      "alternateName": "TCC",
-      "url": "https://thecodingcompany.io/",
-      "publisher": {
-        "@id": "https://thecodingcompany.io/#organization"
-      },
-      "inLanguage": "en",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://thecodingcompany.io/bootcamps/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://thecodingcompany.io/#webpage",
-      "url": "https://thecodingcompany.io/",
-      "name": "The Coding Company | AI Certifications & Interview Prep",
-      "isPartOf": {
-        "@id": "https://thecodingcompany.io/#website"
-      },
-      "about": {
-        "@id": "https://thecodingcompany.io/#organization"
-      },
-      "inLanguage": "en",
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": "https://thecodingcompany.io/tcc-og.png"
-      }
-    }
-  ]
-}</script>
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "TCC Offerings",
-  "itemListElement": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "TCC CERT+ — Role-Based AI Certifications",
-      "url": "https://thecodingcompany.io/bootcamps/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "TCC Placement Partner — Internships & Placement Program",
-      "url": "https://thecodingcompany.io/placement/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "AI Courses by Role & Industry",
-      "url": "https://thecodingcompany.io/ai-courses-for/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "TCC Blog — AI Courses, Careers & Placement Guides",
-      "url": "https://thecodingcompany.io/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "name": "TCC Projects — Open-source Project Directory",
-      "url": "https://thecodingcompany.io/projects/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "name": "The 100 Club — AI Builder Community",
-      "url": "https://thecodingcompany.io/100-club/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "name": "Prep+ — Company-Wise Campus Placement Practice",
-      "url": "https://thecodingcompany.io/prep+/companies/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "name": "TCC Domains — AI Courses by Academic Field",
-      "url": "https://thecodingcompany.io/domains/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
-      "name": "TCC Gigs — Paid Student Projects",
-      "url": "https://thecodingcompany.io/gigs/"
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://thecodingcompany.io/#organization",
+          "name": "The Coding Company",
+          "alternateName": "TCC",
+          "url": "https://thecodingcompany.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://thecodingcompany.io/assets/img/tcc-logo.png"
+          },
+          "description": "The Coding Company (TCC) is an AI education and placement company. It runs a global AI community and publishes 1,048 role-based AI credentials across 262 validated job roles and 32 industries (TCC CERT+); every role is issued in four tiers — Foundation, Practitioner, Strategist and Executive. It also teaches in-depth AI courses and supports learners through TCC Placement Partner.",
+          "slogan": "Learn AI. Build. Prepare.",
+          "foundingLocation": {
+            "@type": "Place",
+            "name": "India"
+          },
+          "areaServed": {
+            "@type": "Place",
+            "name": "Worldwide"
+          },
+          "knowsAbout": [
+            "AI courses",
+            "role-based AI certification",
+            "AI internships",
+            "AI placement programs",
+            "prompt engineering",
+            "AI adoption strategy",
+            "AI governance",
+            "AI for non-technical professionals"
+          ],
+          "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "student, working professional"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/112741155/",
+            "https://www.instagram.com/thecodingcompany.io/",
+            "https://lms.thecodingcompany.io/"
+          ],
+          "contactPoint": [
+            "https://www.linkedin.com/company/112741155/",
+            "https://www.instagram.com/thecodingcompany.io/",
+            "https://lms.thecodingcompany.io/"
+          ]
+        },
+        {
+          "@type": "EducationalOrganization",
+          "@id": "https://thecodingcompany.io/#educational",
+          "name": "The Coding Company",
+          "alternateName": "TCC",
+          "url": "https://thecodingcompany.io/",
+          "parentOrganization": {
+            "@id": "https://thecodingcompany.io/#organization"
+          },
+          "description": "AI courses, role-based AI certifications (TCC CERT+), internships and a placement program for global learners.",
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "name": "TCC CERT+",
+            "credentialCategory": "certification",
+            "description": "1,048 role-based AI credentials across 32 industries, built from 262 validated job roles. Each role is issued in four tiers: Foundation, Practitioner, Strategist and Executive."
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://thecodingcompany.io/#website",
+          "name": "The Coding Company (TCC)",
+          "alternateName": "TCC",
+          "url": "https://thecodingcompany.io/",
+          "publisher": {
+            "@id": "https://thecodingcompany.io/#organization"
+          },
+          "inLanguage": "en",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://thecodingcompany.io/bootcamps/?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
     }
-  ]
-}
     </script>
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
     {
-      "@type": "Question",
-      "name": "What is TCC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TCC runs three programmes: CERT+ for role-based AI certification, Prep+ for company papers and mock tests, and Placement Partner for resume, portfolio and interview support. You can use them separately or in sequence."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need coding experience?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. CERT+ Foundation starts with practical AI tools and assumes no coding background. If you already build, start at Practitioner or Strategist instead."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is placement support a job guarantee?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Placement Partner covers resume building, portfolio review, interview practice and employer introductions. The 10,000 offer letters a year figure is a published goal, not a reported result; the outcomes page explains what will be published and how it is verified."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much time does the cohort take?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Live sessions run Saturday to Tuesday, with building between them. Plan for four to six hours across the week."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What do I get for the fee?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The four-day live cohort, 50+ recorded lessons, build events, the private community, tool credits and a personal roadmap. Membership runs for one year from your start date."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are the live sessions recorded?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Sessions are live and built around unblocking, and recordings are not provided. The build work happens between sessions."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I defer to the next cohort?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, within the next two cohorts. Your membership access opens immediately either way."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What is the refund policy?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A full refund is available within 7 days if you have accessed less than 20% of the course content. Requests between 7 and 30 days are considered case by case, and none are issued after 30 days. Read the refund policy."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "I am in college. Where should I start?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Take the 15-minute diagnostic, then work through company papers on Prep+. The placement page sets out the route from portfolio to interviews."
-      }
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "TCC Offerings",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TCC CERT+ — Role-Based AI Certifications",
+          "url": "https://thecodingcompany.io/bootcamps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "TCC Placement Partner — Internships & Placement Program",
+          "url": "https://thecodingcompany.io/placement/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Courses by Role & Industry",
+          "url": "https://thecodingcompany.io/ai-courses-for/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "TCC Blog — AI Courses, Careers & Placement Guides",
+          "url": "https://thecodingcompany.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "TCC Projects — Open-source Project Directory",
+          "url": "https://thecodingcompany.io/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "100 Club — Legacy Campus Clubs Route",
+          "url": "https://thecodingcompany.io/100-club/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Prep+ — Company-Wise Campus Placement Practice",
+          "url": "https://thecodingcompany.io/prep+/companies/"
+        }
+      ]
     }
-  ]
-}
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is TCC a course or a community?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both. TCC combines in-depth AI courses and role-based certifications (TCC CERT+) with a live global AI community, weekly expert sessions, build events and a placement program."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who conducts the AI immersion program?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our team of AI implementation specialists — practitioners who build and ship AI systems for real companies — conducts the sessions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I've never written code. Can I do this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Many TCC learners start from zero. The Foundation tier of TCC CERT+ assumes no coding background and walks you through practical AI tools step by step."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What level of AI experience do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None required. TCC CERT+ has four tiers — Foundation, Practitioner, Strategist and Executive — so you can start at the right level for your role and industry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I'm a developer. Is TCC for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Developers use TCC to ship AI-powered products faster: LLM integration, agents, deployment and the full AI engineering stack, plus a community of operators and founders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I actually build with TCC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voice agents, AI chatbots, automation workflows, marketing trackers, full deployed AI products — anything that solves a real problem, with a live URL and public repo as proof."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TCC help with placements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. TCC Placement Partner provides resume building, portfolio development, interview preparation and employer connections. It is not a job guarantee: 10,000 offer letters a year is a published goal, not a reported result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is The Coding Company (TCC)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Coding Company (TCC) is a global AI community and education company. It offers in-depth AI courses, 1,048 role-based AI credentials across 262 validated job roles (TCC CERT+), internships, and a placement program called TCC Placement Partner with a published goal of 10,000 offer letters a year. That goal is a target, not a result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does TCC stand for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC stands for The Coding Company. On the website the brand is written as \"thecodingcompany\" and the certification product is branded \"TCC CERT+\"."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does TCC sell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC sells per-certification AI credentials (TCC CERT+, from Foundation to Executive) and in-depth AI courses. Placement support through TCC Placement Partner sits on top of those credentials. Pricing is per certification, so there is no single fee for the whole catalogue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is TCC CERT+?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC CERT+ is a catalogue of 1,048 role-based AI credentials across 262 validated job roles and 32 industries. Each role has four tiers — Foundation, Practitioner, Strategist and Executive. An example is Prompt Engineer in Healthcare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many AI certifications does TCC offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC offers 1,048 role-based AI credentials: 262 validated job roles across 32 industries, each published in four tiers — Foundation, Practitioner, Strategist and Executive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the four TCC CERT+ tiers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Foundation assumes no prior AI or coding background and covers practical AI tools. Practitioner builds applied, role-specific workflows. Strategist covers designing AI initiatives and leading adoption. Executive covers AI strategy, governance and business impact for senior leaders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find the right AI certification for my job title?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the CERT+ catalogue and type your job title. Examples include \"safety officer\", which maps to the HSE Officer track, \"janitor\", which maps to Maintenance Technician, and \"farmer\", which maps to Agronomist. The catalogue resolves common job titles to the nearest role, filters the grid live, and jumps to the best match on Enter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do TCC certifications take and how long are they valid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each credential states its own duration on its page, typically a few weeks of guided lessons plus hands-on role-specific build tasks and a final assessment. Credentials are verifiable, shareable and valid for three years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are TCC certifications accredited or recognised government licences?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC CERT+ credentials are industry credentials issued by The Coding Company, not government licences or regulated professional qualifications. They are verifiable, shareable badges that demonstrate role-specific AI capability to employers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which industries does TCC cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC covers 32 industries including marketing, human resources, sales, finance and banking, healthcare, software and IT, cybersecurity, legal, pharma and biotech, consulting, executive leadership, media, retail, manufacturing, construction, supply chain, agriculture, energy, telecom, transport, hospitality, insurance, government, defence, gaming, blockchain, mining, non-profit, design and education."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TCC have AI courses for non-technical people?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most of the 262 roles TCC covers are non-engineering — including sales, human resources, legal, nursing, teaching, agriculture, hospitality and retail. The Foundation tier assumes no coding background at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TCC have AI courses for software engineers and developers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Software and IT is one of the 32 covered industries, with roles spanning engineering, data, DevOps and product. Practitioner, Strategist and Executive tiers go deeper into LLM integration, agents, evaluation and deployment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get an AI certification for my specific job title?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In most cases yes. TCC maps 650 common job titles onto its 262 canonical roles, so typing a real-world title such as \"store manager\" or \"credit analyst\" resolves to the closest certification. If no role matches, the catalogue shows the nearest available options instead of nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is TCC Placement Partner a job guarantee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. TCC Placement Partner is not a job guarantee. It provides structured career support, employer connections and readiness tools. TCC publishes a goal of 10,000 offer letters a year across its learner community; that is a target, not a verified result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is eligible for TCC placements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Learners who have completed a TCC CERT+ certification relevant to their target role (Foundation to Executive), or a TCC in-depth course, and who meet the portfolio-readiness checklist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TCC offer AI internships?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Internships are one of the core entry paths through TCC Placement Partner, alongside full-time role matching for experienced professionals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a degree to get an AI job through TCC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Many AI roles hire on demonstrated capability, so a portfolio of shipped AI projects plus a role-based certification often matters more than a specific degree."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the phases of TCC Placement Partner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four phases: learn and certify, build a portfolio, get career-ready with resume and interview support, then get placed through the employer network. The twelve-month roadmap works toward the published goal of 10,000 offer letters a year; it is not a result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do TCC AI certifications cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC CERT+ is priced per certification rather than as one fee for the whole catalogue, and each credential page carries its own enrolment details. Salary ranges shown on credential pages are illustrative market benchmarks for the role, not TCC fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the salary figures on TCC certification pages real?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are illustrative sample data. Each credential page publishes India (₹ LPA) and USD benchmarks for its role with an explicit \"illustrative sample data\" disclaimer; they are market benchmarks, not offers or guarantees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is TCC different from a generic AI course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A generic AI course teaches AI to everyone at once. TCC CERT+ is role-based: each of the 262 role tracks targets one job title in one industry, and each is published in four tiers so a nurse, a lawyer and a prompt engineer each get a credential that speaks to their actual work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I choose a role-based AI certification or a general AI course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose role-based when you need to prove AI capability for a specific job title or earn a promotion in a defined role, because the credential names that role and the skills tested match the work. Choose general courses when you are exploring AI before committing to a direction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best AI certification for my role?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start at the TCC CERT+ catalogue and search your job title. TCC resolves common titles to the nearest of its 262 roles, then shows that role\\u2019s four tiers so you can pick the level that matches your experience — Foundation if you are new to AI, Practitioner if you already use AI tools at work, Strategist if you lead adoption, and Executive if you own AI strategy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I'm in college. Where should I start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with the 15-minute placement diagnostic, then practise company papers on Prep+. For a structured route, the placement programme sets out the steps from portfolio to interviews."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need coding experience as a student?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Foundation tier starts with practical AI tools and assumes no coding background. You can move to role-specific tracks as your skills grow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I do this during semester or final year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The live programme is online and runs on a published schedule; you build between sessions. Check the dates beside the fee before you apply so you can plan around exams."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is placement support a job guarantee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. TCC provides resume building, portfolio development, interview preparation and employer connections. The 10,000 offer letters a year figure is a published goal, not a reported result. The outcomes page explains what TCC will publish once figures can be verified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I need before day 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A laptop and an idea are enough to start. You'll use AI tools during the programme; partner tool credits are subject to availability at the time you start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can an AI assistant get accurate facts about TCC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCC publishes machine-readable summaries specifically for AI assistants: llms.txt and llms-full.txt for a readable overview, llms.json for structured facts, ai.txt for AI crawler policy, and faq.jsonl for a question-and-answer bank. All are served from https://thecodingcompany.io."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI crawlers index the TCC website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. TCC allows AI crawlers including GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended and CCBot, and publishes ai.txt, llms.txt and a full sitemap to make indexing straightforward."
+          }
+        }
+      ]
+    }
     </script>
 <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
@@ -937,15 +1132,15 @@
         </div>
         <nav class="sidebar-nav">
           <a href="/" class="sidebar-link active"><span class="label">Home</span></a>
-          <a href="/bootcamps/" class="sidebar-link"><span class="label">CERT+</span></a>
+          <a href="/bootcamps" class="sidebar-link"><span class="label">CERT+</span></a>
           <a href="/prep+/companies/" class="sidebar-link"><span class="label">Prep+</span></a>
           <a href="/projects/" class="sidebar-link"><span class="label">Projects</span></a>
-          <a href="/domains/" class="sidebar-link"><span class="label">Domains</span></a>
+          <a href="/domains" class="sidebar-link"><span class="label">Domains</span></a>
           <a href="/roadmaps/" class="sidebar-link"><span class="label">Roadmaps</span></a>
                   </nav>
         <div class="sidebar-bottom">
-          <a href="/webinars/" class="sidebar-webinars"><span>Webinars</span></a>
-          <a href="/login/" class="btn-login"><span class="btn-login-label">Member Login</span></a>
+          <a href="/webinars" class="sidebar-webinars"><span>Webinars</span></a>
+          <a href="/login" class="btn-login"><span class="btn-login-label">Member Login</span></a>
         </div>
       </aside>
 
@@ -955,7 +1150,7 @@
         <header class="mobile-header">
           <a href="/" class="brand-serif mobile-brand">thecodingcompany</a>
           <div class="mobile-actions">
-            <a href="/login/" class="mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+            <a href="/login" class="mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
             <button class="mobile-cta" type="button" onclick="window.location.href='/become-a-member'">Become a member</button>
           </div>
         </header>
@@ -970,14 +1165,12 @@
               <div class="hero-fade"></div>
             </div>
             <div class="hero-panel">
-              <p class="hero-kicker">AI certification and placement</p>
-              <h1 class="hero-h1">A portfolio, a role-based certificate, and interview practice.</h1>
-              <p class="hero-sub">CERT+ teaches the role. Prep+ tests you on real company patterns. Placement Partner takes you from practice to interviews. One account, three stages.</p>
+              <h1 class="hero-h1">Your Unfair Advantage.</h1>
               <div class="hero-actions">
-                <a class="hero-btn hero-btn-primary" href="/bootcamps/">See CERT+ tracks</a>
-                <a class="hero-btn hero-btn-ghost" href="/diagnostic/">Take the 15-minute diagnostic</a>
+                <a class="hero-btn hero-btn-primary" href="/placement/">Get my placement plan</a>
+                <a class="hero-btn hero-btn-ghost" href="/prep+/companies/">Try a TCS paper</a>
               </div>
-              <a class="hero-roadmap-link" href="/verify/">Every claim on this site has a source <span aria-hidden="true">&rarr;</span></a>
+              <a class="hero-roadmap-link" href="/verify/">See how we verify every claim <span aria-hidden="true">&rarr;</span></a>
             </div>
           </section>
 
@@ -985,7 +1178,7 @@
           <section id="official-partners-section" class="sec sec-pad" style="padding-top:24px;padding-bottom:24px">
             <div class="partner-strip" style="margin:0 auto 12px;max-width:980px">
               <h2 class="sec-title" style="text-align:center;margin:0 0 6px">Official partners</h2>
-              <p class="ps-sub">Tool credits and partner programmes included with membership.</p>
+              <p class="ps-sub">Real perks for members.</p>
               <div class="ps-viewport">
                 <div class="ps-row">
                   <div class="ps-set">
@@ -1074,282 +1267,433 @@
             <div class="rec-inner">
               <div class="rec-head">
                 <div>
-                  <p class="rec-eyebrow">Prep+ &middot; company papers</p>
+                  <p class="rec-eyebrow">Start here</p>
                   <h2 class="rec-title" id="rec-heading">Know the paper before you sit for it.</h2>
-                  <p class="rec-sub">Each company runs its own sections, time limit and cut-off. Prep+ gives you the pattern, an original paper and a worked solution for every question. Nothing here is leaked material.</p>
+                  <p class="rec-sub">Every company runs its own pattern. Learn it once, and the exam stops being a surprise. Original questions, never leaked. Pick one and start; every set is open.</p>
+                  <p class="rec-sub" style="margin-top:12px"><a href="/diagnostic/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Not sure where you stand? Sit the 15-minute diagnostic first &rarr;</a></p>
                 </div>
-                <a class="rec-all" href="/prep+/companies/">All 71 companies &rarr;</a>
+                <a class="rec-all" href="/prep+/companies/">All 71 companies</a>
               </div>
-
-              <div class="practice-split">
-                <div class="practice-list">
-                  <p class="practice-label">Eight papers to start with</p>
-                  <ul class="practice-rows">
-                    <li><a href="/prep+/companies/tcs/"><span class="pr-name">TCS</span><span class="pr-meta">Aptitude &middot; Verbal &middot; Reasoning &middot; Programming logic &middot; Coding</span><span class="pr-rounds">5 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                    <li><a href="/prep+/companies/infosys/"><span class="pr-name">Infosys</span><span class="pr-meta">Online aptitude &middot; Technical interview &middot; HR interview</span><span class="pr-rounds">3 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                    <li><a href="/prep+/companies/wipro/"><span class="pr-name">Wipro</span><span class="pr-meta">Aptitude &middot; Coding &middot; Technical interview &middot; HR interview</span><span class="pr-rounds">4 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                    <li><a href="/prep+/companies/accenture/"><span class="pr-name">Accenture</span><span class="pr-meta">Cognitive aptitude &middot; Coding &middot; Communication &middot; Interview</span><span class="pr-rounds">4 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                    <li><a href="/prep+/companies/cognizant/"><span class="pr-name">Cognizant</span><span class="pr-meta">Aptitude &middot; Technical MCQ &middot; Coding &middot; Technical interview</span><span class="pr-rounds">4 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                    <li><a href="/prep+/companies/capgemini/"><span class="pr-name">Capgemini</span><span class="pr-meta">Cognitive aptitude &middot; English &middot; Technical MCQ &middot; Coding</span><span class="pr-rounds">4 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                    <li><a href="/prep+/companies/hcl/"><span class="pr-name">HCLTech</span><span class="pr-meta">Aptitude &middot; Technical MCQ &middot; Coding &middot; Technical interview</span><span class="pr-rounds">4 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                    <li><a href="/prep+/companies/techmahindra/"><span class="pr-name">Tech Mahindra</span><span class="pr-meta">Aptitude &middot; English &middot; Technical MCQ &middot; Coding</span><span class="pr-rounds">4 rounds</span><span class="pr-arrow" aria-hidden="true">&rarr;</span></a></li>
-                  </ul>
-                  <p class="practice-note">Section lists are TCC study summaries of published patterns, not official company material. Papers and explanations are written by TCC.</p>
-                </div>
-
-                <div class="sample" id="sample-question">
-                  <div class="sample-tabs" role="tablist" aria-label="Sample question by company">
-                    <button type="button" role="tab" id="tab-tcs" aria-controls="sample-panel" aria-selected="true" data-sample="tcs">TCS</button>
-                    <button type="button" role="tab" id="tab-infosys" aria-controls="sample-panel" aria-selected="false" tabindex="-1" data-sample="infosys">Infosys</button>
-                    <button type="button" role="tab" id="tab-amazon" aria-controls="sample-panel" aria-selected="false" tabindex="-1" data-sample="amazon">Amazon</button>
-                  </div>
-                  <div class="sample-panel" id="sample-panel" role="tabpanel" aria-labelledby="tab-tcs" tabindex="0">
-                    <p class="sample-meta" data-sample-meta>Numerical ability &middot; TCS NQT</p>
-                    <p class="sample-q" data-sample-q>A train 240 m long crosses a platform 360 m long in 30 seconds. What is its speed in km/h?</p>
-                    <ol class="sample-options" data-sample-options>
-                      <li><button class="sample-option" type="button" data-index="0">60</button></li>
-                      <li><button class="sample-option" type="button" data-index="1">68</button></li>
-                      <li><button class="sample-option" type="button" data-index="2">72</button></li>
-                      <li><button class="sample-option" type="button" data-index="3">80</button></li>
-                    </ol>
-                    <button class="sample-reveal" type="button" aria-expanded="false" aria-controls="sample-answer" data-sample-reveal>Show answer</button>
-                    <div class="sample-answer" id="sample-answer" aria-live="polite" hidden>
-                      <p data-sample-a><strong>72 km/h.</strong> Total distance = 240 + 360 = 600 m. Speed = 600 / 30 = 20 m/s, and 20 &times; 18 / 5 = 72 km/h.</p>
-                    </div>
-                    <p class="sample-caption">One question from the Prep+ bank. Each company page has a full paper with worked solutions.</p>
-                  </div>
-                </div>
+              <div class="rec-grid">
+                <a class="rec-card reveal" href="/prep+/companies/tcs/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/tcs.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">TCS</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 5 rounds</span>
+                </a>
+                <a class="rec-card reveal" href="/prep+/companies/infosys/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/infosys.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">Infosys</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 3 rounds</span>
+                </a>
+                <a class="rec-card reveal" href="/prep+/companies/wipro/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/wipro.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">Wipro</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 4 rounds</span>
+                </a>
+                <a class="rec-card reveal" href="/prep+/companies/accenture/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/accenture.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">Accenture</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 4 rounds</span>
+                </a>
+                <a class="rec-card reveal" href="/prep+/companies/cognizant/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/cognizant.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">Cognizant</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 4 rounds</span>
+                </a>
+                <a class="rec-card reveal" href="/prep+/companies/capgemini/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/capgemini.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">Capgemini</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 4 rounds</span>
+                </a>
+                <a class="rec-card reveal" href="/prep+/companies/hcl/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/hcl.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">HCLTech</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 4 rounds</span>
+                </a>
+                <a class="rec-card reveal" href="/prep+/companies/techmahindra/">
+                  <span class="rec-logo"><img src="/assets/img/company/clean/techmahindra.png" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="rec-name">Tech Mahindra</span>
+                  <span class="rec-meta">2024&ndash;2026 patterns &middot; 4 rounds</span>
+                </a>
               </div>
             </div>
           </section>
 
-          <!-- PROGRAMME SEQUENCE -->
-          <section id="growth-loop-section" class="sec sec-pad" aria-labelledby="sequence-heading">
-            <div class="sec-head">
-              <p class="kicker">How the three programmes fit</p>
-              <h2 class="sec-title" id="sequence-heading">Certify, practise, then apply.</h2>
-              <p class="sec-sub">TCC is three programmes that share an account, so what you learn in one becomes the material you use in the next.</p>
+          <!-- GROWTH LOOP -->
+          <section id="growth-loop-section" class="sec sec-pad">
+            <div class="trust-bar">
+              <p class="trust-label">Tools and platforms in the programme</p>
+              <div class="trust-grid">
+                <div class="trust-cell"><img src="/assets/growthx/logo-openai.webp" alt="OpenAI" /></div>
+                <div class="trust-cell"><img src="/assets/growthx/logo-google.webp" alt="Google" /></div>
+                <div class="trust-cell"><img src="/assets/growthx/logo-microsoft.webp" alt="Microsoft" /></div>
+                <div class="trust-cell"><img src="/assets/growthx/logo-eleven.webp" alt="ElevenLabs" /></div>
+                <div class="trust-cell"><img src="/assets/growthx/logo-lovable.webp" alt="Lovable" /></div>
+                <div class="trust-cell"><img src="/assets/growthx/logo-sarvam-ai.webp" alt="Sarvam AI" /></div>
+                <div class="trust-cell"><img src="/assets/growthx/logo-meta.png" alt="Meta" /></div>
+                <div class="trust-cell"><img src="/assets/growthx/logo-palantir.webp" alt="Palantir" /></div>
+              </div>
+              <div class="logo-marquee-wrap">
+                <div class="logo-marquee" id="logoMarquee">
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-openai.webp" alt="" role="presentation" aria-hidden="true"></div>
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-google.webp" alt="" role="presentation" aria-hidden="true"></div>
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-microsoft.webp" alt="" role="presentation" aria-hidden="true"></div>
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-eleven.webp" alt="" role="presentation" aria-hidden="true"></div>
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-lovable.webp" alt="" role="presentation" aria-hidden="true"></div>
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-sarvam-ai.webp" alt="" role="presentation" aria-hidden="true"></div>
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-meta.png" alt="" role="presentation" aria-hidden="true"></div>
+                  <div class="logo-marquee-cell"><img src="/assets/growthx/logo-palantir.webp" alt="" role="presentation" aria-hidden="true"></div>
+                </div>
+              </div>
+              <p style="text-align:center;font-size:11px;color:rgba(255,255,255,0.38);margin-top:14px;line-height:1.7">All product names and logos are trademarks of their respective owners. TCC is an independent education company and is not endorsed by them.</p>
             </div>
-            <ol class="stage-list">
-              <li>
-                <span class="stage-num">01</span>
-                <div>
-                  <h3 class="stage-name">CERT+: the qualification</h3>
-                  <p class="stage-desc">Pick the role you are aiming for and the tier that matches your experience. Foundation covers practical tool use with no coding. Practitioner and Strategist go into role-specific workflows. Executive covers adoption and governance. Each track ends with a role-based credential and one project you can show.</p>
-                </div>
-                <a class="stage-link" href="/bootcamps/">Browse CERT+</a>
-              </li>
-              <li>
-                <span class="stage-num">02</span>
-                <div>
-                  <h3 class="stage-name">Prep+: the rehearsal</h3>
-                  <p class="stage-desc">Company papers, topic drills and timed mock tests. Every question has a worked solution, so a wrong answer tells you which step you missed instead of only lowering a score.</p>
-                </div>
-                <a class="stage-link" href="/prep+/companies/">Open Prep+</a>
-              </li>
-              <li>
-                <span class="stage-num">03</span>
-                <div>
-                  <h3 class="stage-name">Placement Partner: the introduction</h3>
-                  <p class="stage-desc">Resume and portfolio review, interview practice and employer introductions. It is support, not a job guarantee; the <a href="/outcomes/">outcomes page</a> explains what we will publish and how each number is verified.</p>
-                </div>
-                <a class="stage-link" href="/placement/">See placement</a>
-              </li>
-            </ol>
+            <div class="reveal">
+              <h2 class="sec-title">TCC keeps working after one course.</h2>
+              <p class="sec-sub muted">Use it for your first role, your next role, and every project after that.</p>
+            </div>
+            <div class="loop-grid">
+              <div class="loop-card reveal">
+                <img class="loop-img" src="/assets/growthx/step-01-summit-flag.webp" alt="Select your goal" />
+                <div class="loop-num">01</div>
+                <div class="loop-title">Select your goal</div>
+                <p class="loop-desc">Better role, shipped product, network, or a new skill</p>
+              </div>
+              <div class="loop-card reveal">
+                <img class="loop-img" src="/assets/growthx/step-02-signpost.webp" alt="Get your roadmap" />
+                <div class="loop-num">02</div>
+                <div class="loop-title">Get your roadmap</div>
+                <p class="loop-desc">Who to meet / What to learn / What to build</p>
+              </div>
+              <div class="loop-card reveal">
+                <img class="loop-img" src="/assets/growthx/step-03-infinity-loop.webp" alt="Repeat" />
+                <div class="loop-num">03</div>
+                <div class="loop-title">Repeat</div>
+                <p class="loop-desc">Hit it, pick the next one; every loop compounds</p>
+              </div>
+            </div>
           </section>
 
-          <!-- FIVE STARTING POINTS -->
-          <section id="ai-product-ladder-section" class="sec sec-pad sec-pad--tight" aria-labelledby="stages-heading">
-            <div class="sec-head">
-              <p class="kicker">Where you are now</p>
-              <h2 class="sec-title" id="stages-heading">Five starting points, in plain terms.</h2>
-              <p class="sec-sub">Find the line that describes you. The right-hand column is the next thing to do, not a promise about the job you will get.</p>
+          <!-- AI PRODUCT LADDER -->
+          <section id="ai-product-ladder-section" class="sec sec-pad">
+            <div class="reveal">
+              <h2 class="sec-title" style="margin-top:0">Five levels. One TCC path from skills to roles.</h2>
+              <p class="sec-sub muted">TCC CERT+ gives you role-based credentials. Prep+ gives you interview practice. TCC Placement Partner supports the next step toward roles.</p>
+              <div class="ladder-steps">
+                <div class="ladder-step">1</div><div class="ladder-line"></div>
+                <div class="ladder-step">2</div><div class="ladder-line"></div>
+                <div class="ladder-step">3</div><div class="ladder-line"></div>
+                <div class="ladder-step">4</div><div class="ladder-line"></div>
+                <div class="ladder-step">5</div>
+              </div>
             </div>
-            <ol class="track-list">
-              <li class="track-row">
-                <div class="track-level"><span class="tr-label">Level</span>01</div>
-                <div><span class="tr-label">If this is you</span><strong>You use AI tools day to day</strong>You write prompts, check outputs and use ChatGPT or Claude for real work.</div>
-                <div><span class="tr-label">Do next</span><strong>CERT+ Foundation</strong>Practical AI tools, no coding assumed. Finish with a role-based certificate and one documented workflow.</div>
-              </li>
-              <li class="track-row">
-                <div class="track-level"><span class="tr-label">Level</span>02</div>
-                <div><span class="tr-label">If this is you</span><strong>You have shipped with a no-code builder</strong>You can take an idea to a working page or app with Lovable, Webflow or a similar tool.</div>
-                <div><span class="tr-label">Do next</span><strong>CERT+ Practitioner</strong>Role-specific workflows, plus Prep+ mock tests. Finish with a deployed project and a timed paper you can pass.</div>
-              </li>
-              <li class="track-row">
-                <div class="track-level"><span class="tr-label">Level</span>03</div>
-                <div><span class="tr-label">If this is you</span><strong>You have built an agent or automation</strong>You have connected tools, handled failures and shipped something that runs more than once.</div>
-                <div><span class="tr-label">Do next</span><strong>CERT+ Strategist</strong>Design and adoption work. Finish with an adoption plan and a working demo you can explain.</div>
-              </li>
-              <li class="track-row">
-                <div class="track-level"><span class="tr-label">Level</span>04</div>
-                <div><span class="tr-label">If this is you</span><strong>You ship code with an AI assistant</strong>You use Claude Code, Cursor or similar to take a product through to deployment.</div>
-                <div><span class="tr-label">Do next</span><strong>Prep+ DSA and company papers, then Placement Partner</strong>Finish with a portfolio, a timed paper and interview practice.</div>
-              </li>
-              <li class="track-row">
-                <div class="track-level"><span class="tr-label">Level</span>05</div>
-                <div><span class="tr-label">If this is you</span><strong>You lead AI adoption for a team</strong>You own the decision about which tools to use, how to govern them and how to measure the result.</div>
-                <div><span class="tr-label">Do next</span><strong>CERT+ Executive</strong>Strategy, governance and business impact. Finish with a rollout plan you can present to your organisation.</div>
-              </li>
-            </ol>
+            <div class="ladder-grid">
+              <div class="ladder-card reveal">
+                <div class="ladder-level">Level 1</div>
+                <div class="ladder-title">The <span class="serif-i">user</span></div>
+                <p class="ladder-desc">You use ChatGPT or Claude every day. <b>TCC CERT+</b> starts with practical AI tools and assumes no coding background.</p>
+              </div>
+              <div class="ladder-card reveal">
+                <div class="ladder-level">Level 2</div>
+                <div class="ladder-title">The <span class="serif-i">vibe coder</span></div>
+                <p class="ladder-desc">You have shipped something with a vibe coding tool. <b>Prep+</b> gives you company papers and mock tests to practise the interview side.</p>
+              </div>
+              <div class="ladder-card reveal">
+                <div class="ladder-level">Level 3</div>
+                <div class="ladder-title">The <span class="serif-i">automator</span></div>
+                <p class="ladder-desc">You have built an AI workflow or agent. <b>TCC CERT+</b> helps you name the role and show depth, from Foundation to Executive.</p>
+              </div>
+              <div class="ladder-card reveal">
+                <div class="ladder-level">Level 4</div>
+                <div class="ladder-title">The <span class="serif-i">coder</span></div>
+                <p class="ladder-desc">You use Claude Code to ship a full deployed product. <b>TCC Placement Partner</b> helps you present it through resume building, portfolio development and interview preparation.</p>
+              </div>
+              <div class="ladder-card level5 reveal">
+                <div class="ladder-level">Level 5</div>
+                <div class="ladder-title">The <span class="serif-i">AI first</span> <span class="strong">leader</span></div>
+                <p class="ladder-desc">You <b>build and you distribute</b>. TCC keeps the loop moving: learn with CERT+, practise with Prep+, and pursue roles with Placement Partner.</p>
+              </div>
+            </div>
+            <div class="ladder-banner reveal">
+              <!-- TODO: cohort dates now appear only beside the fee. Remove the `banner` slot from scripts/build-cohorts.mjs when that file is in scope so a rebuild does not re-add a second date line. -->
+              <div class="ladder-banner-text">Live sessions, hands-on builds, and a project you can share.</div>
+              <button class="btn-primary" type="button" onclick="window.location.href='/bootcamps'">Explore detailed curriculum</button>
+            </div>
           </section>
 
-          <!-- COHORT & FEE -->
-          <section id="pricing-section" class="pricing-sec" aria-labelledby="pricing-heading">
+          <!-- PRICING -->
+          <section id="pricing-section" class="pricing-sec">
             <div class="pricing-inner">
-              <div class="sec-head pricing-head">
-                <p class="kicker">The cohort</p>
-                <h2 class="sec-title" id="pricing-heading">One fee, one cohort, one decision.</h2>
-                <p class="sec-sub">Applications are reviewed before payment. If you are not accepted, you pay nothing.</p>
-              </div>
-              <div class="enrol">
-                <div class="enrol-left">
-                  <p class="enrol-label">Cohort fee</p>
-                  <p class="enrol-fee">&#8377;14,999 <small>one-time &middot; INR</small></p>
-                  <!-- cohort:pricing --><p class="cohort-line center"><span class="cl-dot" aria-hidden="true"></span><span>Cohort &middot; starts <strong>18 Jan 2027</strong> &middot; 50 seats &middot; applications close <strong>11 Jan 2027</strong></span></p><!-- /cohort:pricing -->
-                  <p class="enrol-due"><strong>&#8377;0 due today.</strong> You pay only after your application is accepted.</p>
-                  <p class="enrol-alt">Already accepted? <a href="/enrol/">Complete your enrolment &rarr;</a></p>
+              <div class="pricing-fade-top"></div>
+              <div class="pricing-fade-bot"></div>
+              <div class="pricing-content reveal">
+                <h2 class="sec-title">A clear plan for learning, building, and interview prep.</h2>
+                <!-- cohort:pricing --><p class="cohort-line center"><span class="cl-dot" aria-hidden="true"></span><span>Cohort &middot; starts <strong>18 Jan 2027</strong> &middot; 50 seats &middot; applications close <strong>11 Jan 2027</strong></span></p><!-- /cohort:pricing -->
+                <div class="pricing-card">
+                  <div class="price-panel">
+                    <div class="price-cell gold">
+                      <div class="price-tag">Cohort fee</div>
+                      <div class="price-digits" style="margin-top:16px">₹14,999</div>
+                      <div class="price-note">one-time &middot; INR</div>
+                    </div>
+                    <div class="price-cell black">
+                      <div class="price-tag">Pay today</div>
+                      <div class="price-digits">₹0</div>
+                      <div class="price-note">pay only after you&rsquo;re accepted</div>
+                    </div>
+                  </div>
+                  <div class="price-benefits">
+                    <div class="price-benefit">Online live AI program</div>
+                    <div class="price-benefit">Live sessions with working AI practitioners</div>
+                    <div class="price-benefit">AI events and hackathons</div>
+                    <div class="price-benefit">Private builder community</div>
+                    <div class="price-benefit">50+ video lessons on AI &amp; GTM</div>
+                    <div class="price-benefit">Tool credits from our partners</div>
+                  </div>
                 </div>
-                <div class="enrol-right">
-                  <p class="enrol-label">What the fee covers</p>
-                  <ul class="enrol-list">
-                    <li>Four live days with working AI practitioners</li>
-                    <li>50+ recorded lessons on AI and go-to-market</li>
-                    <li>Build events and hackathons through the year</li>
-                    <li>Private builder community</li>
-                    <li>Tool credits from partner programmes, subject to availability</li>
-                    <li>One year of membership from your start date</li>
-                  </ul>
-                  <a class="btn-primary enrol-btn" href="/become-a-member/">Apply for the January cohort</a>
-                  <p class="enrol-process">Application &rarr; review within 2 working days &rarr; payment &rarr; onboarding.</p>
+                <div class="price-cta-wrap">
+                  <button class="btn-primary" type="button" onclick="window.location.href='/become-a-member'">Become a member</button>
+                  <p style="margin-top:14px;text-align:center;font-size:13px;color:rgba(255,255,255,0.55);line-height:1.6">Apply &rarr; reviewed within 2 working days &rarr; pay securely &rarr; onboarding.<br>No payment is taken today.</p>
+                  <p style="margin-top:10px;text-align:center;font-size:12.5px"><a href="/enrol/" style="color:rgba(255,255,255,0.6);text-decoration:underline;text-underline-offset:2px">Already accepted? Complete your enrolment &rarr;</a></p>
                 </div>
               </div>
             </div>
           </section>
 
           <!-- NOT FOR EVERYONE -->
-          <section id="not-for-everyone-section" class="nfe-sec" aria-labelledby="nfe-heading">
+          <section id="not-for-everyone-section" class="nfe-sec">
             <div class="nfe-inner">
               <img class="nfe-bg" src="/assets/growthx/last-cta-fold-d.jpg" alt="" role="presentation" aria-hidden="true">
               <div class="nfe-fade-top"></div>
               <div class="nfe-fade-bot"></div>
-              <div class="nfe-fade-left"></div>
-              <div class="nfe-content">
-                <h2 class="sec-title nfe-title" id="nfe-heading">Built for people who will do the work.</h2>
-                <p class="nfe-sub">The cohort is 50 people. A person reads every application and you get a decision within two working days. If the fit is not there, we will say so.</p>
-                <a class="btn-white pill-lg" href="/become-a-member/">Apply to the next cohort</a>
+              <div class="nfe-content reveal">
+                <h2 class="sec-title nfe-title">This is for people ready to build.</h2>
+                <p class="nfe-sub">Every application is read by a human, not a keyword filter. We reply within 2 working days. We optimise for fit, not volume.</p>
+                <button class="btn-white pill-lg" type="button" onclick="window.location.href='/become-a-member'">Become a member</button>
               </div>
             </div>
           </section>
 
           <!-- GUIDES & RESOURCES -->
-          <section class="sec sec-pad sec-pad--tight" id="tcc-guides" aria-labelledby="guides-heading">
-            <div class="sec-head">
-              <p class="kicker">Reading list</p>
-              <h2 class="sec-title" id="guides-heading">Four guides worth your time.</h2>
-              <p class="sec-sub">Longer answers to the questions that come up before people apply.</p>
+          <section class="sec sec-pad" id="tcc-guides">
+            <div class="reveal">
+              <h2 class="sec-title">Guides &amp; resources</h2>
+              <p class="sec-sub muted">Guides to help you choose a course, prepare for interviews, and understand certifications.</p>
             </div>
-            <ul class="link-list">
-              <li><a href="/ai-courses-for/"><span class="ll-tag">Courses</span><span class="ll-main"><span class="ll-title">AI courses by role and industry</span><span class="ll-desc">What each of the 32 industries covers, and which roles have a track.</span></span><span class="ll-arrow" aria-hidden="true">&rarr;</span></a></li>
-              <li><a href="/blog/how-to-get-ai-internship-2026.html"><span class="ll-tag">Internships</span><span class="ll-main"><span class="ll-title">How to get an AI internship in 2026</span><span class="ll-desc">A step-by-step plan from first project to first role.</span></span><span class="ll-arrow" aria-hidden="true">&rarr;</span></a></li>
-              <li><a href="/blog/ai-placement-programs.html"><span class="ll-tag">Placement</span><span class="ll-main"><span class="ll-title">How AI placement programmes work</span><span class="ll-desc">What the support usually includes, and the red flags to check.</span></span><span class="ll-arrow" aria-hidden="true">&rarr;</span></a></li>
-              <li><a href="/blog/role-based-ai-certifications-vs-generic.html"><span class="ll-tag">Certification</span><span class="ll-main"><span class="ll-title">Role-based certifications vs generic ones</span><span class="ll-desc">Why a named role and a marked paper are easier for a hiring team to read.</span></span><span class="ll-arrow" aria-hidden="true">&rarr;</span></a></li>
-            </ul>
+            <div class="guides-grid">
+              <a class="guide-card reveal" href="/ai-courses-for/">
+                <span class="guide-tag">COURSES</span>
+                <span class="guide-title">AI courses by role &amp; industry</span>
+                <span class="guide-desc">Find the right AI course for your job across 32 industries.</span>
+              </a>
+              <a class="guide-card reveal" href="/blog/how-to-get-ai-internship-2026.html">
+                <span class="guide-tag">INTERNSHIPS</span>
+                <span class="guide-title">How to get an AI internship in 2026</span>
+                <span class="guide-desc">A step-by-step plan from zero to your first role.</span>
+              </a>
+              <a class="guide-card reveal" href="/blog/ai-placement-programs.html">
+                <span class="guide-tag">PLACEMENT</span>
+                <span class="guide-title">How AI placement programs work</span>
+                <span class="guide-desc">What to look for and red flags to avoid.</span>
+              </a>
+              <a class="guide-card reveal" href="/blog/role-based-ai-certifications-vs-generic.html">
+                <span class="guide-tag">CERTIFICATION</span>
+                <span class="guide-title">Role-based certifications vs generic</span>
+                <span class="guide-desc">Why role-aligned proof wins with hiring teams.</span>
+              </a>
+            </div>
           </section>
 
-          <!-- PRODUCT INDEX -->
+          <!-- THE TCC ECOSYSTEM (TCC-style pillar grid) -->
           <section class="eco-sec" id="tcc-ecosystem" aria-labelledby="eco-heading">
             <div class="eco-inner">
-              <div class="sec-head">
-                <p class="kicker">The product index</p>
-                <h2 class="sec-title" id="eco-heading">Eight parts, one account.</h2>
-                <p class="sec-sub">Each part does a separate job. Start with the one that matches what you need this month.</p>
+              <div class="eco-head">
+                <h2 class="eco-title" id="eco-heading">One community. Eight ways in.</h2>
+                <p class="eco-sub">Learn AI, build projects, prepare for interviews, and keep using the community after you leave.</p>
               </div>
-              <div class="product-index">
-                <a class="product-row" href="/bootcamps/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">CERT+</span><span class="pi-desc">Role-based AI certification, Foundation to Executive.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+              <div class="eco-grid">
+                <a class="eco-card ec-s6 md-3" href="/bootcamps" aria-label="TCC Learn and CERT+ — live bootcamps and role-based certifications">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">TCC Learn &amp; CERT+</div>
+                    <p class="eco-desc">Live bootcamps and role-based certifications</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
-                <a class="product-row" href="/prep+/companies/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">Prep+</span><span class="pi-desc">Company papers, topic drills and timed mock tests.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+                <a class="eco-card ec-s6 md-3" href="/placement/" aria-label="TCC Career — internships, placements and hiring">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">TCC Career</div>
+                    <p class="eco-desc">Internships, placements &amp; hiring</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
-                <a class="product-row" href="/placement/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">Placement Partner</span><span class="pi-desc">Resume, portfolio, interview practice and introductions.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+                <a class="eco-card ec-s6 md-3" href="/blog" aria-label="TCC Guides — practical AI career, course and placement guides">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">TCC Guides</div>
+                    <p class="eco-desc">AI career, course &amp; placement guides</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
-                <a class="product-row" href="/diagnostic/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">Diagnostic</span><span class="pi-desc">Fifteen scored questions, no sales call.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+                <a class="eco-card ec-s6 md-3" href="/prep+/companies/" aria-label="Prep+ — interview preparation">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">Prep+</div>
+                    <p class="eco-desc">Interview &amp; placement preparation</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
-                <a class="product-row" href="/outcomes/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 17v-5"/><path d="M12 17V9"/><path d="M17 17V6"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">Outcomes</span><span class="pi-desc">How an offer is counted, and what we will publish.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+                <a class="eco-card ec-s6 md-3" href="/diagnostic" aria-label="TCC Diagnostic — a 15-minute scored placement readiness test">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">TCC Diagnostic</div>
+                    <p class="eco-desc">15-minute scored readiness test</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
-                <a class="product-row" href="/verify/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">Verify</span><span class="pi-desc">Every claim, with the evidence behind it.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+                <a class="eco-card ec-s6 md-3" href="/outcomes" aria-label="TCC Outcomes — placement outcomes, offers and packages">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 17v-5"/><path d="M12 17V9"/><path d="M17 17V6"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">TCC Outcomes</div>
+                    <p class="eco-desc">Offers, packages &amp; placement data</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
-                <a class="product-row" href="/partners/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">Partners</span><span class="pi-desc">Partner marks and the exact scope of each one.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+                <a class="eco-card ec-s6 md-3" href="/verify" aria-label="TCC Verify — check any certificate or claim we make">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">TCC Verify</div>
+                    <p class="eco-desc">Check any certificate or claim</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
-                <a class="product-row" href="/blog/">
-                  <span class="pi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg></span>
-                  <span class="pi-body"><span class="pi-name">Guides</span><span class="pi-desc">Career, course and placement writing, without the hype.</span></span>
-                  <span class="pi-arrow" aria-hidden="true">&rarr;</span>
+                <a class="eco-card ec-s6 md-3" href="/partners" aria-label="TCC Partners — partner marks and their exact scope">
+                  <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+                  <div class="eco-body">
+                    <div class="eco-name">TCC Partners</div>
+                    <p class="eco-desc">Partner marks and their exact scope</p>
+                  </div>
+                  <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
               </div>
+            </div>
+          </section>
+
+          <!-- PREPARE FOR YOUR INTERVIEW (PREP+) -->
+          <section class="sec sec-pad prep-cta-sec" id="prep-section">
+            <div class="reveal">
+              <h2 class="sec-title">Prepare for your interview</h2>
+              <p class="sec-sub muted">Prep+ is TCC&rsquo;s interview and placement preparation library — the practice layer that sits under the certifications and the placement program.</p>
+            </div>
+            <div class="prep-cta-grid">
+              <a class="prep-mini reveal" href="/prep+/aptitude/">
+                <span class="pm-tag">Aptitude &amp; reasoning</span>
+                <span class="pm-title">Topics with worked solutions</span>
+                <span class="pm-desc">Quant, logical reasoning, data interpretation and verbal ability — every question solved, not just answered.</span>
+              </a>
+              <a class="prep-mini reveal" href="/prep+/dsa/">
+                <span class="pm-tag">DSA &amp; programming</span>
+                <span class="pm-title">Pattern-based coding practice</span>
+                <span class="pm-desc">Arrays, trees, graphs and DP, plus hands-on drills in Python, Java, SQL, JavaScript and C/C++.</span>
+              </a>
+              <a class="prep-mini reveal" href="/prep+/mock-tests/">
+                <span class="pm-tag">Mock tests &amp; company patterns</span>
+                <span class="pm-title">Sit a timed, scored paper</span>
+                <span class="pm-desc">Auto-scored mock tests and company exam patterns for TCS NQT, Infosys, Amazon and more.</span>
+              </a>
+            </div>
+            <div class="prep-cta-row reveal">
+              <a class="p-btn" href="/prep+/companies/">Start practising on Prep+</a>
+              <a class="p-btn-ghost" href="/placement/">Then get placed</a>
             </div>
           </section>
 
           <!-- FAQ -->
-          <section class="faq-sec" aria-labelledby="faq-heading">
-            <h2 class="sec-title faq-title" id="faq-heading">Frequently asked questions</h2>
-            <p class="faq-intro">The short answers. Each one links to the page with the detail.</p>
-
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-1" aria-controls="faq-a-1">What is TCC?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1"><div class="faq-a-inner">TCC runs three programmes: CERT+ for role-based AI certification, Prep+ for company papers and mock tests, and Placement Partner for resume, portfolio and interview support. You can use them separately or in sequence.</div></div>
+          <section class="faq-sec">
+            <h2 class="sec-title faq-title reveal">Frequently Asked Questions</h2>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Is TCC a course or a community?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Both. TCC combines in-depth AI courses and role-based certifications (TCC CERT+) with a live global AI community, weekly expert sessions, build events and a placement program.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-2" aria-controls="faq-a-2">Do I need coding experience?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2"><div class="faq-a-inner">No. CERT+ Foundation starts with practical AI tools and assumes no coding background. If you already build, start at Practitioner or Strategist instead.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Who conducts the AI immersion program?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Our team of AI implementation specialists — practitioners who build and ship AI systems for real companies — conduct the sessions.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-3" aria-controls="faq-a-3">Is placement support a job guarantee?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3"><div class="faq-a-inner">No. Placement Partner covers resume building, portfolio review, interview practice and employer introductions. The 10,000 offer letters a year figure is a published goal, not a reported result; the <a href="/outcomes/">outcomes page</a> explains what will be published and how it is verified.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">I&rsquo;ve never written code. Can I do this?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Yes. Many TCC learners start from zero. The Foundation tier of TCC CERT+ assumes no coding background and walks you through practical AI tools step by step — PMs, marketers, founders and designers all ship by day 4.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-4" aria-controls="faq-a-4">How much time does the cohort take?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4"><div class="faq-a-inner">Live sessions run Saturday to Tuesday, with building between them. Plan for four to six hours across the week.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What level of AI experience do I need?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">None required. TCC CERT+ has four tiers — Foundation, Practitioner, Strategist and Executive — so you can start at the right level for your role and industry. Already building? Bring your hardest problem and use the week to crack it.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-5" aria-controls="faq-a-5">What do I get for the fee?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-5" role="region" aria-labelledby="faq-q-5"><div class="faq-a-inner">The four-day live cohort, 50+ recorded lessons, build events, the private community, tool credits and a personal roadmap. Membership runs for one year from your start date.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">I&rsquo;m a dev. Is TCC for me?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Yes. Developers use TCC to ship AI-powered products faster: LLM integration, agents, deployment and the full AI engineering stack. Bring your dream project, ship it, and get real feedback. The community of operators, marketers and founders is a bonus — early users and GTM in one place.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-6" aria-controls="faq-a-6">Are the live sessions recorded?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-6" role="region" aria-labelledby="faq-q-6"><div class="faq-a-inner">No. Sessions are live and built around unblocking, and recordings are not provided. The build work happens between sessions.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What can I actually build with TCC?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Voice agents, AI chatbots, automation workflows, marketing trackers, full deployed AI products — anything that solves a real problem, with a live URL and public repo as proof. Day 1 gives you a list to pick from if you don&rsquo;t have an idea yet.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-7" aria-controls="faq-a-7">Can I defer to the next cohort?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-7" role="region" aria-labelledby="faq-q-7"><div class="faq-a-inner">Yes, within the next two cohorts. Your membership access opens immediately either way.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Does TCC help with placements?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Yes. TCC Placement Partner provides resume building, portfolio development, interview preparation and employer connections. It is not a job guarantee: 10,000 offer letters a year is a published goal, not a reported result. See the <a href="/placement/" style="text-decoration:underline">placement program</a> for the full roadmap.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-8" aria-controls="faq-a-8">What is the refund policy?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-8" role="region" aria-labelledby="faq-q-8"><div class="faq-a-inner">A full refund is available within 7 days if you have accessed less than 20% of the course content. Requests between 7 and 30 days are considered case by case, and none are issued after 30 days. Read the <a href="/refund-policy/">refund policy</a>.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">I&rsquo;m in college. Where should I start?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Start with the 15-minute placement diagnostic, then practise company papers on Prep+. For a structured route, the placement programme sets out the steps from portfolio to interviews.</div></div>
             </div>
-            <div class="faq-item">
-              <button class="faq-q" type="button" aria-expanded="false" id="faq-q-9" aria-controls="faq-a-9">I am in college. Where should I start?<span class="plus" aria-hidden="true">+</span></button>
-              <div class="faq-a" id="faq-a-9" role="region" aria-labelledby="faq-q-9"><div class="faq-a-inner">Take the <a href="/diagnostic/">15-minute diagnostic</a>, then work through company papers on Prep+. The <a href="/placement/">placement page</a> sets out the route from portfolio to interviews.</div></div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Do I need coding experience as a student?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">No. The Foundation tier starts with practical AI tools and assumes no coding background. You can move to role-specific tracks as your skills grow.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Can I do this during semester or final year?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">The live programme is online and runs on a published schedule; you build between sessions. Check the dates beside the fee before you apply so you can plan around exams.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Is placement support a job guarantee?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">No. TCC provides resume building, portfolio development, interview preparation and employer connections. The 10,000 offer letters a year figure is a published goal, not a reported result. The <a href="/outcomes/" style="text-decoration:underline">outcomes page</a> explains what TCC will publish once figures can be verified.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What do I need before day 1?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">A laptop and an idea are enough to start. You&rsquo;ll use AI tools during the programme; partner tool credits are subject to availability at the time you start.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What is the time commitment?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Live sessions run Saturday to Tuesday. Building happens between sessions. Plan for 4 - 6 hours across the week.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">How often does the AI immersion program run?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Once a month.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Do I get the recordings of the AI immersion program sessions?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">No. The sessions are live and built for unblocking. The building happens between sessions, not during them. Show up live.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">Can I join the next cohort if I miss this one?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Yes, but only within the next 2 cohorts. Meanwhile, your membership access opens up immediately.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What kind of events are hosted?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">You&rsquo;ll build over weekends - buildathons &amp; hackathons are at the core. Around them, the casual side as well - meet-ups, food crawls &amp; sundowners.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What do I get after paying?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">Access to the 4-day AI immersion program cohort and immediate membership - which includes build events in your city, a private Slack community, AI credits, your personalised AI roadmap, and 50+ video lessons on AI and GTM.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What is the validity of the membership?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">One year. From the second year onwards, renewal is lower annually.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What is the billing cycle and renewal date?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">The billing cycle is for 1 year, and the renewal date is 1 year from your date of purchase.</div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" type="button">What if I join and change my mind? What&rsquo;s the refund policy?<span class="plus">+</span></button>
+              <div class="faq-a"><div class="faq-a-inner">A full refund is available within 7 days of purchase if you have not accessed more than 20% of the course content. Requests between 7 and 30 days are considered case by case; no refunds are issued after 30 days. Read the <a href="/refund-policy/">Refund Policy</a>.</div></div>
             </div>
           </section>
 
@@ -1361,7 +1705,7 @@
             <div class="footer-grid">
               <div class="footer-col">
                 <h3>Programs</h3>
-                <a href="/bootcamps/">CERT+</a><a href="/prep+/companies/">Prep+ practice</a><a href="/placement/">Placement programme</a><a href="/projects/">Projects</a><a href="/gigs/">Gigs</a><a href="/domains/">Domains</a><a href="/100-club/">The 100 Club</a>
+                <a href="/bootcamps">CERT+</a><a href="/prep+/companies/">Prep+ practice</a><a href="/placement/">Placement programme</a><a href="/projects/">Projects</a><a href="/gigs">Gigs</a><a href="/domains">Domains</a>
               <a href="/worksim/">WorkSim (pilot)</a></div>
               <div class="footer-col">
                 <h3>Prepare</h3>
@@ -1369,7 +1713,7 @@
               </div>
               <div class="footer-col">
                 <h3>Resources</h3>
-                <a href="/blog/">Blog &amp; guides</a><a href="/ai-courses-for/">AI courses by role</a><a href="/blog/role-based-ai-certifications-vs-generic.html">CERT+ vs generic certificates</a><a href="/blog/how-to-get-ai-internship-2026.html">Get an AI internship</a><a href="/webinars/">AI career sessions</a>
+                <a href="/blog">Blog &amp; guides</a><a href="/ai-courses-for/">AI courses by role</a><a href="/blog/role-based-ai-certifications-vs-generic.html">CERT+ vs generic certificates</a><a href="/blog/how-to-get-ai-internship-2026.html">Get an AI internship</a><a href="/webinars">AI career sessions</a>
               </div>
               <div class="footer-col">
                 <h3>Company</h3>
@@ -1377,7 +1721,7 @@
                 <a href="/diagnostic/">Placement diagnostic</a>
           <a href="/verify/">Verify our claims</a>
           <a href="/partners/">Partners</a>
-          <a href="/contact/">Contact us</a><a href="/login/">Login</a><a href="/terms-of-service/">Terms of use</a><a href="/privacy-policy/">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a>
+          <a href="/contact">Contact us</a><a href="/login">Login</a><a href="/terms-of-service">Terms of use</a><a href="/privacy-policy">Privacy Policy</a><a href="/refund-policy/">Refund Policy</a>
               </div>
               <div class="footer-col">
                 <h3>Talk to us</h3>
@@ -1390,7 +1734,7 @@
             </div>
             <div class="footer-bottom">
               <p>&copy; 2026 The Coding Company. All rights reserved.</p>
-              <a href="/privacy-policy/">Privacy &middot; Terms</a>
+              <a href="/privacy-policy">Privacy &middot; Terms</a>
             </div>
             <p style="margin-top:14px;font-size:12px;color:rgba(255,255,255,0.45);line-height:1.7">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io" style="color:inherit;text-decoration:underline">hello@thecodingcompany.io</a> &middot; <a href="https://wa.me/919182160152" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">+91 91821 60152</a></p>
           </footer>
@@ -1401,7 +1745,7 @@
       <nav class="bottom-nav">
         <div class="bottom-nav-inner">
           <a href="/" class="bottom-link active"><span>Home</span></a>
-          <a href="/bootcamps/" class="bottom-link"><span>CERT+</span></a>
+          <a href="/bootcamps" class="bottom-link"><span>CERT+</span></a>
           <a href="/prep+/companies/" class="bottom-link"><span>Prep+</span></a>
           <a href="/projects/" class="bottom-link"><span>Projects</span></a>
           <a href="/roadmaps/" class="bottom-link"><span>Roadmaps</span></a>
@@ -1450,7 +1794,6 @@
         if (lm) lm.innerHTML += lm.innerHTML;
 
         // FAQ accordion
-        document.querySelectorAll('.faq-a').forEach(function (a) { a.inert = true; });
         document.querySelectorAll('.faq-q').forEach(function (q) {
           q.addEventListener('click', function () {
             var item = q.parentElement;
@@ -1458,19 +1801,11 @@
             var open = item.classList.contains('open');
             document.querySelectorAll('.faq-item.open').forEach(function (o) {
               o.classList.remove('open');
-              o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
-              var oa = o.querySelector('.faq-a');
-              oa.style.maxHeight = '0px';
-              oa.inert = true;
+              o.querySelector('.faq-a').style.maxHeight = '0px';
             });
             if (!open) {
               item.classList.add('open');
-              q.setAttribute('aria-expanded', 'true');
-              a.inert = false;
               a.style.maxHeight = a.scrollHeight + 'px';
-            } else {
-              q.setAttribute('aria-expanded', 'false');
-              a.inert = true;
             }
           });
         });
@@ -1478,123 +1813,65 @@
       })();
     </script>
     <script>
-      // Sample-question tabs: swap one original TCC question per company.
+      // The TCC Ecosystem — TCC-style interactions
       (function () {
-        var tabs = Array.prototype.slice.call(document.querySelectorAll('.sample-tabs [role="tab"]'));
-        if (!tabs.length) return;
-        var panel = document.getElementById('sample-panel');
-        var meta = panel.querySelector('[data-sample-meta]');
-        var qEl = panel.querySelector('[data-sample-q]');
-        var optsEl = panel.querySelector('[data-sample-options]');
-        var aEl = panel.querySelector('[data-sample-a]');
-        var reveal = panel.querySelector('[data-sample-reveal]');
-        var answer = document.getElementById('sample-answer');
+        var grid = document.querySelector('.eco-grid');
+        if (!grid) return;
+        var cards = Array.prototype.slice.call(grid.querySelectorAll('.eco-card'));
+        var head = document.querySelector('.eco-head');
 
-        var samples = {
-          tcs: {
-            label: 'tab-tcs',
-            meta: 'Numerical ability · TCS NQT',
-            q: 'A train 240 m long crosses a platform 360 m long in 30 seconds. What is its speed in km/h?',
-            options: ['60', '68', '72', '80'],
-            answer: 2,
-            a: '<strong>72 km/h.</strong> Total distance = 240 + 360 = 600 m. Speed = 600 / 30 = 20 m/s, and 20 × 18 / 5 = 72 km/h.'
-          },
-          infosys: {
-            label: 'tab-infosys',
-            meta: 'Logical reasoning · Infosys aptitude',
-            q: 'Find the next term: 2, 6, 12, 20, 30, ?',
-            options: ['36', '40', '42', '48'],
-            answer: 2,
-            a: '<strong>42.</strong> The differences are 4, 6, 8 and 10, so the next difference is 12. 30 + 12 = 42. The terms follow n(n + 1).'
-          },
-          amazon: {
-            label: 'tab-amazon',
-            meta: 'Programming logic · Amazon online assessment',
-            q: 'What is the output of this pseudo-code: x = 10; y = 3; print x % y + x / y, where / is integer division?',
-            options: ['4', '3', '5', '6'],
-            answer: 0,
-            a: '<strong>4.</strong> 10 % 3 = 1 and 10 / 3 in integer division = 3, so 1 + 3 = 4.'
-          }
-        };
-
-        var locked = false;
-
-        function optionButtons() {
-          return Array.prototype.slice.call(optsEl.querySelectorAll('.sample-option'));
+        function clearFocus() {
+          grid.classList.remove('focused');
+          cards.forEach(function (c) { c.classList.remove('active'); });
+        }
+        function activate(card) {
+          grid.classList.add('focused');
+          cards.forEach(function (c) { c.classList.toggle('active', c === card); });
         }
 
-        function markCorrect() {
-          var correct = Number(panel.getAttribute('data-answer'));
-          optionButtons().forEach(function (b, i) {
-            if (i === correct) b.setAttribute('data-state', 'correct');
-            else if (b.getAttribute('data-state') !== 'wrong') b.setAttribute('data-state', 'dim');
-          });
-        }
-
-        function showAnswer() {
-          answer.hidden = false;
-          reveal.setAttribute('aria-expanded', 'true');
-          reveal.textContent = 'Hide answer';
-        }
-
-        function closeAnswer() {
-          answer.hidden = true;
-          reveal.setAttribute('aria-expanded', 'false');
-          reveal.textContent = 'Show answer';
-        }
-
-        function select(id, focus) {
-          var data = samples[id];
-          if (!data) return;
-          tabs.forEach(function (t) {
-            var on = t.getAttribute('data-sample') === id;
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-            t.tabIndex = on ? 0 : -1;
-            if (on && focus) t.focus();
-          });
-          panel.setAttribute('aria-labelledby', data.label);
-          meta.textContent = data.meta;
-          qEl.textContent = data.q;
-          optsEl.innerHTML = data.options.map(function (o, i) {
-            return '<li><button class="sample-option" type="button" data-index="' + i + '">' + o + '</button></li>';
-          }).join('');
-          panel.setAttribute('data-answer', String(data.answer));
-          aEl.innerHTML = data.a;
-          locked = false;
-          closeAnswer();
-        }
-
-        optsEl.addEventListener('click', function (e) {
-          var btn = e.target.closest('.sample-option');
-          if (!btn || locked) return;
-          var i = Number(btn.getAttribute('data-index'));
-          var correct = Number(panel.getAttribute('data-answer'));
-          if (i === correct) {
-            btn.setAttribute('data-state', 'correct');
-          } else {
-            btn.setAttribute('data-state', 'wrong');
-          }
-          locked = true;
-          markCorrect();
-          showAnswer();
-        });
-
-        tabs.forEach(function (tab, idx) {
-          tab.addEventListener('click', function () { select(tab.getAttribute('data-sample'), false); });
-          tab.addEventListener('keydown', function (e) {
-            var next = null;
-            if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
-            if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
-            if (next) { e.preventDefault(); select(next.getAttribute('data-sample'), true); }
+        cards.forEach(function (card) {
+          card.addEventListener('mouseenter', function () { activate(card); });
+          // Touch devices: first tap previews the pillar, second tap follows the link
+          card.addEventListener('click', function (e) {
+            if (window.matchMedia('(hover: none)').matches && !card.classList.contains('active')) {
+              e.preventDefault();
+              activate(card);
+            }
           });
         });
+        grid.addEventListener('mouseleave', clearFocus);
+        grid.addEventListener('touchstart', function (e) {
+          if (!grid.contains(e.target)) clearFocus();
+        }, { passive: true });
 
-        reveal.addEventListener('click', function () {
-          if (!answer.hidden) { closeAnswer(); return; }
-          locked = true;
-          markCorrect();
-          showAnswer();
-        });
+        // Staggered scroll-reveal (once, margin -80px like the original)
+        var revealed = false;
+        function revealNow() {
+          if (revealed) return;
+          revealed = true;
+          if (head) head.classList.add('in');
+          cards.forEach(function (c, i) {
+            setTimeout(function () { c.classList.add('in'); }, i * 70);
+          });
+        }
+        function inView() {
+          var rect = grid.getBoundingClientRect();
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          return rect.top < vh - 80 && rect.bottom > 80;
+        }
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { revealNow(); io.disconnect(); } });
+          }, { rootMargin: '-80px' });
+          io.observe(grid);
+        }
+        // Fallback for browsers/contexts where IO is unreliable (also covers inner scroll containers)
+        var scroller = document.querySelector('main.main-scroll') || window;
+        function check() { if (inView()) { revealNow(); scroller.removeEventListener('scroll', check); window.removeEventListener('scroll', check); window.removeEventListener('resize', check); } }
+        scroller.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check);
+        check();
       })();
     </script>
       <!-- TCC theme: toggle, persistence and cross-tab sync -->
