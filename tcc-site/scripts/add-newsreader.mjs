@@ -49,4 +49,4 @@ for (const file of files) {
   }
 }
 
-console.log(`add-newsreader — ${APPLY ? 'applied' : 'dry run'}: ${changed} file(s), ${links} font request(s)`);
+console.log(`add-newsreader, ${APPLY ? 'applied' : 'dry run'}: ${changed} file(s), ${links} font request(s)`);

@@ -52,4 +52,4 @@ for (const file of walk(PUBLIC)) {
   added++;
 }
 
-console.log(`noscript reveal fallback — added: ${added} | skipped: ${skipped}`);
+console.log(`noscript reveal fallback, added: ${added} | skipped: ${skipped}`);

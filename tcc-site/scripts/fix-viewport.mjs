@@ -82,5 +82,5 @@ for (const file of walk(PUBLIC)) {
 }
 
 console.log(
-  `viewport — cover added: ${cover} | vh fallbacks: ${fallbackPages} page(s) | missing tag: ${missing}`
+  `viewport, cover added: ${cover} | vh fallbacks: ${fallbackPages} page(s) | missing tag: ${missing}`
 );

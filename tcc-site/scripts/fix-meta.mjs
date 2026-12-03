@@ -44,9 +44,9 @@ const BRAND_SEGMENT = /^(the coding company|tcc|tcc prep\+|tcc cert\+|tcc prep|t
 const STOP_TAIL = /\s(and|or|for|with|of|the|a|an|in|on|at|to|by|from|that|your)$/i;
 
 function trimTail(s) {
-  let out = s.replace(/[\s,;:—–\-&]+$/, '');
+  let out = s.replace(/[\s,;:, , \-&]+$/, '');
   while (STOP_TAIL.test(out)) {
-    out = out.replace(STOP_TAIL, '').replace(/[\s,;:—–\-&]+$/, '');
+    out = out.replace(STOP_TAIL, '').replace(/[\s,;:, , \-&]+$/, '');
   }
   return out;
 }
@@ -55,7 +55,7 @@ function clampTitle(raw) {
   const title = raw.trim();
   if (title.length <= TITLE_MAX) return title;
 
-  const segments = title.split(/\s+[|—–]\s+/).map((s) => s.trim()).filter(Boolean);
+  const segments = title.split(/\s+[|, , ]\s+/).map((s) => s.trim()).filter(Boolean);
   if (segments.length === 0) return title;
 
   // Brand-only segments ("TCC Prep+", "The Coding Company") are the first to go.
@@ -84,14 +84,14 @@ function clampDesc(raw) {
   if (sentence > 80) return window.slice(0, sentence + 1).trim();
 
   // 2. last clause boundary
-  for (const sep of ['; ', ', ', ' — ', ' – ']) {
+  for (const sep of ['; ', ', ', ', ', ', ']) {
     const at = window.lastIndexOf(sep);
     if (at > 90) {
       return cutWords(window.slice(0, at), DESC_MAX - 1) + '.';
     }
   }
 
-  // 3. last word boundary — keep the description readable, never clipped.
+  // 3. last word boundary, keep the description readable, never clipped.
   const cut = cutWords(desc, DESC_MAX - 1);
   return /[.!?]$/.test(cut) ? cut : cut + '.';
 }
@@ -101,7 +101,7 @@ function cutWords(s, max) {
   if (t.length <= max) return t;
   const slice = t.slice(0, max);
   const space = slice.lastIndexOf(' ');
-  return (space > max * 0.6 ? slice.slice(0, space) : slice).replace(/[\s,;:—–-]+$/, '');
+  return (space > max * 0.6 ? slice.slice(0, space) : slice).replace(/[\s,;:, , -]+$/, '');
 }
 
 function walk(dir, acc = []) {
@@ -161,4 +161,4 @@ for (const file of walk(PUBLIC)) {
   if (next !== html) fs.writeFileSync(file, next, 'utf8');
 }
 
-console.log(`meta — titles fixed: ${titlesFixed} | descriptions fixed: ${descsFixed}`);
+console.log(`meta, titles fixed: ${titlesFixed} | descriptions fixed: ${descsFixed}`);

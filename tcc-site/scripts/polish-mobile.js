@@ -39,7 +39,7 @@ const BLOCK = `
         .chip-row { gap: 8px; }
         .bottom-link { min-height: 52px; }
         /* homepage opt-out: video is a full-bleed band; the generated section
-           padding must not inset it — this rule is skipped on other pages since
+           padding must not inset it, this rule is skipped on other pages since
            they lack the #hero-section.hero selector. */
         #hero-section.hero { padding: 0 0 40px; }
         .cat-pill, .c-oth { min-height: 44px; display: inline-flex; align-items: center; }

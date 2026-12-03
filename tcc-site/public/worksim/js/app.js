@@ -69,7 +69,7 @@ function saveResult(result) {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(all.slice(0, 50)));
   } catch {
-    /* storage full or blocked — the result still renders from memory */
+    /* storage full or blocked, the result still renders from memory */
   }
 }
 
@@ -463,7 +463,7 @@ function renderResult(id) {
         <h1 class="result-title">${esc(result.title)}</h1>
         <p class="result-sub">
           ${esc(result.role)} · ${esc(result.level)}.
-          ${weakest ? `Your weakest moment was ${esc(weakest.skill.toLowerCase())} — ${weakest.points}/10.` : ''}
+          ${weakest ? `Your weakest moment was ${esc(weakest.skill.toLowerCase())}, ${weakest.points}/10.` : ''}
         </p>
       </div>
     </div>

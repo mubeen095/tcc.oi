@@ -140,8 +140,8 @@ const decodeEntities = (s) =>
       lsquo: '‘',
       rdquo: '”',
       ldquo: '“',
-      mdash: '—',
-      ndash: '–',
+      mdash: ', ',
+      ndash: ', ',
       hellip: '…',
     })[name])
     .replace(/&#x([0-9a-f]+);/gi, (m, hex) => String.fromCodePoint(parseInt(hex, 16)))
@@ -323,7 +323,7 @@ for (const file of files) {
 }
 
 console.log(
-  `seo polish — ${stats.pages} pages | ${stats.canonicals} rewritten | ${stats.robots} robots tags | ` +
+  `seo polish, ${stats.pages} pages | ${stats.canonicals} rewritten | ${stats.robots} robots tags | ` +
     `${stats.jsonLd} JSON-LD blocks | ${stats.breadcrumbsAdded} breadcrumbs added | ${stats.articles} articles aligned | ` +
     `${stats.domainFallbacks} domain fallback`
 );

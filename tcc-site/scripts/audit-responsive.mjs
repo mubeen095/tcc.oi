@@ -353,7 +353,7 @@ const inputZoom = results.filter((r) => r.zoomInputs && r.zoomInputs.length);
 const smallTap = results.filter((r) => r.smallTargets && r.smallTargets.length);
 
 console.log('');
-console.log(`responsive audit — ${pages.length} page(s) × ${WIDTHS.length} width(s) = ${results.length} renders`);
+console.log(`responsive audit, ${pages.length} page(s) × ${WIDTHS.length} width(s) = ${results.length} renders`);
 console.log(`  overflow/offenders : ${problems.length}`);
 console.log(`  inputs < 16px      : ${inputZoom.length} renders`);
 console.log(`  tap targets < 44px : ${smallTap.length} renders`);

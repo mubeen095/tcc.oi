@@ -11,7 +11,7 @@ const COMPANIES = [
       "Verbal",
       "Reasoning",
       "Programming Logic",
-      "Coding (1–2 problems)"
+      "Coding (1 to 2 problems)"
     ],
     "plan": {
       "apt": [
@@ -111,7 +111,7 @@ const COMPANIES = [
       "Programming Logic",
       "Verbal Ability"
     ],
-    "tip": "Attempt every aptitude question — there is no negative marking in most NLTH rounds.",
+    "tip": "Attempt every aptitude question, there is no negative marking in most NLTH rounds.",
     "eligibility": "Typically 60%+ throughout academics; open to 2025 and 2026 graduates in most cycles",
     "logoFile": "assets/img/company/wipro.png",
     "logoPermissionStatus": "approved",
@@ -150,7 +150,7 @@ const COMPANIES = [
       "Programming Logic",
       "Arrays"
     ],
-    "tip": "Do not specialise — IBM weights the cognitive sections heavily, so a weak opener ends the process early.",
+    "tip": "Do not specialise, IBM weights the cognitive sections heavily, so a weak opener ends the process early.",
     "eligibility": "Typically 60%+ throughout academics; no active backlogs",
     "logoFile": "assets/img/company/ibm.png",
     "logoPermissionStatus": "approved",
@@ -189,7 +189,7 @@ const COMPANIES = [
       "Operating Systems",
       "Programming Logic"
     ],
-    "tip": "Do not neglect the technical MCQ block — it is where otherwise-strong candidates quietly lose marks.",
+    "tip": "Do not neglect the technical MCQ block, it is where otherwise-strong candidates quietly lose marks.",
     "eligibility": "Typically 60%+ throughout academics; no active backlogs",
     "logoFile": "assets/img/company/hcl.png",
     "logoPermissionStatus": "approved",
@@ -301,7 +301,7 @@ const COMPANIES = [
       "Operating Systems",
       "Programming Logic"
     ],
-    "tip": "Revise core CS one-liners — many technical MCQs test recall, not deep reasoning.",
+    "tip": "Revise core CS one-liners, many technical MCQs test recall, not deep reasoning.",
     "eligibility": "Typically 60%+ throughout academics",
     "logoFile": "assets/img/company/mphasis.png",
     "logoPermissionStatus": "approved",
@@ -414,7 +414,7 @@ const COMPANIES = [
       "DBMS",
       "Programming Logic"
     ],
-    "tip": "Watch the pseudo-code questions — they reward careful hand-tracing, not guessing.",
+    "tip": "Watch the pseudo-code questions, they reward careful hand-tracing, not guessing.",
     "eligibility": "Typically 60%+ throughout academics; no active backlogs",
     "logoFile": "assets/img/company/capgemini.png",
     "logoPermissionStatus": "approved",
@@ -594,7 +594,7 @@ const COMPANIES = [
       "DBMS",
       "Programming Logic"
     ],
-    "tip": "Consistency beats brilliance — clear every section rather than maxing one.",
+    "tip": "Consistency beats brilliance, clear every section rather than maxing one.",
     "eligibility": "Typically 60%+ throughout academics",
     "logoFile": "assets/img/company/birlasoft.png",
     "logoPermissionStatus": "approved",
@@ -618,7 +618,7 @@ const COMPANIES = [
       "code": 1
     },
     "gate": "the Google online assessment and coding interviews",
-    "focus": "Data-structures-and-algorithms depth, not aptitude breadth. Two problems in about 60–90 minutes, judged on optimal complexity and clean code.",
+    "focus": "Data-structures-and-algorithms depth, not aptitude breadth. Two problems in about 60 to 90 minutes, judged on optimal complexity and clean code.",
     "topics": [
       "Arrays",
       "Hashing",
@@ -659,7 +659,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Handle edge cases explicitly — empty input, single element, duplicates. Interviewers look for that.",
+    "tip": "Handle edge cases explicitly, empty input, single element, duplicates. Interviewers look for that.",
     "eligibility": "Strong DSA fundamentals; one or more solid projects expected",
     "logoFile": "assets/img/company/microsoft.png",
     "logoPermissionStatus": "approved",
@@ -792,7 +792,7 @@ const COMPANIES = [
       "Dynamic Programming",
       "Complexity Analysis"
     ],
-    "tip": "Optimise from a clear baseline — get the brute force right, then improve it visibly.",
+    "tip": "Optimise from a clear baseline, get the brute force right, then improve it visibly.",
     "eligibility": "Strong DSA fundamentals; problem-solving depth expected",
     "logoFile": "assets/img/company/adobe.png",
     "logoPermissionStatus": "approved",
@@ -824,7 +824,7 @@ const COMPANIES = [
       "Complexity Analysis",
       "Programming Logic"
     ],
-    "tip": "Revise memory models, pointers and concurrency basics — they surface often.",
+    "tip": "Revise memory models, pointers and concurrency basics, they surface often.",
     "eligibility": "Strong systems and DSA fundamentals; C/C++ depth valued",
     "logoFile": "assets/img/company/nvidia.png",
     "logoPermissionStatus": "approved",
@@ -886,7 +886,7 @@ const COMPANIES = [
       "Programming Logic",
       "Complexity Analysis"
     ],
-    "tip": "Revise the C memory model and caching basics — they recur in embedded rounds.",
+    "tip": "Revise the C memory model and caching basics, they recur in embedded rounds.",
     "eligibility": "Strong CS/ECE fundamentals; embedded interest valued",
     "logoFile": "assets/img/company/qualcomm.png",
     "logoPermissionStatus": "approved",
@@ -960,7 +960,7 @@ const COMPANIES = [
       "Programming Logic",
       "Arrays"
     ],
-    "tip": "Know joins, indexes and normalisation cold — Oracle rounds lean on databases.",
+    "tip": "Know joins, indexes and normalisation cold, Oracle rounds lean on databases.",
     "eligibility": "Strong CS fundamentals; DBMS depth valued",
     "logoFile": "assets/img/company/oracle.png",
     "logoPermissionStatus": "approved",
@@ -996,7 +996,7 @@ const COMPANIES = [
       "Percentages",
       "Arrays"
     ],
-    "tip": "Get comfortable with enterprise data concepts — tables, transactions, integrations.",
+    "tip": "Get comfortable with enterprise data concepts, tables, transactions, integrations.",
     "eligibility": "Strong CS fundamentals; enterprise-software interest valued",
     "logoFile": "assets/img/company/sap.png",
     "logoPermissionStatus": "approved",
@@ -1064,7 +1064,7 @@ const COMPANIES = [
       "Trees",
       "Complexity Analysis"
     ],
-    "tip": "Talk through trade-offs — Atlassian rounds value reasoning as much as the final answer.",
+    "tip": "Talk through trade-offs, Atlassian rounds value reasoning as much as the final answer.",
     "eligibility": "Strong DSA fundamentals; collaboration emphasised",
     "logoFile": "assets/img/company/atlassian.png",
     "logoPermissionStatus": "approved",
@@ -1096,7 +1096,7 @@ const COMPANIES = [
       "Dynamic Programming",
       "Complexity Analysis"
     ],
-    "tip": "Practise graph problems — shortest path, traversal and scheduling variants recur.",
+    "tip": "Practise graph problems, shortest path, traversal and scheduling variants recur.",
     "eligibility": "Strong DSA fundamentals; systems thinking valued",
     "logoFile": "assets/img/company/uber.png",
     "logoPermissionStatus": "approved",
@@ -1126,7 +1126,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Write code that handles malformed input gracefully — it mirrors real payment systems.",
+    "tip": "Write code that handles malformed input gracefully, it mirrors real payment systems.",
     "eligibility": "Strong DSA fundamentals; attention to detail valued",
     "logoFile": "assets/img/company/stripe.png",
     "logoPermissionStatus": "approved",
@@ -1196,7 +1196,7 @@ const COMPANIES = [
       "Programming Logic",
       "Logical Reasoning"
     ],
-    "tip": "Revise the OSI model, TCP/IP and routing basics — they are the heart of Cisco rounds.",
+    "tip": "Revise the OSI model, TCP/IP and routing basics, they are the heart of Cisco rounds.",
     "eligibility": "Strong CS/ECE fundamentals; networking depth valued",
     "logoFile": "assets/img/company/cisco.png",
     "logoPermissionStatus": "approved",
@@ -1230,7 +1230,7 @@ const COMPANIES = [
       "Programming Logic",
       "Logical Reasoning"
     ],
-    "tip": "Understand virtualisation and memory-management basics — they recur.",
+    "tip": "Understand virtualisation and memory-management basics, they recur.",
     "eligibility": "Strong systems fundamentals",
     "logoFile": "assets/img/company/vmware.png",
     "logoPermissionStatus": "approved",
@@ -1298,7 +1298,7 @@ const COMPANIES = [
       "DBMS",
       "Logical Reasoning"
     ],
-    "tip": "Balance aptitude and technical prep — the paper weights both evenly.",
+    "tip": "Balance aptitude and technical prep, the paper weights both evenly.",
     "eligibility": "Strong CS/ECE fundamentals",
     "logoFile": "assets/img/company/hp.png",
     "logoPermissionStatus": "approved",
@@ -1329,7 +1329,7 @@ const COMPANIES = [
       "Arrays",
       "Complexity Analysis"
     ],
-    "tip": "The Samsung coding round is genuinely hard — practise problems above your usual level.",
+    "tip": "The Samsung coding round is genuinely hard, practise problems above your usual level.",
     "eligibility": "Strong CS/ECE fundamentals; high coding bar",
     "logoFile": "assets/img/company/samsung.png",
     "logoPermissionStatus": "approved",
@@ -1463,7 +1463,7 @@ const COMPANIES = [
       "Trees",
       "Complexity Analysis"
     ],
-    "tip": "Explain your reasoning as you code — Freshworks rounds are conversational.",
+    "tip": "Explain your reasoning as you code, Freshworks rounds are conversational.",
     "eligibility": "Strong DSA fundamentals; product sense valued",
     "logoFile": "assets/img/company/freshworks.png",
     "logoPermissionStatus": "approved",
@@ -1495,7 +1495,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Practise problems with a scale angle — Flipkart asks how your solution behaves at millions of requests.",
+    "tip": "Practise problems with a scale angle, Flipkart asks how your solution behaves at millions of requests.",
     "eligibility": "Strong DSA fundamentals; scale thinking valued",
     "logoFile": "assets/img/company/flipkart.png",
     "logoPermissionStatus": "approved",
@@ -1526,7 +1526,7 @@ const COMPANIES = [
       "Dynamic Programming",
       "Complexity Analysis"
     ],
-    "tip": "Graph and scheduling problems recur — delivery routing is the domain.",
+    "tip": "Graph and scheduling problems recur, delivery routing is the domain.",
     "eligibility": "Strong DSA fundamentals",
     "logoFile": "assets/img/company/swiggy.png",
     "logoPermissionStatus": "approved",
@@ -1586,7 +1586,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Handle edge cases carefully — payments systems punish sloppiness, and so do Razorpay rounds.",
+    "tip": "Handle edge cases carefully, payments systems punish sloppiness, and so do Razorpay rounds.",
     "eligibility": "Strong DSA fundamentals; attention to detail valued",
     "logoFile": "assets/img/company/razorpay.png",
     "logoPermissionStatus": "approved",
@@ -1653,7 +1653,7 @@ const COMPANIES = [
       "Logical Reasoning",
       "Percentages"
     ],
-    "tip": "Balance aptitude and coding — the paper weights both.",
+    "tip": "Balance aptitude and coding, the paper weights both.",
     "eligibility": "Strong CS fundamentals",
     "logoFile": "assets/img/company/paytm.png",
     "logoPermissionStatus": "approved",
@@ -1684,7 +1684,7 @@ const COMPANIES = [
       "Dynamic Programming",
       "Complexity Analysis"
     ],
-    "tip": "Practise under time pressure — the assessment is short for the difficulty.",
+    "tip": "Practise under time pressure, the assessment is short for the difficulty.",
     "eligibility": "Strong DSA fundamentals",
     "logoFile": "assets/img/company/meesho.png",
     "logoPermissionStatus": "approved",
@@ -1714,7 +1714,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Code quality matters here as much as correctness — write cleanly.",
+    "tip": "Code quality matters here as much as correctness, write cleanly.",
     "eligibility": "Strong DSA fundamentals; code craft valued",
     "logoFile": "assets/img/company/cred.png",
     "logoPermissionStatus": "approved",
@@ -1745,7 +1745,7 @@ const COMPANIES = [
       "Graphs",
       "Complexity Analysis"
     ],
-    "tip": "Optimise aggressively — Dream11 problems often have tight time limits.",
+    "tip": "Optimise aggressively, Dream11 problems often have tight time limits.",
     "eligibility": "Strong DSA fundamentals",
     "logoFile": "assets/img/company/dream11.png",
     "logoPermissionStatus": "approved",
@@ -1775,7 +1775,7 @@ const COMPANIES = [
       "Strings",
       "Design Basics"
     ],
-    "tip": "Expect a small real build — practise shipping working code, not just solving puzzles.",
+    "tip": "Expect a small real build, practise shipping working code, not just solving puzzles.",
     "eligibility": "Strong practical programming ability",
     "logoFile": "assets/img/company/zerodha.png",
     "logoPermissionStatus": "approved",
@@ -1870,7 +1870,7 @@ const COMPANIES = [
       "Logical Reasoning",
       "Percentages"
     ],
-    "tip": "Balance quantitative and coding prep — the paper weights both.",
+    "tip": "Balance quantitative and coding prep, the paper weights both.",
     "eligibility": "Strong CS fundamentals",
     "logoFile": "assets/img/company/nykaa.png",
     "logoPermissionStatus": "approved",
@@ -1931,7 +1931,7 @@ const COMPANIES = [
       "Dynamic Programming",
       "Complexity Analysis"
     ],
-    "tip": "Practise data-stream and aggregation problems — adtech is the domain.",
+    "tip": "Practise data-stream and aggregation problems, adtech is the domain.",
     "eligibility": "Strong DSA fundamentals; scale thinking valued",
     "logoFile": "assets/img/company/inmobi.png",
     "logoPermissionStatus": "approved",
@@ -1961,7 +1961,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Understand HTTP and REST basics — Postman rounds lean on API reasoning.",
+    "tip": "Understand HTTP and REST basics, Postman rounds lean on API reasoning.",
     "eligibility": "Strong DSA fundamentals; API knowledge valued",
     "logoFile": "assets/img/company/postman.png",
     "logoPermissionStatus": "approved",
@@ -1991,7 +1991,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Think about testability and edge cases — it is a testing platform.",
+    "tip": "Think about testability and edge cases, it is a testing platform.",
     "eligibility": "Strong DSA fundamentals; quality mindset valued",
     "logoFile": "assets/img/company/browserstack.png",
     "logoPermissionStatus": "approved",
@@ -2021,7 +2021,7 @@ const COMPANIES = [
       "Hashing",
       "Complexity Analysis"
     ],
-    "tip": "Handle malformed and boundary inputs carefully — billing punishes errors.",
+    "tip": "Handle malformed and boundary inputs carefully, billing punishes errors.",
     "eligibility": "Strong DSA fundamentals; attention to detail valued",
     "logoFile": "assets/img/company/chargebee.png",
     "logoPermissionStatus": "approved",
@@ -2132,7 +2132,7 @@ const COMPANIES = [
       "Percentages",
       "DBMS"
     ],
-    "tip": "Practise data interpretation heavily — consulting papers lean on it.",
+    "tip": "Practise data interpretation heavily, consulting papers lean on it.",
     "eligibility": "Typically 60%+ throughout academics; strong communication expected",
     "logoFile": "assets/img/company/pwc.png",
     "logoPermissionStatus": "approved",
@@ -2169,7 +2169,7 @@ const COMPANIES = [
       "Percentages",
       "DBMS"
     ],
-    "tip": "Work on quick, defensible estimates — consulting rounds test structured judgement.",
+    "tip": "Work on quick, defensible estimates, consulting rounds test structured judgement.",
     "eligibility": "Typically 60%+ throughout academics; strong communication expected",
     "logoFile": "assets/img/company/kpmg.png",
     "logoPermissionStatus": "approved",
@@ -2207,7 +2207,7 @@ const COMPANIES = [
       "Programming Logic",
       "DBMS"
     ],
-    "tip": "Do not neglect the communication round — it is scored, not a formality.",
+    "tip": "Do not neglect the communication round, it is scored, not a formality.",
     "eligibility": "Typically 60%+ throughout academics; no active backlogs",
     "logoFile": "assets/img/company/accenture.png",
     "logoPermissionStatus": "approved",
@@ -2239,7 +2239,7 @@ const COMPANIES = [
       "Probability",
       "Complexity Analysis"
     ],
-    "tip": "Revise probability and expected-value reasoning — it appears in engineering finance rounds.",
+    "tip": "Revise probability and expected-value reasoning, it appears in engineering finance rounds.",
     "eligibility": "Strong DSA and quantitative fundamentals",
     "logoFile": "assets/img/company/goldmansachs.png",
     "logoPermissionStatus": "approved",
@@ -2269,7 +2269,7 @@ const COMPANIES = [
       "Strings",
       "Complexity Analysis"
     ],
-    "tip": "Write clean, well-tested code — finance-tech rounds value reliability.",
+    "tip": "Write clean, well-tested code, finance-tech rounds value reliability.",
     "eligibility": "Strong DSA fundamentals",
     "logoFile": "assets/img/company/jpmorgan.png",
     "logoPermissionStatus": "approved",
@@ -2337,7 +2337,7 @@ const COMPANIES = [
       "Percentages",
       "DBMS"
     ],
-    "tip": "Balance aptitude and coding prep — the assessment weights both.",
+    "tip": "Balance aptitude and coding prep, the assessment weights both.",
     "eligibility": "Strong CS fundamentals",
     "logoFile": "assets/img/company/barclays.png",
     "logoPermissionStatus": "approved",
@@ -2373,7 +2373,7 @@ const COMPANIES = [
       "Percentages",
       "DBMS"
     ],
-    "tip": "Practise quantitative reasoning — it is weighted heavier here than in pure-tech papers.",
+    "tip": "Practise quantitative reasoning, it is weighted heavier here than in pure-tech papers.",
     "eligibility": "Strong CS and quantitative fundamentals",
     "logoFile": "assets/img/company/deutschebank.png",
     "logoPermissionStatus": "approved",
@@ -2408,7 +2408,7 @@ const COMPANIES = [
       "Logical Reasoning",
       "DBMS"
     ],
-    "tip": "Balance sections — the paper rewards all-rounders over specialists.",
+    "tip": "Balance sections, the paper rewards all-rounders over specialists.",
     "eligibility": "Strong CS fundamentals",
     "logoFile": "assets/img/company/wellsfargo.png",
     "logoPermissionStatus": "approved",

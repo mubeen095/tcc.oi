@@ -75,7 +75,7 @@ files.forEach(function (f) {
       });
     } catch (e) {
       stats.invalidJsonLd++;
-      problems.push(rel + ': invalid JSON-LD — ' + e.message);
+      problems.push(rel + ': invalid JSON-LD ' + e.message);
     }
   });
   if (hasCrumb) stats.withBreadcrumb++;

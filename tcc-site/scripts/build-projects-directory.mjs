@@ -45,8 +45,34 @@ const snapshotDate = new Date(manifest.snapshotDate || new Date()).toLocaleDateS
   day: 'numeric', month: 'short', year: 'numeric',
 });
 
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+/* Generated copy never carries em dashes, en dashes or numeric ASCII ranges. */
+function cleanDashes(value) {
+  let text = String(value ?? '')
+    .replace(/&mdash;|&#8212;|&#x2014;/gi, '\u2014')
+    .replace(/&ndash;|&#8211;|&#x2013;/gi, '\u2013');
+  text = text.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (match, year, month, day) => {
+    const index = Number(month) - 1;
+    return MONTHS[index] ? `${Number(day)} ${MONTHS[index]} ${year}` : match;
+  });
+  text = text.replace(
+    /(?<![\w/=&.\-])(\d[\d,]*(?:\.\d+)?[A-Za-z%+]{0,4})\s*[\u2014\u2013-]\s*(\d[\d,]*(?:\.\d+)?[A-Za-z%+]{0,4})(?![\d-])/g,
+    '$1 to $2',
+  );
+  text = text.replace(/\s*[\u2014\u2013]\s*/g, ', ');
+  return text
+    .replace(/^[ \t]*,+[ \t]*/, '')
+    .replace(/[ \t]*,+[ \t]*$/, '')
+    .replace(/,\s*([.,;:!?])/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ');
+}
+
 function esc(value) {
-  return String(value ?? '')
+  return cleanDashes(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -57,7 +83,7 @@ function esc(value) {
 function attr(value) { return esc(value); }
 
 function cleanText(value) {
-  return String(value || '').replace(/\s+/g, ' ').trim();
+  return cleanDashes(String(value || '').replace(/\s+/g, ' ').trim());
 }
 
 /* Reject hidden hydration payloads and other non-metadata scraped from source
@@ -79,7 +105,7 @@ function publicCopy(value) {
     .replace(/open[\s-]?awesome\s+snapshot/gi, 'captured catalog snapshot')
     .replace(/open[\s-]?awesome/gi, 'the catalog')
     .replace(/openawesome/gi, 'the catalog')
-    .replace(/\s+—\s+/g, ': ');
+    .replace(/\s+, \s+/g, ': ');
 }
 
 function fmt(value) {
@@ -924,7 +950,7 @@ function generateRss() {
     }
     const safe = slugFor('categories', c.slug);
     writeFeed(`categories/${safe}/rss.xml`, {
-      title: `TCC Projects — ${displayName(c, c.slug)}`,
+      title: `TCC Projects, ${displayName(c, c.slug)}`,
       link: `${SITE}/projects/categories/${safe}/`,
       description: `Open-source projects listed in the ${displayName(c, c.slug)} category.`,
       items: mapped,
@@ -941,7 +967,7 @@ function generateRss() {
       const name = displayName(item, item.slug);
       const safe = slugFor(group, item.slug);
       writeFeed(`${group}/${safe}/rss.xml`, {
-        title: `TCC Projects — ${name}`,
+        title: `TCC Projects, ${name}`,
         link: `${SITE}/projects/${group}/${safe}/`,
         description: `Open-source projects in the ${name} ${label}.`,
         items: map.get(item.slug) || [],

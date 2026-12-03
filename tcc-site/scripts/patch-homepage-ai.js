@@ -127,7 +127,7 @@ const newFaq = '<script type="application/ld+json">' + JSON.stringify(faqObj, nu
 html = html.slice(0, faqBlock.index) + newFaq + html.slice(faqBlock.index + faqBlock[0].length);
 
 /* ── 3. Head discovery links for the machine-readable artifacts ─────── */
-const anchor = '<link rel="alternate" type="application/rss+xml" title="TCC Blog — AI Courses, Certifications & Placement" href="/feed.xml" />';
+const anchor = '<link rel="alternate" type="application/rss+xml" title="TCC Blog, AI Courses, Certifications & Placement" href="/feed.xml" />';
 if (html.indexOf(anchor) === -1) throw new Error('RSS link anchor not found');
 const discovery = anchor + '\n' +
   '    <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />\n' +

@@ -181,7 +181,7 @@
           ? list.map(function (s) {
               return '<div class="row"><div class="row-head"><span class="row-type">' + s.form_type +
                 '</span><span class="row-time">' + new Date(s.created_at).toLocaleString() + '</span></div>' +
-                '<div class="row-email">' + (s.email || '—') + '</div>' +
+                '<div class="row-email">' + (s.email || '') + '</div>' +
                 '<div class="row-payload">' + escapeHtml(JSON.stringify(s.payload, null, 2)) + '</div></div>';
             }).join('')
           : '<div class="empty">No submissions yet.</div>';

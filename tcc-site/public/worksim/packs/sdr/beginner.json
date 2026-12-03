@@ -11,13 +11,13 @@
       "text": "Ravi Menon, Operations Manager at a 40-truck logistics firm in Pune, picks up on the second ring. \"Yeah? Two minutes. What is this about?\"",
       "options": [
         {
-          "text": "I'll keep it short — we help logistics teams cut delivery delays. Worth ten minutes?",
+          "text": "I'll keep it short, we help logistics teams cut delivery delays. Worth ten minutes?",
           "points": 4,
           "next": 1,
           "feedback": "You pitched before you knew anything about his operation. He has no reason to care yet."
         },
         {
-          "text": "Fair. One question — what's costing you more right now, late deliveries or fuel?",
+          "text": "Fair. One question, what's costing you more right now, late deliveries or fuel?",
           "points": 10,
           "next": 1,
           "feedback": "Strong. You earned the next thirty seconds by making it about him instead of your product."
@@ -35,7 +35,7 @@
       "text": "He exhales. \"Both, honestly. Trucks are running late and diesel is eating us alive.\"",
       "options": [
         {
-          "text": "That's exactly what we fix. Our platform—",
+          "text": "That's exactly what we fix. Our platform",
           "points": 3,
           "next": 2,
           "feedback": "You jumped to the pitch the moment he opened up. The opening was there and you closed it."
@@ -56,10 +56,10 @@
     },
     {
       "skill": "Listening",
-      "text": "\"We fix exactly that. Our platform gives you live ETAs, route optimisation, fuel analytics—\" \"Hold on. I didn't ask for a demo. I asked what this call is about.\"",
+      "text": "\"We fix exactly that. Our platform gives you live ETAs, route optimisation, fuel analytics, \" \"Hold on. I didn't ask for a demo. I asked what this call is about.\"",
       "options": [
         {
-          "text": "Sorry — let me start over. What does a late delivery actually cost you?",
+          "text": "Sorry, let me start over. What does a late delivery actually cost you?",
           "points": 8,
           "next": 5,
           "feedback": "Good recovery. You stopped selling and started listening, which is the only way back."
@@ -86,7 +86,7 @@
           "text": "Do you know which routes are worst, or is it invisible right now?",
           "points": 10,
           "next": 5,
-          "feedback": "Excellent. You surfaced a specific, measurable gap — that is what a good meeting is built on."
+          "feedback": "Excellent. You surfaced a specific, measurable gap, that is what a good meeting is built on."
         },
         {
           "text": "18% is a lot. We can bring that down.",
@@ -131,7 +131,7 @@
       "text": "\"We already use a TMS. Been with them three years.\"",
       "options": [
         {
-          "text": "Then I'm probably wasting your time. Thanks for—",
+          "text": "Then I'm probably wasting your time. Thanks for",
           "points": 0,
           "next": 6,
           "feedback": "You accepted the brush-off immediately. Most deals die exactly here, and they die quietly."
@@ -155,7 +155,7 @@
       "text": "\"Look, just send me an email and I'll look at it.\"",
       "options": [
         {
-          "text": "Sure — what should I put in the subject line so it doesn't get lost?",
+          "text": "Sure, what should I put in the subject line so it doesn't get lost?",
           "points": 8,
           "next": 7,
           "feedback": "Clever. You got a small commitment that makes the email far more likely to be opened."
@@ -167,7 +167,7 @@
           "feedback": "Polite, but you handed control to his inbox, which is where most follow-ups go to die."
         },
         {
-          "text": "I will — but could I ask one thing first? What would make you take a meeting?",
+          "text": "I will, but could I ask one thing first? What would make you take a meeting?",
           "points": 10,
           "next": 7,
           "feedback": "Excellent. You traded the email for information, which is a far better deal for you."
@@ -179,7 +179,7 @@
       "text": "\"And what does this cost? Give me a number.\"",
       "options": [
         {
-          "text": "It depends on trucks and modules — roughly ₹4,000 per truck per month.",
+          "text": "It depends on trucks and modules, roughly ₹4,000 per truck per month.",
           "points": 6,
           "next": 8,
           "feedback": "A number is fine, but you priced before value was established. He is now anchored on cost."
@@ -203,7 +203,7 @@
       "text": "\"We tried something like this in 2023. It was a mess. Why are you different?\"",
       "options": [
         {
-          "text": "We're not like them — our product actually works.",
+          "text": "We're not like them, our product actually works.",
           "points": 2,
           "next": 9,
           "feedback": "Empty claim. He has heard that sentence from every vendor who has ever called him."
@@ -227,7 +227,7 @@
       "text": "\"Even if I liked it, I'd have to get my CFO and the ops head involved.\"",
       "options": [
         {
-          "text": "Great — can you get them on the next call?",
+          "text": "Great, can you get them on the next call?",
           "points": 5,
           "next": 10,
           "feedback": "Useful intent, but you are asking him to do your work without giving him a reason."
@@ -251,13 +251,13 @@
       "text": "\"Alright. I've got a few minutes left. What are you proposing?\"",
       "options": [
         {
-          "text": "Thursday 11am, thirty minutes, you and your ops head — I'll bring the route-level fuel analysis.",
+          "text": "Thursday 11am, thirty minutes, you and your ops head, I'll bring the route-level fuel analysis.",
           "points": 10,
           "next": 11,
           "feedback": "Perfect close: specific, scoped, and tied directly to the pain he described."
         },
         {
-          "text": "Whenever works for you — just let me know.",
+          "text": "Whenever works for you, just let me know.",
           "points": 3,
           "next": 11,
           "feedback": "You handed him the decision and the calendar. In practice, nothing will happen."
@@ -287,7 +287,7 @@
           "feedback": "Confirmed, but thin. No agenda, no anchor, and a higher chance he cancels."
         },
         {
-          "text": "Monday doesn't work for me — Thursday is better.",
+          "text": "Monday doesn't work for me, Thursday is better.",
           "points": 2,
           "next": null,
           "feedback": "You made his constraint about you. Unnecessary friction at the finish line."

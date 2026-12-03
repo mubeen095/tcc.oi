@@ -412,7 +412,7 @@ var INDUSTRY_META = {
     ]
   },
   "software": {
-    "blurb": "Engineering the AI-native stack — from copilots and agents to production systems.",
+    "blurb": "Engineering the AI-native stack, from copilots and agents to production systems.",
     "companies": [
       "Google",
       "Microsoft",
@@ -1269,7 +1269,7 @@ var TIER = {
   "Foundation": {
     "label": "AI Literacy",
     "validates": "fundamentals of AI, safe and ethical use, and confident everyday prompting",
-    "who": "Anyone starting with AI — no technical background required.",
+    "who": "Anyone starting with AI, no technical background required.",
     "outcomes": [
       "Explain what AI, LLMs and generative tools can and cannot do",
       "Write effective prompts for everyday professional tasks",
@@ -1284,7 +1284,7 @@ var TIER = {
       "Everyday AI Productivity",
       "Capstone: AI workflow for your role"
     ],
-    "hours": "12–16 hours",
+    "hours": "12 to 16 hours",
     "jobs": [
       "{role} (AI-fluent)",
       "AI Operations Associate",
@@ -1309,7 +1309,7 @@ var TIER = {
       "AI Quality, Accuracy & Risk Control",
       "Capstone: AI-powered project in your domain"
     ],
-    "hours": "30–40 hours",
+    "hours": "30 to 40 hours",
     "jobs": [
       "AI-enhanced {role}",
       "AI Tooling Specialist",
@@ -1334,7 +1334,7 @@ var TIER = {
       "AI Economics: Cost, ROI & Build-vs-Buy",
       "Capstone: AI strategy for a real business unit"
     ],
-    "hours": "50–60 hours",
+    "hours": "50 to 60 hours",
     "jobs": [
       "AI {role} Lead",
       "AI Solutions Consultant",
@@ -1359,7 +1359,7 @@ var TIER = {
       "Workforce & Change Transformation",
       "Capstone: 12-month AI transformation plan"
     ],
-    "hours": "20–25 hours",
+    "hours": "20 to 25 hours",
     "jobs": [
       "Head of AI",
       "Chief AI Officer (CAIO)",

@@ -47,4 +47,4 @@ xml = xml.replace(/<loc>(https:\/\/thecodingcompany\.com\/ai-courses-for\/[^<]*)
 fs.writeFileSync(FILE, xml, 'utf8');
 
 const count = (xml.match(/<url>/g) || []).length;
-console.log('sitemap.xml — AI URLs added:', added, '| total URLs:', count);
+console.log('sitemap.xml, AI URLs added:', added, '| total URLs:', count);

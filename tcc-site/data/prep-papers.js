@@ -116,7 +116,7 @@ const COMPANY_PAPERS = {
 const REFERENCE_PAPERS = [
   {
     body: 'Staff Selection Commission (SSC)',
-    what: 'CGL, CHSL, MTS, GD Constable, CPO, JE, Stenographer — shift-wise papers',
+    what: 'CGL, CHSL, MTS, GD Constable, CPO, JE, Stenographer, shift-wise papers',
     url: 'https://ssc.gov.in/for-candidates/previous-year-question-paper',
     note: 'Official Government of India source. No registration.'
   },
@@ -128,13 +128,13 @@ const REFERENCE_PAPERS = [
   },
   {
     body: 'Institute of Banking Personnel Selection (IBPS)',
-    what: 'PO, Clerk, Specialist Officer, RRB — prelims and mains',
+    what: 'PO, Clerk, Specialist Officer, RRB, prelims and mains',
     url: 'https://www.ibps.in/',
     note: 'Official IBPS source. Past papers are posted under each recruitment cycle.'
   },
   {
     body: 'Railway Recruitment Board (RRB)',
-    what: 'NTPC, Group D, ALP, JE — CBT papers by zone',
+    what: 'NTPC, Group D, ALP, JE, CBT papers by zone',
     url: 'https://www.rrbcdg.gov.in/',
     note: 'Official Indian Railways source. Zone-wise archives.'
   }

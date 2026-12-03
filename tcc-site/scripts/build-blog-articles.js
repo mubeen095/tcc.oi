@@ -253,7 +253,7 @@ function render(a) {
     <meta name="twitter:title" content="${a.seoTitle}" />
     <meta name="twitter:description" content="${a.description}" />
     <meta name="twitter:image" content="${img}" />
-    <link rel="alternate" type="application/rss+xml" title="TCC Blog — AI Courses, Certifications & Placement" href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="TCC Blog, AI Courses, Certifications & Placement" href="/feed.xml" />
     <link rel="icon" type="image/x-icon" href="../favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/tcc-favicon-96.png" />
@@ -361,7 +361,7 @@ ${NAV}
     <script>
       document.getElementById('year').textContent = 2022;
 
-      /* Scroll reveal — IntersectionObserver, with a scroll fallback for the
+      /* Scroll reveal, IntersectionObserver, with a scroll fallback for the
          nested .main-scroll container. */
       (function () {
         var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -415,7 +415,7 @@ const ARTICLES = [
     description:
       'Separate confirmed layoff facts from speculation, read what a report actually says, and choose a clear next step without inventing a crisis.',
     standfirst:
-      'A layoff headline can make a stable job feel temporary. Before you change anything, separate what is confirmed from what is inferred — then take a few reversible steps that improve your position either way.',
+      'A layoff headline can make a stable job feel temporary. Before you change anything, separate what is confirmed from what is inferred, then take a few reversible steps that improve your position either way.',
     keywords: ['layoffs in India', 'India layoff news', 'tech layoffs India', 'layoff news', 'career planning after layoffs', 'job security India'],
     about: ['Layoffs', 'India jobs', 'Career planning', 'Hiring'],
     mentions: [],
@@ -584,10 +584,10 @@ const ARTICLES = [
       },
       {
         html: `<div class="a-flag">
-          <div class="fl good reveal"><strong class="fl-h">Good first use — summarise a long document</strong><p>Give it the document and ask for the decision points, not a vague overview. Then check the summary against the source.</p></div>
-          <div class="fl good reveal"><strong class="fl-h">Good first use — draft a difficult message</strong><p>Give the audience, the purpose and the tone you want. Then rewrite the parts that do not sound like you.</p></div>
-          <div class="fl bad reveal"><strong class="fl-h">Poor use — invent a fact to fill a gap</strong><p>If you do not have a number, name or citation, ask the tool to mark it as missing. Do not let a plausible sentence become your evidence.</p></div>
-          <div class="fl bad reveal"><strong class="fl-h">Poor use — outsource a final judgement</strong><p>Hiring, safety, money and commitments to clients need context and accountability. The assistant can prepare the options; you still own the decision.</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Good first use, summarise a long document</strong><p>Give it the document and ask for the decision points, not a vague overview. Then check the summary against the source.</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Good first use, draft a difficult message</strong><p>Give the audience, the purpose and the tone you want. Then rewrite the parts that do not sound like you.</p></div>
+          <div class="fl bad reveal"><strong class="fl-h">Poor use, invent a fact to fill a gap</strong><p>If you do not have a number, name or citation, ask the tool to mark it as missing. Do not let a plausible sentence become your evidence.</p></div>
+          <div class="fl bad reveal"><strong class="fl-h">Poor use, outsource a final judgement</strong><p>Hiring, safety, money and commitments to clients need context and accountability. The assistant can prepare the options; you still own the decision.</p></div>
         </div>`,
       },
       { h2: 'The loop that makes AI useful', id: 'the-loop' },
@@ -626,7 +626,7 @@ const ARTICLES = [
       },
       { h2: 'Show the work in interviews', id: 'interviews' },
       {
-        html: `<p>If you use AI in your job, be ready to explain how. A clear answer — what you asked, what you checked, and what you changed — is stronger than pretending you worked without tools. Check the employer's policy first, because rules differ.</p>`,
+        html: `<p>If you use AI in your job, be ready to explain how. A clear answer, what you asked, what you checked, and what you changed, is stronger than pretending you worked without tools. Check the employer's policy first, because rules differ.</p>`,
       },
       {
         html: `<ul>
@@ -706,7 +706,7 @@ const ARTICLES = [
     description:
       'What an AI placement program actually does, the red flags that separate a real one from marketing, and how TCC Placement Partner works in four phases toward 10,000 offer letters a year.',
     standfirst:
-      'Learning AI is not the hard part — proving it to an employer is. Here is what a serious AI placement program does, what it cannot promise, and how to judge one before you pay anything.',
+      'Learning AI is not the hard part, proving it to an employer is. Here is what a serious AI placement program does, what it cannot promise, and how to judge one before you pay anything.',
     keywords: ['AI placement program', 'AI placement programs', 'AI internship placement', 'AI job placement', 'TCC Placement Partner', 'placement after learning AI', 'role-based AI certification'],
     about: ['AI placement', 'AI careers', 'AI internships', 'Employment'],
     mentions: [
@@ -716,13 +716,13 @@ const ARTICLES = [
     ],
     body: [
       {
-        html: `<p class="a-lede">Every week another course platform adds the word "placement" to its landing page. Very few of them change what actually happens to you after you finish the last module. So it is worth being precise about the thing you are buying when you buy AI placement support — and being equally precise about what nobody can honestly sell you.</p>`,
+        html: `<p class="a-lede">Every week another course platform adds the word "placement" to its landing page. Very few of them change what actually happens to you after you finish the last module. So it is worth being precise about the thing you are buying when you buy AI placement support, and being equally precise about what nobody can honestly sell you.</p>`,
       },
       {
         html: `<p>An <strong>AI placement program</strong> is a structured, employer-facing service that sits <em>after</em> your learning and answers one question: how does a hiring manager come to believe you can do the job? It is not a course. It is not a certificate. It is the machinery that turns the two of them into interviews, offers, and a signed letter.</p>`,
       },
       {
-        html: `<div class="a-stats reveal"><div class="a-stat"><div class="num">10,000</div><div class="lbl">Offer letters per year — TCC Placement Partner's published goal</div></div><div class="a-stat"><div class="num">262</div><div class="lbl">Roles with a dedicated AI credential ladder on TCC CERT+</div></div><div class="a-stat"><div class="num">32</div><div class="lbl">Industries covered by role-specific AI course hubs</div></div></div>`,
+        html: `<div class="a-stats reveal"><div class="a-stat"><div class="num">10,000</div><div class="lbl">Offer letters per year, TCC Placement Partner's published goal</div></div><div class="a-stat"><div class="num">262</div><div class="lbl">Roles with a dedicated AI credential ladder on TCC CERT+</div></div><div class="a-stat"><div class="num">32</div><div class="lbl">Industries covered by role-specific AI course hubs</div></div></div>`,
       },
       { h2: 'What a placement program is actually for', id: 'what-its-for' },
       {
@@ -731,7 +731,7 @@ const ARTICLES = [
       {
         html: `<ul>
           <li><strong>Proof.</strong> A certificate says you sat through material. A working project with your name on it says you can build. Employers fund the second one.</li>
-          <li><strong>Framing.</strong> Your existing experience is not a liability. A warehouse supervisor who can automate inventory forecasting is a stronger candidate than a generic AI graduate with no domain context — if the story is told correctly.</li>
+          <li><strong>Framing.</strong> Your existing experience is not a liability. A warehouse supervisor who can automate inventory forecasting is a stronger candidate than a generic AI graduate with no domain context, if the story is told correctly.</li>
           <li><strong>Access.</strong> The overwhelming majority of roles are never advertised in a way a cold applicant can win. Placement work is largely the unglamorous business of getting your name in front of a person who is hiring.</li>
         </ul>`,
       },
@@ -740,14 +740,14 @@ const ARTICLES = [
       },
       { h2: 'The four phases that actually move the needle', id: 'four-phases' },
       {
-        html: `<p>TCC Placement Partner runs in four phases. They are deliberately ordered, because each one makes the next one cheaper to run — a candidate with a real portfolio needs far less interview rescue than one without.</p>`,
+        html: `<p>TCC Placement Partner runs in four phases. They are deliberately ordered, because each one makes the next one cheaper to run, a candidate with a real portfolio needs far less interview rescue than one without.</p>`,
       },
       {
         html: `<div class="a-phases">
-          <div class="a-phase reveal"><div class="ph-n">01</div><div><div class="ph-t">Portfolio before paperwork</div><p class="ph-d">You finish with deployed, inspectable work — a live URL and a public repository. This is the asset everything else is built on, and it is why the phase comes first. Nothing in placement outranks a project a hiring manager can open in a browser.</p></div></div>
-          <div class="a-phase reveal"><div class="ph-n">02</div><div><div class="ph-t">Role-aligned positioning</div><p class="ph-d">Your resume, your project write-ups and your one-line story are rewritten around the exact job title you are targeting — not around "AI" in the abstract. This is where the role-based certification earns its keep: it gives the credential a job title to attach to.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">01</div><div><div class="ph-t">Portfolio before paperwork</div><p class="ph-d">You finish with deployed, inspectable work, a live URL and a public repository. This is the asset everything else is built on, and it is why the phase comes first. Nothing in placement outranks a project a hiring manager can open in a browser.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">02</div><div><div class="ph-t">Role-aligned positioning</div><p class="ph-d">Your resume, your project write-ups and your one-line story are rewritten around the exact job title you are targeting, not around "AI" in the abstract. This is where the role-based certification earns its keep: it gives the credential a job title to attach to.</p></div></div>
           <div class="a-phase reveal"><div class="ph-n">03</div><div><div class="ph-t">Interview and technical readiness</div><p class="ph-d">Structured practice on the questions your specific role gets asked, plus the ability to explain your own project under pressure. Most rejections at this stage come from being unable to narrate your own work clearly, not from being unable to do it.</p></div></div>
-          <div class="a-phase reveal"><div class="ph-n">04</div><div><div class="ph-t">Employer connections</div><p class="ph-d">Warm introductions and referrals into companies that are already hiring for the role you trained for. This is the phase people imagine when they hear "placement" — but it only works because phases one to three made you easy to refer.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">04</div><div><div class="ph-t">Employer connections</div><p class="ph-d">Warm introductions and referrals into companies that are already hiring for the role you trained for. This is the phase people imagine when they hear "placement", but it only works because phases one to three made you easy to refer.</p></div></div>
         </div>`,
       },
       { h2: 'Red flags: how to tell a real program from a marketing page', id: 'red-flags' },
@@ -756,12 +756,12 @@ const ARTICLES = [
       },
       {
         html: `<div class="a-flag">
-          <div class="fl bad reveal"><strong class="fl-h">Red flag — a guarantee with no mechanism</strong><p>"Guaranteed placement" with no description of the process behind it. A real program will tell you exactly what happens in week one, who does the referring, and what its conversion looks like.</p></div>
-          <div class="fl good reveal"><strong class="fl-h">Green flag — a published goal and a stated method</strong><p>A number you can hold them to, alongside the four-ish phases that produce it. TCC publishes 10,000 offer letters per year as a target — a goal, not a promise, and one that implies a visible pipeline.</p></div>
-          <div class="fl bad reveal"><strong class="fl-h">Red flag — placement as an afterthought</strong><p>Placement support announced only on the final slide, purchased from a third party, or defined as "resume review". If nothing in the earlier curriculum was built to be shown to an employer, nothing later can fix it.</p></div>
-          <div class="fl good reveal"><strong class="fl-h">Green flag — role-specific outcomes</strong><p>The program can name the job titles it places into and show the credentials that map to them. Generic "AI jobs" claims mean nobody has thought about your actual role.</p></div>
-          <div class="fl bad reveal"><strong class="fl-h">Red flag — money-back only on impossible terms</strong><p>Guarantees that depend on attendance thresholds, undisclosed tests, or roles you would never accept. Read the conditions before the headline.</p></div>
-          <div class="fl good reveal"><strong class="fl-h">Green flag — portfolio is non-negotiable</strong><p>The program refuses to start placement until you have something deployed. That friction is a good sign: it means they know what employers actually look at.</p></div>
+          <div class="fl bad reveal"><strong class="fl-h">Red flag, a guarantee with no mechanism</strong><p>"Guaranteed placement" with no description of the process behind it. A real program will tell you exactly what happens in week one, who does the referring, and what its conversion looks like.</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Green flag, a published goal and a stated method</strong><p>A number you can hold them to, alongside the four-ish phases that produce it. TCC publishes 10,000 offer letters per year as a target, a goal, not a promise, and one that implies a visible pipeline.</p></div>
+          <div class="fl bad reveal"><strong class="fl-h">Red flag, placement as an afterthought</strong><p>Placement support announced only on the final slide, purchased from a third party, or defined as "resume review". If nothing in the earlier curriculum was built to be shown to an employer, nothing later can fix it.</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Green flag, role-specific outcomes</strong><p>The program can name the job titles it places into and show the credentials that map to them. Generic "AI jobs" claims mean nobody has thought about your actual role.</p></div>
+          <div class="fl bad reveal"><strong class="fl-h">Red flag, money-back only on impossible terms</strong><p>Guarantees that depend on attendance thresholds, undisclosed tests, or roles you would never accept. Read the conditions before the headline.</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Green flag, portfolio is non-negotiable</strong><p>The program refuses to start placement until you have something deployed. That friction is a good sign: it means they know what employers actually look at.</p></div>
         </div>`,
       },
       {
@@ -769,29 +769,29 @@ const ARTICLES = [
       },
       { h2: 'Should you pay for placement support at all?', id: 'should-you-pay' },
       {
-        html: `<p>Sometimes no. If you already have a strong network, a portfolio, and a clear target role, you do not need a placement program — you need three weekends and a good template. Be honest about which situation you are in.</p>`,
+        html: `<p>Sometimes no. If you already have a strong network, a portfolio, and a clear target role, you do not need a placement program, you need three weekends and a good template. Be honest about which situation you are in.</p>`,
       },
       {
         html: `<p>Placement support earns its cost in a specific case: you are switching into an AI-heavy version of your role, you have domain experience but no visible proof of AI skill, and you are not plugged into the companies hiring for that exact title. That is a solvable problem, and it is the problem the four phases above are built to solve.</p>`,
       },
       {
-        html: `<p>What it is not is a substitute for the learning. Placement multiplies a real skill; it cannot multiply zero. If you have not built anything yet, that is the phase to start with — and it is the one that is entirely in your hands.</p>`,
+        html: `<p>What it is not is a substitute for the learning. Placement multiplies a real skill; it cannot multiply zero. If you have not built anything yet, that is the phase to start with, and it is the one that is entirely in your hands.</p>`,
       },
       { h2: 'How this connects to role-based certification', id: 'connect' },
       {
-        html: `<p>The reason TCC pairs placement with <a href="/bootcamps/">role-based AI certifications</a> rather than generic AI courses is structural. A credential that names your job title — <em>AI for HSE Officers</em>, <em>AI for Risk Managers</em>, <em>AI for Store Operations Leads</em> — does two jobs at once. It tells you which AI skills are worth your time, and it gives a placement team a target to position you against.</p>`,
+        html: `<p>The reason TCC pairs placement with <a href="/bootcamps/">role-based AI certifications</a> rather than generic AI courses is structural. A credential that names your job title, <em>AI for HSE Officers</em>, <em>AI for Risk Managers</em>, <em>AI for Store Operations Leads</em>, does two jobs at once. It tells you which AI skills are worth your time, and it gives a placement team a target to position you against.</p>`,
       },
       {
         html: `<p>Across 262 roles and 32 industries, that mapping is the spine of the whole program. Start by finding <a href="/ai-courses-for/">the hub for your industry</a>, identify the tier that matches your experience, and work backwards from there.</p>`,
       },
       {
-        html: `<div class="a-cta reveal"><div class="ct-t">See how TCC Placement Partner works</div><p class="ct-d">Portfolio building, role-aligned positioning, interview readiness and employer connections — with a published goal of 10,000 offer letters per year.</p><div class="ct-row"><a class="btn btn-sm" href="/placement/">Explore the placement program</a><a class="btn btn-ghost btn-sm" href="/bootcamps/">Browse 1,048 certifications</a></div></div>`,
+        html: `<div class="a-cta reveal"><div class="ct-t">See how TCC Placement Partner works</div><p class="ct-d">Portfolio building, role-aligned positioning, interview readiness and employer connections, with a published goal of 10,000 offer letters per year.</p><div class="ct-row"><a class="btn btn-sm" href="/placement/">Explore the placement program</a><a class="btn btn-ghost btn-sm" href="/bootcamps/">Browse 1,048 certifications</a></div></div>`,
       },
     ],
     faq: [
       {
         q: 'What is an AI placement program?',
-        a: 'An AI placement program is a structured, employer-facing service that runs after your AI training and focuses on getting you hired — typically covering portfolio building, resume and role positioning, interview preparation, and warm introductions to hiring companies. It is distinct from the course itself and from the certification.',
+        a: 'An AI placement program is a structured, employer-facing service that runs after your AI training and focuses on getting you hired, typically covering portfolio building, resume and role positioning, interview preparation, and warm introductions to hiring companies. It is distinct from the course itself and from the certification.',
       },
       {
         q: 'Does TCC guarantee a job placement?',
@@ -799,7 +799,7 @@ const ARTICLES = [
       },
       {
         q: 'What are the four phases of TCC Placement Partner?',
-        a: 'Phase 1 is portfolio before paperwork — you deploy real, inspectable work with a live URL and public repository. Phase 2 is role-aligned positioning, rewriting your resume and story around a specific job title. Phase 3 is interview and technical readiness. Phase 4 is employer connections through warm introductions and referrals.',
+        a: 'Phase 1 is portfolio before paperwork, you deploy real, inspectable work with a live URL and public repository. Phase 2 is role-aligned positioning, rewriting your resume and story around a specific job title. Phase 3 is interview and technical readiness. Phase 4 is employer connections through warm introductions and referrals.',
       },
       {
         q: 'Is a placement program worth paying for?',
@@ -820,7 +820,7 @@ const ARTICLES = [
     },
     related: [
       { tag: 'Internships', title: 'How to Get an AI Internship in 2026', desc: 'A step-by-step roadmap from zero experience to your first AI internship, including the portfolio that convinces and the outreach that gets replies.', href: '/blog/how-to-get-ai-internship-2026.html' },
-      { tag: 'AI Career', title: 'Role-Based AI Certifications vs Generic AI Courses', desc: 'Why a credential that names your job title beats a general certificate in the hiring stack — and when a broad AI course is still the right call.', href: '/blog/role-based-ai-certifications-vs-generic.html' },
+      { tag: 'AI Career', title: 'Role-Based AI Certifications vs Generic AI Courses', desc: 'Why a credential that names your job title beats a general certificate in the hiring stack, and when a broad AI course is still the right call.', href: '/blog/role-based-ai-certifications-vs-generic.html' },
     ],
   },
 
@@ -862,7 +862,7 @@ const ARTICLES = [
       {
         html: `<div class="a-stats reveal"><div class="a-stat"><div class="num">3</div><div class="lbl">Deployed projects is the threshold where applications start converting</div></div><div class="a-stat"><div class="num">1</div><div class="lbl">Narrow target role beats "anything in AI" every single time</div></div><div class="a-stat"><div class="num">10</div><div class="lbl">Warm conversations are worth more than 100 cold applications</div></div></div>`,
       },
-      { h2: 'Step 1 — Pick one narrow target role', id: 'pick-a-role' },
+      { h2: 'Step 1, Pick one narrow target role', id: 'pick-a-role' },
       {
         html: `<p>"AI internship" is not a role. Hiring managers do not have a budget line for it. They have a budget line for a data analyst intern, a marketing automation intern, a QA intern who can write test generation prompts, a junior developer who can work with an AI coding assistant.</p>`,
       },
@@ -870,23 +870,23 @@ const ARTICLES = [
         html: `<p>Pick one of those. It should be a role that exists in companies you can actually name, and ideally one that connects to something you already study. If you are a commerce student, an AI-flavoured analyst role is a shorter bridge than an ML research internship. Use <a href="/ai-courses-for/">the industry hubs</a> to see what roles exist in your field and what the AI version of each one looks like.</p>`,
       },
       {
-        html: `<div class="a-callout reveal"><div class="co-label">Narrow beats broad</div><p>A student who says "I want to be an AI-assisted financial analyst" gets taken seriously faster than one who says "I want to work in AI". Specificity is not a limitation — it is the thing that makes you referable.</p></div>`,
+        html: `<div class="a-callout reveal"><div class="co-label">Narrow beats broad</div><p>A student who says "I want to be an AI-assisted financial analyst" gets taken seriously faster than one who says "I want to work in AI". Specificity is not a limitation, it is the thing that makes you referable.</p></div>`,
       },
-      { h2: 'Step 2 — Build three things, and deploy all three', id: 'build-three' },
+      { h2: 'Step 2, Build three things, and deploy all three', id: 'build-three' },
       {
         html: `<p>This is the step people skip, and it is the one that decides everything. Three projects, each deployed to a live URL with a public repository. Not notebooks. Not certificates. Things a stranger can open in a browser and use.</p>`,
       },
       {
         html: `<ol>
           <li><strong>A tool that solves a real, boring problem</strong> in your target domain. If your target is financial analysis, build something that reads a company's filings and summarises the risk sections. Boring and useful beats clever and useless.</li>
-          <li><strong>Something that uses an AI model in a non-obvious way</strong> — retrieval over your own documents, an agent that calls two tools, a workflow that saves someone an hour a week. The reviewer is looking for judgement, not for a novel algorithm.</li>
+          <li><strong>Something that uses an AI model in a non-obvious way</strong>, retrieval over your own documents, an agent that calls two tools, a workflow that saves someone an hour a week. The reviewer is looking for judgement, not for a novel algorithm.</li>
           <li><strong>Something that shows you can ship</strong>: a live URL, sensible README, a commit history that is not one giant dump on the last day. This is the project that gets you the interview even if the other two are imperfect.</li>
         </ol>`,
       },
       {
         html: `<p>Write each one up in 150 words: what problem, what you built, what you would do next. That write-up becomes the top of your resume and the script for your interview answers. If you want a longer runway before this step, a role-specific credential ladder such as the ones on <a href="/bootcamps/">TCC CERT+</a> is designed to end in exactly this kind of artifact rather than in a multiple-choice exam.</p>`,
       },
-      { h2: 'Step 3 — Make the application easy to say yes to', id: 'easy-yes' },
+      { h2: 'Step 3, Make the application easy to say yes to', id: 'easy-yes' },
       {
         html: `<p>With the work in place, the application stops being a plea and becomes a short, factual email. Structure matters more than prose here.</p>`,
       },
@@ -894,22 +894,22 @@ const ARTICLES = [
         html: `<ul>
           <li><strong>One line on the role</strong> you are applying for, named exactly as the company named it.</li>
           <li><strong>One line on what you built</strong> that is relevant to that role, with the live link.</li>
-          <li><strong>One line on why this company</strong> — something specific enough that it could not have been sent to anyone else.</li>
+          <li><strong>One line on why this company</strong>, something specific enough that it could not have been sent to anyone else.</li>
           <li><strong>One ask</strong>: a 15-minute conversation, or consideration for the internship. Not both, not five.</li>
         </ul>`,
       },
       {
         html: `<p>The whole thing should fit on a phone screen without scrolling. Most internship emails fail because they ask the reader to do work: to open an attachment, to infer relevance, to guess what you want.</p>`,
       },
-      { h2: 'Step 4 — Go warm, not wide', id: 'warm-not-wide' },
+      { h2: 'Step 4, Go warm, not wide', id: 'warm-not-wide' },
       {
-        html: `<p>Cold applications have terrible odds for students, and it is not personal — internship pipelines are often filled before they are posted. Warm paths are what actually work, and they are more available than students think.</p>`,
+        html: `<p>Cold applications have terrible odds for students, and it is not personal, internship pipelines are often filled before they are posted. Warm paths are what actually work, and they are more available than students think.</p>`,
       },
       {
         html: `<ul>
           <li><strong>Alumni from your college</strong> who now work at companies you are targeting. One message, one specific question about their role.</li>
           <li><strong>People who wrote or built something</strong> you used in one of your three projects. Reference the thing, ask a real question about it.</li>
-          <li><strong>Community events and webinars</strong> in your city. A five-minute conversation after a session routinely outperforms a hundred sent applications. TCC runs regular sessions — see <a href="/webinars/">the webinars page</a>.</li>
+          <li><strong>Community events and webinars</strong> in your city. A five-minute conversation after a session routinely outperforms a hundred sent applications. TCC runs regular sessions, see <a href="/webinars/">the webinars page</a>.</li>
         </ul>`,
       },
       {
@@ -920,16 +920,16 @@ const ARTICLES = [
         html: `<p>Rejection at the application stage usually means the evidence was not visible. Rejection at the interview stage usually means you could not explain your own project clearly. Those are different problems and they get different fixes.</p>`,
       },
       {
-        html: `<p>If applications are not converting, the fix is upstream: deploy one more project, tighten the target role, or switch from cold to warm outreach. If interviews are not converting, the fix is rehearsal — you should be able to talk for five uninterrupted minutes about the design decisions in your own build, including the ones you got wrong. This is the same gap that <a href="/blog/ai-placement-programs.html">placement programs</a> exist to close.</p>`,
+        html: `<p>If applications are not converting, the fix is upstream: deploy one more project, tighten the target role, or switch from cold to warm outreach. If interviews are not converting, the fix is rehearsal, you should be able to talk for five uninterrupted minutes about the design decisions in your own build, including the ones you got wrong. This is the same gap that <a href="/blog/ai-placement-programs.html">placement programs</a> exist to close.</p>`,
       },
       {
-        html: `<div class="a-cta reveal"><div class="ct-t">Build the evidence first.</div><p class="ct-d">TCC CERT+ maps 262 roles to four-tier AI certification ladders, each ending in deployed, inspectable work — the same work your internship applications will lead with.</p><div class="ct-row"><a class="btn btn-sm" href="/bootcamps/">Find your certification</a><a class="btn btn-ghost btn-sm" href="/placement/">See the placement program</a></div></div>`,
+        html: `<div class="a-cta reveal"><div class="ct-t">Build the evidence first.</div><p class="ct-d">TCC CERT+ maps 262 roles to four-tier AI certification ladders, each ending in deployed, inspectable work, the same work your internship applications will lead with.</p><div class="ct-row"><a class="btn btn-sm" href="/bootcamps/">Find your certification</a><a class="btn btn-ghost btn-sm" href="/placement/">See the placement program</a></div></div>`,
       },
     ],
     faq: [
       {
         q: 'How do I get an AI internship with no experience?',
-        a: 'Build three deployed projects in one narrow target role before you apply anywhere. Each should have a live URL, a public repository and a 150-word write-up. Then apply through warm paths — alumni, people whose work you used, and community events — rather than cold applications, which have very low odds for students with no experience.',
+        a: 'Build three deployed projects in one narrow target role before you apply anywhere. Each should have a live URL, a public repository and a 150-word write-up. Then apply through warm paths, alumni, people whose work you used, and community events, rather than cold applications, which have very low odds for students with no experience.',
       },
       {
         q: 'Do I need a degree to get an AI internship?',
@@ -937,11 +937,11 @@ const ARTICLES = [
       },
       {
         q: 'How many projects should I have before applying for AI internships?',
-        a: 'Three is the practical threshold where applications start converting: one that solves a real problem in your target domain, one that uses AI in a non-obvious way, and one that proves you can ship — live URL, sensible README, credible commit history.',
+        a: 'Three is the practical threshold where applications start converting: one that solves a real problem in your target domain, one that uses AI in a non-obvious way, and one that proves you can ship, live URL, sensible README, credible commit history.',
       },
       {
         q: 'Why do cold applications for AI internships fail?',
-        a: 'Internship pipelines are frequently filled through referrals and internal networks before they are publicly posted, and reviewers need to infer relevance from an attachment. Warm outreach — alumni, people whose work you used, and event conversations — consistently outperforms cold applications.',
+        a: 'Internship pipelines are frequently filled through referrals and internal networks before they are publicly posted, and reviewers need to infer relevance from an attachment. Warm outreach, alumni, people whose work you used, and event conversations, consistently outperforms cold applications.',
       },
       {
         q: 'How long does it take to prepare for an AI internship?',
@@ -958,7 +958,7 @@ const ARTICLES = [
     },
     related: [
       { tag: 'Placement', title: 'AI Placement Programs Explained', desc: 'What an AI placement program actually does, the red flags that separate a real one from marketing, and how TCC Placement Partner works.', href: '/blog/ai-placement-programs.html' },
-      { tag: 'AI Career', title: 'Role-Based AI Certifications vs Generic AI Courses', desc: 'Why a credential that names your job title beats a general certificate in the hiring stack — and when a broad AI course is still the right call.', href: '/blog/role-based-ai-certifications-vs-generic.html' },
+      { tag: 'AI Career', title: 'Role-Based AI Certifications vs Generic AI Courses', desc: 'Why a credential that names your job title beats a general certificate in the hiring stack, and when a broad AI course is still the right call.', href: '/blog/role-based-ai-certifications-vs-generic.html' },
     ],
   },
 
@@ -992,14 +992,14 @@ const ARTICLES = [
       },
       { h2: 'What "generic AI course" actually optimises for', id: 'generic' },
       {
-        html: `<p>A good general AI course is a survey. It takes you across prompts, model families, embeddings, agents, evaluation, and a dozen adjacent topics, and it gives you a working vocabulary. That is genuinely valuable — and it is a poor fit for a specific problem, because it is designed to be broad by construction.</p>`,
+        html: `<p>A good general AI course is a survey. It takes you across prompts, model families, embeddings, agents, evaluation, and a dozen adjacent topics, and it gives you a working vocabulary. That is genuinely valuable, and it is a poor fit for a specific problem, because it is designed to be broad by construction.</p>`,
       },
       {
         html: `<p>The giveaway is the assessment. A general course certifies you by testing breadth: did you cover the syllabus. A hiring manager reading that certificate learns what you have been exposed to. They do not learn what you can do on Monday morning in the role they are hiring for.</p>`,
       },
       { h2: 'What a role-based certification optimises for', id: 'role-based' },
       {
-        html: `<p>A role-based certification inverts the design. It starts from a job title — <em>Quality Engineer</em>, <em>HR Business Partner</em>, <em>Maintenance Technician</em>, <em>Risk Manager</em> — and asks what AI changes about the work that person does all day. Then it teaches only that, and assesses it by artifact.</p>`,
+        html: `<p>A role-based certification inverts the design. It starts from a job title, <em>Quality Engineer</em>, <em>HR Business Partner</em>, <em>Maintenance Technician</em>, <em>Risk Manager</em>, and asks what AI changes about the work that person does all day. Then it teaches only that, and assesses it by artifact.</p>`,
       },
       {
         html: `<div class="a-flag">
@@ -1024,14 +1024,14 @@ const ARTICLES = [
       },
       { h2: 'How role-based ladders are structured', id: 'ladders' },
       {
-        html: `<p>One role, one flat certificate, is not enough either — a graduate and a director doing the same job title need different AI training. TCC CERT+ structures every one of its 262 roles as a four-tier ladder, so the credential always matches your actual level.</p>`,
+        html: `<p>One role, one flat certificate, is not enough either, a graduate and a director doing the same job title need different AI training. TCC CERT+ structures every one of its 262 roles as a four-tier ladder, so the credential always matches your actual level.</p>`,
       },
       {
         html: `<ol>
-          <li><strong>Foundation</strong> — for people new to the role or early in their career. You learn to use AI safely and productively inside the job's core tasks, and you finish with one deployed artifact.</li>
-          <li><strong>Practitioner</strong> — for people with a couple of years in role. You build repeatable AI workflows that replace manual effort, and you can measure the time they save.</li>
-          <li><strong>Strategist</strong> — for senior individual contributors and leads. You design AI adoption for a team or function, including evaluation and risk controls.</li>
-          <li><strong>Executive</strong> — for managers and directors. You make AI investment and governance decisions, and you can defend them to a board.</li>
+          <li><strong>Foundation</strong>, for people new to the role or early in their career. You learn to use AI safely and productively inside the job's core tasks, and you finish with one deployed artifact.</li>
+          <li><strong>Practitioner</strong>, for people with a couple of years in role. You build repeatable AI workflows that replace manual effort, and you can measure the time they save.</li>
+          <li><strong>Strategist</strong>, for senior individual contributors and leads. You design AI adoption for a team or function, including evaluation and risk controls.</li>
+          <li><strong>Executive</strong>, for managers and directors. You make AI investment and governance decisions, and you can defend them to a board.</li>
         </ol>`,
       },
       {
@@ -1049,10 +1049,10 @@ const ARTICLES = [
       },
       { h2: 'How to choose in ten minutes', id: 'how-to-choose' },
       {
-        html: `<p>Three questions, in order. Can you name the job title you are targeting? If no, take a general course first. Can you name two AI workflows in that role you wish were automated? If no, browse <a href="/ai-courses-for/">the industry hub for your field</a> to see what the AI version of your role looks like. Do you know which tier you are? If not, pick Foundation and move up — the ladder exists precisely so you do not have to guess.</p>`,
+        html: `<p>Three questions, in order. Can you name the job title you are targeting? If no, take a general course first. Can you name two AI workflows in that role you wish were automated? If no, browse <a href="/ai-courses-for/">the industry hub for your field</a> to see what the AI version of your role looks like. Do you know which tier you are? If not, pick Foundation and move up, the ladder exists precisely so you do not have to guess.</p>`,
       },
       {
-        html: `<p>Once you have the credential, the last mile is the same for everyone: make sure the work is visible before you apply anywhere. That is what <a href="/placement/">TCC Placement Partner</a> is built around — proof first, positioning second, introductions last.</p>`,
+        html: `<p>Once you have the credential, the last mile is the same for everyone: make sure the work is visible before you apply anywhere. That is what <a href="/placement/">TCC Placement Partner</a> is built around, proof first, positioning second, introductions last.</p>`,
       },
       {
         html: `<div class="a-cta reveal"><div class="ct-t">Find the certification that names your job.</div><p class="ct-d">1,048 role-based AI certifications across 262 roles and 32 industries, in four tiers from Foundation to Executive.</p><div class="ct-row"><a class="btn btn-sm" href="/bootcamps/">Browse the catalogue</a><a class="btn btn-ghost btn-sm" href="/ai-courses-for/">Browse by industry</a></div></div>`,
@@ -1061,7 +1061,7 @@ const ARTICLES = [
     faq: [
       {
         q: 'What is a role-based AI certification?',
-        a: 'A role-based AI certification is scoped to a specific job title rather than to AI in general. It teaches the AI workflows relevant to that role and assesses you by a deployed artifact instead of a quiz. TCC CERT+ offers four tiers per role — Foundation, Practitioner, Strategist and Executive — across 262 roles.',
+        a: 'A role-based AI certification is scoped to a specific job title rather than to AI in general. It teaches the AI workflows relevant to that role and assesses you by a deployed artifact instead of a quiz. TCC CERT+ offers four tiers per role, Foundation, Practitioner, Strategist and Executive, across 262 roles.',
       },
       {
         q: 'Is a role-based AI certification better than a general AI course?',
@@ -1073,7 +1073,7 @@ const ARTICLES = [
       },
       {
         q: 'How many roles does TCC CERT+ cover?',
-        a: 'TCC CERT+ covers 262 roles across 32 industries, with four certification tiers per role — 1,048 certifications in total. Each role also has an industry hub page describing what the AI version of that role looks like.',
+        a: 'TCC CERT+ covers 262 roles across 32 industries, with four certification tiers per role, 1,048 certifications in total. Each role also has an industry hub page describing what the AI version of that role looks like.',
       },
       {
         q: 'Do employers recognise role-based AI certifications?',
@@ -1119,17 +1119,17 @@ const ARTICLES = [
       { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
     ],
     body: [
-      { html: `<p class="a-lede">The TCS NQT is not a difficult paper. It is a fast one. Almost everyone who fails it can solve the questions given enough time — the paper's whole design is to find out what happens when the time is not enough. That single fact should reorganise how you prepare, and for most candidates it does not.</p>` },
+      { html: `<p class="a-lede">The TCS NQT is not a difficult paper. It is a fast one. Almost everyone who fails it can solve the questions given enough time, the paper's whole design is to find out what happens when the time is not enough. That single fact should reorganise how you prepare, and for most candidates it does not.</p>` },
       { html: `<p>What follows is the structure of the paper, the five skills it is actually measuring underneath the topic list, and the four habits that cost people marks they could otherwise have kept. Confirm the current pattern on TCS's own portal before your test date: section counts move between cycles, and a guide written last year is not a substitute for the notification you were sent.</p>` },
       { h2: 'The shape of the paper', id: 'shape' },
       { html: `<p>The NQT is a single timed sitting split into sections, each with its own clock. When a section's time ends it moves on, and you cannot return to it. That last sentence is the most important operational fact about the exam, and it is the one candidates discover too late.</p>` },
       { html: `<ul>
-        <li><strong>Numerical ability.</strong> Percentages, ratios, averages, time–speed–distance, profit and loss, simple and compound interest, data sufficiency, and chart reading. The arithmetic is school-level. The constraints are speed and reading accuracy.</li>
+        <li><strong>Numerical ability.</strong> Percentages, ratios, averages, time, speed, distance, profit and loss, simple and compound interest, data sufficiency, and chart reading. The arithmetic is school-level. The constraints are speed and reading accuracy.</li>
         <li><strong>Verbal ability.</strong> Reading comprehension, sentence completion, error detection, para-jumbles and vocabulary in context. This section is where strong English speakers bank time for the rest of the paper.</li>
         <li><strong>Reasoning ability.</strong> Series, coding-decoding, blood relations, direction sense, syllogisms, seating arrangements and figure series. Largely pattern recognition under time pressure.</li>
         <li><strong>Advanced section.</strong> Coding and, depending on the role you applied for, additional technical or domain questions. For many profiles this section is where the offer level is effectively decided.</li>
       </ul>` },
-      { html: `<div class="a-callout reveal"><div class="co-label">The structural trap</div><p>Because sections are locked, a single question you refuse to abandon can cost you an entire later section. The paper does not reward persistence. It rewards triage. Candidates who do well are not usually the ones who solve the hardest question — they are the ones who never spend four minutes on it.</p></div>` },
+      { html: `<div class="a-callout reveal"><div class="co-label">The structural trap</div><p>Because sections are locked, a single question you refuse to abandon can cost you an entire later section. The paper does not reward persistence. It rewards triage. Candidates who do well are not usually the ones who solve the hardest question, they are the ones who never spend four minutes on it.</p></div>` },
       { h2: 'What it is really measuring', id: 'measures' },
       { html: `<p>Strip away the topic labels and the paper is testing five things. Two of them are not on the syllabus at all.</p>` },
       { html: `<div class="a-phases">
@@ -1143,20 +1143,20 @@ const ARTICLES = [
       { html: `<p>These four account for most of the gap between a candidate's practice scores and their real score.</p>` },
       { html: `<div class="a-flag">
         <div class="fl bad reveal"><strong class="fl-h">Spending more than 90 seconds on one question</strong><p>The maths is that a three-minute question you eventually solve costs you four one-minute questions you never see. Set a hard ceiling per question and hold it.</p></div>
-        <div class="fl good reveal"><strong class="fl-h">The fix — a written ceiling</strong><p>Before the test, decide the number. Ninety seconds for numerical, sixty for reasoning. Write it on the rough sheet. A rule you wrote down is easier to obey than one you intended.</p></div>
+        <div class="fl good reveal"><strong class="fl-h">The fix, a written ceiling</strong><p>Before the test, decide the number. Ninety seconds for numerical, sixty for reasoning. Write it on the rough sheet. A rule you wrote down is easier to obey than one you intended.</p></div>
         <div class="fl bad reveal"><strong class="fl-h">Reading the passage in the wrong order</strong><p>In comprehension, reading the questions first tells you which paragraph matters. Candidates who read the full passage first routinely run out of time on the last two questions.</p></div>
-        <div class="fl good reveal"><strong class="fl-h">The fix — question-first reading</strong><p>Skim the questions, then read. You are not being tested on enjoying the passage; you are being tested on locating a specific claim.</p></div>
-        <div class="fl bad reveal"><strong class="fl-h">Untested mental arithmetic</strong><p>People who have not done a percentage change without a calculator since school lose 20–30 seconds per numerical question, which compounds into an entire section.</p></div>
-        <div class="fl good reveal"><strong class="fl-h">The fix — twenty minutes a day</strong><p>Drill the eight operations that appear constantly: percentage change, ratio simplification, average with replacement, work rate, simple interest, speed conversion, and fraction-to-decimal recall.</p></div>
+        <div class="fl good reveal"><strong class="fl-h">The fix, question-first reading</strong><p>Skim the questions, then read. You are not being tested on enjoying the passage; you are being tested on locating a specific claim.</p></div>
+        <div class="fl bad reveal"><strong class="fl-h">Untested mental arithmetic</strong><p>People who have not done a percentage change without a calculator since school lose 20 to 30 seconds per numerical question, which compounds into an entire section.</p></div>
+        <div class="fl good reveal"><strong class="fl-h">The fix, twenty minutes a day</strong><p>Drill the eight operations that appear constantly: percentage change, ratio simplification, average with replacement, work rate, simple interest, speed conversion, and fraction-to-decimal recall.</p></div>
         <div class="fl bad reveal"><strong class="fl-h">Coding without a local test</strong><p>Submitting code you have not run, on an interface you have not used, with input parsing you have not checked, is the most avoidable failure in the advanced section.</p></div>
-        <div class="fl good reveal"><strong class="fl-h">The fix — dry-run the interface</strong><p>Practise in the same editor or on the same platform at least twice before the real thing. Read input until EOF; do not assume a fixed number of lines.</p></div>
+        <div class="fl good reveal"><strong class="fl-h">The fix, dry-run the interface</strong><p>Practise in the same editor or on the same platform at least twice before the real thing. Read input until EOF; do not assume a fixed number of lines.</p></div>
       </div>` },
       { h2: 'Three weeks, honestly', id: 'three-weeks' },
       { html: `<p>Most candidates over-prepare topics and under-prepare timing. This split corrects that.</p>` },
       { html: `<ul>
-        <li><strong>Week one — mechanics.</strong> One topic a day, twenty questions each, no timer. The goal is accuracy, not speed. If you cannot get eight of ten right untimed, timing is irrelevant.</li>
-        <li><strong>Week two — sections under clock.</strong> Full sections, real duration, no pauses. Log the questions you skipped and the ones that ate time. The log is more useful than the score.</li>
-        <li><strong>Week three — full sittings.</strong> Two complete papers in exam order, at the same time of day as your slot, on a laptop with the same keyboard. Fatigue is part of the test and it should not be new on the day.</li>
+        <li><strong>Week one, mechanics.</strong> One topic a day, twenty questions each, no timer. The goal is accuracy, not speed. If you cannot get eight of ten right untimed, timing is irrelevant.</li>
+        <li><strong>Week two, sections under clock.</strong> Full sections, real duration, no pauses. Log the questions you skipped and the ones that ate time. The log is more useful than the score.</li>
+        <li><strong>Week three, full sittings.</strong> Two complete papers in exam order, at the same time of day as your slot, on a laptop with the same keyboard. Fatigue is part of the test and it should not be new on the day.</li>
       </ul>` },
       { html: `<div class="a-quote reveal"><p>"The NQT does not ask whether you can solve it. It asks whether you can decide, in eight seconds, that you should not."</p></div>` },
       { h2: 'What the NQT does not test', id: 'not-tested' },
@@ -1164,14 +1164,14 @@ const ARTICLES = [
       { html: `<ul>
         <li>It does not test whether you can build software. The advanced section tests whether you can solve a defined problem in code under time.</li>
         <li>It does not test your degree, your college, or your CGPA. Those filters happen elsewhere.</li>
-        <li>It does not test depth in any single subject. Breadth and speed beat depth here — which is also why a good NQT score is not evidence you will be good at the job, and a bad one is not evidence you will be bad at it.</li>
+        <li>It does not test depth in any single subject. Breadth and speed beat depth here, which is also why a good NQT score is not evidence you will be good at the job, and a bad one is not evidence you will be bad at it.</li>
       </ul>` },
-      { html: `<p>That last point matters for how you interpret your own result. A test that rewards triage is measuring a real workplace skill, but it is not measuring the whole of you. Treat the score as diagnostic information about a specific constraint — time pressure — rather than a verdict.</p>` },
+      { html: `<p>That last point matters for how you interpret your own result. A test that rewards triage is measuring a real workplace skill, but it is not measuring the whole of you. Treat the score as diagnostic information about a specific constraint, time pressure, rather than a verdict.</p>` },
       { html: `<p>If you want to know where you actually stand before you sit the real thing, the fifteen-minute diagnostic on this site uses the same four-section structure and shows you the reasoning behind every answer you miss.</p>` },
     ],
     faq: [
       { q: 'How long is the TCS NQT?', a: 'The sitting runs around 90 minutes in total, split into separately timed sections. Section counts and durations have changed between cycles, so confirm the current pattern in the notification you received rather than relying on a guide.' },
-      { q: 'Is there negative marking in the TCS NQT?', a: 'There is no negative marking in the sections most candidates sit, which means an unanswered question scores exactly the same as a wrong one. Under that rule, guessing is rational — but only after you have secured the questions you can actually solve.' },
+      { q: 'Is there negative marking in the TCS NQT?', a: 'There is no negative marking in the sections most candidates sit, which means an unanswered question scores exactly the same as a wrong one. Under that rule, guessing is rational, but only after you have secured the questions you can actually solve.' },
       { q: 'Can I go back to a previous section?', a: 'No. Each section is locked when its timer ends. This is the single most important operational fact about the paper and the reason triage matters more than raw ability.' },
       { q: 'How many questions do I need to get right?', a: 'There is no published cut-off that applies to everyone, because the bar moves with the role, the hiring location and the candidate pool. Aim to finish every section with time left rather than to hit a specific count.' },
       { q: 'Does the NQT score expire?', a: 'TCS uses NQT scores for its own hiring windows, and the validity depends on the cycle you sat. Check the current notification for how long your score is considered.' },
@@ -1206,7 +1206,7 @@ const ARTICLES = [
     description:
       'The three AI policies you will actually meet in interviews, the one behaviour that ends a process early, and how to disclose tool use in a way that earns marks instead of losing them.',
     standfirst:
-      'Every interviewer now assumes you use AI. The question is no longer whether you do. It is whether you can be trusted with it — and that is a question you answer in about four minutes.',
+      'Every interviewer now assumes you use AI. The question is no longer whether you do. It is whether you can be trusted with it, and that is a question you answer in about four minutes.',
     keywords: ['AI in interviews', 'using AI in interview', 'AI tools interview policy', 'disclose AI use interview', 'technical interview AI', 'AI assisted coding interview'],
     about: ['Job interviews', 'AI tools', 'Hiring', 'Employment'],
     mentions: [
@@ -1215,13 +1215,13 @@ const ARTICLES = [
       { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
     ],
     body: [
-      { html: `<p class="a-lede">Two years ago, using AI in a technical interview was straightforward cheating. Today the same behaviour is either cheating, expected, or actively scored — depending entirely on the company, and usually without anyone telling you which. Guessing wrong is expensive in both directions: hide it and you look dishonest, over-announce it and you look like you cannot work without it.</p>` },
+      { html: `<p class="a-lede">Two years ago, using AI in a technical interview was straightforward cheating. Today the same behaviour is either cheating, expected, or actively scored, depending entirely on the company, and usually without anyone telling you which. Guessing wrong is expensive in both directions: hide it and you look dishonest, over-announce it and you look like you cannot work without it.</p>` },
       { h2: 'The three policies you will actually meet', id: 'policies' },
       { html: `<p>Almost every interview falls into one of three regimes. The problem is that candidates assume the first one and prepare for it, while most companies have quietly moved to the second or third.</p>` },
       { html: `<div class="a-flag">
-        <div class="fl bad reveal"><strong class="fl-h">Closed — no AI at all</strong><p>Common in proctored assessments and in some banks, defence-adjacent firms and regulated roles. Detection is usually behavioural rather than technical: tab switches, paste events, implausible speed. Do not test this policy. Ask before the interview, in writing.</p></div>
-        <div class="fl good reveal"><strong class="fl-h">Disclosed — AI allowed, must be declared</strong><p>The most common policy among product companies. You may use tools; you must say which, and you must be able to defend every line. This is the regime most candidates are unprepared for, because they prepare either to hide it or to skip it.</p></div>
-        <div class="fl bad reveal"><strong class="fl-h">Expected — AI is part of the task</strong><p>Increasingly common for AI-adjacent roles. You are given a broken function and a model, and marked on how fast you locate the lie in the output. Here, refusing to use AI is the failure mode.</p></div>
+        <div class="fl bad reveal"><strong class="fl-h">Closed, no AI at all</strong><p>Common in proctored assessments and in some banks, defence-adjacent firms and regulated roles. Detection is usually behavioural rather than technical: tab switches, paste events, implausible speed. Do not test this policy. Ask before the interview, in writing.</p></div>
+        <div class="fl good reveal"><strong class="fl-h">Disclosed, AI allowed, must be declared</strong><p>The most common policy among product companies. You may use tools; you must say which, and you must be able to defend every line. This is the regime most candidates are unprepared for, because they prepare either to hide it or to skip it.</p></div>
+        <div class="fl bad reveal"><strong class="fl-h">Expected, AI is part of the task</strong><p>Increasingly common for AI-adjacent roles. You are given a broken function and a model, and marked on how fast you locate the lie in the output. Here, refusing to use AI is the failure mode.</p></div>
       </div>` },
       { html: `<p>You can usually find out which regime you are in before the interview with one email: "For the technical round, should I assume AI assistants are permitted, and if so do you want tool use declared?" Interviewers answer this. It is a normal question, and asking it signals that you have done this before.</p>` },
       { h2: 'What actually gets you rejected', id: 'rejection' },
@@ -1232,7 +1232,7 @@ const ARTICLES = [
         <li><strong>Confident output you did not verify.</strong> A model that invents a library method produces code that looks correct and fails at runtime. Handing that in is worse than handing in nothing, because it shows you cannot tell the difference.</li>
         <li><strong>Using AI as the first move, not the second.</strong> Interviewers notice when you reach for a tool before you have read the problem. It reads as dependence, and dependence is the trait the "expected" regime is specifically screening out.</li>
       </ul>` },
-      { html: `<div class="a-callout reveal"><div class="co-label">The four-minute rule</div><p>Most interviewers form a view of your AI judgement within the first four minutes of a technical task — before you have written much code. What they are watching is whether you read first, plan second, generate third, and verify fourth. Get that order wrong and the rest of the interview is spent recovering.</p></div>` },
+      { html: `<div class="a-callout reveal"><div class="co-label">The four-minute rule</div><p>Most interviewers form a view of your AI judgement within the first four minutes of a technical task, before you have written much code. What they are watching is whether you read first, plan second, generate third, and verify fourth. Get that order wrong and the rest of the interview is spent recovering.</p></div>` },
       { h2: 'How to disclose well', id: 'disclosure' },
       { html: `<p>Disclosure is not a confession. Done properly it is evidence of exactly the judgement employers are short of. A useful shape:</p>` },
       { html: `<div class="a-quote reveal"><p>"I used the assistant to draft the parsing function and to suggest edge cases. I rewrote the error handling myself because it mishandled empty input, and I tested it against three cases before running it."</p></div>` },
@@ -1249,13 +1249,13 @@ const ARTICLES = [
       { h2: 'The interview is measuring judgement, not purity', id: 'judgement' },
       { html: `<p>There is a version of this advice that says "never use AI in an interview, it looks weak". That is now as wrong as the opposite. Companies are hiring people who will use these tools on Monday. What they cannot hire is someone whose output they cannot trust, or whose process they cannot see.</p>` },
       { html: `<p>So the thing to practise is not abstinence. It is the sequence: read, plan, generate, verify, disclose. Every part of that sequence is observable, and every part of it is a mark in your favour when you do it out loud.</p>` },
-      { html: `<p>Our assessment rubric makes this explicit — undisclosed tool use where disclosure is required invalidates a result, and verified use scores higher than unassisted work of the same quality. The reasoning is the same one an interviewer uses: a credential that cannot be defended is worth nothing to the person holding it.</p>` },
+      { html: `<p>Our assessment rubric makes this explicit, undisclosed tool use where disclosure is required invalidates a result, and verified use scores higher than unassisted work of the same quality. The reasoning is the same one an interviewer uses: a credential that cannot be defended is worth nothing to the person holding it.</p>` },
     ],
     faq: [
       { q: 'Is it cheating to use AI in a technical interview?', a: 'Only if the company has said not to. Under a disclosed-use policy it is permitted and expected; under a closed-book policy it is cheating. The policy is usually discoverable by asking before the interview, and asking is itself a positive signal.' },
-      { q: 'Should I tell the interviewer I used AI?', a: 'If the policy requires disclosure, yes, and precisely: name the tool, the scope, what you changed, and how you tested. If the policy is silent, disclose anyway — undisclosed use that is later detected ends the process, while disclosed use is a demonstration of judgement.' },
+      { q: 'Should I tell the interviewer I used AI?', a: 'If the policy requires disclosure, yes, and precisely: name the tool, the scope, what you changed, and how you tested. If the policy is silent, disclose anyway, undisclosed use that is later detected ends the process, while disclosed use is a demonstration of judgement.' },
       { q: 'What if I cannot explain the AI-generated code?', a: 'Delete it and write your own. Unexplainable code is worse than slower code, because the interviewer is assessing whether your output can be trusted, not how fast you typed.' },
-      { q: 'Do companies ban AI in interviews?', a: 'Some do, particularly in proctored assessments and regulated industries. Detection is usually behavioural rather than technical, and the penalty is typically disqualification rather than a lower score — which is why asking first is worth the email.' },
+      { q: 'Do companies ban AI in interviews?', a: 'Some do, particularly in proctored assessments and regulated industries. Detection is usually behavioural rather than technical, and the penalty is typically disqualification rather than a lower score, which is why asking first is worth the email.' },
       { q: 'How do I get better at verifying AI output?', a: 'Practise the four-step check until it is automatic: run the smallest case, test an edge case, read the code rather than the comments, and delete anything you cannot defend line by line. It takes about sixty seconds once rehearsed.' },
     ],
     cta: {
@@ -1302,7 +1302,7 @@ const ARTICLES = [
       { html: `<p>Every requirement in a posting sits in one of three tiers. Treating them equally is the single most common application error, because it produces a resume that mentions everything and emphasises nothing.</p>` },
       { html: `<div class="a-phases">
         <div class="a-phase reveal"><div class="ph-n">01</div><div><div class="ph-t">The deal-breaker</div><p class="ph-d">Usually one or two lines, often phrased plainly, often near the top or buried in a paragraph: "must be eligible to work in India", "final-year students only", "3+ years with Java". If you do not clear it, nothing else matters. Read for these first and stop early if you fail one.</p></div></div>
-        <div class="a-phase reveal"><div class="ph-n">02</div><div><div class="ph-t">The real shortlist</div><p class="ph-d">Three to five concrete capabilities the manager will actually test in interview. They are usually the ones written with specific nouns — a named tool, a named process, a named outcome — rather than adjectives like "passionate" or "dynamic".</p></div></div>
+        <div class="a-phase reveal"><div class="ph-n">02</div><div><div class="ph-t">The real shortlist</div><p class="ph-d">Three to five concrete capabilities the manager will actually test in interview. They are usually the ones written with specific nouns, a named tool, a named process, a named outcome, rather than adjectives like "passionate" or "dynamic".</p></div></div>
         <div class="a-phase reveal"><div class="ph-n">03</div><div><div class="ph-t">The wishlist</div><p class="ph-d">Everything after "nice to have", plus the aspirational tail of the list. Nobody expects all of it. Applying anyway when you meet half of this tier is normal; treating it as a gate is how candidates talk themselves out of roles they would get.</p></div></div>
       </div>` },
       { html: `<div class="a-callout reveal"><div class="co-label">The tell</div><p>Specific nouns are requirements. Adjectives are atmosphere. "Experience with PostgreSQL and query optimisation" is a requirement. "A self-starter with a passion for excellence" is a sentence someone wrote because the template had a gap.</p></div>` },
@@ -1323,14 +1323,14 @@ const ARTICLES = [
         <li><strong>Title.</strong> Does your resume's headline use the same job title? Recruiters search by title. If yours says "Aspiring Data Enthusiast" and the role is "Data Analyst", you have made yourself harder to find.</li>
         <li><strong>First three bullets.</strong> These are the manager's priority order. Your top project should mirror the first one, not the one you find most interesting.</li>
         <li><strong>Named tools.</strong> If a tool appears twice, it is load-bearing. If it appears once in a list of twelve, it is not.</li>
-        <li><strong>The last paragraph.</strong> This is usually where the real constraint lives — shift timings, location, notice period, eligibility.</li>
+        <li><strong>The last paragraph.</strong> This is usually where the real constraint lives, shift timings, location, notice period, eligibility.</li>
         <li><strong>What is missing.</strong> A posting that never mentions testing, code review or customers tells you something about the team's actual maturity. Absence is information.</li>
       </ol>` },
       { h2: 'Map evidence, do not repeat keywords', id: 'mapping' },
       { html: `<p>Keyword stuffing is a 2015 tactic that now reads as noise. What works is mirroring the <em>structure</em> of the requirement with a specific, checkable piece of evidence.</p>` },
       { html: `<div class="a-flag">
-        <div class="fl bad reveal"><strong class="fl-h">Weak — restating the requirement</strong><p>"Strong experience with data analysis and stakeholder communication." This tells the reader nothing they did not already read in their own posting.</p></div>
-        <div class="fl good reveal"><strong class="fl-h">Strong — evidence with a number and a consequence</strong><p>"Rebuilt a 14-sheet reporting workbook into a single SQL-backed dashboard; cut the weekly reporting cycle from two days to forty minutes and two people stopped maintaining duplicates."</p></div>
+        <div class="fl bad reveal"><strong class="fl-h">Weak, restating the requirement</strong><p>"Strong experience with data analysis and stakeholder communication." This tells the reader nothing they did not already read in their own posting.</p></div>
+        <div class="fl good reveal"><strong class="fl-h">Strong, evidence with a number and a consequence</strong><p>"Rebuilt a 14-sheet reporting workbook into a single SQL-backed dashboard; cut the weekly reporting cycle from two days to forty minutes and two people stopped maintaining duplicates."</p></div>
       </div>` },
       { html: `<p>The second version is longer and does three jobs: it proves the capability, it quantifies the outcome, and it demonstrates the judgement of noticing the duplicates. One line like that outranks five lines of adjectives.</p>` },
       { h2: 'What to ignore, deliberately', id: 'ignore' },
@@ -1341,7 +1341,7 @@ const ARTICLES = [
         <li><strong>The culture paragraph.</strong> Read it once, for red flags, then stop. It is marketing text and it is not scored.</li>
       </ul>` },
       { html: `<div class="a-quote reveal"><p>"Apply when you meet the deal-breakers and half the shortlist. Applying only when you meet everything is how qualified people stay unemployed."</p></div>` },
-      { html: `<p>One practical habit: keep a single file of evidence — one line per project, each with a number, a consequence and the skill it proves. When a posting arrives, you are assembling from a shelf rather than writing from scratch. Tailoring then takes ten minutes instead of an evening, which is the difference between applying to six roles a week and two.</p>` },
+      { html: `<p>One practical habit: keep a single file of evidence, one line per project, each with a number, a consequence and the skill it proves. When a posting arrives, you are assembling from a shelf rather than writing from scratch. Tailoring then takes ten minutes instead of an evening, which is the difference between applying to six roles a week and two.</p>` },
     ],
     faq: [
       { q: 'Should I apply if I do not meet all the requirements?', a: 'Yes, if you clear the deal-breakers and about half of the concrete capabilities. Requirements lists are written aspirationally, and the cost of applying is a few minutes. The cost of self-selecting out of a role you would have got is much higher.' },

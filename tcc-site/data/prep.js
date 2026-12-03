@@ -10,16 +10,16 @@
  * and logic problems are common property (a "problems on trains" question is
  * not anyone's IP), but the wording, the chosen numbers, the option sets and
  * every explanation below were written for TCC. Do not paste in third-party
- * question text — see the sourcing note at the bottom of this file.
+ * question text, see the sourcing note at the bottom of this file.
  *
  * Schema
- *   PREP_PILLARS   — the five top-level preparation tracks
- *   PREP_TOPICS    — aptitude / reasoning topic pages (question banks)
- *   PREP_LANGS     — programming language exercise pages
- *   PREP_MCQ       — technical multiple-choice sets
- *   PREP_DSA       — data structures & algorithms problem sets
- *   PREP_COMPANIES — company exam-pattern pages (name tiles, no logos)
- *   PREP_INTERVIEW — role-based interview question banks
+ *   PREP_PILLARS, the five top-level preparation tracks
+ *   PREP_TOPICS, aptitude / reasoning topic pages (question banks)
+ *   PREP_LANGS, programming language exercise pages
+ *   PREP_MCQ, technical multiple-choice sets
+ *   PREP_DSA, data structures & algorithms problem sets
+ *   PREP_COMPANIES, company exam-pattern pages (name tiles, no logos)
+ *   PREP_INTERVIEW, role-based interview question banks
  * ==========================================================================*/
 
 'use strict';
@@ -598,10 +598,10 @@ const PREP_LANGS = [
     exercises: [
       { title: 'Reverse a linked list', prompt: 'Reverse a singly linked list iteratively and return the new head.', hint: 'Maintain prev, curr and next pointers; move curr forward while relinking to prev.' },
       { title: 'Detect a cycle in a linked list', prompt: 'Determine whether a linked list has a cycle using constant extra space.', hint: "Floyd's tortoise and hare: advance one pointer by one node and another by two." },
-      { title: 'Swap two numbers without a temporary variable', prompt: 'Swap two integers using only arithmetic or XOR.', hint: 'a = a + b; b = a − b; a = a − b — or use XOR three times.' },
+      { title: 'Swap two numbers without a temporary variable', prompt: 'Swap two integers using only arithmetic or XOR.', hint: 'a = a + b; b = a − b; a = a − b, or use XOR three times.' },
       { title: 'String reversal in place', prompt: 'Reverse a C string in place without allocating a new buffer.', hint: 'Two indices moving inward, swapping characters until they meet.' },
       { title: 'Check for a balanced bracket string', prompt: 'Verify that brackets of all three kinds are correctly nested and closed.', hint: 'Push openers on a stack; on a closer, pop and check for the matching type.' },
-      { title: 'Count set bits', prompt: 'Count the number of 1 bits in an integer.', hint: 'Repeatedly do n = n & (n − 1) and count iterations — it runs once per set bit.' }
+      { title: 'Count set bits', prompt: 'Count the number of 1 bits in an integer.', hint: 'Repeatedly do n = n & (n − 1) and count iterations, it runs once per set bit.' }
     ]
   }
 ];
@@ -614,7 +614,7 @@ const PREP_MCQ = [
     name: 'DBMS',
     blurb: 'Normalisation, transactions, indexing and the SQL theory behind the query round.',
     questions: [
-      { q: 'Which normal form eliminates partial dependency on a composite primary key?', options: ['1NF', '2NF', '3NF', 'BCNF'], answer: 1, explain: '2NF removes partial dependency — a non-key attribute depending on only part of a composite key. 3NF additionally removes transitive dependency.' },
+      { q: 'Which normal form eliminates partial dependency on a composite primary key?', options: ['1NF', '2NF', '3NF', 'BCNF'], answer: 1, explain: '2NF removes partial dependency, a non-key attribute depending on only part of a composite key. 3NF additionally removes transitive dependency.' },
       { q: 'Which property of a transaction guarantees that a committed change survives a crash?', options: ['Atomicity', 'Consistency', 'Isolation', 'Durability'], answer: 3, explain: 'Durability guarantees committed data is persisted even after a system failure. Atomicity is all-or-nothing; isolation concerns concurrent transactions.' },
       { q: 'A B+ tree index is preferred over a B-tree index for databases mainly because:', options: ['It uses less disk space', 'All data pointers are at the leaf level, giving predictable range scans', 'It supports fewer comparisons', 'It avoids rebalancing entirely'], answer: 1, explain: 'In a B+ tree every record pointer lives in a leaf and the leaves are linked, which makes range queries and sequential scans efficient and predictable.' },
       { q: 'What does a deadlock in a DBMS require to occur?', options: ['A single long transaction', 'Circular waiting among transactions holding locks', 'Two transactions on different tables', 'An unindexed query'], answer: 1, explain: 'Deadlock requires a cycle in the wait-for graph: each transaction holds a resource the next one needs.' },
@@ -628,10 +628,10 @@ const PREP_MCQ = [
     blurb: 'Processes, threads, scheduling, memory management and deadlocks.',
     questions: [
       { q: 'Which scheduling algorithm can cause starvation of long jobs?', options: ['First Come First Served', 'Shortest Job First', 'Round Robin', 'FIFO with aging'], answer: 1, explain: 'Shortest Job First always prefers shorter bursts, so a long job can be postponed indefinitely if short jobs keep arriving.' },
-      { q: 'Thrashing in a virtual memory system is caused by:', options: ['Too much free RAM', 'Excessive page faults from an over-committed working set', 'A large page size', 'Too few processes'], answer: 1, explain: 'When the sum of process working sets exceeds physical memory, the system spends more time paging than executing — that is thrashing.' },
+      { q: 'Thrashing in a virtual memory system is caused by:', options: ['Too much free RAM', 'Excessive page faults from an over-committed working set', 'A large page size', 'Too few processes'], answer: 1, explain: 'When the sum of process working sets exceeds physical memory, the system spends more time paging than executing, that is thrashing.' },
       { q: 'A race condition occurs when:', options: ['Two processes run on different CPUs', 'Multiple threads access shared data without synchronisation', 'A program loops forever', 'Memory is exhausted'], answer: 1, explain: 'A race condition arises when the outcome depends on the unpredictable interleaving of unsynchronised access to shared state.' },
       { q: 'The main advantage of a thread over a process is:', options: ['Better isolation', 'Cheaper creation and context switching', 'Safer memory access', 'Guaranteed parallelism'], answer: 1, explain: 'Threads share the address space, so creation and context switching are far cheaper than for processes, which need their own memory maps.' },
-      { q: 'Which page replacement algorithm suffers Belady\u2019s anomaly?', options: ['LRU', 'Optimal', 'FIFO', 'LFU'], answer: 2, explain: 'FIFO can produce more page faults with more frames — Belady\u2019s anomaly. LRU and Optimal are stack algorithms and do not.' },
+      { q: 'Which page replacement algorithm suffers Belady\u2019s anomaly?', options: ['LRU', 'Optimal', 'FIFO', 'LFU'], answer: 2, explain: 'FIFO can produce more page faults with more frames, Belady\u2019s anomaly. LRU and Optimal are stack algorithms and do not.' },
       { q: 'A semaphore with an initial value of 1 behaves like:', options: ['A counting semaphore for N processes', 'A mutex for one process at a time', 'A deadlock', 'A busy-wait loop'], answer: 1, explain: 'A binary semaphore initialised to 1 permits exactly one holder, which is the definition of a mutex.' }
     ]
   },
@@ -656,9 +656,9 @@ const PREP_MCQ = [
       { q: 'Overfitting is best detected by:', options: ['Low training error and high validation error', 'High training error and low validation error', 'Low error on both', 'High error on both'], answer: 0, explain: 'The model has memorised the training data and fails to generalise; the gap between training and validation is the signal.' },
       { q: 'Which technique is L2 regularisation?', options: ['Lasso, adding the sum of absolute weights', 'Ridge, adding the sum of squared weights', 'Dropping random neurons', 'Early stopping'], answer: 1, explain: 'L2 (Ridge) penalises the sum of squared weights, which shrinks coefficients smoothly. L1 (Lasso) penalises absolute weights and can drive them to zero.' },
       { q: 'The purpose of a validation set is to:', options: ['Train the weights', 'Tune hyperparameters and detect overfitting', 'Report the final accuracy', 'Store production data'], answer: 1, explain: 'The validation set guides model selection and hyperparameter tuning; the test set is reserved for the final unbiased estimate.' },
-      { q: 'In a confusion matrix, precision is:', options: ['TP / (TP + FN)', 'TP / (TP + FP)', '(TP + TN) / total', 'TN / (TN + FP)'], answer: 1, explain: 'Precision answers "of the items we flagged positive, how many truly were?" — the denominator is all predicted positives.' },
+      { q: 'In a confusion matrix, precision is:', options: ['TP / (TP + FN)', 'TP / (TP + FP)', '(TP + TN) / total', 'TN / (TN + FP)'], answer: 1, explain: 'Precision answers "of the items we flagged positive, how many truly were?" the denominator is all predicted positives.' },
       { q: 'A transformer\u2019s self-attention mechanism primarily solves:', options: ['Vanishing gradients in deep CNNs', 'Modelling long-range dependencies without recurrence', 'Reducing parameter count', 'Data augmentation'], answer: 1, explain: 'Attention lets every token attend to every other token directly, giving long-range context without the sequential bottleneck of an RNN.' },
-      { q: 'Which statement about the bias–variance trade-off is correct?', options: ['High bias means the model is too complex', 'High variance means the model is too simple', 'High bias underfits; high variance overfits', 'Bias and variance are independent of model complexity'], answer: 2, explain: 'High bias corresponds to an oversimplified model that underfits. High variance corresponds to an over-flexible model that overfits.' }
+      { q: 'Which statement about the bias, variance trade-off is correct?', options: ['High bias means the model is too complex', 'High variance means the model is too simple', 'High bias underfits; high variance overfits', 'Bias and variance are independent of model complexity'], answer: 2, explain: 'High bias corresponds to an oversimplified model that underfits. High variance corresponds to an over-flexible model that overfits.' }
     ]
   },
   {
@@ -717,7 +717,7 @@ const PREP_DSA = [
   {
     id: 'dynamic-programming',
     name: 'Dynamic Programming',
-    blurb: 'The pattern most candidates skip — and the one that decides offers.',
+    blurb: 'The pattern most candidates skip, and the one that decides offers.',
     problems: [
       { title: 'Climbing Stairs', difficulty: 'Easy', prompt: 'Count the distinct ways to reach step n taking 1 or 2 steps at a time.', approach: 'It is Fibonacci. Keep two rolling variables to get O(1) space.', tag: '1-D DP' },
       { title: 'Coin Change', difficulty: 'Medium', prompt: 'Return the fewest coins needed to make an amount, or −1 if impossible.', approach: 'dp[i] = min over coins of dp[i − coin] + 1. Initialise with infinity, dp[0] = 0.', tag: '1-D DP' },
@@ -736,7 +736,7 @@ const PREP_COMPANIES = [
     id: 'tcs-nqt',
     name: 'TCS NQT',
     sector: 'IT Services',
-    rounds: ['Numerical Ability', 'Verbal Ability', 'Reasoning Ability', 'Programming Logic', 'Coding (1–2 problems)'],
+    rounds: ['Numerical Ability', 'Verbal Ability', 'Reasoning Ability', 'Programming Logic', 'Coding (1 to 2 problems)'],
     duration: 'About 3 hours across all sections',
     eligibility: 'Typically 60%+ throughout academics; no active backlogs at the time of the test',
     focus: 'Aptitude speed is the differentiator. Numerical and reasoning sections are large and tightly timed, so accuracy under pressure matters more than depth.',
@@ -763,7 +763,7 @@ const PREP_COMPANIES = [
     eligibility: 'Generally 60%+ with no standing arrears',
     focus: 'An aptitude-plus-coding format, with the coding section carrying meaningful weight in tiered offers.',
     topics: ['Quantitative Aptitude', 'Logical Reasoning', 'Verbal Ability', 'Basic Coding', 'Data Structures'],
-    tip: 'The coding round is scored — solve at least one problem fully rather than leaving both partial.'
+    tip: 'The coding round is scored, solve at least one problem fully rather than leaving both partial.'
   },
   {
     id: 'cognizant',
@@ -783,7 +783,7 @@ const PREP_COMPANIES = [
     rounds: ['Cognitive and technical assessment', 'Coding', 'Communication assessment', 'Interview'],
     duration: 'Assessment about 90 minutes',
     eligibility: 'Typically 65%+ for most roles',
-    focus: 'A distinct communication round exists — clear spoken English is scored separately from aptitude.',
+    focus: 'A distinct communication round exists, clear spoken English is scored separately from aptitude.',
     topics: ['Abstract Reasoning', 'Critical Thinking', 'English Ability', 'Pseudocode', 'Common Applications'],
     tip: 'Do not neglect the communication section; it is a separate scored component for many roles.'
   },
@@ -807,7 +807,7 @@ const PREP_COMPANIES = [
     eligibility: 'Role-dependent; strong DSA ability is the real gate',
     focus: 'Hard DSA plus the Leadership Principles. Every interview answer is expected to map to a principle.',
     topics: ['Data Structures', 'Algorithms', 'System Design', 'Problem Solving', 'Leadership Principles'],
-    tip: 'Prepare STAR-format stories mapped to specific Leadership Principles — they are scored explicitly.'
+    tip: 'Prepare STAR-format stories mapped to specific Leadership Principles, they are scored explicitly.'
   },
   {
     id: 'deloitte',
@@ -818,7 +818,7 @@ const PREP_COMPANIES = [
     eligibility: 'Typically 60%+ with no active backlogs',
     focus: 'Aptitude plus communication. Group discussions and case-style questions matter more than deep coding.',
     topics: ['Quantitative Aptitude', 'Logical Reasoning', 'Verbal Ability', 'Business Case Basics'],
-    tip: 'For the group discussion, contribute structure — summarise and synthesise, do not just talk more.'
+    tip: 'For the group discussion, contribute structure, summarise and synthesise, do not just talk more.'
   },
   {
     id: 'hcl',
@@ -838,7 +838,7 @@ const PREP_COMPANIES = [
     rounds: ['Cognitive assessment', 'Coding', 'English assessment', 'Interview'],
     duration: 'Assessment about 2 hours',
     eligibility: 'Role-dependent; typically 65%+',
-    focus: 'Cognitive reasoning is emphasised heavily and is distinct from standard aptitude — it rewards pattern recognition.',
+    focus: 'Cognitive reasoning is emphasised heavily and is distinct from standard aptitude, it rewards pattern recognition.',
     topics: ['Cognitive Ability', 'Logical Reasoning', 'Coding', 'SQL', 'OOP'],
     tip: 'Practise abstract and pattern-recognition reasoning, not just arithmetic.'
   }
@@ -852,7 +852,7 @@ const PREP_INTERVIEW = [
     name: 'HR & Behavioural',
     blurb: 'The round that decides between two equally technical candidates.',
     questions: [
-      { q: 'Tell me about yourself.', guidance: 'Use present–past–future: what you do now, the experience that led here, and why this role is the next step. Keep it to 90 seconds and end on the role, not on your life story.' },
+      { q: 'Tell me about yourself.', guidance: 'Use present, past, future: what you do now, the experience that led here, and why this role is the next step. Keep it to 90 seconds and end on the role, not on your life story.' },
       { q: 'What is your greatest weakness?', guidance: 'Name a real, non-fatal weakness and the system you built to manage it. "I am a perfectionist" reads as evasive to experienced interviewers.' },
       { q: 'Why should we hire you?', guidance: 'Connect two or three specifics from the job description to evidence from your work. Generality is what makes this answer fail.' },
       { q: 'Where do you see yourself in five years?', guidance: 'Show a direction that is plausible inside the company and consistent with the role you applied for.' },
@@ -865,7 +865,7 @@ const PREP_INTERVIEW = [
     name: 'AI & Data Roles',
     blurb: 'For AI engineer, data scientist and ML engineer interviews.',
     questions: [
-      { q: 'Explain the difference between supervised, unsupervised and reinforcement learning.', guidance: 'Supervised learns from labelled input–output pairs; unsupervised finds structure in unlabelled data; reinforcement learns a policy from reward signals through interaction. Give one example of each.' },
+      { q: 'Explain the difference between supervised, unsupervised and reinforcement learning.', guidance: 'Supervised learns from labelled input, output pairs; unsupervised finds structure in unlabelled data; reinforcement learns a policy from reward signals through interaction. Give one example of each.' },
       { q: 'How would you detect and fix overfitting?', guidance: 'Detect it through a gap between training and validation error. Fix it with more data, augmentation, regularisation, dropout, early stopping or a simpler model. Name the mechanism, not just the label.' },
       { q: 'What is the difference between a parameter and a hyperparameter?', guidance: 'Parameters are learned from data during training; hyperparameters are set beforehand and govern the training process, such as learning rate, depth or regularisation strength.' },
       { q: 'How do you handle missing data?', guidance: 'First understand why it is missing. Then choose: drop rows, impute with mean/median/mode, model-based imputation, or add a missingness indicator if the fact of being missing carries signal.' },
@@ -879,9 +879,9 @@ const PREP_INTERVIEW = [
     blurb: 'For SDE, backend, frontend and full-stack interviews.',
     questions: [
       { q: 'Explain the difference between a stack and a queue, and where each is used.', guidance: 'A stack is LIFO and powers recursion, undo and expression parsing. A queue is FIFO and powers scheduling, BFS and message buffers.' },
-      { q: 'What happens when you type a URL into a browser and press Enter?', guidance: 'DNS resolution, TCP handshake, TLS negotiation, HTTP request, server processing, response rendering. Structure the answer as a pipeline — it tests breadth, not memorised detail.' },
+      { q: 'What happens when you type a URL into a browser and press Enter?', guidance: 'DNS resolution, TCP handshake, TLS negotiation, HTTP request, server processing, response rendering. Structure the answer as a pipeline, it tests breadth, not memorised detail.' },
       { q: 'What is the difference between SQL and NoSQL databases?', guidance: 'SQL offers a fixed schema and strong ACID guarantees; NoSQL trades some of that for flexible schemas and horizontal scale. Choose by access pattern, not fashion.' },
-      { q: 'How would you design a URL shortener?', guidance: 'Discuss unique key generation, a key-to-URL store, caching hot keys, read-heavy scaling and analytics — then estimate the load before choosing components.' },
+      { q: 'How would you design a URL shortener?', guidance: 'Discuss unique key generation, a key-to-URL store, caching hot keys, read-heavy scaling and analytics, then estimate the load before choosing components.' },
       { q: 'What is the difference between process and thread?', guidance: 'A process has its own address space; threads share one within a process. That makes threads cheaper to create and switch but requires synchronisation.' },
       { q: 'How do you approach debugging a production issue?', guidance: 'Reproduce or gather evidence, check recent changes and logs, form a hypothesis, test it minimally, fix, then add a guard so it cannot recur silently.' }
     ]
@@ -946,7 +946,7 @@ module.exports = {
  * license, publish and sell.
  *
  * Provenance of the free sources a future contributor may draw on:
- *   · Government-published past papers (IBPS, SSC, RRB, UPSC) — widely
+ *   · Government-published past papers (IBPS, SSC, RRB, UPSC), widely
  *     reproduced public material.
  *   · Company-published sample papers.
  *   · CC-licensed or public-domain mathematics texts (for the maths only).

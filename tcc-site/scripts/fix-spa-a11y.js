@@ -29,7 +29,7 @@ const TARGETS = ['webinars/index.html', 'vybing/index.html'];
 const MARK = 'id="tcc-a11y-overrides"';
 
 const OVERRIDES = `    <style ${MARK}>
-      /* TCC accessibility overrides — lift low-contrast utility text on the
+      /* TCC accessibility overrides, lift low-contrast utility text on the
          dark background so the page meets WCAG AA (4.5:1 body, 3:1 large).
          Loaded after the app stylesheet, so these win without touching the bundle. */
       .text-white\\/20, .text-white\\/25, .text-white\\/30, .text-white\\/35 { color: rgba(255, 255, 255, 0.62) !important; }

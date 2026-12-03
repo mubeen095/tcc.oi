@@ -56,5 +56,5 @@ for (const file of files) {
 }
 
 console.log(
-  `restore-instrument-serif — ${APPLY ? 'applied' : 'dry run'}: ${changed} file(s), ${requests} font request(s)`,
+  `restore-instrument-serif, ${APPLY ? 'applied' : 'dry run'}: ${changed} file(s), ${requests} font request(s)`,
 );

@@ -118,4 +118,4 @@ fs.writeFileSync(
   'utf8'
 );
 
-console.log(`sitemap.xml — ${entries.length} URLs (${pages.length} pages scanned)`);
+console.log(`sitemap.xml, ${entries.length} URLs (${pages.length} pages scanned)`);

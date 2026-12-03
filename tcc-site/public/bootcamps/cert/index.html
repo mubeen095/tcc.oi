@@ -22,7 +22,7 @@
       })();
     </script>
     <title>TCC CERT+ Certification | The Coding Company</title>
-    <meta name="description" content="A TCC CERT+ role-based AI certification — what the role does, who hires for it, salary benchmarks and the skills the exam checks." id="metaDesc" />
+    <meta name="description" content="A TCC CERT+ role-based AI certification, what the role does, who hires for it, salary benchmarks and the skills the exam checks." id="metaDesc" />
     <link rel="canonical" href="https://thecodingcompany.io/bootcamps/cert/" />
     <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/tcc-favicon-32.png" />
@@ -293,7 +293,7 @@
 
         <section class="tier-section" style="margin-top:56px">
           <div class="eyebrow">The CERT+ ladder for this role</div>
-          <p style="color:var(--muted);margin:12px 0 22px;max-width:62ch">Every role has four certifications — one per tier. Start at Foundation and climb, or jump in at the tier that matches your experience.</p>
+          <p style="color:var(--muted);margin:12px 0 22px;max-width:62ch">Every role has four certifications, one per tier. Start at Foundation and climb, or jump in at the tier that matches your experience.</p>
           <div class="tier-grid" id="tierGrid"></div>
         </section>
 
@@ -328,7 +328,7 @@
               <div class="eyebrow">Where this credential maps</div>
               <h3 style="font-family: 'Gilroy', 'Inter', system-ui, sans-serif;font-weight:400;font-size:clamp(24px,3vw,32px);margin:12px 0 0">Employers that hire for this role</h3>
             </div>
-            <span class="hiring-flag"><span class="dot"></span>Illustrative &mdash; not a live feed</span>
+            <span class="hiring-flag"><span class="dot"></span>Illustrative, not a live feed</span>
           </div>
           <div class="company-grid" id="companies"></div>
           <div class="note">
@@ -373,7 +373,7 @@
 
     <footer>
       <div class="wrap foot-in">
-        <span>&copy; <span id="yr">2022</span> The Coding Company — TCC CERT+</span>
+        <span>&copy; <span id="yr">2022</span> The Coding Company, TCC CERT+</span>
         <nav class="foot-links">
           <a href="../">CERT+ catalogue</a>
           <a href="/learn">Learn</a>
@@ -394,15 +394,15 @@
         function esc(s) {
           return String(s).replace(/[&<>"]/g, function (c) {
             return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
-          });
-        }
+ });
+ }
 
-        /* Badge mark + monogram are shared with the catalogue — see /assets/js/cert-badge.js */
-        var badgeSvg = window.certBadgeSvg;
-        var initials = window.certInitials;
+ /* Badge mark + monogram are shared with the catalogue, see /assets/js/cert-badge.js */
+ var badgeSvg = window.certBadgeSvg;
+ var initials = window.certInitials;
 
-        /* relative URLs that work both served and from file:// */
-        function isFile() { return location.protocol === 'file:'; }
+ /* relative URLs that work both served and from file:// */
+ function isFile() { return location.protocol === 'file:'; }
         function backUrl() {
           if (isFile()) return '../index.html';
           return location.pathname.replace(/\/cert\/?(index\.html)?$/, '/') || '/bootcamps/';
@@ -468,9 +468,9 @@
         document.getElementById('roleLine').innerHTML = 'Designed for <strong>' + esc(cert.role) + '</strong> roles in <strong>' + esc(cert.industry) + '</strong>.';
         document.getElementById('validates').textContent = 'Validates ' + d.validates + '.';
 
-        /* "Also matches" — the real-world job titles that resolve to this role. */
-        (function () {
-          var box = document.getElementById('aliasLine');
+ /* "Also matches", the real-world job titles that resolve to this role. */
+ (function () {
+ var box = document.getElementById('aliasLine');
           if (!box || !CERT.aliases) return;
           var key = cert.role.toLowerCase();
           var titles = Object.keys(CERT.aliases).filter(function (k) {
@@ -507,10 +507,10 @@
           return '<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:var(--muted2)">' + x[0] + '</span><span style="color:#fff;font-weight:500;text-align:right">' + esc(x[1]) + '</span></div>';
         }).join('');
 
-        /* tier ladder — the 4 certifications for this role */
-        var byTier = {};
-        CERT.siblings(cert).forEach(function (c) { byTier[c.level] = c; });
-        document.getElementById('tierGrid').innerHTML = CERT.tiers.map(function (t) {
+ /* tier ladder, the 4 certifications for this role */
+ var byTier = {};
+ CERT.siblings(cert).forEach(function (c) { byTier[c.level] = c; });
+ document.getElementById('tierGrid').innerHTML = CERT.tiers.map(function (t) {
           var c = byTier[t];
           if (!c) return '';
           var isOn = c.id === cert.id;

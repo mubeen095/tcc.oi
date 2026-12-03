@@ -495,7 +495,7 @@ for (const [groupKey, selectors] of groups) {
 
 const lines = [];
 lines.push('/* ============================================================================');
-lines.push(' * tcc-theme-pages.css  —  GENERATED, do not edit by hand.');
+lines.push(' * tcc-theme-pages.css, GENERATED, do not edit by hand.');
 lines.push(' * Regenerate: node scripts/build-theme-css.mjs');
 lines.push(' *');
 lines.push(' * Light-mode overrides for the content components of every page family,');

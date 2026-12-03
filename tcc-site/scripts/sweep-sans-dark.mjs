@@ -125,7 +125,7 @@ for (const file of targets) {
   }
 }
 
-console.log(`sweep-sans-dark — ${DRY ? 'DRY RUN' : 'applied'}`);
+console.log(`sweep-sans-dark, ${DRY ? 'DRY RUN' : 'applied'}`);
 console.log(`  files rewritten      : ${stats.files}`);
 console.log(`  theme boot replaced  : ${stats.boot}`);
 console.log(`  color-scheme set dark: ${stats.scheme}`);

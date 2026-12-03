@@ -47,10 +47,10 @@ const NAV = [
 ];
 
 const LEVELS = [
-  { name: 'Intern', type: 'INTERN', experience: '0–6 months', scope: 'Learn the system' },
-  { name: 'Associate', type: 'FULL_TIME', experience: '0–2 years', scope: 'Run the work' },
-  { name: 'Executive', type: 'FULL_TIME', experience: '2–4 years', scope: 'Own a number' },
-  { name: 'Senior', type: 'FULL_TIME', experience: '4–7 years', scope: 'Design the system' },
+  { name: 'Intern', type: 'INTERN', experience: '0 to 6 months', scope: 'Learn the system' },
+  { name: 'Associate', type: 'FULL_TIME', experience: '0 to 2 years', scope: 'Run the work' },
+  { name: 'Executive', type: 'FULL_TIME', experience: '2 to 4 years', scope: 'Own a number' },
+  { name: 'Senior', type: 'FULL_TIME', experience: '4 to 7 years', scope: 'Design the system' },
   { name: 'Manager', type: 'FULL_TIME', experience: '7+ years', scope: 'Own the function' },
 ];
 
@@ -58,7 +58,7 @@ const LEVELS = [
 
 const COMMON_REQUIREMENTS = [
   'Clear written English. You will be judged on how precisely you explain your own work.',
-  'Comfort with AI tools in the workflow — using them, checking them, and saying when you did.',
+  'Comfort with AI tools in the workflow, using them, checking them, and saying when you did.',
   'Evidence over adjectives: a project, a campaign, a spreadsheet, or a process you can walk us through.',
   'Willingness to work remote-first with a small team, and to ask for context instead of guessing.',
 ];
@@ -74,7 +74,7 @@ const FUNCTIONS = [
     lede:
       'You will talk to people who are deciding whether to spend a year changing their career. That conversation has to be honest, specific, and useful even when the answer is no. We hire across five levels because the only way to get good at that conversation is to have it, review it, and have it again.',
     intro:
-      'Inside Sales at TCC is not a script farm. It is a small, measurable team that owns the first real conversation a candidate has with us — and is expected to tell people when a programme is wrong for them.',
+      'Inside Sales at TCC is not a script farm. It is a small, measurable team that owns the first real conversation a candidate has with us, and is expected to tell people when a programme is wrong for them.',
     whatYouDo:
       'You will work inbound and outbound conversations for CERT+, Placement Partner and cohort enrolments, keep the CRM honest, and feed what you hear back into the product and marketing teams.',
     ladderFocus: [
@@ -113,7 +113,7 @@ const FUNCTIONS = [
           'Keep CRM stages and notes accurate enough for someone else to take over.',
         ],
         requirements: [
-          '0–2 years in sales, support, admissions, or a customer-facing role.',
+          '0 to 2 years in sales, support, admissions, or a customer-facing role.',
           'Evidence of hitting a target, quota, or measurable service level.',
           'Comfort with a CRM and a structured pipeline.',
           'Able to explain a product accurately without overselling it.',
@@ -130,7 +130,7 @@ const FUNCTIONS = [
           'Hand over complete, honest context to enrolment and placement teams.',
         ],
         requirements: [
-          '2–4 years of consultative sales or admissions experience.',
+          '2 to 4 years of consultative sales or admissions experience.',
           'A track record of consistent target attainment over at least four quarters.',
           'Strong discovery instincts: you ask one more question before pitching.',
           'Comfort discussing price, outcomes and eligibility without evasion.',
@@ -139,7 +139,7 @@ const FUNCTIONS = [
       {
         level: 'Senior',
         summary:
-          'You take the conversations that need judgement — senior professionals, employer-sponsored candidates, and edge cases — and you make the rest of the team better at them.',
+          'You take the conversations that need judgement, senior professionals, employer-sponsored candidates, and edge cases, and you make the rest of the team better at them.',
         responsibilities: [
           'Handle complex and high-consideration conversations end to end.',
           'Coach associates and executives through recorded-call reviews.',
@@ -147,7 +147,7 @@ const FUNCTIONS = [
           'Improve forecast accuracy by keeping stage definitions honest.',
         ],
         requirements: [
-          '4–7 years in sales or admissions, including senior or enterprise conversations.',
+          '4 to 7 years in sales or admissions, including senior or enterprise conversations.',
           'Experience coaching others with a repeatable review method.',
           'Comfortable owning a forecast and being measured on its accuracy.',
           'Able to challenge a weak process without waiting for permission.',
@@ -195,7 +195,7 @@ const FUNCTIONS = [
       {
         level: 'Intern',
         summary:
-          'A six-month internship in a small marketing team. You will research, draft, publish and review — and you will learn why most draft copy gets cut in half.',
+          'A six-month internship in a small marketing team. You will research, draft, publish and review, and you will learn why most draft copy gets cut in half.',
         responsibilities: [
           'Research audiences, competitors and search demand for assigned topics.',
           'Draft short-form content, email copy and landing-page sections for review.',
@@ -212,7 +212,7 @@ const FUNCTIONS = [
       {
         level: 'Associate',
         summary:
-          'You own a channel and the quality of what ships on it. Expect to write, publish, measure, and rewrite — with feedback that is specific rather than polite.',
+          'You own a channel and the quality of what ships on it. Expect to write, publish, measure, and rewrite, with feedback that is specific rather than polite.',
         responsibilities: [
           'Own one channel: lifecycle email, organic social, or content distribution.',
           'Write briefs that a designer or editor can execute without a meeting.',
@@ -220,7 +220,7 @@ const FUNCTIONS = [
           'Report channel performance honestly, including what did not work.',
         ],
         requirements: [
-          '0–2 years in content, marketing, communications or a related role.',
+          '0 to 2 years in content, marketing, communications or a related role.',
           'A portfolio with at least two pieces you wrote and shipped.',
           'Comfort with analytics basics: source, conversion, retention.',
           'Editing discipline: you cut adjectives before adding them.',
@@ -237,7 +237,7 @@ const FUNCTIONS = [
           'Run experiments with a stated hypothesis and a stopping rule.',
         ],
         requirements: [
-          '2–4 years of campaign or content marketing experience.',
+          '2 to 4 years of campaign or content marketing experience.',
           'Evidence of a campaign you owned end to end, with numbers.',
           'Able to write for a working professional without talking down to them.',
           'Comfort with paid media budgets and basic attribution.',
@@ -254,7 +254,7 @@ const FUNCTIONS = [
           'Raise lead quality by tightening audience and message, not just volume.',
         ],
         requirements: [
-          '4–7 years in marketing, with ownership of a programme or category.',
+          '4 to 7 years in marketing, with ownership of a programme or category.',
           'Strong writing sample and a clear point of view on what good looks like.',
           'Experience managing external partners and a budget.',
           'Able to disagree with a brief and explain why with evidence.',
@@ -286,7 +286,7 @@ const FUNCTIONS = [
     kicker: 'Function 03',
     h1: 'Revenue Operations, <span class="accent">from intern to manager</span>.',
     lede:
-      'RevOps is the function that decides whether the numbers are real. You will own the CRM, the definitions, the routing, the reporting and the forecast — and you will be expected to say when a metric is measuring the wrong thing.',
+      'RevOps is the function that decides whether the numbers are real. You will own the CRM, the definitions, the routing, the reporting and the forecast, and you will be expected to say when a metric is measuring the wrong thing.',
     intro:
       'TCC runs on a small revenue team, so RevOps is not a reporting desk at the end of the process. It sits inside the process: defining stages, fixing data, and making the handover from marketing to sales to enrolment visible.',
     whatYouDo:
@@ -327,7 +327,7 @@ const FUNCTIONS = [
           'Respond to data requests with the definition you used, not just the number.',
         ],
         requirements: [
-          '0–2 years in operations, analytics, CRM administration or similar.',
+          '0 to 2 years in operations, analytics, CRM administration or similar.',
           'Working knowledge of a CRM such as HubSpot or Salesforce.',
           'Able to explain a metric and its limitations in plain English.',
           'Comfort with SQL or spreadsheet automation is a plus, not a gate.',
@@ -344,7 +344,7 @@ const FUNCTIONS = [
           'Build the monthly business review with marketing and sales leads.',
         ],
         requirements: [
-          '2–4 years in RevOps, sales operations, analytics or growth.',
+          '2 to 4 years in RevOps, sales operations, analytics or growth.',
           'Experience owning a CRM data model and a reporting suite.',
           'Able to run a definitions meeting and land a decision.',
           'Comfort with SQL, BI tools and basic automation.',
@@ -361,7 +361,7 @@ const FUNCTIONS = [
           'Build enablement material so the system is used, not worked around.',
         ],
         requirements: [
-          '4–7 years in RevOps or a related systems role.',
+          '4 to 7 years in RevOps or a related systems role.',
           'Experience designing a CRM architecture and integrating adjacent tools.',
           'Able to influence senior stakeholders without formal authority.',
           'Evidence of a system you designed that someone else still runs.',
@@ -393,7 +393,7 @@ const FUNCTIONS = [
     kicker: 'Function 04',
     h1: 'Human Resources, <span class="accent">from intern to manager</span>.',
     lede:
-      'A small company cannot hide behind an HR portal. You will run hiring, onboarding, reviews and the uncomfortable conversations that keep a team healthy — with documentation that is fair, clear and usable.',
+      'A small company cannot hide behind an HR portal. You will run hiring, onboarding, reviews and the uncomfortable conversations that keep a team healthy, with documentation that is fair, clear and usable.',
     intro:
       'HR at TCC covers the full employee lifecycle, not just recruiting. The function exists to make expectations explicit, decisions consistent, and the experience of joining and growing here legible.',
     whatYouDo:
@@ -434,7 +434,7 @@ const FUNCTIONS = [
           'Maintain employee records and the compliance tracker.',
         ],
         requirements: [
-          '0–2 years in HR, recruiting, operations or a people-facing role.',
+          '0 to 2 years in HR, recruiting, operations or a people-facing role.',
           'Experience with an applicant tracker or HRIS.',
           'Able to give a candidate a clear answer without hedging.',
           'Working knowledge of Indian employment basics.',
@@ -451,7 +451,7 @@ const FUNCTIONS = [
           'Support performance cycles with templates, data and follow-up.',
         ],
         requirements: [
-          '2–4 years of HR or talent experience, including full-cycle hiring.',
+          '2 to 4 years of HR or talent experience, including full-cycle hiring.',
           'Experience running structured interviews and scorecards.',
           'Comfort with policy interpretation and careful documentation.',
           'Able to handle a sensitive conversation without avoiding it.',
@@ -468,7 +468,7 @@ const FUNCTIONS = [
           'Use hiring and retention data to diagnose problems early.',
         ],
         requirements: [
-          '4–7 years in HR, with ownership of a people process or programme.',
+          '4 to 7 years in HR, with ownership of a people process or programme.',
           'Experience coaching managers through difficult cases.',
           'A practical grasp of Indian labour and contract requirements.',
           'Able to simplify a process without losing the control it provides.',
@@ -516,7 +516,7 @@ const FUNCTIONS = [
       {
         level: 'Intern',
         summary:
-          'A six-month internship for someone who wants real ledger exposure. You will record, verify and file — and learn why an unreconciled account is a future problem.',
+          'A six-month internship for someone who wants real ledger exposure. You will record, verify and file, and learn why an unreconciled account is a future problem.',
         responsibilities: [
           'Enter invoices, receipts and payment records accurately.',
           'Support bank and payment-gateway reconciliations.',
@@ -541,7 +541,7 @@ const FUNCTIONS = [
           'Prepare payroll inputs and maintain supporting records.',
         ],
         requirements: [
-          '0–2 years in accounts, bookkeeping or finance operations.',
+          '0 to 2 years in accounts, bookkeeping or finance operations.',
           'Working knowledge of Tally, Zoho Books or a comparable system.',
           'Accuracy under deadline and a habit of tying out to source.',
           'Familiarity with GST basics and invoice requirements.',
@@ -558,7 +558,7 @@ const FUNCTIONS = [
           'Maintain the fixed-asset, prepayment and accrual schedules.',
         ],
         requirements: [
-          '2–4 years in accounting or finance operations.',
+          '2 to 4 years in accounting or finance operations.',
           'Experience closing books and preparing management reports.',
           'Working knowledge of Indian statutory filings and deadlines.',
           'Able to explain a variance without hiding it in a footnote.',
@@ -575,7 +575,7 @@ const FUNCTIONS = [
           'Improve processes across collections, payouts and reconciliations.',
         ],
         requirements: [
-          '4–7 years in finance, with ownership of budgeting or audit.',
+          '4 to 7 years in finance, with ownership of budgeting or audit.',
           'Strong modelling skills and a clear writing style for variance notes.',
           'Experience with audits, controls and statutory coordination.',
           'Able to challenge a spending decision with a defensible number.',
@@ -787,7 +787,7 @@ function write(route, html) {
 }
 
 function mailto(role) {
-  return `mailto:${EMAIL}?subject=${encodeURIComponent(`Application — ${role}`)}`;
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(`Application, ${role}`)}`;
 }
 
 function levelFor(role) {
@@ -834,7 +834,7 @@ write(
     extraLd: [hubLd],
     body: `
     <h2>Five functions. Five levels. One hiring bar.</h2>
-    <p>We do not run a separate "senior only" track. Each function below is published with the same ladder — Intern, Associate, Executive, Senior, Manager — because the work is learnable and the standard should be visible at every rung.</p>
+    <p>We do not run a separate "senior only" track. Each function below is published with the same ladder, Intern, Associate, Executive, Senior, Manager, because the work is learnable and the standard should be visible at every rung.</p>
     <p>If you are applying below the level a role is written for, say so. We would rather read an honest application than a stretched one.</p>
 
     <div class="fn-grid">
@@ -859,7 +859,7 @@ ${FUNCTIONS.map(
 
     <h2 id="how-we-hire">How we hire</h2>
     <div class="steps">
-      <div class="step"><b>Application</b><p>A CV and one piece of evidence relevant to the role. A campaign, a dashboard, a process note, a call recording — something you can talk about. No cover letter template.</p></div>
+      <div class="step"><b>Application</b><p>A CV and one piece of evidence relevant to the role. A campaign, a dashboard, a process note, a call recording, something you can talk about. No cover letter template.</p></div>
       <div class="step"><b>Work sample</b><p>A short, scoped exercise that mirrors the job. We tell you the time box in advance and we do not ask for unpaid production work.</p></div>
       <div class="step"><b>Conversation</b><p>Two interviews: one on craft, one on judgement and working style. You will meet the person you would report to, not a panel of strangers.</p></div>
       <div class="step"><b>Decision</b><p>We aim to reply to every complete application within 10 working days. If we are slower, we will tell you why and give you a date.</p></div>
@@ -933,7 +933,7 @@ FUNCTIONS.forEach((fn, index) => {
     route,
     shell({
       route,
-      title: `${fn.name} jobs — Intern to Manager | TCC Careers`,
+      title: `${fn.name} jobs, Intern to Manager | TCC Careers`,
       desc: `Open ${fn.name} roles at The Coding Company, from intern to manager. Responsibilities, requirements and how to apply for each level.`,
       kicker: `Careers · ${fn.kicker}`,
       crumb: fn.name,
@@ -961,7 +961,7 @@ ${ladder}
 ${roleCards}
 
     <h2>How to apply</h2>
-    <p>Email <a class="inline" href="${mailto(`${fn.name} open application`)}">${EMAIL}</a> with <strong>${fn.name} — the level</strong> in the subject line. Attach your CV and one link or file that shows the work. A short note on why this function, in your own words, is more useful than a cover letter template. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and include the role title.</p>
+    <p>Email <a class="inline" href="${mailto(`${fn.name} open application`)}">${EMAIL}</a> with <strong>${fn.name}, the level</strong> in the subject line. Attach your CV and one link or file that shows the work. A short note on why this function, in your own words, is more useful than a cover letter template. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and include the role title.</p>
     <p>If you are between two levels, apply for the lower one and tell us what evidence you think supports the higher one. We will tell you honestly which conversation we are having.</p>
 
     <div class="actions">

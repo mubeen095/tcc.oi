@@ -117,7 +117,7 @@ for (const file of files) {
   }
 }
 
-console.log(`use-growthx-fonts — ${APPLY ? 'applied' : 'dry run'}`);
+console.log(`use-growthx-fonts, ${APPLY ? 'applied' : 'dry run'}`);
 console.log(`  files rewritten : ${stats.files}`);
 console.log(`  Newsreader rules: ${stats.serif} (${stats.selectors.size} selectors)`);
 console.log(`  Gilroy rules    : ${stats.gilroy}`);

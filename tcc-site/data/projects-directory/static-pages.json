@@ -15,7 +15,7 @@
         {
           "heading": "Why We Built This",
           "paragraphs": [
-            "Public open-source lists are an incredible community effort, but navigating them can be overwhelming. This catalog was created to make these resources more accessible — providing structured navigation, alternative comparisons, and curated recommendations so developers can find the right tool faster."
+            "Public open-source lists are an incredible community effort, but navigating them can be overwhelming. This catalog was created to make these resources more accessible, providing structured navigation, alternative comparisons, and curated recommendations so developers can find the right tool faster."
           ]
         },
         {
@@ -35,8 +35,8 @@
             "Without these projects and their contributors, this directory would not be possible. Thank you!"
           ],
           "items": [
-            "sindresorhus/awesome — The original awesome list, a curated collection of awesome lists covering virtually every topic in software development.",
-            "awesome-selfhosted/awesome-selfhosted — A comprehensive list of self-hosted software and services that you can run on your own servers."
+            "sindresorhus/awesome, The original awesome list, a curated collection of awesome lists covering virtually every topic in software development.",
+            "awesome-selfhosted/awesome-selfhosted, A comprehensive list of self-hosted software and services that you can run on your own servers."
           ]
         },
         {

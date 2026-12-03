@@ -30,7 +30,7 @@
     <meta property="og:url" content="https://thecodingcompany.io/prep+/companies/adobe/2026/" />
     <meta property="og:site_name" content="The Coding Company" />
     <meta property="og:image" content="https://thecodingcompany.io/assets/img/og/companies/adobe.svg" />
-    <meta property="article:modified_time" content="2026-11-30" />
+    <meta property="article:modified_time" content="30 November 2026" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Adobe 2026 Practice Edition | TCC Prep+" />
     <meta name="twitter:description" content="Original TCC practice edition for Adobe, 2026: Technical Round → Coding Round. Scored in your browser with a per-topic readiness report." />
@@ -848,7 +848,7 @@
                 <div class="round-chip reveal" data-round="0">
                   <span class="rn-num">1</span>
                   <span class="rn-t">Technical Round</span>
-                  <span class="rn-s">Core CS fundamentals — DBMS, OS, networking, OOP, DSA and complexity.</span>
+                  <span class="rn-s">Core CS fundamentals, DBMS, OS, networking, OOP, DSA and complexity.</span>
                   <span class="rn-state">Ready</span>
                 </div>
                 <div class="round-chip reveal locked" data-round="1">
@@ -864,7 +864,7 @@
             <div class="container" id="cpu">
               <div class="cpu-bar">
                 <span class="cpu-clock" id="cpu-clock">--:--</span>
-                <span class="cpu-prog" id="cpu-prog">Round 1 — Technical Round</span>
+                <span class="cpu-prog" id="cpu-prog">Round 1, Technical Round</span>
                 <button class="btn btn-sm" type="button" id="cpu-next">Start round 1</button>
               </div>
               <div class="cpu-resume" id="cpu-resume" hidden></div>
@@ -961,7 +961,7 @@
     </script>
     <script>
       (function () {
-        var ROUNDS = [{"kind":"tech","name":"Technical Round","blurb":"Core CS fundamentals — DBMS, OS, networking, OOP, DSA and complexity.","minutes":10,"sections":[{"name":"Technical (CS Fundamentals)","topic":"Technical (CS Fundamentals)","questions":[{"q":"In OOP, what does an abstract class require of subclasses?","o":["Nothing","Implementation of abstract methods","A constructor only","A static method"],"a":1,"e":"Concrete subclasses must implement the abstract methods declared by the parent.","t":"OOP"},{"q":"Which traversal produces sorted output from a binary search tree?","o":["Pre-order","In-order","Post-order","Level-order"],"a":1,"e":"In-order traversal of a BST visits nodes in ascending key order.","t":"Data Structures"},{"q":"Which layer of the OSI model routes packets between networks?","o":["Data link","Network","Transport","Session"],"a":1,"e":"The network layer (layer 3) handles logical addressing and routing.","t":"Networking"},{"q":"What is memoisation?","o":["Caching results of subproblems","Writing documentation","Compressing code","Freeing memory"],"a":0,"e":"Memoisation stores subproblem results so they are not recomputed — the core of dynamic programming.","t":"Algorithms"},{"q":"What does an index primarily speed up?","o":["Inserts","Deletes","Reads","Schema changes"],"a":2,"e":"Indexes speed reads at the cost of slower writes, because the index must be maintained too.","t":"DBMS"},{"q":"Which is a property of a good hash function?","o":["Frequent collisions","Uniform distribution","Sequential output","Reversible for all inputs"],"a":1,"e":"Uniform distribution minimises collisions and keeps lookups near O(1).","t":"Data Structures"},{"q":"What is the purpose of a try/catch block?","o":["Speed up code","Handle exceptions gracefully","Declare variables","Free memory"],"a":1,"e":"It lets a program recover from or report runtime errors instead of crashing.","t":"Programming"},{"q":"Binary search requires which precondition?","o":["Unique elements","A sorted array","Even length","Numeric keys"],"a":1,"e":"Binary search only works when the search space is ordered.","t":"Algorithms"}]}]},{"kind":"code","name":"Coding Round","blurb":"Write code and run it against every visible test case in this TCC edition.","minutes":45,"problems":[{"id":"count-vowels","title":"Count vowels and consonants","difficulty":"Easy","topic":"Strings","statement":"Given a string, return the number of vowels and the number of consonants in it. Ignore spaces and punctuation.","examples":[{"input":"s = \"TCC Prep\"","output":"vowels 2, consonants 4","why":"e is a vowel; T, C, C, P, r are consonants."}],"approach":"Lowercase the string, then walk it once, counting characters that are letters and checking membership in the vowel set.","complexity":"Time O(n), space O(1)","goal":"Do not count spaces or punctuation.","cases":[{"input":"TCC Prep","output":"vowels 2, consonants 4"},{"input":"aeiou","output":"vowels 5, consonants 0"}],"starter":{"python":"def count(s):\n    v = c = 0\n    for ch in s.lower():\n        if ch.isalpha():\n            if ch in \"aeiou\": v += 1\n            else: c += 1\n    return f\"vowels {v}, consonants {c}\"\n\nprint(count(\"TCC Prep\"))","javascript":"function count(s) {\n  let v = 0, c = 0;\n  for (const ch of s.toLowerCase()) {\n    if (/[a-z]/.test(ch)) { if (\"aeiou\".includes(ch)) v++; else c++; }\n  }\n  return `vowels ${v}, consonants ${c}`;\n}\nconsole.log(count(\"TCC Prep\"));","java":"public class Main {\n  public static void main(String[] a){\n    String s=\"TCC Prep\".toLowerCase(); int v=0,c=0;\n    for(char ch:s.toCharArray()) if(Character.isLetter(ch)){ if(\"aeiou\".indexOf(ch)>=0) v++; else c++; }\n    System.out.println(\"vowels \"+v+\", consonants \"+c);\n  }\n}","cpp":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n  string s=\"TCC Prep\"; int v=0,c=0;\n  for(char ch:s){ char l=tolower(ch); if(isalpha((unsigned char)l)){ if(string(\"aeiou\").find(l)!=string::npos) v++; else c++; } }\n  cout<<\"vowels \"<<v<<\", consonants \"<<c;\n}"}},{"id":"reverse-string","title":"Reverse a string in place","difficulty":"Easy","topic":"Two pointers","statement":"Given a string (as an array of characters), reverse it in place using O(1) extra space and return the result.","examples":[{"input":"s = \"hello\"","output":"\"olleh\"","why":"Swapping from both ends inward reverses the string."}],"approach":"Use two pointers, one at each end. Swap the characters and move both inward until they meet. No extra array is needed.","complexity":"Time O(n), space O(1)","goal":"Do not allocate a second string of length n.","cases":[{"input":"hello","output":"olleh"},{"input":"abcd","output":"dcba"},{"input":"x","output":"x"}],"starter":{"python":"def reverse_string(s):\n    s = list(s)\n    i, j = 0, len(s) - 1\n    while i < j:\n        s[i], s[j] = s[j], s[i]\n        i, j = i + 1, j - 1\n    return \"\".join(s)\n\nprint(reverse_string(\"hello\"))","javascript":"function reverseString(s) {\n  const a = s.split(\"\");\n  let i = 0, j = a.length - 1;\n  while (i < j) { [a[i], a[j]] = [a[j], a[i]]; i++; j--; }\n  return a.join(\"\");\n}\nconsole.log(reverseString(\"hello\"));","java":"public class Main {\n  public static String reverse(String s) {\n    char[] a = s.toCharArray();\n    int i = 0, j = a.length - 1;\n    while (i < j) { char t = a[i]; a[i] = a[j]; a[j] = t; i++; j--; }\n    return new String(a);\n  }\n  public static void main(String[] x){ System.out.println(reverse(\"hello\")); }\n}","cpp":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n  string s=\"hello\";\n  int i=0,j=s.size()-1;\n  while(i<j) swap(s[i++],s[j--]);\n  cout<<s;\n}"}}]}];
+        var ROUNDS = [{"kind":"tech","name":"Technical Round","blurb":"Core CS fundamentals, DBMS, OS, networking, OOP, DSA and complexity.","minutes":10,"sections":[{"name":"Technical (CS Fundamentals)","topic":"Technical (CS Fundamentals)","questions":[{"q":"In OOP, what does an abstract class require of subclasses?","o":["Nothing","Implementation of abstract methods","A constructor only","A static method"],"a":1,"e":"Concrete subclasses must implement the abstract methods declared by the parent.","t":"OOP"},{"q":"Which traversal produces sorted output from a binary search tree?","o":["Pre-order","In-order","Post-order","Level-order"],"a":1,"e":"In-order traversal of a BST visits nodes in ascending key order.","t":"Data Structures"},{"q":"Which layer of the OSI model routes packets between networks?","o":["Data link","Network","Transport","Session"],"a":1,"e":"The network layer (layer 3) handles logical addressing and routing.","t":"Networking"},{"q":"What is memoisation?","o":["Caching results of subproblems","Writing documentation","Compressing code","Freeing memory"],"a":0,"e":"Memoisation stores subproblem results so they are not recomputed, the core of dynamic programming.","t":"Algorithms"},{"q":"What does an index primarily speed up?","o":["Inserts","Deletes","Reads","Schema changes"],"a":2,"e":"Indexes speed reads at the cost of slower writes, because the index must be maintained too.","t":"DBMS"},{"q":"Which is a property of a good hash function?","o":["Frequent collisions","Uniform distribution","Sequential output","Reversible for all inputs"],"a":1,"e":"Uniform distribution minimises collisions and keeps lookups near O(1).","t":"Data Structures"},{"q":"What is the purpose of a try/catch block?","o":["Speed up code","Handle exceptions gracefully","Declare variables","Free memory"],"a":1,"e":"It lets a program recover from or report runtime errors instead of crashing.","t":"Programming"},{"q":"Binary search requires which precondition?","o":["Unique elements","A sorted array","Even length","Numeric keys"],"a":1,"e":"Binary search only works when the search space is ordered.","t":"Algorithms"}]}]},{"kind":"code","name":"Coding Round","blurb":"Write code and run it against every visible test case in this TCC edition.","minutes":45,"problems":[{"id":"count-vowels","title":"Count vowels and consonants","difficulty":"Easy","topic":"Strings","statement":"Given a string, return the number of vowels and the number of consonants in it. Ignore spaces and punctuation.","examples":[{"input":"s = \"TCC Prep\"","output":"vowels 2, consonants 4","why":"e is a vowel; T, C, C, P, r are consonants."}],"approach":"Lowercase the string, then walk it once, counting characters that are letters and checking membership in the vowel set.","complexity":"Time O(n), space O(1)","goal":"Do not count spaces or punctuation.","cases":[{"input":"TCC Prep","output":"vowels 2, consonants 4"},{"input":"aeiou","output":"vowels 5, consonants 0"}],"starter":{"python":"def count(s):\n    v = c = 0\n    for ch in s.lower():\n        if ch.isalpha():\n            if ch in \"aeiou\": v += 1\n            else: c += 1\n    return f\"vowels {v}, consonants {c}\"\n\nprint(count(\"TCC Prep\"))","javascript":"function count(s) {\n  let v = 0, c = 0;\n  for (const ch of s.toLowerCase()) {\n    if (/[a-z]/.test(ch)) { if (\"aeiou\".includes(ch)) v++; else c++; }\n  }\n  return `vowels ${v}, consonants ${c}`;\n}\nconsole.log(count(\"TCC Prep\"));","java":"public class Main {\n  public static void main(String[] a){\n    String s=\"TCC Prep\".toLowerCase(); int v=0,c=0;\n    for(char ch:s.toCharArray()) if(Character.isLetter(ch)){ if(\"aeiou\".indexOf(ch)>=0) v++; else c++; }\n    System.out.println(\"vowels \"+v+\", consonants \"+c);\n  }\n}","cpp":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n  string s=\"TCC Prep\"; int v=0,c=0;\n  for(char ch:s){ char l=tolower(ch); if(isalpha((unsigned char)l)){ if(string(\"aeiou\").find(l)!=string::npos) v++; else c++; } }\n  cout<<\"vowels \"<<v<<\", consonants \"<<c;\n}"}},{"id":"reverse-string","title":"Reverse a string in place","difficulty":"Easy","topic":"Two pointers","statement":"Given a string (as an array of characters), reverse it in place using O(1) extra space and return the result.","examples":[{"input":"s = \"hello\"","output":"\"olleh\"","why":"Swapping from both ends inward reverses the string."}],"approach":"Use two pointers, one at each end. Swap the characters and move both inward until they meet. No extra array is needed.","complexity":"Time O(n), space O(1)","goal":"Do not allocate a second string of length n.","cases":[{"input":"hello","output":"olleh"},{"input":"abcd","output":"dcba"},{"input":"x","output":"x"}],"starter":{"python":"def reverse_string(s):\n    s = list(s)\n    i, j = 0, len(s) - 1\n    while i < j:\n        s[i], s[j] = s[j], s[i]\n        i, j = i + 1, j - 1\n    return \"\".join(s)\n\nprint(reverse_string(\"hello\"))","javascript":"function reverseString(s) {\n  const a = s.split(\"\");\n  let i = 0, j = a.length - 1;\n  while (i < j) { [a[i], a[j]] = [a[j], a[i]]; i++; j--; }\n  return a.join(\"\");\n}\nconsole.log(reverseString(\"hello\"));","java":"public class Main {\n  public static String reverse(String s) {\n    char[] a = s.toCharArray();\n    int i = 0, j = a.length - 1;\n    while (i < j) { char t = a[i]; a[i] = a[j]; a[j] = t; i++; j--; }\n    return new String(a);\n  }\n  public static void main(String[] x){ System.out.println(reverse(\"hello\")); }\n}","cpp":"#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n  string s=\"hello\";\n  int i=0,j=s.size()-1;\n  while(i<j) swap(s[i++],s[j--]);\n  cout<<s;\n}"}}]}];
         var COMPANY = "Adobe";
         var COMPANY_ID = "adobe";
         var YEAR = "2026";
@@ -1063,7 +1063,7 @@
 
           function paint() {
             var q = flat[idx];
-            prog.textContent = 'Round ' + (current + 1) + ' — ' + round.name + ' · Q' + (idx + 1) + '/' + flat.length;
+            prog.textContent = 'Round ' + (current + 1) + '' + round.name + ' · Q' + (idx + 1) + '/' + flat.length;
             var html = '<div class="card mt-q"><div class="qa-q"><span class="qn">' + String(idx + 1).padStart(2, '0') +
               '</span><span>' + esc(q.q) + '</span><span class="tag easy" style="white-space:nowrap">' + esc(q.t) + '</span></div><ul class="mt-opts">';
             q.o.forEach(function (opt, oi) {
@@ -1112,7 +1112,7 @@
           });
           bodyEl.innerHTML = '';
           roundComplete();
-          prog.textContent = 'Round ' + (current + 1) + ' complete — ' + correct + '/' + flat.length + ' (' + Math.round((correct / flat.length) * 100) + '%)';
+          prog.textContent = 'Round ' + (current + 1) + ' complete ' + correct + '/' + flat.length + ' (' + Math.round((correct / flat.length) * 100) + '%)';
           clock.textContent = 'done';
           showRoundSummary(round, correct, flat.length, byTopic);
           saveState({ idx: null, answers: null });
@@ -1125,7 +1125,7 @@
           }).join('');
           resultEl.hidden = false;
           resultEl.innerHTML = '<div class="result-score">' + correct + ' / ' + total + '</div>' +
-            '<p class="cpu-sum-sub">' + round.name + ' complete — ' + Math.round((correct / total) * 100) + '%.</p>' +
+            '<p class="cpu-sum-sub">' + round.name + ' complete ' + Math.round((correct / total) * 100) + '%.</p>' +
             '<table class="pd-table"><thead><tr><th>Section</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>';
           resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -1138,7 +1138,7 @@
 
           function paint() {
             var p = round.problems[pIdx];
-            prog.textContent = 'Round ' + (current + 1) + ' — ' + round.name + ' · Problem ' + (pIdx + 1) + '/' + round.problems.length;
+            prog.textContent = 'Round ' + (current + 1) + '' + round.name + ' · Problem ' + (pIdx + 1) + '/' + round.problems.length;
             var lang = 'python';
             var html =
               '<div class="card" style="padding:26px">' +
@@ -1285,7 +1285,7 @@
               out.textContent = 'Live result: ' + passed + ' of ' + cases.length + ' visible cases passed.' +
                 (allPassed ? '' : '\n\nOnly a problem that passes every visible case counts as solved.') +
                 '\n\n' + checks.map(function (c, i) {
-                  return 'Case ' + (i + 1) + ' — ' + (c.ok ? 'passed' : 'failed') +
+                  return 'Case ' + (i + 1) + '' + (c.ok ? 'passed' : 'failed') +
                     '\nInput: ' + c.input +
                     '\nYour output: ' + (c.got || '(empty)') +
                     '\nExpected: ' + c.expected +
@@ -1374,7 +1374,7 @@
           });
           bodyEl.innerHTML = '';
           roundComplete();
-          prog.textContent = 'Round ' + (current + 1) + ' complete — ' + passed + '/' + round.problems.length + ' coding problems passed';
+          prog.textContent = 'Round ' + (current + 1) + ' complete ' + passed + '/' + round.problems.length + ' coding problems passed';
           clock.textContent = 'done';
           saveState({ pIdx: null, solutions: null });
           unlockNextChip();
@@ -1427,7 +1427,7 @@
 
           var improve = weak.map(function (w) {
             return '<div class="improve-item"><span class="ii-t">' + esc(w.name) + '</span>' +
-              '<span class="ii-s">You scored ' + w.c + '/' + w.t + ' (' + w.pct + '%). ' + (w.pct < 50 ? 'This is your biggest gap in this edition — revise it first.' : 'A short revision here would lift your total.') + '</span>' +
+              '<span class="ii-s">You scored ' + w.c + '/' + w.t + ' (' + w.pct + '%). ' + (w.pct < 50 ? 'This is your biggest gap in this edition, revise it first.' : 'A short revision here would lift your total.') + '</span>' +
               '<a href="' + esc(topicHref(w.name)) + '">Revise &rarr;</a></div>';
           }).join('');
 

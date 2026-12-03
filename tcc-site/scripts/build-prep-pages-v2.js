@@ -717,7 +717,7 @@ ${paper.rounds.map((r, i) => `                <div class="round-chip reveal${i =
             <div class="container" id="cpu">
               <div class="cpu-bar">
                 <span class="cpu-clock" id="cpu-clock">--:--</span>
-                <span class="cpu-prog" id="cpu-prog">Round 1 — ${esc(paper.rounds[0].name)}</span>
+                <span class="cpu-prog" id="cpu-prog">Round 1, ${esc(paper.rounds[0].name)}</span>
                 <button class="btn btn-sm" type="button" id="cpu-next">Start round 1</button>
               </div>
               <div class="cpu-resume" id="cpu-resume" hidden></div>
@@ -853,7 +853,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
 
           function paint() {
             var q = flat[idx];
-            prog.textContent = 'Round ' + (current + 1) + ' — ' + round.name + ' · Q' + (idx + 1) + '/' + flat.length;
+            prog.textContent = 'Round ' + (current + 1) + ', ' + round.name + ' · Q' + (idx + 1) + '/' + flat.length;
             var html = '<div class="card mt-q"><div class="qa-q"><span class="qn">' + String(idx + 1).padStart(2, '0') +
               '</span><span>' + esc(q.q) + '</span><span class="tag easy" style="white-space:nowrap">' + esc(q.t) + '</span></div><ul class="mt-opts">';
             q.o.forEach(function (opt, oi) {
@@ -902,7 +902,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
           });
           bodyEl.innerHTML = '';
           roundComplete();
-          prog.textContent = 'Round ' + (current + 1) + ' complete — ' + correct + '/' + flat.length + ' (' + Math.round((correct / flat.length) * 100) + '%)';
+          prog.textContent = 'Round ' + (current + 1) + ' complete, ' + correct + '/' + flat.length + ' (' + Math.round((correct / flat.length) * 100) + '%)';
           clock.textContent = 'done';
           showRoundSummary(round, correct, flat.length, byTopic);
           saveState({ idx: null, answers: null });
@@ -915,7 +915,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
           }).join('');
           resultEl.hidden = false;
           resultEl.innerHTML = '<div class="result-score">' + correct + ' / ' + total + '</div>' +
-            '<p class="cpu-sum-sub">' + round.name + ' complete — ' + Math.round((correct / total) * 100) + '%.</p>' +
+            '<p class="cpu-sum-sub">' + round.name + ' complete, ' + Math.round((correct / total) * 100) + '%.</p>' +
             '<table class="pd-table"><thead><tr><th>Section</th><th>Score</th></tr></thead><tbody>' + rows + '</tbody></table>';
           resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -928,7 +928,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
 
           function paint() {
             var p = round.problems[pIdx];
-            prog.textContent = 'Round ' + (current + 1) + ' — ' + round.name + ' · Problem ' + (pIdx + 1) + '/' + round.problems.length;
+            prog.textContent = 'Round ' + (current + 1) + ', ' + round.name + ' · Problem ' + (pIdx + 1) + '/' + round.problems.length;
             var lang = 'python';
             var html =
               '<div class="card" style="padding:26px">' +
@@ -1075,7 +1075,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
               out.textContent = 'Live result: ' + passed + ' of ' + cases.length + ' visible cases passed.' +
                 (allPassed ? '' : '\\n\\nOnly a problem that passes every visible case counts as solved.') +
                 '\\n\\n' + checks.map(function (c, i) {
-                  return 'Case ' + (i + 1) + ' — ' + (c.ok ? 'passed' : 'failed') +
+                  return 'Case ' + (i + 1) + ', ' + (c.ok ? 'passed' : 'failed') +
                     '\\nInput: ' + c.input +
                     '\\nYour output: ' + (c.got || '(empty)') +
                     '\\nExpected: ' + c.expected +
@@ -1164,7 +1164,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
           });
           bodyEl.innerHTML = '';
           roundComplete();
-          prog.textContent = 'Round ' + (current + 1) + ' complete — ' + passed + '/' + round.problems.length + ' coding problems passed';
+          prog.textContent = 'Round ' + (current + 1) + ' complete, ' + passed + '/' + round.problems.length + ' coding problems passed';
           clock.textContent = 'done';
           saveState({ pIdx: null, solutions: null });
           unlockNextChip();
@@ -1217,7 +1217,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
 
           var improve = weak.map(function (w) {
             return '<div class="improve-item"><span class="ii-t">' + esc(w.name) + '</span>' +
-              '<span class="ii-s">You scored ' + w.c + '/' + w.t + ' (' + w.pct + '%). ' + (w.pct < 50 ? 'This is your biggest gap in this edition — revise it first.' : 'A short revision here would lift your total.') + '</span>' +
+              '<span class="ii-s">You scored ' + w.c + '/' + w.t + ' (' + w.pct + '%). ' + (w.pct < 50 ? 'This is your biggest gap in this edition, revise it first.' : 'A short revision here would lift your total.') + '</span>' +
               '<a href="' + esc(topicHref(w.name)) + '">Revise &rarr;</a></div>';
           }).join('');
 
@@ -1263,7 +1263,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
           var round = ROUNDS[i];
           resultEl.hidden = true;
           nextBtn.hidden = true;
-          prog.textContent = 'Round ' + (i + 1) + ' — ' + round.name;
+          prog.textContent = 'Round ' + (i + 1) + ', ' + round.name;
           startClock(round.minutes, resumeSeconds);
           if (!resumed) RESTORE = null;
           if (round.kind === 'code') renderCode(round);
@@ -1332,7 +1332,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
             : (saved.phase === 'between'
               ? 'Round ' + (saved.current + 1) + ' is complete'
               : 'Round ' + (saved.current + 1) + (typeof saved.idx === 'number' ? ', question ' + (saved.idx + 1) : ''));
-          el.innerHTML = '<span>Welcome back — ' + label + '.</span>' +
+          el.innerHTML = '<span>Welcome back, ' + label + '.</span>' +
             '<button type="button" id="cpu-restart">' + (saved.complete ? 'Retake paper' : 'Start over') + '</button>';
           el.hidden = false;
           $('cpu-restart').addEventListener('click', function () {
@@ -1368,7 +1368,7 @@ function paperScript(rounds, companyName, companyId, year, topicLinks) {
           if (phase === 'idle') {
             nextBtn.hidden = false;
             nextBtn.textContent = 'Start round 1';
-            prog.textContent = 'Round 1 — ' + ROUNDS[0].name;
+            prog.textContent = 'Round 1, ' + ROUNDS[0].name;
             clock.textContent = fmt(ROUNDS[0].minutes * 60);
           } else if (phase === 'between') {
             nextBtn.hidden = false;

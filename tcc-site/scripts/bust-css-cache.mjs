@@ -57,4 +57,4 @@ for (const file of files) {
   }
 }
 
-console.log(`bust-css-cache — ${APPLY ? 'applied' : 'dry run'}: ${changed} file(s), ${refs} reference(s) → ?v=${VERSION}`);
+console.log(`bust-css-cache, ${APPLY ? 'applied' : 'dry run'}: ${changed} file(s), ${refs} reference(s) → ?v=${VERSION}`);

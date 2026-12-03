@@ -496,7 +496,7 @@ const FAMILIES = [
     match: /.*/,
     title: 'The week that would not prioritise',
     skills: ['Prioritisation', 'Communication', 'Judgement'],
-    blurb: 'A normal week on the job — until three people need different things by Friday.',
+    blurb: 'A normal week on the job, until three people need different things by Friday.',
     best: [
       'Ask what decision the request feeds and who else needs it.',
       'Recheck the source before repeating the number.',
@@ -541,7 +541,7 @@ const FAMILIES = [
 const SITUATIONS = [
   { skill: 'Clarify', text: 'It is 9:40am. {stakeholder} drops a vague request about {artifact} on you and calls it urgent.' },
   { skill: 'Verify', text: 'You open {tool} and the numbers do not match what {stakeholder} quoted in the meeting.' },
-  { skill: 'Prioritise', text: 'You find the real problem — and it is bigger than the request.' },
+  { skill: 'Prioritise', text: 'You find the real problem, and it is bigger than the request.' },
   { skill: 'Decide', text: 'Two people want different things from {artifact} by Friday, and both say theirs is the priority.' },
   { skill: 'Communicate', text: 'You have a fix, but it changes something {customer} depends on.' },
   { skill: 'Pressure', text: '{stakeholder} asks for a date you already know you cannot hit.' },

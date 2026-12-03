@@ -176,7 +176,7 @@ function write(route, html) {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/ — the hub
+   /verify/, the hub
    ═════════════════════════════════════════════════════════════════════════ */
 
 const claims = [
@@ -198,7 +198,7 @@ write(
     desc: 'Every claim The Coding Company makes, listed with the evidence behind it. If a claim is not on this page, treat it as marketing rather than fact.',
     eyebrow: 'Verification',
     h1: 'Everything we claim, and how to check it.',
-    lede: 'Most course websites are built so that nothing can be checked. This page is the opposite. Every claim we make is listed here next to the evidence for it — and if a claim is not on this page, treat it as marketing rather than fact.',
+    lede: 'Most course websites are built so that nothing can be checked. This page is the opposite. Every claim we make is listed here next to the evidence for it, and if a claim is not on this page, treat it as marketing rather than fact.',
     body: `
     <div class="callout">
       <p><strong>The rule:</strong> no claim without a click. If a statement cannot be linked to something you can read or test, we do not put it on the site.</p>
@@ -245,7 +245,7 @@ write(
     desc: 'Format, timing, marking and integrity rules for every TCC CERT+ assessment level, published before you enrol rather than after.',
     eyebrow: 'Verification · Assessment',
     h1: 'The assessment, exactly as it runs.',
-    lede: 'Format, timings and marking are fixed before a cohort opens and are not changed mid-cohort. This is the whole specification — there is no second document that says something different.',
+    lede: 'Format, timings and marking are fixed before a cohort opens and are not changed mid-cohort. This is the whole specification, there is no second document that says something different.',
     body: `
     <h2>Format by level</h2>
     <p>Each CERT+ credential ends in one assessment. The level determines how much of it is machine-scored and how much is read by a person.</p>
@@ -291,7 +291,7 @@ write(
     <p>Invalidation is not an accusation of cheating. It means the result cannot be defended to an employer, and a credential that cannot be defended is worth nothing to you.</p>
 
     <h2>What we change, and what we never change</h2>
-    <p>Question content is refreshed between cohorts. That is normal and healthy — questions leak, and a leaked paper measures memory instead of ability.</p>
+    <p>Question content is refreshed between cohorts. That is normal and healthy, questions leak, and a leaked paper measures memory instead of ability.</p>
     <p>What does not change mid-cohort: the number of questions, the time limit, the rubric, the pass mark, or the marking criteria. If any of those must change, it applies to the next cohort and it is announced here with a date.</p>`,
     pager: pager(['Verification hub', '/verify/'], ['How we mark things', '/verify/rubric/']),
   })
@@ -305,7 +305,7 @@ write(
   '/verify/rubric/',
   shell({
     route: '/verify/rubric/',
-    title: 'How we mark things — rubric and pass rules | TCC',
+    title: 'How we mark things, rubric and pass rules | TCC',
     desc: 'The complete marking scheme for the TCC diagnostic and every CERT+ assessment: criteria, weights, performance bands and the pass rule.',
     eyebrow: 'Verification · Marking',
     h1: 'How we mark things.',
@@ -327,7 +327,7 @@ write(
       <table>
         <thead><tr><th>Section</th><th class="num">Questions</th><th class="num">Marks</th><th>What it measures</th></tr></thead>
         <tbody>
-          <tr><td><b>Quantitative</b></td><td class="num">4</td><td class="num">4</td><td>Percentage change, rates, averages, sequential probability — the arithmetic that actually appears in placement papers</td></tr>
+          <tr><td><b>Quantitative</b></td><td class="num">4</td><td class="num">4</td><td>Percentage change, rates, averages, sequential probability, the arithmetic that actually appears in placement papers</td></tr>
           <tr><td><b>Reasoning</b></td><td class="num">5</td><td class="num">5</td><td>Sequences, set overlap, syllogism, inference from a passage, analogies</td></tr>
           <tr><td><b>Technical</b></td><td class="num">4</td><td class="num">4</td><td>Complexity, language semantics, SQL null behaviour, HTTP status codes</td></tr>
           <tr><td><b>Data interpretation</b></td><td class="num">2</td><td class="num">2</td><td>Reading a rate correctly, locating the real drop-off in a funnel</td></tr>
@@ -339,10 +339,10 @@ write(
       <table>
         <thead><tr><th>Score</th><th>Band</th><th>What it means</th></tr></thead>
         <tbody>
-          <tr><td class="num">13–15</td><td><b>Tier-1 ready</b></td><td>You would clear most aptitude rounds today. Remaining work is speed and interview delivery.</td></tr>
-          <tr><td class="num">10–12</td><td><b>Close, with named gaps</b></td><td>Two or three specific topics are costing you marks. Closeable in weeks.</td></tr>
-          <tr><td class="num">6–9</td><td><b>Foundation needs structured work</b></td><td>You know more than you can execute under time pressure. The most common and most improvable profile.</td></tr>
-          <tr><td class="num">0–5</td><td><b>Start from the mechanics</b></td><td>Learn the underlying rules before practising papers, or you lock the errors in.</td></tr>
+          <tr><td class="num">13 to 15</td><td><b>Tier-1 ready</b></td><td>You would clear most aptitude rounds today. Remaining work is speed and interview delivery.</td></tr>
+          <tr><td class="num">10 to 12</td><td><b>Close, with named gaps</b></td><td>Two or three specific topics are costing you marks. Closeable in weeks.</td></tr>
+          <tr><td class="num">6 to 9</td><td><b>Foundation needs structured work</b></td><td>You know more than you can execute under time pressure. The most common and most improvable profile.</td></tr>
+          <tr><td class="num">0 to 5</td><td><b>Start from the mechanics</b></td><td>Learn the underlying rules before practising papers, or you lock the errors in.</td></tr>
         </tbody>
       </table>
     </div>
@@ -353,7 +353,7 @@ write(
       <table>
         <thead><tr><th>Criterion</th><th class="num">Weight</th><th>What earns marks</th></tr></thead>
         <tbody>
-          <tr><td><b>Applied knowledge</b></td><td class="num">30</td><td>Correct, specific use of the concepts the role actually requires. Not definitions — decisions.</td></tr>
+          <tr><td><b>Applied knowledge</b></td><td class="num">30</td><td>Correct, specific use of the concepts the role actually requires. Not definitions, decisions.</td></tr>
           <tr><td><b>Role artifact</b></td><td class="num">45</td><td>A working output a colleague could use on Monday. Correct, complete, and honest about its limits.</td></tr>
           <tr><td><b>Judgement and trade-offs</b></td><td class="num">25</td><td>Why this approach over the alternative, what you gave up, and what would change your mind.</td></tr>
         </tbody>
@@ -369,10 +369,10 @@ write(
       <table>
         <thead><tr><th>Band</th><th class="num">Range</th><th>Descriptor</th></tr></thead>
         <tbody>
-          <tr><td><b>Distinction</b></td><td class="num">85–100</td><td>Would pass review at a good company without supervision. Explains its own limitations and the conditions under which it fails.</td></tr>
-          <tr><td><b>Competent</b></td><td class="num">70–84</td><td>Works, is defensible, and has one clear gap the candidate can name.</td></tr>
-          <tr><td><b>Developing</b></td><td class="num">55–69</td><td>Right direction, incomplete execution, or correct output with weak reasoning.</td></tr>
-          <tr><td><b>Not yet</b></td><td class="num">0–54</td><td>Misunderstands the problem, or produces output that would need to be redone.</td></tr>
+          <tr><td><b>Distinction</b></td><td class="num">85 to 100</td><td>Would pass review at a good company without supervision. Explains its own limitations and the conditions under which it fails.</td></tr>
+          <tr><td><b>Competent</b></td><td class="num">70 to 84</td><td>Works, is defensible, and has one clear gap the candidate can name.</td></tr>
+          <tr><td><b>Developing</b></td><td class="num">55 to 69</td><td>Right direction, incomplete execution, or correct output with weak reasoning.</td></tr>
+          <tr><td><b>Not yet</b></td><td class="num">0 to 54</td><td>Misunderstands the problem, or produces output that would need to be redone.</td></tr>
         </tbody>
       </table>
     </div>
@@ -409,7 +409,7 @@ write(
     lede: 'A rubric proves nothing until you see it applied. Below is one Practitioner-level task answered at distinction, developing and not-yet level, with the reviewer notes that produced each mark.',
     body: `
     <div class="callout">
-      <p><strong>What these are.</strong> Worked exemplars written by our assessment team to calibrate reviewers — not real candidate submissions. We label them this way because presenting invented candidates as real graduates is the exact behaviour this site exists to argue against.</p>
+      <p><strong>What these are.</strong> Worked exemplars written by our assessment team to calibrate reviewers, not real candidate submissions. We label them this way because presenting invented candidates as real graduates is the exact behaviour this site exists to argue against.</p>
     </div>
 
     <h2>The task</h2>
@@ -420,13 +420,13 @@ write(
 
     <div class="sample">
       <div class="sample-head">
-        <b>Exemplar A — distinction</b>
+        <b>Exemplar A, distinction</b>
         <span class="tag good">91 / 100</span>
       </div>
       <div class="sample-body">
         <p><strong>Approach.</strong> Classify on arrival into four routing buckets, draft a first response for three of them, and escalate anything touching billing disputes or security to a human queue before a draft is generated at all.</p>
         <p><strong>Where the model acts alone:</strong> tagging, routing and internal summarisation. No customer-visible text is sent without a human pressing send, because the cost of one wrong refund promise exceeds the saving on a thousand correct drafts.</p>
-        <p><strong>Measurement:</strong> first-response time, percentage of drafts sent without edit, re-open rate within seven days, and a weekly sample of 50 closed tickets read by a human. Re-open rate is the guardrail — speed without it just moves work downstream.</p>
+        <p><strong>Measurement:</strong> first-response time, percentage of drafts sent without edit, re-open rate within seven days, and a weekly sample of 50 closed tickets read by a human. Re-open rate is the guardrail, speed without it just moves work downstream.</p>
         <p><strong>When it fails:</strong> if re-open rate rises above baseline for two consecutive weeks, the auto-draft is switched off for that bucket and the failures are read before the prompt is touched. Models fail in clusters, and clusters are diagnostic.</p>
         <div class="marks">Artifact <b>43/45</b> · Judgement <b>24/25</b> · Applied knowledge <b>24/30</b></div>
         <p><strong>Reviewer note.</strong> Names the failure mode it is optimising against, and picks a guardrail that would actually catch it. Loses points only on model selection: it never says which class of model suits classification versus generation, or why.</p>
@@ -435,7 +435,7 @@ write(
 
     <div class="sample">
       <div class="sample-head">
-        <b>Exemplar B — developing</b>
+        <b>Exemplar B, developing</b>
         <span class="tag warn">62 / 100</span>
       </div>
       <div class="sample-body">
@@ -443,25 +443,25 @@ write(
         <p><strong>Measurement:</strong> track accuracy of categorisation and customer satisfaction.</p>
         <p><strong>When it fails:</strong> retrain the model on the misclassified tickets.</p>
         <div class="marks">Artifact <b>29/45</b> · Judgement <b>13/25</b> · Applied knowledge <b>20/30</b></div>
-        <p><strong>Reviewer note.</strong> The shape is right and the writing is clear, which is why this passes. Three things cost it 29 marks. "Low priority" and "safe to answer automatically" are treated as the same thing, and they are not — a low-priority billing question is still a billing question. Accuracy is stated as a goal with no threshold, so the workflow has no switch. And "retrain the model" is not available to a support team, which means the failure plan is theoretical.</p>
+        <p><strong>Reviewer note.</strong> The shape is right and the writing is clear, which is why this passes. Three things cost it 29 marks. "Low priority" and "safe to answer automatically" are treated as the same thing, and they are not, a low-priority billing question is still a billing question. Accuracy is stated as a goal with no threshold, so the workflow has no switch. And "retrain the model" is not available to a support team, which means the failure plan is theoretical.</p>
       </div>
     </div>
 
     <div class="sample">
       <div class="sample-head">
-        <b>Exemplar C — not yet</b>
+        <b>Exemplar C, not yet</b>
         <span class="tag">38 / 100</span>
       </div>
       <div class="sample-body">
         <p><strong>Approach.</strong> Connect the ticketing system to ChatGPT with an API key. Let it answer all tickets automatically. This reduces workload by 80 percent and improves customer experience.</p>
         <p><strong>Measurement:</strong> number of tickets handled.</p>
         <div class="marks">Artifact <b>14/45</b> · Judgement <b>6/25</b> · Applied knowledge <b>18/30</b></div>
-        <p><strong>Reviewer note.</strong> Fails on the criterion that matters most, which is judgement. There is no human boundary on an irreversible action, no measurement that could detect harm, and a specific performance number with nothing behind it. Note that the applied-knowledge mark is not zero — the candidate knows what an API is. Knowing a tool and being trusted with it are different marks, and only the second one gets you hired.</p>
+        <p><strong>Reviewer note.</strong> Fails on the criterion that matters most, which is judgement. There is no human boundary on an irreversible action, no measurement that could detect harm, and a specific performance number with nothing behind it. Note that the applied-knowledge mark is not zero, the candidate knows what an API is. Knowing a tool and being trusted with it are different marks, and only the second one gets you hired.</p>
       </div>
     </div>
 
     <h2>What this is meant to show</h2>
-    <p>Exemplar B is the one to read twice. It is fluent, plausible and wrong in three specific ways, and it still passes — because a pass means "employable with support", not "finished". A provider that only shows you distinction-level work is showing you its best day, not its standard.</p>`,
+    <p>Exemplar B is the one to read twice. It is fluent, plausible and wrong in three specific ways, and it still passes, because a pass means "employable with support", not "finished". A provider that only shows you distinction-level work is showing you its best day, not its standard.</p>`,
     pager: pager(['How we mark things', '/verify/rubric/'], ['Published stats', '/verify/stats/']),
   })
 );
@@ -475,10 +475,10 @@ write(
   shell({
     route: '/verify/stats/',
     title: 'The numbers we publish, and the ones we refuse to | TCC',
-    desc: 'Our publication rule for pass rates, score spread and placement outcomes — including the metrics we will not report and why.',
+    desc: 'Our publication rule for pass rates, score spread and placement outcomes, including the metrics we will not report and why.',
     eyebrow: 'Verification · Numbers',
     h1: 'The numbers we publish, and the ones we refuse to.',
-    lede: 'Every education company eventually publishes a percentage. Most of them are true and useless — a numerator without a denominator, a window chosen after the fact. Here is our publication rule, fixed in advance.',
+    lede: 'Every education company eventually publishes a percentage. Most of them are true and useless, a numerator without a denominator, a window chosen after the fact. Here is our publication rule, fixed in advance.',
     body: `
     <h2>Where we stand today</h2>
     <div class="card">
@@ -530,10 +530,10 @@ write(
   shell({
     route: '/verify/team/',
     title: 'Who writes and reviews our papers | The Coding Company',
-    desc: 'How TCC papers are written, reviewed and calibrated — and the rule we apply to instructor names, photographs and biographies.',
+    desc: 'How TCC papers are written, reviewed and calibrated, and the rule we apply to instructor names, photographs and biographies.',
     eyebrow: 'Verification · People',
     h1: 'Who writes the papers.',
-    lede: 'You are not looking at headshots. That is deliberate, and this page explains why — along with the process behind every question you sit.',
+    lede: 'You are not looking at headshots. That is deliberate, and this page explains why, along with the process behind every question you sit.',
     body: `
     <h2>The rule about people</h2>
     <div class="callout">
@@ -551,7 +551,7 @@ write(
     </ol>
 
     <h2>What the reviewer sees</h2>
-    <p>Reviewers mark blind against a candidate ID. They see your artifact, your disclosure of AI use, and the rubric. They do not see your name, your college, your city, or what you paid — because all four change how people mark, and not in a direction that helps you.</p>
+    <p>Reviewers mark blind against a candidate ID. They see your artifact, your disclosure of AI use, and the rubric. They do not see your name, your college, your city, or what you paid, because all four change how people mark, and not in a direction that helps you.</p>
 
     <h2>Named instructors, published before each cohort</h2>
     <p>Before a cohort opens, this page lists the people teaching it: name, what they have shipped, and a link to verify it. If that list is not here, the cohort is not open, and any page suggesting otherwise is out of date.</p>
@@ -677,14 +677,14 @@ write(
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /enrol/ — payment for accepted members
+   /enrol/, payment for accepted members
    ═════════════════════════════════════════════════════════════════════════ */
 
 write(
   '/enrol/',
   shell({
     route: '/enrol/',
-    title: 'Complete your enrolment — ₹14,999 cohort fee | TCC',
+    title: 'Complete your enrolment, ₹14,999 cohort fee | TCC',
     desc: 'Pay your cohort fee after acceptance. What the fee includes, what it does not, and how the refund window works before you enter card details.',
     eyebrow: 'Enrolment',
     h1: 'Complete your enrolment.',

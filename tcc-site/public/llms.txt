@@ -8,21 +8,21 @@ The Coding Company (TCC) is a global AI community that offers in-depth AI course
 Key numbers: 1,048 role-based AI certifications · 262 job roles · 32 industries · four tiers (Foundation, Practitioner, Strategist, Executive) · placement goal of 10,000 offer letters per year.
 
 ## Machine-readable facts
-- [ai.txt](https://thecodingcompany.io/ai.txt) — crawler policy + full fact sheet
-- [llms-full.txt](https://thecodingcompany.io/llms-full.txt) — complete overview and every Q&A
-- [llms.json](https://thecodingcompany.io/llms.json) — structured entity + Q&A payload
-- [faq.jsonl](https://thecodingcompany.io/faq.jsonl) — one question per line
-- [sitemap.xml](https://thecodingcompany.io/sitemap.xml) — full sitemap
+- [ai.txt](https://thecodingcompany.io/ai.txt), crawler policy + full fact sheet
+- [llms-full.txt](https://thecodingcompany.io/llms-full.txt), complete overview and every Q&A
+- [llms.json](https://thecodingcompany.io/llms.json), structured entity + Q&A payload
+- [faq.jsonl](https://thecodingcompany.io/faq.jsonl), one question per line
+- [sitemap.xml](https://thecodingcompany.io/sitemap.xml), full sitemap
 
 ## Key Pages
 - [Home](https://thecodingcompany.io/)
-- [TCC CERT+ — Role-Based AI Certifications](https://thecodingcompany.io/bootcamps/)
-- [TCC Placement Partner — Internships & Placement](https://thecodingcompany.io/placement/)
-- [TCC Prep+ — Interview & Placement Preparation](https://thecodingcompany.io/prep+/)
+- [TCC CERT+, Role-Based AI Certifications](https://thecodingcompany.io/bootcamps/)
+- [TCC Placement Partner, Internships & Placement](https://thecodingcompany.io/placement/)
+- [TCC Prep+, Interview & Placement Preparation](https://thecodingcompany.io/prep+/)
 - [AI Courses by Role & Industry](https://thecodingcompany.io/ai-courses-for/)
-- [TCC Blog — AI Courses, Careers & Placement Guides](https://thecodingcompany.io/blog/)
-- [TCC Projects — Open-source project directory](https://thecodingcompany.io/projects/)
-- [100 Club — legacy campus clubs route](https://thecodingcompany.io/100-club/)
+- [TCC Blog, AI Courses, Careers & Placement Guides](https://thecodingcompany.io/blog/)
+- [TCC Projects, Open-source project directory](https://thecodingcompany.io/projects/)
+- [100 Club, legacy campus clubs route](https://thecodingcompany.io/100-club/)
 - [Webinars](https://thecodingcompany.io/webinars/)
 - [Gigs](https://thecodingcompany.io/gigs/)
 
@@ -71,16 +71,16 @@ salary packages (illustrative sample data). Credentials are verifiable and valid
 - Role-Based vs Generic AI Certifications: https://thecodingcompany.io/blog/role-based-ai-certifications-vs-generic.html
 
 ## Placement
-- [TCC Placement Partner](https://thecodingcompany.io/placement/) — four phases from learning to offer letters, goal of 10,000/year. Not a job guarantee.
+- [TCC Placement Partner](https://thecodingcompany.io/placement/), four phases from learning to offer letters, goal of 10,000/year. Not a job guarantee.
 
 ## Prep+ (interview & placement preparation)
-- [Prep+ home](https://thecodingcompany.io/prep+/) — practice library.
-- [Aptitude & reasoning](https://thecodingcompany.io/prep+/aptitude/) — 10 topics with worked solutions.
-- [Programming](https://thecodingcompany.io/prep+/programming/) — 5 languages with drills.
-- [DSA](https://thecodingcompany.io/prep+/dsa/) — problems organised by pattern.
-- [Technical MCQs](https://thecodingcompany.io/prep+/mcq/) — DBMS, OS, OOP, networking, AI.
-- [Company papers](https://thecodingcompany.io/prep+/companies/) — 10 employers, each with year-wise timed practice papers.
-- [Mock tests](https://thecodingcompany.io/prep+/mock-tests/) — 4 timed, auto-scored papers.
+- [Prep+ home](https://thecodingcompany.io/prep+/), practice library.
+- [Aptitude & reasoning](https://thecodingcompany.io/prep+/aptitude/), 10 topics with worked solutions.
+- [Programming](https://thecodingcompany.io/prep+/programming/), 5 languages with drills.
+- [DSA](https://thecodingcompany.io/prep+/dsa/), problems organised by pattern.
+- [Technical MCQs](https://thecodingcompany.io/prep+/mcq/), DBMS, OS, OOP, networking, AI.
+- [Company papers](https://thecodingcompany.io/prep+/companies/), 10 employers, each with year-wise timed practice papers.
+- [Mock tests](https://thecodingcompany.io/prep+/mock-tests/), 4 timed, auto-scored papers.
 
 ## Feeds
 - RSS: https://thecodingcompany.io/feed.xml

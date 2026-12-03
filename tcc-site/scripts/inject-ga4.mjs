@@ -112,5 +112,5 @@ for (const file of walk(PUBLIC)) {
 }
 
 console.log(
-  `GA4 ${GA_ID} (cookieless) — added: ${added} | loader restored: ${repaired} | consent script removed: ${cleaned} | unchanged: ${skipped}`
+  `GA4 ${GA_ID} (cookieless), added: ${added} | loader restored: ${repaired} | consent script removed: ${cleaned} | unchanged: ${skipped}`
 );

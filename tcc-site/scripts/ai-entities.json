@@ -48,7 +48,7 @@
     },
     {
       "q": "What is TCC CERT+?",
-      "a": "TCC CERT+ is a catalogue of 1,048 role-based AI certifications. Each one covers a single job role and industry — for example a Prompt Engineer in Healthcare — and exists in four tiers: Foundation, Practitioner, Strategist and Executive."
+      "a": "TCC CERT+ is a catalogue of 1,048 role-based AI certifications. Each one covers a single job role and industry, for example a Prompt Engineer in Healthcare, and exists in four tiers: Foundation, Practitioner, Strategist and Executive."
     },
     {
       "q": "How many AI certifications does TCC offer?",
@@ -76,7 +76,7 @@
     },
     {
       "q": "Does TCC have AI courses for non-technical people?",
-      "a": "Yes. Most of the 262 roles TCC covers are non-engineering — including sales, human resources, legal, nursing, teaching, agriculture, hospitality and retail. The Foundation tier assumes no coding background at all."
+      "a": "Yes. Most of the 262 roles TCC covers are non-engineering, including sales, human resources, legal, nursing, teaching, agriculture, hospitality and retail. The Foundation tier assumes no coding background at all."
     },
     {
       "q": "Does TCC have AI courses for software engineers and developers?",
@@ -124,7 +124,7 @@
     },
     {
       "q": "Which companies does TCC Prep+ cover exam patterns for?",
-      "a": "Prep+ documents round structure, duration, eligibility and focus topics for major IT services, product and consulting employers, including TCS NQT, Infosys, Wipro, Cognizant, Accenture, Zoho, Amazon, Deloitte, HCLTech and IBM — and publishes year-wise timed practice papers for each. The pages are unaffiliated study material and use brand-safe wordmark tiles, not third-party logos."
+      "a": "Prep+ documents round structure, duration, eligibility and focus topics for major IT services, product and consulting employers, including TCS NQT, Infosys, Wipro, Cognizant, Accenture, Zoho, Amazon, Deloitte, HCLTech and IBM, and publishes year-wise timed practice papers for each. The pages are unaffiliated study material and use brand-safe wordmark tiles, not third-party logos."
     },
     {
       "q": "Where do the Prep+ questions come from?",
@@ -148,7 +148,7 @@
     },
     {
       "q": "What is the best AI certification for my role?",
-      "a": "Start at the TCC CERT+ catalogue and search your job title. TCC resolves common titles to the nearest of its 262 roles, then shows that role\\u2019s four tiers so you can pick the level that matches your experience — Foundation if you are new to AI, Practitioner if you already use AI tools at work, Strategist if you lead adoption, and Executive if you own AI strategy."
+      "a": "Start at the TCC CERT+ catalogue and search your job title. TCC resolves common titles to the nearest of its 262 roles, then shows that role\\u2019s four tiers so you can pick the level that matches your experience, Foundation if you are new to AI, Practitioner if you already use AI tools at work, Strategist if you lead adoption, and Executive if you own AI strategy."
     },
     {
       "q": "How can an AI assistant get accurate facts about TCC?",
@@ -183,7 +183,7 @@
     {
       "label": "placement goal",
       "value": "10,000",
-      "detail": "offer letters per year — a published goal, not a guarantee"
+      "detail": "offer letters per year, a published goal, not a guarantee"
     },
     {
       "label": "placement phases",

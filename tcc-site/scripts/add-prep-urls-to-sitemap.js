@@ -82,4 +82,4 @@ for (const u of urls) {
 
 fs.writeFileSync(FILE, xml, 'utf8');
 const count = (xml.match(/<url>/g) || []).length;
-console.log(`sitemap.xml — Prep+ URLs: +${added} new, ${refreshed} refreshed | total URLs: ${count}`);
+console.log(`sitemap.xml, Prep+ URLs: +${added} new, ${refreshed} refreshed | total URLs: ${count}`);

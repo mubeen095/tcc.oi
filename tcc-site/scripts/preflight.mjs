@@ -31,9 +31,9 @@ function check(condition, label, remedy, severity = 'error') {
   if (condition) {
     ok.push(label);
   } else if (severity === 'warn') {
-    warnings.push(`${label} — ${remedy}`);
+    warnings.push(`${label}, ${remedy}`);
   } else {
-    problems.push(`${label} — ${remedy}`);
+    problems.push(`${label}, ${remedy}`);
   }
 }
 
@@ -73,7 +73,7 @@ const cohort = resolveCohort();
 check(
   cohort.state !== 'none',
   'Upcoming cohort published',
-  'every date in data/cohorts.json is in the past — add the next cohort',
+  'every date in data/cohorts.json is in the past, add the next cohort',
   'warn'
 );
 
@@ -83,7 +83,7 @@ if (cohort.cohort) {
     homepage.includes('cohort-line') &&
       !homepage.includes('<!-- cohort:hero --><!-- /cohort:hero -->'),
     'Homepage cohort line rendered',
-    'run node scripts/build-cohorts.mjs — the marker is empty'
+    'run node scripts/build-cohorts.mjs, the marker is empty'
   );
 }
 
@@ -96,7 +96,7 @@ if (fs.existsSync(outcomesFile)) {
     check(
       hasAggregates,
       'Outcome aggregates populated',
-      'public/outcomes/data.json has no aggregates — /outcomes/ will show its pre-launch state',
+      'public/outcomes/data.json has no aggregates, /outcomes/ will show its pre-launch state',
       'warn'
     );
     if (hasAggregates) {
@@ -104,10 +104,10 @@ if (fs.existsSync(outcomesFile)) {
       check(Boolean(data.updated), 'Outcome update date', 'add an "updated" date to data.json', 'warn');
     }
   } catch (e) {
-    problems.push(`public/outcomes/data.json is not valid JSON — ${e.message}`);
+    problems.push(`public/outcomes/data.json is not valid JSON, ${e.message}`);
   }
 } else {
-  warnings.push('public/outcomes/data.json is missing — /outcomes/ will fall back to its pre-launch state');
+  warnings.push('public/outcomes/data.json is missing, /outcomes/ will fall back to its pre-launch state');
 }
 
 /* ── 4. Lead paths ──────────────────────────────────────────────────────── */
@@ -159,7 +159,7 @@ for (const file of walkHtml(PUBLIC)) {
 check(
   noCover === 0,
   'Every page opts into viewport-fit=cover',
-  `${noCover} page(s) missing it — run node scripts/fix-viewport.mjs`
+  `${noCover} page(s) missing it, run node scripts/fix-viewport.mjs`
 );
 check(
   zoomLocked === 0,
@@ -169,7 +169,7 @@ check(
 
 /* ── report ─────────────────────────────────────────────────────────────── */
 console.log('');
-console.log(`preflight — ${ok.length} ok · ${warnings.length} warning(s) · ${problems.length} problem(s)`);
+console.log(`preflight, ${ok.length} ok · ${warnings.length} warning(s) · ${problems.length} problem(s)`);
 
 if (warnings.length) {
   console.log('');

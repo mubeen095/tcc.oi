@@ -2,7 +2,7 @@
 // All exercises use a model, endpoint or sandbox the learner controls.
 
 const refs = {
-  owasp: { id: "owasp-llm-top-10", label: "OWASP GenAI Security Project — LLM Top 10", url: "https://genai.owasp.org/llm-top-10/" },
+  owasp: { id: "owasp-llm-top-10", label: "OWASP GenAI Security Project, LLM Top 10", url: "https://genai.owasp.org/llm-top-10/" },
   atlas: { id: "mitre-atlas", label: "MITRE ATLAS", url: "https://atlas.mitre.org/" },
   rmf: { id: "nist-ai-rmf", label: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework" },
   pyrit: { id: "pyrit", label: "Microsoft PyRIT", url: "https://github.com/microsoft/PyRIT" },

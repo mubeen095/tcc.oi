@@ -181,10 +181,10 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
     </div>
 
     <div id="outcomes-grid" class="grid" hidden>
-      <div class="card"><div class="k">Highest package</div><div class="v" data-key="highest_package">—</div><div class="n" data-key="highest_package_note"></div></div>
-      <div class="card"><div class="k">Median package</div><div class="v" data-key="median_package">—</div><div class="n" data-key="median_package_note"></div></div>
-      <div class="card"><div class="k">Offers in scope</div><div class="v" data-key="offers">—</div><div class="n" data-key="offers_note"></div></div>
-      <div class="card"><div class="k">Hiring companies</div><div class="v" data-key="companies">—</div><div class="n" data-key="companies_note"></div></div>
+      <div class="card"><div class="k">Highest package</div><div class="v" data-key="highest_package"></div><div class="n" data-key="highest_package_note"></div></div>
+      <div class="card"><div class="k">Median package</div><div class="v" data-key="median_package"></div><div class="n" data-key="median_package_note"></div></div>
+      <div class="card"><div class="k">Offers in scope</div><div class="v" data-key="offers"></div><div class="n" data-key="offers_note"></div></div>
+      <div class="card"><div class="k">Hiring companies</div><div class="v" data-key="companies"></div><div class="n" data-key="companies_note"></div></div>
     </div>
 
     <div class="meta" id="outcomes-meta"></div>
@@ -286,7 +286,7 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
         body: JSON.stringify(body),
       }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
-          if (res.ok) { status.textContent = 'Thanks — our placement team will call you shortly.'; form.reset(); }
+          if (res.ok) { status.textContent = 'Thanks, our placement team will call you shortly.'; form.reset(); }
           else { status.textContent = res.j && res.j.error ? res.j.error : 'Something went wrong. Please try again.'; }
         }).catch(function () { status.textContent = 'Network error. Please try again.'; });
     });

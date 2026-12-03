@@ -82,7 +82,7 @@ const RULES = [
   [/\bFree interview and placement preparation\b/g, 'Interview and placement preparation'],
   [/\bfree interview & placement preparation\b/gi, 'interview & placement preparation'],
   [/\bFree interview & placement preparation\b/g, 'Interview & placement preparation'],
-  [/Prep\+ — Free /g, 'Prep+ — '],
+  [/Prep\+ — Free /g, 'Prep+ '],
 
   /* ── non-Prep pages ────────────────────────────────────────────────── */
   [/\bfree tools, libraries, and frameworks\b/gi, 'tools, libraries, and frameworks'],

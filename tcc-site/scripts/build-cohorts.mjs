@@ -66,7 +66,7 @@ const label = res.cohort
   ? `${res.cohort.label} · ${res.cohort.start} · applications close ${res.cohort.applyBy}`
   : 'no upcoming cohort';
 
-console.log(`cohorts — ${state}: ${label} | pages written: ${written} | missing slots: ${missing}`);
+console.log(`cohorts, ${state}: ${label} | pages written: ${written} | missing slots: ${missing}`);
 if (state === 'none') {
-  console.log('  ! every cohort in data/cohorts.json is in the past — add the next one');
+  console.log('  ! every cohort in data/cohorts.json is in the past, add the next one');
 }

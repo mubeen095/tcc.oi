@@ -117,7 +117,7 @@ const BANK = {
   coding: [
     { q: 'What is the output of the pseudo-code: x = 10; y = 3; print x % y + x / y (integer division)?', options: ['4', '3', '5', '6'], answer: 0, explain: '10 % 3 = 1 and 10 / 3 (integer) = 3, so 1 + 3 = 4.' },
     { q: 'Which loop is guaranteed to execute at least once?', options: ['for', 'while', 'do-while', 'foreach'], answer: 2, explain: 'A do-while tests its condition after the body, so the body runs at least once.' },
-    { q: 'What does the following do: for (i = n; i > 0; i = i / 2)?', options: ['Runs n times', 'Runs about log₂(n) times', 'Runs n² times', 'Infinite loop'], answer: 1, explain: 'Halving each iteration reaches 0 in about log₂(n) steps — the classic binary-search complexity.' },
+    { q: 'What does the following do: for (i = n; i > 0; i = i / 2)?', options: ['Runs n times', 'Runs about log₂(n) times', 'Runs n² times', 'Infinite loop'], answer: 1, explain: 'Halving each iteration reaches 0 in about log₂(n) steps, the classic binary-search complexity.' },
     { q: 'In an array of size n, what is the time complexity of accessing the k-th element?', options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], answer: 0, explain: 'Arrays give constant-time random access because the address is computed directly from the index.' },
     { q: 'What is the value of (5 AND 3) in bitwise terms?', options: ['1', '2', '7', '8'], answer: 0, explain: '5 = 101₂ and 3 = 011₂. AND gives 001₂ = 1.' },
     { q: 'Which data structure works on First In First Out?', options: ['Stack', 'Queue', 'Tree', 'Heap'], answer: 1, explain: 'A queue is FIFO; a stack is LIFO.' },

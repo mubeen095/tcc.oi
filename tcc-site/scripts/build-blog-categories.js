@@ -130,7 +130,7 @@ function render(c) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     '@id': url + '#collection',
-    name: `${c.crumb} — TCC Blog`,
+    name: `${c.crumb}, TCC Blog`,
     description: c.sub,
     url,
     inLanguage: 'en',
@@ -169,20 +169,20 @@ function render(c) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${c.name} — TCC Blog</title>
+<title>${c.name}, TCC Blog</title>
     <meta name="description" content="${c.sub.replace(/"/g, '&quot;')}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content="The Coding Company" />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="${url}" />
-    <meta property="og:title" content="${c.name} — TCC Blog" />
+    <meta property="og:title" content="${c.name}, TCC Blog" />
     <meta property="og:description" content="${c.sub.replace(/"/g, '&quot;')}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${url}" />
     <meta property="og:site_name" content="The Coding Company" />
     <meta property="og:image" content="${img}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="alternate" type="application/rss+xml" title="TCC Blog — AI Courses, Certifications &amp; Placement" href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="TCC Blog, AI Courses, Certifications &amp; Placement" href="/feed.xml" />
     <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/tcc-favicon-96.png" />

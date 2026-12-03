@@ -39,7 +39,7 @@ function page(ind) {
   const roles = Object.keys(ind.roles).sort();
   const roleCount = roles.length;
   const title = `${ind.name} AI Certification | TCC CERT+`;
-  const desc = `Role-based AI certifications and AI courses for ${ind.name.toLowerCase()} professionals. ${ind.count} credentials across ${roleCount} roles — Foundation to Executive. Learn AI for your job with TCC CERT+.`;
+  const desc = `Role-based AI certifications and AI courses for ${ind.name.toLowerCase()} professionals. ${ind.count} credentials across ${roleCount} roles, Foundation to Executive. Learn AI for your job with TCC CERT+.`;
   const url = `${BASE}/ai-courses-for/${ind.id}/`;
 
   const roleCards = roles.map((role) => {
@@ -57,9 +57,9 @@ function page(ind) {
   /* ── AI-search layer (AEO/GEO) ──────────────────────────────────────────
      Assistants are asked "what is the best AI certification for a nurse?"
      The answer has to be structured, so each hub carries:
-       • FAQPage    — the exact long-tail question, answered directly
-       • ItemList   — every credential in this industry, so it can be cited
-       • mentions   — the industry hub, catalogue and placement pages       */
+       • FAQPage, the exact long-tail question, answered directly
+       • ItemList, every credential in this industry, so it can be cited
+       • mentions, the industry hub, catalogue and placement pages       */
   const sampleRole = roles[0] || ind.name;
   const sampleUrl = `${BASE}/bootcamps/cert/?id=${encodeURIComponent(
     ind.roles[sampleRole].Foundation ||
@@ -144,7 +144,7 @@ function page(ind) {
             acc.push({
               '@type': 'ListItem',
               position: acc.length + 1,
-              name: `TCC CERT+ ${role} — ${t}`,
+              name: `TCC CERT+ ${role}, ${t}`,
               url: `${BASE}/bootcamps/cert/?id=${encodeURIComponent(cid)}`
             });
           });
@@ -230,7 +230,7 @@ function page(ind) {
     <main class="wrap">
       <div class="crumbs"><a href="/">Home</a> / <a href="/ai-courses-for/">AI Courses by Role</a> / <span>${esc(ind.name)}</span></div>
       <h1>AI Certification &amp; AI Courses for ${esc(ind.name)} Professionals</h1>
-      <p class="sub">TCC CERT+ offers <strong>${ind.count} role-based AI certifications</strong> across <strong>${roleCount} ${esc(ind.name.toLowerCase())} roles</strong>, from Foundation to Executive. Each credential is built around what you actually do at work — not generic AI theory.</p>
+      <p class="sub">TCC CERT+ offers <strong>${ind.count} role-based AI certifications</strong> across <strong>${roleCount} ${esc(ind.name.toLowerCase())} roles</strong>, from Foundation to Executive. Each credential is built around what you actually do at work, not generic AI theory.</p>
       <a class="cta" href="/bootcamps/">Explore all TCC CERT+ certifications</a>
 
       <h2>Choose your role</h2>

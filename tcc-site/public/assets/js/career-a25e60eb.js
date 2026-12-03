@@ -32,28 +32,28 @@
 
   var DATA = {
     "ai-ml": {
-      market: "AI/ML is the fastest-growing hiring vertical in Indian tech — enterprise AI (BFSI, retail, healthcare) and product startups hire across ML engineering, MLOps and applied-research roles.",
+      market: "AI/ML is the fastest-growing hiring vertical in Indian tech, enterprise AI (BFSI, retail, healthcare) and product startups hire across ML engineering, MLOps and applied-research roles.",
       scopes: [
-        ["Machine Learning Engineer", "Builds and ships ML models to production — feature engineering, training pipelines, evaluation and monitoring across BFSI, retail, e-commerce and healthcare."],
-        ["Data Scientist", "Answers business questions with data — experimentation, forecasting and stakeholder-facing analytics in product companies and consultancies."],
-        ["MLOps Engineer", "Operationalises ML — CI/CD for models, model registries, feature stores and drift monitoring; one of the biggest skill gaps in enterprise AI."],
+        ["Machine Learning Engineer", "Builds and ships ML models to production, feature engineering, training pipelines, evaluation and monitoring across BFSI, retail, e-commerce and healthcare."],
+        ["Data Scientist", "Answers business questions with data, experimentation, forecasting and stakeholder-facing analytics in product companies and consultancies."],
+        ["MLOps Engineer", "Operationalises ML, CI/CD for models, model registries, feature stores and drift monitoring; one of the biggest skill gaps in enterprise AI."],
         ["AI Research Engineer", "Works on novel architectures, RAG pipelines and fine-tuning in applied-research teams and GenAI-focused startups."]
       ],
       roles: [["ML Engineer", 7, 26, 52], ["Data Scientist", 6, 22, 42], ["MLOps Engineer", 8, 28, 55], ["Computer Vision Engineer", 7, 25, 48]],
       graph: [[0, 6], [2, 14], [5, 26], [8, 40], [10, 52], [12, 70]],
-      firms: [["Fractal", "AI & analytics engineers (GenAI, risk)"], ["Tredence", "Data science & ML (retail, CPG)"], ["Gnani.ai", "NLP / voice AI engineers"], ["Yellow.ai", "Conversational-AI & LLM engineers"], ["Murai.ai", "Enterprise AI platforms"], ["Meesho", "ML — ranking, pricing, feed"]],
+      firms: [["Fractal", "AI & analytics engineers (GenAI, risk)"], ["Tredence", "Data science & ML (retail, CPG)"], ["Gnani.ai", "NLP / voice AI engineers"], ["Yellow.ai", "Conversational-AI & LLM engineers"], ["Murai.ai", "Enterprise AI platforms"], ["Meesho", "ML, ranking, pricing, feed"]],
       events: [
-        ["Smart India Hackathon", "National 36-hour buildathon solving real ministry/PSU problems — a strong hiring pipeline into startups and product firms."],
+        ["Smart India Hackathon", "National 36-hour buildathon solving real ministry/PSU problems, a strong hiring pipeline into startups and product firms."],
         ["Flipkart GRiD", "Flagship campus challenge with ML and SDE tracks and direct interview pipelines."],
         ["Microsoft Engage", "Mentored 4-6 week program with a hiring funnel into Microsoft-ready talent."]
       ]
     },
     "gen-ai": {
-      market: "Generative AI is the biggest new hiring wave in tech — Indian startups build on LLMs for enterprise knowledge, voice, agents and copilots; GenAI engineer demand grew over 3× in 2025.",
+      market: "Generative AI is the biggest new hiring wave in tech, Indian startups build on LLMs for enterprise knowledge, voice, agents and copilots; GenAI engineer demand grew over 3× in 2025.",
       scopes: [
         ["Generative AI Engineer", "Builds RAG systems, LLM applications and agentic workflows on OpenAI, Anthropic, Cohere, Gemini and open-weight models."],
-        ["LLM / Agent Engineer", "Designs multi-agent systems, tool calling, routing and evals — the first skill set AI startups hire."],
-        ["AI Product Engineer", "Ships AI features end-to-end — prompt engineering, fine-tuning, guardrails — mixing product thinking with model harnesses."],
+        ["LLM / Agent Engineer", "Designs multi-agent systems, tool calling, routing and evals, the first skill set AI startups hire."],
+        ["AI Product Engineer", "Ships AI features end-to-end, prompt engineering, fine-tuning, guardrails, mixing product thinking with model harnesses."],
         ["Evals & Safety Specialist", "Owns evaluation suites, red-teaming and guardrail quality across model platforms."]
       ],
       roles: [["GenAI Engineer", 8, 30, 58], ["LLM / Agent Engineer", 9, 32, 62], ["RAG Engineer", 8, 28, 55], ["AI Application Engineer", 7, 26, 50]],
@@ -66,16 +66,16 @@
       ]
     },
     "cyber-security": {
-      market: "Cybersecurity hiring in India is white-hot — Digital India, BFSI and cloud adoption have created a large talent gap; entry roles span SOC, GRC and product security.",
+      market: "Cybersecurity hiring in India is white-hot, Digital India, BFSI and cloud adoption have created a large talent gap; entry roles span SOC, GRC and product security.",
       scopes: [
         ["Security Analyst (SOC)", "Monitors threats, triages alerts and responds to incidents for MSSPs, BFSI and government agencies."],
-        ["Penetration Tester / Red Teamer", "Probes applications and infrastructure for exploitable flaws — hired by product firms and consultancies."],
-        ["Application Security Engineer", "Builds security into the SDLC — SAST/DAST, secure code review and CI/CD security gates."],
-        ["GRC & Compliance Analyst", "Aligns organisations to ISO 27001, DPDP 2023, RBI and SEBI mandates — a compliance boom role."]
+        ["Penetration Tester / Red Teamer", "Probes applications and infrastructure for exploitable flaws, hired by product firms and consultancies."],
+        ["Application Security Engineer", "Builds security into the SDLC, SAST/DAST, secure code review and CI/CD security gates."],
+        ["GRC & Compliance Analyst", "Aligns organisations to ISO 27001, DPDP 2023, RBI and SEBI mandates, a compliance boom role."]
       ],
       roles: [["Security Analyst", 5, 16, 30], ["Penetration Tester", 6, 18, 35], ["AppSec Engineer", 7, 22, 40], ["Cloud Security Engineer", 8, 28, 55]],
       graph: [[0, 5], [2, 11], [5, 19], [8, 29], [10, 40], [12, 55]],
-      firms: [["CloudSEK", "Threat intel & OSINT engineers"], ["Cyble", "CTI — SOC & research roles"], ["Safe Security", "Quant-cyber / risk specialists"], ["TAC Security", "Vulnerability mgmt engineers"], ["Seconize", "Cyber GRC platform roles"], ["BigTech GCCs", "Blue-team & cloud security"]],
+      firms: [["CloudSEK", "Threat intel & OSINT engineers"], ["Cyble", "CTI, SOC & research roles"], ["Safe Security", "Quant-cyber / risk specialists"], ["TAC Security", "Vulnerability mgmt engineers"], ["Seconize", "Cyber GRC platform roles"], ["BigTech GCCs", "Blue-team & cloud security"]],
       events: [
         ["Smart India Hackathon (Security)", "Government problem statements in cyber defence."],
         ["Null / DefCamp meetups", "Security community meets with CTFs and recruiter networking."],
@@ -83,16 +83,16 @@
       ]
     },
     "fullstack": {
-      market: "Full-stack is the backbone of Indian product engineering — every startup hires frontend + backend + database generalists; the hottest demand is React/Node or React/Python with cloud exposure.",
+      market: "Full-stack is the backbone of Indian product engineering, every startup hires frontend + backend + database generalists; the hottest demand is React/Node or React/Python with cloud exposure.",
       scopes: [
-        ["Full-Stack Developer", "Ships features across frontend, APIs and databases in product startups — the default builder role."],
+        ["Full-Stack Developer", "Ships features across frontend, APIs and databases in product startups, the default builder role."],
         ["Frontend Engineer", "Specialises in React/Next.js, performance and design systems for consumer and enterprise products."],
         ["Backend / API Engineer", "Designs services, microservices and integrations in Node, Go or Python; very strong in fintech."],
-        ["Solutions Engineer", "Pre-sales + engineering hybrid — rare, well paid and always in demand at SaaS companies."]
+        ["Solutions Engineer", "Pre-sales + engineering hybrid, rare, well paid and always in demand at SaaS companies."]
       ],
       roles: [["Full-Stack Developer", 6, 22, 40], ["Frontend Engineer", 6, 20, 36], ["Backend Engineer", 7, 24, 45], ["Solutions Engineer", 8, 26, 48]],
       graph: [[0, 5], [2, 11], [5, 22], [8, 33], [10, 44], [12, 60]],
-      firms: [["Razorpay", "Full-stack — payments & fintech scale"], ["Zoho", "Product dev (Node/Go/React)"], ["Freshworks", "React full-stack for SaaS"], ["Chargebee", "Full-stack & backend billing"], ["Postman", "API-tooling engineers"], ["BrowserStack", "Testing-infra full-stack"]],
+      firms: [["Razorpay", "Full-stack, payments & fintech scale"], ["Zoho", "Product dev (Node/Go/React)"], ["Freshworks", "React full-stack for SaaS"], ["Chargebee", "Full-stack & backend billing"], ["Postman", "API-tooling engineers"], ["BrowserStack", "Testing-infra full-stack"]],
       events: [
         ["Flipkart GRiD", "Full-stack + ML campus challenge with PPOs."],
         ["HackerEarth / HackerRank challenges", "Company-sponsored coding challenges with direct calls."],
@@ -100,16 +100,16 @@
       ]
     },
     "cloud-computing": {
-      market: "Every product firm is now cloud-native — DevOps, SRE and platform roles outpace generalists, and India is a global hub for cloud operations teams.",
+      market: "Every product firm is now cloud-native, DevOps, SRE and platform roles outpace generalists, and India is a global hub for cloud operations teams.",
       scopes: [
         ["DevOps / Cloud Engineer", "Builds CI/CD, containerised workloads and AWS/Azure/GCP infrastructure for product and enterprise teams."],
         ["SRE (Site Reliability Engineer)", "Owns uptime, scaling and incident response at consumer-scale startups and banks."],
-        ["Platform Engineer", "Builds internal developer platforms — Kubernetes, IaC, golden paths — the fastest-growing infra role."],
-        ["Cloud Security Engineer", "Hardens cloud estates — IAM, networking and compliance for BFSI and regulated sectors."]
+        ["Platform Engineer", "Builds internal developer platforms, Kubernetes, IaC, golden paths, the fastest-growing infra role."],
+        ["Cloud Security Engineer", "Hardens cloud estates, IAM, networking and compliance for BFSI and regulated sectors."]
       ],
       roles: [["DevOps Engineer", 6, 20, 38], ["Cloud Engineer (AWS/Azure)", 7, 24, 44], ["SRE", 8, 28, 52], ["Platform Engineer", 8, 30, 55]],
       graph: [[0, 6], [2, 13], [5, 22], [8, 32], [10, 42], [12, 58]],
-      firms: [["Niveus Solutions", "GCP consult — DevOps & cloud engineers"], ["CloudThat", "Cloud consulting & delivery roles"], ["Zscaler (India)", "Cloud security engineering"], ["Druva", "Cloud data protection engineers"], ["Netcore Cloud", "Infra + SRE for martech"], ["Atlassian (India)", "Cloud platform engineers"]],
+      firms: [["Niveus Solutions", "GCP consult, DevOps & cloud engineers"], ["CloudThat", "Cloud consulting & delivery roles"], ["Zscaler (India)", "Cloud security engineering"], ["Druva", "Cloud data protection engineers"], ["Netcore Cloud", "Infra + SRE for martech"], ["Atlassian (India)", "Cloud platform engineers"]],
       events: [
         ["Cloud community hackathons", "AWS/Google community events with recruiter-led hiring tracks."],
         ["Smart India Hackathon (Cloud)", "Ministry problem statements in cloud infrastructure."],
@@ -117,11 +117,11 @@
       ]
     },
     "blockchain": {
-      market: "Indian Web3 hiring is niche but recovering — exchanges, zero-knowledge tooling and institutional custody pay above market for solid engineers; fintech and tokenised assets drive the roles.",
+      market: "Indian Web3 hiring is niche but recovering, exchanges, zero-knowledge tooling and institutional custody pay above market for solid engineers; fintech and tokenised assets drive the roles.",
       scopes: [
         ["Blockchain Developer", "Implements smart contracts (Solidity/Rust), token standards and EVM chains for fintech and exchanges."],
-        ["Web3 Full-Stack Engineer", "Builds dApps — frontends, wallet integrations and indexers for decentralised products."],
-        ["Smart-Contract Auditor", "Reviews protocol code for vulnerabilities — the top-earning niche in Web3 security."],
+        ["Web3 Full-Stack Engineer", "Builds dApps, frontends, wallet integrations and indexers for decentralised products."],
+        ["Smart-Contract Auditor", "Reviews protocol code for vulnerabilities, the top-earning niche in Web3 security."],
         ["DeFi / Tokenomics Engineer", "Designs protocol logic, yield mechanics and token flows for lending and asset products."]
       ],
       roles: [["Blockchain Developer", 6, 20, 38], ["Web3 Engineer", 6, 20, 40], ["Smart-Contract Auditor", 8, 30, 60], ["Protocol Engineer", 10, 34, 68]],
@@ -134,16 +134,16 @@
       ]
     },
     "accounting": {
-      market: "AI is reshaping accounting & audit — automation of invoicing, reconciliation, compliance and audit evidence is creating hybrid roles that pair accounting expertise with ERP and AI skills; controllership, tax-tech and audit analytics hire steadily.",
+      market: "AI is reshaping accounting & audit, automation of invoicing, reconciliation, compliance and audit evidence is creating hybrid roles that pair accounting expertise with ERP and AI skills; controllership, tax-tech and audit analytics hire steadily.",
       scopes: [
         ["AI-Enabled Accountant", "Uses AI tools (Tally Prime, Zoho Books, QuickBooks AI, copilots) to automate bookkeeping, reconciliations and reporting."],
-        ["Audit Analytics Specialist", "Applies continuous-monitoring and anomaly-detection tools in statutory and internal audit — Big-4 run AI-enabled audit platforms."],
-        ["Finance Automation / RPA Analyst", "Builds workflows in the finance function — invoice matching and AP/AR automation with RPA and LLM tools."],
-        ["Tax & Compliance Technologist", "Automates GST/TDS/income-tax filing and compliance using platform tech — Clear-style firms are major hirers."]
+        ["Audit Analytics Specialist", "Applies continuous-monitoring and anomaly-detection tools in statutory and internal audit, Big-4 run AI-enabled audit platforms."],
+        ["Finance Automation / RPA Analyst", "Builds workflows in the finance function, invoice matching and AP/AR automation with RPA and LLM tools."],
+        ["Tax & Compliance Technologist", "Automates GST/TDS/income-tax filing and compliance using platform tech, Clear-style firms are major hirers."]
       ],
       roles: [["Accounts Executive (AI tools)", 4, 9, 15], ["Audit Associate (Big-4)", 5, 14, 28], ["Finance Automation Specialist", 6, 16, 30], ["Financial Controller", 9, 25, 46]],
       graph: [[0, 4], [2, 8], [5, 15], [8, 24], [10, 32], [12, 46]],
-      firms: [["Clear (ClearTax)", "GST/tax-tech — accounting & compliance roles"], ["Zoho", "Zoho Books & finance products"], ["Tally Solutions", "Product + accounting domain experts"], ["Infosys BPM", "F&A processing + AI automation"], ["Intuit India", "QuickBooks AI & support ops"], ["Lending fintechs", "Reporting & credit accountants"]],
+      firms: [["Clear (ClearTax)", "GST/tax-tech, accounting & compliance roles"], ["Zoho", "Zoho Books & finance products"], ["Tally Solutions", "Product + accounting domain experts"], ["Infosys BPM", "F&A processing + AI automation"], ["Intuit India", "QuickBooks AI & support ops"], ["Lending fintechs", "Reporting & credit accountants"]],
       events: [
         ["Big-4 off-campus drives", "EY, PwC, KPMG, Deloitte hire audit & tax analysts through campus and off-campus drives."],
         ["ICAI placement meets", "CA/CS finalists hiring conferences run by the Institute of Chartered Accountants of India."],
@@ -151,16 +151,16 @@
       ]
     },
     "financial-markets": {
-      market: "Indian capital markets have boomed — broking, wealth-tech, algo desks and SEBI/NSE compliance hire across research, operations, quant and distribution roles.",
+      market: "Indian capital markets have boomed, broking, wealth-tech, algo desks and SEBI/NSE compliance hire across research, operations, quant and distribution roles.",
       scopes: [
-        ["Equity Research Analyst", "Covers sectors and companies — a pipeline into buy-side and sell-side desks at brokerages and AMCs."],
+        ["Equity Research Analyst", "Covers sectors and companies, a pipeline into buy-side and sell-side desks at brokerages and AMCs."],
         ["Quantitative Analyst", "Designs pricing, backtesting and execution models for prop desks and fintechs using Python/pandas."],
-        ["Trading Operations / Risk", "Middle-office roles — settlement, margins, market risk and algo monitoring at brokers and exchanges."],
+        ["Trading Operations / Risk", "Middle-office roles, settlement, margins, market risk and algo monitoring at brokers and exchanges."],
         ["Wealth & Distribution", "Advisory and sales roles across wealth-tech (Groww, Zerodha, Dhan) and full-service firms."]
       ],
       roles: [["Equity Research Analyst", 5, 15, 30], ["Quantitative Analyst", 7, 24, 52], ["Risk / Operations Analyst", 5, 14, 26], ["Fund Manager (AMC path)", 8, 28, 62]],
       graph: [[0, 5], [2, 11], [5, 20], [8, 32], [10, 44], [12, 62]],
-      firms: [["Zerodha", "Tech, product & finance ops roles"], ["Groww", "Wealth products — research & eng"], ["Upstox", "Broking & trading platform roles"], ["Smallcase", "Portfolio products — research & eng"], ["Wint Wealth", "Alt-assets investing teams"], ["AMCs (SBI/Kotak/ICICI)", "Research & fund roles"]],
+      firms: [["Zerodha", "Tech, product & finance ops roles"], ["Groww", "Wealth products, research & eng"], ["Upstox", "Broking & trading platform roles"], ["Smallcase", "Portfolio products, research & eng"], ["Wint Wealth", "Alt-assets investing teams"], ["AMCs (SBI/Kotak/ICICI)", "Research & fund roles"]],
       events: [
         ["NSE/SEBI programmes", "Exchange-led awareness + internship tracks with hiring pipelines."],
         ["CFA India events", "Investment-industry networking and job boards."],
@@ -168,12 +168,12 @@
       ]
     },
     "investment-banking": {
-      market: "India's M&A and PE/VC pipeline is robust — IB analyst recruiting runs off IIM/CA and lateral tracks; deal activity across fintech, healthcare and manufacturing drives analyst and associate roles.",
+      market: "India's M&A and PE/VC pipeline is robust, IB analyst recruiting runs off IIM/CA and lateral tracks; deal activity across fintech, healthcare and manufacturing drives analyst and associate roles.",
       scopes: [
-        ["IB Analyst (M&A / ECM / DCM)", "Builds valuation models, deal books and pitch decks — the classic entry funnel into bulge-bracket and boutique banks."],
-        ["Private Equity / VC Analyst", "Screens deals, builds financial models and supports portfolio work at PE/VC funds — includes family offices."],
+        ["IB Analyst (M&A / ECM / DCM)", "Builds valuation models, deal books and pitch decks, the classic entry funnel into bulge-bracket and boutique banks."],
+        ["Private Equity / VC Analyst", "Screens deals, builds financial models and supports portfolio work at PE/VC funds, includes family offices."],
         ["Structured Finance / Debt", "Works on project finance, credit and structured products for infrastructure, REITs and lending platforms."],
-        ["Capital Markets / Syndicate", "Supports IPOs, qualified-institutional placements and debt issuances — ECM demand is strong post-2024 IPO boom."]
+        ["Capital Markets / Syndicate", "Supports IPOs, qualified-institutional placements and debt issuances, ECM demand is strong post-2024 IPO boom."]
       ],
       roles: [["IB Analyst", 12, 40, 90], ["PE/VC Analyst", 12, 45, 95], ["Structured Finance Analyst", 8, 26, 55], ["ECM / Syndicate Associate", 10, 32, 65]],
       graph: [[0, 10], [2, 22], [5, 42], [8, 70], [10, 95], [12, 130]],
@@ -185,12 +185,12 @@
       ]
     },
     "embedded-iot": {
-      market: "IoT and embedded hiring spans automotive, smart devices, industrial and agri-tech — every connected product needs firmware engineers; India's GCCs and OEMs drive constant demand.",
+      market: "IoT and embedded hiring spans automotive, smart devices, industrial and agri-tech, every connected product needs firmware engineers; India's GCCs and OEMs drive constant demand.",
       scopes: [
         ["Embedded Firmware Engineer", "Writes C/C++ firmware for MCUs (STM32, ESP32) for automotive, consumer and industrial products."],
-        ["IoT Solutions Engineer", "Connects devices to cloud — MQTT, AWS IoT, edge gateways and fleet management for smart-city and agri projects."],
+        ["IoT Solutions Engineer", "Connects devices to cloud, MQTT, AWS IoT, edge gateways and fleet management for smart-city and agri projects."],
         ["RTOS / BSP Developer", "Works on FreeRTOS, Linux BSPs and driver development for automotive and telecom platforms."],
-        ["V&V / Test Engineer", "Validates embedded systems — HIL, certification and compliance (ISO 26262, IEC) roles in high demand."]
+        ["V&V / Test Engineer", "Validates embedded systems, HIL, certification and compliance (ISO 26262, IEC) roles in high demand."]
       ],
       roles: [["Embedded Firmware Engineer", 5, 15, 28], ["IoT Engineer", 5, 16, 30], ["RTOS/BSP Developer", 7, 20, 38], ["Embedded Test (V&V)", 5, 14, 26]],
       graph: [[0, 5], [2, 10], [5, 17], [8, 26], [10, 34], [12, 46]],
@@ -202,12 +202,12 @@
       ]
     },
     "vlsi": {
-      market: "Semiconductor design in India is scaling fast — chip-design and verification hubs in Bengaluru and Hyderabad hire heavily as fabless companies and GCCs localise front-end roles.",
+      market: "Semiconductor design in India is scaling fast, chip-design and verification hubs in Bengaluru and Hyderabad hire heavily as fabless companies and GCCs localise front-end roles.",
       scopes: [
-        ["RTL Design Engineer", "Implements digital blocks in Verilog/SystemVerilog for SoCs — a core front-end VLSI role."],
-        ["Verification Engineer (DV)", "Builds UVM testbenches and coverage for chips — the biggest-volume VLSI hiring area."],
-        ["Physical Design Engineer", "Owns synthesis, floorplanning, CTS and sign-off (PD flow) — strong in ASIC teams."],
-        ["FPGA / Emulation Engineer", "Prototypes and validates designs on FPGAs — in demand across automotive, networking and defence."]
+        ["RTL Design Engineer", "Implements digital blocks in Verilog/SystemVerilog for SoCs, a core front-end VLSI role."],
+        ["Verification Engineer (DV)", "Builds UVM testbenches and coverage for chips, the biggest-volume VLSI hiring area."],
+        ["Physical Design Engineer", "Owns synthesis, floorplanning, CTS and sign-off (PD flow), strong in ASIC teams."],
+        ["FPGA / Emulation Engineer", "Prototypes and validates designs on FPGAs, in demand across automotive, networking and defence."]
       ],
       roles: [["RTL Design Engineer", 8, 24, 45], ["Verification Engineer", 7, 22, 44], ["Physical Design Engineer", 8, 25, 50], ["FPGA Engineer", 7, 20, 38]],
       graph: [[0, 7], [2, 14], [5, 24], [8, 38], [10, 50], [12, 68]],
@@ -219,11 +219,11 @@
       ]
     },
     "signal-processing": {
-      market: "Signal-processing skills feed 5G/6G, telecom networking, audio, radar and defence-tech — Tejas-style networking firms and defence startups hire DSP and communication engineers.",
+      market: "Signal-processing skills feed 5G/6G, telecom networking, audio, radar and defence-tech, Tejas-style networking firms and defence startups hire DSP and communication engineers.",
       scopes: [
         ["DSP Engineer", "Implement filter, modulation and spectral algorithms in C/MATLAB/CUDA for audio, radar and satellite systems."],
         ["Communication Systems Engineer", "Designs and tests PHY-layer and protocol stacks for 4G/5G/6G, Wi-Fi and satellite networks."],
-        ["AI/Signal Research Engineer", "Applies ML to signal data — voice, spectrum sensing and anomaly detection — a fast-growing hybrid field."],
+        ["AI/Signal Research Engineer", "Applies ML to signal data, voice, spectrum sensing and anomaly detection, a fast-growing hybrid field."],
         ["RF / Test Engineer", "Validates radio hardware and link performance (VNA, spectrum analysers) across telecom and defence."]
       ],
       roles: [["DSP Engineer", 6, 17, 32], ["Communication Systems Engineer", 7, 20, 38], ["Signal ML Engineer", 8, 24, 45], ["RF Test Engineer", 6, 16, 30]],
@@ -236,12 +236,12 @@
       ]
     },
     "robotics-ece": {
-      market: "Robotics hiring is concentrated in warehouse automation, medical robotics, drones and agri-robotics — control, embedded and perception roles all overlap with ECE skills.",
+      market: "Robotics hiring is concentrated in warehouse automation, medical robotics, drones and agri-robotics, control, embedded and perception roles all overlap with ECE skills.",
       scopes: [
         ["Robotics Engineer (Control)", "Designs motor control, PID/LQR loops and motion planning for mobile robots and manipulators."],
         ["Autonomy / Perception Engineer", "Builds sensor fusion, SLAM and computer-vision stacks for AMRs, drones and service robots."],
         ["Embedded Robotics Engineer", "Brings up MCUs, ROS bring-up and hardware integration for robot platforms."],
-        ["ROS / Robotics Software Engineer", "Develops robot software on ROS/ROS2 — simulation, drivers and fleet logic."]
+        ["ROS / Robotics Software Engineer", "Develops robot software on ROS/ROS2, simulation, drivers and fleet logic."]
       ],
       roles: [["Robotics Engineer", 7, 20, 38], ["Perception Engineer", 8, 26, 50], ["Embedded Robotics", 6, 18, 34], ["ROS Software Engineer", 7, 22, 42]],
       graph: [[0, 6], [2, 13], [5, 22], [8, 34], [10, 44], [12, 60]],
@@ -253,12 +253,12 @@
       ]
     },
     "power-systems": {
-      market: "India's grid modernisation — smart meters, renewables integration and green-hydrogen ambition — drives steady hiring in utilities, EPC, GCCs and power-tech startups.",
+      market: "India's grid modernisation, smart meters, renewables integration and green-hydrogen ambition, drives steady hiring in utilities, EPC, GCCs and power-tech startups.",
       scopes: [
-        ["Power Systems Engineer", "Studies and operates generation, transmission and distribution systems — load flow, protection and stability."],
-        ["Protection & Relay Engineer", "Designs protection schemes for substations and grids — a critical, well-paid niche."],
-        ["SCADA / Substation Automation", "Builds control and automation for substations using IEC 61850 — digital-twin and smart-grid roles."],
-        ["Smart Metering / Distribution Engineer", "Works on smart-meter rollouts, AMI and distribution analytics — one of India's biggest infrastructure drives."]
+        ["Power Systems Engineer", "Studies and operates generation, transmission and distribution systems, load flow, protection and stability."],
+        ["Protection & Relay Engineer", "Designs protection schemes for substations and grids, a critical, well-paid niche."],
+        ["SCADA / Substation Automation", "Builds control and automation for substations using IEC 61850, digital-twin and smart-grid roles."],
+        ["Smart Metering / Distribution Engineer", "Works on smart-meter rollouts, AMI and distribution analytics, one of India's biggest infrastructure drives."]
       ],
       roles: [["Power Systems Engineer", 5, 14, 26], ["Protection Engineer", 6, 17, 30], ["Substation Automation", 6, 16, 30], ["Smart Meter / AMI Engineer", 5, 14, 26]],
       graph: [[0, 5], [2, 10], [5, 16], [8, 25], [10, 32], [12, 44]],
@@ -270,12 +270,12 @@
       ]
     },
     "renewable-energy": {
-      market: "Renewables are India's biggest infrastructure build — solar, wind and storage plus cross-border plants drive demand for plant, design and O&M engineers across EPC and IPP companies.",
+      market: "Renewables are India's biggest infrastructure build, solar, wind and storage plus cross-border plants drive demand for plant, design and O&M engineers across EPC and IPP companies.",
       scopes: [
-        ["Solar Plant Design Engineer", "Sizes PV plants — yield simulation, layout and BOQ for utility-scale and rooftop projects."],
-        ["SCADA / O&M Engineer", "Runs asset-management and plant-monitoring for solar and wind fleets — a booming O&M market."],
+        ["Solar Plant Design Engineer", "Sizes PV plants, yield simulation, layout and BOQ for utility-scale and rooftop projects."],
+        ["SCADA / O&M Engineer", "Runs asset-management and plant-monitoring for solar and wind fleets, a booming O&M market."],
         ["Wind Energy Engineer", "Handles siting, turbine technology and performance for wind farms (onshore + emerging offshore)."],
-        ["Storage / Green-H2 Engineer", "Designs BESS and electrolyser projects — the frontier of renewable hiring."]
+        ["Storage / Green-H2 Engineer", "Designs BESS and electrolyser projects, the frontier of renewable hiring."]
       ],
       roles: [["Solar Design Engineer", 5, 14, 26], ["O&M / Plant Engineer", 5, 13, 25], ["Wind Engineer", 5, 15, 28], ["BESS / Green-H2 Engineer", 7, 20, 38]],
       graph: [[0, 5], [2, 10], [5, 16], [8, 24], [10, 32], [12, 44]],
@@ -287,12 +287,12 @@
       ]
     },
     "ev-tech": {
-      market: "India's EV drive is creating a charging, battery and drive-train ecosystem — OEMs, battery startups and charger companies hire EEE engineers across design, validation and integration.",
+      market: "India's EV drive is creating a charging, battery and drive-train ecosystem, OEMs, battery startups and charger companies hire EEE engineers across design, validation and integration.",
       scopes: [
-        ["EV Powertrain Engineer", "Works on motors, inverters and controllers for 2W/3W/4W EVs — the core of EV engineering."],
-        ["Battery Engineer", "Designs cells, packs and BMS across chemistry (LFP/NMC/sodium) — battery is the highest-value EV segment."],
+        ["EV Powertrain Engineer", "Works on motors, inverters and controllers for 2W/3W/4W EVs, the core of EV engineering."],
+        ["Battery Engineer", "Designs cells, packs and BMS across chemistry (LFP/NMC/sodium), battery is the highest-value EV segment."],
         ["Charging / Power Electronics Engineer", "Builds DC chargers, onboard chargers, and power electronics for fast-charge networks."],
-        ["EV Validation / Calibration Engineer", "Tests and validates vehicles — safety, ARAI homologation and performance certification."]
+        ["EV Validation / Calibration Engineer", "Tests and validates vehicles, safety, ARAI homologation and performance certification."]
       ],
       roles: [["EV Powertrain Engineer", 6, 17, 32], ["Battery Engineer", 7, 20, 38], ["Charging Systems Engineer", 6, 18, 34], ["EV Calibration Engineer", 6, 16, 30]],
       graph: [[0, 6], [2, 12], [5, 20], [8, 31], [10, 40], [12, 55]],
@@ -304,9 +304,9 @@
       ]
     },
     "industrial-automation": {
-      market: "Factory 4.0 is digitising every plant — PLC/DCS engineers, automation integrators and IIoT roles are in steady demand across process industries and robotics integrators.",
+      market: "Factory 4.0 is digitising every plant, PLC/DCS engineers, automation integrators and IIoT roles are in steady demand across process industries and robotics integrators.",
       scopes: [
-        ["Automation Engineer (PLC/DCS)", "Programmes and commissions PLCs/DCS for process plants — the backbone of manufacturing careers."],
+        ["Automation Engineer (PLC/DCS)", "Programmes and commissions PLCs/DCS for process plants, the backbone of manufacturing careers."],
         ["Industrial IoT Engineer", "Connects machines and sensors, builds dashboards and MES/IIoT analytics for smart factories."],
         ["SCADA / HMI Engineer", "Designs operator interfaces and control architectures for plants and utilities."],
         ["Robotics Integration Engineer", "Deploys industrial robots and conveyor automation for automotive and FMCG lines."]
@@ -321,11 +321,11 @@
       ]
     },
     "cad-cam": {
-      market: "Product design and manufacturing roles across automotive, aerospace and consumer goods run on CAD/CAM — every OEM and design-services firm in India employs these engineers; digital-twin and GD&T skills pay more.",
+      market: "Product design and manufacturing roles across automotive, aerospace and consumer goods run on CAD/CAM, every OEM and design-services firm in India employs these engineers; digital-twin and GD&T skills pay more.",
       scopes: [
         ["Product / Mechanical Design Engineer", "Designs parts and assemblies in SolidWorks/CATIA/NX for automotive, aerospace and appliances."],
-        ["CAD Automation / PLM Engineer", "Scripts design automation, BOM management and windchill/teamcenter integration — a growing niche."],
-        ["Tool / Mold Design Engineer", "Designs dies and injection-mould tools for manufacturing — critical and steady."],
+        ["CAD Automation / PLM Engineer", "Scripts design automation, BOM management and windchill/teamcenter integration, a growing niche."],
+        ["Tool / Mold Design Engineer", "Designs dies and injection-mould tools for manufacturing, critical and steady."],
         ["Reverse-Engineering / GD&T Specialist", "Converts scans to CAD and owns tolerance stacks for quality-critical components."]
       ],
       roles: [["Mechanical Design Engineer", 4, 12, 22], ["CAD Automation Engineer", 5, 15, 28], ["Tool & Mold Designer", 4, 13, 24], ["GD&T / QC Engineer", 4, 11, 20]],
@@ -338,12 +338,12 @@
       ]
     },
     "robotics-mech": {
-      market: "Mechanical robotics talent is sought by warehouse-automation, drone and medical-device companies — mechanisms, manipulators and mobile-platform engineering are the core demand.",
+      market: "Mechanical robotics talent is sought by warehouse-automation, drone and medical-device companies, mechanisms, manipulators and mobile-platform engineering are the core demand.",
       scopes: [
         ["Robotics Mechanical Designer", "Designs manipulators, grippers and mobile-robot bodies using CAD+FEA."],
         ["Mechanism Engineer", "Works on actuators, transmissions and compliant mechanisms for robot platforms."],
         ["Drone / UAV Platform Engineer", "Designs airframes, propellers and payload mounts for commercial drones."],
-        ["FEA / Simulation Engineer", "Validates structures under load — a backbone role across robotics and aerospace."]
+        ["FEA / Simulation Engineer", "Validates structures under load, a backbone role across robotics and aerospace."]
       ],
       roles: [["Robotics Designer", 6, 16, 30], ["Mechanism Engineer", 6, 18, 34], ["Drone Platform Engineer", 6, 17, 32], ["FEA Engineer", 6, 16, 30]],
       graph: [[0, 5], [2, 11], [5, 18], [8, 28], [10, 36], [12, 50]],
@@ -355,12 +355,12 @@
       ]
     },
     "additive-manufacturing": {
-      market: "3D printing is moving from prototyping to production — medical, aerospace, tooling and construction print adopters hire AM engineers; the niche is still small, so specialists command a premium.",
+      market: "3D printing is moving from prototyping to production, medical, aerospace, tooling and construction print adopters hire AM engineers; the niche is still small, so specialists command a premium.",
       scopes: [
         ["Additive Manufacturing Engineer", "Runs metal/plastic printers (SLS, FDM, DMLS), files and post-processing for production parts."],
-        ["AM Design-for-Fabrication Engineer", "Designs parts optimised for printing — lightweighting, lattice and generative design."],
+        ["AM Design-for-Fabrication Engineer", "Designs parts optimised for printing, lightweighting, lattice and generative design."],
         ["AM Process / Materials Engineer", "Develops print parameters and material characterisation for new alloys and resins."],
-        ["AM Applications Engineer", "Pre-sales + engineering — co-creates solutions with customers at printer/consumable companies."]
+        ["AM Applications Engineer", "Pre-sales + engineering, co-creates solutions with customers at printer/consumable companies."]
       ],
       roles: [["AM Engineer", 5, 15, 28], ["DfAM Engineer", 6, 17, 32], ["AM Materials Engineer", 7, 19, 36], ["Applications Engineer", 6, 17, 32]],
       graph: [[0, 5], [2, 10], [5, 17], [8, 26], [10, 34], [12, 48]],
@@ -372,11 +372,11 @@
       ]
     },
     "thermal": {
-      market: "Thermal engineers back EVs, electronics cooling, HVAC-R and process industries — with thermal-management startups for batteries and data centres hiring specialists.",
+      market: "Thermal engineers back EVs, electronics cooling, HVAC-R and process industries, with thermal-management startups for batteries and data centres hiring specialists.",
       scopes: [
-        ["Thermal Design Engineer", "Designs heat-transfer systems — compressors, exchangers, HVAC — for OEMS and EPC."],
+        ["Thermal Design Engineer", "Designs heat-transfer systems, compressors, exchangers, HVAC, for OEMS and EPC."],
         ["EV & Battery Thermal Engineer", "Designs cooling plates and pack-thermal systems for batteries and power electronics."],
-        ["Electronics Thermal (CFD) Engineer", "Uses CFD (Fluent/Star-CCM+) for chip, server and data-centre cooling — very in demand."],
+        ["Electronics Thermal (CFD) Engineer", "Uses CFD (Fluent/Star-CCM+) for chip, server and data-centre cooling, very in demand."],
         ["HVAC / Refrigeration Engineer", "Designs and commissions HVAC-R systems for buildings, cold chains and process plants."]
       ],
       roles: [["Thermal Design Engineer", 5, 14, 26], ["Battery Thermal Engineer", 7, 20, 38], ["CFD Thermal Engineer", 7, 20, 38], ["HVAC Engineer", 5, 14, 26]],
@@ -389,7 +389,7 @@
       ]
     },
     "automotive": {
-      market: "Indian auto is electrifying and digitalising — OEMs and suppliers hire for EV integration, autonomous software, NVH and connected-vehicle roles; tier-1 suppliers and GCCs add large volumes.",
+      market: "Indian auto is electrifying and digitalising, OEMs and suppliers hire for EV integration, autonomous software, NVH and connected-vehicle roles; tier-1 suppliers and GCCs add large volumes.",
       scopes: [
         ["Vehicle Integration Engineer", "Owns full-vehicle packaging, performance and integration for global and Indian OEMs."],
         ["EV Systems Engineer", "Integrates battery, motor and software systems into electric vehicles."],
@@ -406,11 +406,11 @@
       ]
     },
     "bim-structural": {
-      market: "BIM is now mandated on major Indian infrastructure and metro projects — structural modellers, BIM coordinators and digital-construction roles are hired well above traditional drawings and site roles.",
+      market: "BIM is now mandated on major Indian infrastructure and metro projects, structural modellers, BIM coordinators and digital-construction roles are hired well above traditional drawings and site roles.",
       scopes: [
         ["Structural Analysis Engineer", "Designs RCC/steel structures in ETABS/SAP2000/STAAD for buildings, bridges and factories."],
-        ["BIM Modeller / Coordinator", "Builds and manages 3D BIM models (Revit/Tekla) — collision-free coordination across trades."],
-        ["BIM Manager", "Owns the digital-twin/4D/5D workflow of a project — the highest-compensated digital-construction role."],
+        ["BIM Modeller / Coordinator", "Builds and manages 3D BIM models (Revit/Tekla), collision-free coordination across trades."],
+        ["BIM Manager", "Owns the digital-twin/4D/5D workflow of a project, the highest-compensated digital-construction role."],
         ["Detailer / Steel Modeller", "Produces shop drawings and steel detailing in Tekla for fabrication-heavy projects."]
       ],
       roles: [["Structural Engineer", 5, 15, 28], ["BIM Modeller", 4, 12, 22], ["BIM Coordinator", 6, 18, 34], ["BIM Manager", 9, 25, 45]],
@@ -423,12 +423,12 @@
       ]
     },
     "smart-cities": {
-      market: "India's smart-city mission and metro/transit builds are hiring urban-tech engineers — IoT, GIS, mobility and urban-fintech roles pair civil knowledge with digital skills.",
+      market: "India's smart-city mission and metro/transit builds are hiring urban-tech engineers, IoT, GIS, mobility and urban-fintech roles pair civil knowledge with digital skills.",
       scopes: [
         ["Urban Designer / Planner", "Works on master plans, transit-oriented development and place-making for metros and new townships."],
-        ["Smart-City IoT Engineer", "Builds city-scale IoT — surveillance, smart lights, parking and command-centre integrations."],
+        ["Smart-City IoT Engineer", "Builds city-scale IoT, surveillance, smart lights, parking and command-centre integrations."],
         ["GIS / Spatial Analyst", "Analyses cities with GIS and remote sensing for planning, utilities and mapping companies."],
-        ["Transit & Mobility Engineer", "Designs metro, BRT and multimodal integration — massive Indian build pipeline."]
+        ["Transit & Mobility Engineer", "Designs metro, BRT and multimodal integration, massive Indian build pipeline."]
       ],
       roles: [["Urban Planner", 5, 14, 26], ["Smart-City IoT Engineer", 6, 16, 30], ["GIS Analyst", 5, 13, 24], ["Transit Engineer", 6, 17, 32]],
       graph: [[0, 5], [2, 10], [5, 16], [8, 24], [10, 31], [12, 42]],
@@ -440,10 +440,10 @@
       ]
     },
     "construction-mgmt": {
-      market: "Construction-tech is booming — project-management SaaS, cost-control platforms and top-tier PMCs hire construction managers and planners; India's infra capex keeps this a steady, high-volume sector.",
+      market: "Construction-tech is booming, project-management SaaS, cost-control platforms and top-tier PMCs hire construction managers and planners; India's infra capex keeps this a steady, high-volume sector.",
       scopes: [
         ["Project / Site Engineer", "Manages execution, quality and safety on large residential and commercial builds."],
-        ["Construction Planner (Primavera)", "Builds schedules, resource plans and delay analyses — the indispensable PMP-side role."],
+        ["Construction Planner (Primavera)", "Builds schedules, resource plans and delay analyses, the indispensable PMP-side role."],
         ["Quantity Surveyor", "Owns BOQ, costing, contracts and claims across EPC and PMC firms."],
         ["Construction-Tech Product Roles", "SaaS (project/resource management) product and client-facing roles at Powerplay-style startups."]
       ],
@@ -457,10 +457,10 @@
       ]
     },
     "environmental": {
-      market: "Climate-tech and ESG compliance are creating roles in environmental engineering — parameter monitoring, waste-water tech and climate analytics startups hire beyond traditional government departments.",
+      market: "Climate-tech and ESG compliance are creating roles in environmental engineering, parameter monitoring, waste-water tech and climate analytics startups hire beyond traditional government departments.",
       scopes: [
         ["Environmental Engineer", "Designs water/waste-water treatment and pollution-control systems for industry and municipalities."],
-        ["ESG / Sustainability Analyst", "Measures and reports carbon and ESG metrics for corporates — a high-growth office role."],
+        ["ESG / Sustainability Analyst", "Measures and reports carbon and ESG metrics for corporates, a high-growth office role."],
         ["Climate-Tech Product Engineer", "Works on air-quality, water and carbon-tracking products at climate startups."],
         ["Environmental Compliance / CEO", "Owns consent-to-operate, audits and clearances for factories and waste plants."]
       ],
@@ -474,12 +474,12 @@
       ]
     },
     "software-dev": {
-      market: "Software engineering is India's largest white-collar employer — SaaS, fintech, GCCs and startups hire thousands of developers yearly; breadth in a stack plus cloud/DSA basics opens the most doors.",
+      market: "Software engineering is India's largest white-collar employer, SaaS, fintech, GCCs and startups hire thousands of developers yearly; breadth in a stack plus cloud/DSA basics opens the most doors.",
       scopes: [
         ["Software Engineer (Backend)", "Builds services, APIs and databases in Java, Python or Go for product and enterprise firms."],
         ["Software Engineer (Frontend)", "Ships UIs in React/Next for consumer and SaaS products."],
         ["Systems / Platform Engineer", "Works on compilers, databases, middleware and infra tooling at tech-heavy GCCs."],
-        ["QA / Test Automation Engineer", "Builds automated test suites and quality gates — steady, high-volume demand."]
+        ["QA / Test Automation Engineer", "Builds automated test suites and quality gates, steady, high-volume demand."]
       ],
       roles: [["Software Engineer", 6, 22, 40], ["Backend Engineer", 7, 24, 45], ["Systems Engineer", 8, 26, 50], ["QA Automation Engineer", 5, 16, 30]],
       graph: [[0, 5], [2, 12], [5, 22], [8, 34], [10, 44], [12, 60]],
@@ -491,10 +491,10 @@
       ]
     },
     "web-tech": {
-      market: "Web engineering remains the entry funnel into tech — agencies, SaaS and D2C brands hire frontend engineers and full-stack builders; web-performance and headless-commerce skills pay a premium.",
+      market: "Web engineering remains the entry funnel into tech, agencies, SaaS and D2C brands hire frontend engineers and full-stack builders; web-performance and headless-commerce skills pay a premium.",
       scopes: [
-        ["Web Developer (Frontend)", "Builds responsive, accessible sites and web apps — the classic first job in tech."],
-        ["Full-Stack Web Engineer", "Develops complete web products — frontend + backend + DB for startups and brands."],
+        ["Web Developer (Frontend)", "Builds responsive, accessible sites and web apps, the classic first job in tech."],
+        ["Full-Stack Web Engineer", "Develops complete web products, frontend + backend + DB for startups and brands."],
         ["Web Performance / SEO Engineer", "Optimises speed, Core-Web-Vitals and search visibility for high-traffic e-commerce."],
         ["Web3 / Headless-Commerce Developer", "Builds storefronts and commerce experiences atop headless backends."]
       ],
@@ -508,10 +508,10 @@
       ]
     },
     "database-mgmt": {
-      market: "Every product firm runs on databases — data-engineering, warehousing and BI roles are high-volume; cloud data platforms (Snowflake, Databricks, BigQuery) now dominate hiring.",
+      market: "Every product firm runs on databases, data-engineering, warehousing and BI roles are high-volume; cloud data platforms (Snowflake, Databricks, BigQuery) now dominate hiring.",
       scopes: [
         ["Database Administrator (DBA)", "Operates and tunes MySQL/PostgreSQL/Oracle estates for enterprises and SaaS."],
-        ["Data Engineer", "Builds pipelines and warehouses (Airflow, Spark, Snowflake) — the core data-infrastructure role."],
+        ["Data Engineer", "Builds pipelines and warehouses (Airflow, Spark, Snowflake), the core data-infrastructure role."],
         ["Business Intelligence Developer", "Builds dashboards and semantic layers in Power BI/Tableau over warehouse models."],
         ["Data-Quality / Governance Analyst", "Owns data contracts, quality and governance for regulated industries."]
       ],
@@ -525,10 +525,10 @@
       ]
     },
     "network-admin": {
-      market: "Network administration is stable but evolving — SD-WAN, cloud networking and security-plus-network roles are the growth area; MSPs and GCCs remain the main employers.",
+      market: "Network administration is stable but evolving, SD-WAN, cloud networking and security-plus-network roles are the growth area; MSPs and GCCs remain the main employers.",
       scopes: [
         ["Network Administrator", "Configure, operate and troubleshoot routers, switches and firewalls for enterprises and colleges."],
-        ["Network Engineer (SD-WAN/Cloud)", "Implements SD-WAN and cloud networking (VPCs, VPNs, load balancers) — the modern ask."],
+        ["Network Engineer (SD-WAN/Cloud)", "Implements SD-WAN and cloud networking (VPCs, VPNs, load balancers), the modern ask."],
         ["Network Security Engineer", "Owns firewalls, IDS/IPS and zero-trust across enterprise networks."],
         ["NOC / Infrastructure Analyst", "Monitors infrastructure 24/7 and responds to incidents for service providers."]
       ],
@@ -542,12 +542,12 @@
       ]
     },
     "business-analytics": {
-      market: "Analytics is the default career for business graduates across BFSI, consulting, e-commerce and startups — analytics firms and in-house teams hire analysts year-round; SQL + Excel + storytelling are the entry currency.",
+      market: "Analytics is the default career for business graduates across BFSI, consulting, e-commerce and startups, analytics firms and in-house teams hire analysts year-round; SQL + Excel + storytelling are the entry currency.",
       scopes: [
         ["Business / Data Analyst", "Turn questions into insights with SQL, Excel and dashboards for product and ops teams."],
         ["Analytics Consultant", "Delivers analytics projects to clients at Tiger/Fractal-style firms."],
         ["Product Analyst", "Owns product metrics, experimentation and funnels for consumer apps."],
-        ["Risk / Credit Analyst", "Scores and monitors credit risk at fintechs and banks — a data-heavy finance role."]
+        ["Risk / Credit Analyst", "Scores and monitors credit risk at fintechs and banks, a data-heavy finance role."]
       ],
       roles: [["Business Analyst", 5, 14, 26], ["Analytics Consultant", 7, 20, 38], ["Product Analyst", 7, 20, 38], ["Risk/Credit Analyst", 6, 16, 30]],
       graph: [[0, 5], [2, 11], [5, 18], [8, 28], [10, 36], [12, 50]],
@@ -559,9 +559,9 @@
       ]
     },
     "digital-marketing": {
-      market: "Digital marketing spend keeps climbing — performance marketing, content and CRM roles are hired widely across D2C, SaaS, agencies and platforms; measurable-skills talents negotiate better packages.",
+      market: "Digital marketing spend keeps climbing, performance marketing, content and CRM roles are hired widely across D2C, SaaS, agencies and platforms; measurable-skills talents negotiate better packages.",
       scopes: [
-        ["Performance Marketer", "Runs paid search/social with measurable ROI — the highest-paid early marketing role."],
+        ["Performance Marketer", "Runs paid search/social with measurable ROI, the highest-paid early marketing role."],
         ["SEO / Content Marketer", "Grows organic traffic and leads through search and content engines."],
         ["Growth / Lifecycle Marketer", "Owns funnels, email/SMS lifecycles and retention for consumer apps."],
         ["Social Media / Brand Manager", "Runs social voice, campaigns and community for brands and startups."]
@@ -576,12 +576,12 @@
       ]
     },
     "fintech": {
-      market: "Indian fintech is the most funded startup vertical — payments, lending, wealth and neo-banking hire across product, sales, risk and ops; domain awareness plus data-skills commands a premium.",
+      market: "Indian fintech is the most funded startup vertical, payments, lending, wealth and neo-banking hire across product, sales, risk and ops; domain awareness plus data-skills commands a premium.",
       scopes: [
         ["Fintech Product Manager", "Owns lending, payments or wealth products at startups and banks."],
         ["Fintech Operations", "Runs KYC, onboarding, settlement and customer ops across payment and lending platforms."],
-        ["Credit & Risk Analyst", "Builds credit policy, scoring and collections frameworks — the analytical backbone of lending."],
-        ["Fintech Sales / Partnerships", "Onboards merchants, banks and NBFC relationships — a well-paid go-to-market role."]
+        ["Credit & Risk Analyst", "Builds credit policy, scoring and collections frameworks, the analytical backbone of lending."],
+        ["Fintech Sales / Partnerships", "Onboards merchants, banks and NBFC relationships, a well-paid go-to-market role."]
       ],
       roles: [["Fintech Product Manager", 9, 26, 50], ["Fintech Operations Manager", 6, 16, 30], ["Credit Analyst", 6, 17, 32], ["Partnerships Manager", 7, 20, 38]],
       graph: [[0, 6], [2, 13], [5, 22], [8, 34], [10, 44], [12, 62]],
@@ -593,14 +593,14 @@
       ]
     },
     "entrepreneurship": {
-      market: "Entrepreneurship skills are hired as operator and founder-track roles — startups and ecosystems value builders, general managers and early operators; accelerators and MNC new-venture teams are the formal entry points.",
+      market: "Entrepreneurship skills are hired as operator and founder-track roles, startups and ecosystems value builders, general managers and early operators; accelerators and MNC new-venture teams are the formal entry points.",
       scopes: [
-        ["Founder / Co-Founder (operator)", "Ships an MVP and runs a venture — the core entrepreneurship path."],
-        ["Startup Early Operator", "Generalist roles — growth, ops, partnerships — at seed/Series-A startups."],
+        ["Founder / Co-Founder (operator)", "Ships an MVP and runs a venture, the core entrepreneurship path."],
+        ["Startup Early Operator", "Generalist roles, growth, ops, partnerships, at seed/Series-A startups."],
         ["Venture / Accelerator Associate", "Supports deal flow, portfolio ops and programs at VCs and accelerators."],
         ["Intrapreneur / New-Venture Manager", "Runs new business units inside corporates and MNC innovation arms."]
       ],
-      roles: [["Startup Operator", 5, 15, 30], ["Accelerator / VC Associate", 6, 18, 34], ["New-Venture Manager", 8, 22, 42], ["Founder (equity-heavy)", "—", "—", "—"]],
+      roles: [["Startup Operator", 5, 15, 30], ["Accelerator / VC Associate", 6, 18, 34], ["New-Venture Manager", 8, 22, 42], ["Founder (equity-heavy)", "", "", ""]],
       graph: [[0, 4], [2, 9], [5, 16], [8, 25], [10, 34], [12, 48]],
       firms: [["Accelerators (YCombinator-tier)", "Startup programs + portfolio hiring"], ["Blume / Peak XV tier funds", "VC associates + portfolio ops"], ["Incubators (IIT/NASSCOM)", "Incubator program roles"], ["Early-stage startups", "Operator & growth roles"], ["Corporate innovation teams", "M&A + venture-build roles"], ["B2B SaaS founders", "Founder-track builder roles"]],
       events: [
@@ -610,12 +610,12 @@
       ]
     },
     "strategic-mgmt": {
-      market: "Strategy roles sit atop consulting, corporate and startup pyramids — McKinsey/BCG/Bain and Big-4 strategy arms hire analysts and associates; corporate strategy teams at large firms and GCCs add volume.",
+      market: "Strategy roles sit atop consulting, corporate and startup pyramids, McKinsey/BCG/Bain and Big-4 strategy arms hire analysts and associates; corporate strategy teams at large firms and GCCs add volume.",
       scopes: [
         ["Strategy / Management Consultant", "Solves growth, ops and M&A problems for clients at MBB and Big-4 strategy arms."],
         ["Corporate Strategy (in-house)", "Runs strategy, market intelligence and expansion for large firms and startups."],
         ["Business Analyst (Consulting)", "Supports consulting teams with analysis, decks and competitive benchmarks."],
-        ["Chief-of-Staff / Ops Lead", "Runs special projects and exec priorities at scale-ups — a fast-track generalist role."]
+        ["Chief-of-Staff / Ops Lead", "Runs special projects and exec priorities at scale-ups, a fast-track generalist role."]
       ],
       roles: [["Strategy Consultant", 9, 25, 55], ["Corporate Strategy Manager", 8, 22, 45], ["Business Analyst (Consulting)", 7, 18, 34], ["Chief-of-Staff / Ops", 9, 26, 52]],
       graph: [[0, 7], [2, 14], [5, 25], [8, 40], [10, 52], [12, 70]],
@@ -627,9 +627,9 @@
       ]
     },
     "ai-business": {
-      market: "Every company now runs an AI roadmap — GenAI strategy, automation and data-driven decisioning create hybrid 'AI x Business' roles that MBA/BBA grads can own with AI skills.",
+      market: "Every company now runs an AI roadmap, GenAI strategy, automation and data-driven decisioning create hybrid 'AI x Business' roles that MBA/BBA grads can own with AI skills.",
       scopes: [
-        ["AI Product Manager", "Owns AI/GenAI features and products — the fastest-rising PM specialisation."],
+        ["AI Product Manager", "Owns AI/GenAI features and products, the fastest-rising PM specialisation."],
         ["Business AI Strategist", "Designs AI roadmaps, use-case portfolios and change programs for enterprises."],
         ["AI Operations / Automation Lead", "Rolls out agentic workflows and process automation across functions."],
         ["AI Data Analyst / Decision Scientist", "Uses GenAI + analytics to drive decisions in marketing, supply chain and finance."]
@@ -644,10 +644,10 @@
       ]
     },
     "product-mgmt": {
-      market: "Product management is India's most coveted business career — consumer and SaaS product companies hire APMs and PMs continuously; analytics + UX + strategy craft is the entry bar.",
+      market: "Product management is India's most coveted business career, consumer and SaaS product companies hire APMs and PMs continuously; analytics + UX + strategy craft is the entry bar.",
       scopes: [
-        ["Associate Product Manager (APM)", "Learns the craft under a PM — a structured entry funnel at top tech firms."],
-        ["Product Manager", "Owns a product area — roadmap, metrics and delivery for B2B SaaS and B2C apps."],
+        ["Associate Product Manager (APM)", "Learns the craft under a PM, a structured entry funnel at top tech firms."],
+        ["Product Manager", "Owns a product area, roadmap, metrics and delivery for B2B SaaS and B2C apps."],
         ["Product Operations / Analyst", "Runs research, dashboards and release ops in support of PM teams."],
         ["Growth / Experimentation PM", "Owns acquisition, activation and retention experiments for consumer products."]
       ],
@@ -661,12 +661,12 @@
       ]
     },
     "operations": {
-      market: "Supply-chain, e-logistics and process-engineering spring up hiring — operations roles span every large business from e-commerce to factories; new-age supply-chain startups recruit aggressively for Ops Analysts.",
+      market: "Supply-chain, e-logistics and process-engineering spring up hiring, operations roles span every large business from e-commerce to factories; new-age supply-chain startups recruit aggressively for Ops Analysts.",
       scopes: [
-        ["Operations Analyst", "Central role — analyses and improves processes in e-commerce, logistics or BFSI fulfillment."],
+        ["Operations Analyst", "Central role, analyses and improves processes in e-commerce, logistics or BFSI fulfillment."],
         ["Supply-Chain Planner", "Owns inventory, forecasting and fulfillment at retailers and D2C brands."],
         ["Category / Merchant Ops", "Manages catalog, pricing and seller operations at marketplaces."],
-        ["Business Operations Manager", "Runs a business vertical end-to-end — P&L, SOPs and execution at scale-ups."]
+        ["Business Operations Manager", "Runs a business vertical end-to-end, P&L, SOPs and execution at scale-ups."]
       ],
       roles: [["Operations Analyst", 6, 15, 28], ["Supply-Chain Planner", 6, 16, 30], ["Category Ops", 6, 15, 28], ["Business Ops Manager", 9, 24, 45]],
       graph: [[0, 5], [2, 11], [5, 17], [8, 26], [10, 34], [12, 48]],
@@ -678,11 +678,11 @@
       ]
     },
     "finance-investment": {
-      market: "Finance and investment roles span markets, corporate finance and asset management — wealth-tech, AMCs and BFSI hire finance-MBA grads steadily; Excel + modelling + CFA progress differentiate packages.",
+      market: "Finance and investment roles span markets, corporate finance and asset management, wealth-tech, AMCs and BFSI hire finance-MBA grads steadily; Excel + modelling + CFA progress differentiate packages.",
       scopes: [
         ["Investment Analyst (AMC/HF)", "Researches companies and markets for fund managers at AMCs hedge funds and family offices."],
         ["Corporate Finance Analyst", "Owns budgeting, FP&A, M&A and fundraising at large firms and startups."],
-        ["Private Banking / Wealth Manager", "Advises HNIs on portfolios and alternatives — strong asset-gathering demand."],
+        ["Private Banking / Wealth Manager", "Advises HNIs on portfolios and alternatives, strong asset-gathering demand."],
         ["Treasury Operations", "Runs cash, funding and FX management for banks and corporates."]
       ],
       roles: [["Investment Analyst", 8, 22, 45], ["Corporate Finance Analyst", 8, 22, 42], ["Wealth Manager", 7, 18, 36], ["Treasury Analyst", 7, 18, 34]],
@@ -695,11 +695,11 @@
       ]
     },
     "ui-ux": {
-      market: "UX hiring is strong in SaaS, fintech and consumer apps — product design is a top role for creatives who code; portfolios and problem-solving beat degrees in this field.",
+      market: "UX hiring is strong in SaaS, fintech and consumer apps, product design is a top role for creatives who code; portfolios and problem-solving beat degrees in this field.",
       scopes: [
         ["Product Designer (UI/UX)", "Owns end-to-end flows, wireframes and design systems for SaaS and consumer products."],
-        ["UX Researcher", "Runs user studies and usability tests to ground product decisions — a growing premium role."],
-        ["UI Designer", "Specialises in high-fidelity visual design — components, tokens and design libraries."],
+        ["UX Researcher", "Runs user studies and usability tests to ground product decisions, a growing premium role."],
+        ["UI Designer", "Specialises in high-fidelity visual design, components, tokens and design libraries."],
         ["Design Systems Engineer", "Builds coded design systems (React + design tokens) matching dev tooling."]
       ],
       roles: [["Product Designer", 6, 18, 34], ["UX Researcher", 7, 19, 36], ["UI Designer", 5, 15, 28], ["Design Ops / Systems", 8, 22, 40]],
@@ -712,11 +712,11 @@
       ]
     },
     "graphic-design": {
-      market: "Graphic design remains the creative-industry default — branding studios, D2C brands and agencies hire designers; motion and 3D skills make portfolios stand out.",
+      market: "Graphic design remains the creative-industry default, branding studios, D2C brands and agencies hire designers; motion and 3D skills make portfolios stand out.",
       scopes: [
         ["Brand / Visual Designer", "Owns identity, packaging and brand campaigns for D2C and agency clients."],
         ["Graphic Designer (Creative/Studio)", "Produces campaigns, key-visuals and social creatives at agencies."],
-        ["Packaging Designer", "Designs retail-ready packaging — premium niche for FMCG and e-commerce."],
+        ["Packaging Designer", "Designs retail-ready packaging, premium niche for FMCG and e-commerce."],
         ["Illustrator / Visual Artist", "Creates illustrations and art direction for books, games and brands."]
       ],
       roles: [["Brand Designer", 5, 14, 26], ["Graphic Designer", 4, 11, 20], ["Packaging Designer", 5, 14, 26], ["Illustrator", 4, 12, 22]],
@@ -729,10 +729,10 @@
       ]
     },
     "motion-design": {
-      market: "Motion design powers brand film, social video, product micro-interactions and broadcast — motion designers with 3D (Blender/C4D) and After Effects skills are consistently in demand at studios and D2C brands.",
+      market: "Motion design powers brand film, social video, product micro-interactions and broadcast, motion designers with 3D (Blender/C4D) and After Effects skills are consistently in demand at studios and D2C brands.",
       scopes: [
         ["Motion Designer", "Creates brand films, explainers and social motion for studios and brands."],
-        ["Product Motion / Interaction Designer", "Designs micro-interactions and Lottie animations in apps — a tech-adjacent premium role."],
+        ["Product Motion / Interaction Designer", "Designs micro-interactions and Lottie animations in apps, a tech-adjacent premium role."],
         ["3D / CGI Artist", "Builds 3D product visualisation and animation in Blender/C4D."],
         ["Video Editor / Post Artist", "Edits and composites campaign and social content at agencies and MCNs."]
       ],
@@ -746,12 +746,12 @@
       ]
     },
     "game-design": {
-      market: "India's gaming market exploded (casual + mid-core) — game designers, level designers and monetisation roles grow with studios and publishing houses; portfolio pieces matter most.",
+      market: "India's gaming market exploded (casual + mid-core), game designers, level designers and monetisation roles grow with studios and publishing houses; portfolio pieces matter most.",
       scopes: [
         ["Game Designer", "Owns mechanics, levels and fun-loop design across mobile and PC games."],
-        ["Level / Systems Designer", "Builds levels, economies and progression systems — core monetisation muscle."],
+        ["Level / Systems Designer", "Builds levels, economies and progression systems, core monetisation muscle."],
         ["Interactive / Gameplay Developer (no-code/junior)", "Prototypes gameplay in Unity/Unreal or no-code engines."],
-        ["UI/UX for Games", "Designs game HUD, menus and storefronts — games-specialised UI roles."]
+        ["UI/UX for Games", "Designs game HUD, menus and storefronts, games-specialised UI roles."]
       ],
       roles: [["Game Designer", 5, 15, 28], ["Level Designer", 5, 14, 26], ["Game Systems Designer", 6, 17, 32], ["Game UI/UX", 5, 15, 28]],
       graph: [[0, 4], [2, 9], [5, 15], [8, 23], [10, 30], [12, 40]],
@@ -763,11 +763,11 @@
       ]
     },
     "python-ds": {
-      market: "Python is the entry key to data careers — analytics, ML, automation and backend roles all run on it; Python fluency plus libraries converts into high-volume analyst and junior-scientist roles.",
+      market: "Python is the entry key to data careers, analytics, ML, automation and backend roles all run on it; Python fluency plus libraries converts into high-volume analyst and junior-scientist roles.",
       scopes: [
         ["Data Analyst (Python)", "Analyses data with pandas and notebooks for business and product teams."],
         ["Python Developer (Data)", "Builds data tools, scripts, ETLs and APIs around Python libraries."],
-        ["Junior ML Engineer", "Trains and evaluates models — regression, clustering, XGBoost — at analytics firms."],
+        ["Junior ML Engineer", "Trains and evaluates models, regression, clustering, XGBoost, at analytics firms."],
         ["Automation / Scripting Engineer", "Automates workflows with Python across finance, ops and research teams."]
       ],
       roles: [["Data Analyst", 6, 15, 26], ["Python Developer", 7, 20, 36], ["Junior ML Engineer", 7, 20, 38], ["Automation Engineer", 6, 16, 28]],
@@ -780,11 +780,11 @@
       ]
     },
     "statistical-analysis": {
-      market: "Statistical rigour is the differentiator in data roles — experimentation, risk and pricing teams pay for statisticians; banks, insurance and tech run A/B and risk frameworks at scale.",
+      market: "Statistical rigour is the differentiator in data roles, experimentation, risk and pricing teams pay for statisticians; banks, insurance and tech run A/B and risk frameworks at scale.",
       scopes: [
         ["Statistician / Data Scientist (Stats)", "Runs hypothesis testing, experimental design and statistical modelling."],
         ["Experimentation / Growth Scientist", "Owns A/B testing frameworks for product and growth teams."],
-        ["Risk / Actuarial Analyst", "Builds credit, pricing and insurance models — banks and insurers hire statistically-trained analysts."],
+        ["Risk / Actuarial Analyst", "Builds credit, pricing and insurance models, banks and insurers hire statistically-trained analysts."],
         ["Research Analyst (Quant studies)", "Designs surveys and studies for market research and policy firms."]
       ],
       roles: [["Statistician", 6, 17, 32], ["Experimentation Scientist", 9, 24, 46], ["Credit/Risk Analyst", 6, 16, 30], ["Market Research Analyst", 5, 13, 24]],
@@ -797,12 +797,12 @@
       ]
     },
     "big-data": {
-      market: "Big-data engineering skills (Spark, Kafka, warehousing, lakehouse) are the backbone of modern data teams — GCCs, fintechs and unicorns hire data engineers as their data volumes explode.",
+      market: "Big-data engineering skills (Spark, Kafka, warehousing, lakehouse) are the backbone of modern data teams, GCCs, fintechs and unicorns hire data engineers as their data volumes explode.",
       scopes: [
         ["Big Data Engineer", "Builds Spark/Scala/Python pipelines over very large datasets."],
         ["Streaming / Event-Driven Engineer", "Works Kafka/flink real-time pipelines for banking, fraud and apps."],
         ["Data Platform Engineer", "Operates lakehouses, warehouses and orchestration (Snowflake, Databricks, Airflow)."],
-        ["Big Data Analyst / SQL Dev", "Tailored SQL and warehouse querying for massive datasets — high volume demand."]
+        ["Big Data Analyst / SQL Dev", "Tailored SQL and warehouse querying for massive datasets, high volume demand."]
       ],
       roles: [["Big Data Engineer", 8, 26, 50], ["Streaming Engineer", 9, 28, 54], ["Data Platform Engineer", 9, 30, 58], ["SQL/Analytics Dev", 6, 17, 32]],
       graph: [[0, 8], [2, 16], [5, 28], [8, 42], [10, 54], [12, 72]],
@@ -814,7 +814,7 @@
       ]
     },
     "bi-visualization": {
-      market: "Every decision-maker needs dashboards — BI development and analytics-viz roles are steady, high-volume across BFSI, retail and SaaS; Power BI + Tableau + SQL is the entry kit.",
+      market: "Every decision-maker needs dashboards, BI development and analytics-viz roles are steady, high-volume across BFSI, retail and SaaS; Power BI + Tableau + SQL is the entry kit.",
       scopes: [
         ["BI Developer", "Builds dashboards and data models in Power BI/Tableau over warehouses."],
         ["Analytics / Reporting Analyst", "Provides MIS, KPI and revenue reporting to business teams."],
@@ -831,10 +831,10 @@
       ]
     },
     "comp-bio": {
-      market: "AI-meets-biology is one of the fastest-moving frontiers — bioinformatics analysts and computational biologists are hired by genomics firms, pharma R&D and health-data startups.",
+      market: "AI-meets-biology is one of the fastest-moving frontiers, bioinformatics analysts and computational biologists are hired by genomics firms, pharma R&D and health-data startups.",
       scopes: [
         ["Bioinformatics Analyst", "Analyses NGS and genomics data with Python/R pipelines for labs and companies."],
-        ["Computational Biologist", "Models biological systems — protein, mutation and pathway analysis — for R&D teams."],
+        ["Computational Biologist", "Models biological systems, protein, mutation and pathway analysis, for R&D teams."],
         ["Data Scientist (Life Sciences)", "Applies ML to clinical and genomic datasets at health-tech startups."],
         ["Clinical Data / Informatics Analyst", "Manages and analyses clinical-trial data for CROs and pharma."]
       ],
@@ -848,7 +848,7 @@
       ]
     },
     "genetic-eng": {
-      market: "Gene-editing (CRISPR) is entering clinical and agri applications — research associates in genetic engineering are hired by biotech startups, agrigenomics labs and pharma R&D.",
+      market: "Gene-editing (CRISPR) is entering clinical and agri applications, research associates in genetic engineering are hired by biotech startups, agrigenomics labs and pharma R&D.",
       scopes: [
         ["Research Associate (Molecular Bio)", "Runs CRISPR, cloning and cell-culture workflows in labs."],
         ["Agri-Biotech Scientist", "Develops improved seeds and traits for agri-tech and seed companies."],
@@ -865,11 +865,11 @@
       ]
     },
     "pharma-biotech": {
-      market: "Pharma manufacturing and R&D in India keep printing roles — formulation, quality, regulatory and bioprocess teams hire across large pharma and contract manufacturing; bioprocess is the growth niche.",
+      market: "Pharma manufacturing and R&D in India keep printing roles, formulation, quality, regulatory and bioprocess teams hire across large pharma and contract manufacturing; bioprocess is the growth niche.",
       scopes: [
         ["Formulation / Development Scientist", "Develops formulations and scale-up processes for pharma and CDMOs."],
         ["Quality Assurance / QC Analyst", "Owns QC testing and QA compliance in regulated pharma facilities."],
-        ["Bioprocess Engineer", "Runs fermentation and downstream bio-manufacturing — fast-growing biosimilar segment."],
+        ["Bioprocess Engineer", "Runs fermentation and downstream bio-manufacturing, fast-growing biosimilar segment."],
         ["Regulatory Affairs Associate", "Files dossiers and manages compliance with DCGI/USFDA/EU bodies."]
       ],
       roles: [["Formulation Scientist", 6, 16, 30], ["QC/QA Analyst", 5, 14, 26], ["Bioprocess Engineer", 7, 20, 38], ["Regulatory Associate", 7, 19, 36]],
@@ -882,10 +882,10 @@
       ]
     },
     "biomedical": {
-      market: "Medical-device and healthtech companies are scaling in India — biomedical engineers find roles in device design, regulatory and field service; single-use device and diagnostics startups hire steadily.",
+      market: "Medical-device and healthtech companies are scaling in India, biomedical engineers find roles in device design, regulatory and field service; single-use device and diagnostics startups hire steadily.",
       scopes: [
-        ["Medical Device Design Engineer", "Designs prosthetics, catheters and wearable devices — CAD + materials engineering."],
-        ["Biomedical Equipment Engineer", "Installs, maintains and services hospital equipment — India's hospitals run huge equipment estates."],
+        ["Medical Device Design Engineer", "Designs prosthetics, catheters and wearable devices, CAD + materials engineering."],
+        ["Biomedical Equipment Engineer", "Installs, maintains and services hospital equipment, India's hospitals run huge equipment estates."],
         ["Clinical Engineering / Safety", "Owns device safety, calibration and vendor QA in large hospital chains."],
         ["Regulatory / Quality (Medical Devices)", "Files CDSCO/FDA submissions and runs ISO 13485 quality."]
       ],
@@ -903,7 +903,7 @@
       scopes: [
         ["Architectural Designer", "Develops concept and detailed designs for residential, commercial and institutional projects."],
         ["Junior Architect (Design + Execution)", "Runs drawings, site coordination and authority approvals alongside seniors."],
-        ["Parametric / Computational Designer", "Uses Grasshopper/Rhino and visualisation AI for complex geometry — a fast-growing niche."],
+        ["Parametric / Computational Designer", "Uses Grasshopper/Rhino and visualisation AI for complex geometry, a fast-growing niche."],
         ["Visualisation / 3D Artist (Arch)", "Produces photoreal renders and walkthroughs for studios and developers."]
       ],
       roles: [["Architectural Designer", 4, 12, 22], ["Junior Architect", 4, 11, 20], ["Parametric Designer", 6, 18, 34], ["3D Visualiser", 4, 12, 22]],
@@ -916,11 +916,11 @@
       ]
     },
     "bim-arch": {
-      market: "Architectural BIM is mandatory on large projects — Revit modellers and BIM architects are hired by AEC firms, real-estate developers and international delivery centres.",
+      market: "Architectural BIM is mandatory on large projects, Revit modellers and BIM architects are hired by AEC firms, real-estate developers and international delivery centres.",
       scopes: [
         ["BIM Architect (Revit)", "Builds and manages intelligent 3D models for architecture teams."],
         ["BIM Coordinator (Multi-discipline)", "Coordinates architecture, structure and MEP models clash-free on complex builds."],
-        ["Digital-Construction / 4D Specialist", "Links BIM to schedules and cost — a rising premium role."],
+        ["Digital-Construction / 4D Specialist", "Links BIM to schedules and cost, a rising premium role."],
         ["Delivery-Centre Technologist", "Supports international AEC firms remotely from India."]
       ],
       roles: [["BIM Architect", 5, 14, 26], ["BIM Coordinator", 6, 18, 34], ["4D/5D Specialist", 8, 22, 40], ["Delivery Technologist", 5, 15, 28]],
@@ -933,12 +933,12 @@
       ]
     },
     "sustainable-arch": {
-      market: "Green-rated buildings (IGBC/LEED/GRIHA) and net-zero mandates are expanding — sustainability architects, energy modellers and green-building consultants are hired by AEC firms and developers.",
+      market: "Green-rated buildings (IGBC/LEED/GRIHA) and net-zero mandates are expanding, sustainability architects, energy modellers and green-building consultants are hired by AEC firms and developers.",
       scopes: [
         ["Sustainability Architect", "Integrates passive design, daylight and green strategies into projects."],
-        ["Energy Modeller", "Runs energy simulations (IES, eQUEST, EnergyPlus) for ratings — a niche, in-demand skill."],
+        ["Energy Modeller", "Runs energy simulations (IES, eQUEST, EnergyPlus) for ratings, a niche, in-demand skill."],
         ["Green-Building Consultant", "Leads IGBC/LEED/GRIHA certification across commercial projects."],
-        ["Climate / Bioclimatic Designer", "Designs for climate resilience — heat, flooding and passive cooling."]
+        ["Climate / Bioclimatic Designer", "Designs for climate resilience, heat, flooding and passive cooling."]
       ],
       roles: [["Sustainability Architect", 5, 15, 28], ["Energy Modeller", 6, 17, 32], ["Green-Building Consultant", 6, 17, 32], ["Climate Designer", 5, 14, 26]],
       graph: [[0, 5], [2, 10], [5, 17], [8, 26], [10, 34], [12, 46]],
@@ -1005,7 +1005,7 @@
     h += '<div class="cs-table">';
     var rows = '<div class="cs-row" style="display:none"></div>';
     h += '<table style="width:100%;border-collapse:collapse">' +
-      '<tr class="head"><th scope="col">Job role</th><th scope="col">0–2 yrs</th><th scope="col">~5 yrs</th><th scope="col">~10 yrs</th></tr>';
+      '<tr class="head"><th scope="col">Job role</th><th scope="col">0 to 2 yrs</th><th scope="col">~5 yrs</th><th scope="col">~10 yrs</th></tr>';
     for (i = 0; i < d.roles.length; i++) {
       h += "<tr><td>" + esc(d.roles[i][0]) + "</td><td>" + d.roles[i][1] + "</td><td>" + d.roles[i][2] + "</td><td>" + d.roles[i][3] + "</td></tr>";
     }

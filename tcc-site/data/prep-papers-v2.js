@@ -3,9 +3,9 @@
  * ---------------------------------------------------------------------------
  * Builds a company's year-wise paper as a sequence of rounds:
  *
- *   Round 1  Aptitude   — numerical / reasoning / verbal / data (MCQ, scored)
- *   Round 2  Technical  — CS fundamentals MCQ (unlocks after Round 1)
- *   Round 3  Coding     — 1+ coding problems with a live compiler
+ *   Round 1  Aptitude, numerical / reasoning / verbal / data (MCQ, scored)
+ *   Round 2  Technical, CS fundamentals MCQ (unlocks after Round 1)
+ *   Round 3  Coding, 1+ coding problems with a live compiler
  *
  * The aptitude and technical rounds are auto-scored. The coding round checks
  * every visible test case when live execution is available, or asks for a

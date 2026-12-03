@@ -246,5 +246,5 @@ if (require.main === module) {
     errors.forEach((error) => console.error(' -', error));
     process.exit(1);
   }
-  console.log(`companies-v3 ok — ${COMPANIES_V3.length} companies, ${COMPANIES_V3.length * YEARS.length} practice editions`);
+  console.log(`companies-v3 ok, ${COMPANIES_V3.length} companies, ${COMPANIES_V3.length * YEARS.length} practice editions`);
 }

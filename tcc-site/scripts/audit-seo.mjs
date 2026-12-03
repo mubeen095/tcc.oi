@@ -57,8 +57,8 @@ const decodeEntities = (s) =>
       lsquo: '‘',
       rdquo: '”',
       ldquo: '“',
-      mdash: '—',
-      ndash: '–',
+      mdash: '',
+      ndash: '',
       hellip: '…',
     })[name])
     .replace(/&#x([0-9a-f]+);/gi, (m, hex) => String.fromCodePoint(parseInt(hex, 16)))
@@ -214,17 +214,17 @@ for (const file of files) {
     try {
       obj = JSON.parse(block[1]);
     } catch (e) {
-      problems.push(`${rel}: invalid JSON-LD — ${e.message}`);
+      problems.push(`${rel}: invalid JSON-LD, ${e.message}`);
       continue;
     }
     stats.jsonLd++;
 
     for (const value of jsonStrings(obj)) {
       if (/^https?:\/\/thecodingcompany\.io\/\/+/i.test(value)) {
-        problems.push(`${rel}: JSON-LD double slash — ${value}`);
+        problems.push(`${rel}: JSON-LD double slash, ${value}`);
       }
       if (/^\/(?!\/)/.test(value) && !value.startsWith('//')) {
-        problems.push(`${rel}: relative JSON-LD URL — ${value}`);
+        problems.push(`${rel}: relative JSON-LD URL, ${value}`);
       }
     }
 

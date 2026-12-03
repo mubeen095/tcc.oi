@@ -84,7 +84,7 @@ function analyze(model) {
   if (!String(model.title || '').trim()) add('warn', 'Shift title is empty.');
   if (!String(model.role || '').trim()) add('warn', 'Role is empty.');
   if (!String(model.level || '').trim()) add('warn', 'Level is empty.');
-  if (!String(model.id || '').trim()) add('warn', 'Shift id is empty — export will derive one.');
+  if (!String(model.id || '').trim()) add('warn', 'Shift id is empty, export will derive one.');
 
   if (!M.length) {
     add('error', 'Add at least one moment.');
@@ -161,7 +161,7 @@ function analyze(model) {
     const bad = [...lens.keys()].filter((n) => n !== length);
     if (bad.length) {
       const desc = bad.map((n) => `${n} moment${n === 1 ? '' : 's'}`).join(', ');
-      add('error', `Not every path is ${length} moments long — some end after ${desc}.`);
+      add('error', `Not every path is ${length} moments long, some end after ${desc}.`);
     }
     if (max < length * 10) add('warn', `Best possible score is ${max}, not ${length * 10}. Every moment needs a 10-point option.`);
     if (max > length * 10) add('error', `Best possible score is ${max}, above the ${length * 10} maximum.`);
@@ -209,7 +209,7 @@ function optionHTML(o, i, j) {
   const select = `<select class="sel" data-kind="next" data-path="moments.${i}.options.${j}.next">
     <option value="" ${o.next === undefined ? 'selected' : ''}>Next moment (auto)</option>
     <option value="end" ${o.next === null ? 'selected' : ''}>End shift</option>
-    ${moments.map((mm, k) => `<option value="${k}" ${o.next === k ? 'selected' : ''}>Moment ${k + 1}${mm.skill ? ' — ' + esc(mm.skill) : ''}</option>`).join('')}
+    ${moments.map((mm, k) => `<option value="${k}" ${o.next === k ? 'selected' : ''}>Moment ${k + 1}${mm.skill ? ', ' + esc(mm.skill) : ''}</option>`).join('')}
   </select>`;
 
   return `<div class="o-card">
@@ -573,7 +573,7 @@ async function copyText(text) {
 async function copyManifest() {
   const entry = manifestEntry();
   const ok = await copyText(JSON.stringify(entry, null, 2));
-  toast(ok ? `Manifest entry copied · pack path ${entry.pack}` : 'Could not copy — select it manually.');
+  toast(ok ? `Manifest entry copied · pack path ${entry.pack}` : 'Could not copy, select it manually.');
 }
 
 function toast(message) {
@@ -676,7 +676,7 @@ async function loadLibrary() {
 
   sel._shifts = Array.isArray(man.shifts) ? man.shifts : [];
   sel.innerHTML = '<option value="">Load from library…</option>' + sel._shifts
-    .map((s, k) => `<option value="${k}">${esc(s.role)} — ${esc(s.industry || s.level)}${s.available ? '' : ' (soon)'}</option>`)
+    .map((s, k) => `<option value="${k}">${esc(s.role)}, ${esc(s.industry || s.level)}${s.available ? '' : ' (soon)'}</option>`)
     .join('');
 }
 
@@ -760,7 +760,7 @@ document.getElementById('library').addEventListener('change', async (event) => {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error('pack unavailable');
     loadPack(await res.json(), shift);
-    toast(`Loaded ${shift.role} — ${shift.level}`);
+    toast(`Loaded ${shift.role}, ${shift.level}`);
   } catch (err) {
     alert(`Could not load that pack: ${err.message}`);
   }

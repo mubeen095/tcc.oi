@@ -51,7 +51,7 @@ function slice(start, end) {
 }
 
 /* The <style> block, the sidebar, the mobile header, the footer, the bottom
-   nav and the reveal script — reused verbatim so prep+ is pixel-identical
+   nav and the reveal script, reused verbatim so prep+ is pixel-identical
    in chrome to the rest of the site. */
 const SHELL_STYLE = slice('<style>', '</style>\n      <link rel="alternate"');
 
@@ -225,7 +225,7 @@ const REVEAL_SCRIPT = `    <script>
       var __y = document.getElementById('year');
       if (__y) __y.textContent = 2022;
 
-      /* Scroll reveal — same IntersectionObserver pattern used sitewide,
+      /* Scroll reveal, same IntersectionObserver pattern used sitewide,
          with a scroll/resize fallback for the nested .main-scroll container. */
       (function () {
         var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -505,7 +505,7 @@ function hubPage() {
   const faqs = [
     {
       q: 'What is TCC Prep+?',
-      a: 'Prep+ is The Coding Company\\u2019s interview and placement preparation library. It covers aptitude and reasoning, programming exercises, data structures and algorithms, technical multiple-choice questions, original company practice editions and timed mock tests — all with worked solutions rather than answer keys alone.',
+      a: 'Prep+ is The Coding Company\\u2019s interview and placement preparation library. It covers aptitude and reasoning, programming exercises, data structures and algorithms, technical multiple-choice questions, original company practice editions and timed mock tests, all with worked solutions rather than answer keys alone.',
     },
     {
       q: 'Do I need to pay for TCC Prep+?',
@@ -641,7 +641,7 @@ ${ctaBand()}
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
- *  APTITUDE — index + topic pages
+ *  APTITUDE, index + topic pages
  * ──────────────────────────────────────────────────────────────────────── */
 const GROUP_LABEL = {
   quantitative: 'Quantitative Aptitude',
@@ -654,7 +654,7 @@ function aptitudeIndex() {
   const url = '/prep+/aptitude/';
   const title = 'Aptitude & Reasoning Practice with Worked Solutions | TCC Prep+';
   const desc =
-    'Quantitative aptitude, logical reasoning, data interpretation and verbal ability — topic by topic, every question with a full worked solution. Practice from The Coding Company Prep+.';
+    'Quantitative aptitude, logical reasoning, data interpretation and verbal ability, topic by topic, every question with a full worked solution. Practice from The Coding Company Prep+.';
 
   const groups = ['quantitative', 'logical', 'verbal', 'data'];
   const sections = groups
@@ -816,11 +816,11 @@ ${ctaBand()}
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
- *  PROGRAMMING — index + language pages
+ *  PROGRAMMING, index + language pages
  * ──────────────────────────────────────────────────────────────────────── */
 function programmingIndex() {
   const url = '/prep+/programming/';
-  const title = 'Programming Practice for Interviews — Python, Java, SQL, JS, C/C++ | TCC Prep+';
+  const title = 'Programming Practice for Interviews, Python, Java, SQL, JS, C/C++ | TCC Prep+';
   const desc =
     'Hands-on programming exercises in the languages interviews actually use: Python, Java, SQL, JavaScript and C/C++. Each exercise comes with a prompt and a hint. From TCC Prep+.';
 
@@ -945,11 +945,11 @@ ${ctaBand()}
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
- *  DSA — index + set pages
+ *  DSA, index + set pages
  * ──────────────────────────────────────────────────────────────────────── */
 function dsaIndex() {
   const url = '/prep+/dsa/';
-  const title = 'DSA Practice by Pattern — Arrays, Trees, Graphs, DP | TCC Prep+';
+  const title = 'DSA Practice by Pattern, Arrays, Trees, Graphs, DP | TCC Prep+';
   const desc =
     'Data structures and algorithms practice structured by pattern: arrays and hashing, two pointers and sliding window, trees and graphs, and dynamic programming. Approaches explained, from TCC Prep+.';
 
@@ -1078,11 +1078,11 @@ ${ctaBand()}
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
- *  MCQ — index + set pages
+ *  MCQ, index + set pages
  * ──────────────────────────────────────────────────────────────────────── */
 function mcqIndex() {
   const url = '/prep+/mcq/';
-  const title = 'Technical MCQs — DBMS, OS, OOP, Networking & AI | TCC Prep+';
+  const title = 'Technical MCQs, DBMS, OS, OOP, Networking & AI | TCC Prep+';
   const desc =
     'Concept checks across CS fundamentals and AI: DBMS, operating systems, OOP and design, computer networks and machine-learning fundamentals, each answer explained. From TCC Prep+.';
 
@@ -1215,11 +1215,11 @@ ${ctaBand()}
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
- *  COMPANIES — index (name tiles) + pattern pages
+ *  COMPANIES, index (name tiles) + pattern pages
  * ──────────────────────────────────────────────────────────────────────── */
 function companiesIndex() {
   const url = '/prep+/companies/';
-  const title = 'Company Paper Practice — TCS, Infosys, Amazon & More | TCC Prep+';
+  const title = 'Company Paper Practice, TCS, Infosys, Amazon & More | TCC Prep+';
   const desc =
     'Pick a company, read its hiring structure, then sit a year-wise practice paper against the clock: aptitude, reasoning, verbal and coding sections, auto-scored with a full review. From TCC Prep+.';
 
@@ -1421,7 +1421,7 @@ ${ctaBand()}
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
- *  COMPANY YEAR PAPER — timed, section-wise test player
+ *  COMPANY YEAR PAPER, timed, section-wise test player
  * ──────────────────────────────────────────────────────────────────────── */
 function companyPaperPage(paper) {
   const c = P.PREP_COMPANIES.find((x) => x.id === paper.companyId);
@@ -1642,7 +1642,7 @@ ${ctaBand()}
 }
 function interviewIndex() {
   const url = '/prep+/interview/';
-  const title = 'Interview Questions & Answers by Role — HR, AI, Software | TCC Prep+';
+  const title = 'Interview Questions & Answers by Role, HR, AI, Software | TCC Prep+';
   const desc =
     'Role-based interview question banks with guidance on how to structure each answer: HR and behavioural, AI and data roles, and software engineering. From TCC Prep+.';
 
@@ -1767,7 +1767,7 @@ ${ctaBand()}
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
- *  MOCK TESTS — index + timed test player
+ *  MOCK TESTS, index + timed test player
  * ──────────────────────────────────────────────────────────────────────── */
 function mockPool(kind) {
   const mcqPool = P.PREP_MCQ.flatMap((s) => s.questions);
@@ -1788,7 +1788,7 @@ function mockPool(kind) {
 
 function mockIndex() {
   const url = '/prep+/mock-tests/';
-  const title = 'Timed Mock Tests — Aptitude, Reasoning, Technical & AI | TCC Prep+';
+  const title = 'Timed Mock Tests, Aptitude, Reasoning, Technical & AI | TCC Prep+';
   const desc =
     'Timed, auto-scored mock tests: a full aptitude paper, a reasoning sprint, a technical core paper and an AI fundamentals paper. Sit one, get a score and a breakdown. From TCC Prep+.';
 
@@ -2056,7 +2056,7 @@ function buildAll() {
   written.push(write('/prep+/mcq/', mcqIndex()));
   for (const s of P.PREP_MCQ) written.push(write(`/prep+/mcq/${s.id}/`, mcqSetPage(s)));
   /* /prep+/companies/** is owned by the v2 multi-round generator
-     (scripts/build-prep-pages-v2.js) — it emits the full 71-company roster,
+     (scripts/build-prep-pages-v2.js), it emits the full 71-company roster,
      each pattern page, and each year-wise multi-round paper. Delegating here
      keeps a single owner for the path so the two generators can never clobber
      each other, and the roster/pattern/paper pages always come from one place. */

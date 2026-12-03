@@ -44,12 +44,12 @@
   ].join('');
 
   var CARDS = [
-    { n: '01', t: 'Learn', d: 'This programme — project-based, built around shipping real work you can show.', href: null, tag: 'You are here' },
-    { n: '02', t: 'Certify', d: 'Add a CERT+ role certification that maps to the job you want — 1,048 certifications across 262 roles and four tiers. Separate paid product.', href: '/bootcamps' },
+    { n: '01', t: 'Learn', d: 'This programme, project-based, built around shipping real work you can show.', href: null, tag: 'You are here' },
+    { n: '02', t: 'Certify', d: 'Add a CERT+ role certification that maps to the job you want, 1,048 certifications across 262 roles and four tiers. Separate paid product.', href: '/bootcamps' },
     { n: '03', t: 'Practise', d: 'Prep+ company patterns, DSA, aptitude and mock tests. Open to start, no sign-up wall.', href: '/prep+/' },
-    { n: '04', t: 'Placements', d: 'Structured readiness, employer connections and interview prep. Support — not a job guarantee.', href: '/placement' },
+    { n: '04', t: 'Placements', d: 'Structured readiness, employer connections and interview prep. Support, not a job guarantee.', href: '/placement' },
     { n: '05', t: 'Earn', d: 'Paid, short-term gigs with scope and pay agreed in writing before work starts.', href: '/gigs' },
-    { n: '06', t: 'Explore', d: 'Open-source projects, awesome lists and stacks — browsable without a sign-up wall.', href: '/projects' }
+    { n: '06', t: 'Explore', d: 'Open-source projects, awesome lists and stacks, browsable without a sign-up wall.', href: '/projects' }
   ];
 
   function cardHTML(c) {
@@ -71,9 +71,9 @@
         '<div class="tcc-eco-in">' +
           '<p class="tcc-eco-eyebrow">The TCC ecosystem</p>' +
           '<h2 id="tcc-eco-title">A course is one part. The system is the point.</h2>' +
-          '<p class="tcc-eco-sub"><strong><span id="tcc-eco-context">This programme</span></strong> <span id="tcc-eco-verb">sits</span> inside a single system built to take you from learning to earning — certification, interview practice, placement support, paid work and a community that keeps you sharp.</p>' +
+          '<p class="tcc-eco-sub"><strong><span id="tcc-eco-context">This programme</span></strong> <span id="tcc-eco-verb">sits</span> inside a single system built to take you from learning to earning, certification, interview practice, placement support, paid work and a community that keeps you sharp.</p>' +
           '<div class="tcc-eco-grid">' + CARDS.map(cardHTML).join('') + '</div>' +
-          '<p class="tcc-eco-more">Also in the ecosystem: <a href="/blog">TCC Guides</a> &middot; <a href="/webinars">Live webinars</a> &middot; <span>TCC Fest &mdash; coming 2026</span></p>' +
+          '<p class="tcc-eco-more">Also in the ecosystem: <a href="/blog">TCC Guides</a> &middot; <a href="/webinars">Live webinars</a> &middot; <span>TCC Fest, coming 2026</span></p>' +
           '<div class="tcc-eco-cta">' +
             '<a class="tcc-eco-btn" href="/become-a-member">Apply to start</a>' +
             '<a class="tcc-eco-btn tcc-eco-ghost" href="/contact">Talk to a human</a>' +

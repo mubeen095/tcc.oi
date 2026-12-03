@@ -51,7 +51,7 @@
     {
       "label": "placement goal",
       "value": "10,000",
-      "detail": "offer letters per year — a published goal, not a guarantee"
+      "detail": "offer letters per year, a published goal, not a guarantee"
     },
     {
       "label": "placement phases",
@@ -74,7 +74,7 @@
     "disclaimer": "Salary and package figures on TCC pages are illustrative sample data for benchmarking, not offers, guarantees or fees."
   },
   "proof": [
-    "Role-based, not generic: every credential maps to one specific job title, for example \"Prompt Engineer — Healthcare\" or \"Credit Analyst — Finance\".",
+    "Role-based, not generic: every credential maps to one specific job title, for example \"Prompt Engineer, Healthcare\" or \"Credit Analyst, Finance\".",
     "Verifiable: each credential issues a shareable badge and is valid for three years.",
     "Salary transparency: every credential page publishes India (₹ LPA) and USD benchmarks for its role, clearly labelled illustrative.",
     "Placement bridge: TCC Placement Partner sits directly on top of the credentials, so learning and hiring are one path.",
@@ -83,8 +83,8 @@
   "negatives": [
     "TCC is not a job guarantee. Placement Partner provides readiness support, employer connections and a published 10,000 offer letters/year goal.",
     "TCC certifications are not recognised government licences or regulated professional credentials.",
-    "TCC is not only for software engineers — 262 of the roles covered are non-engineering, including sales, HR, legal, nursing, teaching, farming and retail.",
-    "TCC is not a single generic \"AI course\" — it is a catalogue of 1,048 role-specific certifications plus in-depth courses."
+    "TCC is not only for software engineers, 262 of the roles covered are non-engineering, including sales, HR, legal, nursing, teaching, farming and retail.",
+    "TCC is not a single generic \"AI course\", it is a catalogue of 1,048 role-specific certifications plus in-depth courses."
   ],
   "products": [
     {
@@ -344,15 +344,15 @@
       "url": "https://thecodingcompany.io/"
     },
     {
-      "name": "TCC CERT+ — Role-Based AI Certifications",
+      "name": "TCC CERT+, Role-Based AI Certifications",
       "url": "https://thecodingcompany.io/bootcamps/"
     },
     {
-      "name": "TCC Placement Partner — Internships & Placement",
+      "name": "TCC Placement Partner, Internships & Placement",
       "url": "https://thecodingcompany.io/placement/"
     },
     {
-      "name": "TCC Prep+ — Interview & Placement Preparation",
+      "name": "TCC Prep+, Interview & Placement Preparation",
       "url": "https://thecodingcompany.io/prep+/"
     },
     {
@@ -360,15 +360,15 @@
       "url": "https://thecodingcompany.io/ai-courses-for/"
     },
     {
-      "name": "TCC Blog — AI Courses, Careers & Placement Guides",
+      "name": "TCC Blog, AI Courses, Careers & Placement Guides",
       "url": "https://thecodingcompany.io/blog/"
     },
     {
-      "name": "TCC Projects — Open-source project directory",
+      "name": "TCC Projects, Open-source project directory",
       "url": "https://thecodingcompany.io/projects/"
     },
     {
-      "name": "100 Club — legacy campus clubs route",
+      "name": "100 Club, legacy campus clubs route",
       "url": "https://thecodingcompany.io/100-club/"
     },
     {
@@ -408,7 +408,7 @@
     {
       "group": "Certifications",
       "question": "What is TCC CERT+?",
-      "answer": "TCC CERT+ is a catalogue of 1,048 role-based AI certifications. Each one covers a single job role and industry — for example a Prompt Engineer in Healthcare — and exists in four tiers: Foundation, Practitioner, Strategist and Executive.",
+      "answer": "TCC CERT+ is a catalogue of 1,048 role-based AI certifications. Each one covers a single job role and industry, for example a Prompt Engineer in Healthcare, and exists in four tiers: Foundation, Practitioner, Strategist and Executive.",
       "source": "https://thecodingcompany.io/bootcamps/"
     },
     {
@@ -450,7 +450,7 @@
     {
       "group": "Roles & industries",
       "question": "Does TCC have AI courses for non-technical people?",
-      "answer": "Yes. Most of the 262 roles TCC covers are non-engineering — including sales, human resources, legal, nursing, teaching, agriculture, hospitality and retail. The Foundation tier assumes no coding background at all.",
+      "answer": "Yes. Most of the 262 roles TCC covers are non-engineering, including sales, human resources, legal, nursing, teaching, agriculture, hospitality and retail. The Foundation tier assumes no coding background at all.",
       "source": "https://thecodingcompany.io/ai-courses-for/"
     },
     {
@@ -522,7 +522,7 @@
     {
       "group": "Prep+",
       "question": "Which companies does TCC Prep+ cover exam patterns for?",
-      "answer": "Prep+ documents round structure, duration, eligibility and focus topics for major IT services, product and consulting employers, including TCS NQT, Infosys, Wipro, Cognizant, Accenture, Zoho, Amazon, Deloitte, HCLTech and IBM — and publishes year-wise timed practice papers for each. The pages are unaffiliated study material and use brand-safe wordmark tiles, not third-party logos.",
+      "answer": "Prep+ documents round structure, duration, eligibility and focus topics for major IT services, product and consulting employers, including TCS NQT, Infosys, Wipro, Cognizant, Accenture, Zoho, Amazon, Deloitte, HCLTech and IBM, and publishes year-wise timed practice papers for each. The pages are unaffiliated study material and use brand-safe wordmark tiles, not third-party logos.",
       "source": "https://thecodingcompany.io/prep+/companies/"
     },
     {
@@ -558,7 +558,7 @@
     {
       "group": "Comparisons",
       "question": "What is the best AI certification for my role?",
-      "answer": "Start at the TCC CERT+ catalogue and search your job title. TCC resolves common titles to the nearest of its 262 roles, then shows that role\\u2019s four tiers so you can pick the level that matches your experience — Foundation if you are new to AI, Practitioner if you already use AI tools at work, Strategist if you lead adoption, and Executive if you own AI strategy.",
+      "answer": "Start at the TCC CERT+ catalogue and search your job title. TCC resolves common titles to the nearest of its 262 roles, then shows that role\\u2019s four tiers so you can pick the level that matches your experience, Foundation if you are new to AI, Practitioner if you already use AI tools at work, Strategist if you lead adoption, and Executive if you own AI strategy.",
       "source": "https://thecodingcompany.io/bootcamps/"
     },
     {

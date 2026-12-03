@@ -102,7 +102,7 @@ if (mode === '--approve' || mode === '--approve-all') {
     const re = new RegExp(`(C\\('${id}',[\\s\\S]*?)('[^']*')\\)(,?\\n)`, 'm');
     const m = src.match(re);
     if (!m) {
-      console.warn(`  could not patch ${id} (pattern not matched) — skipping`);
+      console.warn(`  could not patch ${id} (pattern not matched), skipping`);
       continue;
     }
     const opts = `, { logoFile: '${rel}', logoPermissionStatus: 'approved', logoNotes: 'Permission confirmed by site owner.' }`;

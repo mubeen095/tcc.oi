@@ -66,7 +66,7 @@ function buildPaper(companyId, year) {
     const pool = BANK[meta.source] || [];
     const questions = pick(pool, Math.min(count, pool.length), `${companyId}:${year}:${sectionId}`);
     if (!questions.length) continue;
-    // 1.2 minutes per question, rounded, floor of 8 minutes — a realistic pace
+    // 1.2 minutes per question, rounded, floor of 8 minutes, a realistic pace
     const minutes = Math.max(8, Math.round(questions.length * 1.2));
     sections.push({ id: sectionId, name: meta.name, minutes, questions });
     total += questions.length;
