@@ -351,8 +351,5 @@ body.sidebar-collapsed .topbar { left: 64px; }
 
 /* Compact bottom nav fallback for narrow phones and longer navs. */
 @media (max-width: 384px) {
-  .bottom-nav-inner { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
-  .bottom-nav-inner::-webkit-scrollbar { display: none; }
-  .bottom-link { flex: 1 0 64px; min-width: 64px; }
   .bottom-link span { font-size: 11px; }
 }

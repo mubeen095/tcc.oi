@@ -376,11 +376,15 @@ body > .skip-link {
 
 .content-wrap .pj-subnav {
   display: flex;
-  flex-wrap: wrap;
   gap: 7px;
   padding: 14px 0 12px;
   border-bottom: 1px solid var(--tcc-line);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.content-wrap .pj-subnav::-webkit-scrollbar { display: none; }
+
 .content-wrap .pj-subnav a {
   display: inline-flex;
   align-items: center;

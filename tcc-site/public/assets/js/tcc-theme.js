@@ -167,3 +167,31 @@
     } catch (err) { /* never block the redirect */ }
   }, true);
 })();
+/* ── Mobile table scroll wrappers ─────────────────────────────────────
+   Wrap bare tables so wide data tables scroll horizontally on phones
+   instead of forcing page overflow.
+   ───────────────────────────────────────────────────────────────────── */
+(function () {
+  function wrapTables() {
+    try {
+      var tables = document.querySelectorAll('table');
+      for (var i = 0; i < tables.length; i++) {
+        var table = tables[i];
+        if (!table || !table.parentNode) continue;
+        if (table.closest('.tcc-table-scroll, .tablewrap, .pd-table-wrap, .table-wrap, .table_container, .overflow-x-auto')) continue;
+        var parent = table.parentNode;
+        var style = window.getComputedStyle(parent);
+        if (style.overflowX === 'auto' || style.overflowX === 'scroll') continue;
+        var wrap = document.createElement('div');
+        wrap.className = 'tcc-table-scroll';
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Scrollable table');
+        wrap.setAttribute('tabindex', '0');
+        parent.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      }
+    } catch (e) { /* never block page */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrapTables);
+  else wrapTables();
+})();
