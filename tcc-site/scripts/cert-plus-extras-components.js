@@ -91,7 +91,7 @@ function header(active) {
     '    </div>\n' +
     '  </header>\n' +
     '  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>\n' + drawer + '\n' +
-    '    <a href="/cert-plus/certifications/" style="color:#CFA935">Get Certified →</a>\n' +
+    '    <a href="/cert-plus/certifications/" style="color:#7fb4ff">Get Certified →</a>\n' +
     '  </div>';
 }
 

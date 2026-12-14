@@ -447,7 +447,7 @@ function levelsSection(cream = false) {
         <p class="cp-sub">Every role track runs from Foundation to Executive, so the credential grows with your responsibility.</p>
       </div>
       <div class="cp-levels">
-        ${levels.map(([name, label, text]) => `<div class="cp-level-card" style="--tone:${name === 'Foundation' ? '#D9C58A' : name === 'Practitioner' ? '#CFA935' : name === 'Strategist' ? '#A8831F' : '#6B5210'}">
+        ${levels.map(([name, label, text]) => `<div class="cp-level-card" style="--tone:${name === 'Foundation' ? '#D9C58A' : name === 'Practitioner' ? '#7fb4ff' : name === 'Strategist' ? '#A8831F' : '#6B5210'}">
           <small>${esc(label)}</small><h3>${esc(name)}</h3><p>${esc(text)}</p>
         </div>`).join('')}
       </div>

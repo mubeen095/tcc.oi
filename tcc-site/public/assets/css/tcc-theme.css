@@ -128,7 +128,7 @@ html[data-theme="light"] body {
 /* Plain anchors inherit the browser's dark-scheme link blue otherwise.
    Component rules with classes still override this. */
 a:not([class]) {
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] ::selection {
@@ -322,10 +322,10 @@ html[data-theme="light"] [style*="color: rgba(255,255,255,0)"][style*="color: rg
   color: rgba(255, 255, 255, 0) !important;
 }
 
-html[data-theme="light"] [style*="color:#CFA935"],
-html[data-theme="light"] [style*="color: #CFA935"],
-html[data-theme="light"] [style*="color:#CFA935"] {
-  color: #CFA935 !important;
+html[data-theme="light"] [style*="color:#7fb4ff"],
+html[data-theme="light"] [style*="color: #7fb4ff"],
+html[data-theme="light"] [style*="color:#7fb4ff"] {
+  color: #7fb4ff !important;
 }
 
 html[data-theme="light"] [style*="color:#4DDF8D"],
@@ -593,7 +593,7 @@ html[data-theme="light"] .rmg-reset {
 }
 
 html[data-theme="light"] .rmg-reset:hover {
-  color: #CFA935;
+  color: #7fb4ff;
   border-color: var(--tcc-accent);
 }
 
@@ -652,7 +652,7 @@ html[data-theme="light"] .rmg-zoom button {
 
 html[data-theme="light"] .rmg-zoom button:hover {
   border-color: var(--tcc-accent);
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .rmg-canvas {
@@ -797,7 +797,7 @@ html[data-theme="light"] .rmg-list-phase-head h3 {
 }
 
 html[data-theme="light"] .rmg-list-num {
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .rmg-list-count,
@@ -867,7 +867,7 @@ html[data-theme="light"] .rmg-drawer-title {
 }
 
 html[data-theme="light"] .rmg-drawer-kicker {
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .rmg-drawer-phase,
@@ -894,7 +894,7 @@ html[data-theme="light"] .rmg-drawer-close:hover,
 html[data-theme="light"] .rmg-drawer-nav button:hover {
   background: rgba(0, 0, 0, 0.05);
   border-color: var(--tcc-accent);
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .rmg-status button {
@@ -972,7 +972,7 @@ html[data-theme="light"] .tpr-reset {
 }
 
 html[data-theme="light"] .tpr-reset:hover {
-  color: #CFA935;
+  color: #7fb4ff;
   border-color: var(--tcc-accent);
 }
 
@@ -1041,7 +1041,7 @@ html[data-theme="light"] .tpr-zoom button {
 
 html[data-theme="light"] .tpr-zoom button:hover {
   border-color: var(--tcc-accent);
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .tpr-canvas {
@@ -1186,7 +1186,7 @@ html[data-theme="light"] .tpr-step-title {
 }
 
 html[data-theme="light"] .tpr-step-num {
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .tpr-step-count,
@@ -1255,7 +1255,7 @@ html[data-theme="light"] .tpr-drawer-title {
 }
 
 html[data-theme="light"] .tpr-drawer-kicker {
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .tpr-drawer-phase,
@@ -1282,7 +1282,7 @@ html[data-theme="light"] .tpr-drawer-close:hover,
 html[data-theme="light"] .tpr-drawer-nav button:hover {
   background: rgba(0, 0, 0, 0.05);
   border-color: var(--tcc-accent);
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .tpr-status button {
@@ -1373,7 +1373,7 @@ html[data-theme="light"] .tcc-eco-go {
 }
 
 html[data-theme="light"] a.tcc-eco-card:hover .tcc-eco-go {
-  color: #CFA935;
+  color: #7fb4ff;
 }
 
 html[data-theme="light"] .tcc-eco-sub strong,
@@ -1387,7 +1387,7 @@ html[data-theme="light"] .tcc-eco-more a {
 }
 
 html[data-theme="light"] .tcc-eco-more a:hover {
-  color: #CFA935;
+  color: #7fb4ff;
   border-bottom-color: var(--tcc-accent);
 }
 
@@ -1413,7 +1413,7 @@ html[data-theme="light"] .tcc-eco-ghost {
 
 html[data-theme="light"] .tcc-eco-ghost:hover {
   background: rgba(0, 0, 0, 0.05);
-  color: #CFA935;
+  color: #7fb4ff;
   border-color: var(--tcc-accent);
 }
 

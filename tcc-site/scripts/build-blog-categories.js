@@ -94,7 +94,7 @@ const POST_GRID_CSS = `
       .post-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.32; color: #fff; }
       .post-desc { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.65; }
       .post-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,0.42); }
-      .post-foot .go { color: #CFA935; font-weight: 600; }`;
+      .post-foot .go { color: #7fb4ff; font-weight: 600; }`;
 
 function postCard(p) {
   const href = p.href || `/blog/${p.file}`;
