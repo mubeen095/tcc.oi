@@ -146,7 +146,7 @@ const ROUND_CSS = `
       html[data-theme="light"] .cpu-save.ok { color: #0f7a44; }
       html[data-theme="light"] .cpu-save.bad { color: #b42318; }
       html[data-theme="light"] .band-strong { background: rgba(15,122,68,0.10); border-color: rgba(15,122,68,0.45); color: #0f7a44; }
-      html[data-theme="light"] .band-competitive { background: rgba(0,87,222,0.10); border-color: rgba(0,87,222,0.45); color: #0044b0; }
+      html[data-theme="light"] .band-competitive { background: rgba(0,87,222,0.10); border-color: rgba(0,87,222,0.45); color: #CFA935; }
       html[data-theme="light"] .band-borderline { background: rgba(150,90,0,0.10); border-color: rgba(150,90,0,0.45); color: #8a5300; }
       html[data-theme="light"] .band-work { background: rgba(180,35,24,0.10); border-color: rgba(180,35,24,0.45); color: #b42318; }
 
@@ -154,14 +154,14 @@ const ROUND_CSS = `
       .result-score { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(46px, 8vw, 74px); line-height: 1; color: #fff; }
       .result-band { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border-radius: 999px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
       .band-strong { background: rgba(63,220,140,0.12); border: 1px solid rgba(63,220,140,0.5); color: #8fe8b6; }
-      .band-competitive { background: rgba(127,180,255,0.12); border: 1px solid rgba(127,180,255,0.5); color: #a8c8ff; }
+      .band-competitive { background: rgba(127,180,255,0.12); border: 1px solid rgba(127,180,255,0.5); color: #CFA935; }
       .band-borderline { background: rgba(255,196,96,0.12); border: 1px solid rgba(255,196,96,0.5); color: #ffd28a; }
       .band-work { background: rgba(255,120,120,0.12); border: 1px solid rgba(255,120,120,0.5); color: #ff9a9a; }
       .improve-list { display: grid; gap: 10px; margin-top: 18px; }
       .improve-item { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; background: rgba(255,255,255,0.03); }
       .improve-item .ii-t { font-weight: 700; color: #fff; font-size: 14.5px; }
       .improve-item .ii-s { color: rgba(255,255,255,0.62); font-size: 13.5px; flex: 1 1 220px; }
-      .improve-item a { color: #9cc4ff; font-size: 13px; }
+      .improve-item a { color: #CFA935; font-size: 13px; }
 
       @media (max-width: 767px) {
         .round-chip, .improve-item { padding: 16px; }

@@ -589,7 +589,7 @@ export const GRAPH_STYLES = `
       .rmg-node[data-status="done"] rect { fill: #0057DE; stroke: #8fc0ff; stroke-width: 3; stroke-dasharray: none; }
       .rmg-node[data-status="done"] text { fill: #fff; }
       .rmg-node[data-status="learning"] rect { fill: #0f2f66; stroke: #8fc0ff; stroke-width: 2.5; stroke-dasharray: 6 4; }
-      .rmg-node[data-status="learning"] text { fill: #dce9ff; }
+      .rmg-node[data-status="learning"] text { fill: #CFA935; }
       .rmg-node[data-status="skip"] rect { fill: #141414; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-dasharray: 2 5; }
       .rmg-node[data-status="skip"] text { fill: rgba(255,255,255,0.62); text-decoration: line-through; }
 

@@ -1,0 +1,882 @@
+/* TCC CERT+ palette over the mirrored AICerts layout.
+   Layout, type, spacing and motion stay AICerts; surfaces and text become TCC black/gold. */
+
+:root {
+  --primary-color: #CFA935;
+  --secondary-color: #CFA935;
+  --hover-color: #BA982F;
+  --light-primary: #171204;
+  --light-gray-color: #101010;
+  --light-gray-color1: #1b1b1b;
+  --darkgrey-color: #0b0b0b;
+  --grey-color-90: #151515;
+  --grey-color-70: #333333;
+}
+
+html, body {
+  background: #050505 !important;
+  color: rgba(255, 255, 255, .74);
+}
+html, body { overflow-x: clip; }
+
+/* The AICerts page reserves space for its own fixed header.
+   The shared TCC navbar is offset on body instead. */
+.new-ai-home-page.top-header-blank,
+body.has-tcc-nav .top-header-blank,
+body.has-tcc-nav .no_overlay-header,
+body.has-tcc-nav .banner-video-section,
+body.has-tcc-nav .aim-banner {
+  margin-top: 0 !important;
+}
+body {
+  font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.section-title,
+.section-heading,
+.cmn-hd {
+  color: #fff !important;
+}
+
+/* AICerts inner pages sit on a white "paper" texture. Blend it into the
+   TCC black surface so gold line art survives as a subtle dark pattern. */
+.inner-page {
+  background-color: #050505 !important;
+  background-blend-mode: multiply;
+  color: rgba(255, 255, 255, .72);
+}
+.cert-spec-section,
+.cert-spec-section.listing-pages,
+.cert-spec-section.CareerPaths-bg {
+  background-color: transparent !important;
+}
+/* AICerts styles several section titles as `section .section-title` (black). */
+section .section-title,
+section .section-heading,
+section .cmn-hd,
+section .top-company-title,
+.section-header,
+.section-header h2,
+.section-header h3 {
+  color: #fff;
+}
+.section-header p { color: rgba(255, 255, 255, .68); }
+section .section-description,
+section .ai-header p {
+  color: rgba(255, 255, 255, .68);
+}
+p, .section-description, .common-cnt p {
+  color: rgba(255, 255, 255, .68);
+}
+a { color: #CFA935; }
+a:hover { color: #fff; }
+::selection { background: #CFA935; color: #111; }
+
+/* ---------------------------------------------------------------- hero */
+.home_page_banner { background: #000; }
+.home_page_banner .home_page_banner_overlay {
+  background: linear-gradient(90deg, rgba(0, 0, 0, .94) 22%, rgba(0, 0, 0, .18) 69.02%);
+}
+.home_page_banner .home_page_banner_content h1,
+.home_page_banner .home_page_banner_content h2,
+.home_page_banner .home_page_banner_content > p { color: #fff; }
+.home_page_banner .hero_btn_primary { background: #CFA935; border-color: #CFA935; color: #111; }
+.home_page_banner .hero_btn_primary:hover { background: #BA982F; border-color: #BA982F; color: #111; }
+.home_page_banner .hero_btn_secondary { border-color: #CFA935; color: #fff; }
+.home_page_banner .hero_btn_secondary:hover { background: #CFA935; color: #111; }
+
+/* ------------------------------------------------------ inner banners */
+.banner-video-section,
+.imgbanner,
+.aim-banner {
+  background-color: #050505;
+}
+.banner-video-section .video-banner-cnt h1,
+.banner-video-section .video-banner-cnt h2,
+.banner-video-section .video-banner-cnt h3,
+.banner-video-section .video-banner-cnt p,
+.banner-video-section .video-banner-cnt li,
+.imgbanner .video-banner-cnt h1,
+.imgbanner .video-banner-cnt h2,
+.imgbanner .video-banner-cnt p,
+.aim-banner .video-banner-cnt h1,
+.aim-banner .video-banner-cnt p {
+  color: #fff;
+}
+.banner-video-section .video-banner-cnt p,
+.imgbanner .video-banner-cnt p,
+.aim-banner .video-banner-cnt p {
+  color: rgba(255, 255, 255, .74);
+}
+
+/* ------------------------------------------------------ logo marquees */
+.company-list-section {
+  background: #070707 !important;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.company-list-section .section-header-wrapper .section-header,
+.company-list-section .section-header-wrapper .section-description { color: inherit; }
+.company-list-section .company-logo {
+  background: #fff;
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
+}
+.company-list-section .company-logo-group .overlay {
+  background: linear-gradient(to right, #070707, transparent);
+}
+.company-list-section .company-logo-group .overlay.overlay-right {
+  background: linear-gradient(to left, #070707, transparent);
+}
+.top-company-learner-section { background: #070707 !important; }
+.top-company-learner-section.company-list-section .company-logo { background: #fff; }
+
+/* ---------------------------------------------------------- honeycomb */
+.partners-honeycomb-section {
+  background: #050505 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.partners-honeycomb-section .partners-head p { color: rgba(255, 255, 255, .68); }
+.partners-honeycomb-section .cs-hexin {
+  background: linear-gradient(160deg, #171717, #0a0a0a);
+}
+.partners-honeycomb-section .cs-logo {
+  filter: brightness(0) invert(1);
+  opacity: .8;
+}
+.partners-honeycomb-section .cs-hive .cs-hexw.named:hover .cs-logo {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+.partners-honeycomb-section .cs-hex {
+  background: linear-gradient(160deg, #F3D677, #C9A227 55%, #8A6D14);
+}
+.partners-honeycomb-section .owl-dots .owl-dot { background-color: rgba(255, 255, 255, .24); }
+.partners-honeycomb-section .owl-dots .owl-dot.active { background-color: #CFA935; }
+
+/* --------------------------------------------------------- journey */
+.certification-journey-section {
+  background: #070707 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.certification-journey-section .certification-journey-content h2,
+.certification-journey-section .certification-journey-content h6 {
+  color: #fff;
+}
+.certification-journey-section .certification-journey-content p,
+.certification-journey-section .certification-journey-content h6 {
+  color: rgba(255, 255, 255, .68);
+}
+.certification-journey-section .certification-btn {
+  background: #CFA935;
+  color: #111;
+}
+.certification-journey-section .certification-btn:hover {
+  background: #BA982F;
+  color: #111;
+}
+.certification-journey-section .certification-journey-video {
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+
+/* ------------------------------------------------------------- assess */
+.assess-certify-section { background: #050505; }
+.assess-certify-section .assess-card {
+  background: #0b0b0b;
+  border-color: rgba(255, 255, 255, .14);
+}
+.assess-certify-section .assess-card-icon {
+  border-color: rgba(255, 255, 255, .2);
+  color: #CFA935;
+  background: rgba(255, 255, 255, .02);
+}
+.assess-certify-section .assess-card h3 { color: #fff; }
+.assess-certify-section .assess-card p { color: rgba(255, 255, 255, .66); }
+.assess-certify-section .assess-card:hover { border-color: #CFA935; }
+.assess-certify-section .assess-card:hover h3 { color: #CFA935; }
+
+/* ------------------------------------------------------ certifications */
+.ai-certification-build { background: #050505 !important; }
+.ai-certification-build .ai-essentials-description { color: rgba(255, 255, 255, .7); }
+.ai-architect-tab li {
+  background: #101010;
+  color: rgba(255, 255, 255, .62);
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-bottom: 0;
+}
+.ai-architect-tab li.active {
+  background: #CFA935;
+  color: #111;
+  border-color: #CFA935;
+}
+.ai-architect-card-wrapper .ai-architect-card {
+  background: #0a0a0a;
+  border-color: rgba(255, 255, 255, .14);
+}
+.ai-architect-card-wrapper .ai-architect-card.active {
+  border-color: #CFA935;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
+}
+.ai-essentials-decoration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, .94) 42%, rgba(5, 5, 5, .62) 72%, rgba(5, 5, 5, .42) 100%),
+    radial-gradient(80% 100% at 100% 50%, rgba(207, 169, 53, .16), transparent 62%);
+  pointer-events: none;
+  z-index: 1;
+}
+.ai-essentials-decoration img { filter: brightness(.34) sepia(.24); }
+.ai-certification-build .ai-essentials-content { z-index: 2; }
+.ai-certification-build .ai-essentials-certificates {
+  background: rgba(10, 10, 10, .72);
+  border-color: rgba(255, 255, 255, .14);
+}
+.ai-certification-build .certificate-more span { color: rgba(255, 255, 255, .58); }
+.ai-certification-build .ai-essentials-side-text { color: rgba(255, 255, 255, .28); }
+.ai-certification-build .next-prev-btn-wrapper > span {
+  border-color: rgba(255, 255, 255, .18);
+  background: #0b0b0b;
+}
+.ai-certification-build .next-prev-btn-wrapper > span:hover { background: #CFA935; }
+.ai-certification-build .next-prev-btn-wrapper > span img { filter: invert(1); }
+.ai-certification-build .next-prev-btn-wrapper > span:hover img { filter: brightness(0); }
+
+/* -------------------------------------------------------------- results */
+.ai-certification-results-section { background: #050505 !important; }
+.ai-certification-results-section-wrapper {
+  background: radial-gradient(50% 50% at 50% 94%, rgba(207, 169, 53, .24) 0%, #050505 72%);
+}
+.ai-certification-results-section .results-stats {
+  border-color: rgba(255, 255, 255, .14);
+}
+.ai-certification-results-section .result-stat strong,
+.ai-certification-results-section .result-stat span { color: #fff; }
+.ai-certification-results-section .active strong,
+.ai-certification-results-section .active span { color: #CFA935; }
+
+/* ---------------------------------------------------------- enterprise */
+.enterprise-use-section { background: #070707; }
+.enterprise-use-section .enterprise-case-content h3 { color: #fff; }
+.enterprise-use-section .enterprise-case-meta { color: rgba(255, 255, 255, .48); }
+.enterprise-use-section .enterprise-case-content p { color: rgba(255, 255, 255, .66); }
+.enterprise-use-section .enterprise-case-slider .owl-nav button {
+  background: #101010 !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+}
+.enterprise-use-section .enterprise-case-slider .owl-nav button i { color: #fff; }
+.enterprise-use-section .h2_blog_resource_tabs {
+  background: #0b0b0b;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .55);
+}
+.enterprise-use-section .h2_blog_resource_tabs .nav-link {
+  background: #121212;
+  color: rgba(255, 255, 255, .62) !important;
+}
+.enterprise-use-section .h2_blog_resource_tabs .nav-link.active,
+.enterprise-use-section .h2_blog_resource_tabs .nav-link:hover {
+  background: #CFA935;
+  color: #111 !important;
+}
+.enterprise-use-section .h2_blog_resource_tabs .nav-link img {
+  filter: brightness(0) invert(1);
+}
+.enterprise-use-section .h2_blog_resource_tabs .nav-link.active img,
+.enterprise-use-section .h2_blog_resource_tabs .nav-link:hover img {
+  filter: brightness(0);
+}
+
+/* ------------------------------------------------------------- events */
+.cert-spec-section.UpcomingEvents { background: #050505; }
+.events_card,
+.events_card.white-gold-border {
+  background: #0b0b0b;
+  border-color: rgba(255, 255, 255, .14);
+  box-shadow: none;
+}
+.events_card.white-gold-border {
+  background: linear-gradient(135deg, rgba(18, 18, 18, .98), rgba(10, 10, 10, .94));
+  border-color: #CFA935;
+}
+.events_card.white-gold-border:before {
+  background: linear-gradient(90deg, rgba(207, 169, 53, .22), rgba(0, 0, 0, .12));
+}
+.events_card:hover { box-shadow: 0 0 0 1px #CFA935, 0 18px 40px rgba(0, 0, 0, .55); }
+.event_info h4,
+.event_info h4 span { color: #CFA935; }
+.event_info p,
+.events_card p { color: rgba(255, 255, 255, .66); }
+
+/* -------------------------------------------------------- testimonials */
+.customer-testimonials-section {
+  background: linear-gradient(180deg, rgba(207, 169, 53, .08) 0%, rgba(5, 5, 5, 0) 72%) !important;
+}
+.customer-testimonials-section .testimonial-card {
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.customer-testimonials-section .testimonial-text { color: rgba(255, 255, 255, .72); }
+.customer-testimonials-section .testimonial-author-info strong { color: #CFA935; }
+.customer-testimonials-section .testimonial-author-info span { color: rgba(255, 255, 255, .5); }
+.customer-testimonials-section .owl-dots .owl-dot span { background: rgba(255, 255, 255, .22); }
+.customer-testimonials-section .owl-dots .owl-dot.active span { background: #CFA935; }
+.customer-testimonials-section .h2_blog_resource_tabs.bg-white,
+.h2_blog_resource_tabs.bg-white {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .55);
+}
+.h2_blog_resource_tabs.bg-white .nav-link {
+  background: #121212;
+  color: rgba(255, 255, 255, .66) !important;
+  border-color: transparent !important;
+}
+.h2_blog_resource_tabs.bg-white .nav-link.active,
+.h2_blog_resource_tabs.bg-white .nav-link:hover {
+  background: #CFA935;
+  color: #111 !important;
+}
+.h2_blog_resource_tabs.bg-white .nav-link img {
+  filter: brightness(0) invert(1);
+}
+.h2_blog_resource_tabs.bg-white .nav-link.active img,
+.h2_blog_resource_tabs.bg-white .nav-link:hover img {
+  filter: brightness(0);
+}
+
+/* outline buttons keep their gold border but need light text */
+.btn-primary-outline,
+.btn.btn-primary-outline {
+  color: #CFA935 !important;
+  border-color: #CFA935 !important;
+  background: transparent;
+}
+.btn-primary-outline:hover,
+.btn.btn-primary-outline:hover {
+  color: #111 !important;
+  background: #CFA935 !important;
+  border-color: #CFA935 !important;
+}
+
+/* ----------------------------------------------------------- ecosystem */
+.learning-ecosystem-section {
+  background: #050505 !important;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.learning-ecosystem-section .ecosystem-circle {
+  background: rgba(255, 255, 255, .02);
+}
+.learning-ecosystem-section .ecosystem-circle:hover {
+  background: #CFA935;
+}
+.learning-ecosystem-section .ecosystem-circle span { color: #fff; }
+
+/* ------------------------------------------------------ training partner */
+.training-partner-section { background: #050505; }
+.training-partner-section .training-partner-card {
+  background: #0b0b0b;
+  border-color: rgba(255, 255, 255, .14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+.training-partner-section .training-partner-content h3 { color: #fff; }
+.training-partner-section .training-partner-content p { color: rgba(255, 255, 255, .62); }
+.training-partner-section .training-partner-content .btn {
+  color: #CFA935;
+  border-color: #CFA935;
+  background: transparent;
+}
+.training-partner-section .training-partner-content .btn:hover {
+  color: #111;
+  background: #CFA935;
+}
+.training-partner-section .training-partner-cta {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, .5);
+}
+
+/* ------------------------------------------------- common dark cards */
+.RealCard,
+.WWS,
+.badge_box,
+.h2_popular_certifications .nav-link {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  color: rgba(255, 255, 255, .74) !important;
+}
+.RealCard .RCText,
+.RealCard .RCInfo,
+.RealCard .RCText p,
+.RealCard .RCText h3,
+.WWS,
+.WWS h3,
+.WWS p,
+.WWS li,
+.WWS *,
+.badge_box,
+.badge_box h3,
+.badge_box p {
+  color: rgba(255, 255, 255, .76) !important;
+}
+.RealCard .RCText h3,
+.WWS h3,
+.badge_box h3,
+.badge_box .badge_title,
+.badge_box .cert_name {
+  color: #fff !important;
+}
+.RealCard .RCText h3::before,
+.RealCard .RCInfo strong,
+.WWS .primary_color {
+  color: #CFA935 !important;
+}
+.RealCard:hover {
+  border-color: #CFA935 !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
+}
+.JourneyCard,
+.JourneyInfo,
+.YearText {
+  color: rgba(255, 255, 255, .76) !important;
+}
+.YearText { color: #CFA935 !important; }
+.Jround,
+.AchiverIcon {
+  background: #0b0b0b !important;
+  border-color: #CFA935 !important;
+  color: #CFA935 !important;
+}
+.JourneyCard { border-color: rgba(255, 255, 255, .14) !important; }
+.JourneyInfo h4, .JourneyInfo h3, .JourneyCard h3 { color: #fff !important; }
+
+/* careers */
+.WhyJoin-card {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+  color: rgba(255, 255, 255, .76) !important;
+}
+.WhyJoin-card .iconbox {
+  background: #050505 !important;
+  border: 1px solid rgba(207, 169, 53, .4) !important;
+}
+.WhyJoin-card p,
+.WhyJoin-card li { color: rgba(255, 255, 255, .72) !important; }
+.nav-link.btn {
+  background: #101010 !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  color: rgba(255, 255, 255, .74) !important;
+}
+.nav-link.btn.active,
+.nav-link.btn:hover {
+  background: #CFA935 !important;
+  border-color: #CFA935 !important;
+  color: #111 !important;
+}
+
+/* role-based solution filter selects */
+.dropdown-select {
+  background: #101010 !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+}
+.dropdown-select .current { color: #fff !important; }
+.dropdown-select .list {
+  background: #101010 !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+}
+.dropdown-select .list .option { color: rgba(255, 255, 255, .78) !important; }
+.dropdown-select .list .option:hover,
+.dropdown-select .list .option.selected {
+  background: #1b1b1b !important;
+  color: #CFA935 !important;
+}
+.dropdown-select .dd-searchbox {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+}
+
+/* contact details + gravity forms */
+.contactt_details,
+.contactt_details .contact_list-item,
+.contactt_details .icon_text,
+.contactt_details p,
+.contactt_details address {
+  color: rgba(255, 255, 255, .76) !important;
+}
+.contactt_details b,
+.contactt_details strong { color: #fff !important; }
+.contactt_details a { color: #CFA935 !important; }
+.gform-theme,
+.gform_wrapper { color: rgba(255, 255, 255, .76); }
+.gform-field-label,
+.gform-field-label__text,
+.gform_fields label,
+.gform_fields legend,
+.gfield_label { color: #fff !important; }
+.gfield_description,
+.gform_fields .gfield_description { color: rgba(255, 255, 255, .55) !important; }
+.gform_fields input:not([type="submit"]):not([type="button"]),
+.gform_fields textarea,
+.gform_fields select {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .18) !important;
+  color: #fff !important;
+}
+.gform_fields input::placeholder,
+.gform_fields textarea::placeholder { color: rgba(255, 255, 255, .36) !important; }
+.gform_fields select {
+  background-repeat: no-repeat !important;
+  background-position: right 16px center !important;
+  background-size: 14px !important;
+  padding-right: 42px !important;
+}
+.gform_button,
+.gform_button.button {
+  background: #CFA935 !important;
+  border-color: #CFA935 !important;
+  color: #111 !important;
+}
+.gform_button img { filter: brightness(0); }
+
+/* cards used for press releases, partners, careers */
+.mission-value-box {
+  background: #0b0b0b !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  border-radius: 12px;
+  height: 100%;
+}
+.mission-value-box .corevalue-hd,
+.mission-value-box .corevalue-hd a,
+.mission-value-box h3,
+.mission-value-box h4 { color: #fff !important; }
+.mission-value-box .corevalue-desc,
+.mission-value-box p { color: rgba(255, 255, 255, .66) !important; }
+.mission-value-box .corevalue-hd a:hover { color: #CFA935 !important; }
+.mission-value-box:hover { border-color: rgba(207, 169, 53, .5) !important; }
+.articlespage .page-numbers {
+  background: #101010 !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  color: rgba(255, 255, 255, .78) !important;
+}
+.articlespage .page-numbers.current,
+.articlespage .page-numbers:hover {
+  background: #CFA935 !important;
+  border-color: #CFA935 !important;
+  color: #111 !important;
+}
+
+/* gold buttons keep dark labels */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary-outline:hover,
+.hero_btn_primary,
+.hero_btn_primary:hover {
+  color: #111 !important;
+}
+
+/* certification tabs / catalogue blocks reused across inner pages */
+.h2_popular_certifications {
+  background: #050505 !important;
+}
+.h2_popular_certifications .nav-link {
+  background: #101010 !important;
+  color: rgba(255, 255, 255, .64) !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+}
+.h2_popular_certifications .nav-link.active,
+.h2_popular_certifications .nav-link:hover {
+  background: #CFA935 !important;
+  color: #111 !important;
+  border-color: #CFA935 !important;
+}
+.h2_popular_certifications .tab-content,
+.h2_popular_certifications .tab-pane {
+  background: #050505 !important;
+}
+.badge_box {
+  background: linear-gradient(160deg, #121212, #0a0a0a) !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+}
+.badge_box img { background: transparent; }
+.badge_box:hover { border-color: #CFA935 !important; }
+
+/* ---------------------------------------------------------------- footer */
+.footer-section {
+  background: #050505;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.footer-section h1, .footer-section h2, .footer-section h3,
+.footer-section h4, .footer-section h5, .footer-section h6 {
+  color: #fff;
+}
+.footer-section p, .footer-section li, .footer-section a { color: rgba(255, 255, 255, .62); }
+.footer-section a:hover { color: #CFA935; }
+.footer-section .footer-logo,
+.footer-section .copyright { color: rgba(255, 255, 255, .45); }
+.footer-section .ftr-social a img { filter: none !important; }
+.footer-section input::placeholder,
+.footer-section textarea::placeholder { color: rgba(255, 255, 255, .38) !important; }
+.footer-section .ftr-newsletter input.emailfield,
+.footer-section .gform_fields input,
+.footer-section .gform_fields textarea {
+  color: #fff;
+}
+.footer-section .gform_fields label,
+.footer-section .gform_fields legend,
+.footer-section .gform_fields .gfield_description { color: rgba(255, 255, 255, .62) !important; }
+
+/* remove the mirrored AICerts floating widgets if their scripts survive */
+#userwayAccessibilityIcon,
+#userwayAccessibilityIconWrapper,
+.userway_blocks,
+#hubspot-messages-iframe-container,
+#chat-widget-container,
+#xbot-widget,
+.xbot-widget { display: none !important; }
+
+/* stop the AICerts light-theme body class from winning */
+body.white-theme,
+body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .74) !important; }
+
+/* ===== certification catalogue ===== */
+.explore-certification-section {
+  background:
+    radial-gradient(1100px 520px at 82% -5%, rgba(207, 169, 53, .13), transparent 62%),
+    radial-gradient(900px 480px at 8% 30%, rgba(207, 169, 53, .06), transparent 58%),
+    #050505 !important;
+}
+.explore-certification-section .certificate-grid .certificate-box {
+  background: #0c0c0c !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+.explore-certification-section .certificate-grid .certificate-box .certification-details .certification-label { color: #fff !important; }
+.explore-certification-section .certificate-grid .certificate-box .certification-details .certificates-count { color: rgba(255, 255, 255, .55) !important; }
+.explore-certification-section .certificate-grid .certificate-box .icon-box img { filter: none; }
+.explore-certification-section .certificate-grid .certificate-box:hover,
+.explore-certification-section .certificate-grid .certificate-box.active {
+  background: #CFA935 !important;
+  border-color: #CFA935 !important;
+}
+.explore-certification-section .certificate-grid .certificate-box:hover .certification-label,
+.explore-certification-section .certificate-grid .certificate-box.active .certification-label { color: #111 !important; }
+.explore-certification-section .certificate-grid .certificate-box:hover .certificates-count,
+.explore-certification-section .certificate-grid .certificate-box.active .certificates-count { color: rgba(17, 17, 17, .7) !important; }
+.explore-certification-section .new-certificate-card {
+  background: linear-gradient(155deg, #101010 0%, #090909 100%) !important;
+  border-color: rgba(255, 255, 255, .11) !important;
+}
+.explore-certification-section .new-certificate-card h6 { color: #fff !important; }
+.explore-certification-section .new-certificate-card .certificates-details { color: rgba(255, 255, 255, .5) !important; }
+.explore-certification-section .new-certificate-card .certificates-details .value { color: rgba(255, 255, 255, .8) !important; }
+.explore-certification-section .new-certificate-card .certificate-badge.beginner { color: #fff !important; background: rgba(255, 255, 255, .1) !important; }
+.explore-certification-section .new-certificate-card .certificate-badge.advanced { color: #8ec5ff !important; background: rgba(0, 86, 179, .25) !important; }
+.explore-certification-section .new-certificate-card .certificate-badge.live { color: #6ee7b7 !important; background: rgba(6, 95, 70, .35) !important; }
+.explore-certification-section .new-certificate-card .certificate-badge.coming-soon { color: #bfdbfe !important; background: rgba(37, 99, 235, .25) !important; }
+.explore-certification-section .new-certificate-card .certificate-enroll-btn { color: #111 !important; }
+.explore-certification-section .search-bar,
+.explore-certification-section .sort-by-wrapper {
+  background: #0c0c0c !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+.explore-certification-section .search-bar input { background: transparent !important; color: #fff !important; }
+.explore-certification-section .search-bar input::placeholder { color: rgba(255, 255, 255, .4) !important; }
+.explore-certification-section .search-bar svg path,
+.explore-certification-section .search-bar img { filter: none; }
+.explore-certification-section .sort-by-wrapper .label { color: rgba(255, 255, 255, .45) !important; }
+.explore-certification-section .sort-by-wrapper select { color: #fff !important; background-color: transparent !important; }
+.explore-certification-section .sort-by-wrapper select option { background: #0c0c0c; color: #fff; }
+.explore-certification-section .checkbox-multiselect-toggle {
+  background: #0c0c0c !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  color: rgba(255, 255, 255, .82) !important;
+}
+.explore-certification-section .checkbox-multiselect-toggle::after { border-color: rgba(255, 255, 255, .65) !important; }
+.explore-certification-section .checkbox-multiselect-menu {
+  background: #0c0c0c !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .6) !important;
+}
+.explore-certification-section .checkbox-multiselect-option { color: rgba(255, 255, 255, .74) !important; }
+.explore-certification-section .checkbox-multiselect-option:hover,
+.explore-certification-section .checkbox-multiselect-option:has(input:checked) {
+  color: #fff !important;
+  background: rgba(207, 169, 53, .14) !important;
+}
+.explore-certification-section .reset-certificate-filters { color: rgba(255, 255, 255, .7) !important; }
+.explore-certification-section .reset-certificate-filters:hover { color: #CFA935 !important; }
+.explore-certification-section .new-certificate-pagination .page-numbers {
+  background: #101010 !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  color: rgba(255, 255, 255, .78) !important;
+}
+.explore-certification-section .new-certificate-pagination .page-numbers.current,
+.explore-certification-section .new-certificate-pagination .page-numbers:hover {
+  background: #CFA935 !important;
+  border-color: #CFA935 !important;
+  color: #111 !important;
+}
+.explore-certification-section .filter-chip { background: #101010 !important; border-color: rgba(255, 255, 255, .14) !important; color: #fff !important; }
+.explore-certification-section .filter-chip .name { color: #fff !important; }
+.explore-certification-section .selected-filters-info,
+.explore-certification-section #selectedFiltersInfo { color: rgba(255, 255, 255, .6) !important; }
+
+/* ===== FAQ sections ===== */
+.h2_faq,
+.h2_popular_certifications,
+.h2_happy_to_help,
+.h2_learners,
+.h2_blog_resource,
+.h2_why_ai_certs,
+.h2_get_certified { background: #050505 !important; }
+.h2_faq .accordion-item {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+  box-shadow: none !important;
+}
+.h2_faq .accordion-button,
+.h2_faq .accordion-button:hover {
+  background: #0d0d0d !important;
+  color: #fff !important;
+}
+.h2_faq .accordion-button:not(.collapsed) { color: #CFA935 !important; background: #111 !important; }
+.h2_faq .accordion-body {
+  background: #0b0b0b !important;
+  color: rgba(255, 255, 255, .68) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+.h2_faq .accordion-body p,
+.h2_faq .accordion-body li,
+.h2_faq .accordion-body ul { color: rgba(255, 255, 255, .68) !important; }
+.h2_faq .accordion-button::after,
+.h2_faq .accordion-button:not(.collapsed)::after { filter: brightness(0) invert(1) !important; }
+.h2_faq .accordion-flush .accordion-item:last-child { border-bottom-color: rgba(255, 255, 255, .1) !important; }
+
+/* ===== certification detail sticky tabs ===== */
+.indextabs { border-color: rgba(255, 255, 255, .1) !important; }
+.indextabs ul li a {
+  background: #0d0d0d !important;
+  color: rgba(255, 255, 255, .78) !important;
+}
+.indextabs ul li a:hover,
+.indextabs ul li a.active {
+  background: #CFA935 !important;
+  color: #111 !important;
+}
+.is-sticky,
+.sticky-element.is-sticky {
+  background: #070707 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .55) !important;
+}
+.is-sticky.indextabs { border-color: rgba(255, 255, 255, .12) !important; }
+
+/* ===== tools + linkedin testimonial cards ===== */
+.toolsrow .toolcard {
+  background: #0d0d0d !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, .09);
+}
+.toolcard img { background-color: #fff; border-radius: 6px; padding: 4px; }
+.linkedintm-card {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .1) !important;
+}
+.linkedintm-card .linkintm-header p { color: #fff !important; }
+.linkedintm-card .linkintm-header span,
+.linkedintm-card .linkedintm-disc { color: rgba(255, 255, 255, .66) !important; }
+.viewpostbtn {
+  background: #101010 !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+  color: #CFA935 !important;
+}
+
+/* ===== advisory board + partner cards ===== */
+.BoardMembers,
+.TheyBring,
+.WhyTheyJoin,
+.Ad-HocConsultations,
+.TheyJoinCard,
+.BenefitsAdvisors { background: #050505 !important; }
+.BringCard,
+.TheyJoinCard,
+.GPCard,
+.ABCard,
+.WhyACard {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+  box-shadow: none !important;
+}
+.BringCard h4,
+.BringCard h5,
+.BringCard p,
+.BringCard li { color: rgba(255, 255, 255, .74) !important; }
+.BringCard h4,
+.BringCard h5 { color: #fff !important; }
+.BringIcon { background: #141414 !important; border-color: rgba(255, 255, 255, .12) !important; }
+.CSCard-Info {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+.CSCard-Info p { color: rgba(255, 255, 255, .7) !important; }
+.BMRContent,
+.ABCard,
+.ABIcon { background: #0b0b0b !important; color: rgba(255, 255, 255, .76) !important; }
+.MemberInfo p { color: rgba(255, 255, 255, .7) !important; }
+
+/* ===== business home cards ===== */
+.business-home-page .ai-feature-card,
+.ai-feature-card {
+  background: #0b0b0b !important;
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.ai-feature-card .ai-feature-title,
+.ai-feature-card h3,
+.ai-feature-card h4 { color: #fff !important; }
+.ai-feature-card .ai-feature-text,
+.ai-feature-card p { color: rgba(255, 255, 255, .66) !important; }
+.enterprise-ai-feature-item {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+}
+.enterprise-ai-feature-item p,
+.enterprise-ai-feature-item li { color: rgba(255, 255, 255, .7) !important; }
+.sp-card {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .12) !important;
+}
+.sp-card h4 { color: #fff !important; }
+.sp-card p { color: rgba(255, 255, 255, .66) !important; }
+.why-choose-wrapper,
+.cutom-demo-form-wrapper { background: #080808 !important; }
+.why-choose-wrapper p,
+.why-choose-wrapper li,
+.cutom-demo-form-wrapper p,
+.cutom-demo-form-wrapper li { color: rgba(255, 255, 255, .68) !important; }
+.why-choose-wrapper h2,
+.why-choose-wrapper h3,
+.why-choose-wrapper h4,
+.cutom-demo-form-wrapper h2,
+.cutom-demo-form-wrapper h3,
+.cutom-demo-form-wrapper h4 { color: #fff !important; }
+
+/* ===== careers + advisory forms ===== */
+.getintouch-bg .gform_fields .ginput_container input.large,
+.getintouch-bg .gform_fields .ginput_container textarea.textarea.small,
+.gform_fields .ginput_container input.large,
+.gform_fields .ginput_container textarea.textarea.small {
+  background: #0b0b0b !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+}
+.gform_fields .ginput_container input.large::placeholder,
+.gform_fields .ginput_container textarea.textarea.small::placeholder { color: rgba(255, 255, 255, .36) !important; }
+
+@media (max-width: 767px) {
+  .home_page_banner .home_page_banner_content h1 { font-size: 40px; }
+  .home_page_banner .home_page_banner_content h2 { font-size: 32px; }
+  .ai-architect-tab li { font-size: 12px; }
+}

@@ -42,7 +42,7 @@ html[data-theme="light"] .tag.high,
 html[data-theme="light"] .text-blue,
 html[data-theme="light"] .track-go,
 html[data-theme="light"] a {
-  color: #0057DE;
+  color: #CFA935;
 }
 html[data-theme="light"] .field input:focus,
 html[data-theme="light"] .field select:focus,
@@ -826,10 +826,10 @@ html[data-theme="light"] .a-body a {
   text-decoration-color: rgba(0,87,222,0.402);
 }
 html[data-theme="light"] .cert-foot-label {
-  color: rgba(0,87,222,0.862);
+  color: rgba(207,169,53,0.862);
 }
 html[data-theme="light"] .cert-go {
-  color: rgba(0,87,222,1);
+  color: rgba(207,169,53,1);
 }
 html[data-theme="light"] .a-rel .rl-tag,
 html[data-theme="light"] .admin-link,

@@ -10,6 +10,7 @@
 
 Sitemap: https://thecodingcompany.io/sitemap.xml
 Sitemap: https://thecodingcompany.io/projects/sitemap.xml
+Sitemap: https://thecodingcompany.io/cert-plus/sitemap.xml
 
 User-agent: *
 Allow: /

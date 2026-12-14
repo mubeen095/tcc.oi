@@ -278,18 +278,18 @@ const PREP_CSS = `
       .prep-card .pc-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
       .prep-card .pc-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
       .prep-card .pc-desc { color: rgba(255,255,255,0.56); font-size: 14.5px; line-height: 1.65; }
-      .prep-card .pc-meta { margin-top: auto; padding-top: 10px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #7fb4ff; }
+      .prep-card .pc-meta { margin-top: auto; padding-top: 10px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #CFA935; }
       a.prep-card:hover { border-color: rgba(127,180,255,0.5); background: rgba(255,255,255,0.06); }
 
       .prep-list { display: grid; gap: 14px; margin-top: 36px; }
       .prep-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; padding: 22px 26px; }
       .prep-row .pr-name { font-weight: 700; font-size: 17px; color: #fff; letter-spacing: -0.01em; }
       .prep-row .pr-note { color: rgba(255,255,255,0.56); font-size: 14.5px; line-height: 1.6; flex: 1 1 320px; }
-      .prep-row .pr-link { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; color: #7fb4ff; white-space: nowrap; }
+      .prep-row .pr-link { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; color: #CFA935; white-space: nowrap; }
       .prep-row:hover { border-color: rgba(127,180,255,0.45); }
 
       .tag { display: inline-block; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); color: rgba(255,255,255,0.66); }
-      .tag.high { border-color: rgba(0,100,255,0.5); color: #7fb4ff; }
+      .tag.high { border-color: rgba(0,100,255,0.5); color: #CFA935; }
       .tag.med { border-color: rgba(255,255,255,0.2); }
       .tag.easy { border-color: rgba(63,220,140,0.45); color: #6fe0a4; }
       .tag.hard { border-color: rgba(255,120,120,0.45); color: #ff9a9a; }
@@ -350,12 +350,12 @@ const PREP_CSS = `
       .ref-item .rb { font-size: 15px; font-weight: 700; color: #fff; }
       .ref-item .rw { font-size: 13.5px; color: rgba(255,255,255,0.66); margin-top: 4px; }
       .ref-item .rn { font-size: 12.5px; color: rgba(255,255,255,0.5); margin-top: 6px; }
-      .ref-item a { color: #9cc4ff; font-size: 13.5px; }
+      .ref-item a { color: #CFA935; font-size: 13.5px; }
       .sec-collapse { margin-top: 18px; }
 
       .rounds { list-style: none; display: grid; gap: 10px; margin-top: 22px; max-width: 900px; }
       .rounds li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.72); font-size: 15px; }
-      .rounds li .rn { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: #7fb4ff; flex-shrink: 0; }
+      .rounds li .rn { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: #CFA935; flex-shrink: 0; }
       .fact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 30px; }
       .fact { padding: 20px 22px; }
       .fact .fk { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
@@ -369,7 +369,7 @@ const PREP_CSS = `
       /* ── mock test player ── */
       .mt-wrap { max-width: 960px; }
       .mt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(255,255,255,0.04); margin-top: 30px; position: sticky; top: 0; z-index: 40; backdrop-filter: blur(12px); }
-      .mt-timer { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 20px; color: #7fb4ff; letter-spacing: 0.06em; }
+      .mt-timer { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 20px; color: #CFA935; letter-spacing: 0.06em; }
       .mt-progress { font-size: 14px; color: rgba(255,255,255,0.6); }
       .mt-q { padding: 26px 28px; margin-top: 18px; }
       .mt-opts { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
