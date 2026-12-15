@@ -14,6 +14,7 @@ import html
 import json
 import re
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path('/Users/mubeen/Desktop/tcc.oi/tcc-site')
@@ -231,8 +232,9 @@ def level_card(role: dict, level: dict) -> str:
         </article>'''
 
 
-def role_page(role: dict, slug: str, siblings: list[tuple[dict, str]]) -> str:
+def role_page(role: dict, slug: str, siblings: list[tuple[dict, str]], seo_name: str) -> str:
     title = html.escape(role['role'])
+    seo_title = html.escape(seo_name)
     industry = html.escape(role['industry'])
     base = html.escape(role['base'])
     levels = ''.join(level_card(role, lvl) for lvl in role['levels'])
@@ -254,10 +256,10 @@ def role_page(role: dict, slug: str, siblings: list[tuple[dict, str]]) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <title>{title} AI certification | TCC CERT+</title>
+  <title>{seo_title} AI certification | TCC CERT+</title>
   <meta name="description" content="TCC CERT+ credentials for {title} in {industry}. Compare Foundation, Practitioner, Strategist and Executive levels." />
   <link rel="canonical" href="https://thecodingcompany.io/cert-plus/certifications/{slug}/" />
-  <meta property="og:title" content="{title} AI certification | TCC CERT+" />
+  <meta property="og:title" content="{seo_title} AI certification | TCC CERT+" />
   <meta property="og:description" content="Four CERT+ levels for {title} in {industry}: Foundation, Practitioner, Strategist and Executive." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thecodingcompany.io/cert-plus/certifications/{slug}/" />
@@ -268,7 +270,7 @@ def role_page(role: dict, slug: str, siblings: list[tuple[dict, str]]) -> str:
   <link rel="stylesheet" href="/cert-plus/assets/tcc/shell.css" />
   <link rel="stylesheet" href="/cert-plus/assets/tcc/catalog.css" />
   <script type="application/ld+json">
-  {{"@context":"https://schema.org","@type":"ItemList","name":{json.dumps(role["role"] + " CERT+ credentials")},"itemListElement":[{schema_levels}]}}
+  {{"@context":"https://schema.org","@type":"ItemList","name":{json.dumps(seo_name + " CERT+ credentials")},"itemListElement":[{schema_levels}]}}
   </script>
 </head>
 <body class="certplus-shell role-page" data-theme="dark" id="main">
@@ -543,6 +545,8 @@ def main():
     for role in roles:
         by_industry.setdefault(role['industryId'], []).append(role)
 
+    role_counts = Counter(r['role'] for r in roles)
+
     written = 0
     for role in roles:
         key = role['role'] + '|' + role['industryId']
@@ -550,7 +554,10 @@ def main():
         siblings = [(s, slugs[s['role'] + '|' + s['industryId']]) for s in by_industry[role['industryId']]]
         folder = CATALOG / slug
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / 'index.html').write_text(role_page(role, slug, siblings), encoding='utf-8')
+        seo_name = role['role']
+        if role_counts[role['role']] > 1:
+            seo_name = f"{role['role']} ({role['industry']})"
+        (folder / 'index.html').write_text(role_page(role, slug, siblings, seo_name), encoding='utf-8')
         written += 1
 
     print(json.dumps({'roles': len(roles), 'detail_pages': written, 'catalog': str(CATALOG / 'index.html')}, indent=2))
