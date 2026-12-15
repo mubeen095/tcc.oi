@@ -29,13 +29,24 @@ const EMOJI_RE =
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(p, out);
-    else out.push(p);
+    if (entry.isDirectory()) {
+      const rel = path.relative(SITE, p);
+      // The legacy /projects snapshot is ignored by git and not deployed.
+      if (rel === 'projects') continue;
+      // Third-party WordPress bundles contain symbol tables, not page copy.
+      if (rel.startsWith('cert-plus/wp-content') || rel.startsWith('cert-plus/news/wp-content')) continue;
+      if (rel.startsWith('cert-plus/wp-includes') || rel.startsWith('cert-plus/news/wp-includes')) continue;
+      walk(p, out);
+    } else {
+      out.push(p);
+    }
   }
   return out;
 }
 
 const files = walk(SITE).filter((f) => /\.(html|css|js)$/.test(f));
+const projectsIndex = path.join(SITE, 'projects/index.html');
+if (fs.existsSync(projectsIndex)) files.push(projectsIndex);
 const byChar = new Map();
 const byFile = new Map();
 

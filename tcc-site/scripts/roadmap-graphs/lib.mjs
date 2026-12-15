@@ -1061,7 +1061,7 @@ export const GRAPH_SCRIPT = `
             a.textContent = ref.label;
             var arrow = document.createElement('span');
             arrow.setAttribute('aria-hidden', 'true');
-            arrow.textContent = '↗';
+            arrow.textContent = '→';
             a.appendChild(arrow);
             refsEl.appendChild(a);
           });
