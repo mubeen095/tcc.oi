@@ -1,0 +1,210 @@
+/* TCC Projects directory, compact edition.
+   Adds the authored catalogue layer on top of projects.css. All values use
+   the shared TCC tokens and the existing pj-* primitives. */
+
+.content-wrap .pj-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--tcc-ink-3);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.content-wrap .pj-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tcc-accent);
+  box-shadow: 0 0 0 4px var(--tcc-accent-soft);
+}
+
+.content-wrap .pj-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.content-wrap #categories,
+.content-wrap #catalog,
+.content-wrap #about {
+  scroll-margin-top: 72px;
+}
+
+.content-wrap .pj-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.content-wrap .pj-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 84px;
+  padding: 14px;
+  border: 1px solid var(--tcc-line);
+  border-radius: 13px;
+  background: var(--tcc-surface);
+  color: var(--tcc-ink);
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.content-wrap .pj-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--tcc-line-strong);
+  background: var(--tcc-surface-2);
+  box-shadow: 0 14px 30px -22px var(--tcc-shadow);
+}
+.content-wrap .pj-tile.is-active {
+  border-color: var(--tcc-accent);
+  background: var(--tcc-accent-soft);
+}
+.content-wrap .pj-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid var(--tcc-line);
+  border-radius: 10px;
+  background: var(--tcc-surface-3);
+  color: #7fb4ff;
+}
+.content-wrap .pj-tile-icon .pj-icon { width: 18px; height: 18px; }
+.content-wrap .pj-tile.is-active .pj-tile-icon {
+  border-color: var(--tcc-accent);
+  background: var(--tcc-accent);
+  color: var(--tcc-accent-ink);
+}
+.content-wrap .pj-tile-body { display: grid; gap: 2px; min-width: 0; }
+.content-wrap .pj-tile-body strong {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.content-wrap .pj-tile-body small {
+  color: var(--tcc-ink-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.content-wrap .pj-directory-toolbar { padding-top: 6px; }
+.content-wrap .pj-directory-toolbar .pj-search-field { flex: 1 1 250px; }
+.content-wrap .pj-directory-toolbar select { flex: 0 1 auto; max-width: 100%; }
+.content-wrap .pj-toolbar-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin: 0 0 14px;
+}
+.content-wrap .pj-toolbar-hint {
+  color: var(--tcc-ink-3);
+  font-size: 11.5px;
+}
+
+.content-wrap .pj-project-card { min-height: 166px; }
+.content-wrap .pj-card-title { flex: 1 1 auto; min-width: 0; }
+.content-wrap .pj-card-title h3 { margin: 0; }
+.content-wrap .pj-card-owner {
+  display: block;
+  margin-top: 2px;
+  color: var(--tcc-ink-3);
+  font-size: 10.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.content-wrap .pj-card-ext {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-top: 3px;
+  color: var(--tcc-ink-3);
+  transition: color .18s ease, transform .18s ease;
+}
+.content-wrap .pj-project-card:hover .pj-card-ext {
+  color: #7fb4ff;
+  transform: translate(1px, -1px);
+}
+.content-wrap .pj-card[hidden],
+.content-wrap .pj-empty[hidden] { display: none !important; }
+.content-wrap .pj-badge-cat { color: var(--tcc-ink-2); }
+
+.content-wrap .pj-about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+.content-wrap .pj-about-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; }
+.content-wrap .pj-about-num {
+  color: #7fb4ff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .12em;
+}
+.content-wrap .pj-about-card h3 { margin: 0; font-size: 14px; letter-spacing: -.02em; }
+.content-wrap .pj-about-card p { margin: 0; color: var(--tcc-ink-2); font-size: 12.5px; line-height: 1.65; }
+.content-wrap .pj-about-note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--tcc-line);
+  color: var(--tcc-ink-3);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.content-wrap .pj-about-note a { color: #7fb4ff; }
+
+.content-wrap .pj-nojs-note {
+  margin: 0 0 14px;
+  color: var(--tcc-ink-3);
+  font-size: 12px;
+}
+.no-js .content-wrap .pj-directory-toolbar { display: none; }
+.no-js .content-wrap #categories { display: none; }
+.no-js .content-wrap .pj-js-only { display: none; }
+.no-js .content-wrap .pj-nojs-note { display: block; }
+.content-wrap .pj-nojs-note { display: none; }
+
+@media (max-width: 1100px) {
+  .content-wrap .pj-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .content-wrap .pj-about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) and (min-width: 461px) {
+  .content-wrap #pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .content-wrap .pj-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .content-wrap .pj-tile { min-height: 78px; padding: 12px; }
+  .content-wrap .pj-tile-icon { width: 34px; height: 34px; }
+  .content-wrap .pj-directory-toolbar select { flex: 1 1 130px; }
+  .content-wrap .pj-project-card { min-height: 150px; }
+  .content-wrap .pj-about-grid { grid-template-columns: 1fr; }
+  .content-wrap .pj-toolbar-hint { display: none; }
+}
+@media (max-width: 420px) {
+  .content-wrap .pj-tile { gap: 9px; padding: 11px; }
+  .content-wrap .pj-tile-icon { width: 30px; height: 30px; border-radius: 8px; }
+  .content-wrap .pj-tile-body strong { font-size: 12px; }
+  .content-wrap .pj-directory-toolbar .pj-search-field { flex-basis: 100%; }
+  .content-wrap .pj-directory-toolbar select { flex: 1 1 calc(50% - 5px); min-width: 0; }
+  .content-wrap .pj-directory-toolbar .pj-clear { flex: 1 1 100%; }
+}
+@media (max-width: 359px) {
+  .content-wrap .pj-tile-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-wrap .pj-tile,
+  .content-wrap .pj-card-ext { transition: none !important; transform: none !important; }
+}
