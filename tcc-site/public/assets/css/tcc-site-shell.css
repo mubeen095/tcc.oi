@@ -53,7 +53,7 @@ body.tcc-has-shell .tcc-site-skip:focus { top: 12px; }
 }
 .tcc-site-sidebar a { text-decoration: none; }
 .tcc-site-sidebar-head { display: flex; align-items: center; padding: 0 4px 0 8px; margin-bottom: 24px; }
-.tcc-site-brand { font-size: 21px; font-weight: 700; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
+.tcc-site-brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; font-weight: 700; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
 .tcc-site-brand:hover { text-shadow: 0 0 16px rgba(255, 255, 255, .4); }
 .tcc-site-nav { margin-top: 25vh; display: flex; flex-direction: column; gap: 2px; }
 .tcc-site-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; letter-spacing: .01em; color: rgba(255,255,255,.58); transition: color .25s, background .25s; }
@@ -83,7 +83,7 @@ body.tcc-has-shell .tcc-site-skip:focus { top: 12px; }
   box-shadow: 0 10px 26px rgba(0,0,0,.28);
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
 }
-.tcc-site-mobile-brand { font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: #fff; text-decoration: none; white-space: nowrap; }
+.tcc-site-mobile-brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; white-space: nowrap; }
 .tcc-site-mobile-actions { display: flex; align-items: center; gap: 10px; }
 .tcc-site-mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.82); }
 .tcc-site-mobile-login svg { width: 20px; height: 20px; }

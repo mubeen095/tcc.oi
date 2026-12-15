@@ -83,7 +83,7 @@ body.certplus-shell.certplus-sidebar-collapsed { padding-left: var(--cp-rail); }
 }
 .tcc-sidebar a { text-decoration: none; }
 .tcc-sidebar-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 0 8px; margin-bottom: 24px; }
-.tcc-sidebar-brand { font-size: 21px; font-weight: 700; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
+.tcc-sidebar-brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; font-weight: 700; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
 .tcc-sidebar-brand:hover { text-shadow: 0 0 16px rgba(255, 255, 255, .4); }
 .tcc-sidebar-toggle { display: none; }
 .tcc-sidebar-mark { display: none; width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); background: transparent; color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
@@ -133,7 +133,7 @@ body.certplus-sidebar-collapsed .tcc-sidebar-login::after { content: '→'; font
   box-shadow: 0 10px 26px rgba(0,0,0,.28);
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
 }
-.tcc-mobile-brand { font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: #fff; text-decoration: none; white-space: nowrap; }
+.tcc-mobile-brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; white-space: nowrap; }
 .tcc-mobile-actions { display: flex; align-items: center; gap: 10px; }
 .tcc-mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.82); }
 .tcc-mobile-login svg { width: 20px; height: 20px; }
