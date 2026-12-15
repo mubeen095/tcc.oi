@@ -3,9 +3,9 @@
 
 #tccNav,
 #tccMobileMenu {
-  --tcc-gold: #7fb4ff;
-  --tcc-gold-hover: #0a63ea;
-  --tcc-gold-soft: rgba(127, 180, 255, .14);
+  --tcc-gold: #CFA935;
+  --tcc-gold-hover: #BA982F;
+  --tcc-gold-soft: rgba(207,169,53, .14);
   --tcc-ink: #fff;
   --tcc-line: rgba(255, 255, 255, .12);
   --tcc-muted: rgba(255, 255, 255, .62);
@@ -401,7 +401,7 @@
 }
 #tccNav .search-inner form:focus-within {
   border-color: var(--tcc-gold);
-  box-shadow: 0 0 0 4px rgba(127, 180, 255, .12);
+  box-shadow: 0 0 0 4px rgba(207,169,53, .12);
 }
 #tccNav .search-inner svg {
   width: 20px;

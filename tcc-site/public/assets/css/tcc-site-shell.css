@@ -3,6 +3,8 @@
    Visual language matches the home page: 200px left rail, Gilroy wordmark,
    mobile top bar and bottom nav. Page scrolling stays with the document.
    ========================================================================== */
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2') format('woff2'); }
 :root {
   --tcc-shell-rail: 200px;
   --tcc-shell-blue: #7fb4ff;
@@ -42,6 +44,7 @@ body.tcc-has-shell .tcc-site-skip:focus { top: 12px; }
   inset: 0 auto 0 0;
   z-index: 1200;
   width: var(--tcc-shell-rail);
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   padding: 24px 16px;

@@ -171,7 +171,7 @@ def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
         <div><strong>262</strong><span>role tracks</span></div>
         <div><strong>32</strong><span>industries</span></div>
         <div><strong>4</strong><span>levels per role</span></div>
-        <div><strong>1,048</strong><span>total credentials</span></div>
+        <div><strong>100%</strong><span>verifiable credentials</span></div>
       </div>
     </section>
 

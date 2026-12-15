@@ -68,7 +68,7 @@ body.legacy-certplus .primary_color,
 body.legacy-certplus h1 .primary_color,
 body.legacy-certplus h2 .primary_color,
 body.legacy-certplus h3 .primary_color {
-  color: #7fb4ff !important;
+  color: #CFA935 !important;
 }
 body.legacy-certplus strong,
 body.legacy-certplus b {
@@ -78,45 +78,49 @@ body.legacy-certplus a {
   transition: color .2s;
 }
 body.legacy-certplus a:hover {
-  color: #9cc4ff;
+  color: #E3C25C;
 }
 
 /* buttons */
 body.legacy-certplus .btn-primary,
 body.legacy-certplus .certification-btn,
-body.legacy-certplus .gform_button {
-  background: #0057de !important;
-  border-color: #0057de !important;
-  color: #fff !important;
+body.legacy-certplus .gform_button,
+body.legacy-certplus .hero_btn_primary,
+body.legacy-certplus .ai-architect-tab li.active,
+body.legacy-certplus .nav-pills .nav-link.active,
+body.legacy-certplus .s-count,
+body.legacy-certplus .step-count-card .s-count {
+  background: #CFA935 !important;
+  border-color: #CFA935 !important;
+  color: #111 !important;
 }
 body.legacy-certplus .btn-primary:hover,
 body.legacy-certplus .certification-btn:hover,
-body.legacy-certplus .gform_button:hover {
-  background: #0064ff !important;
-  border-color: #0064ff !important;
-  color: #fff !important;
+body.legacy-certplus .gform_button:hover,
+body.legacy-certplus .hero_btn_primary:hover,
+body.legacy-certplus .ai-architect-tab li.active:hover,
+body.legacy-certplus .nav-pills .nav-link.active:hover {
+  background: #BA982F !important;
+  border-color: #BA982F !important;
+  color: #111 !important;
 }
 body.legacy-certplus .btn-primary-outline,
-body.legacy-certplus .btn-outline {
-  border-color: rgba(127, 180, 255, .55) !important;
-  color: #fff !important;
+body.legacy-certplus .btn-outline,
+body.legacy-certplus .btn-outline-primary {
+  border-color: rgba(207,169,53, .55) !important;
+  color: #CFA935 !important;
   background: transparent !important;
 }
 body.legacy-certplus .btn-primary-outline:hover,
-body.legacy-certplus .btn-outline:hover {
-  background: rgba(127, 180, 255, .1) !important;
+body.legacy-certplus .btn-outline:hover,
+body.legacy-certplus .btn-outline-primary:hover {
+  background: rgba(207,169,53, .12) !important;
   color: #fff !important;
 }
 
 /* the 9-stage / numbered step chips */
-body.legacy-certplus .s-count,
-body.legacy-certplus .step-count-card .s-count {
-  background: #0057de !important;
-  color: #fff !important;
-  border-radius: 10px;
-}
 body.legacy-certplus .step-count-card .dashed-border img {
-  filter: hue-rotate(175deg) saturate(1.2) brightness(1.05);
+  filter: none;
 }
 
 /* forms */
