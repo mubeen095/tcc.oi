@@ -6,7 +6,7 @@ Outputs:
   public/cert-plus/certifications/index.html      rebuilt catalogue
   public/cert-plus/certifications/<role>/         one page per role
   public/cert-plus/assets/tcc/catalog.css         catalogue + role page styles
-  public/cert-plus/assets/tcc/catalog.js          search / industry filters
+  public/cert-plus/assets/tcc/catalog.js          search / filters / pagination
 """
 from __future__ import annotations
 
@@ -24,6 +24,8 @@ SHELL = (ROOT / 'scripts' / 'cert-plus-shell-partial.html').read_text(encoding='
 FOOTER = (ROOT / 'scripts' / 'cert-plus-footer-partial.html').read_text(encoding='utf-8')
 CATALOG = CERT_PLUS / 'certifications'
 ASSETS = CERT_PLUS / 'assets' / 'tcc'
+CATALOG_CSS = (ROOT / 'scripts' / 'cert-plus-catalog.css').read_text(encoding='utf-8')
+CATALOG_JS = (ROOT / 'scripts' / 'cert-plus-catalog.js').read_text(encoding='utf-8')
 TIERS = ['Foundation', 'Practitioner', 'Strategist', 'Executive']
 TIER_BLURB = {
     'Foundation': 'Build AI literacy and use the tools safely in everyday work. No coding assumed.',
@@ -36,6 +38,50 @@ TIER_BULLETS = {
     'Practitioner': ['Role-specific AI workflow design', 'A portfolio artifact with a live URL or repo', 'Assessment against a published rubric'],
     'Strategist': ['AI policy, governance and risk controls', 'Adoption plan with measurable outcomes', 'Team-level operating model you can present'],
     'Executive': ['AI investment and portfolio decisions', 'Board-level risk, compliance and assurance', 'An executive brief tied to the role'],
+}
+TIER_SHORT = {
+    'Foundation': 'AI literacy and safe, everyday use. No coding assumed.',
+    'Practitioner': 'Apply AI to the workflows of the role and ship a real artifact.',
+    'Strategist': 'Design the operating model, controls and adoption plan.',
+    'Executive': 'Set direction, investment and risk appetite.',
+}
+
+# One inline line icon per industry, drawn on a 24x24 grid.
+ICON_PATHS = {
+    'all': '<path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/>',
+    'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    'foundation': '<path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    'software': '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+    'data': '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M20 15h2M9 2v2M9 20v2M2 9h2M20 9h2"/>',
+    'security': '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    'healthcare': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M3.2 12H9l.5-1 2 4.5 2-7 1.5 3.5h5.3"/>',
+    'pharma': '<path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    'finance': '<path d="M3 21h18"/><path d="M3 10h18"/><path d="m5 6 7-3 7 3"/><path d="M4 10v11M20 10v11"/><path d="M8 14v3M12 14v3M16 14v3"/>',
+    'insurance': '<path d="M22 12a10 10 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>',
+    'legal': '<path d="M12 3v18M8 21h8M3 7h18"/><path d="m6 7-3 6a3 3 0 0 0 6 0L6 7Z"/><path d="m18 7-3 6a3 3 0 0 0 6 0l-3-6Z"/>',
+    'government': '<path d="M3 22h18"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="m12 2 9 5v2H3V7l9-5Z"/>',
+    'defence': '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1 1 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/>',
+    'education': '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2 3 6 3s6-2 6-3v-5"/>',
+    'marketing': '<path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    'sales': '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+    'hr': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+    'design': '<path d="m12 19 7-7 3 3-7 7-3-3Z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+    'media': '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><path d="M12 19v3"/>',
+    'gaming': '<path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.4a4 4 0 0 0-4-3.6Z"/>',
+    'manufacturing': '<path d="M2 20h20"/><path d="M4 20V8l6 3V8l6 3V8l4 2v10"/><path d="M7 16h.01M12 16h.01M17 16h.01"/>',
+    'construction': '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/>',
+    'retail': '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.1 2.1h2l2.6 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.6l1.7-7.4H5.1"/>',
+    'supplychain': '<path d="M14 18V6a1 1 0 0 0-1-1H2v12h12Z"/><path d="M14 9h4l3 3v6h-7"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/>',
+    'agriculture': '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z"/>',
+    'energy': '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>',
+    'telecom': '<path d="M4.9 19.1a10 10 0 0 1 0-14.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/>',
+    'transport': '<path d="M2 22h20"/><path d="M6.4 17.4 4 15l2-2 3 1 6-6-4-4 2-2 6 4 2-2 3 3-9 9-1 3Z"/>',
+    'hospitality': '<path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 17h20"/>',
+    'mining': '<path d="M15 12 6.5 20.5a2.1 2.1 0 1 1-3-3L12 9"/><path d="M17.6 15 22 10.6"/><path d="m20.9 11.7-1.3-1.3a2.1 2.1 0 0 1-.9-2.2v-.9L16 4.6a5.6 5.6 0 0 0-3.9-1.6H9l.9.8A6.2 6.2 0 0 1 12 8.4v1.6l2 2h2.5l2.3 1.9"/>',
+    'consulting': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    'blockchain': '<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    'nonprofit': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M12 5 9 8a2.2 2.2 0 0 0 0 3.1c.8.8 2.1.9 3 .1l2.1-1.9a2.8 2.8 0 0 1 3.8 0l3 2.7"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/>',
+    'executive': '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Z"/><path d="M5 20h14"/>',
 }
 
 
@@ -81,42 +127,82 @@ def build_slugs(roles: list[dict]) -> dict[str, str]:
     return out
 
 
+def icon(key: str, cls: str = '') -> str:
+    klass = f' class="{cls}"' if cls else ''
+    return f'<svg{klass} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tcc-i-{key}"></use></svg>'
+
+
+def icon_sprite() -> str:
+    symbols = ''.join(
+        f'<symbol id="tcc-i-{key}" viewBox="0 0 24 24">{paths}</symbol>'
+        for key, paths in ICON_PATHS.items()
+    )
+    return f'<svg class="tcc-icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">{symbols}</svg>'
+
+
+def role_levels(role: dict, slug: str) -> str:
+    return ''.join(
+        f'<a class="tcc-level-pill" data-tier="{lvl["tier"].lower()}" '
+        f'href="/cert-plus/certifications/{slug}/#{lvl["tier"].lower()}">{lvl["tier"]}</a>'
+        for lvl in role['levels']
+    )
+
+
+def initials(value: str) -> str:
+    words = [w for w in re.split(r'[^A-Za-z0-9]+', value) if w]
+    if not words:
+        return 'AI'
+    if len(words) == 1:
+        return words[0][:2].upper()
+    return (words[0][0] + words[1][0]).upper()
+
+
 def card_html(role: dict, slug: str) -> str:
     industry = html.escape(role['industry'])
     title = html.escape(role['role'])
     cert = html.escape(role['base'])
-    levels = ''.join(
-        f'<a class="tcc-level-pill" href="/cert-plus/certifications/{slug}/#{lvl["tier"].lower()}">{lvl["tier"]}</a>'
-        for lvl in role['levels']
-    )
     search = html.escape(
-        ' '.join([role['role'], role['base'], role['industry'], ' '.join(role.get('keywords') or [])]).lower(),
+        re.sub(r'[^a-z0-9+]+', ' ', ' '.join(
+            [role['role'], role['base'], role['industry'], ' '.join(role.get('keywords') or [])]
+        ).lower()).strip(),
         quote=True,
     )
     return f'''
-        <article class="tcc-cred-card" data-industry="{role['industryId']}" data-search="{search}">
-          <div class="tcc-cred-top">
-            <span class="tcc-cred-industry">{industry}</span>
-            <span class="tcc-cred-levelcount">4 levels</span>
+        <article class="tcc-cred-card" data-industry="{role['industryId']}" data-industry-name="{industry}" data-role="{title}" data-href="/cert-plus/certifications/{slug}/" data-search="{search}">
+          <div class="tcc-cred-cover" aria-hidden="true">
+            <span class="tcc-cred-cover-mark">{initials(role['role'])}</span>
+            {icon(role['industryId'], 'tcc-cred-cover-icon')}
+            <span class="tcc-cred-cover-label">{industry}</span>
+            <span class="tcc-cred-cover-badge">4 levels</span>
           </div>
-          <h3 class="tcc-cred-title"><a href="/cert-plus/certifications/{slug}/">{title}</a></h3>
-          <p class="tcc-cred-cert">{cert}</p>
-          <div class="tcc-cred-levels">{levels}</div>
-          <a class="tcc-cred-link" href="/cert-plus/certifications/{slug}/">View role path <span aria-hidden="true">&rarr;</span></a>
+          <div class="tcc-cred-body">
+            <h3 class="tcc-cred-title"><a href="/cert-plus/certifications/{slug}/">{title}</a></h3>
+            <dl class="tcc-cred-meta">
+              <div><dt>Credential</dt><dd>{cert}</dd></div>
+              <div><dt>Industry</dt><dd>{industry}</dd></div>
+            </dl>
+            <div class="tcc-cred-levels">{role_levels(role, slug)}</div>
+            <a class="tcc-cred-cta" href="/cert-plus/certifications/{slug}/"><span class="tcc-cred-cta-label">View role path</span> <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </article>'''
 
 
-def group_html(industry: str, industry_id: str, roles: list[dict], slugs: dict[str, str]) -> str:
-    cards = ''.join(card_html(r, slugs[r['role'] + '|' + r['industryId']]) for r in roles)
+def tile_html(industry: str, industry_id: str, total: int, active: bool = False) -> str:
     return f'''
-      <section class="tcc-cred-group" data-industry="{industry_id}">
-        <div class="tcc-group-head">
-          <h2>{html.escape(industry)}</h2>
-          <span>{len(roles)} role{'s' if len(roles) != 1 else ''}</span>
-        </div>
-        <div class="tcc-cred-grid">{cards}
-        </div>
-      </section>'''
+          <button class="tcc-tile{' is-active' if active else ''}" type="button" data-industry="{industry_id}" aria-pressed="{'true' if active else 'false'}">
+            <span class="tcc-tile-icon">{icon(industry_id)}</span>
+            <span class="tcc-tile-body"><strong>{html.escape(industry)}</strong><small>{total} role{'s' if total != 1 else ''}</small></span>
+          </button>'''
+
+
+def level_tile(tier: str) -> str:
+    return f'''
+        <article>
+          <span>{TIERS.index(tier) + 1:02d}</span>
+          <h3>{tier}</h3>
+          <p>{html.escape(TIER_SHORT[tier])}</p>
+          <a href="?level={tier.lower()}">Start at {tier} <span aria-hidden="true">&rarr;</span></a>
+        </article>'''
 
 
 def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
@@ -128,14 +214,19 @@ def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
             seen[key] = len(by_industry)
             by_industry.append((role['industry'], key, []))
         by_industry[seen[key]][2].append(role)
+    by_industry.sort(key=lambda item: item[0].lower())
 
-    chips = [f'<button class="tcc-filter-chip is-active" type="button" data-industry="all" aria-pressed="true">All <span>{len(roles)}</span></button>']
-    for industry, industry_id, group in by_industry:
-        chips.append(
-            f'<button class="tcc-filter-chip" type="button" data-industry="{industry_id}" aria-pressed="false">'
-            f'{html.escape(industry)} <span>{len(group)}</span></button>'
-        )
-    groups = ''.join(group_html(industry, industry_id, group, slugs) for industry, industry_id, group in by_industry)
+    tiles = [tile_html('All industries', 'all', len(roles), active=True)]
+    tiles += [tile_html(industry, industry_id, len(group)) for industry, industry_id, group in by_industry]
+
+    industry_options = ''.join(
+        f'<option value="{industry_id}">{html.escape(industry)} ({len(group)})</option>'
+        for industry, industry_id, group in by_industry
+    )
+    level_options = ''.join(f'<option value="{tier.lower()}">{tier}</option>' for tier in TIERS)
+
+    ordered = sorted(roles, key=lambda r: (r['industry'].lower(), r['role'].lower()))
+    cards = ''.join(card_html(role, slugs[role['role'] + '|' + role['industryId']]) for role in ordered)
 
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -161,6 +252,7 @@ def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
   </script>
 </head>
 <body class="certplus-shell catalog-page" data-theme="dark" id="main">
+{icon_sprite()}
 {SHELL}
 
   <main class="tcc-catalog" id="main-content" tabindex="-1">
@@ -176,23 +268,63 @@ def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
       </div>
     </section>
 
-    <section class="tcc-catalog-body" aria-label="Credential catalogue">
-      <div class="tcc-catalog-toolbar">
-        <label class="tcc-catalog-search">
-          <span class="tcc-catalog-search-icon" aria-hidden="true">&#8981;</span>
-          <span class="sr-only">Search roles, industries or credentials</span>
-          <input id="tccCatalogSearch" type="search" placeholder="Search your role, industry or credential&hellip;" autocomplete="off" />
-        </label>
-        <p class="tcc-catalog-count" id="tccCatalogCount" aria-live="polite">262 roles</p>
+    <section class="tcc-cat" aria-labelledby="catalog-title">
+      <header class="tcc-cat-head">
+        <div>
+          <p class="tcc-eyebrow">Certifications</p>
+          <h2 id="catalog-title">Explore the CERT+ catalogue</h2>
+          <p class="tcc-cat-lede">Browse by industry, search for your role, or start at the level that matches your experience. Every track runs Foundation, Practitioner, Strategist and Executive.</p>
+        </div>
+        <div class="tcc-cat-search">
+          <label class="tcc-sr" for="tccCatalogSearch">Search roles, industries or credentials</label>
+          {icon('search')}
+          <input id="tccCatalogSearch" type="search" placeholder="Search roles, industries or credentials&hellip;" autocomplete="off" />
+        </div>
+      </header>
+
+      <div class="tcc-tile-wrap">
+        <button class="tcc-tile-nav prev" type="button" data-scroll="-1" aria-label="Scroll industries left">&#8249;</button>
+        <div class="tcc-tile-rail" id="tccIndustryTiles" role="group" aria-label="Filter by industry">{''.join(tiles)}
+        </div>
+        <button class="tcc-tile-nav next" type="button" data-scroll="1" aria-label="Scroll industries right">&#8250;</button>
       </div>
 
-      <div class="tcc-filter-scroll" aria-label="Filter by industry">
-        <div class="tcc-filter-row" id="tccIndustryFilters">{''.join(chips)}</div>
+      <div class="tcc-cat-bar">
+        <p class="tcc-cat-summary" id="tccCatalogCount" aria-live="polite">262 roles</p>
+        <div class="tcc-cat-controls">
+          <label class="tcc-select"><span>Industry</span>
+            <select id="tccIndustrySelect">
+              <option value="all">All industries ({len(roles)})</option>
+              {industry_options}
+            </select>
+          </label>
+          <label class="tcc-select"><span>Start at</span>
+            <select id="tccLevelSelect">
+              <option value="all">All four levels</option>
+              {level_options}
+            </select>
+          </label>
+          <label class="tcc-select"><span>Sort</span>
+            <select id="tccSortSelect">
+              <option value="industry">Industry A&ndash;Z</option>
+              <option value="role-asc">Role A&ndash;Z</option>
+              <option value="role-desc">Role Z&ndash;A</option>
+            </select>
+          </label>
+          <button class="tcc-cat-reset" id="tccCatalogReset" type="button">Reset</button>
+        </div>
       </div>
 
-      <div id="tccCatalogGroups">{groups}
+      <div class="tcc-cat-chips" id="tccCatalogChips" hidden></div>
+
+      <div class="tcc-cred-grid" id="tccCatalogGrid">{cards}
       </div>
       <p class="tcc-catalog-empty" id="tccCatalogEmpty" hidden>No roles match that search. Try a job title, an industry or a credential name.</p>
+
+      <nav class="tcc-pagination" id="tccPagination" aria-label="Catalogue pages" hidden></nav>
+    </section>
+
+    <section class="tcc-levels-strip" aria-label="The four CERT+ levels">{''.join(level_tile(tier) for tier in TIERS)}
     </section>
 
     <section class="tcc-catalog-cta">
@@ -341,205 +473,34 @@ def role_page(role: dict, slug: str, siblings: list[tuple[dict, str]], seo_name:
 '''
 
 
-CATALOG_CSS = r'''/* TCC CERT+ catalogue + role pages. Loaded after shell.css. */
-.tcc-catalog, .tcc-role { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 72px; }
-.tcc-eyebrow { margin: 0 0 14px; color: var(--cp-accent); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-.tcc-catalog-hero { padding: clamp(56px, 8vw, 104px) 0 32px; max-width: 980px; }
-.tcc-catalog-hero h1 { margin: 0 0 22px; font-size: clamp(42px, 6.4vw, 82px); line-height: .98; letter-spacing: -.05em; font-weight: 800; color: #fff; }
-.tcc-catalog-hero h1 span { color: var(--cp-accent); }
-.tcc-catalog-lede { max-width: 760px; margin: 0; color: rgba(255,255,255,.68); font-size: clamp(15px, 1.5vw, 18px); line-height: 1.65; }
-.tcc-catalog-stats { display: flex; flex-wrap: wrap; gap: 28px 54px; margin-top: 38px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); }
-.tcc-catalog-stats div { display: flex; flex-direction: column; gap: 4px; }
-.tcc-catalog-stats strong { color: #fff; font-size: clamp(24px, 2.8vw, 34px); line-height: 1; letter-spacing: -.03em; }
-.tcc-catalog-stats span { color: rgba(255,255,255,.5); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-
-.tcc-catalog-body { padding-top: 22px; }
-.tcc-catalog-toolbar { display: flex; align-items: center; gap: 18px; justify-content: space-between; }
-.tcc-catalog-search { position: relative; display: flex; align-items: center; flex: 1; max-width: 560px; }
-.tcc-catalog-search-icon { position: absolute; left: 18px; color: rgba(255,255,255,.45); font-size: 20px; pointer-events: none; }
-.tcc-catalog-search input { width: 100%; height: 52px; padding: 0 18px 0 50px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: #0b0b0b; color: #fff; font: inherit; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
-.tcc-catalog-search input::placeholder { color: rgba(255,255,255,.38); }
-.tcc-catalog-search input:focus { border-color: rgba(127,180,255,.6); box-shadow: 0 0 0 4px rgba(0,87,222,.16); }
-.tcc-catalog-count { margin: 0; color: rgba(255,255,255,.48); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-
-.tcc-filter-scroll { margin: 20px -4px 8px; padding: 4px; overflow-x: auto; scrollbar-width: none; }
-.tcc-filter-scroll::-webkit-scrollbar { display: none; }
-.tcc-filter-row { display: flex; gap: 8px; width: max-content; min-width: 100%; }
-.tcc-filter-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; background: transparent; color: rgba(255,255,255,.62); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: all .2s; }
-.tcc-filter-chip span { color: rgba(255,255,255,.36); font-size: 11px; }
-.tcc-filter-chip:hover { color: #fff; border-color: rgba(255,255,255,.28); }
-.tcc-filter-chip.is-active { background: var(--cp-accent-deep); border-color: var(--cp-accent-deep); color: #fff; }
-.tcc-filter-chip.is-active span { color: rgba(255,255,255,.72); }
-
-.tcc-cred-group { padding-top: 34px; }
-.tcc-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.09); margin-bottom: 18px; }
-.tcc-group-head h2 { margin: 0; color: #fff; font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -.03em; }
-.tcc-group-head span { color: rgba(255,255,255,.42); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-.tcc-cred-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
-.tcc-cred-card { display: flex; flex-direction: column; min-height: 236px; padding: 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); transition: border-color .22s, transform .22s, background .22s; }
-.tcc-cred-card:hover { border-color: rgba(127,180,255,.45); background: linear-gradient(160deg, rgba(0,87,222,.12), rgba(255,255,255,.014)); transform: translateY(-2px); }
-.tcc-cred-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.tcc-cred-industry { color: var(--cp-accent); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.tcc-cred-levelcount { color: rgba(255,255,255,.34); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-.tcc-cred-title { margin: 0 0 6px; font-size: 20px; line-height: 1.15; letter-spacing: -.025em; color: #fff; }
-.tcc-cred-title a { color: inherit; text-decoration: none; }
-.tcc-cred-title a:hover { color: var(--cp-accent); }
-.tcc-cred-cert { margin: 0 0 16px; color: rgba(255,255,255,.46); font-size: 12.5px; line-height: 1.45; }
-.tcc-cred-levels { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
-.tcc-level-pill { display: inline-flex; align-items: center; min-height: 27px; padding: 0 9px; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; color: rgba(255,255,255,.62); font-size: 10.5px; font-weight: 500; text-decoration: none; transition: all .18s; }
-.tcc-level-pill:hover { border-color: var(--cp-accent); color: var(--cp-accent); }
-.tcc-cred-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--cp-accent); font-size: 12px; font-weight: 600; text-decoration: none; }
-.tcc-cred-link span { transition: transform .18s; }
-.tcc-cred-link:hover span { transform: translateX(3px); }
-.tcc-catalog-empty { padding: 60px 0; text-align: center; color: rgba(255,255,255,.55); font-size: 15px; }
-
-.tcc-catalog-cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 64px; padding: clamp(28px, 4vw, 44px); border: 1px solid rgba(127,180,255,.28); border-radius: 20px; background: radial-gradient(80% 140% at 100% 0%, rgba(0,87,222,.24), transparent 60%), #090909; }
-.tcc-catalog-cta h2 { margin: 0 0 10px; color: #fff; font-size: clamp(24px, 3vw, 38px); letter-spacing: -.035em; }
-.tcc-catalog-cta p:last-child { max-width: 660px; margin: 0; color: rgba(255,255,255,.6); font-size: 14.5px; line-height: 1.65; }
-.tcc-catalog-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
-.tcc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all .2s; }
-.tcc-btn-primary { background: var(--cp-accent-deep); color: #fff; }
-.tcc-btn-primary:hover { background: var(--cp-accent-bright); color: #fff; }
-.tcc-btn-ghost { border: 1px solid rgba(255,255,255,.2); color: #fff; }
-.tcc-btn-ghost:hover { border-color: var(--cp-accent); color: var(--cp-accent); }
-
-/* role pages */
-.tcc-role { padding-top: 30px; }
-.tcc-role-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: rgba(255,255,255,.38); font-size: 12px; }
-.tcc-role-crumbs a { color: rgba(255,255,255,.58); text-decoration: none; }
-.tcc-role-crumbs a:hover { color: var(--cp-accent); }
-.tcc-role-hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(250px, .55fr); gap: 36px; align-items: end; padding: clamp(40px, 6vw, 76px) 0 44px; border-bottom: 1px solid rgba(255,255,255,.1); }
-.tcc-role-hero h1 { margin: 0 0 12px; font-size: clamp(42px, 6vw, 76px); line-height: .98; letter-spacing: -.055em; }
-.tcc-role-cert { margin: 0 0 18px; color: var(--cp-accent); font-size: 15px; font-weight: 600; letter-spacing: .01em; }
-.tcc-role-lede { max-width: 700px; margin: 0 0 24px; color: rgba(255,255,255,.64); font-size: 16px; line-height: 1.68; }
-.tcc-role-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.tcc-role-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(255,255,255,.1); }
-.tcc-role-summary div { padding: 18px 12px; background: #080808; text-align: center; }
-.tcc-role-summary strong { display: block; color: #fff; font-size: 28px; line-height: 1; letter-spacing: -.03em; }
-.tcc-role-summary span { display: block; margin-top: 7px; color: rgba(255,255,255,.42); font-size: 9.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.3; }
-
-.tcc-role-levels, .tcc-role-outcomes, .tcc-role-related { padding-top: 54px; }
-.tcc-role-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
-.tcc-role-section-head h2 { margin: 0; color: #fff; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.04em; }
-.tcc-role-section-head p { max-width: 560px; margin: 0; color: rgba(255,255,255,.5); font-size: 13.5px; line-height: 1.55; }
-.tcc-level-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.tcc-level-card { padding: 24px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
-.tcc-level-card:target { border-color: var(--cp-accent); box-shadow: 0 0 0 4px rgba(0,87,222,.18); }
-.tcc-level-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.tcc-level-card-num { color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
-.tcc-level-card-name { color: rgba(255,255,255,.5); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.tcc-level-card h2 { margin: 0 0 10px; color: #fff; font-size: 21px; line-height: 1.2; letter-spacing: -.025em; }
-.tcc-level-card p { margin: 0 0 14px; color: rgba(255,255,255,.58); font-size: 13.5px; line-height: 1.6; }
-.tcc-level-card ul { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
-.tcc-level-card li { position: relative; padding-left: 16px; color: rgba(255,255,255,.62); font-size: 12.5px; line-height: 1.45; }
-.tcc-level-card li::before { content: ""; position: absolute; left: 0; top: .5em; width: 5px; height: 5px; border-radius: 50%; background: var(--cp-accent); }
-.tcc-level-card a { color: var(--cp-accent); font-size: 12px; font-weight: 600; text-decoration: none; }
-.tcc-level-card a:hover { color: var(--cp-accent-strong); }
-
-.tcc-role-outcomes { display: grid; grid-template-columns: minmax(220px, .5fr) minmax(0, 1fr); gap: 36px; border-top: 1px solid rgba(255,255,255,.09); margin-top: 54px; }
-.tcc-role-outcomes h2 { margin: 0; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.04em; }
-.tcc-role-outcomes ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
-.tcc-role-outcomes li { color: rgba(255,255,255,.58); font-size: 13.5px; line-height: 1.6; }
-.tcc-role-outcomes strong { display: block; margin-bottom: 3px; color: #fff; font-size: 14px; }
-
-.tcc-related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.tcc-related-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.025); text-decoration: none; transition: border-color .2s, transform .2s; }
-.tcc-related-card:hover { border-color: rgba(127,180,255,.45); transform: translateY(-2px); }
-.tcc-related-card span { color: var(--cp-accent); font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.tcc-related-card strong { color: #fff; font-size: 16px; line-height: 1.3; letter-spacing: -.02em; }
-.tcc-related-card em { margin-top: 4px; color: rgba(255,255,255,.42); font-size: 11px; font-style: normal; }
-
-@media (max-width: 900px) {
-  .tcc-role-hero { grid-template-columns: 1fr; align-items: start; }
-  .tcc-role-summary { max-width: 420px; }
-  .tcc-role-outcomes { grid-template-columns: 1fr; gap: 24px; }
-}
-@media (max-width: 767px) {
-  .tcc-catalog, .tcc-role { padding-left: 16px; padding-right: 16px; padding-bottom: 88px; }
-  .tcc-catalog-hero { padding-top: 44px; }
-  .tcc-catalog-toolbar { align-items: stretch; flex-direction: column; gap: 10px; }
-  .tcc-catalog-search { max-width: none; }
-  .tcc-catalog-count { text-align: right; }
-  .tcc-catalog-cta { align-items: flex-start; flex-direction: column; }
-  .tcc-cred-grid { grid-template-columns: 1fr; }
-  .tcc-cred-card { min-height: 0; }
-  .tcc-level-grid { grid-template-columns: 1fr; }
-  .tcc-role-outcomes ul { grid-template-columns: 1fr; }
-  .tcc-role-section-head { align-items: flex-start; flex-direction: column; gap: 8px; }
-}
-@media (max-width: 520px) {
-  .tcc-catalog-hero h1 { font-size: 38px; }
-  .tcc-catalog-stats { gap: 20px 28px; }
-  .tcc-role-hero h1 { font-size: 38px; }
-  .tcc-role-summary { grid-template-columns: 1fr; }
-  .tcc-role-summary div { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 16px; text-align: left; }
-  .tcc-role-summary strong { font-size: 20px; }
-  .tcc-role-summary span { margin-top: 0; }
-}
-'''
-
-CATALOG_JS = r'''/* TCC CERT+ catalogue: search + industry filter. */
-(function () {
-  var search = document.getElementById('tccCatalogSearch');
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.tcc-filter-chip'));
-  var groups = Array.prototype.slice.call(document.querySelectorAll('.tcc-cred-group'));
-  var count = document.getElementById('tccCatalogCount');
-  var empty = document.getElementById('tccCatalogEmpty');
-  if (!search || !groups.length) return;
-
-  var active = 'all';
-
-  function apply() {
-    var q = search.value.trim().toLowerCase();
-    var visible = 0;
-
-    groups.forEach(function (group) {
-      var groupMatches = active === 'all' || group.getAttribute('data-industry') === active;
-      var cards = Array.prototype.slice.call(group.querySelectorAll('.tcc-cred-card'));
-      var shown = 0;
-      cards.forEach(function (card) {
-        var text = card.getAttribute('data-search') || '';
-        var match = groupMatches && (!q || text.indexOf(q) !== -1);
-        card.hidden = !match;
-        if (match) shown += 1;
-      });
-      group.hidden = shown === 0;
-      visible += shown;
-    });
-
-    if (count) count.textContent = visible + (visible === 1 ? ' role' : ' roles');
-    if (empty) empty.hidden = visible !== 0;
-  }
-
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      active = chip.getAttribute('data-industry') || 'all';
-      chips.forEach(function (c) {
-        var on = c === chip;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      apply();
-    });
-  });
-
-  search.addEventListener('input', apply);
-  apply();
-})();
-'''
+def write_if_changed(path: Path, content: str) -> bool:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        try:
+            current = path.read_text(encoding='utf-8')
+        except UnicodeDecodeError:
+            current = ''
+        if current.rstrip('\n') == content.rstrip('\n'):
+            return False
+    path.write_text(content, encoding='utf-8')
+    return True
 
 
 def main():
     roles = load_roles()
     slugs = build_slugs(roles)
-    roles.sort(key=lambda r: (r['industryId'], r['role'].lower()))
+    roles.sort(key=lambda r: (r['industry'].lower(), r['role'].lower()))
 
     CATALOG.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
 
-    (CATALOG / 'index.html').write_text(catalog_page(roles, slugs), encoding='utf-8')
-    (ASSETS / 'catalog.css').write_text(CATALOG_CSS, encoding='utf-8')
-    (ASSETS / 'catalog.js').write_text(CATALOG_JS, encoding='utf-8')
+    changed = 0
+    if write_if_changed(CATALOG / 'index.html', catalog_page(roles, slugs)):
+        changed += 1
+    if write_if_changed(ASSETS / 'catalog.css', CATALOG_CSS):
+        changed += 1
+    if write_if_changed(ASSETS / 'catalog.js', CATALOG_JS):
+        changed += 1
 
     by_industry: dict[str, list[dict]] = {}
     for role in roles:
@@ -557,10 +518,16 @@ def main():
         seo_name = role['role']
         if role_counts[role['role']] > 1:
             seo_name = f"{role['role']} ({role['industry']})"
-        (folder / 'index.html').write_text(role_page(role, slug, siblings, seo_name), encoding='utf-8')
+        if write_if_changed(folder / 'index.html', role_page(role, slug, siblings, seo_name)):
+            changed += 1
         written += 1
 
-    print(json.dumps({'roles': len(roles), 'detail_pages': written, 'catalog': str(CATALOG / 'index.html')}, indent=2))
+    print(json.dumps({
+        'roles': len(roles),
+        'detail_pages': written,
+        'files_changed': changed,
+        'catalog': str(CATALOG / 'index.html'),
+    }, indent=2))
 
 
 if __name__ == '__main__':

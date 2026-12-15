@@ -194,7 +194,7 @@ body.certplus-shell .tcc-mobile-brand {
 .tcc-footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .tcc-footer-bottom p, .tcc-footer-bottom a { margin: 0; color: #a9a9a9; font-size: 12.5px; text-decoration: none; }
 .tcc-footer-bottom a:hover { color: #fff; }
-.tcc-footer-legal { margin-top: 14px; color: rgba(255,255,255,.42); font-size: 12px; line-height: 1.7; }
+.tcc-footer-legal { margin-top: 14px; color: rgba(255,255,255,.58); font-size: 12px; line-height: 1.7; }
 .tcc-footer-legal a { color: inherit; text-decoration: underline; }
 @media (max-width: 767px) {
   .tcc-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
