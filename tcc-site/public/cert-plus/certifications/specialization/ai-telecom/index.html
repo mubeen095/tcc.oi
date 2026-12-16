@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -18,49 +18,28 @@
   <link rel="stylesheet" href="/cert-plus/assets/css/cert-plus.css" />
   <link rel="stylesheet" href="/cert-plus/assets/css/certifications.css" />
   <link rel="stylesheet" href="/cert-plus/assets/css/dark.css" />
-  <style>.mobile-drawer{display:none !important}</style>
-  <link rel="stylesheet" href="/cert-plus/assets/tcc/shell.css" />
-  <link rel="stylesheet" href="/cert-plus/assets/tcc/legacy.css" />
 </head>
-<body class="certplus-shell cp-page legacy-certplus" id="main">
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <aside class="tcc-sidebar" aria-label="The Coding Company">
-    <div class="tcc-sidebar-head">
-      <a href="/" class="tcc-sidebar-brand">thecodingcompany</a>
-    </div>
-    <nav class="tcc-sidebar-nav" aria-label="Primary">
-      <a href="/" class="tcc-sidebar-link"><span class="tcc-label">Home</span></a>
-      <a href="/cert-plus/" class="tcc-sidebar-link"><span class="tcc-label">CERT+</span></a>
-      <a href="/prep+/companies/" class="tcc-sidebar-link"><span class="tcc-label">Prep+</span></a>
-      <a href="/projects/" class="tcc-sidebar-link"><span class="tcc-label">Projects</span></a>
-      <a href="/domains" class="tcc-sidebar-link"><span class="tcc-label">Domains</span></a>
-      <a href="/roadmaps/" class="tcc-sidebar-link"><span class="tcc-label">Roadmaps</span></a>
-    </nav>
-    <div class="tcc-sidebar-bottom">
-      <a href="/webinars" class="tcc-sidebar-webinars">Webinars</a>
-      <a href="/login" class="tcc-sidebar-login"><span>Member Login</span></a>
-    </div>
-  </aside>
-
-  <header class="tcc-mobile-header">
-    <a href="/" class="tcc-mobile-brand">thecodingcompany</a>
-    <div class="tcc-mobile-actions">
-      <a href="/login" class="tcc-mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
-      <a href="/become-a-member" class="tcc-mobile-cta">Become a member</a>
+<body class="cp-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/cert-plus/">TCC <span>CERT+</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/cert-plus/certifications/" class="active">Certifications</a>
+        <a href="/cert-plus/roles/">Role Tracks</a>
+        <a href="/cert-plus/authorized-partners/">Partners</a>
+        <a href="/cert-plus/ai-score/">AI Score</a>
+        <a href="/cert-plus/blogs/">Resources</a>
+        <a href="/cert-plus/about-us/">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary-outline btn-ghost-head" href="/cert-plus/find-a-training-partner/" style="padding:10px 18px;font-size:14px">Find a Partner</a>
+        <a class="btn btn-primary" href="/cert-plus/certifications/" style="padding:10px 18px;font-size:14px">Get Certified</a>
+        <button class="mobile-menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
-
-  <nav class="tcc-bottom-nav" aria-label="Mobile">
-    <div class="tcc-bottom-inner">
-      <a href="/" class="tcc-bottom-link"><span>Home</span></a>
-      <a href="/cert-plus/" class="tcc-bottom-link"><span>CERT+</span></a>
-      <a href="/prep+/companies/" class="tcc-bottom-link"><span>Prep+</span></a>
-      <a href="/projects/" class="tcc-bottom-link"><span>Projects</span></a>
-      <a href="/roadmaps/" class="tcc-bottom-link"><span>Roadmaps</span></a>
-    </div>
-  </nav>
-
   <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
     <a href="/cert-plus/certifications/">Certifications</a>
     <a href="/cert-plus/roles/">Role Tracks</a>
@@ -68,7 +47,7 @@
     <a href="/cert-plus/ai-score/">AI Score</a>
     <a href="/cert-plus/blogs/">Resources</a>
     <a href="/cert-plus/about-us/">About</a>
-    <a href="/cert-plus/certifications/" style="color:#CFA935">Get Certified →</a>
+    <a href="/cert-plus/certifications/" style="color:#7fb4ff">Get Certified →</a>
   </div>
   <main>
 
@@ -276,78 +255,76 @@
   </section>
   
   </main>
-  <footer class="tcc-footer" aria-label="The Coding Company footer">
-    <div class="tcc-footer-brand">
-      <img src="/assets/img/tcc-logo.png" alt="The Coding Company" />
-      <p>AI capability, made provable. CERT+ is a TCC programme.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about-col">
+          <a class="footer-brand" href="/cert-plus/">TCC <span>CERT+</span></a>
+          <p class="footer-about">Role-based AI certifications for every professional. Built by The Coding Company to turn AI skill into verifiable proof.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Certifications</h4>
+          <a href="/cert-plus/certifications/">All Certifications</a>
+          <a href="/cert-plus/certifications/essentials/">AI Essentials</a>
+          <a href="/cert-plus/certifications/business/">Business</a>
+          <a href="/cert-plus/certifications/executive/">Executive</a>
+          <a href="/cert-plus/certifications/healthcare/">Healthcare</a>
+          <a href="/cert-plus/certifications/security/">Security</a>
+          <a href="/cert-plus/certifications/data-robotics/">Data &amp; Robotics</a>
+          <a href="/cert-plus/roadmap/">Roadmap</a>
+        </div>
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <a href="/cert-plus/role-based-solution/">Role-Based Solution</a>
+          <a href="/cert-plus/certification-process/">Certification Process</a>
+          <a href="/cert-plus/courses/">Courses</a>
+          <a href="/cert-plus/ai-certs-labs/">Labs</a>
+          <a href="/cert-plus/ai-score/">AI Readiness Score</a>
+          <a href="/cert-plus/business-home/">For Business</a>
+          <a href="/cert-plus/find-a-training-partner/">Find a Training Partner</a>
+          <a href="/cert-plus/become-a-trainer/">Become a Trainer</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="/cert-plus/token/">Credential Token</a>
+          <a href="/cert-plus/integrations/">Integrations</a>
+          <a href="/cert-plus/mobile-app/">Mobile App</a>
+          <a href="/cert-plus/quality-assurance-certification/">Quality Assurance</a>
+          <a href="/cert-plus/vendor-microsoft/">Vendor Ecosystem</a>
+          <a href="/cert-plus/ai-military/">Military &amp; Veterans</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/cert-plus/about-us/">About Us</a>
+          <a href="/cert-plus/our-team/">Our Team</a>
+          <a href="/cert-plus/careers/">Careers</a>
+          <a href="/cert-plus/jobs/">Jobs</a>
+          <a href="/cert-plus/blogs/">Blog</a>
+          <a href="/cert-plus/news/">News</a>
+          <a href="/cert-plus/contact-us/">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/cert-plus/privacy-policy/">Privacy Policy</a>
+          <a href="/cert-plus/terms/">Terms &amp; Conditions</a>
+          <a href="/cert-plus/compliance-and-polices/">Compliance &amp; Policies</a>
+          <a href="/cert-plus/data-security-privacy/">Data Security</a>
+          <a href="/cert-plus/gdpr-compliance/">GDPR</a>
+          <a href="/cert-plus/recertification/">Recertification</a>
+          <a href="/cert-plus/re-attempt/">Re-attempt</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 The Coding Company. TCC CERT+.</p>
+        <div class="footer-bottom-links">
+          <a href="/cert-plus/privacy-policy/">Privacy</a>
+          <a href="/cert-plus/terms/">Terms</a>
+          <a href="/cert-plus/contact-us/">Contact</a>
+        </div>
+      </div>
     </div>
-
-    <div class="tcc-footer-grid">
-      <div class="tcc-footer-col">
-        <h3>Programs</h3>
-        <a href="/cert-plus/">CERT+</a>
-        <a href="/prep+/companies/">Prep+ practice</a>
-        <a href="/placement/">Placement programme</a>
-        <a href="/projects/">Projects</a>
-        <a href="/gigs">Gigs</a>
-        <a href="/domains">Domains</a>
-        <a href="/worksim/">WorkSim (pilot)</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Prepare</h3>
-        <a href="/prep+/companies/">Company patterns</a>
-        <a href="/prep+/aptitude/">Aptitude &amp; Reasoning</a>
-        <a href="/prep+/programming/">Programming</a>
-        <a href="/prep+/dsa/">DSA Patterns</a>
-        <a href="/prep+/mcq/">Technical MCQs</a>
-        <a href="/prep+/mock-tests/">Mock Tests</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Resources</h3>
-        <a href="/blog">Blog &amp; guides</a>
-        <a href="/ai-courses-for/">AI courses by role</a>
-        <a href="/blog/role-based-ai-certifications-vs-generic.html">CERT+ vs generic certificates</a>
-        <a href="/blog/how-to-get-ai-internship-2026.html">Get an AI internship</a>
-        <a href="/webinars">AI career sessions</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Company</h3>
-        <a href="/careers/">Careers</a>
-        <a href="/diagnostic/">Placement diagnostic</a>
-        <a href="/verify/">Verify our claims</a>
-        <a href="/partners/">Partners</a>
-        <a href="/contact">Contact us</a>
-        <a href="/login">Login</a>
-        <a href="/terms-of-service">Terms of use</a>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/refund-policy/">Refund Policy</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>CERT+ archive</h3>
-        <a href="/cert-plus/news/">News</a>
-        <a href="/cert-plus/press-release/">Press releases</a>
-        <a href="/cert-plus/aict-advisory-board/">Advisory board</a>
-        <a href="/cert-plus/careers/">CERT+ careers</a>
-        <a href="/cert-plus/case-studies/">Case studies</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Talk to us</h3>
-        <a href="https://wa.me/919182160152" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:hello@thecodingcompany.io">hello@<wbr>thecodingcompany.io</a>
-        <a href="mailto:admissions@thecodingcompany.io">admissions@<wbr>thecodingcompany.io</a>
-        <a href="https://www.linkedin.com/company/112741155/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/thecodingcompany.io/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-
-    <div class="tcc-footer-bottom">
-      <p>&copy; 2022 The Coding Company. All rights reserved.</p>
-      <a href="/privacy-policy">Privacy &middot; Terms</a>
-    </div>
-    <p class="tcc-footer-legal">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a> &middot; <a href="https://wa.me/919182160152" target="_blank" rel="noopener">+91 91821 60152</a></p>
   </footer>
   <script src="/cert-plus/assets/js/cert-plus.js"></script>
   <script src="/cert-plus/assets/js/certifications.js"></script>
-<script src="/cert-plus/assets/tcc/shell.js"></script>
 </body>
 </html>

@@ -1,0 +1,685 @@
+[
+  {
+    "group": "prep+/companies",
+    "count": 285,
+    "wordsAvg": 379,
+    "sample": [
+      "/prep+/companies/",
+      "/prep+/companies/accenture/"
+    ]
+  },
+  {
+    "group": "roadmaps",
+    "count": 101,
+    "wordsAvg": 502,
+    "sample": [
+      "/roadmaps/",
+      "/roadmaps/ai-agents/"
+    ]
+  },
+  {
+    "group": "cert-plus/certifications",
+    "count": 70,
+    "wordsAvg": 1762,
+    "sample": [
+      "/cert-plus/certifications/",
+      "/cert-plus/certifications/blockchain-bitcoin/"
+    ]
+  },
+  {
+    "group": "domains",
+    "count": 68,
+    "wordsAvg": 8029,
+    "sample": [
+      "/domains/",
+      "/domains/architecture/"
+    ]
+  },
+  {
+    "group": "prep+",
+    "count": 38,
+    "wordsAvg": 415,
+    "sample": [
+      "/prep+/",
+      "/prep+/aptitude/"
+    ]
+  },
+  {
+    "group": "ai-courses-for",
+    "count": 33,
+    "wordsAvg": 538,
+    "sample": [
+      "/ai-courses-for/",
+      "/ai-courses-for/agriculture/"
+    ]
+  },
+  {
+    "group": "blog",
+    "count": 16,
+    "wordsAvg": 979,
+    "sample": [
+      "/blog/",
+      "/blog/ai-placement-programs.html"
+    ]
+  },
+  {
+    "group": "cert-plus/courses",
+    "count": 13,
+    "wordsAvg": 691,
+    "sample": [
+      "/cert-plus/courses/",
+      "/cert-plus/courses/ai-cloud/"
+    ]
+  },
+  {
+    "group": "cert-plus/role",
+    "count": 8,
+    "wordsAvg": 1942,
+    "sample": [
+      "/cert-plus/role/ai-systems-engineer/",
+      "/cert-plus/role/cyber-security-analyst/"
+    ]
+  },
+  {
+    "group": "cert-plus/tag",
+    "count": 8,
+    "wordsAvg": 252,
+    "sample": [
+      "/cert-plus/tag/",
+      "/cert-plus/tag/ai-certification/"
+    ]
+  },
+  {
+    "group": "verify",
+    "count": 7,
+    "wordsAvg": 620,
+    "sample": [
+      "/verify/",
+      "/verify/exam/"
+    ]
+  },
+  {
+    "group": "cert-plus/blogs",
+    "count": 7,
+    "wordsAvg": 337,
+    "sample": [
+      "/cert-plus/blogs/",
+      "/cert-plus/blogs/ai-skills-for-finance/"
+    ]
+  },
+  {
+    "group": "cert-plus/board-member",
+    "count": 7,
+    "wordsAvg": 399,
+    "sample": [
+      "/cert-plus/board-member/",
+      "/cert-plus/board-member/assessment-board/"
+    ]
+  },
+  {
+    "group": "cert-plus/careers",
+    "count": 7,
+    "wordsAvg": 1356,
+    "sample": [
+      "/cert-plus/careers/",
+      "/cert-plus/careers/ai-curriculum-designer/"
+    ]
+  },
+  {
+    "group": "cert-plus/news",
+    "count": 7,
+    "wordsAvg": 818,
+    "sample": [
+      "/cert-plus/news/",
+      "/cert-plus/news/campus-program/"
+    ]
+  },
+  {
+    "group": "careers",
+    "count": 6,
+    "wordsAvg": 1207,
+    "sample": [
+      "/careers/",
+      "/careers/accounts-finance/"
+    ]
+  },
+  {
+    "group": "cert-plus/case-studies",
+    "count": 4,
+    "wordsAvg": 506,
+    "sample": [
+      "/cert-plus/case-studies/",
+      "/cert-plus/case-studies/case-study-campus/"
+    ]
+  },
+  {
+    "group": "gigs",
+    "count": 3,
+    "wordsAvg": 208,
+    "sample": [
+      "/gigs/",
+      "/gigs/apply/"
+    ]
+  },
+  {
+    "group": "bootcamps",
+    "count": 2,
+    "wordsAvg": 34,
+    "sample": [
+      "/bootcamps/",
+      "/bootcamps/cert/"
+    ]
+  },
+  {
+    "group": "(root)",
+    "count": 1,
+    "wordsAvg": 1671,
+    "sample": [
+      "/"
+    ]
+  },
+  {
+    "group": "100-club-apply",
+    "count": 1,
+    "wordsAvg": 106,
+    "sample": [
+      "/100-club-apply/"
+    ]
+  },
+  {
+    "group": "100-club",
+    "count": 1,
+    "wordsAvg": 744,
+    "sample": [
+      "/100-club/"
+    ]
+  },
+  {
+    "group": "become-a-member",
+    "count": 1,
+    "wordsAvg": 223,
+    "sample": [
+      "/become-a-member/"
+    ]
+  },
+  {
+    "group": "contact",
+    "count": 1,
+    "wordsAvg": 243,
+    "sample": [
+      "/contact/"
+    ]
+  },
+  {
+    "group": "diagnostic",
+    "count": 1,
+    "wordsAvg": 369,
+    "sample": [
+      "/diagnostic/"
+    ]
+  },
+  {
+    "group": "enrol",
+    "count": 1,
+    "wordsAvg": 509,
+    "sample": [
+      "/enrol/"
+    ]
+  },
+  {
+    "group": "learn",
+    "count": 1,
+    "wordsAvg": 12,
+    "sample": [
+      "/learn/"
+    ]
+  },
+  {
+    "group": "outcomes",
+    "count": 1,
+    "wordsAvg": 402,
+    "sample": [
+      "/outcomes/"
+    ]
+  },
+  {
+    "group": "partners",
+    "count": 1,
+    "wordsAvg": 469,
+    "sample": [
+      "/partners/"
+    ]
+  },
+  {
+    "group": "placement",
+    "count": 1,
+    "wordsAvg": 1232,
+    "sample": [
+      "/placement/"
+    ]
+  },
+  {
+    "group": "privacy-policy",
+    "count": 1,
+    "wordsAvg": 1279,
+    "sample": [
+      "/privacy-policy/"
+    ]
+  },
+  {
+    "group": "refund-policy",
+    "count": 1,
+    "wordsAvg": 543,
+    "sample": [
+      "/refund-policy/"
+    ]
+  },
+  {
+    "group": "terms-of-service",
+    "count": 1,
+    "wordsAvg": 609,
+    "sample": [
+      "/terms-of-service/"
+    ]
+  },
+  {
+    "group": "webinars",
+    "count": 1,
+    "wordsAvg": 13,
+    "sample": [
+      "/webinars/"
+    ]
+  },
+  {
+    "group": "worksim",
+    "count": 1,
+    "wordsAvg": 59,
+    "sample": [
+      "/worksim/"
+    ]
+  },
+  {
+    "group": "cert-plus/",
+    "count": 1,
+    "wordsAvg": 1313,
+    "sample": [
+      "/cert-plus/"
+    ]
+  },
+  {
+    "group": "cert-plus/about-us",
+    "count": 1,
+    "wordsAvg": 1551,
+    "sample": [
+      "/cert-plus/about-us/"
+    ]
+  },
+  {
+    "group": "cert-plus/affiliate-partner",
+    "count": 1,
+    "wordsAvg": 374,
+    "sample": [
+      "/cert-plus/affiliate-partner/"
+    ]
+  },
+  {
+    "group": "cert-plus/ai-certs-labs",
+    "count": 1,
+    "wordsAvg": 1080,
+    "sample": [
+      "/cert-plus/ai-certs-labs/"
+    ]
+  },
+  {
+    "group": "cert-plus/ai-military",
+    "count": 1,
+    "wordsAvg": 1806,
+    "sample": [
+      "/cert-plus/ai-military/"
+    ]
+  },
+  {
+    "group": "cert-plus/ai-score-tool",
+    "count": 1,
+    "wordsAvg": 1285,
+    "sample": [
+      "/cert-plus/ai-score-tool/"
+    ]
+  },
+  {
+    "group": "cert-plus/ai-score",
+    "count": 1,
+    "wordsAvg": 463,
+    "sample": [
+      "/cert-plus/ai-score/"
+    ]
+  },
+  {
+    "group": "cert-plus/aict-advisory-board",
+    "count": 1,
+    "wordsAvg": 699,
+    "sample": [
+      "/cert-plus/aict-advisory-board/"
+    ]
+  },
+  {
+    "group": "cert-plus/aict-program",
+    "count": 1,
+    "wordsAvg": 1380,
+    "sample": [
+      "/cert-plus/aict-program/"
+    ]
+  },
+  {
+    "group": "cert-plus/association-partner",
+    "count": 1,
+    "wordsAvg": 858,
+    "sample": [
+      "/cert-plus/association-partner/"
+    ]
+  },
+  {
+    "group": "cert-plus/authorized-academic-partner",
+    "count": 1,
+    "wordsAvg": 2197,
+    "sample": [
+      "/cert-plus/authorized-academic-partner/"
+    ]
+  },
+  {
+    "group": "cert-plus/authorized-partners",
+    "count": 1,
+    "wordsAvg": 891,
+    "sample": [
+      "/cert-plus/authorized-partners/"
+    ]
+  },
+  {
+    "group": "cert-plus/authorized-training-partner",
+    "count": 1,
+    "wordsAvg": 2626,
+    "sample": [
+      "/cert-plus/authorized-training-partner/"
+    ]
+  },
+  {
+    "group": "cert-plus/become-a-trainer",
+    "count": 1,
+    "wordsAvg": 2432,
+    "sample": [
+      "/cert-plus/become-a-trainer/"
+    ]
+  },
+  {
+    "group": "cert-plus/become-an-authorized-partner",
+    "count": 1,
+    "wordsAvg": 150,
+    "sample": [
+      "/cert-plus/become-an-authorized-partner/"
+    ]
+  },
+  {
+    "group": "cert-plus/business-advisory-board",
+    "count": 1,
+    "wordsAvg": 1168,
+    "sample": [
+      "/cert-plus/business-advisory-board/"
+    ]
+  },
+  {
+    "group": "cert-plus/business-home",
+    "count": 1,
+    "wordsAvg": 760,
+    "sample": [
+      "/cert-plus/business-home/"
+    ]
+  },
+  {
+    "group": "cert-plus/certification-process",
+    "count": 1,
+    "wordsAvg": 1076,
+    "sample": [
+      "/cert-plus/certification-process/"
+    ]
+  },
+  {
+    "group": "cert-plus/compliance-and-polices",
+    "count": 1,
+    "wordsAvg": 430,
+    "sample": [
+      "/cert-plus/compliance-and-polices/"
+    ]
+  },
+  {
+    "group": "cert-plus/contact-us",
+    "count": 1,
+    "wordsAvg": 644,
+    "sample": [
+      "/cert-plus/contact-us/"
+    ]
+  },
+  {
+    "group": "cert-plus/data-security-privacy",
+    "count": 1,
+    "wordsAvg": 302,
+    "sample": [
+      "/cert-plus/data-security-privacy/"
+    ]
+  },
+  {
+    "group": "cert-plus/events",
+    "count": 1,
+    "wordsAvg": 5371,
+    "sample": [
+      "/cert-plus/events/"
+    ]
+  },
+  {
+    "group": "cert-plus/find-a-training-partner",
+    "count": 1,
+    "wordsAvg": 5165,
+    "sample": [
+      "/cert-plus/find-a-training-partner/"
+    ]
+  },
+  {
+    "group": "cert-plus/gdpr-compliance",
+    "count": 1,
+    "wordsAvg": 295,
+    "sample": [
+      "/cert-plus/gdpr-compliance/"
+    ]
+  },
+  {
+    "group": "cert-plus/insights",
+    "count": 1,
+    "wordsAvg": 279,
+    "sample": [
+      "/cert-plus/insights/"
+    ]
+  },
+  {
+    "group": "cert-plus/integrations",
+    "count": 1,
+    "wordsAvg": 463,
+    "sample": [
+      "/cert-plus/integrations/"
+    ]
+  },
+  {
+    "group": "cert-plus/jobs",
+    "count": 1,
+    "wordsAvg": 391,
+    "sample": [
+      "/cert-plus/jobs/"
+    ]
+  },
+  {
+    "group": "cert-plus/mobile-app",
+    "count": 1,
+    "wordsAvg": 1127,
+    "sample": [
+      "/cert-plus/mobile-app/"
+    ]
+  },
+  {
+    "group": "cert-plus/our-team",
+    "count": 1,
+    "wordsAvg": 463,
+    "sample": [
+      "/cert-plus/our-team/"
+    ]
+  },
+  {
+    "group": "cert-plus/partner-advisory-board",
+    "count": 1,
+    "wordsAvg": 252,
+    "sample": [
+      "/cert-plus/partner-advisory-board/"
+    ]
+  },
+  {
+    "group": "cert-plus/partner-home",
+    "count": 1,
+    "wordsAvg": 936,
+    "sample": [
+      "/cert-plus/partner-home/"
+    ]
+  },
+  {
+    "group": "cert-plus/press-release",
+    "count": 1,
+    "wordsAvg": 677,
+    "sample": [
+      "/cert-plus/press-release/"
+    ]
+  },
+  {
+    "group": "cert-plus/privacy-policy",
+    "count": 1,
+    "wordsAvg": 800,
+    "sample": [
+      "/cert-plus/privacy-policy/"
+    ]
+  },
+  {
+    "group": "cert-plus/publications",
+    "count": 1,
+    "wordsAvg": 268,
+    "sample": [
+      "/cert-plus/publications/"
+    ]
+  },
+  {
+    "group": "cert-plus/quality-assurance-certification",
+    "count": 1,
+    "wordsAvg": 1397,
+    "sample": [
+      "/cert-plus/quality-assurance-certification/"
+    ]
+  },
+  {
+    "group": "cert-plus/re-attempt",
+    "count": 1,
+    "wordsAvg": 771,
+    "sample": [
+      "/cert-plus/re-attempt/"
+    ]
+  },
+  {
+    "group": "cert-plus/recertification-request-form",
+    "count": 1,
+    "wordsAvg": 679,
+    "sample": [
+      "/cert-plus/recertification-request-form/"
+    ]
+  },
+  {
+    "group": "cert-plus/recertification",
+    "count": 1,
+    "wordsAvg": 812,
+    "sample": [
+      "/cert-plus/recertification/"
+    ]
+  },
+  {
+    "group": "cert-plus/roadmap",
+    "count": 1,
+    "wordsAvg": 1020,
+    "sample": [
+      "/cert-plus/roadmap/"
+    ]
+  },
+  {
+    "group": "cert-plus/roi",
+    "count": 1,
+    "wordsAvg": 1402,
+    "sample": [
+      "/cert-plus/roi/"
+    ]
+  },
+  {
+    "group": "cert-plus/role-based-solution",
+    "count": 1,
+    "wordsAvg": 641,
+    "sample": [
+      "/cert-plus/role-based-solution/"
+    ]
+  },
+  {
+    "group": "cert-plus/roles",
+    "count": 1,
+    "wordsAvg": 1549,
+    "sample": [
+      "/cert-plus/roles/"
+    ]
+  },
+  {
+    "group": "cert-plus/terms",
+    "count": 1,
+    "wordsAvg": 301,
+    "sample": [
+      "/cert-plus/terms/"
+    ]
+  },
+  {
+    "group": "cert-plus/testimonials",
+    "count": 1,
+    "wordsAvg": 2689,
+    "sample": [
+      "/cert-plus/testimonials/"
+    ]
+  },
+  {
+    "group": "cert-plus/token",
+    "count": 1,
+    "wordsAvg": 720,
+    "sample": [
+      "/cert-plus/token/"
+    ]
+  },
+  {
+    "group": "cert-plus/trademarks",
+    "count": 1,
+    "wordsAvg": 838,
+    "sample": [
+      "/cert-plus/trademarks/"
+    ]
+  },
+  {
+    "group": "cert-plus/vendor-microsoft",
+    "count": 1,
+    "wordsAvg": 3047,
+    "sample": [
+      "/cert-plus/vendor-microsoft/"
+    ]
+  },
+  {
+    "group": "projects",
+    "count": 1,
+    "wordsAvg": 4508,
+    "sample": [
+      "/projects/"
+    ]
+  }
+]

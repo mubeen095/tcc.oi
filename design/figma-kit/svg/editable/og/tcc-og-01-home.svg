@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<radialGradient id="glowA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0057de" stop-opacity="0.55"/><stop offset="1" stop-color="#0057de" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f2f66" stop-opacity="0.4"/><stop offset="1" stop-color="#0f2f66" stop-opacity="0"/></radialGradient>
+<radialGradient id="gridFade" cx="30%" cy="34%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.45" stop-color="#000" stop-opacity="0.1"/><stop offset="0.78" stop-color="#000" stop-opacity="0.72"/><stop offset="1" stop-color="#000" stop-opacity="1"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="1200" height="630" fill="#000000"/>
+<path d="M0 0V630M64 0V630M128 0V630M192 0V630M256 0V630M320 0V630M384 0V630M448 0V630M512 0V630M576 0V630M640 0V630M704 0V630M768 0V630M832 0V630M896 0V630M960 0V630M1024 0V630M1088 0V630M1152 0V630M0 0H1200M0 64H1200M0 128H1200M0 192H1200M0 256H1200M0 320H1200M0 384H1200M0 448H1200M0 512H1200M0 576H1200" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="0" width="1200" height="630" fill="url(#gridFade)"/>
+<circle cx="1056" cy="37.8" r="744" fill="url(#glowA)"/>
+<circle cx="24" cy="630" r="552" fill="url(#glowB)"/>
+<circle cx="1032" cy="100.8" r="270.9" fill="none" stroke="#0057de" stroke-opacity="0.16" stroke-width="1.2"/>
+<circle cx="1032" cy="100.8" r="182.7" fill="none" stroke="#0057de" stroke-opacity="0.1" stroke-width="1"/>
+<circle cx="68" cy="68" r="4" fill="#0057de"/>
+<text x="82" y="72" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff" fill-opacity="0.84">thecodingcompany</text>
+<text x="1072" y="70" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#7fb4ff" fill-opacity="0.95" text-anchor="end" letter-spacing="1.92">TCC · HOME</text>
+<text x="64" y="184" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#7fb4ff" fill-opacity="0.95" letter-spacing="2.08">AI CERTIFICATIONS · PROJECTS · INTERVIEW PREP</text>
+<text x="64" y="288" font-family="'Instrument Serif', Georgia, serif" font-size="96" font-weight="400" fill="#ffffff" letter-spacing="-1.15">Your unfair</text>
+<text x="64" y="380" font-family="'Instrument Serif', Georgia, serif" font-size="96" font-weight="400" font-style="italic" fill="#7fb4ff" letter-spacing="-1.15">advantage.</text>
+<text x="64" y="439.52" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="22" font-weight="400" fill="#ffffff" fill-opacity="0.66">AI courses, certifications and campus interview</text>
+<text x="64" y="471.52" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="22" font-weight="400" fill="#ffffff" fill-opacity="0.66">practice for students and working professionals.</text>
+<g transform="translate(880 190) scale(9.58)" fill="none" stroke="#0057de" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/><path d="M5 3l.6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6L5 3Z"/></g>
+<line x1="64" y1="546" x2="1072" y2="546" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+<text x="64" y="584" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#ffffff" fill-opacity="0.7">thecodingcompany.io</text>
+<text x="1072" y="584" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#7fb4ff" fill-opacity="0.9" text-anchor="end" letter-spacing="1.84">HYDERABAD, INDIA</text>
+</svg>

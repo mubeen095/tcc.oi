@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<defs>
+<radialGradient id="glowA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0057de" stop-opacity="0.55"/><stop offset="1" stop-color="#0057de" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0f2f66" stop-opacity="0.4"/><stop offset="1" stop-color="#0f2f66" stop-opacity="0"/></radialGradient>
+<radialGradient id="gridFade" cx="30%" cy="34%" r="78%"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.45" stop-color="#000" stop-opacity="0.1"/><stop offset="0.78" stop-color="#000" stop-opacity="0.72"/><stop offset="1" stop-color="#000" stop-opacity="1"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+<path d="M0 0V1350M64 0V1350M128 0V1350M192 0V1350M256 0V1350M320 0V1350M384 0V1350M448 0V1350M512 0V1350M576 0V1350M640 0V1350M704 0V1350M768 0V1350M832 0V1350M896 0V1350M960 0V1350M1024 0V1350M0 0H1080M0 64H1080M0 128H1080M0 192H1080M0 256H1080M0 320H1080M0 384H1080M0 448H1080M0 512H1080M0 576H1080M0 640H1080M0 704H1080M0 768H1080M0 832H1080M0 896H1080M0 960H1080M0 1024H1080M0 1088H1080M0 1152H1080M0 1216H1080M0 1280H1080M0 1344H1080" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="0" width="1080" height="1350" fill="url(#gridFade)"/>
+<circle cx="950.4" cy="81" r="837" fill="url(#glowA)"/>
+<circle cx="21.6" cy="1350" r="621" fill="url(#glowB)"/>
+<circle cx="928.8" cy="216" r="464.4" fill="none" stroke="#0057de" stroke-opacity="0.16" stroke-width="1.2"/>
+<circle cx="928.8" cy="216" r="313.2" fill="none" stroke="#0057de" stroke-opacity="0.1" stroke-width="1"/>
+<circle cx="84" cy="68" r="4" fill="#0057de"/>
+<text x="98" y="72" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff" fill-opacity="0.84">thecodingcompany</text>
+<text x="920" y="70" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#7fb4ff" fill-opacity="0.95" text-anchor="end" letter-spacing="1.92">PROJECT SPOTLIGHT · 04 / 12</text>
+<rect x="80" y="176" width="96" height="96" fill="#0057de" fill-opacity="0.1" rx="23.04" stroke="#0057de" stroke-opacity="0.4" stroke-width="1"/>
+<g transform="translate(105.92 201.92) scale(1.84)" fill="none" stroke="#7fb4ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></g>
+<text x="202" y="214" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#7fb4ff" fill-opacity="0.95" letter-spacing="2.08">DISCIPLINE 04 / 12</text>
+<text x="202" y="252" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="18" font-weight="400" fill="#ffffff" fill-opacity="0.55">Curated open source</text>
+<text x="80" y="400" font-family="'Instrument Serif', Georgia, serif" font-size="98" font-weight="400" fill="#ffffff" letter-spacing="-1.37">Developer Tools</text>
+<rect x="80" y="452" width="132.1" height="46" fill="#0057de" fill-opacity="0.12" rx="23" stroke="#0057de" stroke-opacity="0.45" stroke-width="1"/>
+<text x="102" y="480.25" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#7fb4ff" letter-spacing="1.5">12 projects</text>
+<text x="260" y="481" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="15" font-weight="400" fill="#ffffff" fill-opacity="0.5">Reviewed 15 Dec 2026</text>
+<text x="80" y="592" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#7fb4ff" fill-opacity="0.95" letter-spacing="1.92">SELECTED PROJECTS</text>
+<text x="80" y="662" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="30" font-weight="600" fill="#ffffff">vscode</text>
+<text x="80" y="690" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#ffffff" fill-opacity="0.55">TypeScript · 194k stars</text>
+<text x="1000" y="674" font-family="'Instrument Serif', Georgia, serif" font-size="44" font-weight="400" fill="#7fb4ff" text-anchor="end">194k</text>
+<line x1="80" y1="740" x2="1000" y2="740" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+<text x="80" y="794" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="30" font-weight="600" fill="#ffffff">ohmyzsh</text>
+<text x="80" y="822" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#ffffff" fill-opacity="0.55">Shell · 191k stars</text>
+<text x="1000" y="806" font-family="'Instrument Serif', Georgia, serif" font-size="44" font-weight="400" fill="#7fb4ff" text-anchor="end">191k</text>
+<line x1="80" y1="872" x2="1000" y2="872" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+<text x="80" y="926" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="30" font-weight="600" fill="#ffffff">neovim</text>
+<text x="80" y="954" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#ffffff" fill-opacity="0.55">Vim Script · 104k stars</text>
+<text x="1000" y="938" font-family="'Instrument Serif', Georgia, serif" font-size="44" font-weight="400" fill="#7fb4ff" text-anchor="end">104k</text>
+<line x1="80" y1="1100" x2="1000" y2="1100" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+<text x="80" y="1154" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="18" font-weight="500" fill="#ffffff" fill-opacity="0.66">144 projects · 12 disciplines · 24 languages</text>
+<text x="1000" y="1154" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#7fb4ff" fill-opacity="0.9" text-anchor="end">thecodingcompany.io/projects</text>
+<line x1="80" y1="1266" x2="920" y2="1266" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+<text x="80" y="1304" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="16" font-weight="500" fill="#ffffff" fill-opacity="0.7">thecodingcompany.io</text>
+<text x="920" y="1304" font-family="'Gilroy', Inter, system-ui, sans-serif" font-size="11.5" font-weight="500" fill="#7fb4ff" fill-opacity="0.9" text-anchor="end" letter-spacing="1.84">PROJECTS DIRECTORY</text>
+</svg>
