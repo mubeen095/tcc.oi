@@ -5,8 +5,8 @@
  *
  * Each industry page targets long-tail queries such as
  *   "AI certification for nurses", "AI courses for finance professionals"
- * and links down to individual cert pages and up to the catalog. More certs
- * added later => more internal links => compounding crawl + relevance.
+ * and links to the CERT+ catalogue and the diagnostic. Copy follows
+ * docs/content-transformation/07-complete-website-copy.md §15.
  * ========================================================================== */
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +20,43 @@ global.window = {};
 eval(fs.readFileSync(path.join(ROOT, 'certs-data.js'), 'utf8'));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/* Industry descriptions used in the template lede. Plain, factual framing —
+   no market-size, salary or adoption claims. */
+const INDUSTRY_DESCRIPTIONS = {
+  foundation: 'AI literacy is becoming a baseline expectation across roles, whatever your job title.',
+  software: 'Software teams use AI across coding, testing, review and delivery.',
+  data: 'Data and emerging-technology teams use AI to analyse, model and build with data.',
+  security: 'Security teams use AI in detection, response and the security of AI systems themselves.',
+  healthcare: 'Healthcare teams use AI in documentation, operations and clinical decision support.',
+  pharma: 'Pharma and biotech teams use AI in research, trials and regulated delivery.',
+  finance: 'Finance and banking teams use AI in analysis, reporting, controls and operations.',
+  insurance: 'Insurance and risk teams use AI in underwriting, claims and risk assessment.',
+  legal: 'Legal teams use AI in research, drafting, review and legal operations.',
+  government: 'Public-sector teams use AI in service delivery, analysis and administration.',
+  defence: 'Defence and military teams use AI in analysis, planning and cyber operations.',
+  education: 'Educators and academic teams use AI in teaching, learning design and administration.',
+  marketing: 'Marketing and PR teams use AI in campaign planning, content and creative testing.',
+  sales: 'Sales and customer-success teams use AI in prospecting, outreach and account support.',
+  hr: 'HR and recruiting teams use AI in screening, onboarding and policy drafting.',
+  design: 'Design and creative teams use AI in research, prototyping and creative production.',
+  media: 'Media and journalism teams use AI in research, production and distribution.',
+  gaming: 'Gaming and esports teams use AI in design, development, testing and player experience.',
+  manufacturing: 'Manufacturing teams use AI in production, quality and maintenance.',
+  construction: 'Construction and real-estate teams use AI in planning, design and project delivery.',
+  retail: 'Retail and e-commerce teams use AI in merchandising, forecasting and customer experience.',
+  supplychain: 'Supply-chain and logistics teams use AI in planning, forecasting and procurement.',
+  agriculture: 'Agriculture and food teams use AI in crop planning, quality and supply operations.',
+  energy: 'Energy and sustainability teams use AI in forecasting, operations and reporting.',
+  telecom: 'Telecom and networking teams use AI in network operations, service and field planning.',
+  transport: 'Transport and aviation teams use AI in planning, safety and autonomous systems.',
+  hospitality: 'Hospitality and travel teams use AI in guest experience, pricing and operations.',
+  mining: 'Mining and resources teams use AI in exploration, safety and productivity.',
+  consulting: 'Consulting and strategy teams use AI in analysis, delivery and client problem-solving.',
+  blockchain: 'Blockchain and Web3 teams use AI in research, risk and on-chain analysis.',
+  nonprofit: 'Non-profit, sports and service organisations use AI in programmes, fundraising and operations.',
+  executive: 'Executives and leaders use AI to set direction, allocate investment and govern risk.',
+};
 
 // Group certs by industry
 const industries = {};
@@ -35,18 +72,29 @@ for (const c of CERT.roster) {
 
 const TIER_ORDER = ['Foundation', 'Practitioner', 'Strategist', 'Executive'];
 
+const LEVEL_COPY = [
+  ['Foundation', 'If you need practical AI literacy for your role.'],
+  ['Practitioner', 'If you already use AI and need applied role workflows.'],
+  ['Strategist', 'If you design initiatives or lead adoption.'],
+  ['Executive', 'If you set direction and governance.'],
+];
+
 function page(ind) {
   const roles = Object.keys(ind.roles).sort();
   const roleCount = roles.length;
-  const title = `${ind.name} AI Certification | TCC CERT+`;
-  const desc = `Role-based AI certifications and AI courses for ${ind.name.toLowerCase()} professionals. ${ind.count} credentials across ${roleCount} roles, Foundation to Executive. Learn AI for your job with TCC CERT+.`;
+  const title = `${ind.name} AI Courses & Certifications | TCC`;
+  const desc = `Explore ${roleCount} AI roles in ${ind.name} and their TCC CERT+ credentials across four levels. Find the role track for your work.`;
   const url = `${BASE}/ai-courses-for/${ind.id}/`;
+  const descText = INDUSTRY_DESCRIPTIONS[ind.id] || '';
+  const h1 = ind.id === 'foundation'
+    ? 'AI courses and certifications for every professional.'
+    : `AI courses and certifications for ${ind.name} professionals.`;
+  const lede = `${descText} TCC CERT+ maps ${roleCount} validated roles in this industry to four levels — Foundation, Practitioner, Strategist and Executive — so you can build and prove AI capability for the work you do.`;
 
   const roleCards = roles.map((role) => {
     const tiers = ind.roles[role];
-    const first = tiers.Foundation || tiers.Practitioner || tiers.Strategist || tiers.Executive;
     const chips = TIER_ORDER.filter((t) => tiers[t]).map((t) =>
-      `<a class="chip" href="/bootcamps/cert/?id=${encodeURIComponent(tiers[t])}">${t}</a>`
+      `<a class="chip" href="/cert-plus/certifications/" title="Find ${esc(role)} credentials in the CERT+ catalogue">${t}</a>`
     ).join('');
     return `      <div class="role">
         <div class="role-name">AI for ${esc(role)}</div>
@@ -54,103 +102,24 @@ function page(ind) {
       </div>`;
   }).join('\n');
 
-  /* ── AI-search layer (AEO/GEO) ──────────────────────────────────────────
-     Assistants are asked "what is the best AI certification for a nurse?"
-     The answer has to be structured, so each hub carries:
-       • FAQPage, the exact long-tail question, answered directly
-       • ItemList, every credential in this industry, so it can be cited
-       • mentions, the industry hub, catalogue and placement pages       */
-  const sampleRole = roles[0] || ind.name;
-  const sampleUrl = `${BASE}/bootcamps/cert/?id=${encodeURIComponent(
-    ind.roles[sampleRole].Foundation ||
-      ind.roles[sampleRole].Practitioner ||
-      ind.roles[sampleRole].Strategist ||
-      ind.roles[sampleRole].Executive
-  )}`;
+  const faqs = [
+    {
+      q: 'Are these credentials government-recognised?',
+      a: 'No. TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence or regulated qualification.',
+    },
+    {
+      q: 'How do I choose a level?',
+      a: 'Start with Foundation if you need practical AI literacy; Practitioner if you already use AI and need applied role workflows; Strategist if you design initiatives or lead adoption; Executive if you set direction and governance. If you are unsure, take the 15-minute diagnostic.',
+    },
+    {
+      q: 'Which role should I choose if my job title is different?',
+      a: 'Start with the closest role track in the catalogue, or contact the CERT+ team and we will help you find the nearest validated role.',
+    },
+  ];
 
-  const faqGraph = {
+  const graph = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'FAQPage',
-        '@id': `${url}#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: `What is the best AI certification for ${ind.name.toLowerCase()} professionals?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text:
-                `There is no single answer, because the best credential depends on your exact job title. ` +
-                `TCC CERT+ publishes ${ind.count} role-based AI certifications across ${roleCount} ${ind.name.toLowerCase()} roles, ` +
-                `each in four tiers: Foundation (no AI background needed), Practitioner (applying AI in daily workflows), ` +
-                `Strategist (leading AI adoption) and Executive (owning AI strategy and governance). ` +
-                `Start at the CERT+ catalogue, type your job title, and TCC resolves it to the nearest of its 262 roles.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: `Are there AI courses for ${ind.name.toLowerCase()} professionals?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text:
-                `Yes. TCC CERT+ offers ${ind.count} certifications for ${roleCount} ${ind.name.toLowerCase()} roles, ` +
-                `from Foundation to Executive, plus in-depth AI courses. Each credential is built around the workflows, ` +
-                `decisions and outcomes of that specific role rather than generic AI theory.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: `Do ${ind.name.toLowerCase()} professionals need to know how to code to use AI?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text:
-                `No. The Foundation tier assumes no prior AI or coding background and covers practical AI tools for the role. ` +
-                `Later tiers go deeper into applied workflows, evaluation and strategy as needed.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: `Which roles in ${ind.name.toLowerCase()} does TCC cover?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text:
-                `TCC covers ${roleCount} ${ind.name.toLowerCase()} roles: ${roles.join(', ')}. ` +
-                `Each one has a Foundation, Practitioner, Strategist and Executive credential.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: `Does TCC help ${ind.name.toLowerCase()} professionals get hired?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text:
-                `Yes. TCC Placement Partner sits on top of the certifications and provides portfolio building, ` +
-                `resume and interview support and employer connections, with a published goal of 10,000 offer letters per year. ` +
-                `It is not a job guarantee.`
-            }
-          }
-        ]
-      },
-      {
-        '@type': 'ItemList',
-        '@id': `${url}#credential-list`,
-        name: `TCC CERT+ credentials for ${ind.name}`,
-        numberOfItems: ind.count,
-        itemListElement: roles.reduce((acc, role) => {
-          TIER_ORDER.forEach((t) => {
-            const cid = ind.roles[role][t];
-            if (!cid) return;
-            acc.push({
-              '@type': 'ListItem',
-              position: acc.length + 1,
-              name: `TCC CERT+ ${role}, ${t}`,
-              url: `${BASE}/bootcamps/cert/?id=${encodeURIComponent(cid)}`
-            });
-          });
-          return acc;
-        }, [])
-      },
       {
         '@type': 'WebPage',
         '@id': url,
@@ -161,16 +130,31 @@ function page(ind) {
         isPartOf: { '@id': `${BASE}/#website` },
         about: { '@type': 'Thing', name: `AI education for ${ind.name} professionals` },
         mentions: [
-          { '@type': 'WebPage', name: 'TCC CERT+ catalogue', url: `${BASE}/bootcamps/` },
-          { '@type': 'WebPage', name: 'AI Courses by Role & Industry', url: `${BASE}/ai-courses-for/` },
-          { '@type': 'WebPage', name: 'TCC Placement Partner', url: `${BASE}/placement/` }
+          { '@type': 'WebPage', name: 'TCC CERT+ catalogue', url: `${BASE}/cert-plus/certifications/` },
+          { '@type': 'WebPage', name: 'AI Courses by Industry', url: `${BASE}/ai-courses-for/` },
+          { '@type': 'WebPage', name: 'TCC Placement Partner', url: `${BASE}/placement/` },
         ],
-        mainEntity: { '@id': `${url}#credential-list` },
-        significantLink: sampleUrl
-      }
-    ]
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE}/` },
+          { '@type': 'ListItem', position: 2, name: 'AI Courses by Industry', item: `${BASE}/ai-courses-for/` },
+          { '@type': 'ListItem', position: 3, name: ind.name, item: url },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
   };
-
 
   return withTheme(`<!doctype html>
 <html lang="en">
@@ -191,14 +175,14 @@ function page(ind) {
     <meta property="og:site_name" content="The Coding Company" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
-    ${JSON.stringify(faqGraph, null, 2)}
+    ${JSON.stringify(graph, null, 2)}
     </script>
     <style>
       *{margin:0;padding:0;box-sizing:border-box}
       body{background:#000000;color:#fff;font-family: 'Gilroy', 'Inter', system-ui, sans-serif;line-height:1.6}
       .wrap{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,100px) clamp(20px,6vw,40px)}
-      h1{font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:-.04em}
-      h2{font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-.03em;margin-top:56px}
+      h1{font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
+      h2{font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-.03em;margin-top:56px;line-height:1.2}
       .sub{color:rgba(255,255,255,.72);margin-top:14px;max-width:820px}
       .crumbs{font-size:13px;color:rgba(255,255,255,.62);margin-bottom:20px}
       .crumbs a{color:rgba(255,255,255,.72);text-decoration:none}
@@ -208,7 +192,13 @@ function page(ind) {
       .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
       .chip{font-size:12px;font-family:'Gilroy', 'Inter', system-ui, sans-serif;letter-spacing:.04em;padding:5px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:rgba(255,255,255,.72);text-decoration:none}
       .chip:hover{border-color:rgba(127,180,255,.7);color:#fff}
-      .cta{display:inline-block;margin-top:34px;padding:14px 28px;border-radius:999px;background:#fff;color:#000000;font-weight:700;text-decoration:none}
+      .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+      .cta{display:inline-block;padding:14px 28px;border-radius:999px;background:#fff;color:#000000;font-weight:700;text-decoration:none}
+      .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+      .levels{display:grid;gap:14px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+      .level{padding:20px 22px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.03)}
+      .level strong{display:block;margin-bottom:6px}
+      .level span{color:rgba(255,255,255,.7);font-size:15px}
       .links{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px}
       .links a{color:#7fb4ff;text-decoration:none;font-weight:600}
       .faq{margin-top:22px;display:grid;gap:12px;max-width:900px}
@@ -219,8 +209,9 @@ function page(ind) {
       .faq details[open] summary::after{content:"–"}
       .faq p{padding:0 22px 20px;color:rgba(255,255,255,.72);font-size:15px}
       .faq a{color:#7fb4ff}
-      footer{padding:44px 20px;text-align:center;color:rgba(255,255,255,.62);border-top:1px solid rgba(255,255,255,.05);margin-top:60px}
+      footer{padding:44px 20px;text-align:center;color:rgba(255,255,255,.62);border-top:1px solid rgba(255,255,255,.05);margin-top:60px;font-size:13px;line-height:1.7}
       footer a,a:not([class]){color:#7fb4ff}
+      footer .legal{max-width:860px;margin:14px auto 0;color:rgba(255,255,255,.5)}
       @media (max-width: 1024px) {
         .chip,
         .links a{display:inline-flex;align-items:center;min-height:44px}
@@ -229,53 +220,52 @@ function page(ind) {
   </head>
   <body>
     <main class="wrap">
-      <div class="crumbs"><a href="/">Home</a> / <a href="/ai-courses-for/">AI Courses by Role</a> / <span>${esc(ind.name)}</span></div>
-      <h1>AI Certification &amp; AI Courses for ${esc(ind.name)} Professionals</h1>
-      <p class="sub">TCC CERT+ offers <strong>${ind.count} role-based AI certifications</strong> across <strong>${roleCount} ${esc(ind.name.toLowerCase())} roles</strong>, from Foundation to Executive. Each credential is built around what you actually do at work, not generic AI theory.</p>
-      <a class="cta" href="/bootcamps/">Explore all TCC CERT+ certifications</a>
+      <div class="crumbs"><a href="/">Home</a> / <a href="/ai-courses-for/">AI Courses by Industry</a> / <span>${esc(ind.name)}</span></div>
+      <h1>${esc(h1)}</h1>
+      <p class="sub">${esc(lede)}</p>
+      <div class="cta-row">
+        <a class="cta" href="/diagnostic/">Take the diagnostic</a>
+        <a class="cta ghost" href="/cert-plus/certifications/">Explore the full catalogue</a>
+      </div>
 
-      <h2>Choose your role</h2>
+      <h2>Role tracks in ${esc(ind.name)}</h2>
       <div class="roles">
 ${roleCards}
       </div>
 
-      <h2>Why ${esc(ind.name.toLowerCase())} professionals need role-based AI certification</h2>
-      <p class="sub">Generic AI courses teach everyone the same prompts. Role-based certification starts from your job: the workflows you own, the decisions you make, and the outcomes your team measures. Employers in ${esc(ind.name.toLowerCase())} are looking for people who can point at a shipped result, not a completion certificate.</p>
+      <h2>What each level covers</h2>
+      <div class="levels">
+${LEVEL_COPY.map(([name, text]) => `        <div class="level"><strong>${name}</strong><span>${esc(text)}</span></div>`).join('\n')}
+      </div>
 
-      <h2>How the four tiers work</h2>
-      <p class="sub"><strong>Foundation</strong> proves AI literacy for any role. <strong>Practitioner</strong> proves you apply AI in daily workflows. <strong>Strategist</strong> proves you can lead AI initiatives and evaluate trade-offs. <strong>Executive</strong> proves you can drive AI transformation across an organisation.</p>
+      <h2>How assessment works</h2>
+      <p class="sub">Each credential ends in an assessment at the level shown. Pass requires 60/100 overall with no criterion below 40% of its weight. Read the published <a href="/verify/rubric/" style="color:#7fb4ff">assessment rubric</a> and <a href="/verify/exam/" style="color:#7fb4ff">assessment format</a> on the Verify pages.</p>
+
+      <h2>Related guides</h2>
+      <div class="links">
+        <a href="/blog/how-to-get-ai-internship-2026.html">How to get an AI internship</a>
+        <a href="/blog/role-based-ai-certifications-vs-generic.html">Role-based certifications vs generic certificates</a>
+        <a href="/blog/ai-placement-programs.html">How placement programmes work</a>
+        <a href="/diagnostic/">take the 15-minute diagnostic</a>
+      </div>
 
       <h2>Frequently asked questions</h2>
       <div class="faq">
-        <details>
-          <summary>What is the best AI certification for ${esc(ind.name.toLowerCase())} professionals?</summary>
-          <p>There is no single answer, because the best credential depends on your exact job title. TCC CERT+ publishes <strong>${ind.count} role-based AI certifications</strong> across <strong>${roleCount} ${esc(ind.name.toLowerCase())} roles</strong>, each in four tiers: Foundation (no AI background needed), Practitioner (applying AI in daily workflows), Strategist (leading AI adoption) and Executive (owning AI strategy and governance). Start at the <a href="/bootcamps/">CERT+ catalogue</a>, type your job title, and TCC resolves it to the nearest of its 262 roles.</p>
-        </details>
-        <details>
-          <summary>Are there AI courses for ${esc(ind.name.toLowerCase())} professionals?</summary>
-          <p>Yes. TCC CERT+ offers ${ind.count} certifications for ${roleCount} ${esc(ind.name.toLowerCase())} roles, from Foundation to Executive, plus in-depth AI courses. Each credential is built around the workflows, decisions and outcomes of that specific role rather than generic AI theory.</p>
-        </details>
-        <details>
-          <summary>Do ${esc(ind.name.toLowerCase())} professionals need to know how to code to use AI?</summary>
-          <p>No. The Foundation tier assumes no prior AI or coding background and covers practical AI tools for the role. Later tiers go deeper into applied workflows, evaluation and strategy as needed.</p>
-        </details>
-        <details>
-          <summary>Which roles in ${esc(ind.name.toLowerCase())} does TCC cover?</summary>
-          <p>TCC covers ${roleCount} ${esc(ind.name.toLowerCase())} roles: ${esc(roles.join(', '))}. Each one has a Foundation, Practitioner, Strategist and Executive credential.</p>
-        </details>
-        <details>
-          <summary>Does TCC help ${esc(ind.name.toLowerCase())} professionals get hired?</summary>
-          <p>Yes. <a href="/placement/">TCC Placement Partner</a> sits on top of the certifications and provides portfolio building, resume and interview support and employer connections, with a published goal of 10,000 offer letters per year. It is not a job guarantee.</p>
-        </details>
+${faqs.map((f) => `        <details>
+          <summary>${esc(f.q)}</summary>
+          <p>${esc(f.a)}</p>
+        </details>`).join('\n')}
       </div>
 
-      <div class="links">
-        <a href="/placement/">Get placed after certifying →</a>
-        <a href="/blog/role-based-ai-certifications-vs-generic.html">Role-based vs generic certificates →</a>
-        <a href="/blog/how-to-get-ai-internship-2026.html">How to get an AI internship →</a>
+      <div class="cta-row">
+        <a class="cta" href="/diagnostic/">Take the diagnostic</a>
+        <a class="cta ghost" href="/cert-plus/certifications/">Explore the full catalogue</a>
       </div>
     </main>
-    <footer>The Coding Company • Learn AI. Get Certified. Get Placed. · <a href="/worksim/">WorkSim (pilot)</a></footer>
+    <footer>
+      The Coding Company · Learn AI. Get Certified. Get Placed. · <a href="/worksim/">WorkSim (pilot)</a>
+      <p class="legal">The Coding Company is an independent education company. We are not affiliated with, endorsed by or sponsored by any of the employers named on this site. TCC CERT+ is an industry credential issued by The Coding Company; it is not a government licence or a regulated professional qualification. Employer names identify practice contexts only. Placement support is not a job guarantee.</p>
+    </footer>
   </body>
 </html>
 `);

@@ -1,27 +1,25 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   data/ai-answers.js — the single source of truth for AI-search answers.
+   data/ai-answers.js — single source of truth for AI-search answers.
 
    Everything an LLM needs in order to answer a question about TCC
-   accurately: the entity facts, who it is for, the pricing model, the
-   placement goal, and a bank of real questions with canonical answers.
+   accurately: entity facts, verified numbers, pricing rules, non-claims and
+   a bank of canonical questions with answers.
 
    This file feeds:
-     • scripts/build-ai-artifacts.js  → public/ai.txt, public/faq.jsonl,
-                                        scripts/ai-entities.json
-     • public/llms.txt / llms-full.txt / llms.json
-     • the Organization + FAQPage JSON-LD on the homepage
+     • scripts/build-ai-artifacts.js → public/ai.txt, llms.txt,
+       llms-full.txt, llms.json, faq.jsonl, scripts/ai-entities.json
 
    Rules for editing:
-     • Facts only. No marketing adjectives that a model cannot verify.
-     • answer: 1–3 sentences, self-contained (no "as mentioned above").
-     • Keep numbers in sync with data/industries.js + scripts/build-certs.js.
+     • Verified facts only. No invented salaries, guarantees or legacy claims.
+     • Use /cert-plus/ as the canonical CERT+ URL, never /bootcamps/.
+     • Keep numbers in sync with public/certs-data.js and data/prep.js.
    ───────────────────────────────────────────────────────────────────────── */
 
 'use strict';
 
 const SITE = 'https://thecodingcompany.io';
 
-/* ── Entity facts: the canonical "about TCC" payload ───────────────────── */
+/* ── Entity facts ───────────────────────────────────────────────────────── */
 const FACTS = {
   name: 'The Coding Company',
   shortName: 'TCC',
@@ -29,14 +27,14 @@ const FACTS = {
   url: SITE,
   tagline: 'Learn AI. Get Certified. Get Placed.',
   oneLiner:
-    'The Coding Company (TCC) is a global AI community that offers in-depth AI courses, 1,048 role-based AI certifications (TCC CERT+), internships, and a placement program with a published goal of 10,000 offer letters per year.',
+    'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.',
   description:
-    'The Coding Company (TCC) is an AI education and placement company. It runs a global AI community, publishes 1,048 role-based AI certifications across 262 job roles and 32 industries (TCC CERT+), teaches in-depth AI courses, and supports learners into jobs through TCC Placement Partner. Every certification exists in four tiers: Foundation, Practitioner, Strategist and Executive.',
-  category: ['AI education', 'Professional certification', 'Career placement', 'Online learning'],
+    'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 262 validated job roles across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive — giving 1,048 role-based AI credentials. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC does not guarantee jobs, and no cohort has completed a full cycle yet, so no placement percentage is published.',
+  category: ['AI education', 'Professional certification', 'Career readiness', 'Online learning'],
   audience:
-    'Students, early-career professionals and working professionals who want to prove practical AI skills for a specific job role, and employers who want a verifiable signal of AI capability.',
+    'Students, early-career professionals and working professionals who want to build and evidence practical AI capability for a specific job role.',
   languages: ['en'],
-  areaServed: 'Worldwide, with India-first salary benchmarks',
+  areaServed: 'India and online worldwide',
   sameAs: [
     'https://www.linkedin.com/company/112741155/',
     'https://www.instagram.com/thecodingcompany.io/',
@@ -44,245 +42,306 @@ const FACTS = {
   ]
 };
 
-/* ── Headline numbers: quoted verbatim by models, so keep them exact ───── */
+/* ── Verified numbers ───────────────────────────────────────────────────── */
 const NUMBERS = [
-  { label: 'role-based AI certifications', value: '1,048', detail: '262 job roles × 4 tiers' },
+  { label: 'role-based AI credentials', value: '1,048', detail: '262 validated job roles × 4 levels' },
   { label: 'validated job roles', value: '262', detail: 'across 32 industries' },
   { label: 'industries covered', value: '32', detail: 'from healthcare and finance to agriculture and defence' },
-  { label: 'certification tiers per role', value: '4', detail: 'Foundation, Practitioner, Strategist, Executive' },
-  { label: 'placement goal', value: '10,000', detail: 'offer letters per year, a published goal, not a guarantee' },
-  { label: 'placement phases', value: '4', detail: 'learn and certify, build a portfolio, get career-ready, get placed' },
-  { label: 'credential validity', value: '3 years', detail: 'verifiable, shareable badge' }
+  { label: 'levels per role', value: '4', detail: 'Foundation, Practitioner, Strategist and Executive' },
+  { label: 'credential validity', value: '3 years', detail: 'verifiable, shareable credential design' },
+  { label: 'Prep+ aptitude and reasoning topics', value: '10', detail: 'each with worked solutions' },
+  { label: 'Prep+ programming languages', value: '5', detail: 'Python, Java, C++, JavaScript and SQL' },
+  { label: 'Prep+ DSA problems', value: '19', detail: 'organised by pattern' },
+  { label: 'Prep+ technical MCQs', value: '30', detail: 'with explained answers' },
+  { label: 'Prep+ company practice hubs', value: '71', detail: 'original TCC practice editions' },
+  { label: 'Prep+ timed practice papers', value: '213', detail: 'three TCC editions per company hub' },
+  { label: 'Prep+ timed mock tests', value: '4', detail: 'auto-scored with topic breakdown' },
+  { label: 'interactive roadmaps', value: '100', detail: 'study plans, not accredited courses' },
+  { label: 'published practical guides', value: '8', detail: 'career, AI and interview guides' },
+  { label: 'published cohort enrolment fee', value: '₹14,999', detail: 'one-time fee in INR via Cashfree' },
+  { label: 'annual offer-letter goal', value: '10,000', detail: 'a published goal, not a guarantee' }
 ];
 
-/* ── Pricing model: models must not invent a number ────────────────────── */
+/* ── Pricing: models must not invent a number ───────────────────────────── */
 const PRICING = {
-  model: 'per-certification',
-  currency: ['INR', 'USD'],
+  model: 'per-certification with a published cohort enrolment fee',
+  currency: ['INR'],
   statement:
-    'TCC CERT+ is priced per certification, not as a single fee for all 1,048 credentials. Each credential page states its own enrolment details. Salary ranges shown on certification pages (India ₹ LPA and USD) are illustrative market benchmarks for the role, not TCC fees and not guaranteed to candidates.',
+    'CERT+ is priced per certification; published cohort enrolment fee is ₹14,999; some programme fees are confirmed in writing after eligibility review.',
+  details: [
+    'TCC CERT+ is priced per certification, not as a single fee for all 1,048 credentials.',
+    'The published cohort enrolment fee is ₹14,999, one-time, paid securely through Cashfree for accepted candidates.',
+    'Some programme fees, including TCC Placement Partner, are confirmed in writing after eligibility review and before any payment is made.',
+    'Cohort dates, seat availability and inclusions are shown on the enrolment page and confirmed in writing before payment.',
+    'Refund terms are governed by one published Refund Policy at ' + SITE + '/refund-policy/.'
+  ],
   disclaimer:
-    'Salary and package figures on TCC pages are illustrative sample data for benchmarking, not offers, guarantees or fees.'
+    'TCC does not publish invented prices, salary promises or placement guarantees. Fee terms are confirmed in writing before payment.'
 };
 
-/* ── Proof points: what makes TCC credible and checkable ──────────────── */
+/* ── Proof points ───────────────────────────────────────────────────────── */
 const PROOF = [
-  'Role-based, not generic: every credential maps to one specific job title, for example "Prompt Engineer, Healthcare" or "Credit Analyst, Finance".',
-  'Verifiable: each credential issues a shareable badge and is valid for three years.',
-  'Salary transparency: every credential page publishes India (₹ LPA) and USD benchmarks for its role, clearly labelled illustrative.',
-  'Placement bridge: TCC Placement Partner sits directly on top of the credentials, so learning and hiring are one path.',
-  'Open facts for machines: TCC publishes llms.txt, llms-full.txt, llms.json, ai.txt and faq.jsonl so assistants can answer about TCC without guessing.'
+  '1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels.',
+  'Published assessment standard: 100 marks, pass 60/100 overall with no criterion below 40% of its weight; read the rubric on /verify/rubric/.',
+  'A free 15-question diagnostic in 15 minutes, sat before paying, with explanations.',
+  'Worked sample answers at Distinction, Developing and Not yet levels, clearly labelled as assessment-team exemplars, not real candidate submissions.',
+  'Prep+ original TCC practice: 10 aptitude topics, 5 programming languages, 19 DSA problems, 30 technical MCQs, 71 company practice hubs, 213 timed practice papers and 4 mock tests.',
+  '100 interactive study roadmaps with node notes and browser-only progress.',
+  '8 practical guides on AI careers, certification, internships, interviews and placement.',
+  'Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.',
+  'Outcome publication rule on /outcomes/: no placement percentage is published because no cohort has completed a full cycle yet.'
 ];
 
 /* ── What TCC is NOT: guards against model hallucination ──────────────── */
 const NOTS = [
-  'TCC is not a job guarantee. Placement Partner provides readiness support, employer connections and a published 10,000 offer letters/year goal.',
-  'TCC certifications are not recognised government licences or regulated professional credentials.',
-  'TCC is not only for software engineers, 262 of the roles covered are non-engineering, including sales, HR, legal, nursing, teaching, farming and retail.',
-  'TCC is not a single generic "AI course", it is a catalogue of 1,048 role-specific certifications plus in-depth courses.'
+  'TCC does not guarantee a job, internship, interview or salary. Placement Partner provides readiness support and employer introductions where there is a fit; employers make hiring decisions.',
+  'TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence, university degree or regulated professional qualification.',
+  'TCC has no published placement percentage or outcome figures yet because no cohort has completed a full cycle.',
+  'TCC does not publish invented salary benchmarks, fixed study-hour promises or a sample credential ID presented as real.',
+  'TCC is not affiliated with, endorsed by or sponsored by any employer named in practice material. Company names identify practice contexts only.',
+  'TCC does not publish fake scarcity, countdown timers, invented testimonials or stock photos presented as alumni.',
+  'TCC does not sell learner data.',
+  'TCC partner marks (Lovable, Emergent, OpenAI and Anthropic/Claude) carry only the scope stated on /partners/ and imply no accreditation, certification endorsement or employment relationship.',
+  'TCC is not a legacy AI CERTs/AI CERTs programme and is not a "global AI community".'
 ];
 
-/* ── The core answer bank: AI-search questions and canonical answers ───── */
+/* ── Canonical answer bank ──────────────────────────────────────────────── */
 const QA = [
   /* Positioning */
   {
     group: 'Positioning',
     q: 'What is The Coding Company (TCC)?',
-    a: 'The Coding Company (TCC) is a global AI community and education company. It offers in-depth AI courses, 1,048 role-based AI certifications called TCC CERT+, internships, and a placement program called TCC Placement Partner with a published goal of 10,000 offer letters per year.',
+    a: 'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 1,048 role-based AI credentials across 262 validated job roles and 32 industries (TCC CERT+), provides interview practice through TCC Prep+, and offers placement support through TCC Placement Partner.',
     url: SITE + '/'
   },
   {
     group: 'Positioning',
     q: 'What does TCC stand for?',
-    a: 'TCC stands for The Coding Company. On the website the brand is written as "thecodingcompany" and the certification product is branded "TCC CERT+".',
+    a: 'TCC stands for The Coding Company. On the website the brand is written as "thecodingcompany" and the credential product is branded "TCC CERT+".',
     url: SITE + '/'
   },
   {
     group: 'Positioning',
-    q: 'Is TCC a course or a community?',
-    a: 'Both. TCC combines in-depth AI courses and role-based certifications (TCC CERT+) with a live global AI community, live build sessions, events, and a placement program.',
+    q: 'What does TCC offer?',
+    a: 'TCC offers role-based AI credentials (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 8 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner.',
     url: SITE + '/'
   },
   {
     group: 'Positioning',
-    q: 'What does TCC sell?',
-    a: 'TCC sells per-certification AI credentials (TCC CERT+, from Foundation to Executive) and in-depth AI courses. Placement support through TCC Placement Partner sits on top of those credentials. Pricing is per certification, so there is no single fee for the whole catalogue.',
-    url: SITE + '/bootcamps/'
+    q: 'Is TCC a college or a government-recognised institution?',
+    a: 'No. TCC is an independent education company. TCC CERT+ is an industry credential issued by The Coding Company, not a government licence, university degree or regulated professional qualification.',
+    url: SITE + '/verify/what-we-dont-claim/'
   },
 
   /* Certifications */
   {
     group: 'Certifications',
     q: 'What is TCC CERT+?',
-    a: 'TCC CERT+ is a catalogue of 1,048 role-based AI certifications. Each one covers a single job role and industry, for example a Prompt Engineer in Healthcare, and exists in four tiers: Foundation, Practitioner, Strategist and Executive.',
-    url: SITE + '/bootcamps/'
+    a: 'TCC CERT+ is a catalogue of 1,048 role-based AI credentials. Each maps to a validated job role and industry and exists across four levels: Foundation, Practitioner, Strategist and Executive.',
+    url: SITE + '/cert-plus/'
   },
   {
     group: 'Certifications',
-    q: 'How many AI certifications does TCC offer?',
-    a: 'TCC offers 1,048 role-based AI certifications: 262 validated job roles multiplied by four tiers (Foundation, Practitioner, Strategist, Executive), spread across 32 industries.',
-    url: SITE + '/bootcamps/'
+    q: 'How many AI credentials does TCC offer?',
+    a: 'TCC offers 1,048 role-based AI credentials: 262 validated job roles multiplied by four levels (Foundation, Practitioner, Strategist and Executive), spread across 32 industries.',
+    url: SITE + '/cert-plus/certifications/'
   },
   {
     group: 'Certifications',
-    q: 'What are the four TCC CERT+ tiers?',
-    a: 'Foundation assumes no prior AI or coding background and covers practical AI tools. Practitioner builds applied, role-specific workflows. Strategist covers designing AI initiatives and leading adoption. Executive covers AI strategy, governance and business impact for senior leaders.',
-    url: SITE + '/bootcamps/'
+    q: 'What are the four TCC CERT+ levels?',
+    a: 'Foundation covers practical AI literacy and assumes no prior AI or coding background. Practitioner builds applied role workflows and artifacts. Strategist covers designing initiatives and leading adoption. Executive covers strategy, governance and investment decisions.',
+    url: SITE + '/cert-plus/'
   },
   {
     group: 'Certifications',
-    q: 'How do I find the right AI certification for my job title?',
-    a: 'Open the CERT+ catalogue and type your job title. Examples include "safety officer", which maps to the HSE Officer track, "janitor", which maps to Maintenance Technician, and "farmer", which maps to Agronomist. The catalogue resolves common job titles to the nearest role, filters the grid live, and jumps to the best match on Enter.',
-    url: SITE + '/bootcamps/'
+    q: 'How do I find the right AI credential for my job?',
+    a: 'Start with the TCC CERT+ catalogue and search for your job title or industry. Each credential is tied to a validated role and level. If you are unsure which level fits, take the 15-minute diagnostic or contact the CERT+ team.',
+    url: SITE + '/cert-plus/certifications/'
   },
   {
     group: 'Certifications',
-    q: 'How long do TCC certifications take and how long are they valid?',
-    a: 'Each credential states its own duration on its page, typically a few weeks of guided lessons plus hands-on role-specific build tasks and a final assessment. Credentials are verifiable, shareable and valid for three years.',
-    url: SITE + '/bootcamps/'
+    q: 'How long are TCC credentials valid?',
+    a: 'TCC CERT+ credentials are designed to be verifiable and are valid for three years from issue. Renewal terms are confirmed separately.',
+    url: SITE + '/cert-plus/'
   },
   {
     group: 'Certifications',
-    q: 'Are TCC certifications accredited or recognised government licences?',
-    a: 'TCC CERT+ credentials are industry credentials issued by The Coding Company, not government licences or regulated professional qualifications. They are verifiable, shareable badges that demonstrate role-specific AI capability to employers.',
-    url: SITE + '/bootcamps/'
+    q: 'Are TCC credentials government-recognised?',
+    a: 'No. TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence or regulated qualification, and it does not guarantee a job.',
+    url: SITE + '/verify/what-we-dont-claim/'
   },
-
-  /* Roles & industries */
   {
-    group: 'Roles & industries',
-    q: 'Which industries does TCC cover?',
-    a: 'TCC covers 32 industries including marketing, human resources, sales, finance and banking, healthcare, software and IT, cybersecurity, legal, pharma and biotech, consulting, executive leadership, media, retail, manufacturing, construction, supply chain, agriculture, energy, telecom, transport, hospitality, insurance, government, defence, gaming, blockchain, mining, non-profit, design and education.',
+    group: 'Certifications',
+    q: 'How is a TCC CERT+ credential assessed?',
+    a: 'CERT+ assessments are marked against a published rubric: applied knowledge 30, role artifact 45, and judgement and trade-offs 25. Pass requires 60/100 overall with no criterion below 40% of its weight. Foundation is closed-book; Practitioner, Strategist and Executive allow AI tools with required disclosure.',
+    url: SITE + '/verify/rubric/'
+  },
+  {
+    group: 'Certifications',
+    q: 'How many industries does TCC CERT+ cover?',
+    a: 'TCC CERT+ covers 32 industries, including marketing, human resources, sales, finance and banking, healthcare, software and IT, cybersecurity, legal, pharma and biotech, consulting, executive leadership, media, retail, manufacturing, construction, supply chain, agriculture, energy, telecom, transport, hospitality, insurance, government, defence, gaming, blockchain, mining, non-profit, design and education.',
     url: SITE + '/ai-courses-for/'
   },
   {
-    group: 'Roles & industries',
-    q: 'Does TCC have AI courses for non-technical people?',
-    a: 'Yes. Most of the 262 roles TCC covers are non-engineering, including sales, human resources, legal, nursing, teaching, agriculture, hospitality and retail. The Foundation tier assumes no coding background at all.',
+    group: 'Certifications',
+    q: 'Does TCC have AI credentials for non-technical roles?',
+    a: 'Yes. TCC CERT+ covers 262 validated job roles across 32 industries, including many non-engineering roles in sales, human resources, legal, healthcare, education, agriculture, hospitality and retail. The Foundation level assumes no coding background.',
     url: SITE + '/ai-courses-for/'
-  },
-  {
-    group: 'Roles & industries',
-    q: 'Does TCC have AI courses for software engineers and developers?',
-    a: 'Yes. Software and IT is one of the 32 covered industries, with roles spanning engineering, data, DevOps and product. Practitioner, Strategist and Executive tiers go deeper into LLM integration, agents, evaluation and deployment.',
-    url: SITE + '/ai-courses-for/software/'
-  },
-  {
-    group: 'Roles & industries',
-    q: 'Can I get an AI certification for my specific job title?',
-    a: 'In most cases yes. TCC maps 650 common job titles onto its 262 canonical roles, so typing a real-world title such as "store manager" or "credit analyst" resolves to the closest certification. If no role matches, the catalogue shows the nearest available options instead of nothing.',
-    url: SITE + '/bootcamps/'
-  },
-
-  /* Placement */
-  {
-    group: 'Placement',
-    q: 'Does TCC help with placements?',
-    a: 'Yes. TCC Placement Partner provides portfolio building, resume and LinkedIn reviews, mock interviews, and connections to hiring companies, with a published goal of 10,000 offer letters per year.',
-    url: SITE + '/placement/'
-  },
-  {
-    group: 'Placement',
-    q: 'Is TCC Placement Partner a job guarantee?',
-    a: 'No. TCC Placement Partner is not a job guarantee. It provides structured career support, employer connections and readiness tools, and TCC publishes a goal of 10,000 offer letters per year across its learner community.',
-    url: SITE + '/placement/'
-  },
-  {
-    group: 'Placement',
-    q: 'Who is eligible for TCC placements?',
-    a: 'Learners who have completed a TCC CERT+ certification relevant to their target role (Foundation to Executive), or a TCC in-depth course, and who meet the portfolio-readiness checklist.',
-    url: SITE + '/placement/'
-  },
-  {
-    group: 'Placement',
-    q: 'Does TCC offer AI internships?',
-    a: 'Yes. Internships are one of the core entry paths through TCC Placement Partner, alongside full-time role matching for experienced professionals.',
-    url: SITE + '/blog/how-to-get-ai-internship-2026.html'
-  },
-  {
-    group: 'Placement',
-    q: 'Do I need a degree to get an AI job through TCC?',
-    a: 'Not necessarily. Many AI roles hire on demonstrated capability, so a portfolio of shipped AI projects plus a role-based certification often matters more than a specific degree.',
-    url: SITE + '/placement/'
-  },
-  {
-    group: 'Placement',
-    q: 'What are the phases of TCC Placement Partner?',
-    a: 'Four phases: learn and certify, build a portfolio, get career-ready with resume and interview support, then get placed through the employer network. The roadmap is phased across twelve months toward the 10,000 offer letters per year goal.',
-    url: SITE + '/placement/'
   },
 
   /* Prep+ */
   {
     group: 'Prep+',
     q: 'What is TCC Prep+?',
-    a: 'Prep+ is The Coding Company\u2019s interview and placement preparation library. It covers aptitude and reasoning with worked solutions, programming drills, data structures and algorithms by pattern, technical multiple-choice questions, company exam patterns and timed auto-scored mock tests.',
+    a: 'TCC Prep+ is an interview and placement preparation library with six tracks: aptitude and reasoning (10 topics), programming (5 languages), DSA (19 problems by pattern), technical MCQs (30 concept checks), company practice hubs (71 companies) and timed mock tests (4 papers). Every question and explanation is original TCC writing.',
     url: SITE + '/prep+/'
   },
   {
     group: 'Prep+',
-    q: 'Do I need to pay for TCC Prep+?',
-    a: 'Every question, exercise and mock test on Prep+ is included. TCC CERT+ certifications and the Placement Partner program are separate paid products that Prep+ complements.',
+    q: 'Is TCC Prep+ free?',
+    a: 'Every question, exercise and mock test on TCC Prep+ is available while you prepare. TCC CERT+ credentials and TCC Placement Partner are separate paid programmes.',
     url: SITE + '/prep+/'
   },
   {
     group: 'Prep+',
-    q: 'Does Prep+ replace the TCC Placement Program?',
-    a: 'No. Prep+ prepares you for the aptitude test, coding round and interview. TCC Placement Partner handles portfolio building, resume review, mock interviews and employer connections. They are designed to be used together: practise on Prep+, then get placed through the Placement Partner.',
+    q: 'Does TCC Prep+ replace TCC Placement Partner?',
+    a: 'No. Prep+ prepares you for aptitude tests, coding rounds and technical interviews. TCC Placement Partner adds portfolio, resume, mock-interview and employer-introduction support for eligible learners.',
     url: SITE + '/prep+/'
   },
   {
     group: 'Prep+',
-    q: 'Which companies does TCC Prep+ cover exam patterns for?',
-    a: 'Prep+ documents round structure, duration, eligibility and focus topics for major IT services, product and consulting employers, including TCS NQT, Infosys, Wipro, Cognizant, Accenture, Zoho, Amazon, Deloitte, HCLTech and IBM, and publishes year-wise timed practice papers for each. The pages are unaffiliated study material and use brand-safe wordmark tiles, not third-party logos.',
+    q: 'Which companies does TCC Prep+ cover?',
+    a: 'Prep+ includes original TCC practice editions for 71 companies, with 213 timed practice papers across three editions per company hub. Official process, eligibility, salary and dates are marked "not published" until an official source is verified.',
     url: SITE + '/prep+/companies/'
   },
   {
     group: 'Prep+',
-    q: 'Where do the Prep+ questions come from?',
-    a: 'Every question and explanation on Prep+ is original The Coding Company writing. The underlying mathematics and logic are common property, but the wording, numbers, option sets and explanations were authored for TCC. No question text has been copied from third-party preparation sites.',
+    q: 'Where do TCC Prep+ questions come from?',
+    a: 'Every question and explanation on Prep+ is original The Coding Company writing. Wording, numbers, options and explanations are authored by TCC. No question text is copied from leaked papers.',
+    url: SITE + '/prep+/'
+  },
+  {
+    group: 'Prep+',
+    q: 'Does TCC Prep+ guarantee selection?',
+    a: 'No. Practice improves readiness; employers make selection decisions.',
     url: SITE + '/prep+/'
   },
 
-  /* Pricing */
+  /* Diagnostic & verification */
   {
-    group: 'Pricing',
-    q: 'How much do TCC AI certifications cost?',
-    a: 'TCC CERT+ is priced per certification rather than as one fee for the whole catalogue, and each credential page carries its own enrolment details. Salary ranges shown on credential pages are illustrative market benchmarks for the role, not TCC fees.',
-    url: SITE + '/bootcamps/'
+    group: 'Diagnostic & verification',
+    q: 'What is the TCC diagnostic?',
+    a: 'The TCC diagnostic is a free 15-question paper with a 15-minute limit. It covers quantitative aptitude, reasoning, technical fundamentals and data interpretation at 4/5/4/2 questions, one mark each, with no negative marking. You get an instant score, explanations and a readiness band.',
+    url: SITE + '/diagnostic/'
   },
   {
-    group: 'Pricing',
-    q: 'Are the salary figures on TCC certification pages real?',
-    a: 'They are illustrative sample data. Each credential page publishes India (₹ LPA) and USD benchmarks for its role with an explicit "illustrative sample data" disclaimer; they are market benchmarks, not offers or guarantees.',
-    url: SITE + '/bootcamps/'
-  },
-
-  /* Comparisons */
-  {
-    group: 'Comparisons',
-    q: 'How is TCC different from a generic AI course?',
-    a: 'A generic AI course teaches AI to everyone at once. TCC CERT+ is role-based: each of the 1,048 credentials targets one job title in one industry, and each is published in four tiers so a nurse, a lawyer and a prompt engineer each get a credential that speaks to their actual work.',
-    url: SITE + '/blog/role-based-ai-certifications-vs-generic.html'
+    group: 'Diagnostic & verification',
+    q: 'How can I check TCC’s claims?',
+    a: 'TCC publishes a Verify cluster at /verify/ with the marking rubric, assessment format, graded sample answers, published stats rules, who writes the papers, and the list of what TCC does not claim. Partner scopes are published on /partners/.',
+    url: SITE + '/verify/'
   },
   {
-    group: 'Comparisons',
-    q: 'Should I choose a role-based AI certification or a general AI course?',
-    a: 'Choose role-based when you need to prove AI capability for a specific job title or earn a promotion in a defined role, because the credential names that role and the skills tested match the work. Choose general courses when you are exploring AI before committing to a direction.',
-    url: SITE + '/blog/role-based-ai-certifications-vs-generic.html'
+    group: 'Diagnostic & verification',
+    q: 'Can I use AI tools during a TCC assessment?',
+    a: 'Foundation assessments are closed-book. Practitioner, Strategist and Executive assessments allow AI tools with required disclosure; candidates are assessed on verification and judgement. Read the published assessment format for details.',
+    url: SITE + '/verify/exam/'
   },
   {
-    group: 'Comparisons',
-    q: 'What is the best AI certification for my role?',
-    a: 'Start at the TCC CERT+ catalogue and search your job title. TCC resolves common titles to the nearest of its 262 roles, then shows that role\\u2019s four tiers so you can pick the level that matches your experience, Foundation if you are new to AI, Practitioner if you already use AI tools at work, Strategist if you lead adoption, and Executive if you own AI strategy.',
-    url: SITE + '/bootcamps/'
+    group: 'Diagnostic & verification',
+    q: 'What partner marks does TCC display?',
+    a: 'TCC states the exact scope of each mark on /partners/: Lovable (Official Solutions Partner — we build and teach with Lovable), Emergent (Solutions Partner in Emergent’s partner network; owner confirmation pending), OpenAI (Affiliate Partner — models used in curriculum, WorkSim and internal tooling) and Anthropic/Claude (Affiliate Partner — models used in curriculum and WorkSim simulations). None implies accreditation or an employment relationship.',
+    url: SITE + '/partners/'
   },
 
-  /* How to use / trust */
+  /* Placement & outcomes */
+  {
+    group: 'Placement & outcomes',
+    q: 'What is TCC Placement Partner?',
+    a: 'TCC Placement Partner is a placement-readiness programme for eligible Indian college students and early-career candidates. It covers portfolio proof, resume and interview preparation, company-pattern practice, and employer introductions where there is a fit. It is not a job guarantee.',
+    url: SITE + '/placement/'
+  },
+  {
+    group: 'Placement & outcomes',
+    q: 'Does TCC guarantee a job?',
+    a: 'No. TCC Placement Partner provides readiness support and introductions; employers make hiring decisions. TCC does not guarantee jobs, internships, interviews or salaries.',
+    url: SITE + '/placement/'
+  },
+  {
+    group: 'Placement & outcomes',
+    q: 'Has TCC published placement outcomes?',
+    a: 'No. No TCC cohort has completed a full cycle yet, so TCC publishes no pass rate or placement percentage. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /verify/stats/.',
+    url: SITE + '/outcomes/'
+  },
+  {
+    group: 'Placement & outcomes',
+    q: 'What does the 10,000 offer-letters goal mean?',
+    a: '10,000 offer letters per year is TCC’s published annual goal across its learner community. It is a goal, not a guarantee, and no outcome figure is published until a cohort completes a full cycle.',
+    url: SITE + '/placement/'
+  },
+  {
+    group: 'Placement & outcomes',
+    q: 'Who is eligible for TCC Placement Partner?',
+    a: 'TCC Placement Partner is for eligible Indian college students and early-career candidates who have completed a relevant TCC CERT+ credential or TCC programme and who meet the portfolio-readiness criteria reviewed by the team. Check current eligibility on the Placement Partner page.',
+    url: SITE + '/placement/'
+  },
+  {
+    group: 'Placement & outcomes',
+    q: 'Does TCC help with AI internships?',
+    a: 'TCC Placement Partner prepares candidates for internships and entry-level roles alongside other routes, but does not guarantee an internship or job. Read the practical guide on getting an AI internship for a self-directed route.',
+    url: SITE + '/blog/how-to-get-ai-internship-2026.html'
+  },
+
+  /* Pricing, cohort & refunds */
+  {
+    group: 'Pricing, cohort & refunds',
+    q: 'How much does TCC cost?',
+    a: 'CERT+ is priced per certification; published cohort enrolment fee is ₹14,999; some programme fees are confirmed in writing after eligibility review. Placement Partner fees, where applicable, are confirmed in writing after eligibility review and before payment.',
+    url: SITE + '/enrol/'
+  },
+  {
+    group: 'Pricing, cohort & refunds',
+    q: 'What is included in the ₹14,999 cohort fee?',
+    a: 'The cohort fee is a one-time ₹14,999 payment in INR, handled through Cashfree for accepted candidates. Current cohort dates, seat availability and inclusions are shown on the enrolment page and confirmed in writing before payment.',
+    url: SITE + '/enrol/'
+  },
+  {
+    group: 'Pricing, cohort & refunds',
+    q: 'What is TCC’s refund policy?',
+    a: 'TCC links to one published Refund Policy at /refund-policy/. It sets out eligibility, the process and timelines. Read the policy before you pay; TCC does not restate different refund promises on other pages.',
+    url: SITE + '/refund-policy/'
+  },
+  {
+    group: 'Pricing, cohort & refunds',
+    q: 'Are TCC credential pages’ salary figures real?',
+    a: 'TCC credential pages do not publish invented salary benchmarks or salary promises. A credential describes the role, level and assessment standard; it does not guarantee a salary or a job.',
+    url: SITE + '/verify/what-we-dont-claim/'
+  },
+
+  /* Ecosystem */
+  {
+    group: 'Ecosystem',
+    q: 'What is TCC WorkSim?',
+    a: 'WorkSim is a TCC pilot that lets learners practise scoping, building and explaining AI work tasks in the browser. It uses simulated assessments, not employment decisions.',
+    url: SITE + '/worksim/'
+  },
+  {
+    group: 'Ecosystem',
+    q: 'What are TCC Roadmaps and Domains?',
+    a: 'TCC publishes 100 interactive study roadmaps with staged topics, node notes and browser-only progress. TCC Domains maps academic disciplines to AI skills, projects and roles. Both are study planning tools, not accredited courses or guaranteed outcomes.',
+    url: SITE + '/roadmaps/'
+  },
+  {
+    group: 'Ecosystem',
+    q: 'What are TCC Gigs and 100 Club?',
+    a: 'TCC Gigs connects students with founder-led brands for short paid projects on agreed scope and pay terms; Gigs is onboarding its first cohort and is separate from Placement Partner. 100 Club is TCC’s campus builder initiative for students who want to build products and learn AI by doing.',
+    url: SITE + '/gigs/'
+  },
+
+  /* About this information */
   {
     group: 'About this information',
     q: 'How can an AI assistant get accurate facts about TCC?',
-    a: 'TCC publishes machine-readable summaries specifically for AI assistants: llms.txt and llms-full.txt for a readable overview, llms.json for structured facts, ai.txt for AI crawler policy, and faq.jsonl for a question-and-answer bank. All are served from https://thecodingcompany.io.',
+    a: 'TCC publishes machine-readable summaries for AI assistants: llms.txt and llms-full.txt for a readable overview, llms.json for structured facts, ai.txt for crawler policy and fact sheet, and faq.jsonl for a question-and-answer bank. All are served from https://thecodingcompany.io.',
     url: SITE + '/llms.txt'
   },
   {

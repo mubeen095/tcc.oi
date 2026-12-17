@@ -44,12 +44,12 @@
   ].join('');
 
   var CARDS = [
-    { n: '01', t: 'Learn', d: 'This programme, project-based, built around shipping real work you can show.', href: null, tag: 'You are here' },
-    { n: '02', t: 'Certify', d: 'Add a CERT+ role certification that maps to the job you want, 1,048 certifications across 262 roles and four tiers. Separate paid product.', href: '/bootcamps' },
-    { n: '03', t: 'Practise', d: 'Prep+ company patterns, DSA, aptitude and mock tests. Open to start, no sign-up wall.', href: '/prep+/' },
-    { n: '04', t: 'Placements', d: 'Structured readiness, employer connections and interview prep. Support, not a job guarantee.', href: '/placement' },
-    { n: '05', t: 'Earn', d: 'Paid, short-term gigs with scope and pay agreed in writing before work starts.', href: '/gigs' },
-    { n: '06', t: 'Explore', d: 'Open-source projects, awesome lists and stacks, browsable without a sign-up wall.', href: '/projects' }
+    { n: '01', t: 'Domains', d: 'A planning guide to how this field connects to practical AI work and role-based study routes.', href: null, tag: 'You are here' },
+    { n: '02', t: 'CERT+', d: 'Role-based AI credentials: 1,048 across 262 validated job roles, 32 industries and four levels. Separate paid product.', href: '/cert-plus/' },
+    { n: '03', t: 'Prep+', d: 'Original practice for aptitude, programming, DSA, technical MCQs, company patterns and mock tests. Open to start.', href: '/prep+/' },
+    { n: '04', t: 'Placement Partner', d: 'Structured readiness and interview practice. Placement support is not a job guarantee.', href: '/placement/' },
+    { n: '05', t: 'Gigs', d: 'Short-term paid work when opportunities are listed. Scope and pay are agreed in writing before work starts.', href: '/gigs/' },
+    { n: '06', t: 'Projects', d: 'Curated public repositories for building portfolio evidence you can explain.', href: '/projects/' }
   ];
 
   function cardHTML(c) {
@@ -70,16 +70,16 @@
       '<section id="' + SECTION_ID + '" class="tcc-eco" aria-labelledby="tcc-eco-title">' +
         '<div class="tcc-eco-in">' +
           '<p class="tcc-eco-eyebrow">The TCC ecosystem</p>' +
-          '<h2 id="tcc-eco-title">A course is one part. The system is the point.</h2>' +
-          '<p class="tcc-eco-sub"><strong><span id="tcc-eco-context">This programme</span></strong> <span id="tcc-eco-verb">sits</span> inside a single system built to take you from learning to earning, certification, interview practice, placement support, paid work and a community that keeps you sharp.</p>' +
+          '<h2 id="tcc-eco-title">A guide is one step. Choose your next one.</h2>' +
+          '<p class="tcc-eco-sub"><strong><span id="tcc-eco-context">This domain guide</span></strong> <span id="tcc-eco-verb">maps</span> academic subjects to practical AI work. When you want to go further, these TCC routes offer structured next steps, each with its own scope, terms and limits.</p>' +
           '<div class="tcc-eco-grid">' + CARDS.map(cardHTML).join('') + '</div>' +
-          '<p class="tcc-eco-more">Also in the ecosystem: <a href="/blog">TCC Guides</a> &middot; <a href="/webinars">Live webinars</a> &middot; <span>TCC Fest, coming 2026</span></p>' +
+          '<p class="tcc-eco-more">Also in the ecosystem: <a href="/roadmaps/">TCC Roadmaps</a> &middot; <a href="/blog/">Guides</a> &middot; <a href="/webinars/">Webinars</a></p>' +
           '<div class="tcc-eco-cta">' +
-            '<a class="tcc-eco-btn" href="/become-a-member">Apply to start</a>' +
-            '<a class="tcc-eco-btn tcc-eco-ghost" href="/contact">Talk to a human</a>' +
-            '<p class="tcc-eco-note"><strong>₹0 today.</strong> Pay only after you&rsquo;re accepted. Every application is read by a human and answered within 2 working days.</p>' +
+            '<a class="tcc-eco-btn" href="/cert-plus/">Explore TCC CERT+ credentials</a>' +
+            '<a class="tcc-eco-btn tcc-eco-ghost" href="/diagnostic/">Take the 15-minute diagnostic</a>' +
+            '<p class="tcc-eco-note"><strong>Questions?</strong> A person replies within two working days, Monday to Saturday.</p>' +
           '</div>' +
-          '<p class="tcc-eco-fine">CERT+ certification is a separate paid product. Placement support is not a job guarantee. Gigs and placement terms are agreed in writing before work starts.</p>' +
+          '<p class="tcc-eco-fine">TCC CERT+ is an industry credential issued by The Coding Company; it is not a government-recognised qualification. Placement support is not a job guarantee. Gigs and placement terms are agreed in writing before work starts.</p>' +
         '</div>' +
       '</section>';
   }
@@ -94,12 +94,8 @@
 
   function contextInfo() {
     var p = location.pathname.replace(/\/+$/, '');
-    if (p === '/domains' || p === '') return { text: 'All domain programmes', verb: 'sit' };
-    var raw = (document.title || '').split('|')[0].trim();
-    raw = raw.replace(/\s+AI Courses$/i, '').replace(/\s+Course$/i, '').trim();
-    return raw
-      ? { text: 'The ' + raw + ' programme', verb: 'sits' }
-      : { text: 'This programme', verb: 'sits' };
+    if (p === '/domains' || p === '') return { text: 'All domain guides', verb: 'map' };
+    return { text: 'This domain guide', verb: 'maps' };
   }
 
   function mount() {

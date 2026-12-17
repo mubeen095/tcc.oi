@@ -53,7 +53,7 @@ function blogLd() {
     '@id': `${SITE}/blog/#blog`,
     name: 'TCC Blog',
     description:
-      'Guides on AI courses, role-based AI certifications, AI internships, placement and interviews for students and working professionals.',
+      'Practical guides on AI courses, role-based certification, internships, interviews and placement. Written for students and professionals building AI careers.',
     url: `${SITE}/blog/`,
     inLanguage: 'en',
     publisher: { '@id': `${SITE}/#organization` },

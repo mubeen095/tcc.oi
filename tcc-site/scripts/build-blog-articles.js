@@ -26,6 +26,8 @@ const PUBLIC = path.join(ROOT, 'public');
 const BLOG = path.join(PUBLIC, 'blog');
 const SITE = 'https://thecodingcompany.io';
 const IMG = '/assets/img/blog';
+const BLOG_META = require('./blog-meta.cjs').ARTICLES;
+const META_BY_FILE = new Map(BLOG_META.map((m) => [m.file, m]));
 
 const hub = fs.readFileSync(path.join(BLOG, 'index.html'), 'utf8');
 
@@ -139,6 +141,12 @@ const ARTICLE_CSS = `
 
 /* ── Shared render ── */
 function render(a) {
+  const meta = META_BY_FILE.get(a.file);
+  if (meta) {
+    a.seoTitle = meta.seoTitle;
+    a.titlePlain = meta.title;
+    a.description = meta.desc;
+  }
   const url = `${SITE}/blog/${a.file}`;
   const img = `${SITE}${IMG}/${a.image}`;
 
@@ -189,7 +197,7 @@ function render(a) {
     title: 'Prove the work you can do.<br /><span class="serif-i">Build role-ready proof.</span>',
     desc: 'Choose a role, practise the work it needs, and show evidence an employer can understand.',
     primary: 'Explore all certifications',
-    primaryHref: '/bootcamps/',
+    primaryHref: '/cert-plus/',
     secondary: 'How placements work',
     secondaryHref: '/placement/',
   };
@@ -300,7 +308,7 @@ ${HEADER}
               <div class="a-byline reveal">
                 <span class="who">The Coding Company</span>
                 <span class="dot-sep"></span>
-                <span>${a.dateLabel}</span>
+                <span>Last reviewed ${a.dateLabel}</span>
                 <span class="dot-sep"></span>
                 <span>${a.readTime} min read</span>
               </div>
@@ -309,7 +317,12 @@ ${HEADER}
 
           <!-- ═══════ ARTICLE BODY ═══════ -->
           <article class="a-body">
+            <p><em>This guide is part of TCC's practical career series. It tells you what to check, what to build and what to ignore.</em></p>
 ${body}
+
+            ${a.file === 'tcs-nqt-what-it-tests.html' ? `
+            <p class="a-source-note"><em>TCC is independent of TCS. Exam patterns can change; check official TCS notices.</em></p>` : ''}${a.file === 'layoffs-in-india-news.html' ? `
+            <p class="a-source-note"><em>This is career guidance, not a live news feed. Verify dates and figures with primary reporting.</em></p>` : ''}
 
             <hr />
             <h2 id="faq">Frequently asked questions</h2>
@@ -571,7 +584,7 @@ const ARTICLES = [
     keywords: ['how to work with AI', 'AI at work', 'using AI at work', 'AI workflow', 'AI for professionals', 'AI collaboration', 'AI verification'],
     about: ['AI at work', 'AI literacy', 'Workplace skills', 'Career development'],
     mentions: [
-      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
       { name: 'AI courses by industry', url: `${SITE}/ai-courses-for/` },
     ],
     body: [
@@ -674,7 +687,7 @@ const ARTICLES = [
       primary: 'Find your AI role track',
       primaryHref: '/ai-courses-for/',
       secondary: 'Browse certifications',
-      secondaryHref: '/bootcamps/',
+      secondaryHref: '/cert-plus/',
     },
     cta: {
       title: 'Learn AI for the job you actually do.',
@@ -711,7 +724,7 @@ const ARTICLES = [
     about: ['AI placement', 'AI careers', 'AI internships', 'Employment'],
     mentions: [
       { name: 'TCC Placement Partner', url: `${SITE}/placement/`, type: 'Service' },
-      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
       { name: 'AI courses by industry', url: `${SITE}/ai-courses-for/` },
     ],
     body: [
@@ -779,13 +792,13 @@ const ARTICLES = [
       },
       { h2: 'How this connects to role-based certification', id: 'connect' },
       {
-        html: `<p>The reason TCC pairs placement with <a href="/bootcamps/">role-based AI certifications</a> rather than generic AI courses is structural. A credential that names your job title, <em>AI for HSE Officers</em>, <em>AI for Risk Managers</em>, <em>AI for Store Operations Leads</em>, does two jobs at once. It tells you which AI skills are worth your time, and it gives a placement team a target to position you against.</p>`,
+        html: `<p>The reason TCC pairs placement with <a href="/cert-plus/">role-based AI certifications</a> rather than generic AI courses is structural. A credential that names your job title, <em>AI for HSE Officers</em>, <em>AI for Risk Managers</em>, <em>AI for Store Operations Leads</em>, does two jobs at once. It tells you which AI skills are worth your time, and it gives a placement team a target to position you against.</p>`,
       },
       {
         html: `<p>Across 262 roles and 32 industries, that mapping is the spine of the whole program. Start by finding <a href="/ai-courses-for/">the hub for your industry</a>, identify the tier that matches your experience, and work backwards from there.</p>`,
       },
       {
-        html: `<div class="a-cta reveal"><div class="ct-t">See how TCC Placement Partner works</div><p class="ct-d">Portfolio building, role-aligned positioning, interview readiness and employer connections, with a published goal of 10,000 offer letters per year.</p><div class="ct-row"><a class="btn btn-sm" href="/placement/">Explore the placement program</a><a class="btn btn-ghost btn-sm" href="/bootcamps/">Browse 1,048 certifications</a></div></div>`,
+        html: `<div class="a-cta reveal"><div class="ct-t">See how TCC Placement Partner works</div><p class="ct-d">Portfolio building, role-aligned positioning, interview readiness and employer connections, with a published goal of 10,000 offer letters per year.</p><div class="ct-row"><a class="btn btn-sm" href="/placement/">Explore Placement Partner</a><a class="btn btn-ghost btn-sm" href="/cert-plus/">Browse 1,048 certifications</a></div></div>`,
       },
     ],
     faq: [
@@ -812,9 +825,9 @@ const ARTICLES = [
     ],
     cta: {
       title: 'Placement works better with a credential behind it.',
-      desc: 'Find the role-based AI certification that names your job title, then let the placement programme do the rest.',
+      desc: 'Find the role-based AI credential that names your job title, then explore how Placement Partner can support your next step.',
       primary: 'Explore certifications',
-      primaryHref: '/bootcamps/',
+      primaryHref: '/cert-plus/',
       secondary: 'AI courses by role',
       secondaryHref: '/ai-courses-for/',
     },
@@ -844,7 +857,7 @@ const ARTICLES = [
     keywords: ['AI internship', 'how to get an AI internship', 'AI internship 2026', 'AI internship for students', 'AI portfolio', 'AI internship roadmap', 'student AI experience'],
     about: ['AI internships', 'AI careers', 'Students', 'Hiring'],
     mentions: [
-      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
       { name: 'TCC Placement Partner', url: `${SITE}/placement/`, type: 'Service' },
       { name: 'AI courses by industry', url: `${SITE}/ai-courses-for/` },
     ],
@@ -884,7 +897,7 @@ const ARTICLES = [
         </ol>`,
       },
       {
-        html: `<p>Write each one up in 150 words: what problem, what you built, what you would do next. That write-up becomes the top of your resume and the script for your interview answers. If you want a longer runway before this step, a role-specific credential ladder such as the ones on <a href="/bootcamps/">TCC CERT+</a> is designed to end in exactly this kind of artifact rather than in a multiple-choice exam.</p>`,
+        html: `<p>Write each one up in 150 words: what problem, what you built, what you would do next. That write-up becomes the top of your resume and the script for your interview answers. If you want a longer runway before this step, a role-specific credential ladder such as the ones on <a href="/cert-plus/">TCC CERT+</a> is designed to include a role artifact you can show, alongside an assessment against a published rubric.</p>`,
       },
       { h2: 'Step 3, Make the application easy to say yes to', id: 'easy-yes' },
       {
@@ -923,7 +936,7 @@ const ARTICLES = [
         html: `<p>If applications are not converting, the fix is upstream: deploy one more project, tighten the target role, or switch from cold to warm outreach. If interviews are not converting, the fix is rehearsal, you should be able to talk for five uninterrupted minutes about the design decisions in your own build, including the ones you got wrong. This is the same gap that <a href="/blog/ai-placement-programs.html">placement programs</a> exist to close.</p>`,
       },
       {
-        html: `<div class="a-cta reveal"><div class="ct-t">Build the evidence first.</div><p class="ct-d">TCC CERT+ maps 262 roles to four-tier AI certification ladders, each ending in deployed, inspectable work, the same work your internship applications will lead with.</p><div class="ct-row"><a class="btn btn-sm" href="/bootcamps/">Find your certification</a><a class="btn btn-ghost btn-sm" href="/placement/">See the placement program</a></div></div>`,
+        html: `<div class="a-cta reveal"><div class="ct-t">Build the evidence first.</div><p class="ct-d">TCC CERT+ maps 262 validated job roles to four-level AI credentials built around role artifacts you can explain in an interview.</p><div class="ct-row"><a class="btn btn-sm" href="/cert-plus/">Find your certification</a><a class="btn btn-ghost btn-sm" href="/placement/">See the placement programme</a></div></div>`,
       },
     ],
     faq: [
@@ -952,7 +965,7 @@ const ARTICLES = [
       title: 'Turn coursework into a portfolio.',
       desc: 'Role-based certification ladders built to end in deployed work, not another certificate nobody opens.',
       primary: 'Browse certifications',
-      primaryHref: '/bootcamps/',
+      primaryHref: '/cert-plus/',
       secondary: 'AI courses by industry',
       secondaryHref: '/ai-courses-for/',
     },
@@ -982,7 +995,7 @@ const ARTICLES = [
     keywords: ['role-based AI certification', 'AI certification vs AI course', 'best AI certification', 'AI course for professionals', 'job-specific AI training', 'AI certification for your job'],
     about: ['AI certification', 'Vocational qualifications', 'AI careers', 'Professional development'],
     mentions: [
-      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
       { name: 'TCC Placement Partner', url: `${SITE}/placement/`, type: 'Service' },
       { name: 'AI courses by industry', url: `${SITE}/ai-courses-for/` },
     ],
@@ -1055,7 +1068,7 @@ const ARTICLES = [
         html: `<p>Once you have the credential, the last mile is the same for everyone: make sure the work is visible before you apply anywhere. That is what <a href="/placement/">TCC Placement Partner</a> is built around, proof first, positioning second, introductions last.</p>`,
       },
       {
-        html: `<div class="a-cta reveal"><div class="ct-t">Find the certification that names your job.</div><p class="ct-d">1,048 role-based AI certifications across 262 roles and 32 industries, in four tiers from Foundation to Executive.</p><div class="ct-row"><a class="btn btn-sm" href="/bootcamps/">Browse the catalogue</a><a class="btn btn-ghost btn-sm" href="/ai-courses-for/">Browse by industry</a></div></div>`,
+        html: `<div class="a-cta reveal"><div class="ct-t">Find the certification that names your job.</div><p class="ct-d">1,048 role-based AI certifications across 262 roles and 32 industries, in four tiers from Foundation to Executive.</p><div class="ct-row"><a class="btn btn-sm" href="/cert-plus/">Browse the catalogue</a><a class="btn btn-ghost btn-sm" href="/ai-courses-for/">Browse by industry</a></div></div>`,
       },
     ],
     faq: [
@@ -1084,7 +1097,7 @@ const ARTICLES = [
       title: 'Stop collecting certificates nobody opens.',
       desc: 'Choose the credential that names your job title and ends in work you can show.',
       primary: 'Browse 1,048 certifications',
-      primaryHref: '/bootcamps/',
+      primaryHref: '/cert-plus/',
       secondary: 'Browse by industry',
       secondaryHref: '/ai-courses-for/',
     },
@@ -1116,7 +1129,7 @@ const ARTICLES = [
     mentions: [
       { name: 'TCC Prep+ company papers', url: `${SITE}/prep+/companies/`, type: 'Service' },
       { name: 'TCC placement diagnostic', url: `${SITE}/diagnostic/`, type: 'Service' },
-      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
     ],
     body: [
       { html: `<p class="a-lede">The TCS NQT is not a difficult paper. It is a fast one. Almost everyone who fails it can solve the questions given enough time, the paper's whole design is to find out what happens when the time is not enough. That single fact should reorganise how you prepare, and for most candidates it does not.</p>` },
@@ -1212,7 +1225,7 @@ const ARTICLES = [
     mentions: [
       { name: 'TCC assessment rubric', url: `${SITE}/verify/rubric/`, type: 'CreativeWork' },
       { name: 'TCC placement diagnostic', url: `${SITE}/diagnostic/`, type: 'Service' },
-      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
     ],
     body: [
       { html: `<p class="a-lede">Two years ago, using AI in a technical interview was straightforward cheating. Today the same behaviour is either cheating, expected, or actively scored, depending entirely on the company, and usually without anyone telling you which. Guessing wrong is expensive in both directions: hide it and you look dishonest, over-announce it and you look like you cannot work without it.</p>` },
@@ -1293,7 +1306,7 @@ const ARTICLES = [
     about: ['Job search', 'Recruitment', 'Employment'],
     mentions: [
       { name: 'TCC placement programme', url: `${SITE}/placement/`, type: 'Service' },
-      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/bootcamps/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
       { name: 'TCC placement diagnostic', url: `${SITE}/diagnostic/`, type: 'Service' },
     ],
     body: [

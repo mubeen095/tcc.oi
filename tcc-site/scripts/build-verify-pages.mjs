@@ -28,7 +28,7 @@ const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const NAV = [
-  ['/bootcamps/', 'CERT+'],
+  ['/cert-plus/', 'CERT+'],
   ['/prep+/companies/', 'Prep+'],
   ['/placement/', 'Placements'],
   ['/verify/', 'Verify'],
@@ -129,7 +129,7 @@ ${pager || ''}
     <div class="cols">
       <div>
         <h3>Programmes</h3>
-        <a href="/bootcamps/">CERT+</a>
+        <a href="/cert-plus/">CERT+</a>
         <a href="/prep+/companies/">Prep+</a>
         <a href="/placement/">Placements</a>
         <a href="/projects/">Projects</a>

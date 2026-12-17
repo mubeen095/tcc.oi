@@ -200,7 +200,7 @@
     var list = domain.courses.filter(function (c) { return c.id !== course.id; }).slice(0, 2).map(function (c) {
       return { title: c.title, href: '/domains/' + domain.id + '/' + c.id + '/' };
     });
-    list.push({ title: domain.name + ' program', href: '/domains/' + domain.id + '/' });
+    list.push({ title: domain.name + ' domain guide', href: '/domains/' + domain.id + '/' });
     return list.slice(0, 3);
   }
 
@@ -224,11 +224,11 @@
     var phases = [];
     phases.push({
       title: 'Orientation',
-      outcome: 'Get set up and see how the program fits together.',
-      topics: [genericTopic('orientation', 'Program orientation',
-        'Start with the shape of the ' + domain.name + ' program: how the courses connect, what you will build, and how to pace the work.',
-        ['How the program works', 'Tools and setup'],
-        ['Read the course sequence.', 'Set up your tools.', 'Book your first mentor check-in.'])]
+      outcome: 'Get set up and see how this domain guide fits together.',
+      topics: [genericTopic('orientation', 'Orientation',
+        'Start with the shape of the ' + domain.name + ' guide: how the courses connect, what you might build, and how to pace the work.',
+        ['How this guide works', 'Tools and setup'],
+        ['Read the course sequence.', 'Set up your tools.', 'Set a realistic study schedule.'])]
     });
     if (g.foundation.length) {
       phases.push({ title: 'Foundations', outcome: 'Build the base every later course depends on.', topics: g.foundation.map(function (c) { return courseTopic(domain, c); }) });
@@ -241,14 +241,14 @@
     }
     phases.push({
       title: 'Capstone & career',
-      outcome: 'Turn the work into proof and get interview-ready.',
+      outcome: 'Turn the work into portfolio evidence.',
       topics: [
         genericTopic('capstone', 'Capstone project',
           'Combine the courses into one portfolio-grade build. Scope it small enough to finish, then document the decisions and results.',
           ['Portfolio build', 'Review rubric'],
           ['Pick a real problem.', 'Ship a working demo.', 'Write the case study.']),
         genericTopic('placement', 'Placement prep',
-          'Practice the interviews and applications that turn the capstone into offers.',
+          'Practise interviews and applications. Outcomes depend on your preparation and the employer.'
           ['Mock interviews', 'Applications'],
           ['Run two mock rounds.', 'Tailor your resume.', 'Apply every week.'])
       ]
@@ -263,8 +263,8 @@
       kind: 'program',
       scope: 'program:' + domain.id,
       title: domain.name,
-      eyebrow: 'Interactive program map',
-      subtitle: 'A five-stage path through the ' + domain.name + ' program. Every course node links to its TCC course page.',
+      eyebrow: 'Indicative study map',
+      subtitle: 'A five-stage indicative study map for ' + domain.name + '. Every course node links to its TCC course page.',
       phases: phases,
       related: relatedDomains(domain)
     };
@@ -284,7 +284,7 @@
         summary: 'Module ' + (i + 1) + ' of ' + course.title + '. ' + m + '. Work through the concept, then apply it in the module exercise.',
         bullets: [m, 'Connect it to the course project.'],
         href: '/domains/' + domain.id + '/',
-        hrefLabel: 'Open the ' + domain.name + ' program',
+        hrefLabel: 'Open the ' + domain.name + ' domain guide',
         subs: subs.map(function (s, j) {
           return {
             id: uid('module-' + i + '-s' + j),
@@ -293,7 +293,7 @@
             summary: 'Part of ' + m + '.',
             bullets: [s],
             href: '/domains/' + domain.id + '/',
-            hrefLabel: 'Open the ' + domain.name + ' program',
+            hrefLabel: 'Open the ' + domain.name + ' domain guide',
             parent: m,
             parentId: id
           };
@@ -309,7 +309,7 @@
       summary: major.description || 'Combine the modules into one portfolio-grade build and present it.',
       bullets: (major.tech || []).slice(0, 4),
       href: '/domains/' + domain.id + '/',
-      hrefLabel: 'Open the ' + domain.name + ' program',
+      hrefLabel: 'Open the ' + domain.name + ' domain guide',
       subs: ['Build & document', 'Present & review'].map(function (s, i) {
         return {
           id: uid('capstone-s' + i),
@@ -318,7 +318,7 @@
           summary: 'Finish the course with a working build and a clear walkthrough.',
           bullets: [s],
           href: '/domains/' + domain.id + '/',
-          hrefLabel: 'Open the ' + domain.name + ' program',
+          hrefLabel: 'Open the ' + domain.name + ' domain guide',
           parent: major.title || 'Capstone project',
           parentId: 'capstone'
         };
@@ -340,8 +340,8 @@
       kind: 'course',
       scope: 'course:' + domain.id + '/' + course.id,
       title: course.title,
-      eyebrow: 'Interactive course map',
-      subtitle: 'The full ' + course.title + ' path, module by module. Every node opens a study note with the module detail.',
+      eyebrow: 'Indicative study map',
+      subtitle: 'An indicative ' + course.title + ' study plan, module by module. Every node opens a study note with planning detail.',
       phases: phases,
       related: relatedCourses(domain, course)
     };
@@ -368,10 +368,10 @@
           kind: 'topic',
           label: d.name,
           meta: d.courses.length + ' courses',
-          summary: d.description + ' ' + d.courses.length + ' courses in this program.',
+          summary: d.description + ' ' + d.courses.length + ' courses in this domain guide.',
           bullets: (d.courses || []).map(function (c) { return c.title; }).slice(0, 4),
           href: '/domains/' + d.id + '/',
-          hrefLabel: 'Open the ' + d.name + ' program',
+          hrefLabel: 'Open the ' + d.name + ' domain guide',
           subs: picks.map(function (t, i) {
             return {
               id: uid('domain-' + d.id + '-s' + i),
@@ -380,7 +380,7 @@
               summary: t + ' is one of the courses in ' + d.name + '.',
               bullets: [t],
               href: '/domains/' + d.id + '/',
-              hrefLabel: 'Open the ' + d.name + ' program',
+              hrefLabel: 'Open the ' + d.name + ' domain guide',
               parent: d.name,
               parentId: id
             };
@@ -391,15 +391,15 @@
         t.phase = cat;
         t.subs.forEach(function (s) { s.phase = cat; });
       });
-      return { title: cat, outcome: 'Programs in the ' + cat.toLowerCase() + ' track.', topics: topics };
+      return { title: cat, outcome: 'Domain guides in the ' + cat.toLowerCase() + ' track.', topics: topics };
     }).filter(function (p) { return p.topics.length; });
     return {
       kind: 'overview',
       scope: 'overview',
-      title: 'All TCC programs',
-      heading: 'The TCC program map',
-      eyebrow: 'Interactive program map',
-      subtitle: 'Every TCC program on one map. Open a program to see its course-level tree.',
+      title: 'All TCC domain guides',
+      heading: 'The TCC domain guide map',
+      eyebrow: 'Indicative study map',
+      subtitle: 'Every TCC domain guide on one map. Open a guide to see its course-level map.',
       phases: phases,
       related: []
     };
@@ -525,7 +525,7 @@
     if (model.related && model.related.length) {
       parts.push('<g class="tpr-linksgroup">');
       parts.push('<rect x="' + (-SECTION_HALF) + '" y="' + round(L.relatedStart) + '" width="' + (SECTION_HALF * 2) + '" height="' + round(L.relatedH) + '" rx="16" fill="rgba(47,123,255,.04)" stroke="rgba(47,123,255,.35)" stroke-width="1.4" stroke-dasharray="5 5"></rect>');
-      parts.push('<text x="' + (-SECTION_HALF + 26) + '" y="' + round(L.relatedStart + 34) + '" font-size="21" class="tpr-section-label">Keep going: related TCC programs</text>');
+      parts.push('<text x="' + (-SECTION_HALF + 26) + '" y="' + round(L.relatedStart + 34) + '" font-size="21" class="tpr-section-label">Keep going: related TCC domain guides</text>');
       parts.push('</g>');
       model.related.forEach(function (r, i) {
         var col = i % 3;
@@ -594,7 +594,7 @@
           '</div>' +
           '<div class="tpr-canvas" id="tpr-canvas" tabindex="0" aria-label="Scrollable roadmap diagram">' + renderSVG(model, L) + '</div>' +
           '<div class="tpr-stepper" aria-label="Roadmap topics">' + stepperHTML(model) + '</div>' +
-          (model.related && model.related.length ? '<div class="tpr-related-mobile" aria-label="Related TCC programs">' + model.related.map(function (r) { return '<a href="' + esc(r.href) + '">' + esc(r.title) + ' <span aria-hidden="true">&rarr;</span></a>'; }).join('') + '</div>' : '') +
+          (model.related && model.related.length ? '<div class="tpr-related-mobile" aria-label="Related TCC domain guides">' + model.related.map(function (r) { return '<a href="' + esc(r.href) + '">' + esc(r.title) + ' <span aria-hidden="true">&rarr;</span></a>'; }).join('') + '</div>' : '') +
         '</div>' +
         '<p class="tpr-note"><span class="tpr-note-desktop">Tip: drag to pan, use the find box, or press <kbd>Enter</kbd> on a node.</span><span class="tpr-note-mobile">Tip: tap a topic to open its study note.</span> Progress is stored in your browser only.</p>' +
       '</div>' +
@@ -615,7 +615,7 @@
           '</div>' +
           '<div class="tpr-drawer-block"><h3>What to cover</h3><ul id="tpr-drawer-bullets"></ul></div>' +
           '<div class="tpr-drawer-block" id="tpr-drawer-link-block"><h3>Open on TCC</h3><div class="tpr-drawer-links" id="tpr-drawer-links"></div></div>' +
-          '<div class="tpr-drawer-block"><h3>Keep moving</h3><div class="tpr-drawer-links"><a href="/domains/">All TCC programs <span aria-hidden="true">&rarr;</span></a><a href="#tcc-program-roadmap">Back to the map <span aria-hidden="true">&uarr;</span></a></div></div>' +
+          '<div class="tpr-drawer-block"><h3>Keep moving</h3><div class="tpr-drawer-links"><a href="/domains/">All TCC domain guides <span aria-hidden="true">&rarr;</span></a><a href="#tcc-program-roadmap">Back to the map <span aria-hidden="true">&uarr;</span></a></div></div>' +
           '<div class="tpr-drawer-nav"><button type="button" id="tpr-prev">&larr; Previous</button><button type="button" id="tpr-next">Next &rarr;</button></div>' +
         '</div>' +
       '</aside>' +

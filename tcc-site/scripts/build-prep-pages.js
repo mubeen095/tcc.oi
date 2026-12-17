@@ -54,6 +54,8 @@ function slice(start, end) {
    nav and the reveal script, reused verbatim so prep+ is pixel-identical
    in chrome to the rest of the site. */
 const SHELL_STYLE = slice('<style>', '</style>\n      <link rel="alternate"');
+const PRACTICE_INTRO = 'Original TCC practice with worked explanations. Start with the concept, attempt the question yourself, then compare your reasoning with the solution.';
+const INTRO_LINE = `<p class="prep-sub" style="margin-top:10px;font-size:15px">${PRACTICE_INTRO}</p>`;
 
 /* ── helpers ─────────────────────────────────────────────────────────────── */
 const esc = (s) =>
@@ -185,7 +187,7 @@ const FOOTER = `          <footer class="footer">
             <div class="footer-grid">
               <div class="footer-col">
                 <h3>Certifications</h3>
-                <a href="/bootcamps/#catalog">All Certifications</a><a href="/bootcamps/#catalog">Foundation</a><a href="/bootcamps/#catalog">Practitioner</a><a href="/bootcamps/#catalog">Strategist</a><a href="/bootcamps/#catalog">Executive</a><a href="/bootcamps/#catalog">By Industry</a>
+                <a href="/cert-plus/certifications/">All Certifications</a><a href="/cert-plus/certifications/">Foundation</a><a href="/cert-plus/certifications/">Practitioner</a><a href="/cert-plus/certifications/">Strategist</a><a href="/cert-plus/certifications/">Executive</a><a href="/cert-plus/certifications/">By Industry</a>
               </div>
               <div class="footer-col">
                 <h3>Prepare</h3>
@@ -193,7 +195,7 @@ const FOOTER = `          <footer class="footer">
               </div>
               <div class="footer-col">
                 <h3>Careers</h3>
-                <a href="/placement/">Placement Program</a><a href="/ai-courses-for/">AI Courses by Role</a><a href="/bootcamps/">CERT+ Catalog</a><a href="/webinars/">Webinars</a><a href="/projects/">Projects</a>
+                <a href="/placement/">Placement Program</a><a href="/ai-courses-for/">AI Courses by Role</a><a href="/cert-plus/">CERT+ Catalog</a><a href="/webinars/">Webinars</a><a href="/projects/">Projects</a>
               <a href="/worksim/">WorkSim (pilot)</a></div>
               <div class="footer-col">
                 <h3>Guides</h3>
@@ -213,7 +215,7 @@ const FOOTER = `          <footer class="footer">
 const BOTTOM_NAV = `      <nav class="bottom-nav" aria-label="Bottom">
         <div class="bottom-nav-inner">
           <a href="/" class="bottom-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span></a>
-          <a href="/bootcamps/" class="bottom-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5-4.6-1.3-8-4.5-8-9.5V6l8-3.5z" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CERT+</span></a>
+          <a href="/cert-plus/" class="bottom-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5-4.6-1.3-8-4.5-8-9.5V6l8-3.5z" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CERT+</span></a>
           <a href="/placement/" class="bottom-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke-linecap="round"/></svg><span>Placement</span></a>
           <a href="/projects/" class="bottom-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 21h8m-4-5v5M12 4a5 5 0 0 1 5 5c0 2.1-1.3 3.9-3 4.7V16H10v-2.3c-1.7-.8-3-2.6-3-4.7a5 5 0 0 1 5-5z" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Projects</span></a>
           <a href="/roadmaps/" class="bottom-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Roadmaps</span></a>
@@ -482,12 +484,13 @@ function ctaBand() {
   return `      <section class="section">
         <div class="container">
           <div class="cta-band reveal">
-            <h2>Practise here. Get placed there.</h2>
-            <p>Prep+ is unlimited practice. When you are ready to turn it into an offer, TCC Placement Partner handles portfolio, resume and interviews.</p>
+            <h2>Practise here. Prepare for there.</h2>
+            <p>Prep+ is open practice. When you are ready to build a credential and career evidence, explore CERT+ or check Placement Partner eligibility.</p>
             <div class="cta-row">
-              <a class="btn" href="/placement/">See the placement program</a>
-              <a class="btn btn-ghost" href="/bootcamps/">Explore CERT+ certifications</a>
+              <a class="btn" href="/cert-plus/">Explore CERT+ certifications</a>
+              <a class="btn btn-ghost" href="/placement/">See Placement Partner</a>
             </div>
+            <p style="margin-top:16px;font-size:14px"><a href="/prep+/">Back to Prep+ hub</a> &middot; <a href="/prep+/mock-tests/">Take a timed mock test</a></p>
           </div>
         </div>
       </section>`;
@@ -500,28 +503,32 @@ function hubPage() {
   const url = '/prep+/';
   const title = 'Interview & Placement Preparation | TCC Prep+';
   const desc =
-    'Interview and placement preparation from The Coding Company: aptitude, DSA, programming, technical MCQs, original company practice and timed mock tests.';
+    'Original practice for aptitude, programming, DSA, technical MCQs, company patterns and mock tests. 71 company hubs, 213 timed papers and worked solutions.';
 
   const faqs = [
     {
       q: 'What is TCC Prep+?',
-      a: 'Prep+ is The Coding Company\\u2019s interview and placement preparation library. It covers aptitude and reasoning, programming exercises, data structures and algorithms, technical multiple-choice questions, original company practice editions and timed mock tests, all with worked solutions rather than answer keys alone.',
+      a: 'Prep+ is The Coding Company\u2019s interview and placement preparation library covering aptitude and reasoning, programming, DSA, technical MCQs, company practice editions and timed mock tests, with worked solutions.',
     },
     {
-      q: 'Do I need to pay for TCC Prep+?',
-      a: 'Every question, exercise and mock test on Prep+ is included while you prepare. Placement support and certifications are separate paid products.',
+      q: 'Is Prep+ free?',
+      a: 'Every question, exercise and mock test on Prep+ is available while you prepare. TCC CERT+ and Placement Partner are separate paid programmes.',
     },
     {
-      q: 'Does Prep+ replace the TCC Placement Program?',
-      a: 'No. Prep+ prepares you for the test and the interview; TCC Placement Partner handles the portfolio, resume, mock interviews and employer connections that turn preparation into an offer. They complement each other.',
+      q: 'Does Prep+ replace Placement Partner?',
+      a: 'No. Prep+ prepares you for tests and interviews. TCC Placement Partner adds portfolio, resume, mock-interview and employer-connection support for eligible learners.',
     },
     {
-      q: 'Which companies does Prep+ cover exam patterns for?',
-      a: 'Prep+ has original TCC practice editions for 71 companies across IT services, product, consulting and finance technology. Each hub shows TCC practice rounds and topic counts; official process, eligibility, salary and dates stay marked not published until an official source is verified.',
+      q: 'Which companies are covered?',
+      a: 'Prep+ has original TCC practice editions for 71 companies. Each hub shows TCC practice rounds and topic counts; official process, eligibility, salary and dates stay marked "not published" until an official source is verified.',
     },
     {
-      q: 'Who writes the Prep+ questions?',
-      a: 'Every question and explanation on Prep+ is original The Coding Company writing. The underlying mathematics and logic are common property, but the wording, numbers, options and explanations are ours.',
+      q: 'Where do the questions come from?',
+      a: 'Every question and explanation is original The Coding Company writing. Wording, numbers, options and explanations are authored by TCC. No question text is copied from leaked papers.',
+    },
+    {
+      q: 'Does Prep+ guarantee selection?',
+      a: 'No. Practice improves readiness; employers make selection decisions.',
     },
   ];
 
@@ -549,23 +556,31 @@ function hubPage() {
     },
   ]);
 
+  const TRACK_DESC = {
+    aptitude: 'Quant, reasoning, data interpretation and verbal ability, with worked solutions for each topic.',
+    programming: 'Hands-on language drills in Python, Java, C++, JavaScript, SQL and C for coding rounds.',
+    dsa: 'Arrays, strings, hashing, trees, graphs and dynamic programming, sequenced by pattern.',
+    mcq: 'DBMS, OS, networking, OOP, AI and machine-learning fundamentals with explanations.',
+    companies: 'Original TCC practice editions for 71 companies. Official process, eligibility, salary and dates are marked "not published" until verified from an official source.',
+    'mock-tests': 'Timed papers with a score and topic breakdown so you can revise what cost you marks.',
+  };
   const cards = P.PREP_PILLARS.map(
     (pl, i) => `            <a class="prep-card card reveal" href="${pl.href}">
               <span class="pc-eyebrow">Track ${String(i + 1).padStart(2, '0')}</span>
               <span class="pc-title">${esc(pl.name)}</span>
-              <span class="pc-desc">${esc(pl.desc)}</span>
+              <span class="pc-desc">${esc(TRACK_DESC[pl.id] || pl.desc)}</span>
               <span class="pc-meta">${esc(pl.tagline)}</span>
             </a>`
   ).join('\n');
 
   const stats = [
-    { v: String(P.PREP_TOPICS.length), l: 'Aptitude & reasoning topics with worked solutions' },
-    { v: String(P.PREP_LANGS.length), l: 'Programming languages with hands-on drills' },
-    { v: String(P.PREP_DSA.reduce((n, s) => n + s.problems.length, 0)), l: 'DSA problems organised by pattern' },
-    { v: String(P.PREP_MCQ.reduce((n, s) => n + s.questions.length, 0)), l: 'Technical MCQ concept checks' },
-    { v: String(require('../data/companies-full.js').COMPANIES.length), l: 'Companies with original practice editions' },
-    { v: String(require('../data/companies-full.js').COMPANIES.length * require('../data/prep-papers-v2.js').YEARS.length), l: 'Timed practice papers across three TCC editions' },
-    { v: String(P.PREP_MOCK_TESTS.length), l: 'General timed mock tests' },
+    { v: String(P.PREP_TOPICS.length), l: 'Aptitude & reasoning topics' },
+    { v: String(P.PREP_LANGS.length), l: 'Programming languages' },
+    { v: String(P.PREP_DSA.reduce((n, s) => n + s.problems.length, 0)), l: 'DSA problems by pattern' },
+    { v: String(P.PREP_MCQ.reduce((n, s) => n + s.questions.length, 0)), l: 'Technical MCQs' },
+    { v: String(require('../data/companies-full.js').COMPANIES.length), l: 'Company practice hubs' },
+    { v: String(require('../data/companies-full.js').COMPANIES.length * require('../data/prep-papers-v2.js').YEARS.length), l: 'Timed practice papers' },
+    { v: String(P.PREP_MOCK_TESTS.length), l: 'General mock tests' },
   ];
 
   const body = `        <div class="content-wrap">
@@ -574,11 +589,12 @@ function hubPage() {
             <div class="prep-hero-in reveal">
               <div class="prep-pill"><span class="dot"></span> TCC Prep+ · Practice</div>
               <h1 class="prep-h1">Clear the round. <span class="accent">Then the next one.</span></h1>
-              <p class="prep-sub">Aptitude, coding, DSA and technical rounds &mdash; plus 213 original, timed company practice papers built from TCC question banks.</p>
+              <p class="prep-sub">Prep+ is TCC's interview practice library: six tracks covering aptitude, programming, DSA, technical concepts, company patterns and mock tests, with worked explanations rather than answer keys alone.</p>
               <div class="prep-ctas">
                 <a class="btn" href="#tracks">See the six tracks</a>
-                <a class="btn btn-ghost" href="#how-to-use">How to use Prep+</a>
+                <a class="btn btn-ghost" href="/diagnostic/">Take the 15-minute diagnostic</a>
               </div>
+              <p class="prep-intro" style="margin-top:16px;font-size:14px;color:rgba(255,255,255,.72)">71 company practice hubs &middot; 213 timed TCC practice papers &middot; 4 full mock tests &middot; Original TCC material, never leaked papers</p>
             </div>
           </section>
 
@@ -598,23 +614,24 @@ ${stats
           <section class="section band" id="tracks">
             <div class="container">
               <div class="eyebrow reveal" style="margin-bottom:16px">Preparation tracks</div>
-              <h2 class="section-title reveal" style="margin-bottom:10px">Six tracks. One goal: the offer.</h2>
-              <p class="section-sub reveal">Work through them in order, or jump to the one that is costing you the most marks. Every track links back to the others so you can move between concept, practice and test.</p>
+              <h2 class="section-title reveal" style="margin-bottom:10px">Six tracks. One goal: interview readiness.</h2>
+              <p class="section-sub reveal">Work through them in order or start with the area costing you the most marks. Every track links back to the others so you can move between concept, practice and test.</p>
               <div class="prep-grid">
 ${cards}
               </div>
+              <p class="section-sub reveal" style="margin-top:18px;font-size:13px">Company names and marks belong to their respective owners. TCC is independent and not affiliated with, endorsed by or sponsored by any employer named on Prep+.</p>
             </div>
           </section>
 
           <section class="section" id="how-to-use">
             <div class="container">
               <div class="eyebrow reveal" style="margin-bottom:16px">How to use Prep+</div>
-              <h2 class="section-title reveal" style="margin-bottom:10px">Practise, diagnose, repeat</h2>
+              <h2 class="section-title reveal" style="margin-bottom:10px">Practise. Diagnose. Improve.</h2>
               <div class="steps-grid">
-                <div class="card step-card reveal"><div class="step-num">01</div><div class="step-title">Sit a mock test</div><div class="step-desc">Start with a timed paper to get a baseline and see where the marks actually go.</div></div>
-                <div class="card step-card reveal"><div class="step-num">02</div><div class="step-title">Read the topic</div><div class="step-desc">Open the topics behind your weakest sections and work the solutions, not just the answers.</div></div>
-                <div class="card step-card reveal"><div class="step-num">03</div><div class="step-title">Drill the pattern</div><div class="step-desc">Programming and DSA pages give you the exercise and a hint — write the code before reading on.</div></div>
-                <div class="card step-card reveal"><div class="step-num">04</div><div class="step-title">Target the company</div><div class="step-desc">Use the TCC practice rounds and topic counts to choose what to revise before a timed run.</div></div>
+                <div class="card step-card reveal"><div class="step-num">01</div><div class="step-title">Sit a timed paper</div><div class="step-desc">Get a baseline and see where marks are lost.</div></div>
+                <div class="card step-card reveal"><div class="step-num">02</div><div class="step-title">Read the topic</div><div class="step-desc">Work through the solutions, not just the answers.</div></div>
+                <div class="card step-card reveal"><div class="step-num">03</div><div class="step-title">Drill the pattern</div><div class="step-desc">Write code before reading the hint; practise the reasoning method.</div></div>
+                <div class="card step-card reveal"><div class="step-num">04</div><div class="step-title">Use a company paper</div><div class="step-desc">Choose the hub for your target company and sit a timed TCC edition.</div></div>
               </div>
             </div>
           </section>
@@ -622,7 +639,7 @@ ${cards}
           <section class="section band">
             <div class="container">
               <div class="eyebrow reveal" style="margin-bottom:16px">FAQ</div>
-              <h2 class="section-title reveal" style="margin-bottom:10px">Prep+ questions, answered</h2>
+              <h2 class="section-title reveal" style="margin-bottom:10px">Prep+ frequently asked questions</h2>
               <div class="faq">
 ${faqs
   .map(
@@ -652,9 +669,9 @@ const GROUP_LABEL = {
 
 function aptitudeIndex() {
   const url = '/prep+/aptitude/';
-  const title = 'Aptitude & Reasoning Practice with Worked Solutions | TCC Prep+';
+  const title = 'Aptitude — Practice with Worked Solutions | TCC Prep+';
   const desc =
-    'Quantitative aptitude, logical reasoning, data interpretation and verbal ability, topic by topic, every question with a full worked solution. Practice from The Coding Company Prep+.';
+    'Original TCC aptitude and reasoning practice: quantitative aptitude, logical reasoning, data interpretation and verbal ability with worked explanations.';
 
   const groups = ['quantitative', 'logical', 'verbal', 'data'];
   const sections = groups
@@ -701,8 +718,9 @@ ${topics
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <h1 class="prep-h1">Aptitude &amp; reasoning, <span class="accent">solved properly.</span></h1>
-              <p class="prep-sub">The first gate in almost every campus and off-campus process. Each topic below gives you the concepts that matter and a bank of questions with full worked solutions — so you learn the method, not just the answer.</p>
+              <h1 class="prep-h1">Aptitude <span class="accent">— Practice with Worked Solutions</span></h1>
+              <p class="prep-sub">Each topic below gives you the concepts that matter and a bank of questions with full worked solutions — so you learn the method, not just the answer.</p>
+              ${INTRO_LINE}
               <div class="prep-ctas">
                 <a class="btn" href="/prep+/mock-tests/aptitude-full/">Take the 30-minute aptitude paper</a>
                 <a class="btn btn-ghost" href="/prep+/companies/">See company papers</a>
@@ -722,8 +740,8 @@ ${ctaBand()}
 
 function topicPage(t) {
   const url = `/prep+/aptitude/${t.id}/`;
-  const title = `${t.name} Questions with Solutions | Aptitude Practice | TCC Prep+`;
-  const desc = `${t.summary} ${t.questions.length} worked questions with full explanations. Aptitude practice from The Coding Company Prep+.`;
+  const title = `${t.name} — Practice with Worked Solutions | TCC Prep+`;
+  const desc = `${t.summary} ${t.questions.length} worked questions with full explanations. Original aptitude practice from TCC Prep+.`;
 
   const siblings = P.PREP_TOPICS.filter((x) => x.group === t.group && x.id !== t.id);
 
@@ -754,8 +772,9 @@ function topicPage(t) {
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
               <div class="prep-pill">${esc(GROUP_LABEL[t.group])}</div>
-              <h1 class="prep-h1">${esc(t.name)}</h1>
+              <h1 class="prep-h1">${esc(t.name)} <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${esc(t.summary)}</p>
+              ${INTRO_LINE}
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Questions</span><span class="v">${t.questions.length} solved</span></div>
                 <div class="m"><span class="k">Weight</span><span class="v">${t.weight === 'high' ? 'High' : 'Medium'}</span></div>
@@ -820,9 +839,9 @@ ${ctaBand()}
  * ──────────────────────────────────────────────────────────────────────── */
 function programmingIndex() {
   const url = '/prep+/programming/';
-  const title = 'Programming Practice for Interviews, Python, Java, SQL, JS, C/C++ | TCC Prep+';
+  const title = 'Programming — Practice with Worked Solutions | TCC Prep+';
   const desc =
-    'Hands-on programming exercises in the languages interviews actually use: Python, Java, SQL, JavaScript and C/C++. Each exercise comes with a prompt and a hint. From TCC Prep+.';
+    'Original TCC programming practice in Python, Java, SQL, JavaScript and C/C++, with worked explanations, prompts and hints for coding rounds.';
 
   const graph = webPage(url, title, desc, [
     breadcrumb(url, [
@@ -848,8 +867,9 @@ function programmingIndex() {
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <h1 class="prep-h1">Coding rounds, <span class="accent">practised by language.</span></h1>
+              <h1 class="prep-h1">Programming <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">Every exercise gives you the prompt and a hint, not a copy-paste answer. Write the code, then compare your approach with the intent behind the problem.</p>
+              ${INTRO_LINE}
               <div class="prep-ctas">
                 <a class="btn" href="/prep+/programming/python/">Start with Python</a>
                 <a class="btn btn-ghost" href="/prep+/dsa/">Go to DSA patterns</a>
@@ -879,8 +899,8 @@ ${ctaBand()}
 
 function langPage(l) {
   const url = `/prep+/programming/${l.id}/`;
-  const title = `${l.name} Interview Coding Practice — Exercises & Hints | TCC Prep+`;
-  const desc = `${l.blurb} ${l.exercises.length} practical ${l.name} exercises with hints. Coding practice from The Coding Company Prep+.`;
+  const title = `${l.name} — Practice with Worked Solutions | TCC Prep+`;
+  const desc = `${l.blurb} ${l.exercises.length} practical ${l.name} exercises with hints. Original coding practice from TCC Prep+.`;
 
   const graph = webPage(url, title, desc, [
     breadcrumb(url, [
@@ -907,8 +927,9 @@ function langPage(l) {
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
               <div class="prep-pill">Programming</div>
-              <h1 class="prep-h1">${esc(l.name)} coding practice</h1>
+              <h1 class="prep-h1">${esc(l.name)} <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${esc(l.blurb)}</p>
+              ${INTRO_LINE}
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Exercises</span><span class="v">${l.exercises.length}</span></div>
                 <div class="m"><span class="k">Format</span><span class="v">Prompt + hint</span></div>
@@ -949,9 +970,9 @@ ${ctaBand()}
  * ──────────────────────────────────────────────────────────────────────── */
 function dsaIndex() {
   const url = '/prep+/dsa/';
-  const title = 'DSA Practice by Pattern, Arrays, Trees, Graphs, DP | TCC Prep+';
+  const title = 'DSA — Practice with Worked Solutions | TCC Prep+';
   const desc =
-    'Data structures and algorithms practice structured by pattern: arrays and hashing, two pointers and sliding window, trees and graphs, and dynamic programming. Approaches explained, from TCC Prep+.';
+    'Original TCC DSA practice by pattern: arrays and hashing, two pointers and sliding window, trees and graphs, and dynamic programming with worked explanations.';
 
   const total = P.PREP_DSA.reduce((n, s) => n + s.problems.length, 0);
 
@@ -979,8 +1000,9 @@ function dsaIndex() {
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <h1 class="prep-h1">Data structures &amp; algorithms, <span class="accent">by pattern.</span></h1>
+              <h1 class="prep-h1">DSA <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${total} problems sequenced so each pattern builds on the last. Every problem names the pattern, states the approach and gives you the complexity — the way a strong interview answer is structured.</p>
+              ${INTRO_LINE}
               <div class="prep-ctas">
                 <a class="btn" href="/prep+/dsa/arrays-hashing/">Start at the foundation</a>
                 <a class="btn btn-ghost" href="/prep+/mcq/">Technical MCQs</a>
@@ -1010,8 +1032,8 @@ ${ctaBand()}
 
 function dsaSetPage(s) {
   const url = `/prep+/dsa/${s.id}/`;
-  const title = `${s.name} — DSA Problems with Approaches | TCC Prep+`;
-  const desc = `${s.blurb} ${s.problems.length} problems with the pattern, approach and complexity. DSA practice from The Coding Company Prep+.`;
+  const title = `${s.name} — Practice with Worked Solutions | TCC Prep+`;
+  const desc = `${s.blurb} ${s.problems.length} problems with the pattern, approach and complexity. Original DSA practice from TCC Prep+.`;
 
   const graph = webPage(url, title, desc, [
     breadcrumb(url, [
@@ -1040,8 +1062,9 @@ function dsaSetPage(s) {
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
               <div class="prep-pill">DSA Pattern</div>
-              <h1 class="prep-h1">${esc(s.name)}</h1>
+              <h1 class="prep-h1">${esc(s.name)} <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${esc(s.blurb)}</p>
+              ${INTRO_LINE}
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Problems</span><span class="v">${s.problems.length}</span></div>
                 <div class="m"><span class="k">Focus</span><span class="v">Pattern + approach</span></div>
@@ -1082,9 +1105,9 @@ ${ctaBand()}
  * ──────────────────────────────────────────────────────────────────────── */
 function mcqIndex() {
   const url = '/prep+/mcq/';
-  const title = 'Technical MCQs, DBMS, OS, OOP, Networking & AI | TCC Prep+';
+  const title = 'Technical MCQs — Practice with Worked Solutions | TCC Prep+';
   const desc =
-    'Concept checks across CS fundamentals and AI: DBMS, operating systems, OOP and design, computer networks and machine-learning fundamentals, each answer explained. From TCC Prep+.';
+    'Original TCC technical MCQ practice: DBMS, operating systems, OOP and design, computer networks and AI fundamentals, with worked explanations for every answer.';
 
   const total = P.PREP_MCQ.reduce((n, s) => n + s.questions.length, 0);
 
@@ -1112,8 +1135,9 @@ function mcqIndex() {
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <h1 class="prep-h1">The theory rounds <span class="accent">most people skip.</span></h1>
+              <h1 class="prep-h1">Technical MCQs <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${total} concept questions across DBMS, operating systems, OOP and design, computer networks and AI fundamentals — the subjects service-company and product-company technical rounds keep returning to.</p>
+              ${INTRO_LINE}
               <div class="prep-ctas">
                 <a class="btn" href="/prep+/mcq/dbms/">Start with DBMS</a>
                 <a class="btn btn-ghost" href="/prep+/mock-tests/technical-core/">Take the technical paper</a>
@@ -1143,8 +1167,8 @@ ${ctaBand()}
 
 function mcqSetPage(s) {
   const url = `/prep+/mcq/${s.id}/`;
-  const title = `${s.name} MCQs with Answers & Explanations | TCC Prep+`;
-  const desc = `${s.blurb} ${s.questions.length} multiple-choice questions, every answer explained. Technical MCQ practice from The Coding Company Prep+.`;
+  const title = `${s.name} — Practice with Worked Solutions | TCC Prep+`;
+  const desc = `${s.blurb} ${s.questions.length} multiple-choice questions, every answer explained. Original technical MCQ practice from TCC Prep+.`;
 
   const graph = webPage(url, title, desc, [
     breadcrumb(url, [
@@ -1170,8 +1194,9 @@ function mcqSetPage(s) {
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
               <div class="prep-pill">Technical MCQ</div>
-              <h1 class="prep-h1">${esc(s.name)}</h1>
+              <h1 class="prep-h1">${esc(s.name)} <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${esc(s.blurb)}</p>
+              ${INTRO_LINE}
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Questions</span><span class="v">${s.questions.length}</span></div>
                 <div class="m"><span class="k">Format</span><span class="v">MCQ + explanation</span></div>
@@ -1642,9 +1667,9 @@ ${ctaBand()}
 }
 function interviewIndex() {
   const url = '/prep+/interview/';
-  const title = 'Interview Questions & Answers by Role, HR, AI, Software | TCC Prep+';
+  const title = 'Interview Questions — Practice with Worked Solutions | TCC Prep+';
   const desc =
-    'Role-based interview question banks with guidance on how to structure each answer: HR and behavioural, AI and data roles, and software engineering. From TCC Prep+.';
+    'Original TCC interview question banks with worked answer guidance for HR and behavioural, AI and data roles, and software engineering questions.';
 
   const total = P.PREP_INTERVIEW.reduce((n, b) => n + b.questions.length, 0);
 
@@ -1672,8 +1697,9 @@ function interviewIndex() {
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <h1 class="prep-h1">Answer <span class="accent">with structure.</span></h1>
+              <h1 class="prep-h1">Interview Questions <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${total} interview questions with guidance on how to build the answer — what to include, what to leave out and the trap that makes each one fail.</p>
+              ${INTRO_LINE}
               <div class="prep-ctas">
                 <a class="btn" href="/prep+/interview/hr/">Start with HR &amp; behavioural</a>
                 <a class="btn btn-ghost" href="/prep+/companies/">Company patterns</a>
@@ -1703,8 +1729,8 @@ ${ctaBand()}
 
 function interviewBankPage(b) {
   const url = `/prep+/interview/${b.id}/`;
-  const title = `${b.name} Interview Questions & Answers | TCC Prep+`;
-  const desc = `${b.blurb} ${b.questions.length} questions with answer guidance. Interview preparation from The Coding Company Prep+.`;
+  const title = `${b.name} — Practice with Worked Solutions | TCC Prep+`;
+  const desc = `${b.blurb} ${b.questions.length} questions with worked answer guidance. Original interview practice from TCC Prep+.`;
 
   const graph = webPage(url, title, desc, [
     breadcrumb(url, [
@@ -1730,8 +1756,9 @@ function interviewBankPage(b) {
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
               <div class="prep-pill">Interview bank</div>
-              <h1 class="prep-h1">${esc(b.name)}</h1>
+              <h1 class="prep-h1">${esc(b.name)} <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${esc(b.blurb)}</p>
+              ${INTRO_LINE}
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Questions</span><span class="v">${b.questions.length}</span></div>
                 <div class="m"><span class="k">Format</span><span class="v">Question + guidance</span></div>
@@ -1788,9 +1815,9 @@ function mockPool(kind) {
 
 function mockIndex() {
   const url = '/prep+/mock-tests/';
-  const title = 'Timed Mock Tests, Aptitude, Reasoning, Technical & AI | TCC Prep+';
+  const title = 'Mock Tests — Practice with Worked Solutions | TCC Prep+';
   const desc =
-    'Timed, auto-scored mock tests: a full aptitude paper, a reasoning sprint, a technical core paper and an AI fundamentals paper. Sit one, get a score and a breakdown. From TCC Prep+.';
+    'Original timed, auto-scored TCC mock tests: aptitude, reasoning, technical and AI fundamentals papers with a score and topic breakdown.';
 
   const graph = webPage(url, title, desc, [
     breadcrumb(url, [
@@ -1816,8 +1843,9 @@ function mockIndex() {
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
-              <h1 class="prep-h1">Sit the paper. <span class="accent">See where you stand.</span></h1>
+              <h1 class="prep-h1">Mock Tests <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">Timed, auto-scored papers that mirror the sections real tests use. You get a score and a per-question review the moment you submit — no sign-up, no email gate.</p>
+              ${INTRO_LINE}
               <div class="prep-ctas">
                 <a class="btn" href="/prep+/mock-tests/aptitude-full/">Take the aptitude paper</a>
                 <a class="btn btn-ghost" href="/prep+/aptitude/">Revise topics first</a>
@@ -1849,8 +1877,8 @@ ${ctaBand()}
 function mockTestPage(t) {
   const url = `/prep+/mock-tests/${t.id}/`;
   const pool = mockPool(t.questions);
-  const title = `${t.name} — Timed Mock Test | TCC Prep+`;
-  const desc = `${t.description} ${t.minutes} minutes, auto-scored with per-question review. From The Coding Company Prep+.`;
+  const title = `${t.name} — Practice with Worked Solutions | TCC Prep+`;
+  const desc = `${t.description} ${t.minutes} minutes, auto-scored with per-question review. Original timed practice from TCC Prep+.`;
 
   // Self-contained question data for the browser player.
   const data = pool.map((q) => ({
@@ -1885,8 +1913,9 @@ function mockTestPage(t) {
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
               <div class="prep-pill">Timed mock test</div>
-              <h1 class="prep-h1">${esc(t.name)}</h1>
+              <h1 class="prep-h1">${esc(t.name)} <span class="accent">— Practice with Worked Solutions</span></h1>
               <p class="prep-sub">${esc(t.description)}</p>
+              ${INTRO_LINE}
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Time</span><span class="v">${t.minutes} min</span></div>
                 <div class="m"><span class="k">Questions</span><span class="v">${data.length}</span></div>

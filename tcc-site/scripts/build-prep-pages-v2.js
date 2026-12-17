@@ -272,8 +272,8 @@ function mark(c, size) {
 function rosterIndex() {
   const url = '/prep+/companies/';
   const sectors = [...new Set(COMPANIES_V3.map((c) => c.sector))];
-  const title = 'Company Practice Papers | TCC Prep+';
-  const desc = `Original TCC practice editions for ${COMPANIES_V3.length} company patterns. Browse by sector, save companies on this device, and compare practice rounds.`;
+  const title = 'Company Practice Hubs | TCC Prep+';
+  const desc = `Original TCC practice editions for ${COMPANIES_V3.length} companies, with topic counts and timed papers. Official eligibility, dates and salary are marked not published until verified.`;
 
   const graph = webPage(url, title, desc, [
     breadcrumb(url, [
@@ -330,8 +330,8 @@ function rosterIndex() {
             <div class="grid-bg" aria-hidden="true"></div>
             <div class="prep-hero-in reveal">
               <div class="prep-pill"><span class="dot"></span> ${COMPANIES_V3.length} companies · ${YEARS.length} practice editions each</div>
-              <h1 class="prep-h1">Choose a target. <span class="accent">Sit an original paper.</span></h1>
-              <p class="prep-sub">Every edition is original TCC writing, not a transcribed company test. Official process, eligibility, salary and dates are shown as not published until a source is verified. Save up to three companies to compare their practice rounds on this device.</p>
+              <h1 class="prep-h1">Company practice <span class="accent">hubs.</span></h1>
+              <p class="prep-sub">${COMPANIES_V3.length} companies. Original TCC practice editions with topic counts and timed papers. Official eligibility, dates and salary are marked 'not published' until sourced and verified.</p>
               <div class="prep-ctas">
                 <a class="btn" href="/prep+/companies/${heroCompany.id}/${YEARS[0]}/">Start a practice paper</a>
                 <a class="btn btn-ghost" href="/prep+/mock-tests/">Browse general mock tests</a>
@@ -345,7 +345,7 @@ function rosterIndex() {
               <div class="starter-grid">
 ${starterCards}
               </div>
-              <div class="source-note">Logos identify the companies. TCC is unaffiliated with every employer listed; no endorsement is implied.</div>
+              <div class="source-note">Company names and marks belong to their respective owners. TCC is independent and not affiliated with, endorsed by or sponsored by any employer named on Prep+. Logos identify the companies; no endorsement is implied.</div>
             </div>
           </section>
           <section class="section band">
@@ -532,7 +532,7 @@ function companyPage(c) {
               <div class="prep-pill">${esc(c.sector)}</div>
               ${mark(c, 'lg')}
               <h1 class="prep-h1">${esc(c.name)} practice papers</h1>
-              <p class="prep-sub">${esc(c.content.focus)}</p>
+              <p class="prep-sub">Practice the rounds and topics in TCC's original ${esc(c.name)} editions. These papers are written by TCC for practice and do not represent official exam content. Official hiring facts are marked 'not published' unless an official source is recorded.</p>
               <div class="prep-ctas">
                 <a class="btn" href="#editions">Browse practice editions</a>
                 <a class="btn btn-ghost" href="#facts">See official facts</a>
@@ -687,7 +687,8 @@ function paperPage(paper) {
             <div class="prep-hero-in reveal">
               <div class="prep-pill">${esc(c.name)} &middot; TCC practice edition &middot; ${paper.year}</div>
               <h1 class="prep-h1">${esc(c.name)} ${paper.year} practice edition</h1>
-              <p class="prep-sub">${paper.rounds.length} rounds, ${paper.mcqTotal + paper.codeTotal} tasks, about ${paper.minutes} minutes of TCC practice time. Clear each round to unlock the next; multiple-choice rounds are scored instantly and the coding round runs the visible test cases.</p>
+              <p class="prep-sub">A timed, multi-round TCC practice paper (Aptitude &rarr; Technical &rarr; Coding). Your score and readiness report are for practice only.</p>
+              <p class="prep-sub" style="margin-top:10px;font-size:15px">${paper.rounds.length} rounds, ${paper.mcqTotal + paper.codeTotal} tasks, about ${paper.minutes} minutes of TCC practice time. Clear each round to unlock the next; multiple-choice rounds are scored instantly and the coding round runs the visible test cases.</p>
               <div class="prep-meta-strip">
                 <div class="m"><span class="k">Rounds</span><span class="v">${paper.rounds.length}</span></div>
                 <div class="m"><span class="k">Tasks</span><span class="v">${paper.mcqTotal + paper.codeTotal}</span></div>

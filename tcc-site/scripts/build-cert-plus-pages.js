@@ -537,8 +537,8 @@ function buildIndex() {
       <div class="container">
         <div class="cp-head">
           <span class="cp-eyebrow">The catalogue</span>
-          <h2 class="cp-h2">Explore 262 <em>role tracks.</em></h2>
-          <p class="cp-sub">Every role track runs Foundation, Practitioner, Strategist and Executive. Not sure where to start? <a href="/diagnostic/">Take the diagnostic</a>.</p>
+          <h2 class="cp-h2">Explore the <em>role tracks.</em></h2>
+          <p class="cp-sub">Every role track runs Foundation, Practitioner, Strategist and Executive. Not sure where to start? <a href="/diagnostic/">Take the diagnostic</a>. ${PAGES.length} detailed credential pages are published here today, drawn from the full map of 262 validated job roles and 1,048 credentials in TCC CERT+.</p>
         </div>
         <div class="cp-filters">
           <label class="cp-search">
@@ -550,7 +550,7 @@ function buildIndex() {
             ${DOMAINS.map(d => `<button class="cp-filter" data-cp-filter="${d.slug}" type="button">${esc(d.short)}</button>`).join('')}
           </div>
         </div>
-        <p class="cp-results-note"><span data-cp-count>${PAGES.length} role tracks</span> · four levels each</p>
+        <p class="cp-results-note"><span data-cp-count>${PAGES.length} published credentials</span> · four levels per validated role</p>
         <div class="cp-grid" data-cp-grid>
           ${PAGES.map(p => certCard(p)).join('')}
         </div>

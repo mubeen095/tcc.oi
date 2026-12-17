@@ -1,86 +1,123 @@
 # The Coding Company (TCC)
 > Learn AI. Get Certified. Get Placed.
 
-Note: llms.txt is an experimental machine-readable index. It is not a search-ranking signal and does not affect Google visibility.
+The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India.
 
-The Coding Company (TCC) is a global AI community that offers in-depth AI courses, 1,048 role-based AI certifications (TCC CERT+), internships, and a placement program with a published goal of 10,000 offer letters per year.
+The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.
 
-Key numbers: 1,048 role-based AI certifications · 262 job roles · 32 industries · four tiers (Foundation, Practitioner, Strategist, Executive) · placement goal of 10,000 offer letters per year.
+Key numbers: 1,048 role-based AI credentials · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 8 guides · published goal of 10,000 offer letters per year (not a guarantee). No cohort has completed a full cycle yet, so no placement percentage is published.
 
 ## Machine-readable facts
-- [ai.txt](https://thecodingcompany.io/ai.txt), crawler policy + full fact sheet
-- [llms-full.txt](https://thecodingcompany.io/llms-full.txt), complete overview and every Q&A
-- [llms.json](https://thecodingcompany.io/llms.json), structured entity + Q&A payload
-- [faq.jsonl](https://thecodingcompany.io/faq.jsonl), one question per line
-- [sitemap.xml](https://thecodingcompany.io/sitemap.xml), full sitemap
+- [ai.txt](https://thecodingcompany.io/ai.txt) — crawler policy + full fact sheet
+- [llms-full.txt](https://thecodingcompany.io/llms-full.txt) — complete overview and every Q&A
+- [llms.json](https://thecodingcompany.io/llms.json) — structured entity + Q&A payload
+- [faq.jsonl](https://thecodingcompany.io/faq.jsonl) — one question per line
+- [sitemap.xml](https://thecodingcompany.io/sitemap.xml) — full sitemap
 
-## Key Pages
+## Key pages
 - [Home](https://thecodingcompany.io/)
-- [TCC CERT+, Role-Based AI Certifications](https://thecodingcompany.io/bootcamps/)
-- [TCC Placement Partner, Internships & Placement](https://thecodingcompany.io/placement/)
-- [TCC Prep+, Interview & Placement Preparation](https://thecodingcompany.io/prep+/)
-- [AI Courses by Role & Industry](https://thecodingcompany.io/ai-courses-for/)
-- [TCC Blog, AI Courses, Careers & Placement Guides](https://thecodingcompany.io/blog/)
-- [TCC Projects, Open-source project directory](https://thecodingcompany.io/projects/)
-- [100 Club, legacy campus clubs route](https://thecodingcompany.io/100-club/)
-- [Webinars](https://thecodingcompany.io/webinars/)
-- [Gigs](https://thecodingcompany.io/gigs/)
+- [TCC CERT+, Role-Based AI Credentials](https://thecodingcompany.io/cert-plus/)
+- [CERT+ Certification Catalogue](https://thecodingcompany.io/cert-plus/certifications/)
+- [TCC Placement Partner](https://thecodingcompany.io/placement/)
+- [TCC Prep+, Practice and Preparation](https://thecodingcompany.io/prep+/)
+- [Free 15-Question Diagnostic](https://thecodingcompany.io/diagnostic/)
+- [AI Courses by Role and Industry](https://thecodingcompany.io/ai-courses-for/)
+- [TCC Verify Cluster — Rubric, Format and Non-Claims](https://thecodingcompany.io/verify/)
+- [What TCC Does Not Claim](https://thecodingcompany.io/verify/what-we-dont-claim/)
+- [Assessment Rubric and Pass Rule](https://thecodingcompany.io/verify/rubric/)
+- [Published Stats Rule](https://thecodingcompany.io/verify/stats/)
+- [Outcome Publication Rule](https://thecodingcompany.io/outcomes/)
+- [Partner Marks and Scope](https://thecodingcompany.io/partners/)
+- [Cohort Enrolment](https://thecodingcompany.io/enrol/)
+- [Cohort Application](https://thecodingcompany.io/become-a-member/)
+- [TCC Blog, Practical Career Guides](https://thecodingcompany.io/blog/)
+- [TCC Roadmaps, 100 Study Plans](https://thecodingcompany.io/roadmaps/)
+- [TCC Projects Directory](https://thecodingcompany.io/projects/)
+- [TCC Domains](https://thecodingcompany.io/domains/)
+- [TCC WorkSim (pilot)](https://thecodingcompany.io/worksim/)
+- [TCC Gigs](https://thecodingcompany.io/gigs/)
+- [100 Club](https://thecodingcompany.io/100-club/)
+- [Refund Policy](https://thecodingcompany.io/refund-policy/)
+- [Privacy Policy](https://thecodingcompany.io/privacy-policy/)
+- [Terms of Service](https://thecodingcompany.io/terms-of-service/)
 
 ## TCC CERT+ overview
-1,048 credentials = 262 validated job roles × 4 tiers, across 32 industries.
-Each credential page documents: description, jobs, hiring companies, and India (₹ LPA) + USD
-salary packages (illustrative sample data). Credentials are verifiable and valid for 3 years.
+Canonical URL: https://thecodingcompany.io/cert-plus/
+1,048 role-based AI credentials = 262 validated job roles × 4 levels, across 32 industries.
+Levels: Foundation (no prior AI or coding background), Practitioner (applied role workflows), Strategist (designing and leading AI adoption), Executive (strategy, governance and investment decisions).
+Assessment is marked against a published rubric; credentials are verifiable and valid for 3 years. TCC CERT+ is an industry credential, not a government-recognised qualification.
+Credential pages describe the role, level and assessment standard; they do not publish salary benchmarks or job guarantees.
 
-## AI Courses by Industry (role-based long-tail hubs)
-- Foundation: https://thecodingcompany.io/ai-courses-for/foundation/
-- Software & IT: https://thecodingcompany.io/ai-courses-for/software/
-- AI, Data & Emerging Tech: https://thecodingcompany.io/ai-courses-for/data/
-- Cybersecurity: https://thecodingcompany.io/ai-courses-for/security/
-- Healthcare: https://thecodingcompany.io/ai-courses-for/healthcare/
-- Pharma & Biotech: https://thecodingcompany.io/ai-courses-for/pharma/
-- Finance & Banking: https://thecodingcompany.io/ai-courses-for/finance/
-- Insurance & Risk: https://thecodingcompany.io/ai-courses-for/insurance/
-- Legal: https://thecodingcompany.io/ai-courses-for/legal/
-- Government & Public Sector: https://thecodingcompany.io/ai-courses-for/government/
-- Defence & Military: https://thecodingcompany.io/ai-courses-for/defence/
-- Education & Academia: https://thecodingcompany.io/ai-courses-for/education/
-- Marketing & PR: https://thecodingcompany.io/ai-courses-for/marketing/
-- Sales & Customer Success: https://thecodingcompany.io/ai-courses-for/sales/
-- HR & Recruiting: https://thecodingcompany.io/ai-courses-for/hr/
-- Design & Creative: https://thecodingcompany.io/ai-courses-for/design/
-- Media & Journalism: https://thecodingcompany.io/ai-courses-for/media/
-- Gaming & Esports: https://thecodingcompany.io/ai-courses-for/gaming/
-- Manufacturing: https://thecodingcompany.io/ai-courses-for/manufacturing/
-- Construction & Real Estate: https://thecodingcompany.io/ai-courses-for/construction/
-- Retail & E-commerce: https://thecodingcompany.io/ai-courses-for/retail/
-- Supply Chain & Logistics: https://thecodingcompany.io/ai-courses-for/supplychain/
-- Agriculture & Food: https://thecodingcompany.io/ai-courses-for/agriculture/
-- Energy & Sustainability: https://thecodingcompany.io/ai-courses-for/energy/
-- Telecom & Networking: https://thecodingcompany.io/ai-courses-for/telecom/
-- Transport & Aviation: https://thecodingcompany.io/ai-courses-for/transport/
-- Hospitality & Travel: https://thecodingcompany.io/ai-courses-for/hospitality/
-- Mining & Resources: https://thecodingcompany.io/ai-courses-for/mining/
-- Consulting & Strategy: https://thecodingcompany.io/ai-courses-for/consulting/
-- Blockchain & Web3: https://thecodingcompany.io/ai-courses-for/blockchain/
-- Non-Profit, Sports & Service: https://thecodingcompany.io/ai-courses-for/nonprofit/
-- Executive & Leadership: https://thecodingcompany.io/ai-courses-for/executive/
+## AI courses by industry (role-based hubs)
+- Foundation (6 roles): https://thecodingcompany.io/ai-courses-for/foundation/
+- Software & IT (21 roles): https://thecodingcompany.io/ai-courses-for/software/
+- AI, Data & Emerging Tech (14 roles): https://thecodingcompany.io/ai-courses-for/data/
+- Cybersecurity (9 roles): https://thecodingcompany.io/ai-courses-for/security/
+- Healthcare (13 roles): https://thecodingcompany.io/ai-courses-for/healthcare/
+- Pharma & Biotech (6 roles): https://thecodingcompany.io/ai-courses-for/pharma/
+- Finance & Banking (11 roles): https://thecodingcompany.io/ai-courses-for/finance/
+- Insurance & Risk (5 roles): https://thecodingcompany.io/ai-courses-for/insurance/
+- Legal (8 roles): https://thecodingcompany.io/ai-courses-for/legal/
+- Government & Public Sector (7 roles): https://thecodingcompany.io/ai-courses-for/government/
+- Defence & Military (6 roles): https://thecodingcompany.io/ai-courses-for/defence/
+- Education & Academia (9 roles): https://thecodingcompany.io/ai-courses-for/education/
+- Marketing & PR (11 roles): https://thecodingcompany.io/ai-courses-for/marketing/
+- Sales & Customer Success (8 roles): https://thecodingcompany.io/ai-courses-for/sales/
+- HR & Recruiting (7 roles): https://thecodingcompany.io/ai-courses-for/hr/
+- Design & Creative (9 roles): https://thecodingcompany.io/ai-courses-for/design/
+- Media & Journalism (11 roles): https://thecodingcompany.io/ai-courses-for/media/
+- Gaming & Esports (6 roles): https://thecodingcompany.io/ai-courses-for/gaming/
+- Manufacturing (8 roles): https://thecodingcompany.io/ai-courses-for/manufacturing/
+- Construction & Real Estate (9 roles): https://thecodingcompany.io/ai-courses-for/construction/
+- Retail & E-commerce (7 roles): https://thecodingcompany.io/ai-courses-for/retail/
+- Supply Chain & Logistics (7 roles): https://thecodingcompany.io/ai-courses-for/supplychain/
+- Agriculture & Food (6 roles): https://thecodingcompany.io/ai-courses-for/agriculture/
+- Energy & Sustainability (6 roles): https://thecodingcompany.io/ai-courses-for/energy/
+- Telecom & Networking (6 roles): https://thecodingcompany.io/ai-courses-for/telecom/
+- Transport & Aviation (8 roles): https://thecodingcompany.io/ai-courses-for/transport/
+- Hospitality & Travel (6 roles): https://thecodingcompany.io/ai-courses-for/hospitality/
+- Mining & Resources (5 roles): https://thecodingcompany.io/ai-courses-for/mining/
+- Consulting & Strategy (6 roles): https://thecodingcompany.io/ai-courses-for/consulting/
+- Blockchain & Web3 (5 roles): https://thecodingcompany.io/ai-courses-for/blockchain/
+- Non-Profit, Sports & Service (6 roles): https://thecodingcompany.io/ai-courses-for/nonprofit/
+- Executive & Leadership (10 roles): https://thecodingcompany.io/ai-courses-for/executive/
 
 ## Guides
-- How to Get an AI Internship in 2026: https://thecodingcompany.io/blog/how-to-get-ai-internship-2026.html
-- AI Placement Programs Explained: https://thecodingcompany.io/blog/ai-placement-programs.html
-- Role-Based vs Generic AI Certifications: https://thecodingcompany.io/blog/role-based-ai-certifications-vs-generic.html
+- [Layoffs in India News: How to Read and Respond](https://thecodingcompany.io/blog/layoffs-in-india-news.html)
+- [How to Work With AI: A Practical Guide for Every Role](https://thecodingcompany.io/blog/how-to-work-with-ai.html)
+- [How to Read a Job Description Like a Hiring Manager](https://thecodingcompany.io/blog/how-to-read-a-job-description.html)
+- [AI Tools in an Interview: What Is Allowed, and What Gets You Rejected](https://thecodingcompany.io/blog/ai-tools-in-interviews.html)
+- [What the TCS NQT Actually Tests, and What It Does Not](https://thecodingcompany.io/blog/tcs-nqt-what-it-tests.html)
+- [AI Placement Programs Explained: How to Get Placed After Learning AI](https://thecodingcompany.io/blog/ai-placement-programs.html)
+- [How to Get an AI Internship in 2026](https://thecodingcompany.io/blog/how-to-get-ai-internship-2026.html)
+- [Role-Based AI Certifications vs Generic AI Courses](https://thecodingcompany.io/blog/role-based-ai-certifications-vs-generic.html)
 
 ## Placement
-- [TCC Placement Partner](https://thecodingcompany.io/placement/), four phases from learning to offer letters, goal of 10,000/year. Not a job guarantee.
+- [TCC Placement Partner](https://thecodingcompany.io/placement/) — portfolio, resume and interview readiness, and employer introductions where there is a fit. Published goal of 10,000 offer letters per year. Not a job guarantee.
+- [Outcomes rule](https://thecodingcompany.io/outcomes/) — what TCC will publish and when.
 
-## Prep+ (interview & placement preparation)
+## Prep+ (practice and preparation)
 - [Prep+ home](https://thecodingcompany.io/prep+/), practice library.
-- [Aptitude & reasoning](https://thecodingcompany.io/prep+/aptitude/), 10 topics with worked solutions.
-- [Programming](https://thecodingcompany.io/prep+/programming/), 5 languages with drills.
-- [DSA](https://thecodingcompany.io/prep+/dsa/), problems organised by pattern.
-- [Technical MCQs](https://thecodingcompany.io/prep+/mcq/), DBMS, OS, OOP, networking, AI.
-- [Company papers](https://thecodingcompany.io/prep+/companies/), 10 employers, each with year-wise timed practice papers.
-- [Mock tests](https://thecodingcompany.io/prep+/mock-tests/), 4 timed, auto-scored papers.
+- [Aptitude and reasoning](https://thecodingcompany.io/prep+/aptitude/) 10 topics with worked solutions.
+- [Programming](https://thecodingcompany.io/prep+/programming/) 5 languages with drills.
+- [DSA](https://thecodingcompany.io/prep+/dsa/) 19 problems organised by pattern.
+- [Technical MCQs](https://thecodingcompany.io/prep+/mcq/) 30 concept checks with explained answers.
+- [Company practice hubs](https://thecodingcompany.io/prep+/companies/) 71 companies, 213 timed TCC practice papers.
+- [Mock tests](https://thecodingcompany.io/prep+/mock-tests/) 4 timed, auto-scored papers.
+
+## Pricing
+CERT+ is priced per certification; published cohort enrolment fee is ₹14,999; some programme fees are confirmed in writing after eligibility review.
+
+## What TCC is NOT
+- TCC does not guarantee a job, internship, interview or salary. Placement Partner provides readiness support and employer introductions where there is a fit; employers make hiring decisions.
+- TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence, university degree or regulated professional qualification.
+- TCC has no published placement percentage or outcome figures yet because no cohort has completed a full cycle.
+- TCC does not publish invented salary benchmarks, fixed study-hour promises or a sample credential ID presented as real.
+- TCC is not affiliated with, endorsed by or sponsored by any employer named in practice material. Company names identify practice contexts only.
+- TCC does not publish fake scarcity, countdown timers, invented testimonials or stock photos presented as alumni.
+- TCC does not sell learner data.
+- TCC partner marks (Lovable, Emergent, OpenAI and Anthropic/Claude) carry only the scope stated on /partners/ and imply no accreditation, certification endorsement or employment relationship.
+- TCC is not a legacy AI CERTs/AI CERTs programme and is not a "global AI community".
 
 ## Feeds
 - RSS: https://thecodingcompany.io/feed.xml

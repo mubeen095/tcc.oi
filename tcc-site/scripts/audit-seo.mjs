@@ -31,6 +31,13 @@ function walk(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.')) continue;
     const full = path.join(dir, entry.name);
+    /* public/projects is built as a compact single-page directory for deploy;
+       ignore legacy snapshot files that exist only locally. */
+    if (full === path.join(PUBLIC, 'projects')) {
+      const idx = path.join(full, 'index.html');
+      if (fs.existsSync(idx)) acc.push(idx);
+      continue;
+    }
     if (entry.isDirectory()) walk(full, acc);
     else if (entry.name.endsWith('.html')) acc.push(full);
   }
@@ -144,6 +151,8 @@ for (const file of files) {
   const html = fs.readFileSync(file, 'utf8');
   const expected = SITE + url;
   const isPrivate = PRIVATE_PREFIXES.some((p) => url === p || url.startsWith(p + '/'));
+  /* Intentional redirect stubs carry noindex plus a meta refresh. */
+  const isRedirect = /<meta[^>]+http-equiv=["']refresh["']/i.test(html);
 
   const canonicalTag = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i)?.[0] || '';
   const canonical = attr(canonicalTag, 'href');
@@ -162,7 +171,7 @@ for (const file of files) {
   const robots = metaContent(html, 'name', 'robots');
   if (!robots) problems.push(`${rel}: missing robots meta`);
   if (isPrivate && robots && !/noindex/i.test(robots)) problems.push(`${rel}: private route is indexable`);
-  if (!isPrivate && robots && /noindex/i.test(robots)) problems.push(`${rel}: indexable route is noindex`);
+  if (!isPrivate && !isRedirect && robots && /noindex/i.test(robots)) problems.push(`${rel}: indexable route is noindex`);
   if (sitemapUrls.has(expected) && /noindex/i.test(robots)) problems.push(`${rel}: noindex page in sitemap`);
   if (!isPrivate && !/noindex/i.test(robots) && !sitemapUrls.has(expected)) {
     problems.push(`${rel}: indexable page missing from sitemap`);
@@ -198,8 +207,8 @@ for (const file of files) {
   if (desc.includes('…')) problems.push(`${rel}: meta description is clipped`);
   if (desc.length > 158) problems.push(`${rel}: meta description is ${desc.length} characters`);
   if (title.length > 60) problems.push(`${rel}: title is ${title.length} characters`);
-  if (title) titles.set(title, [...(titles.get(title) || []), rel]);
-  if (desc) descriptions.set(desc, [...(descriptions.get(desc) || []), rel]);
+  if (title && !(isRedirect && /noindex/i.test(robots))) titles.set(title, [...(titles.get(title) || []), rel]);
+  if (desc && !(isRedirect && /noindex/i.test(robots))) descriptions.set(desc, [...(descriptions.get(desc) || []), rel]);
 
   const isArticle =
     url.startsWith('/blog/') && url !== '/blog/' && !url.startsWith('/blog/category/') && url.endsWith('.html');

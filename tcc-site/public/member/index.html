@@ -23,7 +23,7 @@
       })();
     </script>
     <title>Member Dashboard | The Coding Company</title>
-    <meta name="description" content="Your TCC member dashboard, membership status, member ID and quick links to the 100 Club, CERT+ bootcamps and Prep+ practice papers." />
+    <meta name="description" content="Your TCC member dashboard: membership status, member ID and quick links to CERT+, Prep+ practice papers and support." />
     <link rel="canonical" href="https://thecodingcompany.io/member/" />
     <meta name="theme-color" content="#000000" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -130,20 +130,20 @@
       <a href="/cert-plus/" class="tcc-site-link"><span>CERT+</span></a>
       <a href="/prep+/companies/" class="tcc-site-link"><span>Prep+</span></a>
       <a href="/projects/" class="tcc-site-link"><span>Projects</span></a>
-      <a href="/domains" class="tcc-site-link"><span>Domains</span></a>
+      <a href="/domains/" class="tcc-site-link"><span>Domains</span></a>
       <a href="/roadmaps/" class="tcc-site-link"><span>Roadmaps</span></a>
     </nav>
     <div class="tcc-site-sidebar-bottom">
-      <a href="/webinars" class="tcc-site-webinars"><span>Webinars</span></a>
-      <a href="/login" class="tcc-site-login"><span>Member Login</span></a>
+      <a href="/webinars/" class="tcc-site-webinars"><span>Webinars</span></a>
+      <a href="/login/" class="tcc-site-login"><span>Member Login</span></a>
     </div>
   </aside>
 
   <header class="tcc-site-mobile-header">
     <a href="/" class="tcc-site-mobile-brand">thecodingcompany</a>
     <div class="tcc-site-mobile-actions">
-      <a href="/login" class="tcc-site-mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
-      <a href="/become-a-member" class="tcc-site-mobile-cta">Become a member</a>
+      <a href="/login/" class="tcc-site-mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <a href="/become-a-member/" class="tcc-site-mobile-cta">Become a member</a>
     </div>
   </header>
 
@@ -178,7 +178,7 @@
             return;
           }
           var m = data.member;
-          var adminCta = m.role === 'admin' ? '<a class="btn btn-ghost" href="/admin">Admin Panel</a>' : '';
+          var adminCta = m.role === 'admin' ? '<a class="btn btn-ghost" href="/admin/">Admin Panel</a>' : '';
           view.innerHTML =
             '<div class="dash">' +
               '<div class="eyebrow">Member Dashboard</div>' +
@@ -192,7 +192,7 @@
               '</div>' +
               '<div class="actions">' +
                 '<a class="btn btn-primary" href="/100-club/">Visit 100 Club</a>' +
-                '<a class="btn btn-ghost" href="/bootcamps/">CERT+</a>' + adminCta +
+                '<a class="btn btn-ghost" href="/cert-plus/">CERT+</a>' + adminCta +
                 '<button class="btn btn-ghost danger" id="logoutBtn">Sign Out</button>' +
               '</div>' +
             '</div>';
