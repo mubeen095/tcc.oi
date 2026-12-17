@@ -289,6 +289,10 @@ function buildChips(sections) {
   return chips.join("\n              ");
 }
 
+function detailMetaDescription(item) {
+  return `A free ${item.title} study roadmap from TCC with staged topics, node notes and browser-based progress tracking. Plan your next skills step.`;
+}
+
 function buildJsonLd(sections) {
   let position = 0;
   const items = [];
@@ -307,9 +311,9 @@ function buildJsonLd(sections) {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "All developer roadmaps",
+      name: "TCC developer and AI career roadmaps",
       description:
-        `A catalog of ${position} TCC roadmaps across roles, skills, and best practices, each with an interactive map and study notes.`,
+        `Explore ${position} free TCC roadmaps across AI, software, data, security and career skills. Interactive study plans with node notes and browser progress.`,
       url: "https://thecodingcompany.io/roadmaps/",
       mainEntity: {
         "@type": "ItemList",
@@ -330,12 +334,12 @@ function buildDetailJsonLd(item, section, graph) {
       "@graph": [
         {
           "@type": "WebPage",
-          name: `${item.title} Roadmap | The Coding Company`,
-          description: item.desc,
+          name: `${item.title} Roadmap | TCC`,
+          description: detailMetaDescription(item),
           url: `https://thecodingcompany.io${detailHref(item)}`,
           isPartOf: {
             "@type": "CollectionPage",
-            name: "All developer roadmaps",
+            name: "TCC developer and AI career roadmaps",
             url: "https://thecodingcompany.io/roadmaps/",
           },
           about: { "@type": "Thing", name: item.title },
@@ -413,6 +417,8 @@ function buildDetailHtml(item, section, sections, total, ctx) {
     })
     .join("\n");
   const phaseLede = graph.phaseLede || "";
+  const detailIntro = `${item.desc ? `${item.desc.trim()} ` : ""}TCC authors this study plan. Node notes name the concept, exercise and outcome for each step; progress stays in your browser.`;
+  const detailDesc = detailMetaDescription(item);
 
   const content = `          <!-- ROADMAP GUIDE HERO -->
           <section class="rd-hero">
@@ -423,8 +429,8 @@ function buildDetailHtml(item, section, sections, total, ctx) {
                 <span aria-current="page">${esc(item.title)}</span>
               </nav>
               <p class="rd-eyebrow">${esc(section.label)} roadmap</p>
-              <h1 class="rd-title">${esc(item.title)} <span class="serif-i">roadmap</span></h1>
-              <p class="rd-sub">${esc(item.desc)}</p>
+              <h1 class="rd-title">${esc(item.title)} <span class="serif-i">roadmap</span>.</h1>
+              <p class="rd-sub">${esc(detailIntro)}</p>
               ${metaHtml}
               <div class="rd-actions">
                 <a class="rd-btn" href="#roadmap-map">Open the map <span aria-hidden="true">&darr;</span></a>
@@ -468,6 +474,12 @@ ${relatedLinks}
             </div>
           </section>
 
+          <section class="rd-footer-cta" aria-label="Next step">
+            <div class="rd-wrap">
+              <p>This is a study plan, not an accredited course. Explore related <a href="/cert-plus/">TCC CERT+ credentials</a> or practise interview rounds with <a href="/prep+/">Prep+</a>.</p>
+            </div>
+          </section>
+
 ${ctx.siteFooter}`;
 
   return withTheme(`<!doctype html>
@@ -475,15 +487,15 @@ ${ctx.siteFooter}`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>${esc(item.title)} Roadmap | The Coding Company</title>
-    <meta name="description" content="${esc(item.desc)}" />
+    <title>${esc(item.title)} Roadmap | TCC</title>
+    <meta name="description" content="${esc(detailDesc)}" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io${detailHref(item)}" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
-    <meta property="og:title" content="${esc(item.title)} Roadmap | The Coding Company" />
-    <meta property="og:description" content="${esc(item.desc)}" />
+    <meta property="og:title" content="${esc(item.title)} Roadmap | TCC" />
+    <meta property="og:description" content="${esc(detailDesc)}" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://thecodingcompany.io${detailHref(item)}" />
     <meta property="og:image" content="/tcc-og.png" />
@@ -516,8 +528,8 @@ ${content}
       <nav class="bottom-nav">
         <div class="bottom-nav-inner">
           <a href="/" class="bottom-link"><span>Home</span></a>
-          <a href="/bootcamps/" class="bottom-link"><span>CERT+</span></a>
-          <a href="/placement/" class="bottom-link"><span>Placements</span></a>
+          <a href="/cert-plus/" class="bottom-link"><span>CERT+</span></a>
+          <a href="/placement/" class="bottom-link"><span>Placement</span></a>
           <a href="/projects/" class="bottom-link"><span>Projects</span></a>
           <a href="/roadmaps/" class="bottom-link active"><span>Roadmaps</span></a>
         </div>
@@ -585,13 +597,13 @@ async function main() {
           <section class="rm-hero" aria-labelledby="rm-hero-title">
             <div class="rm-hero-inner">
               <p class="rm-eyebrow">All roadmaps</p>
-              <h1 class="rm-hero-title" id="rm-hero-title">Every path. <span class="serif-i">One place.</span></h1>
-              <p class="rm-hero-sub">${total} TCC roadmaps across roles, skills, and best practices. Open a card to study an interactive map, read node notes, and track progress in your browser.</p>
+              <h1 class="rm-hero-title" id="rm-hero-title">${total} roadmaps. <span class="serif-i">One clear next step.</span></h1>
+              <p class="rm-hero-sub">TCC authors ${total} interactive study roadmaps across roles, skills, beginner foundations and best practices. Each node names the concept, exercise and outcome; progress stays in your browser. These are study plans, not accredited courses.</p>
               <div class="rm-hero-actions">
                 <a class="rm-hero-btn" href="/#home-roadmap">Take the guided path <span aria-hidden="true">&rarr;</span></a>
                 <a class="rm-hero-link" href="/prep+/">Start practising <span aria-hidden="true">&rarr;</span></a>
               </div>
-              <p class="rm-attrib">TCC authors these study plans. Node notes name the concept, exercise and outcome for each step; progress stays in your browser.</p>
+              <p class="rm-attrib">Looking for a credential? <a href="/cert-plus/">Match your roadmap to a role-based credential on TCC CERT+</a>.</p>
             </div>
           </section>
 
@@ -767,6 +779,8 @@ ${siteFooter}`;
       .rd-footer-cta .rd-wrap { padding: 28px; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); }
       .rd-footer-cta h2 { font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
       .rd-footer-cta p { max-width: 44em; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: #8f949d; }
+      .rd-footer-cta a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+      .rd-footer-cta a:hover { color: #3096ff; }
 
       @media (max-width: 900px) {
         .rd-layout { grid-template-columns: 1fr; gap: 28px; }
@@ -871,15 +885,15 @@ ${siteFooter}`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>All Developer Roadmaps | The Coding Company</title>
-    <meta name="description" content="Browse ${total} TCC roadmaps across roles, skills, and best practices. Each guide has an interactive map, node notes and browser-only progress." />
+    <title>Developer &amp; AI Career Roadmaps | TCC</title>
+    <meta name="description" content="Explore ${total} free TCC roadmaps across AI, software, data, security and career skills. Interactive study plans with node notes and browser progress." />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/roadmaps/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#000000" />
-    <meta property="og:title" content="All Developer Roadmaps | The Coding Company" />
-    <meta property="og:description" content="Browse ${total} TCC roadmaps with interactive maps, node notes and browser-only progress." />
+    <meta property="og:title" content="Developer &amp; AI Career Roadmaps | TCC" />
+    <meta property="og:description" content="Explore ${total} free TCC roadmaps across AI, software, data, security and career skills. Interactive study plans with node notes and browser progress." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thecodingcompany.io/roadmaps/" />
     <meta property="og:site_name" content="The Coding Company" />
@@ -913,8 +927,8 @@ ${content}
       <nav class="bottom-nav">
         <div class="bottom-nav-inner">
           <a href="/" class="bottom-link"><span>Home</span></a>
-          <a href="/bootcamps/" class="bottom-link"><span>CERT+</span></a>
-          <a href="/placement/" class="bottom-link"><span>Placements</span></a>
+          <a href="/cert-plus/" class="bottom-link"><span>CERT+</span></a>
+          <a href="/placement/" class="bottom-link"><span>Placement</span></a>
           <a href="/projects/" class="bottom-link"><span>Projects</span></a>
           <a href="/roadmaps/" class="bottom-link active"><span>Roadmaps</span></a>
         </div>

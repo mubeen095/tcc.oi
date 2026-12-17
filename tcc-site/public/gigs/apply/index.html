@@ -21,8 +21,11 @@
         meta.setAttribute('content', '#000000');
       })();
     </script>
-    <title>Apply for Gigs | The Coding Company</title>
-    <meta name="description" content="Apply to The Coding Company's gig network. Get matched with founder-led brands that pay on time, every time." />
+    <title>Apply for Student Gigs | TCC Gigs</title>
+    <meta name="description" content="Apply to join TCC Gigs as a student freelancer. Show your skills, preferred work and availability. A person reviews every application. ₹0 to apply." />
+    <meta property="og:title" content="Apply for Student Gigs | TCC Gigs" />
+    <meta property="og:description" content="Apply to join TCC Gigs as a student freelancer. Show your skills, preferred work and availability. A person reviews every application. ₹0 to apply." />
+    <meta property="og:type" content="website" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/gigs/apply/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -188,8 +191,8 @@
     <main class="apply" id="main-content" tabindex="-1">
       <div class="apply-head">
         <div class="apply-pill"><span class="dot"></span>Apply · Student Gigs</div>
-        <h1 class="apply-h1">Stop chasing gigs.<br /><em class="serif-i">Start getting paid.</em></h1>
-        <p class="apply-sub">The Coding Company connects student freelancers with founder-led brands that pay on time, every time. Top 15% only. Show us what you can ship.</p>
+        <h1 class="apply-h1">Apply as a student freelancer.</h1>
+        <p class="apply-sub">Tell us what you can do and what kind of paid project you want. A person reviews every application and replies within two working days if there is a fit. Students never pay to apply.</p>
       </div>
 
       <div class="apply-card">
@@ -225,14 +228,14 @@
             </select>
           </label>
           <label class="field"><span>GitHub / Portfolio</span><input type="text" id="f-link" name="link" placeholder="Optional but respected" /></label>
-          <label class="field"><span>What can you ship?</span><textarea id="f-mission" name="mission" required placeholder="Show us proof of work. A project, a script, something you built that works. Don't be boring."></textarea></label>
-          <button type="submit" class="btn" id="submitBtn">Submit Application </button>
+          <label class="field"><span>What can you ship?</span><textarea id="f-mission" name="mission" required placeholder="Show us proof of work. A project, a script, something you built that works."></textarea></label>
+          <button type="submit" class="btn" id="submitBtn">Submit application</button>
           <p class="form-status" id="formStatus"></p>
         </form>
       </div>
 
       <a href="/gigs/" class="back-link">← Back to Gigs</a>
-      <p class="apply-note">WARNING: Ghosting is not welcome here</p>
+      <p class="apply-note">No unpaid tests. Scope and pay are agreed in writing before work begins. Applying does not guarantee a gig.</p>
     </main>
 
     <script>
@@ -265,10 +268,10 @@
         }).then(function () {
           form.reset();
           status.className = 'form-status ok';
-          status.textContent = "Application received. We'll match you against the next batch of gigs.";
+          status.textContent = "Application received. A person will review it and reply within two working days if there is a fit.";
         }).catch(function () {
           status.className = 'form-status err';
-          status.textContent = 'Something broke. Try again or DM us on Instagram.';
+          status.textContent = 'Something went wrong. Try again or email hello@thecodingcompany.io.';
         }).finally(function () {
           btn.innerHTML = old;
           btn.disabled = false;

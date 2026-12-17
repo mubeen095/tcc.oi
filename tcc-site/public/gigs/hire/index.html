@@ -21,8 +21,11 @@
         meta.setAttribute('content', '#000000');
       })();
     </script>
-    <title>Hire Student Talent | The Coding Company</title>
-    <meta name="description" content="Hire vetted student freelancers from The Coding Company. Founder-led quality, on-time delivery, every time." />
+    <title>Hire Student Talent for Short Projects | TCC Gigs</title>
+    <meta name="description" content="Hire vetted student freelancers for short, clearly scoped projects. TCC reviews briefs, matches talent and keeps scope and pay terms documented." />
+    <meta property="og:title" content="Hire Student Talent for Short Projects | TCC Gigs" />
+    <meta property="og:description" content="Hire vetted student freelancers for short, clearly scoped projects. TCC reviews briefs, matches talent and keeps scope and pay terms documented." />
+    <meta property="og:type" content="website" />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/gigs/hire/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -154,9 +157,9 @@
 
     <main class="apply" id="main-content" tabindex="-1">
       <div class="apply-head">
-        <div class="apply-pill"><span class="dot"></span>Hire · The Crew</div>
-        <h1 class="apply-h1">Hire builders who <em class="serif-i">ship.</em></h1>
-        <p class="apply-sub">Vetted student freelancers from the top 15% of applicants. Founder-led quality, on-time delivery, on-time payment terms. Tell us what you need built.</p>
+        <div class="apply-pill"><span class="dot"></span>Hire · TCC Gigs</div>
+        <h1 class="apply-h1">Hire student talent for real work.</h1>
+        <p class="apply-sub">Bring a clearly scoped project. We review the brief, match it to student skills and help set scope, timeline and pay before work starts.</p>
       </div>
 
       <div class="apply-card">
@@ -200,13 +203,13 @@
               </select>
             </label>
           </div>
-          <button type="submit" class="btn" id="submitBtn">Submit Request </button>
+          <button type="submit" class="btn" id="submitBtn">Submit brief</button>
           <p class="form-status" id="formStatus"></p>
         </form>
       </div>
 
       <a href="/gigs/" class="back-link">← Back to Gigs</a>
-      <p class="apply-note">Every crew member is vetted. Every payment is on time, or we cover it.</p>
+      <p class="apply-note">We do not promise a specific number of applicants or outcomes. TCC is not an employment agency for these gigs; the engagement is between the brand and the student under agreed terms.</p>
     </main>
 
     <script>
@@ -239,7 +242,7 @@
         }).then(function () {
           form.reset();
           status.className = 'form-status ok';
-          status.textContent = "Request received. We'll line up the right crew and reply within 48 hours.";
+          status.textContent = "Request received. We will review the brief and reply by email.";
         }).catch(function () {
           status.className = 'form-status err';
           status.textContent = 'Something broke. Try again or email us directly.';

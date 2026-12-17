@@ -1,1062 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-<script>
-var gform;gform||(document.addEventListener("gform_main_scripts_loaded",function(){gform.scriptsLoaded=!0}),document.addEventListener("gform/theme/scripts_loaded",function(){gform.themeScriptsLoaded=!0}),window.addEventListener("DOMContentLoaded",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>"function"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn("The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1."),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener("gform_main_scripts_loaded",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener("gform/theme/scripts_loaded",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener("DOMContentLoaded",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook("action",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook("filter",o,r,e,t)},doAction:function(o){gform.doHook("action",o,arguments)},applyFilters:function(o){return gform.doHook("filter",o,arguments)},removeAction:function(o,r){gform.removeHook("action",o,r)},removeFilter:function(o,r,e){gform.removeHook("filter",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+"_"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){"function"!=typeof(t=o.callable)&&(t=window[t]),"action"==r?t.apply(null,e):e[0]=t.apply(null,e)})),"filter"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});
-</script>
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Preload Fonts -->
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-  
-  <!-- Bootstrap CSS -->
-  <link href="/cert-plus/wp-content/themes/aicerts/css/bootstrap.min.css" rel="stylesheet" type="text/css">
-  <link href="/cert-plus/wp-content/themes/aicerts/css/owl.carousel.min.css" rel="stylesheet" type="text/css">
-  <link href="/cert-plus/wp-content/themes/aicerts/css/aos.css" rel="stylesheet" type="text/css">
-  <link href="/cert-plus/wp-content/themes/aicerts/css/base.css" rel="stylesheet" type="text/css">
-  <link rel="icon" type="image/x-icon" href="/cert-plus/wp-content/themes/aicerts/images/favicon.ico">
-
-  <title>AI CERTs AI Partner Program for Training Providers - Become ATP</title>
-  
-  
-    <!-- Google tag (gtag.js) --> 
-  
-  <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-8GBWG0T19Y'); </script>
-
-  <!-- Google Tag Manager -->
-    
-  <!-- End Google Tag Manager -->
-    
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
-
-	<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ -->
-	<title>AI CERTs AI Partner Program for Training Providers - Become ATP</title>
-	<meta name="description" content="AI CERTs helps AI training companies scale fast with AI certifications, sales tools &amp; flexible delivery built for corporate training. Join AI CERTs&#039; ATP model." />
-	
-	<meta property="og:locale" content="en_US" />
-	<meta property="og:type" content="article" />
-	<meta property="og:title" content="AI CERTs AI Partner Program for Training Providers - Become ATP" />
-	<meta property="og:description" content="AI CERTs helps AI training companies scale fast with AI certifications, sales tools &amp; flexible delivery built for corporate training. Join AI CERTs&#039; ATP model." />
-	
-	<meta property="og:site_name" content="AICERTs - Empower with AI Certifications" />
-	<meta property="article:modified_time" content="2026-10-01T15:51:49+00:00" />
-	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.aicerts.ai\/authorized-training-partner\/","url":"https:\/\/www.aicerts.ai\/authorized-training-partner\/","name":"AI CERTs AI Partner Program for Training Providers - Become ATP","isPartOf":{"@id":"https:\/\/www.aicerts.ai\/#website"},"datePublished":"2025-04-19T09:13:13+00:00","dateModified":"2026-10-01T15:51:49+00:00","description":"AI CERTs helps AI training companies scale fast with AI certifications, sales tools & flexible delivery built for corporate training. Join AI CERTs' ATP model.","breadcrumb":{"@id":"https:\/\/www.aicerts.ai\/authorized-training-partner\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.aicerts.ai\/authorized-training-partner\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/www.aicerts.ai\/authorized-training-partner\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.aicerts.ai\/"},{"@type":"ListItem","position":2,"name":"Authorized Training Partner"}]},{"@type":"WebSite","@id":"https:\/\/www.aicerts.ai\/#website","url":"https:\/\/www.aicerts.ai\/","name":"AICERTs","description":"AI certifications, Blockchain certifications, Bitcoin","publisher":{"@id":"https:\/\/www.aicerts.ai\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.aicerts.ai\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.aicerts.ai\/#organization","name":"AICERTs","url":"https:\/\/www.aicerts.ai\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.aicerts.ai\/#\/schema\/logo\/image\/","url":"https:\/\/www.aicerts.ai\/wp-content\/uploads\/2024\/03\/1698769935106.png","contentUrl":"https:\/\/www.aicerts.ai\/wp-content\/uploads\/2024\/03\/1698769935106.png","width":200,"height":200,"caption":"AICERTs"},"image":{"@id":"https:\/\/www.aicerts.ai\/#\/schema\/logo\/image\/"}}]}</script>
-	<!-- / Yoast SEO plugin. -->
-
-
-<link rel='dns-prefetch' href='' />
-<link rel='dns-prefetch' href='' />
-<style id="wp-img-auto-sizes-contain-inline-css">
-img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
-/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
-</style>
-<style id="wp-block-library-inline-css">
-:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-color]){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
-
-/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
-</style>
-<style id="classic-theme-styles-inline-css">
-/*! This file is auto-generated */
-.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
-/*# sourceURL=/wp-includes/css/classic-themes.min.css */
-</style>
-
-<style id="global-styles-inline-css">
-:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
-/*# sourceURL=global-styles-inline-css */
-</style>
-
-<link rel='stylesheet' id='gf-s3-upload-ui-css' href='/cert-plus/wp-content/plugins/aicerts-gf-to-s3/css/s3-upload-ui.css' media='1' />
-<link rel='stylesheet' id='aisearch3-css' href='/cert-plus/wp-content/plugins/aisearch3/css/aisearch3.css' media='all' />
-<style id="dominant-color-styles-inline-css">
-img[data-dominant-color]:not(.has-transparency) { background-color: var(--dominant-color); }
-/*# sourceURL=dominant-color-styles-inline-css */
-</style>
-<link rel='stylesheet' id='awsm-jobs-general-css' href='/cert-plus/wp-content/plugins/wp-job-openings/assets/css/general.min.css?ver=4.3.1' media='all' />
-<link rel='stylesheet' id='awsm-jobs-style-css' href='/cert-plus/wp-content/plugins/wp-job-openings/assets/css/style.min.css?ver=4.3.1' media='all' />
-<link rel='stylesheet' id='htmlwp-style-css' href='/cert-plus/wp-content/themes/aicerts/style.css?ver=4532e24d800e02f53208863b711bda0d' media='all' />
-<script id="jquery-core-js" src="/cert-plus/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
-<script id="jquery-migrate-js" src="/cert-plus/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
-<meta name="generator" content="auto-sizes 1.8.0">
-<meta name="generator" content="dominant-color-images 1.3.0">
-			<!-- DO NOT COPY THIS SNIPPET! Start of Page Analytics Tracking for HubSpot WordPress plugin v11.3.85-->
-			<script class="hsq-set-content-id" data-content-id="standard-page">
-				var _hsq = _hsq || [];
-				_hsq.push(["setContentType", "standard-page"]);
-			</script>
-			<!-- DO NOT COPY THIS SNIPPET! End of Page Analytics Tracking for HubSpot WordPress plugin -->
-			<meta name="generator" content="performance-lab 4.2.0; plugins: auto-sizes, dominant-color-images, embed-optimizer, image-prioritizer, speculation-rules">
-<meta name="generator" content="speculation-rules 1.7.0">
-<meta name="generator" content="optimization-detective 1.0.0-beta7; url_metric_groups={0:populated, 480:populated, 600:populated, 782:complete}">
-<meta name="generator" content="embed-optimizer 1.0.0-beta6">
-<meta name="generator" content="image-prioritizer 1.0.0-beta4">
-<link rel="icon" href="/assets/img/tcc-favicon-32.png" sizes="32x32" />
-<link rel="icon" href="/assets/img/tcc-favicon-32.png" sizes="192x192" />
-<link rel="apple-touch-icon" href="/assets/img/tcc-favicon-32.png" />
-<meta name="msapplication-TileImage" content="/assets/img/tcc-favicon-32.png" />
-<style id="wp-custom-css">
-.company-list-section.section-space-y.top-company-learner-section{
-	display:none;
-}
-
-.whatapp-connect {
-    
-    display: none;
-}
-</style>
-    <link href="/cert-plus/wp-content/themes/aicerts/css/style.css?t=1796626379" rel="stylesheet" type="text/css">
-  <link href="/cert-plus/wp-content/themes/aicerts/css/home2.css?t=1796626379" rel="stylesheet" type="text/css">
-  <link href="/cert-plus/wp-content/themes/aicerts/css/media.css?t=1796626379" rel="stylesheet" type="text/css">
-
-    <!-- Paste this right before your closing head tag -->
-
-<link rel='stylesheet' id='gp-advanced-phone-field-css' href='/cert-plus/wp-content/plugins/gp-advanced-phone-field/styles/frontend.min.css?ver=1.1.13' media='all' />
-<link rel='stylesheet' id='gravity_forms_theme_reset-css' href='/cert-plus/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-reset.min.css?ver=3.2.3.1' media='all' />
-<link rel='stylesheet' id='gravity_forms_theme_foundation-css' href='/cert-plus/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-foundation.min.css?ver=3.2.3.1' media='all' />
-<link rel='stylesheet' id='gravity_forms_theme_framework-css' href='/cert-plus/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-theme-framework.min.css?ver=3.2.3.1' media='all' />
-<link rel='stylesheet' id='gravity_forms_orbital_theme-css' href='/cert-plus/wp-content/plugins/gravityforms/assets/css/dist/gravity-forms-orbital-theme.min.css?ver=3.2.3.1' media='all' />
-
-<link data-od-added-tag rel="preload" fetchpriority="high" as="image" href="https://cdn.aicerts.ai/wp-content/uploads/2026/11/AI-CERTs-R-Logo-ASC-scaled.png" media="screen and (600px &lt; width &lt;= 782px)">
-<link data-od-added-tag rel="preload" fetchpriority="high" as="image" href="/cert-plus/wp-content/themes/aicerts/images/atp-banner.webp" media="screen and (width &lt;= 480px)">
-  <link rel="stylesheet" href="/cert-plus/assets/tcc/aicerts-dark.css" />
-  <link rel="stylesheet" href="/cert-plus/assets/tcc/shell.css" />
-  <link rel="stylesheet" href="/cert-plus/assets/tcc/legacy.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>Page moved | TCC CERT+</title>
+  <meta name="description" content="CERT+ training partnerships has moved to /partners/ on The Coding Company website." />
+  <link rel="canonical" href="https://thecodingcompany.io/partners/" />
+  <meta property="og:title" content="Page moved | TCC CERT+" />
+  <meta property="og:description" content="CERT+ training partnerships has moved to /partners/ on The Coding Company website." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thecodingcompany.io/partners/" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="/cert-plus/assets/css/cert-plus.css" />
+  <link rel="stylesheet" href="/cert-plus/assets/css/certifications.css" />
+  <link rel="stylesheet" href="/cert-plus/assets/css/extras.css" />
+  <link rel="stylesheet" href="/cert-plus/assets/css/dark.css" />
+  <meta http-equiv="refresh" content="0;url=/partners/" />
 </head>
-<body class="certplus-shell wp-singular page-template page-template-templates page-template-tpl-atp page-template-templatestpl-atp-php page page-id-31567 wp-theme-aicerts legacy-certplus" data-theme="dark" id="main">
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <aside class="tcc-sidebar" aria-label="The Coding Company">
-    <div class="tcc-sidebar-head">
-      <a href="/" class="tcc-sidebar-brand">thecodingcompany</a>
-    </div>
-    <nav class="tcc-sidebar-nav" aria-label="Primary">
-      <a href="/" class="tcc-sidebar-link"><span class="tcc-label">Home</span></a>
-      <a href="/cert-plus/" class="tcc-sidebar-link"><span class="tcc-label">CERT+</span></a>
-      <a href="/prep+/companies/" class="tcc-sidebar-link"><span class="tcc-label">Prep+</span></a>
-      <a href="/projects/" class="tcc-sidebar-link"><span class="tcc-label">Projects</span></a>
-      <a href="/domains" class="tcc-sidebar-link"><span class="tcc-label">Domains</span></a>
-      <a href="/roadmaps/" class="tcc-sidebar-link"><span class="tcc-label">Roadmaps</span></a>
-    </nav>
-    <div class="tcc-sidebar-bottom">
-      <a href="/webinars" class="tcc-sidebar-webinars">Webinars</a>
-      <a href="/login" class="tcc-sidebar-login"><span>Member Login</span></a>
-    </div>
-  </aside>
-
-  <header class="tcc-mobile-header">
-    <a href="/" class="tcc-mobile-brand">thecodingcompany</a>
-    <div class="tcc-mobile-actions">
-      <a href="/login" class="tcc-mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
-      <a href="/become-a-member" class="tcc-mobile-cta">Become a member</a>
+<body class="cp-page">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/cert-plus/">TCC <span>CERT+</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/cert-plus/certifications/">Certifications</a>
+        <a href="/cert-plus/roles/">Role Guides</a>
+        <a href="/cert-plus/courses/">Courses</a>
+        <a href="/cert-plus/blogs/">Guides</a>
+        <a href="/cert-plus/business-home/">For Business</a>
+        <a href="/cert-plus/about-us/">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary-outline btn-ghost-head" href="/cert-plus/ai-score/" style="padding:10px 18px;font-size:14px">AI Readiness Check</a>
+        <a class="btn btn-primary" href="/cert-plus/certifications/" style="padding:10px 18px;font-size:14px">Get Certified</a>
+        <button class="mobile-menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
-
-  <nav class="tcc-bottom-nav" aria-label="Mobile">
-    <div class="tcc-bottom-inner">
-      <a href="/" class="tcc-bottom-link"><span>Home</span></a>
-      <a href="/cert-plus/" class="tcc-bottom-link"><span>CERT+</span></a>
-      <a href="/prep+/companies/" class="tcc-bottom-link"><span>Prep+</span></a>
-      <a href="/projects/" class="tcc-bottom-link"><span>Projects</span></a>
-      <a href="/roadmaps/" class="tcc-bottom-link"><span>Roadmaps</span></a>
-    </div>
-  </nav>
-
-  <div id="main-container" class="aos-all">
-    
-    <div class="getcertifiedbtn">
-                </div>
-
-          
-                  
-<section class="banner-video-section imgbanner atp-banner">
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+    <a href="/cert-plus/certifications/">Certifications</a>
+    <a href="/cert-plus/roles/">Role Guides</a>
+    <a href="/cert-plus/courses/">Courses</a>
+    <a href="/cert-plus/blogs/">Guides</a>
+    <a href="/cert-plus/business-home/">For Business</a>
+    <a href="/cert-plus/about-us/">About</a>
+    <a href="/cert-plus/certifications/" style="color:#7fb4ff">Get Certified →</a>
+  </div>
+  <main>
+<section class="cp-section"><div class="container"><div class="x-split"><div><span class="cp-eyebrow">Page moved</span><h1 class="cp-title">This page has <em>moved.</em></h1><p class="cp-lede">CERT+ training partnerships has been consolidated into the current TCC website. You are being redirected to the replacement page.</p><div class="cp-actions"><a class="btn btn-primary" href="/partners/">Continue to the current page</a><a class="btn btn-primary-outline" href="/cert-plus/">Back to CERT+</a></div></div><div class="x-panel"><span class="x-kicker">Why this changed</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0">TCC CERT+ now publishes only current, TCC-owned information. Legacy programme, partner and news pages that could not be verified were consolidated rather than left online with inaccurate claims.</p></div></div></div></section>
+  </main>
+  <footer class="site-footer">
     <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <div class="video-banner-cnt text-center">
-            <p class="fw-medium fs-2 mb-3 mx-auto">Accelerate Your AI Training Portfolio – Trusted, Certified, Ready</p>
-            <h1>Join the AI CERTs® <span class="primary_color">Authorized Training Partner</span> (ATP) Program</h1>
-            <p class="mx-auto">Offer real, vendor-aligned, role-focused, certification-backed AI programs. Fill classes fast. 
-Launch in days - not months</p>
-                          <a href="/cert-plus/become-an-authorized-partner/" class="btn btn-primary">Become an Authorized Training Partner</a>
-                                  </div>
+      <div class="footer-grid">
+        <div class="footer-about-col">
+          <a class="footer-brand" href="/cert-plus/">TCC <span>CERT+</span></a>
+          <p class="footer-about">Role-based AI credentials from The Coding Company. Industry credentials designed to show what you can do — not a government licence or a job guarantee.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Certifications</h4>
+          <a href="/cert-plus/certifications/">All Certifications</a>
+          <a href="/cert-plus/certifications/essentials/">AI Essentials</a>
+          <a href="/cert-plus/certifications/business/">Business</a>
+          <a href="/cert-plus/certifications/executive/">Executive</a>
+          <a href="/cert-plus/certifications/security/">Security</a>
+          <a href="/cert-plus/certifications/data-robotics/">Data &amp; Robotics</a>
+          <a href="/cert-plus/roles/">Role Guides</a>
+          <a href="/cert-plus/courses/">Short Courses</a>
+        </div>
+        <div class="footer-col">
+          <h4>Programmes</h4>
+          <a href="/cert-plus/business-home/">For Business</a>
+          <a href="/cert-plus/ai-score/">AI Readiness Check</a>
+          <a href="/cert-plus/ai-score-tool/">Readiness Self-Assessment</a>
+          <a href="/cert-plus/roi/">ROI Calculator</a>
+          <a href="/cert-plus/ai-certs-labs/">CERT+ Labs</a>
+          <a href="/diagnostic/">Placement Diagnostic</a>
+          <a href="/placement/">Placement Partner</a>
+          <a href="/prep+/">Prep+ Practice</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="/cert-plus/blogs/">Guides</a>
+          <a href="/cert-plus/insights/">Insights</a>
+          <a href="/cert-plus/tag/">Topics</a>
+          <a href="/blog/">TCC Blog</a>
+          <a href="/roadmaps/">Roadmaps</a>
+          <a href="/projects/">Projects</a>
+          <a href="/ai-courses-for/">AI Courses by Industry</a>
+          <a href="/verify/">Verify Our Claims</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="/cert-plus/about-us/">About TCC CERT+</a>
+          <a href="/contact/">Contact</a>
+          <a href="/careers/">Careers</a>
+          <a href="/partners/">Partners</a>
+          <a href="/outcomes/">Outcomes</a>
+          <a href="/cert-plus/recertification/">Credential Validity</a>
+          <a href="/cert-plus/recertification-request-form/">Credential Request</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms-of-service/">Terms of Service</a>
+          <a href="/refund-policy/">Refund Policy</a>
+          <a href="/verify/what-we-dont-claim/">What We Do Not Claim</a>
+          <a href="/verify/rubric/">Marking Rubric</a>
+          <a href="/verify/exam/">Assessment Format</a>
+          <a href="/cert-plus/token/">Credential Record</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 The Coding Company. TCC CERT+ is an industry credential, not a government licence or regulated qualification.</p>
+        <div class="footer-bottom-links">
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/terms-of-service/">Terms</a>
+          <a href="/refund-policy/">Refunds</a>
+          <a href="/contact/">Contact</a>
         </div>
       </div>
     </div>
-</section><!-- Banner End -->
-
-<section class="RichText cmn-section common-section">
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <div class="RichTextContent text-center">
-          <h2>The AI Moment is Now - And Everyone Needs to Be AI-Ready </h2>
-          <p>AI is transforming industries, reshaping job roles, and upending client expectations. Training companies that move fast have a massive opportunity - but building credible AI courses from scratch takes time, money, and subject matter expertise. </p>
-          <h3>That’s where  <span class="primary_color">AI</span> CERTs® comes in.</h3>
-          <p>As part of our AI partner program, you get access to a powerful, vendor-neutral portfolio of job-role-specific AI certification programs - and the ability to start delivering them immediately, even if you don’t have AI instructors on staff yet. </p>
-          <p>Just <strong>plug in, promote,</strong> and <strong>profit</strong> - while helping clients become AI-Ready with industry-recognized, role-based AI certifications. </p>
-                  </div>
-      </div>
-    </div>
-  </div>
-</section><!-- RichText End -->
-
-<section class="atp-img-with-text common-section">
-  <div class="container">
-    <div class="row g-4 g-lg-5">
-      <div class="col-lg-4">
-        <div class="atp-img-card">
-                      <img class="w-100" src="https://cdn.aicerts.ai/wp-content/uploads/2025/11/atp1.webp" alt="ATP" loading="lazy">
-                  </div>
-      </div>
-      <div class="col-lg-8">
-        <div class="atp-img-content">
-          <h2>Why Become an AI CERTs® <span class="primary_color">ATP</span>? </h2>
-          <h4>Whether you're a general training provider or specialized in IT, legal, healthcare, or finance - AI CERTs® helps you expand into the fast-growing artificial intelligence certification training space with: </h4>
-          <ul>
-<li><strong>Vendor-Neutral, Role-Based Certifications:</strong> No platform bias. Just real-world, cross-industry AI fluency.</li>
-<li><strong>Short, High-Impact Courses:</strong> Most certifications are one-day &#8211; ideal for tight budgets and busy professionals.</li>
-<li><strong>Course + Online Exam = One Price:</strong> Every certification includes a proctored exam at no additional cost, self-paced or instructor-led.</li>
-<li><strong>Deliver Immediately via Shared Class Schedule:</strong> Resell seats into other ATPs’ classes on day one. No instructors required to start.</li>
-<li><span data-teams="true"><strong>Complement Your Existing Catalog:</strong> Add AI courses alongside other vendor or industry offerings (including Microsoft, AWS, CompTIA, and Google).</span></li>
-</ul>
-        </div>
-                <a href="/cert-plus/become-an-authorized-partner/" class="btn btn-primary mt-3">Become an Authorized Training Partner</a>
-            </div>
-      
-    </div>
-  </div>
-</section><!-- ImgText End -->
-
-<section class="atp-img-with-text common-section">
-  <div class="container">
-    <div class="row g-4 g-lg-5">
-      <div class="col-lg-4">
-        <div class="atp-img-card">
-                      <img class="w-100" src="https://cdn.aicerts.ai/wp-content/uploads/2025/11/atp2.webp" alt="ATP" loading="lazy">
-                  </div>
-      </div>
-      <div class="col-lg-8">
-        <div class="atp-img-content">
-          <h2>What You’ll Offer Learners </h2>
-          <h4>AI CERTs® certification programs help professionals become AI-Ready in their current job -not just someday in the future.</h4>
-          <ul>
-<li><strong>AI+ Developer™</strong> &#8211; For IT, data, and technical teams</li>
-<li><strong>AI+ Executive <span data-teams="true">Fundamentals</span>™</strong> &#8211; For leadership and decision-makers</li>
-<li><strong>AI+ Healthcare™</strong> &#8211; For clinical staff, administrators, and healthcare IT</li>
-<li><strong>AI+ Educator™</strong> &#8211; For trainers, L&amp;D teams, and academic staff</li>
-<li><strong>AI+ Essentials™</strong> &#8211; For professionals across business, finance, HR, legal</li>
-</ul>
-          <h5 class="primary_color mt-3">All certification programs include:</h5>
-          <ul>
-<li>Professionally built courseware: video, eBook, podcast, AI Mentor, case labs</li>
-<li>Online proctored certification exam &#8211; always included</li>
-<li>One-day ILT or self-paced formats</li>
-<li>One-year learner access with automatic updates</li>
-<li>Vendor-neutral, role-based focus &#8211; built to ANSI ISO 17024:2012 standards</li>
-</ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section><!-- ImgText End -->
-
-<section class="BenefitsBusiness common-section">
-  <div class="container">
-    <div class="section-header text-center mb-4">
-      <h2>Benefits for Your Training <span class="primary_color">Business</span></h2>
-      <p>The Authorized Training Partner (ATP) program is designed for flexibility, speed, and scale:</p>
-    </div>
-    <div class="row g-4">
-                      <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-          <div class="BBCard h-100">
-            <h4 class="primary_color">Diversify Into New Markets</h4>
-            <p>Diversify Into New Markets With certifications across IT, finance, healthcare, law, and more—you can serve customers outside your traditional footprint without needing in-house SMEs. This is ideal for AI training companies looking to scale. </p>
-          </div>
-        </div><!-- BBCard  End -->
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-          <div class="BBCard h-100">
-            <h4 class="primary_color">Scale How You Want</h4>
-            <p>Resell only, deliver only, or do a hybrid. Offer public or private corporate classes. </p>
-          </div>
-        </div><!-- BBCard  End -->
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-          <div class="BBCard h-100">
-            <h4 class="primary_color">Instructor Freedom</h4>
-            <p>Use your own trainers when ready, or continue reselling from other ATPs’ active delivery schedules.</p>
-          </div>
-        </div><!-- BBCard  End -->
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-          <div class="BBCard h-100">
-            <h4 class="primary_color">Marketing & Sales Playbooks</h4>
-            <p>Done-for-you campaigns, webinars-in-a-box, email templates, and promotional graphics.</p>
-          </div>
-        </div><!-- BBCard  End -->
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-          <div class="BBCard h-100">
-            <h4 class="primary_color">Flexible Revenue Models</h4>
-            <p>Choose reseller margins, licensing options, or referral models that fit your business.</p>
-          </div>
-        </div><!-- BBCard  End -->
-                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6">
-          <div class="BBCard h-100">
-            <h4 class="primary_color">Partner Strategy Community</h4>
-            <p>Join live monthly calls and collaborate with fellow ATPs to share wins and go-to-market strategies.</p>
-          </div>
-        </div><!-- BBCard  End -->
-                  </div>
-  </div>
-</section><!-- BenefitsBusiness  End -->
-
-<section class="ATPSuccess common-section">
-  <div class="container">
-    <div class="section-heading text-center mt-4 mb-5">
-      <h2>The ATP Success System: <span class="primary_color">Plug In. Promote. Profit.</span> </h2>
-    </div>
-    <div class="row justify-content-lg-between g-4 g-lg-5">
-                        <div class="col-xl-3 col-lg-4">
-            <div class="exam_step text-center">
-              <div class="step_card">
-                <h4 class="fs-3 fw-semibold">Step</h4>
-                <h3 class="fs-2 fw-semibold">01</h3>
-              </div>
-              <div class="step_info">
-                <h3 class="primary_color mb-2">Plug In</h3>
-                <p>Access the complete AI CERTs® catalog - courses, exams, and instructor kits are ready now.</p>
-              </div>
-            </div>
-          </div>
-                <div class="col-xl-3 col-lg-4">
-            <div class="exam_step text-center">
-              <div class="step_card">
-                <h4 class="fs-3 fw-semibold">Step</h4>
-                <h3 class="fs-2 fw-semibold">02</h3>
-              </div>
-              <div class="step_info">
-                <h3 class="primary_color mb-2">Promote</h3>
-                <p>Use our marketing tools to drive leads. Resell scheduled classes or build your own calendar.</p>
-              </div>
-            </div>
-          </div>
-                <div class="col-xl-3 col-lg-4">
-            <div class="exam_step text-center">
-              <div class="step_card">
-                <h4 class="fs-3 fw-semibold">Step</h4>
-                <h3 class="fs-2 fw-semibold">03</h3>
-              </div>
-              <div class="step_info">
-                <h3 class="primary_color mb-2">Profit</h3>
-                <p>Deliver certification programs or resell into other ATPs’ classes - either way, you’re in business today.</p>
-              </div>
-            </div>
-          </div>
-                </div>
-  </div>
-</section><!-- ATPSuccess  End -->
-
-<!-- section class="common-section ATP-Meetup" id="readytohelp">
-  <div class="container maxwidth">
-    <div class="row">
-      <div class="col-12">
-        <div class="ab-meetup-card">
-					<div class="ab-meetupimg">
-                          <img alt="" src="https://cdn.aicerts.ai/wp-content/uploads/2025/11/meetupimg.webp">
-            					</div>
-					<div class="ab-meetupimg-cnt">
-						<h3></h3>
-						<p class="white_text fw-bold">We’ll help you launch fast, sell confidently, and grow your training revenue—whether you deliver, resell, or both. Our ATP model supports AI for corporate training, giving you instant credibility in an evolving market.</p>
-            <ul class="help-point">
-                                            <li>
-                <strong>Fill Out the ATP Interest Form</strong><br>
-                Tell us about your goals and how you want to grow              </li>
-                                        </ul> 
-            <p>
-                          <a href="/cert-plus/become-an-authorized-partner/" class="btn btn-primary me-lg-3">Fill the ATP Interest Form</a>
-                        </p>
-          </div>
-				</div>
-      </div>
-    </div>
-  </div>
-</section --><!-- AB-Meetup  End -->
-
-
-
-<!-- Past Events Highlights -->
-    		<section class="UpcomingEvents eventscarousel cmn-sliderdots offsetarrow">
-			<div class="container common-cnt">
-				<h2>ATP Events <span class="primary_color">Highlights</span></h2>
-				<div class="">
-				<div class="owl-carousel owl-theme">
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/07/Event-thumb-02.jpg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>18-Dec-2026| 2 PM SGT</span> </div>
-																													</div>
-																			<h4>Use the Year-End Lull to Launch Certified AI Training in APAC - No Curriculum Build, Live in 30 Days, Ready Before January Enquiries Arrive</h4>
-																												<p class="d-none">This webinar is for training, L&D, consulting organisations, and academic institutions across the APAC region looking to enter the AI certification market and grow revenue.
-
-Enterprise AI adoption across APAC is accelerating faster than most training providers can build for internally, and enterprises are actively looking for credible training partners who can deliver structured, credentialed programmes right now. For training companies in the region, this is a first-mover opportunity. The providers who establish themselves now will own the relationships that sustain for years.
-
-AI CERTs is trusted by 1M+ learners across 90+ countries, through 300+ authorized training partners delivering 70+ job-role AI certifications.
-
-What you'll learn:
-
-- Which enterprise AI training needs are creating the most immediate demand across APAC right now
-- How training providers in the region are winning enterprise AI certification contracts today
-- How to add certified AI training to your catalog in 30 days - without building curriculum or exam infrastructure
-- What the commercial model behind an AI CERTs ATP partnership looks like, and what you can earn from your first cohort
-
-Spots are limited - register now and walk away with a clear plan for positioning your training business at the centre of APAC's AI transformation.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/8017966392100/WN_aEap5Hb2QOW91dnyyWK4VQ" rel="nofollow"><button class="btn btn-primary">Become a Partner</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/07/jpeg-optimizer_Event-thumb-01-1.jpg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>23-Dec-2026| 3 PM GST </span> </div>
-																													</div>
-																			<h4>Fill Your First Certified AI Cohort in MEA - No Curriculum Build, Launch in 30 Days, Before the New Training Year Begins</h4>
-																												<p class="d-none">This webinar is for training, L&D, consulting organisations, and academic institutions across the Middle East and Africa region looking to enter the AI certification market and grow revenue.
-
-Enterprises across MEA are under enormous pressure to build AI-capable workforces, and most are actively looking for credible training partners who can deliver structured, credentialed programmes right now. For training companies in the region, this is a first-mover opportunity. The providers who establish themselves now will own the relationships that sustain for years.
-
-AI CERTs is trusted by 1M+ learners across 90+ countries, through 300+ authorized training partners delivering 70+ job-role AI certifications.
-
-What you'll learn:
-
-- Which enterprise AI training needs are creating the most immediate demand across MEA right now
-- How training providers in the region are winning enterprise AI certification contracts today
-- How to add certified AI training to your catalog in 30 days - without building curriculum or exam infrastructure
-- What the commercial model behind an AI CERTs ATP partnership looks like, and what you can earn from your first cohort
-
-Spots are limited - register now and walk away with a clear plan for positioning your training business at the centre of MEA's AI transformation.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/6517966392181/WN_JI1ly4JvQrur4teqoI5ADQ" rel="nofollow"><button class="btn btn-primary">Become a Partner</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/07/Event-thumb-02.jpg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>29-Dec-2026| 2 PM SGT</span> </div>
-																													</div>
-																			<h4>Make Certified AI Training Your First Win of 2027 in APAC - No Curriculum Build, Live in 30 Days, Before Q1 Pipelines Fill</h4>
-																												<p class="d-none">
-This webinar is for training, L&D, consulting organisations, and academic institutions across the APAC region looking to enter the AI certification market and grow revenue.
-
-Enterprise AI adoption across APAC is accelerating faster than most training providers can build for internally, and enterprises are actively looking for credible training partners who can deliver structured, credentialed programmes right now. For training companies in the region, this is a first-mover opportunity. The providers who establish themselves now will own the relationships that sustain for years.
-
-AI CERTs is trusted by 1M+ learners across 90+ countries, through 300+ authorized training partners delivering 70+ job-role AI certifications.
-
-What you'll learn:
-
-- Which enterprise AI training needs are creating the most immediate demand across APAC right now
-- How training providers in the region are winning enterprise AI certification contracts today
-- How to add certified AI training to your catalog in 30 days - without building curriculum or exam infrastructure
-- What the commercial model behind an AI CERTs ATP partnership looks like, and what you can earn from your first cohort
-
-Spots are limited - register now and walk away with a clear plan for positioning your training business at the centre of APAC's AI transformation.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/7617966392008/WN_pmcfWNvFSnCsdGUaE0KhIg" rel="nofollow"><button class="btn btn-primary">Become a Partner</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/07/jpeg-optimizer_Event-thumb-01-1.jpg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>30-Dec-2026| 3 PM GST </span> </div>
-																													</div>
-																			<h4>Be the Certified AI Partner MEA Clients Call First in 2027 - No Curriculum Build, Live in 30 Days, While Competitors Are Still Planning</h4>
-																												<p class="d-none">
-This webinar is for training, L&D, consulting organisations, and academic institutions across the Middle East and Africa region looking to enter the AI certification market and grow revenue.
-
-Enterprises across MEA are under enormous pressure to build AI-capable workforces, and most are actively looking for credible training partners who can deliver structured, credentialed programmes right now. For training companies in the region, this is a first-mover opportunity. The providers who establish themselves now will own the relationships that sustain for years.
-
-AI CERTs is trusted by 1M+ learners across 90+ countries, through 300+ authorized training partners delivering 70+ job-role AI certifications.
-
-What you'll learn:
-
-- Which enterprise AI training needs are creating the most immediate demand across MEA right now
-- How training providers in the region are winning enterprise AI certification contracts today
-- How to add certified AI training to your catalog in 30 days - without building curriculum or exam infrastructure
-- What the commercial model behind an AI CERTs ATP partnership looks like, and what you can earn from your first cohort
-
-Spots are limited - register now and walk away with a clear plan for positioning your training business at the centre of MEA's AI transformation.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/8917966392148/WN_KvG8Abz6SaqgMcygIk4PjQ" rel="nofollow"><button class="btn btn-primary">Become a Partner</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/12/AI-CERTs-1ApexLearn-1-2.jpeg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>08-Jan-2027| 1:00 PM ET</span> </div>
-																													</div>
-																			<h4>AI-Ready in 2027: Role-Based AI Certifications That Advance Your Career</h4>
-																												<p class="d-none">This webinar is for working professionals and career changers building AI skills, managers and business leaders, and HR and L&D leaders planning AI upskilling for their teams.
-
-AI skills are fast becoming a baseline expectation for hiring and promotion, but with so many courses on offer, it's hard to know which credentials employers value and which one fits your role. This 60-minute live session maps the AI skills employers are looking for in 2027 and shows how to choose the right role-based certification to advance your career.
-
-This session is co-hosted by AI CERTs and 1ApexLearn, bringing together AI CERTs' global certification framework with 1ApexLearn's trusted training expertise.
-
-What you'll learn:
-
-- The AI skills landscape in 2027 and what employers are looking for
-- How to choose the right AI CERTs certification for your role, across AI+ Foundation™, AI+ Prompt Engineer Level 1™, AI+ Agent™ and AI+ Executive™
-- What agentic AI means for professionals and organisations, and why AI agents matter now
-- How to get certified through 1ApexLearn
-- Live Q&A with our experts
-
-Stay till the end for a limited-time attendee offer on AI CERTs certifications through 1ApexLearn, plus a free consultation with a 1ApexLearn advisor.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/7017962411866/WN_esGqccXzTyGbDYjVBijsXw#/registration" rel="nofollow"><button class="btn btn-primary">Register Now</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/10/Partner-Event-banner-5-2.jpeg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>21-Jan-2027| 12:00 PM PST </span> </div>
-																													</div>
-																			<h4>Prompt Like a Pro: Turn Better Prompts into Better AI Results </h4>
-																												<p class="d-none">This webinar is for corporate professionals across Canada who use AI tools at work but aren’t getting consistent, high-quality results. Educators and academic professionals are also welcome to join.
-
-Most people treat AI like a search engine, typing in a quick request and settling for whatever comes back. The real difference between average and excellent AI output is the prompt. This practical session shows how to write stronger prompts and turn them into better results, with a focus on everyday corporate tasks.
-
-This session is co-hosted by AI CERTs and CCI Learning, bringing together AI CERTs’ global certification framework with CCI Learning’s trusted training expertise.
-
-What you’ll learn:
-- Why most AI outputs disappoint, and how the prompt is usually the real problem
-- The core principles behind prompts that consistently deliver better results
-- Practical prompting techniques for everyday corporate tasks such as emails, reports, summaries, and analysis
-- How the AI+ Prompting Fundamentals™ certification, designed by AI CERTs, helps professionals build and prove this skill
-
-Join us live and stay connected for the next webinar in the series.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/1217942200110/WN_WNRcIqghT3Ka1Baxb9oDsw#/registration" rel="nofollow"><button class="btn btn-primary">Register Now</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/10/Partner-Event-banner-5-2.jpeg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>21-Jan-2027| 12:00 PM EST </span> </div>
-																													</div>
-																			<h4>Prompt Like a Pro: Turn Better Prompts into Better AI Results </h4>
-																												<p class="d-none">This webinar is for corporate professionals across Canada who use AI tools at work but aren’t getting consistent, high-quality results. Educators and academic professionals are also welcome to join.
-
-Most people treat AI like a search engine, typing in a quick request and settling for whatever comes back. The real difference between average and excellent AI output is the prompt. This practical session shows how to write stronger prompts and turn them into better results, with a focus on everyday corporate tasks.
-
-This session is co-hosted by AI CERTs and CCI Learning, bringing together AI CERTs’ global certification framework with CCI Learning’s trusted training expertise.
-
-What you’ll learn:
-- Why most AI outputs disappoint, and how the prompt is usually the real problem
-- The core principles behind prompts that consistently deliver better results
-- Practical prompting techniques for everyday corporate tasks such as emails, reports, summaries, and analysis
-- How the AI+ Prompting Fundamentals™ certification, designed by AI CERTs, helps professionals build and prove this skill
-
-Join us live and stay connected for the next webinar in the series.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/9317942200406/WN_dpTSoZYNQgixvZiSr9MYHQ#/registration" rel="nofollow"><button class="btn btn-primary">Register Now</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-				        						<div class="events_card">
-							<div class="event_grid">
-								<div class="event_image">
-																			<img loading="lazy" class="img-responsive" src="https://cdn.aicerts.ai/wp-content/uploads/2026/10/AI-CERTs-Rhaynex-AI-Academy-2.jpeg" alt="Event">
-																	</div>
-								<div class="event_info">
-									<div class="event_datelocation mb-3">
-																					<div><img loading="lazy" src="/cert-plus/wp-content/themes/aicerts/images/icon-calendar.svg" alt="" class="me-1" /> <span>24-Feb-2027| 6:00 PM EST </span> </div>
-																													</div>
-																			<h4>Prompt Like a Pro: How Can AI Transform Your Everyday Workflows? </h4>
-																												<p class="d-none">This webinar is for supply chain and operations professionals, business owners, entrepreneurs, working professionals, career changers, job seekers, and beginners who want to understand how AI can make their everyday work faster and easier.
-
-Most people have heard what AI can do, but far fewer know how to apply it to the tasks they handle every day. This live session cuts through the theory and shows how AI and generative AI can be used in real workflows, with no technical background required.
-
-This session is co-hosted by AI CERTs and Rhaynex AI Academy, bringing together AI CERTs’ global certification framework with Rhaynex AI Academy’s trusted training expertise.
-
-What you’ll learn:
-
-- The fundamentals of AI and generative AI, explained in plain language
-- Practical ways to apply AI to everyday workplace tasks
-- Live demonstrations of AI-powered workflows you can start using right away
-- How AI is being applied across supply chain operations
-- How the AI+ Supply Chain Practitioner™ certification, designed by AI CERTs, helps professionals build and prove practical AI skills
-
-Stay till the end for 50% off instructor-led courses when you enrol in the AI+ Supply Chain Practitioner™ certification.</p>
-									                  										<div class="d-flex justify-content-between align-items-center atpbuttonsgroup">
-                      											  <a href="https://us06web.zoom.us/webinar/register/WN_w2fEOL-DQ1SgsjZBzgnkdg#/registration" rel="nofollow"><button class="btn btn-primary">Register Now</button></a>
-                                            										</div>
-                  								</div>
-							</div>
-						</div>
-					
-								</div>
-				</div>
-				<!--#RowEnd-->
-			</div>
-		</section>
-    	
-
-
-<!-- Past Events Highlights -->
-	
-
-<section class="common-section atp-commitment-card">
-  <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <div class="ab-commitment-card">
-          
-                        <img loading="lazy" alt="Icon" src="/cert-plus/wp-content/themes/aicerts/images/icon-relationship.svg">
-                      <div class="ab-commitment-cnt">
-            <h3>Real Partners. Real Results.</h3>
-            <p class="white_text">ATP partners are filling classes, reaching new industries, and generating revenue from day one - all without building a single course or hiring AI experts. You can too.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section><!-- ATP-Real  End -->
-
-<section class="common-section PartnershipFrom d-none">
-  <div class="container">
-    <div class="FormATP gravity-page_form">
-      
-                <div class='gf_browser_chrome gform_wrapper gform-theme gform-theme--foundation gform-theme--framework gform-theme--orbital' data-form-theme='orbital' data-form-index='0' id='gform_wrapper_25' ><style>#gform_wrapper_25[data-form-index="0"].gform-theme{--gf-color-primary: #204ce5;--gf-color-primary-rgb: 32, 76, 229;--gf-color-primary-contrast: #fff;--gf-color-primary-contrast-rgb: 255, 255, 255;--gf-color-primary-darker: #001AB3;--gf-color-primary-lighter: #527EFF;--gf-color-secondary: #fff;--gf-color-secondary-rgb: 255, 255, 255;--gf-color-secondary-contrast: #112337;--gf-color-secondary-contrast-rgb: 17, 35, 55;--gf-color-secondary-darker: #F5F5F5;--gf-color-secondary-lighter: #FFFFFF;--gf-color-out-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-out-ctrl-light-rgb: 17, 35, 55;--gf-color-out-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-out-ctrl-light-lighter: #F5F5F5;--gf-color-out-ctrl-dark: #585e6a;--gf-color-out-ctrl-dark-rgb: 88, 94, 106;--gf-color-out-ctrl-dark-darker: #112337;--gf-color-out-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-color-in-ctrl: #fff;--gf-color-in-ctrl-rgb: 255, 255, 255;--gf-color-in-ctrl-contrast: #112337;--gf-color-in-ctrl-contrast-rgb: 17, 35, 55;--gf-color-in-ctrl-darker: #F5F5F5;--gf-color-in-ctrl-lighter: #FFFFFF;--gf-color-in-ctrl-primary: #204ce5;--gf-color-in-ctrl-primary-rgb: 32, 76, 229;--gf-color-in-ctrl-primary-contrast: #fff;--gf-color-in-ctrl-primary-contrast-rgb: 255, 255, 255;--gf-color-in-ctrl-primary-darker: #001AB3;--gf-color-in-ctrl-primary-lighter: #527EFF;--gf-color-in-ctrl-light: rgba(17, 35, 55, 0.1);--gf-color-in-ctrl-light-rgb: 17, 35, 55;--gf-color-in-ctrl-light-darker: rgba(104, 110, 119, 0.35);--gf-color-in-ctrl-light-lighter: #F5F5F5;--gf-color-in-ctrl-dark: #585e6a;--gf-color-in-ctrl-dark-rgb: 88, 94, 106;--gf-color-in-ctrl-dark-darker: #112337;--gf-color-in-ctrl-dark-lighter: rgba(17, 35, 55, 0.65);--gf-radius: 3px;--gf-font-size-secondary: 14px;--gf-font-size-tertiary: 13px;--gf-icon-ctrl-number: url("data:image/svg+xml,%3Csvg width='8' height='14' viewBox='0 0 8 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 0C4.26522 5.96046e-08 4.51957 0.105357 4.70711 0.292893L7.70711 3.29289C8.09763 3.68342 8.09763 4.31658 7.70711 4.70711C7.31658 5.09763 6.68342 5.09763 6.29289 4.70711L4 2.41421L1.70711 4.70711C1.31658 5.09763 0.683417 5.09763 0.292893 4.70711C-0.0976311 4.31658 -0.097631 3.68342 0.292893 3.29289L3.29289 0.292893C3.48043 0.105357 3.73478 0 4 0ZM0.292893 9.29289C0.683417 8.90237 1.31658 8.90237 1.70711 9.29289L4 11.5858L6.29289 9.29289C6.68342 8.90237 7.31658 8.90237 7.70711 9.29289C8.09763 9.68342 8.09763 10.3166 7.70711 10.7071L4.70711 13.7071C4.31658 14.0976 3.68342 14.0976 3.29289 13.7071L0.292893 10.7071C-0.0976311 10.3166 -0.0976311 9.68342 0.292893 9.29289Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-select: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.292893 0.292893C0.683417 -0.097631 1.31658 -0.097631 1.70711 0.292893L5 3.58579L8.29289 0.292893C8.68342 -0.0976311 9.31658 -0.0976311 9.70711 0.292893C10.0976 0.683417 10.0976 1.31658 9.70711 1.70711L5.70711 5.70711C5.31658 6.09763 4.68342 6.09763 4.29289 5.70711L0.292893 1.70711C-0.0976311 1.31658 -0.0976311 0.683418 0.292893 0.292893Z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-icon-ctrl-search: url("data:image/svg+xml,%3Csvg width='640' height='640' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M256 128c-70.692 0-128 57.308-128 128 0 70.691 57.308 128 128 128 70.691 0 128-57.309 128-128 0-70.692-57.309-128-128-128zM64 256c0-106.039 85.961-192 192-192s192 85.961 192 192c0 41.466-13.146 79.863-35.498 111.248l154.125 154.125c12.496 12.496 12.496 32.758 0 45.254s-32.758 12.496-45.254 0L367.248 412.502C335.862 434.854 297.467 448 256 448c-106.039 0-192-85.962-192-192z' fill='rgba(17, 35, 55, 0.65)'/%3E%3C/svg%3E");--gf-ctrl-border-color: #686e77;--gf-ctrl-size: var(--gf-ctrl-size-md);--gf-ctrl-label-color-primary: #112337;--gf-ctrl-label-color-secondary: #112337;--gf-ctrl-choice-size: var(--gf-ctrl-choice-size-md);--gf-ctrl-checkbox-check-size: var(--gf-ctrl-checkbox-check-size-md);--gf-ctrl-radio-check-size: var(--gf-ctrl-radio-check-size-md);--gf-ctrl-btn-font-size: var(--gf-ctrl-btn-font-size-md);--gf-ctrl-btn-padding-x: var(--gf-ctrl-btn-padding-x-md);--gf-ctrl-btn-size: var(--gf-ctrl-btn-size-md);--gf-ctrl-btn-border-color-secondary: #686e77;--gf-ctrl-btn-bg-color-hover-tertiary: #EBEBEB;--gf-field-img-choice-size: var(--gf-field-img-choice-size-md);--gf-field-img-choice-card-space: var(--gf-field-img-choice-card-space-md);--gf-field-img-choice-check-ind-size: var(--gf-field-img-choice-check-ind-size-md);--gf-field-img-choice-check-ind-icon-size: var(--gf-field-img-choice-check-ind-icon-size-md);--gf-field-pg-steps-number-color: rgba(17, 35, 55, 0.8);}</style><div id='gf_25' class='gform_anchor' tabindex='-1'></div>
-                        <div class='gform_heading'>
-                            <p class='gform_description'></p>
-							<p class='gform_required_legend'></p>
-                        </div><form method='post' enctype='multipart/form-data' target='gform_ajax_frame_25' id='gform_25'  action='/cert-plus/authorized-training-partner/#gf_25' data-formid='25' novalidate><div class='gf_invisible ginput_recaptchav3' data-sitekey='6LdYoFUqAAAAADUwoqRP3NcJ789Jdc9xw25B9TgO' data-tabindex='0'><input id="input_9b48af71799115f6b78731a6140e5222" class="gfield_recaptcha_response" type="hidden" name="input_9b48af71799115f6b78731a6140e5222" value=""/></div>
-                        <div class='gform-body gform_body'><div id='gform_fields_25' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fill'><div id="field_25_15" class="gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible"><label id='gfield_label_25_15' class='gfield_label gform-field-label' for='input_25_15'><span class='gform-field-label__text'>Facebook</span></label><div class='ginput_container'><input name='input_15' id='input_25_15' type='text' value='' autocomplete='new-password'/></div><div class='gfield_description' id='gfield_description_25_15'>This field is for validation purposes and should be left unchanged.</div></div><div id="field_25_14" class="gfield gfield--type-text gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible" data-group-id="9f0f2078" data-field-span="12"><label id='gfield_label_25_14' class='gfield_label gform-field-label' for='input_25_14'><span class='gform-field-label__text'>First Name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_14' id='input_25_14' type='text' value='' class='large'     aria-required="true" aria-invalid="false"   /></div></div><div id="field_25_12" class="gfield gfield--type-text gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible" data-group-id="4cdfb5f6" data-field-span="12"><label id='gfield_label_25_12' class='gfield_label gform-field-label' for='input_25_12'><span class='gform-field-label__text'>Last Name</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_12' id='input_25_12' type='text' value='' class='large'     aria-required="true" aria-invalid="false"   /></div></div><div id="field_25_3" class="gfield gfield--type-email gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible" data-group-id="454055e6" data-field-span="12"><label id='gfield_label_25_3' class='gfield_label gform-field-label' for='input_25_3'><span class='gform-field-label__text'>Email</span><span class="gfield_required"><span class="gfield_required gfield_required_asterisk">*</span></span></label><div class='ginput_container ginput_container_email'>
-                            <input name='input_3' id='input_25_3' type='email' value='' class='large'    aria-required="true" aria-invalid="false"  />
-                        </div></div><div id="field_25_4" class="gfield gfield--type-phone gfield--phone-format-international gfield--width-full field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible" data-group-id="5f18cc9a" data-field-span="12"><label id='gfield_label_25_4' class='gfield_label gform-field-label' for='input_25_4'><span class='gform-field-label__text'>Mobile Number</span></label><div class='ginput_container ginput_container_phone'><input name='input_4' id='input_25_4' type='tel' value='' class='large'    aria-invalid="false"    /></div></div></div></div><div class='gform-footer gform_footer top_label'> <button type='submit' id='gform_submit_button_25' class='gform_button button' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' >Submit</button> <input type='hidden' name='gform_ajax' value='form_id=25&amp;title=&amp;description=1&amp;tabindex=0&amp;theme=orbital&amp;styles=[]&amp;hash=329b0401b5ab1079c642f61de1c5185d' />
-            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_25' value='iframe' />
-            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_25' id='gform_theme_25' value='orbital' />
-            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_25' id='gform_style_settings_25' value='[]' />
-            <input type='hidden' class='gform_hidden' name='is_submit_25' value='1' />
-            <input type='hidden' class='gform_hidden' name='gform_submit' value='25' />
-            
-            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='USD' value='l8q/3ls+CTDr1COY6kI2fJIriM7jXkVXJ0S1vZU36NGKMfBwPm+g9PmBndgxWfiNix0+da+b2Tgj4oH9YCcWATOPhQrL1c8tWzHhufZN+MM6XF8=' />
-            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />
-            <input type='hidden' class='gform_hidden' name='state_25' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcIjAxZGNiNTgzMThjZmQ2ZDFmODQwMjhjZjQ5MTZkZTE2YzMzODJlZmNiNjVhYmNhMDVjOTFhYjcyMTk5NmIxMjZcIixcIjU0NjQ4N2I2ZmFkZTQxNWIzZjFmODJjZTVhNmY0ZDZjZjI4ZjdhZTQ4ZGNhODk0MWMxYzY2ZmZhZTk1MDU4MWNcIixcImY5MDFjZTdjZjk0OGY1NGY3YzQ4OWFiYmQxY2NkMmY0YTlkY2QxNzUxMDA2YzkyYjcyYzZlOWYwZGQ2ZmZmMjJcIl0sXCJnZm9ybV90aGVtZVwiOlwiMjllOTFiMjgzMmVlYWM4NmYyZmMyYWZmMTU3YjIzODQwZTk4Yjk1YjhkNDAxNjFjZGMwNzk2ZjRhMTMwNDZhOFwiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcImQ5ZGU0ZTg3ZjRiNDk1OTVlZjZhMGMwOWE4MGIyZDAyYjVlYWU2NWFmZDVlM2E2ZjFhOTU1ZjI1NDg2OWNhMDZcIixcImZvcm1faWRcIjpcImU5YWUwYzg2YWIzNmY1NjI3NTM2YjZlZjM2ODMyZjE1MDE2YzdkNTA4MDA1MDJiZTUwY2RkOGM0OGZhZDNmOTZcIixcInVybFwiOlwiMDA5NzI4Mzk2ODBjNjcyODY2YzJhNjkxZWViNjhlOTdmZjMxNThkYzg0ZTIyYjc4OWMzOGJmY2NkNzJhNDY4NFwiLFwic3RhdGVfdGltZXN0YW1wXCI6XCI0YTc5OWI0YTViZjZkM2JjZTI5MWQ1MTk3NTlhZjM3YzQyZTg3MDgwYmE2YWMyNGNhOGUwM2JkYzNlYTlhMjE0XCJ9IiwiOGI4ZjE5Y2Y2NGI3MTc1NGVlMjUxYjQyZmYwNzhiZTY1NmEwZmVkMDY1YjViODU4ZjI5NmU1YmVjNmZmMGExNiIsMTc5NzEyNjYyNF0=' />
-            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_25' id='gform_target_page_number_25' value='0' />
-            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_25' id='gform_source_page_number_25' value='1' />
-            <input type='hidden' name='gform_field_values' value='' />
-            
-        </div>
-                        </form>
-                        </div>
-		                <iframe style='display:none;width:0px;height:0px;' src='about:blank' name='gform_ajax_frame_25' id='gform_ajax_frame_25' title='This iframe contains the logic required to handle Ajax powered Gravity Forms.'></iframe>
-		                <script>
-gform.initializeOnLoaded( function() {jQuery('#gform_ajax_frame_25').on('load',function(){var contents = jQuery(this).contents().find('*').html();var is_postback = contents.indexOf('GF_AJAX_POSTBACK') >= 0;if(!is_postback){return;}var form_content = jQuery(this).contents().find('#gform_wrapper_25');var is_confirmation = jQuery(this).contents().find('#gform_confirmation_wrapper_25').length > 0;var is_redirect = contents.indexOf('gformRedirect(){') >= 0;var is_form = form_content.length > 0 && ! is_redirect && ! is_confirmation;var mt = parseInt(jQuery('html').css('margin-top'), 10) + parseInt(jQuery('body').css('margin-top'), 10) + 100;if(is_redirect){jQuery('#gform_25').append(contents);if(window['gformRedirect']) {gformRedirect();}return;}if(is_form){jQuery('#gform_wrapper_25').html(form_content.html());if(form_content.hasClass('gform_validation_error')){jQuery('#gform_wrapper_25').addClass('gform_validation_error');} else {jQuery('#gform_wrapper_25').removeClass('gform_validation_error');}setTimeout( function() { /* delay the scroll by 50 milliseconds to fix a bug in chrome */ jQuery(document).scrollTop(jQuery('#gform_wrapper_25').offset().top - mt); }, 50 );var current_page = jQuery('#gform_source_page_number_25').val();jQuery(document).trigger('gform_page_loaded', [25, current_page]);window['gf_submitting_25'] = false;}else{var confirmation_content = jQuery(this).contents().find('.GF_AJAX_POSTBACK').html();if(!confirmation_content){confirmation_content = contents;}jQuery('#gform_wrapper_25').replaceWith(confirmation_content);jQuery(document).scrollTop(jQuery('#gf_25').offset().top - mt);jQuery(document).trigger('gform_confirmation_loaded', [25]);if(window.gform && gform.pagination && gform.pagination.removePageQueryArg){gform.pagination.removePageQueryArg(25);}window['gf_submitting_25'] = false;wp.a11y.speak(jQuery('#gform_confirmation_message_25').text());}jQuery(document).trigger("gform_pre_post_render", [{ formId: "25", currentPage: "current_page", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_25" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_25";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_25" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 25, current_page );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );} );
-</script>
-    </div>
-  </div>
-</section><!-- PartnershipFrom  End -->
-
-<section class="common-section ATP-cta_banner">
-  <div class="cta-overaly">
-    <div class="container">
-      <h4>AI CERTs<sup>®</sup> – Vendor-Aligned, Role-Focused, Certification-Backed Programs for Modern Training Providers</h4>
-      <h2 class="primary_color">Plug In. Promote. Profit. Help your clients become AI-Ready.</h2>
-    </div>
-  </div>
-</section>
-
-<!--Commit Test-->
-<!--Footer-->
-<script>
-jQuery('a[href^="#"]').on('click', function(e) {
-  e.preventDefault();
-
-  var targetId = jQuery(this).attr('href'); // gets the href value like #section1
-  var $target = jQuery(targetId);
-
-  if ($target.length) {
-    var targetOffset = $target.offset().top;
-    var scrollOffset = targetOffset - 100; // adjust for fixed header if needed
-
-    jQuery('html, body').animate({
-      scrollTop: scrollOffset
-    }, 600);
-  }
-});
-jQuery(document).ready(function(){
-  // jQuery('#toggleBtn').click(function() {
-  //   jQuery('#exploreevent').toggle();
-  // });
-});
-
-
-</script>
-<style type="text/css">.seofooter h2{font-size:14px; font-family: 'Istok Web', sans-serif; color: #000; text-align:center; margin: 0 0 10px; Display: none;}</style>
-<div class="seofooter">
-<h2>Authorized Training Partner | Become an Authorized Partner | AI Partner Program</h2>
-</div>
-<footer class="tcc-footer" aria-label="The Coding Company footer">
-    <div class="tcc-footer-brand">
-      <img src="/assets/img/tcc-logo.png" alt="The Coding Company" />
-      <p>AI capability, made provable. CERT+ is a TCC programme.</p>
-    </div>
-
-    <div class="tcc-footer-grid">
-      <div class="tcc-footer-col">
-        <h3>Programs</h3>
-        <a href="/cert-plus/">CERT+</a>
-        <a href="/prep+/companies/">Prep+ practice</a>
-        <a href="/placement/">Placement programme</a>
-        <a href="/projects/">Projects</a>
-        <a href="/gigs">Gigs</a>
-        <a href="/domains">Domains</a>
-        <a href="/worksim/">WorkSim (pilot)</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Prepare</h3>
-        <a href="/prep+/companies/">Company patterns</a>
-        <a href="/prep+/aptitude/">Aptitude &amp; Reasoning</a>
-        <a href="/prep+/programming/">Programming</a>
-        <a href="/prep+/dsa/">DSA Patterns</a>
-        <a href="/prep+/mcq/">Technical MCQs</a>
-        <a href="/prep+/mock-tests/">Mock Tests</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Resources</h3>
-        <a href="/blog">Blog &amp; guides</a>
-        <a href="/ai-courses-for/">AI courses by role</a>
-        <a href="/blog/role-based-ai-certifications-vs-generic.html">CERT+ vs generic certificates</a>
-        <a href="/blog/how-to-get-ai-internship-2026.html">Get an AI internship</a>
-        <a href="/webinars">AI career sessions</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Company</h3>
-        <a href="/careers/">Careers</a>
-        <a href="/diagnostic/">Placement diagnostic</a>
-        <a href="/verify/">Verify our claims</a>
-        <a href="/partners/">Partners</a>
-        <a href="/contact">Contact us</a>
-        <a href="/login">Login</a>
-        <a href="/terms-of-service">Terms of use</a>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/refund-policy/">Refund Policy</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>CERT+ archive</h3>
-        <a href="/cert-plus/news/">News</a>
-        <a href="/cert-plus/press-release/">Press releases</a>
-        <a href="/cert-plus/aict-advisory-board/">Advisory board</a>
-        <a href="/cert-plus/careers/">CERT+ careers</a>
-        <a href="/cert-plus/case-studies/">Case studies</a>
-      </div>
-      <div class="tcc-footer-col">
-        <h3>Talk to us</h3>
-        <a href="https://wa.me/919182160152" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:hello@thecodingcompany.io">hello@<wbr>thecodingcompany.io</a>
-        <a href="mailto:admissions@thecodingcompany.io">admissions@<wbr>thecodingcompany.io</a>
-        <a href="https://www.linkedin.com/company/112741155/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/thecodingcompany.io/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-    </div>
-
-    <div class="tcc-footer-bottom">
-      <p>&copy; 2022 The Coding Company. All rights reserved.</p>
-      <a href="/privacy-policy">Privacy &middot; Terms</a>
-    </div>
-    <p class="tcc-footer-legal">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a> &middot; <a href="https://wa.me/919182160152" target="_blank" rel="noopener">+91 91821 60152</a></p>
   </footer>
-</div>
-<!-- <script src="/cert-plus/wp-content/themes/aicerts/js/jquery-3.7.1.min.js" ></script> -->
-<script src="/cert-plus/wp-content/themes/aicerts/js/bootstrap.bundle.min.js" defer></script>
-<script src="/cert-plus/wp-content/themes/aicerts/js/owl.carousel.js"></script>
-<script src="/cert-plus/wp-content/themes/aicerts/js/aos.js" ></script>
-<!-- <script src="/cert-plus/wp-content/themes/aicerts/js/easyResponsiveTabs.js" defer></script>  -->
-<script>
-   AOS.init({
-     easing: 'ease-in-out-sine'
-   });
-</script>
-
-<script type="speculationrules">
-{"prerender":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/aicerts/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prerender, .no-prerender a"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"moderate"}]}
-</script>
-  <script>
-  // $(document).ready(function(){
-  //   $('.themeswitch').html('');
-  // });
-  </script>
-  <script id="gf-s3-upload-js-extra">
-var gfS3Data = {"formId":"29","uploadFieldId":"51","hiddenFieldId":"52"};
-//# sourceURL=gf-s3-upload-js-extra
-</script>
-<script id="gf-s3-upload-js" src="/cert-plus/wp-content/plugins/aicerts-gf-to-s3/s3-upload.js?ver=1797126622"></script>
-<script id="email-otp-script-js-extra">
-var emailOtpAjax = {"ajax_url":"https://www.aicerts.ai/wp-admin/admin-ajax.php"};
-//# sourceURL=email-otp-script-js-extra
-</script>
-<script id="email-otp-script-js" src="/cert-plus/wp-content/plugins/aicertsotpverification/email-otp.js"></script>
-<script id="aictw-trainer-sponsor-courses-js-extra">
-var AICTWTrainerSponsorData = {"formId":"29","sponsorFieldId":"15","courseFieldId":"25","maxAdditionalYes":"10","maxAdditionalNo":"1","sponsoredCourses":["AI+ Foundation \u2013 English","AI+ Everyone \u2013 English","AI+ Executive \u2013 English","AI+ Prompt Engineer Level 1 \u2013 English"]};
-//# sourceURL=aictw-trainer-sponsor-courses-js-extra
-</script>
-<script id="aictw-trainer-sponsor-courses-js" src="/cert-plus/wp-content/plugins/aict-trainer-lms-course-integration/assets/js/aictw-trainer-sponsor-courses.js?ver=1796626371"></script>
-<script id="aisearch3-js-extra">
-var aisearch3_params = {"search_url":"/cert-plus/search"};
-//# sourceURL=aisearch3-js-extra
-</script>
-<script id="aisearch3-js" src="/cert-plus/wp-content/plugins/aisearch3/js/aisearch3.js"></script>
-<script id="leadin-script-loader-js-js-extra">
-var leadin_wordpress = {"userRole":"visitor","pageType":"page","leadinPluginVersion":"11.3.85"};
-//# sourceURL=leadin-script-loader-js-js-extra
-</script>
-
-<script id="rtrar.appLocal-js-extra">
-var rtafr = {"rules":""};
-//# sourceURL=rtrar.appLocal-js-extra
-</script>
-<script id="rtrar.appLocal-js" src="/cert-plus/wp-content/plugins/real-time-auto-find-and-replace/assets/js/rtafar.local.js?ver=2.0.2"></script>
-<script id="awsm-job-scripts-js-extra">
-var awsmJobsPublic = {"ajaxurl":"https://www.aicerts.ai/wp-admin/admin-ajax.php","is_tax_archive":"","is_search":"","job_id":"0","wp_max_upload_size":"5000000","deep_linking":{"search":true,"spec":true,"pagination":true},"i18n":{"loading_text":"Loading...","form_error_msg":{"general":"Error in submitting your application. Please try again later!","file_validation":"The file you have selected is too large.","captcha_failed":"reCAPTCHA failed to load. Please check your configuration."}},"vendors":{"selectric":true,"jquery_validation":true},"is_homepage":"","block_nonce":"29e43fd49b","view_count_nonce":"7921fdf224"};
-//# sourceURL=awsm-job-scripts-js-extra
-</script>
-<script id="awsm-job-scripts-js" src="/cert-plus/wp-content/plugins/wp-job-openings/assets/js/script.min.js?ver=4.3.1"></script>
-<script id="custom-ajax-script-js-extra">
-var ajax_object = {"ajax_url":"https://www.aicerts.ai/wp-admin/admin-ajax.php"};
-//# sourceURL=custom-ajax-script-js-extra
-</script>
-<script id="custom-ajax-script-js" src="/cert-plus/wp-content/themes/aicerts/js/custom.js?ver=1796626380"></script>
-<script id="my-ajax-pagination-js-extra">
-var ajaxpagination = {"ajaxurl":"https://www.aicerts.ai/wp-admin/admin-ajax.php"};
-//# sourceURL=my-ajax-pagination-js-extra
-</script>
-<script id="my-ajax-pagination-js" src="/cert-plus/wp-content/themes/aicerts/js/ajax-pagination.js"></script>
-<script id="gforms_recaptcha_recaptcha-js-extra">
-var gforms_recaptcha_recaptcha_strings = {"nonce":"c9fb9fd70e","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"/cert-plus/wp-content/plugins/gravityforms/images/spinner.svg","connection_type":"classic","disable_badge":"1","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6LdYoFUqAAAAADUwoqRP3NcJ789Jdc9xw25B9TgO"};
-//# sourceURL=gforms_recaptcha_recaptcha-js-extra
-</script>
-
-<script data-wp-strategy="defer" defer id="gforms_recaptcha_frontend-js" src="/cert-plus/wp-content/plugins/gravityformsrecaptcha/js/frontend.min.js?ver=2.2.3"></script>
-<script id="rtrar.app-js" src="/cert-plus/wp-content/plugins/real-time-auto-find-and-replace/assets/js/rtafar.app.min.js?ver=2.0.2"></script>
-<script id="wp-dom-ready-js" src="/cert-plus/wp-includes/js/dist/dom-ready.min.js?ver=a06281ae5cf5500e9317"></script>
-<script id="wp-hooks-js" src="/cert-plus/wp-includes/js/dist/hooks.min.js?ver=7496969728ca0f95732d"></script>
-<script id="wp-i18n-js" src="/cert-plus/wp-includes/js/dist/i18n.min.js?ver=781d11515ad3d91786ec"></script>
-<script id="wp-i18n-js-after">
-wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
-//# sourceURL=wp-i18n-js-after
-</script>
-<script id="wp-a11y-js" src="/cert-plus/wp-includes/js/dist/a11y.min.js?ver=af934e5259bc51b8718e"></script>
-<script id="gform_json-js" defer='defer' src="/cert-plus/wp-content/plugins/gravityforms/js/jquery.json.min.js?ver=3.2.3.1"></script>
-<script id="gform_gravityforms-js-extra">
-var gform_i18n = {"datepicker":{"wdOffset":1,"helpTextShort":"Press F1 for help","helpText":"Press the arrow keys to navigate by day, PageUp and PageDown to navigate by month, Alt+PageUp and Alt+PageDown to navigate by year, or Escape to cancel.","openOnFocusHelpText":"Press Down arrow to browse the calendar, or Escape to close.","tooltipTxt":"Press Escape to cancel","disabledTxt":"Disabled","markedTxt":"Selected","prevTxt":"Previous","nextTxt":"Next","monthTxt":"Month","yearTxt":"Year","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"days":[{"s":"S","l":"Sunday"},{"s":"M","l":"Monday"},{"s":"T","l":"Tuesday"},{"s":"W","l":"Wednesday"},{"s":"T","l":"Thursday"},{"s":"F","l":"Friday"},{"s":"S","l":"Saturday"}]}};
-var gf_legacy_multi = [];
-var gform_gravityforms = {"strings":{"invalid_file_extension":"This type of file is not allowed. Must be one of the following:","file_uploaded":"File uploaded","delete_file":"Delete this file","in_progress":"in progress","file_exceeds_limit":"File exceeds size limit","illegal_extension":"This type of file is not allowed.","max_reached":"Maximum number of files reached","unknown_error":"There was a problem while saving the file on the server","currently_uploading":"Please wait for the uploading to complete","cancel":"Cancel","cancel_upload":"Cancel this upload","cancelled":"Cancelled","error":"Error","message":"Message"},"vars":{"images_url":"/cert-plus/wp-content/plugins/gravityforms/images"}};
-var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"/cert-plus/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"e2558bf925d9b6a4ae52cc0b36da8381","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
-var gf_global = {"gf_currency_config":{"name":"U.S. Dollar","symbol_left":"$","symbol_right":"","symbol_padding":"","thousand_separator":",","decimal_separator":".","decimals":2,"code":"USD"},"base_url":"/cert-plus/wp-content/plugins/gravityforms","number_formats":[],"version_hash":"e2558bf925d9b6a4ae52cc0b36da8381","countries":{"AF":"Afghanistan","AX":"\u00c5land Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire, Sint Eustatius and Saba","BA":"Bosnia and Herzegovina","BW":"Botswana","BV":"Bouvet Island","BR":"Brazil","IO":"British Indian Ocean Territory","BN":"Brunei Darussalam","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","CV":"Cabo Verde","KH":"Cambodia","CM":"Cameroon","CA":"Canada","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CX":"Christmas Island","CC":"Cocos Islands","CO":"Colombia","KM":"Comoros","CD":"Congo, Democratic Republic of the","CG":"Congo","CK":"Cook Islands","CR":"Costa Rica","CI":"C\u00f4te d'Ivoire","HR":"Croatia","CU":"Cuba","CW":"Cura\u00e7ao","CY":"Cyprus","CZ":"Czechia","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","SZ":"Eswatini","ET":"Ethiopia","FK":"Falkland Islands","FO":"Faroe Islands","FJ":"Fiji","FI":"Finland","FR":"France","GF":"French Guiana","PF":"French Polynesia","TF":"French Southern Territories","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GI":"Gibraltar","GR":"Greece","GL":"Greenland","GD":"Grenada","GP":"Guadeloupe","GU":"Guam","GT":"Guatemala","GG":"Guernsey","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HM":"Heard Island and McDonald Islands","VA":"Holy See","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IM":"Isle of Man","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JE":"Jersey","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"Korea, Democratic People's Republic of","KR":"Korea, Republic of","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Lao People's Democratic Republic","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","YT":"Mayotte","MX":"Mexico","FM":"Micronesia","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MS":"Montserrat","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NC":"New Caledonia","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NU":"Niue","NF":"Norfolk Island","MK":"North Macedonia","MP":"Northern Mariana Islands","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine, State of","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PN":"Pitcairn","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RE":"R\u00e9union","RO":"Romania","RU":"Russian Federation","RW":"Rwanda","BL":"Saint Barth\u00e9lemy","SH":"Saint Helena, Ascension and Tristan da Cunha","KN":"Saint Kitts and Nevis","LC":"Saint Lucia","MF":"Saint Martin","PM":"Saint Pierre and Miquelon","VC":"Saint Vincent and the Grenadines","WS":"Samoa","SM":"San Marino","ST":"Sao Tome and Principe","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SX":"Sint Maarten","SK":"Slovakia","SI":"Slovenia","SB":"Solomon Islands","SO":"Somalia","ZA":"South Africa","GS":"South Georgia and the South Sandwich Islands","SS":"South Sudan","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SR":"Suriname","SJ":"Svalbard and Jan Mayen","SE":"Sweden","CH":"Switzerland","SY":"Syria Arab Republic","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania, the United Republic of","TH":"Thailand","TL":"Timor-Leste","TG":"Togo","TK":"Tokelau","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"T\u00fcrkiye","TM":"Turkmenistan","TC":"Turks and Caicos Islands","TV":"Tuvalu","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UM":"US Minor Outlying Islands","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Viet Nam","VG":"Virgin Islands, British","VI":"Virgin Islands, U.S.","WF":"Wallis and Futuna","EH":"Western Sahara","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"},"strings":{"newRowAdded":"New row added.","rowRemoved":"Row removed","formSaved":"The form has been saved.  The content contains the link to return and complete the form."}};
-//# sourceURL=gform_gravityforms-js-extra
-</script>
-<script id="gform_gravityforms-js" defer='defer' src="/cert-plus/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.2.3.1"></script>
-<script id="gform_gravityforms_utils-js" defer='defer' src="/cert-plus/wp-content/plugins/gravityforms/assets/js/dist/utils.min.js?ver=d7e103405223e60d2719f4c330fd11cf"></script>
-<script id="gform_gravityforms_theme_vendors-js" defer='defer' src="/cert-plus/wp-content/plugins/gravityforms/assets/js/dist/vendor-theme.min.js?ver=ddae8d403393f0e5eaeedeb511ce46e0"></script>
-<script id="gform_gravityforms_theme-js-extra">
-var gform_theme_config = {"common":{"form":{"honeypot":{"version_hash":"e2558bf925d9b6a4ae52cc0b36da8381"},"ajax":{"ajaxurl":"https://www.aicerts.ai/wp-admin/admin-ajax.php","ajax_submission_nonce":"a4d9865983","i18n":{"step_announcement":"Step %1$s of %2$s, %3$s","unknown_error":"There was an unknown error processing your request. Please try again.","error_403":"The request was blocked (403 error) for unknown security reasons. Remove any code-like text (scripts or DB queries) and try again."}}}},"fields":{"repeater":{"strings":{"item_added":"added.","item_removed":"removed.","renumbered":"and above renumbered.","max_items":"You have reached the maximum number of repeated items.","confirm_delete":"Are you sure you want to remove {label} {number}?"}}},"hmr_dev":"","public_path":"/cert-plus/wp-content/plugins/gravityforms/assets/js/dist/","config_nonce":"e8cca29d11"};
-//# sourceURL=gform_gravityforms_theme-js-extra
-</script>
-<script id="gform_gravityforms_theme-js" defer='defer' src="/cert-plus/wp-content/plugins/gravityforms/assets/js/dist/scripts-theme.min.js?ver=a8d4a7930ad691a22b10c3831d089a1e"></script>
-<script id="gp-advanced-phone-field-js-extra">
-var GPAPF = {"pluginUrl":"/cert-plus/wp-content/plugins/gp-advanced-phone-field","localizedCountries":null};
-//# sourceURL=gp-advanced-phone-field-js-extra
-</script>
-<script id="gp-advanced-phone-field-js" defer='defer' src="/cert-plus/wp-content/plugins/gp-advanced-phone-field/js/built/gp-advanced-phone-field.js?ver=1.1.13"></script>
-<script id="gform_placeholder-js" defer='defer' src="/cert-plus/wp-content/plugins/gravityforms/js/placeholders.jquery.min.js?ver=3.2.3.1"></script>
-        <script>
-gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 25) {window.gp_advanced_phone_field_25_4 = new GPAdvancedPhoneField( {"fieldId":4,"formId":25,"defaultCountry":null,"preferredCountries":null,"countriesAction":null,"countries":null} );} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
-</script>
-<script>
-gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "25", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_25" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_25";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_25" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 25, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
-</script>
-<script>
-gform.initializeOnLoaded( function() { jQuery(document).on('gform_post_render', function(event, formId, currentPage){if(formId == 2) {if(typeof Placeholders != 'undefined'){
-                        Placeholders.enable();
-                    }} } );jQuery(document).on('gform_post_conditional_logic', function(event, formId, fields, isInit){} ) } );
-</script>
-<script>
-gform.initializeOnLoaded( function() {jQuery(document).trigger("gform_pre_post_render", [{ formId: "2", currentPage: "1", abort: function() { this.preventDefault(); } }]);        if (event && event.defaultPrevented) {                return;        }        const gformWrapperDiv = document.getElementById( "gform_wrapper_2" );        if ( gformWrapperDiv ) {            const visibilitySpan = document.createElement( "span" );            visibilitySpan.id = "gform_visibility_test_2";            gformWrapperDiv.insertAdjacentElement( "afterend", visibilitySpan );        }        const visibilityTestDiv = document.getElementById( "gform_visibility_test_2" );        let postRenderFired = false;        function triggerPostRender() {            if ( postRenderFired ) {                return;            }            postRenderFired = true;            gform.core.triggerPostRenderEvents( 2, 1 );            if ( visibilityTestDiv ) {                visibilityTestDiv.parentNode.removeChild( visibilityTestDiv );            }        }        function debounce( func, wait, immediate ) {            var timeout;            return function() {                var context = this, args = arguments;                var later = function() {                    timeout = null;                    if ( !immediate ) func.apply( context, args );                };                var callNow = immediate && !timeout;                clearTimeout( timeout );                timeout = setTimeout( later, wait );                if ( callNow ) func.apply( context, args );            };        }        const debouncedTriggerPostRender = debounce( function() {            triggerPostRender();        }, 200 );        if ( visibilityTestDiv && visibilityTestDiv.offsetParent === null ) {            const observer = new MutationObserver( ( mutations ) => {                mutations.forEach( ( mutation ) => {                    if ( mutation.type === 'attributes' && visibilityTestDiv.offsetParent !== null ) {                        debouncedTriggerPostRender();                        observer.disconnect();                    }                });            });            observer.observe( document.body, {                attributes: true,                childList: false,                subtree: true,                attributeFilter: [ 'style', 'class' ],            });        } else {            triggerPostRender();        }    } );
-</script>
-
-<script>
-   //$('document').ready(function() {
-    
-    //if(!$('body').hasClass('home')){$("ul#menu-main-menu li:first-child a").removeClass("active");}
-    //selectCountry_code();
-         
- //}, 5000);
- //wpcf7.cached = 0;
- 
- jQuery(document).ready(function($) {
-    $('.training-partner-form', '.become-trainer-btn' ).click(selectCountry_code());
-    function selectCountry_code(){
-        $(".country-select input").val($(".selected-flag").attr("title"));
-        $(".wpcf7-phonetext").val($(".wpcf7-phonetext-country-code").val()); 
-    }
-
-    jQuery(".wplingua-menu a").first().append('<i class="fas fa-arrow-right"></i>');
-    function setCookie(name, value, days) {
-        var expires = "";
-        if (days) {
-            var date = new Date();
-            date.setTime(date.getTime() + (days*24*60*60*1000));
-            expires = "; expires=" + date.toUTCString();
-        }
-        document.cookie = name + "=" + (value || "")  + expires + "; path=/";
-    }
-
-    function getCookie(name) {
-        var nameEQ = name + "=";
-        var ca = document.cookie.split(';');
-        for(var i=0;i < ca.length;i++) {
-            var c = ca[i];
-            while (c.charAt(0)==' ') c = c.substring(1,c.length);
-            if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
-        }
-        return null;
-    }
-
-    // Only run language switcher logic if .wplingua-menu exists
-    if (jQuery('.wplingua-menu').length) {
-       
-        // When user clicks a language link
-        jQuery(".wplingua-menu a").on("click", function() {
-            var lang = jQuery(this).find('span').text().trim(); // e.g., "ES" or "EN"
-            setCookie("preferred_lang", lang, 30); // store for 30 days
-
-            if(jQuery(".wplingua-menu div.subMenu").hasClass("active")){
-                jQuery(".wplingua-menu div.subMenu").removeClass("active");
-            } else {
-                jQuery(".wplingua-menu div.subMenu").addClass("active");
-            }
-        });
-
-        // On page load, check cookie and redirect if needed
-        var savedLang = getCookie("preferred_lang");
-        if (savedLang) {
-            var currentLang = jQuery(".wplng-language-current span[itemprop='name']").text().trim();
-            if (savedLang !== currentLang) {
-                var target = jQuery(".wplingua-menu a:contains(" + savedLang + ")").attr("href");
-                if (target && window.location.href !== target) {
-                    window.location.href = target; // auto-redirect to preferred language
-                }
-            }
-        }
-    }
-
-    $('h1.certification-title').html(function(index1, oldHtml1) {
-        return oldHtml1.replace(searchPattern1, replacement1);
-    });
-
-    //superscript
-    var searchPattern1 = /Bitcoin\⁺/ig; // Case-insensitive regex for 'Bitcoin+'
-    var replacement1 = '<span class="custom-ai-text">Bitcoin⁺</span>';
-
-    $('h1.certification-title').html(function(index1, oldHtml1) {
-        return oldHtml1.replace(searchPattern1, replacement1);
-    });
-
-    var searchPattern2 = /Blockchain\+/ig; // Case-insensitive regex for 'Blockchain+'
-    var replacement2 = '<span class="custom-ai-text">Blockchain<sup>+</sup></span>';
-
-    $('h1.certification-title').html(function(index2, oldHtml2) {
-        return oldHtml2.replace(searchPattern2, replacement2);
-    });
-
-    //superscript
-    var searchPattern2 = /Blockchain\⁺/ig; // Case-insensitive regex for 'Blockchain+'
-    var replacement2 = '<span class="custom-ai-text">Blockchain⁺</span>';
-
-    $('h1.certification-title').html(function(index2, oldHtml2) {
-        return oldHtml2.replace(searchPattern2, replacement2);
-    });
-    
-});
-</script>
-
-<script>
-jQuery(document).ready(function($){
-    $('.dropdown-menu a.dropdown-toggle').on('click', function(e) {
-        var $el = $(this);
-        var $parent = $(this).offsetParent(".dropdown-menu");
-        if (!$(this).next().hasClass('show')) {
-            $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
-        }
-        var $subMenu = $(this).next(".dropdown-menu");
-        $subMenu.toggleClass('show');
-        
-        $(this).parent("li").toggleClass('show');
-
-        $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
-            $('.dropdown-menu .show').removeClass("show");
-        });
-
-        if (!$parent.parent().hasClass('navbar-nav')) {
-            if ($parent.css("position") != "static") {
-                $el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
-            } else {
-                $el.next().css({ "top": $el[0].offsetTop, "left": $parent.outerWidth() - 4 });
-            }
-        }
-        return false;
-    });
-});
-</script>
-<script src="/cert-plus/assets/tcc/shell.js"></script>
+  <script src="/cert-plus/assets/js/cert-plus.js"></script>
+  <script src="/cert-plus/assets/js/certifications.js"></script>
+  <script src="/cert-plus/assets/js/extras.js"></script>
 </body>
 </html>

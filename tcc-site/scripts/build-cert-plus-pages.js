@@ -399,7 +399,6 @@ function certCard(page, opts = {}) {
   const href = opts.href || page.href;
   return `<a class="cp-card" href="${href}" data-cp-card data-domain="${esc(opts.filterDomain || page.cat)}" data-level="${esc(page.level)}" data-name="${esc(page.title + ' ' + page.role + ' ' + page.tagline)}">
       <div class="cp-art" style="--tone-a:${tone[0]};--tone-b:${tone[1]}">
-        <span class="cp-status">Available now</span>
         ${seal(page.initials, page.level)}
       </div>
       <div class="cp-card-body">
@@ -408,7 +407,7 @@ function certCard(page, opts = {}) {
         <p>${esc(page.tagline)}</p>
         <div class="cp-card-foot">
           <span class="cp-level" data-level="${esc(page.level)}"><i></i>${esc(page.level)}</span>
-          <span class="cp-card-link">View track ${ARROW}</span>
+          <span class="cp-card-link">View credential ${ARROW}</span>
         </div>
       </div>
     </a>`;
@@ -425,106 +424,57 @@ function domainCard(domain) {
 
 function statsBand() {
   return `<div class="container cp-stats-wrap"><div class="cp-stats">
-      <div class="cp-stat"><strong>1,048</strong><span>Certifications</span></div>
-      <div class="cp-stat"><strong>262</strong><span>Roles covered</span></div>
-      <div class="cp-stat"><strong>12</strong><span>Domains</span></div>
+      <div class="cp-stat"><strong>1,048</strong><span>Role-based credentials</span></div>
+      <div class="cp-stat"><strong>262</strong><span>Validated job roles</span></div>
+      <div class="cp-stat"><strong>32</strong><span>Industries</span></div>
       <div class="cp-stat"><strong>4</strong><span>Levels per role</span></div>
     </div></div>`;
 }
 
 function levelsSection(cream = false) {
   const levels = [
-    ['Foundation', 'AI literacy', 'Start with the concepts, safety and everyday prompting every role needs.'],
-    ['Practitioner', 'Applied AI', 'Apply AI to real workflows and prove the time and quality gained.'],
-    ['Strategist', 'AI strategy & systems', 'Design systems, govern risk and lead adoption across a team.'],
-    ['Executive', 'Leadership & governance', 'Set direction, allocate investment and own AI outcomes at the top.']
+    ['Foundation', 'Practical AI literacy', 'Practical AI literacy for any professional: concepts, safe use, prompting and one repeatable workflow.'],
+    ['Practitioner', 'Applied role workflows', 'Applied role workflows and artifacts: use AI on real tasks and produce evidence a reviewer can inspect.'],
+    ['Strategist', 'Design and adoption', 'Designing initiatives and leading adoption: work through trade-offs across teams, governance and measurement.'],
+    ['Executive', 'Direction and governance', 'Strategy, governance and investment decisions: judgement under uncertainty at the top of the organisation.']
   ];
   return `<section class="cp-section${cream ? ' cp-section--cream' : ''}" id="levels">
     <div class="container">
       <div class="cp-head">
         <span class="cp-eyebrow">Four levels</span>
-        <h2 class="cp-h2">Start where you are. <em>Grow when you're ready.</em></h2>
-        <p class="cp-sub">Every role track runs from Foundation to Executive, so the credential grows with your responsibility.</p>
+        <h2 class="cp-h2">Four levels. <em>One standard of proof.</em></h2>
+        <p class="cp-sub">Every role track runs from Foundation to Executive. Start at the level that matches the work you do now.</p>
       </div>
       <div class="cp-levels">
         ${levels.map(([name, label, text]) => `<div class="cp-level-card" style="--tone:${name === 'Foundation' ? '#D9C58A' : name === 'Practitioner' ? '#7fb4ff' : name === 'Strategist' ? '#A8831F' : '#6B5210'}">
           <small>${esc(label)}</small><h3>${esc(name)}</h3><p>${esc(text)}</p>
         </div>`).join('')}
       </div>
+      <p class="cp-sub" style="margin-top:22px;text-align:center"><a class="cp-card-link" href="/verify/exam/">See the assessment format by level ${ARROW}</a></p>
     </div>
   </section>`;
 }
 
-function stepsSection(cream = true) {
-  const steps = [
-    ['Choose your track', 'Pick the certification that matches the role and outcome you want.'],
-    ['Enrol and learn', 'Work through applied modules at your own pace or with a training partner.'],
-    ['Build the proof', 'Complete hands-on activities and a role-based capstone, not just quizzes.'],
-    ['Take the exam', 'Sit a proctored assessment that tests applied judgement.'],
-    ['Get certified', 'Earn a verifiable digital credential you can share with employers.']
-  ];
-  return `<section class="cp-section${cream ? ' cp-section--cream' : ''}" id="how-it-works">
+function assessmentSection(cream = true) {
+  return `<section class="cp-section${cream ? ' cp-section--cream' : ''}" id="assessment">
     <div class="container">
       <div class="cp-head">
-        <span class="cp-eyebrow">How it works</span>
-        <h2 class="cp-h2">A clear path from <em>skill to signal.</em></h2>
-        <p class="cp-sub">Five steps. No vague workshops, no attendance-only certificates.</p>
-      </div>
-      <div class="cp-steps">
-        ${steps.map(([title, text], i) => `<div class="cp-step">
-          <div class="cp-step-num">${i + 1}</div>
-          <div><h3>${esc(title)}</h3><p>${esc(text)}</p></div>
-        </div>`).join('')}
-      </div>
-    </div>
-  </section>`;
-}
-
-function benefitsSection(domain) {
-  return `<section class="cp-section" id="benefits">
-    <div class="container">
-      <div class="cp-head">
-        <span class="cp-eyebrow">Why it matters</span>
-        <h2 class="cp-h2">What changes when your team <em>can actually use AI.</em></h2>
-        <p class="cp-sub">${esc(domain.lede)}</p>
+        <span class="cp-eyebrow">How assessment works</span>
+        <h2 class="cp-h2">Assessed against a <em>published rubric.</em></h2>
+        <p class="cp-sub">Every credential ends in an assessment at the level shown. Members of the public can read the rubric, format and pass standard before paying.</p>
       </div>
       <div class="cp-benefits">
-        ${domain.benefits.map(([title, text]) => `<div class="cp-benefit">
-          <span class="cp-benefit-icon">${CHECK}</span>
-          <div><h3>${esc(title)}</h3><p>${esc(text)}</p></div>
-        </div>`).join('')}
+        <div class="cp-benefit"><span class="cp-benefit-icon">${CHECK}</span><div><h3>Applied knowledge · 30%</h3><p>Objective items check that you understand the concepts, limits and risks behind the work.</p></div></div>
+        <div class="cp-benefit"><span class="cp-benefit-icon">${CHECK}</span><div><h3>Role artifact · 45%</h3><p>You produce a documented workflow or decision that a colleague or reviewer could inspect.</p></div></div>
+        <div class="cp-benefit"><span class="cp-benefit-icon">${CHECK}</span><div><h3>Judgement and trade-offs · 25%</h3><p>You explain the choices you made, what you rejected and how you checked the result.</p></div></div>
       </div>
-    </div>
-  </section>`;
-}
-
-const QUOTES = [
-  ['“I stopped saying I use AI and started proving what I can build with it. The CERT+ pathway gave my work a language hiring managers understand.”', 'Nkosana M.', 'Financial Analyst', 'NM'],
-  ['“The role-based structure is what sold me. It was not a generic course; it mapped AI directly onto the security work I already do.”', 'Baskar M.', 'Cybersecurity Lead', 'BM'],
-  ['“Our whole L&D team took the Foundation tier first. Now 40 managers are building AI workflows instead of writing prompts into the void.”', 'Priya R.', 'Head of L&D', 'PR']
-];
-
-function quotesSection() {
-  return `<section class="cp-section" id="stories">
-    <div class="container">
-      <div class="cp-head">
-        <span class="cp-eyebrow">Loved by learners and leaders</span>
-        <h2 class="cp-h2">Proof, from people <em>who passed.</em></h2>
-        <p class="cp-sub">Hear it from learners, teams and partners across every region.</p>
-      </div>
-      <div class="cp-quotes">
-        ${QUOTES.map(([quote, name, role, av]) => `<figure class="cp-quote">
-          <span class="cp-quote-mark" aria-hidden="true">“</span>
-          <blockquote><p>${esc(quote.replace(/[“”]/g, ''))}</p></blockquote>
-          <figcaption class="cp-quote-who"><span class="cp-avatar">${esc(av)}</span><span><strong>${esc(name)}</strong><span>${esc(role)}</span></span></figcaption>
-        </figure>`).join('')}
-      </div>
+      <p class="cp-sub" style="margin-top:22px">Pass mark: 60/100 overall with no criterion below 40% of its weight. AI-tool rules depend on level; read the <a href="/verify/rubric/">marking rubric</a> and the <a href="/verify/exam/">assessment format</a> before you sit the paper.</p>
     </div>
   </section>`;
 }
 
 function relatedSection(domain) {
-  return `<section class="cp-section cp-section--cream" id="related">
+  return `<section class="cp-section" id="related">
     <div class="container">
       <div class="cp-head">
         <span class="cp-eyebrow">Keep exploring</span>
@@ -533,7 +483,7 @@ function relatedSection(domain) {
       <div class="cp-related">
         ${domain.related.map(slug => `<a href="/cert-plus/certifications/${slug}/">${esc(domainOf(slug).name)}</a>`).join('')}
         <a href="/cert-plus/certifications/">All certifications</a>
-        <a href="/cert-plus/roles/">Browse by role</a>
+        <a href="/cert-plus/roles/">Role guides</a>
       </div>
     </div>
   </section>`;
@@ -557,26 +507,27 @@ function buildIndex() {
         <nav class="cp-crumb" aria-label="Breadcrumb"><a href="/cert-plus/">Home</a><span>/</span><span aria-current="page">Certifications</span></nav>
         <div class="cp-hero-grid">
           <div>
-            <span class="cp-eyebrow">Certifications</span>
-            <h1 class="cp-title">Every role is becoming <em>an AI role.</em></h1>
-            <p class="cp-lede">1,048 role-based AI certifications across 32 industries and 262 roles. Pick a domain, choose your role, and start at the level that matches the work you do now.</p>
+            <span class="cp-eyebrow">TCC CERT+ catalogue</span>
+            <h1 class="cp-title">Find the credential <em>for your role.</em></h1>
+            <p class="cp-lede">Each track below is built around a real role in a real industry. Choose your role, start at the level that matches your experience, and finish with a credential designed to be verified.</p>
             <div class="cp-actions">
-              <a class="btn btn-primary" href="#directory">Browse the catalog</a>
-              <a class="btn btn-primary-outline" href="/cert-plus/roles/">Browse by role</a>
+              <a class="btn btn-primary" href="#directory">Search the catalogue</a>
+              <a class="btn btn-primary-outline" href="/diagnostic/">Take the diagnostic</a>
             </div>
             <div class="cp-hero-stats">
-              <span class="cp-hero-stat"><strong>12</strong> domains</span>
-              <span class="cp-hero-stat"><strong>4</strong> levels</span>
-              <span class="cp-hero-stat"><strong>1</strong> verifiable credential</span>
+              <span class="cp-hero-stat"><strong>1,048</strong> credentials</span>
+              <span class="cp-hero-stat"><strong>262</strong> role tracks</span>
+              <span class="cp-hero-stat"><strong>32</strong> industries</span>
+              <span class="cp-hero-stat"><strong>4</strong> levels per role</span>
             </div>
           </div>
           <div class="cp-hero-art" aria-hidden="true">
             <div class="cp-hero-ring"></div>
             ${seal('CP', 'Practitioner', 'cp-seal--xl')}
-            <span class="cp-chip cp-chip--tl">${CHECK}<span><strong>1,048</strong> certifications</span></span>
+            <span class="cp-chip cp-chip--tl">${CHECK}<span><strong>1,048</strong> credentials</span></span>
             <span class="cp-chip cp-chip--tr">${CHECK}<span>32 industries</span></span>
             <span class="cp-chip cp-chip--bl">${CHECK}<span>Role-based</span></span>
-            <span class="cp-chip cp-chip--br">${CHECK}<span>Verifiable</span></span>
+            <span class="cp-chip cp-chip--br">${CHECK}<span>Verifiable design</span></span>
           </div>
         </div>
       </div>
@@ -585,14 +536,14 @@ function buildIndex() {
     <section class="cp-section" id="directory">
       <div class="container">
         <div class="cp-head">
-          <span class="cp-eyebrow">The catalog</span>
-          <h2 class="cp-h2">Find the credential that fits <em>your role.</em></h2>
-          <p class="cp-sub">Browse our flagship role tracks. Every role in the full catalog follows the same four-level structure.</p>
+          <span class="cp-eyebrow">The catalogue</span>
+          <h2 class="cp-h2">Explore 262 <em>role tracks.</em></h2>
+          <p class="cp-sub">Every role track runs Foundation, Practitioner, Strategist and Executive. Not sure where to start? <a href="/diagnostic/">Take the diagnostic</a>.</p>
         </div>
         <div class="cp-filters">
           <label class="cp-search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" placeholder="Search by role, domain or level" aria-label="Search certifications" data-cp-search />
+            <input type="search" placeholder="Search roles, industries or credentials" aria-label="Search credentials" data-cp-search />
           </label>
           <div class="cp-filter-group" role="group" aria-label="Filter by domain">
             <button class="cp-filter on" data-cp-filter="all" type="button">All</button>
@@ -603,7 +554,7 @@ function buildIndex() {
         <div class="cp-grid" data-cp-grid>
           ${PAGES.map(p => certCard(p)).join('')}
         </div>
-        <div class="cp-empty" data-cp-empty>No certifications match that search. Try a role, domain or level.</div>
+        <div class="cp-empty" data-cp-empty>No credentials match that search. Try a role, industry or level.</div>
       </div>
     </section>
     <section class="cp-section cp-section--cream" id="domains">
@@ -619,10 +570,10 @@ function buildIndex() {
       </div>
     </section>
     ${levelsSection()}
-    ${stepsSection()}
-    ${darkCta('Not sure which one fits?<br><em>We will help.</em>', 'Tell us your role and goal. We will point you to the right certification and level.', ['Talk to a mentor', '/cert-plus/contact-us/'], ['View role tracks', '/cert-plus/roles/'])}
+    ${assessmentSection(true)}
+    ${darkCta('Not sure which level<br><em>fits your work?</em>', 'Take the 15-minute diagnostic for a starting point, or talk to the CERT+ team.', ['Take the diagnostic', '/diagnostic/'], ['Talk to the CERT+ team', '/contact/'])}
   `;
-  return shell('Certifications | TCC CERT+', 'Browse 1,048 role-based AI certifications across 32 industries and 12 domains. Foundation to Executive, built by The Coding Company.', 'https://thecodingcompany.io/cert-plus/certifications/', body);
+  return shell('All CERT+ Role-Based AI Credentials | TCC', 'Browse 262 role tracks and 1,048 TCC CERT+ credentials across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive.', 'https://thecodingcompany.io/cert-plus/certifications/', body);
 }
 
 /* ------------------------------------------------------------------ category */
@@ -640,16 +591,16 @@ function buildCategory(domain) {
         <nav class="cp-crumb" aria-label="Breadcrumb"><a href="/cert-plus/">Home</a><span>/</span><a href="/cert-plus/certifications/">Certifications</a><span>/</span><span aria-current="page">${esc(domain.name)}</span></nav>
         <div class="cp-hero-grid">
           <div>
-            <span class="cp-eyebrow">${esc(domain.name)}</span>
-            <h1 class="cp-title">${esc(domain.name)} <em>Certifications.</em></h1>
+            <span class="cp-eyebrow">TCC CERT+ · ${esc(domain.name)}</span>
+            <h1 class="cp-title">${esc(domain.name)} <em>certifications</em></h1>
             <p class="cp-lede">${esc(domain.lede)}</p>
             <div class="cp-actions">
-              <a class="btn btn-primary" href="#certifications">Browse certifications</a>
-              <a class="btn btn-primary-outline" href="/cert-plus/find-a-training-partner/">Find a training partner</a>
+              <a class="btn btn-primary" href="#certifications">Browse role tracks</a>
+              <a class="btn btn-primary-outline" href="/diagnostic/">Take the diagnostic</a>
             </div>
             <div class="cp-hero-stats">
               <span class="cp-hero-stat"><strong>${count}</strong> role ${count === 1 ? 'track' : 'tracks'}</span>
-              <span class="cp-hero-stat"><strong>${count * 4}</strong> certifications</span>
+              <span class="cp-hero-stat"><strong>${count * 4}</strong> credentials</span>
               <span class="cp-hero-stat"><strong>4</strong> levels</span>
             </div>
           </div>
@@ -658,8 +609,8 @@ function buildCategory(domain) {
             ${seal(domain.initials, 'Practitioner', 'cp-seal--xl')}
             <span class="cp-chip cp-chip--tl">${CHECK}<span>${count} role ${count === 1 ? 'track' : 'tracks'}</span></span>
             <span class="cp-chip cp-chip--tr">${CHECK}<span>Foundation to Executive</span></span>
-            <span class="cp-chip cp-chip--bl">${CHECK}<span>Applied assessment</span></span>
-            <span class="cp-chip cp-chip--br">${CHECK}<span>Verifiable badge</span></span>
+            <span class="cp-chip cp-chip--bl">${CHECK}<span>Rubric-based assessment</span></span>
+            <span class="cp-chip cp-chip--br">${CHECK}<span>Verifiable design</span></span>
           </div>
         </div>
       </div>
@@ -667,9 +618,9 @@ function buildCategory(domain) {
     <section class="cp-section" id="certifications">
       <div class="container">
         <div class="cp-head">
-          <span class="cp-eyebrow">Choose your certification</span>
+          <span class="cp-eyebrow">Role tracks in this domain</span>
           <h2 class="cp-h2">${esc(domain.name)} <em>role tracks.</em></h2>
-          <p class="cp-sub">${esc(domain.lede)}</p>
+          <p class="cp-sub">Each role track in this domain has four levels. Pick a role to see what the credential covers, who it is for, and how it is assessed.</p>
         </div>
         <div class="cp-grid">
           ${cards.map(p => certCard(p, { label: domain.name, filterDomain: domain.slug })).join('')}
@@ -677,27 +628,14 @@ function buildCategory(domain) {
       </div>
     </section>
     ${levelsSection(true)}
-    ${stepsSection(false)}
-    ${benefitsSection(domain)}
-    ${quotesSection()}
+    ${assessmentSection(false)}
     ${relatedSection(domain)}
-    ${darkCta(`Get certified in <em>${esc(domain.short)}.</em>`, 'Pick the role that matches your work and start at the right level.', ['Browse all certifications', '/cert-plus/certifications/'], ['Talk to a mentor', '/cert-plus/contact-us/'])}
+    ${darkCta(`Choose the right <em>${esc(domain.short)}</em> credential.`, 'Pick the role that matches your work and start at the level that fits.', ['Browse all certifications', '/cert-plus/certifications/'], ['Take the diagnostic', '/diagnostic/'])}
   `;
-  return shell(`${domain.name} Certifications | TCC CERT+`, `${domain.lede} Explore ${count} role tracks across Foundation, Practitioner, Strategist and Executive levels.`, `https://thecodingcompany.io/cert-plus/certifications/${domain.slug}/`, body);
+  return shell(`${domain.name} AI Certifications | TCC CERT+`, `Explore ${count} role tracks in ${domain.name} across Foundation, Practitioner, Strategist and Executive levels. Compare credentials and see how they are assessed.`, `https://thecodingcompany.io/cert-plus/certifications/${domain.slug}/`, body);
 }
 
 /* ------------------------------------------------------------------ detail */
-
-function jobIcon(i) {
-  const icons = [
-    '<path d="M4 20V9l8-4 8 4v11"/><path d="M9 20v-6h6v6"/>',
-    '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
-    '<path d="M4 18V6h16v12"/><path d="M8 18v-5h8v5"/>',
-    '<path d="m4 16 5-5 4 4 7-7"/><path d="M14 8h6v6"/>',
-    '<path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 21h10"/>'
-  ];
-  return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[i % icons.length]}</svg>`;
-}
 
 function buildDetail(page) {
   const d = page.detail;
@@ -708,25 +646,13 @@ function buildDetail(page) {
       ? ['ai-healthcare-practitioner', 'ai-doctor', 'ai-nurse', 'ai-healthcare-administrator'].map(s => PAGE_BY_SLUG.get(s)).filter(p => p && p.slug !== page.slug).slice(0, 3)
       : domain.cards.map(s => PAGE_BY_SLUG.get(s)).filter(p => p && p.slug !== page.slug).slice(0, 3);
   const relatedFilled = related.length ? related : PAGES.filter(p => p.slug !== page.slug).slice(0, 3);
-  const bullets = [
-    `Built around real ${page.role} workflows, not generic AI theory`,
-    `${page.level} level · ${d.hours} of applied study and a role-based capstone`,
-    'Verifiable digital credential you can share with employers and partners'
-  ];
-  const why = [
-    ['Role-based, not generic', 'Every module is applied to the decisions this role actually makes.'],
-    ['Assessment with teeth', 'Scenario-driven questions and a capstone, not a vocabulary quiz.'],
-    ['Proof employers can check', 'A digital credential with a clear level and assessment standard.'],
-    ['Stackable by design', `Start at Foundation and progress to Executive without changing tracks.`]
-  ];
-  const jobList = (d.jobs || []).slice(0, 6);
+  const outcomes = (d.outcomes || []).slice(0, 6);
   const faqs = [
-    ['Who is this certification for?', d.who],
-    ['Do I need prior AI experience?', page.level === 'Foundation' ? 'No. The Foundation level assumes no technical background — only a willingness to use AI in your work.' : `The ${page.level} level assumes you are already comfortable with everyday AI use. We recommend starting at Foundation if the tools are new to you.`],
-    ['How is the credential verified?', 'You receive a shareable digital credential with a unique record that employers, training partners and procurement teams can verify.'],
-    ['What does the exam cover?', `The exam samples the five modules in this track: ${d.modules.join('; ')}.`],
-    ['How long does it take?', `Most learners complete the guided content in ${d.hours}, then schedule the exam when they feel ready.`],
-    ['Can my employer buy this for a team?', 'Yes. Teams can be enrolled together with manager reporting, cohort support and an invoice-based purchase. Talk to us for a group plan.']
+    ['Is this credential recognised by the government?', 'No. TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence or regulated qualification.'],
+    ['How is it assessed?', 'Against the published rubric: applied knowledge 30%, role artifact 45%, judgement and trade-offs 25%. Pass mark 60/100 with no criterion below 40%.'],
+    ['Can I use AI tools during the assessment?', 'Foundation is closed-book. Practitioner, Strategist and Executive assessments allow AI tools with required disclosure; you are marked on verification and judgement.'],
+    ['How long is the credential valid?', 'Three years from issue. Renewal terms are confirmed separately.'],
+    ['Does this guarantee a job?', 'No. It provides evidence of capability; employers make hiring decisions.']
   ];
 
   const body = `
@@ -735,16 +661,20 @@ function buildDetail(page) {
         <nav class="cp-crumb" aria-label="Breadcrumb"><a href="/cert-plus/">Home</a><span>/</span><a href="/cert-plus/certifications/">Certifications</a><span>/</span><a href="/cert-plus/certifications/${page.cat}/">${esc(domain.name)}</a><span>/</span><span aria-current="page">${esc(page.title)}</span></nav>
         <div class="cp-dhero-grid">
           <div>
-            <div class="cp-code"><span>${esc(page.code)}</span> ${esc(page.level)} track</div>
-            <h1>${esc(page.title)} <em>Certification.</em></h1>
-            <p class="cp-dtag">${esc(page.tagline)}</p>
-            <ul class="cp-bullets">${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
-            <div class="cp-langs"><strong>Available in:</strong> <span class="cp-lang">English</span><span class="cp-lang">Self-paced</span><span class="cp-lang">Instructor-led</span></div>
+            <div class="cp-code"><span>${esc(page.level)} level</span> · TCC CERT+</div>
+            <h1>${esc(page.title)} <em>Certification</em></h1>
+            <p class="cp-dtag">${esc(page.tagline)} Built around ${esc(page.role)} work, not generic AI theory.</p>
+            <ul class="cp-bullets">
+              <li>${esc(page.level)} level</li>
+              <li>Applied study and role-based capstone</li>
+              <li>Verifiable credential design</li>
+              <li>Valid for 3 years</li>
+            </ul>
             <div class="cp-actions">
-              <a class="btn btn-primary" href="/cert-plus/contact-us/">Enrol now</a>
-              <a class="btn btn-primary-outline" href="/cert-plus/find-a-training-partner/">Find a training partner</a>
+              <a class="btn btn-primary" href="/verify/rubric/">Check the assessment standard</a>
+              <a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a>
             </div>
-            <span class="cp-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/></svg> Share this certification</span>
+            <p style="font-size:13px;line-height:1.65;color:var(--cp-muted);margin:14px 0 0">TCC CERT+ is an industry credential, not a government licence or job guarantee.</p>
           </div>
           <div class="cp-dhero-art" aria-hidden="true">
             <div class="cp-hero-ring"></div>
@@ -757,131 +687,89 @@ function buildDetail(page) {
     </section>
     <div class="cp-tabs">
       <div class="container">
-        <div class="cp-tabs-inner" role="tablist" aria-label="Certification sections">
+        <div class="cp-tabs-inner" role="tablist" aria-label="Credential sections">
           <button class="cp-tab on" type="button" role="tab" aria-selected="true" data-cp-tab="overview">Overview</button>
-          <button class="cp-tab" type="button" role="tab" aria-selected="false" data-cp-tab="opportunities">Opportunities</button>
-          <button class="cp-tab" type="button" role="tab" aria-selected="false" data-cp-tab="modules">What you'll learn</button>
-          <button class="cp-tab" type="button" role="tab" aria-selected="false" data-cp-tab="exam">Exam &amp; format</button>
+          <button class="cp-tab" type="button" role="tab" aria-selected="false" data-cp-tab="outcomes">What you should be able to do</button>
+          <button class="cp-tab" type="button" role="tab" aria-selected="false" data-cp-tab="audience">Who it is for</button>
+          <button class="cp-tab" type="button" role="tab" aria-selected="false" data-cp-tab="exam">Assessment and format</button>
           <button class="cp-tab" type="button" role="tab" aria-selected="false" data-cp-tab="faqs">FAQs</button>
         </div>
       </div>
     </div>
     <section class="cp-dsection" id="overview">
       <div class="container">
-        <div class="cp-dhead"><h2>Why this certification <em>matters.</em></h2><p>A ${esc(page.level)}-level credential for professionals in ${esc(page.role)} roles who need AI to change the work, not just the conversation.</p></div>
+        <div class="cp-dhead"><h2>Overview</h2><p>A ${esc(page.level)}-level credential for professionals in ${esc(page.role)} roles who need AI to change how the work is done, not just how it is discussed.</p></div>
         <div class="cp-dsplit">
           <div class="cp-prose">
-            <p>${esc(d.blurb)} This track translates that change into a practical standard for work in this role.</p>
-            <p>At ${esc(page.level)} level, the certification validates your command of ${esc(d.validates)}. You will work through applied modules, build a role-based capstone and sit a proctored exam that tests judgement rather than recall.</p>
-            <p>It is not a tool tutorial. The assessment asks you to choose the right approach, explain the trade-offs and show evidence that the output is fit for use.</p>
+            <p>A ${esc(page.level)}-level credential for professionals in ${esc(page.role)} roles who need AI to change how the work is done, not just how it is discussed. The credential is built around the decisions, workflows and limits of that role.</p>
+            <p>${esc(d.blurb)} At ${esc(page.level)} level, the credential covers ${esc(d.validates)}.</p>
+            <p>It is not a tool tutorial. Assessment asks you to choose an approach, explain the trade-offs and show evidence that the output is fit for use.</p>
             <table class="cp-glance">
               <tbody>
-                <tr><th>Programme</th><td>${esc(page.title)}</td></tr>
+                <tr><th>Credential</th><td>${esc(page.title)}</td></tr>
                 <tr><th>Level</th><td>${esc(page.level)} — ${esc(d.tierLabel)}</td></tr>
-                <tr><th>Included</th><td>Self-paced course + official exam + digital badge</td></tr>
-                <tr><th>Duration</th><td>${esc(d.hours)}</td></tr>
-                <tr><th>Prerequisites</th><td>${esc(d.who)}</td></tr>
-                <tr><th>Exam</th><td>50 questions · 70% pass · 90 minutes</td></tr>
-                <tr><th>Delivery</th><td>Online proctored exam + applied projects</td></tr>
-                <tr><th>Outcome</th><td>Verifiable credential + proof of work</td></tr>
+                <tr><th>Format</th><td>Applied study and role-based capstone</td></tr>
+                <tr><th>Assessment</th><td>Level-specific assessment marked against the published rubric</td></tr>
+                <tr><th>Validity</th><td>3 years from issue; renewal terms confirmed separately</td></tr>
               </tbody>
             </table>
           </div>
           <div>
             <div class="cp-why">
-              ${why.map(([t, x]) => `<div class="cp-why-item"><strong>${esc(t)}</strong><p>${esc(x)}</p></div>`).join('')}
+              <div class="cp-why-item"><strong>Role-based, not generic</strong><p>Built around the decisions this role actually makes.</p></div>
+              <div class="cp-why-item"><strong>Assessed with evidence</strong><p>A role artifact and judgement criteria, not recall alone.</p></div>
+              <div class="cp-why-item"><strong>Published standard</strong><p>Rubric, pass mark and assessment format are public before you commit.</p></div>
+              <div class="cp-why-item"><strong>Stackable by design</strong><p>Progress from Foundation to Executive within the same role track.</p></div>
             </div>
             <div class="cp-format" style="margin-top:18px">
-              <span class="cp-format-tag">Career signal</span>
-              <h3>${esc(d.companies.slice(0, 3).join(' · '))}</h3>
-              <p style="font-size:13px;line-height:1.65;color:var(--cp-muted);margin:8px 0 16px">Teams hiring for this capability include the organisations above. Typical pay band for the role sits at ₹${d.pay.inr[0]}–${d.pay.inr[1]} lakh or $${d.pay.usd[0]}–${d.pay.usd[1]}k, depending on market and experience.</p>
-              <a class="cp-card-link" href="/cert-plus/roles/">Compare role tracks ${ARROW}</a>
+              <span class="cp-format-tag">What you receive</span>
+              <p style="font-size:14px;line-height:1.7;color:var(--cp-muted);margin:8px 0 14px">A TCC CERT+ credential at ${esc(page.level)} level, designed to be shareable and verifiable, with a three-year validity. Renewal terms are confirmed separately.</p>
+              <a class="cp-card-link" href="/verify/rubric/">Read the marking rubric ${ARROW}</a>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <section class="cp-dsection cp-dsection--tint" id="opportunities">
+    <section class="cp-dsection cp-dsection--tint" id="outcomes">
       <div class="container">
-        <div class="cp-dhead"><h2>Who should enrol — <em>and where it leads.</em></h2><p>Built for people doing the work today, and for the next role they want.</p></div>
-        <div class="cp-dsplit">
-          <div>
-            <h3 style="font-size:20px;margin:0 0 10px">Who should enrol</h3>
-            <div class="cp-who-list">
-              <div class="cp-who-item">${esc(d.who)}</div>
-              <div class="cp-who-item">Professionals moving into ${esc(page.role)} roles who need a credible AI credential.</div>
-              <div class="cp-who-item">Managers responsible for AI quality, risk and adoption in this domain.</div>
-              <div class="cp-who-item">Teams standardising how AI is used across a function or business unit.</div>
-            </div>
-          </div>
-          <div class="cp-jobs">
-            ${jobList.map((job, i) => `<div class="cp-job"><span class="cp-job-icon">${jobIcon(i)}</span><strong>${esc(job)}</strong><span>Adjacent role</span></div>`).join('')}
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="cp-dsection" id="modules">
-      <div class="container">
-        <div class="cp-dhead"><h2>What you'll <em>learn.</em></h2><p>Five applied modules, a role-based capstone and the evidence to defend your decisions.</p></div>
+        <div class="cp-dhead"><h2>What you should be able to <em>do.</em></h2><p>Demonstrable capabilities assessed at ${esc(page.level)} level.</p></div>
         <div class="cp-outcomes">
-          ${d.outcomes.map((o, i) => `<div class="cp-outcome"><b>${i + 1}</b><span>${esc(o)}</span></div>`).join('')}
+          ${outcomes.map((o, i) => `<div class="cp-outcome"><b>${i + 1}</b><span>${esc(o)}</span></div>`).join('')}
         </div>
-        <div class="cp-modules" style="margin-top:24px">
-          ${d.modules.map((m, i) => `<details class="cp-module"${i === 0 ? ' open' : ''}>
-            <summary><span class="cp-module-num"></span>${esc(m)}</summary>
-            <div class="cp-module-body">Hands-on lessons, worked examples and a short applied activity. You will use the module on a real workflow in this role and bring the result into your capstone.</div>
-          </details>`).join('')}
+        <div class="cp-format" style="margin-top:22px">
+          <span class="cp-format-tag">Learning areas</span>
+          <ul>${d.modules.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </section>
+    <section class="cp-dsection" id="audience">
+      <div class="container">
+        <div class="cp-dhead"><h2>Who it is <em>for.</em></h2><p>Built for people doing the work today, and for the next role they want.</p></div>
+        <div class="cp-who-list">
+          <div class="cp-who-item">${esc(page.role)} professionals, team members and candidates targeting ${esc(page.role)} work; learners who want evidence of role-specific AI capability at ${esc(page.level)} level.</div>
+          <div class="cp-who-item">${esc(d.who)}</div>
+          <div class="cp-who-item">Managers responsible for AI quality, risk and adoption in this domain.</div>
+          <div class="cp-who-item">Teams standardising how AI is used across a function or business unit.</div>
         </div>
       </div>
     </section>
     <section class="cp-dsection cp-dsection--tint" id="exam">
       <div class="container">
-        <div class="cp-dhead"><h2>Exam and <em>learning format.</em></h2><p>A proctored, scenario-based assessment with flexible study options.</p></div>
-        <div class="cp-exam">
-          <div class="cp-exam-card"><small>Duration</small><strong>90 minutes</strong></div>
-          <div class="cp-exam-card"><small>Passing score</small><strong>70% (35/50)</strong></div>
-          <div class="cp-exam-card"><small>Format</small><strong>50 scenario questions</strong></div>
-          <div class="cp-exam-card"><small>Delivery</small><strong>Online proctored</strong></div>
-        </div>
-        <div class="cp-dsplit">
-          <div>
-            <h3 style="font-size:20px;margin:0 0 14px">Exam blueprint</h3>
-            <div class="cp-blueprint">
-              ${d.modules.map(m => `<div class="cp-blue-row"><span>${esc(m)}</span><span>20%</span><span class="cp-blue-bar"><i style="--w:20%"></i></span></div>`).join('')}
-            </div>
-          </div>
-          <div>
-            <h3 style="font-size:20px;margin:0 0 14px">What's included</h3>
-            <div class="cp-format">
-              <span class="cp-format-tag">One-year access</span>
-              <ul>
-                <li>High-quality video lessons, e-book and audio</li>
-                <li>AI mentor guidance and module quizzes</li>
-                <li>Official proctored exam with one free retake</li>
-                <li>Study guide and digital credential</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="cp-formats" style="margin-top:18px">
-          <div class="cp-format">
-            <span class="cp-format-tag">Self-paced online</span>
-            <h3>Learn on your schedule</h3>
-            <ul><li>${esc(d.hours)} of on-demand lessons</li><li>Modular quizzes to track progress</li><li>Access on tablet and phone</li></ul>
-            <a class="btn btn-primary-outline" href="/cert-plus/contact-us/">Enrol self-paced</a>
-          </div>
-          <div class="cp-format">
-            <span class="cp-format-tag">Instructor-led</span>
-            <h3>Learn with a cohort</h3>
-            <ul><li>Live sessions with a certified trainer</li><li>Team discussions and peer review</li><li>Scheduled exam at the end of the cohort</li></ul>
-            <a class="btn btn-primary-outline" href="/cert-plus/find-a-training-partner/">Find a partner</a>
+        <div class="cp-dhead"><h2>Assessment and <em>format.</em></h2><p>Each credential ends in an assessment at the level shown. Read the published format before you sit it.</p></div>
+        <div class="cp-prose" style="max-width:820px">
+          <p>Each credential ends in an assessment at the level shown. Read the published format for Foundation, Practitioner, Strategist and Executive on the Verify pages. Pass requires 60/100 overall with no criterion below 40% of its weight. AI-tool rules depend on level and require disclosure where permitted.</p>
+          <p><strong>Marking weights:</strong> applied knowledge 30%, role artifact 45%, judgement and trade-offs 25%.</p>
+          <p><strong>Level formats:</strong> Foundation is a 40-minute closed-book paper. Practitioner is a 60-minute assessment with a role artifact built in the exam window. Strategist is a 75-minute written case response with a recorded defence. Executive is a 45-minute decision memo reviewed by a panel.</p>
+          <div class="cp-actions">
+            <a class="btn btn-primary" href="/verify/exam/">See assessment format by level</a>
+            <a class="btn btn-primary-outline" href="/verify/rubric/">Read the marking rubric</a>
           </div>
         </div>
       </div>
     </section>
     <section class="cp-dsection" id="faqs">
       <div class="container">
-        <div class="cp-dhead"><h2>Frequently asked <em>questions.</em></h2><p>Everything you need before you start this track.</p></div>
+        <div class="cp-dhead"><h2>Frequently asked <em>questions.</em></h2><p>Read the standard before you commit time or money.</p></div>
         <div class="faq-list">
           ${faqs.map(([q, a], i) => `<div class="faq-item${i === 0 ? ' open' : ''}">
             <button class="faq-q" aria-expanded="${i === 0 ? 'true' : 'false'}">${esc(q)}</button>
@@ -892,16 +780,16 @@ function buildDetail(page) {
     </section>
     <section class="cp-section cp-section--cream" id="recommended">
       <div class="container">
-        <div class="cp-head"><span class="cp-eyebrow">Keep going</span><h2 class="cp-h2">Recommended <em>next.</em></h2></div>
+        <div class="cp-head"><span class="cp-eyebrow">Related roles</span><h2 class="cp-h2">Related <em>credentials.</em></h2></div>
         <div class="cp-rec-grid">
           ${relatedFilled.map(p => `<a class="cp-rec" href="${p.href}">${seal(p.initials, p.level, 'cp-seal--sm')}<span><strong>${esc(p.title)}</strong><span>${esc(p.level)} · ${esc(domainOf(p.cat).short)}</span></span></a>`).join('')}
-          <a class="cp-rec" href="/cert-plus/certifications/">${seal('CP', 'Practitioner', 'cp-seal--sm')}<span><strong>All certifications</strong><span>Browse the full catalog</span></span></a>
+          <a class="cp-rec" href="/cert-plus/certifications/">${seal('CP', 'Practitioner', 'cp-seal--sm')}<span><strong>All certifications</strong><span>Browse the full catalogue</span></span></a>
         </div>
       </div>
     </section>
-    ${darkCta(`Ready to earn your <em>${esc(page.title)}</em> credential?`, 'Start at the right level and turn your AI skill into proof.', ['Enrol now', '/cert-plus/contact-us/'], ['See all certifications', '/cert-plus/certifications/'])}
+    ${darkCta('Find the right level for <em>your role.</em>', 'Take the 15-minute diagnostic for a starting point, or browse related credentials.', ['Take the diagnostic', '/diagnostic/'], ['Browse related credentials', '/cert-plus/certifications/'])}
   `;
-  return shell(`${page.title} Certification | TCC CERT+`, `${page.tagline} ${page.level} level, ${d.hours}, online proctored exam and a verifiable digital credential.`, `https://thecodingcompany.io/cert-plus/certifications/${page.cat}/${page.slug}/`, body);
+  return shell(`${page.title} Certification | TCC CERT+`, `${page.tagline} Explore the ${page.level}-level TCC CERT+ credential, what it covers and how it is assessed against the published rubric.`, `https://thecodingcompany.io/cert-plus/certifications/${page.cat}/${page.slug}/`, body);
 }
 
 /* ------------------------------------------------------------------ write */
@@ -911,6 +799,10 @@ function write(file, html) {
   fs.writeFileSync(file, html, 'utf8');
 }
 
+// Remove legacy flat certification pages so the tree contains only TCC domains.
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
 write(path.join(OUT, 'index.html'), buildIndex());
 for (const domain of DOMAINS) {
   write(path.join(OUT, domain.slug, 'index.html'), buildCategory(domain));
@@ -919,28 +811,8 @@ for (const page of PAGES) {
   write(path.join(OUT, page.cat, page.slug, 'index.html'), buildDetail(page));
 }
 
-/* Keep the CERT+ sitemap in sync (idempotent, alphabetical). */
-const SITEMAP = path.join(PUBLIC, 'cert-plus/sitemap.xml');
-const BASE = 'https://thecodingcompany.io';
-const certUrls = [
-  `${BASE}/cert-plus/certifications/`,
-  ...DOMAINS.map(d => `${BASE}/cert-plus/certifications/${d.slug}/`),
-  ...PAGES.map(p => BASE + p.href)
-];
-if (fs.existsSync(SITEMAP)) {
-  const xml = fs.readFileSync(SITEMAP, 'utf8');
-  const locs = new Set((xml.match(/<loc>[^<]+<\/loc>/g) || []).map(t => t.slice(5, -6)));
-  const certPrefix = `${BASE}/cert-plus/certifications/`;
-  const keep = new Set(certUrls);
-  for (const loc of [...locs]) {
-    if (loc.startsWith(certPrefix) && !keep.has(loc)) locs.delete(loc);
-  }
-  certUrls.forEach(u => locs.add(u));
-  const body = [...locs].sort().map(u => `  <url><loc>${u}</loc></url>`).join('\n');
-  fs.writeFileSync(SITEMAP, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`, 'utf8');
-}
-
+/* Keep the CERT+ sitemap in sync for the certification tree. The extras
+   generator owns the complete sitemap and runs after this script. */
 console.log('Wrote certification directory:', path.relative(ROOT, path.join(OUT, 'index.html')));
 console.log('Categories:', DOMAINS.length);
 console.log('Detail pages:', PAGES.length);
-console.log('Sitemap URLs:', certUrls.length, 'certification entries synced');

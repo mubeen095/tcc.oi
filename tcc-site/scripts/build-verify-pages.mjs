@@ -52,8 +52,11 @@ function breadcrumb(route) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
 }
 
-function shell({ route, title, desc, eyebrow, h1, lede, body, pager, extraLd = '', robots = 'index, follow' }) {
+function shell({ route, title, desc, eyebrow, h1, lede, body, pager, extraLd = '', robots = 'index, follow', footerNote = '' }) {
   const canonical = `${BASE}${route}`;
+  const metaNote =
+    footerNote ||
+    `Page last reviewed ${REVIEWED}. If anything here is wrong, write to <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a> and we will correct it publicly.`;
   const nav = NAV.map(([href, label]) => {
     const active = route.startsWith(href) && href !== '/contact/' ? ' aria-current="page"' : '';
     return `      <a href="${href}"${active}>${label}</a>`;
@@ -117,7 +120,7 @@ ${nav}
     <p class="lede">${lede}</p>
 ${body}
 ${pager || ''}
-    <p class="meta">Page last reviewed ${REVIEWED}. If anything here is wrong, write to <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a> and we will correct it publicly.</p>
+    <p class="meta">${metaNote}</p>
   </div>
 </main>
 
@@ -180,31 +183,30 @@ function write(route, html) {
    ═════════════════════════════════════════════════════════════════════════ */
 
 const claims = [
-  ['Our assessments are scored against a published rubric, not marked on impression.', 'Rubric, weights and pass rule', '/verify/rubric/', 'Open'],
-  ['You can sit a real paper before you pay us anything.', '15-question diagnostic, scored on submit', '/diagnostic/', 'Open'],
-  ['We show answers at full marks, partial marks and fail.', 'Three worked exemplars with reviewer notes', '/verify/samples/', 'Open'],
-  ['We publish pass rates and score spread.', 'Publication rule and definitions', '/verify/stats/', 'Method'],
-  ['The assessment format is fixed, disclosed and not changed mid-cohort.', 'Format, timing and integrity rules', '/verify/exam/', 'Open'],
-  ['Our papers are written and reviewed by named people.', 'Who writes, who reviews, when names publish', '/verify/team/', 'Policy'],
-  ['Partner marks mean one specific thing each, and no more.', 'Scope per partner', '/partners/', 'Open'],
-  ['We publish a list of claims we are not making.', 'Explicit non-claims', '/verify/what-we-dont-claim/', 'Open'],
+  ['Our assessments are scored against a published rubric.', 'Rubric, weights and pass rule', '/verify/rubric/', 'Open'],
+  ['You can sit a real paper before you pay us anything.', '15-question diagnostic', '/diagnostic/', 'Open'],
+  ['We show answers at different quality levels.', 'Graded sample answers', '/verify/samples/', 'Open'],
+  ['We publish the rule before the numbers.', 'Published stats', '/verify/stats/', 'Method'],
+  ['We publish what we do not claim.', "What we don't claim", '/verify/what-we-dont-claim/', 'Open'],
+  ['We explain who writes the papers.', 'Who writes the papers', '/verify/team/', 'Policy'],
+  ['We state the scope of every partner mark.', 'Partner scope', '/partners/', 'Open'],
 ];
 
 write(
   '/verify/',
   shell({
     route: '/verify/',
-    title: 'Verify every claim we make | The Coding Company',
-    desc: 'Every claim The Coding Company makes, listed with the evidence behind it. If a claim is not on this page, treat it as marketing rather than fact.',
+    title: 'Verify Every Claim We Make | The Coding Company',
+    desc: 'Every claim TCC makes sits beside the evidence or page that supports it. Review our rubric, assessment format, worked samples, stats rules and non-claims.',
     eyebrow: 'Verification',
     h1: 'Everything we claim, and how to check it.',
-    lede: 'Most course websites are built so that nothing can be checked. This page is the opposite. Every claim we make is listed here next to the evidence for it, and if a claim is not on this page, treat it as marketing rather than fact.',
+    lede: 'Most course websites are built so that nothing can be checked. This page is the opposite. Every claim we make is listed here next to the evidence for it. If a claim is not on this page or linked from it, treat it as marketing rather than fact.',
     body: `
     <div class="callout">
-      <p><strong>The rule:</strong> no claim without a click. If a statement cannot be linked to something you can read or test, we do not put it on the site.</p>
+      <p><strong>The rule:</strong> No claim without a click. If a statement cannot be linked to something you can read or test, we do not put it on the site.</p>
     </div>
 
-    <h2>Claims and their evidence</h2>
+    <h2>Claims and evidence</h2>
     <div class="claims">
 ${claims
   .map(
@@ -217,17 +219,12 @@ ${claims
   .join('\n')}
     </div>
 
-    <h2>What this page can and cannot do</h2>
-    <p>It cannot prove that we are good at teaching. No website can, and any site claiming otherwise is selling certainty it does not have.</p>
-    <p>It can prove that we are <strong>checkable</strong>: that our scoring is defined before you sit it, that our format is disclosed, that our numbers have a stated method, and that the things we do not do are written down rather than left to implication.</p>
-    <p>For most people deciding where to spend a year, checkability is worth more than confidence. Confidence is cheap to fake. Checkability is not.</p>
-
-    <h2>Start with the paper</h2>
-    <p>The fastest way to audit us is to sit the diagnostic. Fifteen questions, fifteen minutes, scored the moment you submit, with the reasoning shown for everything you get wrong. You will know more about how we think in fifteen minutes than in an hour of reading.</p>
+    <h2>What this page is not</h2>
+    <p>This page is not a claim that TCC is perfect. It is a commitment that we will not ask you to trust a number or credential you cannot inspect. Where evidence does not exist yet, we say so.</p>
 
     <div class="actions">
-      <a class="btn" href="/diagnostic/">Sit the diagnostic</a>
-      <a class="btn ghost" href="/verify/what-we-dont-claim/">Read what we don't claim</a>
+      <a class="btn" href="/diagnostic/">Take the diagnostic</a>
+      <a class="btn ghost" href="/verify/rubric/">Read the marking rubric</a>
     </div>`,
     pager: pager(null, ['The assessment format', '/verify/exam/']),
   })
@@ -241,8 +238,8 @@ write(
   '/verify/exam/',
   shell({
     route: '/verify/exam/',
-    title: 'The assessment, exactly as it runs | TCC CERT+',
-    desc: 'Format, timing, marking and integrity rules for every TCC CERT+ assessment level, published before you enrol rather than after.',
+    title: 'CERT+ Assessment Format & Rules | TCC Verify',
+    desc: 'See how CERT+ assessments run by level: duration, format, marking, AI-tool rules, retakes and what invalidates a result. Published before you enrol.',
     eyebrow: 'Verification · Assessment',
     h1: 'The assessment, exactly as it runs.',
     lede: 'Format, timings and marking are fixed before a cohort opens and are not changed mid-cohort. This is the whole specification, there is no second document that says something different.',
@@ -255,9 +252,9 @@ write(
           <tr><th>Level</th><th>Duration</th><th>What you submit</th><th>Marked by</th></tr>
         </thead>
         <tbody>
-          <tr><td><b>Foundation</b></td><td class="num">40 min</td><td>25 objective items plus one short written explanation</td><td>Auto, then a reviewer reads the written part</td></tr>
+          <tr><td><b>Foundation</b></td><td class="num">40 min</td><td>25 objective items plus one short written explanation</td><td>Closed-book. Auto, then a reviewer reads the written part</td></tr>
           <tr><td><b>Practitioner</b></td><td class="num">60 min</td><td>20 objective items plus one role artifact built in the exam window</td><td>Auto plus one reviewer</td></tr>
-          <tr><td><b>Strategist</b></td><td class="num">75 min</td><td>A written case response plus a recorded defence of your trade-offs</td><td>Two reviewers, independently</td></tr>
+          <tr><td><b>Strategist</b></td><td class="num">75 min</td><td>A written case response plus a recorded defence of trade-offs</td><td>Two independent reviewers</td></tr>
           <tr><td><b>Executive</b></td><td class="num">45 min</td><td>A decision memo addressed to a named stakeholder</td><td>Reviewer panel</td></tr>
         </tbody>
       </table>
@@ -268,9 +265,9 @@ write(
       <li><strong>No negative marking.</strong> An unanswered question scores zero, never less. Guessing is rational and we do not punish it.</li>
       <li><strong>Objective items are machine-scored.</strong> One correct option, no partial credit, no manual override.</li>
       <li><strong>Artifacts are scored against the published rubric</strong> on <a class="inline" href="/verify/rubric/">the marking page</a>, by a reviewer who never sees your name.</li>
-      <li><strong>Pass is 60 of 100 overall, with no criterion below 40.</strong> A strong artifact cannot carry a collapse in judgement.</li>
+      <li><strong>Pass is 60 of 100 overall, with no criterion below 40% of its weight.</strong> A strong artifact cannot carry a collapse in judgement.</li>
       <li><strong>Results within five working days</strong> where a person marks your work; immediately where the assessment is entirely objective.</li>
-      <li><strong>One retake within 30 days, included.</strong> The higher score stands. We publish both attempts to you, not just the better one.</li>
+      <li><strong>One retake within 30 days, included.</strong> The higher score stands, and both attempts are visible to you.</li>
     </ul>
 
     <h2>AI tools during the assessment</h2>
@@ -278,7 +275,7 @@ write(
     <ul>
       <li>You may use AI tools on Practitioner, Strategist and Executive assessments.</li>
       <li>You must disclose which tools you used and for what, in a required field.</li>
-      <li>You are marked on the quality of your verification, not the speed of your generation. An unverified model output that looks confident scores badly, and the rubric says so explicitly.</li>
+      <li>You are assessed on verification and judgement, not the speed of your generation. An unverified model output that looks confident scores badly, and the rubric says so explicitly.</li>
       <li>Foundation assessments are closed-book, because the point of that level is knowing what the tool is doing.</li>
     </ul>
 
@@ -292,7 +289,7 @@ write(
 
     <h2>What we change, and what we never change</h2>
     <p>Question content is refreshed between cohorts. That is normal and healthy, questions leak, and a leaked paper measures memory instead of ability.</p>
-    <p>What does not change mid-cohort: the number of questions, the time limit, the rubric, the pass mark, or the marking criteria. If any of those must change, it applies to the next cohort and it is announced here with a date.</p>`,
+    <p>What does not change mid-cohort: the question count, the time limit, the rubric, the pass mark, or the marking criteria. If any of those must change, it applies to the next cohort and it is announced here with a date.</p>`,
     pager: pager(['Verification hub', '/verify/'], ['How we mark things', '/verify/rubric/']),
   })
 );
@@ -305,8 +302,8 @@ write(
   '/verify/rubric/',
   shell({
     route: '/verify/rubric/',
-    title: 'How we mark things, rubric and pass rules | TCC',
-    desc: 'The complete marking scheme for the TCC diagnostic and every CERT+ assessment: criteria, weights, performance bands and the pass rule.',
+    title: 'How We Mark Assessments | TCC Verify',
+    desc: 'Read the TCC diagnostic and CERT+ marking rubric: weights, pass rules, performance bands and review checks used to keep marking consistent.',
     eyebrow: 'Verification · Marking',
     h1: 'How we mark things.',
     lede: 'Two things get a mark at TCC: the diagnostic you can sit right now, and the CERT+ assessments. Both are defined here in full. Nothing is marked on impression.',
@@ -322,7 +319,7 @@ write(
     </div>
 
     <h2 id="diagnostic">1 · The diagnostic</h2>
-    <p>Fifteen questions across four sections, one mark each, no negative marking, fifteen-minute limit. The split is fixed:</p>
+    <p>Fifteen questions across four sections, one mark each, no negative marking, fifteen-minute limit. The 4/5/4/2 split is fixed:</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Section</th><th class="num">Questions</th><th class="num">Marks</th><th>What it measures</th></tr></thead>
@@ -334,21 +331,21 @@ write(
         </tbody>
       </table>
     </div>
-    <p>The bands are set by what the score means for the next eight weeks of work, not by a curve. We do not rescale results to make them look better.</p>
+    <p>The bands describe readiness for the next eight weeks of practice, not a guarantee of selection. They are set by what the score means for that work, not by a curve, and we do not rescale results to make them look better.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Score</th><th>Band</th><th>What it means</th></tr></thead>
         <tbody>
           <tr><td class="num">13 to 15</td><td><b>Tier-1 ready</b></td><td>You would clear most aptitude rounds today. Remaining work is speed and interview delivery.</td></tr>
-          <tr><td class="num">10 to 12</td><td><b>Close, with named gaps</b></td><td>Two or three specific topics are costing you marks. Closeable in weeks.</td></tr>
+          <tr><td class="num">10 to 12</td><td><b>Close with named gaps</b></td><td>Two or three specific topics are costing you marks. Closeable in weeks.</td></tr>
           <tr><td class="num">6 to 9</td><td><b>Foundation needs structured work</b></td><td>You know more than you can execute under time pressure. The most common and most improvable profile.</td></tr>
-          <tr><td class="num">0 to 5</td><td><b>Start from the mechanics</b></td><td>Learn the underlying rules before practising papers, or you lock the errors in.</td></tr>
+          <tr><td class="num">0 to 5</td><td><b>Start from mechanics</b></td><td>Learn the underlying rules before practising papers, or you lock the errors in.</td></tr>
         </tbody>
       </table>
     </div>
 
     <h2 id="cert">2 · CERT+ assessments</h2>
-    <p>Practitioner and above are marked out of 100 across four criteria. The weights are fixed and published before the cohort starts.</p>
+    <p>CERT+ assessments at Practitioner level and above are marked out of 100 across three criteria. The weights are fixed and published before the cohort starts.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Criterion</th><th class="num">Weight</th><th>What earns marks</th></tr></thead>
@@ -380,9 +377,9 @@ write(
     <h2 id="calibration">4 · How we stop reviewers drifting</h2>
     <ul>
       <li>Every artifact is scored blind. The reviewer sees a candidate ID, never a name.</li>
-      <li>Ten percent of artifacts are double-marked by a second reviewer.</li>
-      <li>If the two marks differ by more than ten points, a third reviewer resolves it and the rubric wording is reviewed.</li>
-      <li>Whenever a rubric line is rewritten, previously marked samples are re-marked against the new wording so the standard does not quietly move.</li>
+      <li>10% of artifacts are double-marked by a second reviewer.</li>
+      <li>If the two marks differ by more than 10 points, a third reviewer resolves it and the rubric wording is reviewed.</li>
+      <li>Whenever the rubric changes, previously marked samples are re-marked against the new wording so the standard does not quietly move.</li>
     </ul>
     <p>This is ordinary assessment hygiene. It is published because most providers do not publish it, and the absence of a method is usually the point.</p>
 
@@ -402,8 +399,8 @@ write(
   '/verify/samples/',
   shell({
     route: '/verify/samples/',
-    title: 'Graded examples: full marks, partial marks, fail | TCC',
-    desc: 'The same CERT+ task answered three ways, each marked against the published rubric with reviewer notes explaining every point awarded and lost.',
+    title: 'Graded CERT+ Sample Answers | TCC Verify',
+    desc: 'See the same Practitioner-level task marked at Distinction, Developing and Not yet levels, with reviewer notes explaining every score.',
     eyebrow: 'Verification · Samples',
     h1: 'The same task, marked three ways.',
     lede: 'A rubric proves nothing until you see it applied. Below is one Practitioner-level task answered at distinction, developing and not-yet level, with the reviewer notes that produced each mark.',
@@ -443,7 +440,7 @@ write(
         <p><strong>Measurement:</strong> track accuracy of categorisation and customer satisfaction.</p>
         <p><strong>When it fails:</strong> retrain the model on the misclassified tickets.</p>
         <div class="marks">Artifact <b>29/45</b> · Judgement <b>13/25</b> · Applied knowledge <b>20/30</b></div>
-        <p><strong>Reviewer note.</strong> The shape is right and the writing is clear, which is why this passes. Three things cost it 29 marks. "Low priority" and "safe to answer automatically" are treated as the same thing, and they are not, a low-priority billing question is still a billing question. Accuracy is stated as a goal with no threshold, so the workflow has no switch. And "retrain the model" is not available to a support team, which means the failure plan is theoretical.</p>
+        <p><strong>Reviewer note.</strong> The shape is right and the writing is clear, which is why this passes. Three things cost it 38 marks. "Low priority" and "safe to answer automatically" are treated as the same thing, and they are not, a low-priority billing question is still a billing question. Accuracy is stated as a goal with no threshold, so the workflow has no switch. And "retrain the model" is not available to a support team, which means the failure plan is theoretical.</p>
       </div>
     </div>
 
@@ -461,7 +458,8 @@ write(
     </div>
 
     <h2>What this is meant to show</h2>
-    <p>Exemplar B is the one to read twice. It is fluent, plausible and wrong in three specific ways, and it still passes, because a pass means "employable with support", not "finished". A provider that only shows you distinction-level work is showing you its best day, not its standard.</p>`,
+    <p>Exemplar B is the one to read twice. It is fluent, plausible and wrong in three specific ways, and it still passes. A provider that only shows you distinction-level work is showing you its best day, not its standard.</p>
+    <p><strong>A pass means employable with support, not finished.</strong></p>`,
     pager: pager(['How we mark things', '/verify/rubric/'], ['Published stats', '/verify/stats/']),
   })
 );
@@ -474,11 +472,11 @@ write(
   '/verify/stats/',
   shell({
     route: '/verify/stats/',
-    title: 'The numbers we publish, and the ones we refuse to | TCC',
-    desc: 'Our publication rule for pass rates, score spread and placement outcomes, including the metrics we will not report and why.',
+    title: 'Outcome Numbers We Publish — and When | TCC Verify',
+    desc: 'No cohort has completed a full cycle yet, so TCC publishes no placement percentage. Read the definitions, triggers and reporting rules we will follow.',
     eyebrow: 'Verification · Numbers',
     h1: 'The numbers we publish, and the ones we refuse to.',
-    lede: 'Every education company eventually publishes a percentage. Most of them are true and useless, a numerator without a denominator, a window chosen after the fact. Here is our publication rule, fixed in advance.',
+    lede: 'We have no outcome percentages to publish yet, because no cohort has completed a full cycle. Here is the rule that will govern what we publish when one does.',
     body: `
     <h2>Where we stand today</h2>
     <div class="card">
@@ -529,8 +527,8 @@ write(
   '/verify/team/',
   shell({
     route: '/verify/team/',
-    title: 'Who writes and reviews our papers | The Coding Company',
-    desc: 'How TCC papers are written, reviewed and calibrated, and the rule we apply to instructor names, photographs and biographies.',
+    title: 'Who Writes the Papers | TCC Verify',
+    desc: 'How TCC drafts, checks and reviews assessment questions, and the rules we follow before publishing names, photos or instructor credentials.',
     eyebrow: 'Verification · People',
     h1: 'Who writes the papers.',
     lede: 'You are not looking at headshots. That is deliberate, and this page explains why, along with the process behind every question you sit.',
@@ -554,7 +552,8 @@ write(
     <p>Reviewers mark blind against a candidate ID. They see your artifact, your disclosure of AI use, and the rubric. They do not see your name, your college, your city, or what you paid, because all four change how people mark, and not in a direction that helps you.</p>
 
     <h2>Named instructors, published before each cohort</h2>
-    <p>Before a cohort opens, this page lists the people teaching it: name, what they have shipped, and a link to verify it. If that list is not here, the cohort is not open, and any page suggesting otherwise is out of date.</p>
+    <p>Before a cohort opens, this page lists the people teaching it: name, what they have shipped, and a link to verify it. Names appear only when the instructor's participation is confirmed and the link is verified. If that list is not here, the confirmed list has not been published yet.</p>
+    <p>We do not publish advisory boards or governance bodies until their membership and mandate are verified and approved.</p>
     <p>This is a self-imposed constraint. It is easy to write a page of impressive-sounding instructors in an afternoon. It is hard to be accountable for one, which is exactly why the rule exists.</p>
 
     <h2>Corrections and complaints</h2>
@@ -572,20 +571,20 @@ const nonClaims = [
   ['We are not a government-accredited institution.', 'TCC CERT+ is an industry credential issued by The Coding Company. It is not a UGC-recognised degree, a government licence or a regulated professional qualification.'],
   ['We do not publish a placement percentage yet.', 'No cohort has completed the placement window. See the publication rule instead of a number.'],
   ['We do not promise a salary.', 'We can show you what roles pay in the market and what the work requires. We cannot promise what a company will offer you.'],
-  ['We do not claim a deeper partnership than we have.', 'Each partner mark on this site has a stated scope. Read the exact wording rather than inferring an endorsement.'],
+  ['We do not claim a deeper partnership than the stated scope.', 'Each partner mark on this site has a stated scope. Read the exact wording rather than inferring an endorsement.'],
   ['We do not use stock photos as alumni.', 'Every face on this site will be a real person who agreed to be there, or there will be no face.'],
   ['We do not sell your data.', 'Your details go into our lead system and nowhere else. No list rental, no data brokers, no "partners who may contact you".'],
   ['We do not run fake scarcity.', 'If a cohort has seats left, we say how many are actually left. If it is full, it is full — we do not reopen it because the ad worked.'],
   ['We do not use countdown timers on price.', 'The fee is the fee. A price that expires in nine minutes is a pressure tactic, not an offer.'],
-  ['We do not hide the refund terms.', 'Seven days, in writing, on the refund page, in plain language. If it were complicated, it would not be a refund.'],
+  ['We do not hide refund terms.', 'We link to one published <a class="inline" href="/refund-policy/">Refund Policy</a>. The terms are short enough to read before you pay.'],
 ];
 
 write(
   '/verify/what-we-dont-claim/',
   shell({
     route: '/verify/what-we-dont-claim/',
-    title: "What we don't claim — and what we say instead | TCC",
-    desc: 'Ten claims The Coding Company explicitly does not make, including job guarantees, accreditation and placement percentages, with the honest alternative for each.',
+    title: 'What TCC Does Not Claim | TCC Verify',
+    desc: 'TCC does not guarantee jobs, government recognition, salaries or unverified partnerships. Read the claims we refuse to make and why.',
     eyebrow: 'Verification · Non-claims',
     h1: "What we don't claim.",
     lede: 'A list of things we could say, and will not. Every item below is a claim a competitor makes in good faith or bad — and in both cases it makes the buyer worse off, because it removes the ability to tell providers apart.',
@@ -624,14 +623,14 @@ write(
   '/partners/',
   shell({
     route: '/partners/',
-    title: 'Partner marks and their exact scope | The Coding Company',
-    desc: 'What each partner mark on this site means, what it does not mean, and the wording we use for each relationship.',
+    title: 'Partner Marks & Scope | TCC',
+    desc: 'What each TCC partner mark means — and what it does not. Read the stated scope for Lovable, Emergent, OpenAI and Anthropic (Claude).',
     eyebrow: 'Disclosure',
     h1: 'What each partner mark actually means.',
-    lede: 'A logo on a course site implies endorsement. Sometimes it is one, sometimes it is a licence to use the tool, and usually nobody tells you which. Here is the exact scope of each mark we display.',
+    lede: 'A logo on a course site implies endorsement. Sometimes it is one, sometimes it is a licence to use a tool, and usually nobody tells you which. Here is the exact scope of each mark we display.',
     body: `
     <div class="callout">
-      <p><strong>Our rule:</strong> every mark on this site has a stated scope, and nothing beyond that scope is claimed. No logo appears here to imply accreditation, certification of our programme, or an employment relationship.</p>
+      <p><strong>Our rule:</strong> Every mark on this site has a stated scope, and nothing beyond that scope is claimed. No logo appears to imply accreditation, certification of our programme or an employment relationship.</p>
     </div>
 
     <h2>The marks we display</h2>
@@ -640,38 +639,36 @@ write(
         <thead><tr><th>Partner</th><th>Stated scope</th><th>What it does not mean</th></tr></thead>
         <tbody>
           <tr>
-            <td><b>Lovable</b></td>
-            <td>Official Solutions Partner. We build and teach with Lovable, and hold partner status under their programme.</td>
-            <td>It does not mean Lovable endorses our assessments or guarantees outcomes for our candidates.</td>
+            <td><b>Lovable</b><br>Official Solutions Partner</td>
+            <td>Official Solutions Partner. We build and teach with Lovable.</td>
+            <td>It does not mean Lovable endorses assessments or guarantees outcomes.</td>
           </tr>
           <tr>
             <td><img src="/assets/growthx/partner-emergent.svg" alt="" aria-hidden="true" style="height:24px;width:auto;filter:brightness(0) invert(1);vertical-align:middle;margin-right:8px"><b>Emergent</b><br>Solutions Partner</td>
-            <td>Officially in Emergent's partner network as a Solutions Partner.</td>
-            <td>It does not mean Emergent endorses our assessments or guarantees outcomes for our candidates.</td>
+            <td>Solutions Partner in Emergent's partner network.</td>
+            <td>It does not mean Emergent endorses assessments or guarantees outcomes.</td>
           </tr>
           <tr>
             <td><b>OpenAI</b><br>Affiliate Partner</td>
-            <td>Officially in OpenAI's partner network as an affiliate partner. We use OpenAI models in our curriculum, in WorkSim simulations and in internal tooling.</td>
-            <td>It does not mean OpenAI accredits, endorses or partners with our certification.</td>
+            <td>Affiliate Partner. We use OpenAI models in our curriculum, WorkSim simulations and internal tooling.</td>
+            <td>It does not mean OpenAI accredits, endorses or partners with certification.</td>
           </tr>
           <tr>
             <td><b>Anthropic (Claude)</b><br>Affiliate Partner</td>
-            <td>Officially in Anthropic's partner network as an affiliate partner. We use Claude models in our curriculum and in WorkSim simulations.</td>
-            <td>It does not mean Anthropic accredits, endorses or partners with our certification.</td>
+            <td>Affiliate Partner. We use Claude models in our curriculum and WorkSim simulations.</td>
+            <td>It does not mean Anthropic accredits or endorses certification.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- TODO: add the public partner-dashboard URL once the link is confirmed. -->
-    <p>All of our partner relationships, including the marks above, are recorded in our partner dashboard.</p>
-
     <h2>If a relationship changes</h2>
-    <p>This table is updated on the day a scope changes, not when the next brochure is printed. If a partnership ends, the mark comes off the site the same week — including from pages that were generated earlier.</p>
+    <p>This table is updated on the day a scope changes. If a partnership ends, the mark is removed from the site at the same time, including from pages that were generated earlier.</p>
 
     <h2>Why this page exists</h2>
     <p>Because "official partner" is a phrase with no defined meaning across the industry. Two companies can both say it and mean completely different things: a signed commercial agreement, a licence to use a logo, or a reseller arrangement. The only way for you to know which one you are looking at is for the provider to say so in writing.</p>
-    <p>If you need documentation for any mark here, write to <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a> and ask. We would rather answer the question than have you guess.</p>`,
+    <p>If you need documentation for any mark here, ask. We would rather answer the question than have you guess.</p>
+    <p>Questions about a partner scope? Email <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a>.</p>`,
     pager: pager(['Verification hub', '/verify/'], null),
   })
 );
@@ -684,8 +681,8 @@ write(
   '/enrol/',
   shell({
     route: '/enrol/',
-    title: 'Complete your enrolment, ₹14,999 cohort fee | TCC',
-    desc: 'Pay your cohort fee after acceptance. What the fee includes, what it does not, and how the refund window works before you enter card details.',
+    title: 'Complete Your Enrolment | TCC Cohort',
+    desc: 'Enrolment page for accepted TCC cohort candidates. Pay the ₹14,999 one-time fee securely through Cashfree and submit your payment reference for seat activation.',
     eyebrow: 'Enrolment',
     h1: 'Complete your enrolment.',
     lede: 'This page is for candidates who have already been accepted. Payment is handled by Cashfree. If you have not applied yet, nothing on this page is due today.',
@@ -693,51 +690,54 @@ write(
     ${renderCohort('enrol', COHORT)}
 
     <div class="callout warn">
-      <p><strong>Not accepted yet?</strong> Do not pay here. <a class="inline" href="/become-a-member/">Send an application first</a> — it is read by a person within two working days, and no payment is taken at application.</p>
+      <p><strong>Not accepted yet?</strong> Do not pay here. Send an application first — it is read by a person within two working days, and no payment is taken at application. <a class="inline" href="/become-a-member/">Apply first →</a></p>
     </div>
 
-    <h2>What you are paying for</h2>
+    <h2>What the ₹14,999 cohort fee includes.</h2>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Included</th><th>Detail</th></tr></thead>
         <tbody>
-          <tr><td><b>Live programme</b></td><td>Scheduled live sessions with working AI practitioners, not recorded lectures played back</td></tr>
-          <tr><td><b>CERT+ assessment</b></td><td>One assessment at your level, marked against the published rubric, with one retake inside 30 days</td></tr>
-          <tr><td><b>Builder community</b></td><td>Private group, events and hackathons for the duration of your cohort</td></tr>
-          <tr><td><b>Course library</b></td><td>50+ lessons on applied AI and go-to-market, available while you are enrolled</td></tr>
-          <tr><td><b>Tool credits</b></td><td>Credits from our partners, subject to their availability at the time you start</td></tr>
-          <tr><td><b>Placement track</b></td><td>Portfolio, resume and interview support, with employer introductions where there is a fit</td></tr>
+          <tr><td><b>Live programme</b></td><td>Scheduled live sessions with working AI practitioners.</td></tr>
+          <tr><td><b>CERT+ assessment</b></td><td>One assessment at your level, marked against the published rubric, with one retake within 30 days.</td></tr>
+          <tr><td><b>Builder community</b></td><td>Private group, events and hackathons for the duration of your cohort.</td></tr>
+          <tr><td><b>Course library</b></td><td>50+ lessons on applied AI and go-to-market, available while you are enrolled.</td></tr>
+          <tr><td><b>Tool credits</b></td><td>Credits from partner tools, subject to availability and partner terms at the time you start.</td></tr>
+          <tr><td><b>Placement track</b></td><td>Portfolio, resume and interview support, with employer introductions where there is a fit.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>What it is not</h2>
-    <p>It is not a job guarantee, and it is not a government-recognised qualification. If either of those is what you need, this is the wrong programme and we would rather say so now than take your money. <a class="inline" href="/verify/what-we-dont-claim/">The full list of what we do not claim is here.</a></p>
+    <h2>What this programme is not.</h2>
+    <p>It is not a job guarantee, and it is not a government-recognised qualification. If either of those is what you need, this is not the right programme. <a class="inline" href="/verify/what-we-dont-claim/">Read the full list of what we do not claim.</a></p>
 
-    <h2>The fee</h2>
+    <h2>The fee.</h2>
     <div class="card">
       <p style="margin:0;font-size:30px;letter-spacing:-.03em;font-weight:600">₹14,999</p>
-      <p style="margin:6px 0 0;color:var(--v-ink3);font-size:14px">One-time cohort fee, INR. No subscription, no renewal to keep the credential valid for its three-year term.</p>
+      <p style="margin:6px 0 0;color:var(--v-ink3);font-size:14px">One-time cohort fee in INR. No subscription. The credential is valid for three years; renewal terms are confirmed separately.</p>
     </div>
 
-    <h2>Refunds, before you pay</h2>
-    <p>Seven days from payment, no reason required, as long as you have not sat the final assessment. The full terms are on the <a class="inline" href="/refund-policy/">refund page</a> and they are short on purpose. If the refund process were complicated, it would not be a refund.</p>
+    <h2>Refunds, before you pay.</h2>
+    <p>Refund eligibility and process are governed by our <a class="inline" href="/refund-policy/">Refund Policy</a>. Read it before you pay so you understand the timeline and conditions that apply.</p>
+    <div class="actions">
+      <a class="btn ghost" href="/refund-policy/">Read the Refund Policy</a>
+    </div>
 
-    <h2>Pay</h2>
-    <p>You will be redirected to Cashfree, our payment processor. Cashfree handles the card, UPI or netbanking details; we never see them.</p>
+    <h2>Pay securely through Cashfree.</h2>
+    <p>Cashfree handles card, UPI and netbanking details; TCC does not see them. After payment, keep the Cashfree reference number for the next step.</p>
     <div class="actions">
       <a class="btn" href="${PAY_URL}" rel="noopener">Pay ₹14,999 securely</a>
       <a class="btn ghost" href="/contact/">Something wrong with the link?</a>
     </div>
-    <p class="meta">After payment, keep the Cashfree reference number. You will need it on the next page.</p>
 
-    <h2>After you pay</h2>
+    <h2>After you pay.</h2>
     <ol>
-      <li>Cashfree shows a payment reference. Copy it.</li>
+      <li>Copy the payment reference shown by Cashfree.</li>
       <li>Open <a class="inline" href="/enrol/paid/">the confirmation page</a> and submit the reference with the email you applied with.</li>
       <li>We match it to your application and activate your seat, normally within one working day.</li>
     </ol>
-    <p>Seats are activated by a person, not a webhook. That is slower by a few hours and it means a failed payment never leaves you with an unexplained charge and no seat.</p>`,
+    <p>Seats are activated by a person, not a webhook. This is slower by a few hours and means a failed payment does not leave you with an unexplained charge and no seat.</p>`,
+    footerNote: `Page last reviewed ${REVIEWED}. Questions? <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a>.`,
     pager: pager(null, ['After payment', '/enrol/paid/']),
   })
 );
@@ -792,9 +792,11 @@ write(
     <ol>
       <li>We match the reference to your application.</li>
       <li>You get a confirmation email with your cohort start date and onboarding steps.</li>
-      <li>Your seat is active. The seven-day refund window starts from the payment date, not from activation.</li>
+      <li>Your seat is active.</li>
     </ol>
+    <p>Refund eligibility and process are governed by our <a class="inline" href="/refund-policy/">Refund Policy</a>.</p>
     <p class="meta">If you have not applied yet, this form will not activate a seat. <a class="inline" href="/become-a-member/">Apply first</a>.</p>`,
+    footerNote: `Page last reviewed ${REVIEWED}. Questions? <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a>.`,
     pager: pager(['Enrolment', '/enrol/'], null),
   })
 );

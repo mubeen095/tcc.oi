@@ -11,13 +11,13 @@
  *   /careers/accounts-finance/
  *
  * Every function carries the same five-level ladder — Intern, Associate,
- * Executive, Senior, Manager — so the site can honestly say there is a path
- * from intern to manager in each of the five functions.
+ * Executive, Senior, Manager — published as role levels, not as confirmed
+ * active vacancies. We label applications as general applications / talent
+ * pool unless a role is explicitly listed as open.
  *
- * Each page ships canonical + OG/Twitter + BreadcrumbList, and every role
- * carries a JobPosting block. Applications go to careers@ by mail, prefilled
- * with the role title, which keeps the page working before the forms database
- * is provisioned.
+ * Each page ships canonical + OG/Twitter + BreadcrumbList. Applications go to
+ * careers@ by mail, prefilled with the role title, which keeps the page
+ * working before the forms database is provisioned.
  *
  * Idempotent. Run: node scripts/build-careers.mjs
  * ------------------------------------------------------------------------- */
@@ -31,16 +31,14 @@ const PUBLIC = path.join(ROOT, 'public');
 
 const SITE = 'https://thecodingcompany.io';
 const EMAIL = 'careers@thecodingcompany.io';
-const DATE_POSTED = '2026-11-14';
-const VALID_THROUGH = '2027-05-31T23:59:59+05:30';
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const NAV = [
-  ['/bootcamps/', 'CERT+'],
+  ['/cert-plus/', 'CERT+'],
   ['/prep+/companies/', 'Prep+'],
-  ['/placement/', 'Placements'],
+  ['/placement/', 'Placement'],
   ['/verify/', 'Verify'],
   ['/careers/', 'Careers'],
   ['/contact/', 'Contact'],
@@ -70,11 +68,11 @@ const FUNCTIONS = [
     name: 'Inside Sales',
     title: 'Inside Sales',
     kicker: 'Function 01',
-    h1: 'Inside Sales, <span class="accent">from intern to manager</span>.',
+    h1: 'Inside Sales <span class="accent">at TCC</span>.',
     lede:
       'You will talk to people who are deciding whether to spend a year changing their career. That conversation has to be honest, specific, and useful even when the answer is no. We hire across five levels because the only way to get good at that conversation is to have it, review it, and have it again.',
     intro:
-      'Inside Sales at TCC is not a script farm. It is a small, measurable team that owns the first real conversation a candidate has with us, and is expected to tell people when a programme is wrong for them.',
+      'Inside Sales at TCC is a small, measurable team that owns the first real conversation a candidate has with us, and is expected to tell people when a programme is wrong for them.',
     whatYouDo:
       'You will work inbound and outbound conversations for CERT+, Placement Partner and cohort enrolments, keep the CRM honest, and feed what you hear back into the product and marketing teams.',
     ladderFocus: [
@@ -177,7 +175,7 @@ const FUNCTIONS = [
     short: 'Marketing',
     name: 'Marketing',
     kicker: 'Function 02',
-    h1: 'Marketing, <span class="accent">from intern to manager</span>.',
+    h1: 'Marketing <span class="accent">at TCC</span>.',
     lede:
       'Most education marketing is a promise with a stock photo attached. Ours has to be specific enough to be checked. You will write, ship and measure work that explains what the programme does, who it is for, and what it will not do.',
     intro:
@@ -284,7 +282,7 @@ const FUNCTIONS = [
     short: 'RevOps',
     name: 'Revenue Operations',
     kicker: 'Function 03',
-    h1: 'Revenue Operations, <span class="accent">from intern to manager</span>.',
+    h1: 'Revenue Operations <span class="accent">at TCC</span>.',
     lede:
       'RevOps is the function that decides whether the numbers are real. You will own the CRM, the definitions, the routing, the reporting and the forecast, and you will be expected to say when a metric is measuring the wrong thing.',
     intro:
@@ -391,7 +389,7 @@ const FUNCTIONS = [
     short: 'HR',
     name: 'Human Resources',
     kicker: 'Function 04',
-    h1: 'Human Resources, <span class="accent">from intern to manager</span>.',
+    h1: 'Human Resources <span class="accent">at TCC</span>.',
     lede:
       'A small company cannot hide behind an HR portal. You will run hiring, onboarding, reviews and the uncomfortable conversations that keep a team healthy, with documentation that is fair, clear and usable.',
     intro:
@@ -498,7 +496,7 @@ const FUNCTIONS = [
     short: 'Accounts',
     name: 'Accounts & Finance',
     kicker: 'Function 05',
-    h1: 'Accounts &amp; Finance, <span class="accent">from intern to manager</span>.',
+    h1: 'Accounts &amp; Finance <span class="accent">at TCC</span>.',
     lede:
       'Money has to be recorded correctly, reported plainly, and collected on time. You will work across bookkeeping, receivables, payroll inputs, statutory filings and the management accounts that tell us whether the model is working.',
     intro:
@@ -617,45 +615,6 @@ function breadcrumbLd(items) {
   };
 }
 
-function jobPosting(fn, role, level) {
-  const description = `<p>${esc(role.summary)}</p><p><strong>What you will do</strong></p><ul>${role.responsibilities
-    .map((r) => `<li>${esc(r)}</li>`)
-    .join('')}</ul><p><strong>What we need</strong></p><ul>${role.requirements
-    .map((r) => `<li>${esc(r)}</li>`)
-    .join('')}</ul>`;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'JobPosting',
-    title: `${fn.name} ${level.name}`,
-    description,
-    datePosted: DATE_POSTED,
-    validThrough: VALID_THROUGH,
-    employmentType: level.type,
-    hiringOrganization: {
-      '@type': 'Organization',
-      name: 'The Coding Company',
-      sameAs: SITE,
-      logo: `${SITE}/assets/img/tcc-logo-mark.png`,
-    },
-    jobLocation: {
-      '@type': 'Placement',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Hyderabad',
-        addressRegion: 'Telangana',
-        addressCountry: 'IN',
-      },
-    },
-    jobLocationType: 'TELECOMMUTE',
-    applicantLocationRequirements: { '@type': 'Country', name: 'India' },
-    industry: 'Education',
-    occupationalCategory: fn.name,
-    directApply: true,
-    url: `${SITE}/careers/${fn.slug}/#${level.name.toLowerCase()}`,
-  };
-}
-
 function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', body, pager = '', extraLd = [] }) {
   const canonical = `${SITE}${route}`;
   const nav = NAV.map(([href, label]) => {
@@ -747,9 +706,9 @@ ${pager}
     <div class="cols">
       <div>
         <h3>Programmes</h3>
-        <a href="/bootcamps/">CERT+</a>
+        <a href="/cert-plus/">CERT+</a>
         <a href="/prep+/companies/">Prep+</a>
-        <a href="/placement/">Placements</a>
+        <a href="/placement/">Placement</a>
         <a href="/projects/">Projects</a>
       </div>
       <div>
@@ -809,7 +768,7 @@ const functionCards = FUNCTIONS.map(
 const hubLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Open roles at The Coding Company',
+  name: 'Published role levels at The Coding Company',
   numberOfItems: FUNCTIONS.length * LEVELS.length,
   itemListElement: FUNCTIONS.flatMap((fn) =>
     fn.roles.map((r) => ({
@@ -824,25 +783,26 @@ write(
   '/careers/',
   shell({
     route: '/careers/',
-    title: 'Careers | Inside Sales, Marketing, RevOps, HR & Accounts',
-    desc: 'Open roles across Inside Sales, Marketing, Revenue Operations, HR and Accounts & Finance. Every function hires from intern to manager.',
+    title: 'Careers at TCC | Build the Company That Proves AI Skills',
+    desc: 'Explore roles across five functions at The Coding Company. Evidence-based hiring, clear levels from Intern to Manager, and applications by email.',
     kicker: 'Careers',
-    h1: 'Build the company that <span class="accent">proves AI skills</span>.',
+    h1: 'Build the company that <span class="accent">makes AI capability provable</span>.',
     lede:
-      'We are a small team in Hyderabad building role-based AI certification and placement for people who need a fair shot at a better job. We hire across five functions, and every one has a path from intern to manager.',
-    facts: `<span class="fact">${FUNCTIONS.length} functions</span><span class="fact">${FUNCTIONS.length * LEVELS.length} open levels</span><span class="fact">Remote-first, India</span><span class="fact">Hyderabad HQ</span>`,
+      'We are a small team in Hyderabad building role-based AI certification and placement support for people who need a fair shot at a better job. We hire across five functions, with a published level ladder from Intern to Manager.',
+    /* Owner confirmation required: remote-first/India and Hyderabad HQ stats. */
+    facts: `<span class="fact">${FUNCTIONS.length} functions</span><span class="fact">${LEVELS.length} levels per function</span><span class="fact">Remote-first in India</span><span class="fact">Hyderabad HQ</span>`,
     extraLd: [hubLd],
     body: `
     <h2>Five functions. Five levels. One hiring bar.</h2>
-    <p>We do not run a separate "senior only" track. Each function below is published with the same ladder, Intern, Associate, Executive, Senior, Manager, because the work is learnable and the standard should be visible at every rung.</p>
-    <p>If you are applying below the level a role is written for, say so. We would rather read an honest application than a stretched one.</p>
+    <p>Each function is published with the same ladder — Intern, Associate, Executive, Senior, Manager — because the work is learnable and the standard should be visible at every rung. If you are applying below the level a role is written for, say so.</p>
 
     <div class="fn-grid">
 ${functionCards}
     </div>
 
-    <h2 id="open-roles">All open roles</h2>
-    <p>${FUNCTIONS.length * LEVELS.length} levels across five functions. Every link goes to the role's responsibilities, requirements and application address.</p>
+    <h2 id="role-levels">Role levels across five functions</h2>
+    <p>These are the published levels in each function. Only roles listed as open on the function page are active vacancies. None is listed as open today, so this page is set up for general applications and our talent pool.</p>
+    <p>${FUNCTIONS.length * LEVELS.length} levels across five functions. Every link goes to the level's responsibilities, requirements and application address. We will get in touch if a role matching your level and evidence opens.</p>
     <div class="role-index">
 ${FUNCTIONS.map(
   (fn) => `      <div class="ri-col">
@@ -861,7 +821,7 @@ ${FUNCTIONS.map(
     <div class="steps">
       <div class="step"><b>Application</b><p>A CV and one piece of evidence relevant to the role. A campaign, a dashboard, a process note, a call recording, something you can talk about. No cover letter template.</p></div>
       <div class="step"><b>Work sample</b><p>A short, scoped exercise that mirrors the job. We tell you the time box in advance and we do not ask for unpaid production work.</p></div>
-      <div class="step"><b>Conversation</b><p>Two interviews: one on craft, one on judgement and working style. You will meet the person you would report to, not a panel of strangers.</p></div>
+      <div class="step"><b>Conversation</b><p>A conversation on craft and judgement with the person you would report to, not a panel of strangers.</p></div>
       <div class="step"><b>Decision</b><p>We aim to reply to every complete application within 10 working days. If we are slower, we will tell you why and give you a date.</p></div>
     </div>
 
@@ -874,12 +834,14 @@ ${FUNCTIONS.map(
     </ul>
 
     <h2>Pay, location and practicalities</h2>
-    <p>Roles are remote-first in India, with an office in Hyderabad for people who want one. We share the compensation band before the first interview, and the final offer depends on the level and the evidence you bring. Internships carry a stipend and a defined six-month scope.</p>
-    <p>We do not ask for unpaid production work, and we do not keep a role open to collect CVs. If a role closes, the page is updated before the next build.</p>
+    <!-- Owner confirmation required before publishing the commitments below: remote-first policy, compensation band timing, paid internship stipend and six-month scope. -->
+    <p>Roles are remote-first in India, with a Hyderabad office available. We share the compensation band before the first interview. Final offers depend on level and evidence. Internships carry a stipend and a defined six-month scope.</p>
 
+    <h2>How to apply</h2>
     <div class="callout">
-      <p><strong>How to apply:</strong> email <a class="inline" href="${mailto('Open application')}">${EMAIL}</a> with the role title in the subject, your CV, and one link or attachment that shows the work. Tell us the level you are applying for and the level you think you are not ready for yet. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and put the role in the message.</p>
+      <p><strong>How to apply:</strong> email <a class="inline" href="${mailto('General application')}">${EMAIL}</a> with the role title in the subject, your CV, and one link or attachment that shows the work. Tell us the level you are applying for and the level you think you are not ready for yet. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and put the role in the message.</p>
     </div>
+    <p>We do not ask for unpaid production work, and we do not keep roles open just to collect CVs. If a role closes, this page is updated.</p>
 
     <div class="actions">
       <a class="btn" href="/careers/inside-sales/">Browse Inside Sales</a>
@@ -914,7 +876,7 @@ FUNCTIONS.forEach((fn, index) => {
       </div>
       <div class="role-foot">
         <span class="role-meta">Level scope: ${level.scope} · Compensation band shared before the first interview</span>
-        <a class="btn small" href="${mailto(`${fn.name} ${role.level}`)}">Apply for this role</a>
+        <a class="btn small" href="${mailto(`${fn.name} ${role.level}`)}">Send a general application</a>
       </div>
     </article>`;
     })
@@ -927,20 +889,18 @@ FUNCTIONS.forEach((fn, index) => {
     })
     .join('\n');
 
-  const ld = fn.roles.map((r) => jobPosting(fn, r, levelFor(r)));
-
   write(
     route,
     shell({
       route,
-      title: `${fn.name} jobs, Intern to Manager | TCC Careers`,
-      desc: `Open ${fn.name} roles at The Coding Company, from intern to manager. Responsibilities, requirements and how to apply for each level.`,
+      title: `${fn.name} at TCC: Intern to Manager | Careers`,
+      desc: `Explore the five published levels in ${fn.name} at The Coding Company, from Intern to Manager, with role summaries and how to send a general application.`,
       kicker: `Careers · ${fn.kicker}`,
       crumb: fn.name,
       h1: fn.h1,
       lede: fn.lede,
-      facts: `<span class="fact">${fn.roles.length} levels</span><span class="fact">Remote-first, India</span><span class="fact">Hyderabad HQ</span><span class="fact">Applications open</span>`,
-      extraLd: ld,
+      /* Owner confirmation required: remote-first/India, Hyderabad HQ, active vacancies. */
+      facts: `<span class="fact">${fn.roles.length} levels</span><span class="fact">Remote-first in India</span><span class="fact">Hyderabad HQ</span><span class="fact">General applications / talent pool</span>`,
       body: `
     <h2>About the function</h2>
     <p>${fn.intro}</p>
@@ -956,21 +916,24 @@ ${ladder}
       </table>
     </div>
 
-    <h2>Open roles</h2>
-    <p>All roles are remote-first in India. The Hyderabad office is available if you prefer to work from it. Compensation bands are shared before the first interview.</p>
+    <h2>Role levels and general applications</h2>
+    <p>These are the published levels in ${fn.name}. Only roles listed as open on this page are active vacancies. None is listed as open today, so you can send a general application or join our talent pool for the level that fits your evidence.</p>
+    <p>Roles are remote-first in India, with a Hyderabad office available. Compensation bands are shared before the first interview.</p>
 ${roleCards}
 
     <h2>How to apply</h2>
-    <p>Email <a class="inline" href="${mailto(`${fn.name} open application`)}">${EMAIL}</a> with <strong>${fn.name}, the level</strong> in the subject line. Attach your CV and one link or file that shows the work. A short note on why this function, in your own words, is more useful than a cover letter template. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and include the role title.</p>
+    <p>Email <a class="inline" href="${mailto(`${fn.name} general application`)}">${EMAIL}</a> with <strong>${fn.name}, the level</strong> in the subject line. Attach your CV and one link or file that shows the work. A short note on why this function, in your own words, is more useful than a cover letter template. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and include the role title.</p>
     <p>If you are between two levels, apply for the lower one and tell us what evidence you think supports the higher one. We will tell you honestly which conversation we are having.</p>
+    <p>We do not ask for unpaid production work, and we do not keep roles open just to collect CVs. If a role closes, this page is updated.</p>
 
     <div class="actions">
-      <a class="btn" href="${mailto(`${fn.name} application`)}">Email your application</a>
+      <a class="btn" href="${mailto(`${fn.name} general application`)}">Email your application</a>
       <a class="btn ghost" href="/careers/#how-we-hire">Read the hiring process</a>
+      <a class="btn ghost" href="/careers/">Back to careers</a>
     </div>`,
       pager: `<div class="pager"><a href="${prev ? `/careers/${prev.slug}/` : '/careers/'}"><span class="dir">Previous</span>${prev ? prev.name : 'All careers'}</a><a href="${next ? `/careers/${next.slug}/` : '/careers/'}"><span class="dir">Next</span>${next ? next.name : 'All careers'}</a></div>`,
     })
   );
 });
 
-console.log(`\nCareers rendered: ${FUNCTIONS.length + 1} pages, ${FUNCTIONS.length * LEVELS.length} role levels.`);
+console.log(`\nCareers rendered: ${FUNCTIONS.length + 1} pages, ${FUNCTIONS.length * LEVELS.length} published role levels (general applications / talent pool).`);

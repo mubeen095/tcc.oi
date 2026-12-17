@@ -21,12 +21,12 @@
         meta.setAttribute('content', '#000000');
       })();
     </script>
-<title>Placement Outcomes &amp; Verification Method | TCC</title>
-<meta name="description" content="How The Coding Company counts and verifies placement outcomes, the evidence required, and what we will not claim without an offer letter.">
+<title>Outcomes &amp; Publication Rules | TCC</title>
+<meta name="description" content="No TCC cohort has completed a full cycle yet, so no pass rate or placement percentage is published. Read how offers will be counted and reported.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://thecodingcompany.io/outcomes/" />
-<meta property="og:title" content="Placement Outcomes &amp; Verification Method | TCC" />
-<meta property="og:description" content="How The Coding Company counts and verifies placement outcomes, the evidence required, and what we will not claim without an offer letter." />
+<meta property="og:title" content="Outcomes &amp; Publication Rules | TCC" />
+<meta property="og:description" content="No TCC cohort has completed a full cycle yet, so no pass rate or placement percentage is published. Read how offers will be counted and reported." />
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta name="theme-color" content="#000000">
@@ -40,6 +40,7 @@
   --accent:#7fb4ff;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
@@ -127,7 +128,7 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Placement Outcomes",
+          "name": "Outcomes",
           "item": "https://thecodingcompany.io/outcomes/"
         }
       ]
@@ -195,20 +196,20 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
 <main id="content" tabindex="-1">
   <div class="wrap">
     <div class="eyebrow">Outcomes</div>
-    <h1>The numbers, before you trust us with your year.</h1>
-    <p class="lead">Every figure here is checked against an offer letter. We publish what we can verify, and we say plainly what we cannot.</p>
+    <h1>What we will report, and when.</h1>
+    <p class="lead">Every outcome figure on this site must be checkable. No cohort has completed a full cycle yet, so we have no pass rate, placement rate or package figures to publish. Here is the rule that will govern them when we do.</p>
 
     <div id="outcomes-pending" class="pending">
-      <strong>No cohort has completed the full cycle yet, so there is nothing honest to publish here.</strong>
-      <span>The first CERT+ cohort has not finished assessment and the placement window has not opened. Rather than publish a number with no denominator, we publish the rule that will govern these figures: what we will report, when, over what window, and with what excluded. <a href="/verify/stats/">Read the publication rule</a>.</span>
-      <span style="display:block;margin-top:12px">If you want evidence today, you can sit the actual paper and see how it is scored: <a href="/diagnostic/">take the 15-minute diagnostic</a>.</span>
+      <strong>No cohort has completed the full cycle yet.</strong>
+      <span>The first CERT+ cohort has not finished assessment and the placement window has not opened. Rather than publish a number with no denominator, we publish the rule that will govern these figures: what we will report, when, over what window and with what exclusions. <a href="/verify/stats/">Read the publication rule</a>.</span>
+      <span style="display:block;margin-top:12px">If you want evidence today, <a href="/diagnostic/">sit the actual diagnostic</a> and see how it is scored.</span>
     </div>
 
-    <div id="outcomes-grid" class="grid" hidden>
-      <div class="card"><div class="k">Highest package</div><div class="v" data-key="highest_package"></div><div class="n" data-key="highest_package_note"></div></div>
-      <div class="card"><div class="k">Median package</div><div class="v" data-key="median_package"></div><div class="n" data-key="median_package_note"></div></div>
-      <div class="card"><div class="k">Offers in scope</div><div class="v" data-key="offers"></div><div class="n" data-key="offers_note"></div></div>
-      <div class="card"><div class="k">Hiring companies</div><div class="v" data-key="companies"></div><div class="n" data-key="companies_note"></div></div>
+    <div id="outcomes-grid" class="grid">
+      <div class="card"><div class="k">Highest package</div><div class="v" data-key="highest_package">&mdash;</div><div class="n" data-key="highest_package_note"></div></div>
+      <div class="card"><div class="k">Median package</div><div class="v" data-key="median_package">&mdash;</div><div class="n" data-key="median_package_note"></div></div>
+      <div class="card"><div class="k">Offers in scope</div><div class="v" data-key="offers">&mdash;</div><div class="n" data-key="offers_note"></div></div>
+      <div class="card"><div class="k">Hiring companies</div><div class="v" data-key="companies">&mdash;</div><div class="n" data-key="companies_note"></div></div>
     </div>
 
     <div class="meta" id="outcomes-meta"></div>
@@ -216,20 +217,20 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
     <h2>How we count an offer</h2>
     <ul class="list">
       <li>An <em>offer</em> is a written offer letter, verified by our placement team, for a role the candidate accepted.</li>
-      <li>Packages are reported in Indian LPA (annual, fixed + variable where disclosed) and USD where applicable.</li>
-      <li>We publish aggregates only. Named alumni stories are published individually with written permission.</li>
-      <li>Scope and time window are stated with the numbers above, so a single outlier cannot define the whole story.</li>
+      <li>Packages are reported in Indian LPA (annual; fixed plus variable where disclosed) and USD where applicable.</li>
+      <li>We publish aggregates only. Named learner stories are published individually with written permission.</li>
+      <li>Scope and time window are stated with any figure so a single outlier cannot define the story.</li>
     </ul>
 
     <h2>Hiring partners</h2>
-    <p class="muted">Permissioned logos only. We do not display a company logo without written consent.</p>
+    <p class="muted">Permissioned names only; we do not display a company logo without written consent.</p>
     <div class="partners" id="partners"></div>
 
     <h2>Methodology &amp; verification</h2>
-    <p>Our papers are original TCC writing, reviewed for accuracy against publicly documented hiring processes. Placement outcomes are cross-checked against offer letters and our internal placement sheet. If a number on this page is wrong, write to us and we will correct it publicly.</p>
+    <p>Papers are original TCC writing, reviewed against publicly documented hiring processes. Placement outcomes are cross-checked against offer letters and our internal placement sheet. Corrections are published.</p>
 
     <h2>Talk to the placement team</h2>
-    <p class="muted">Get the current numbers and a realistic plan for your target company.</p>
+    <p class="muted">Request a callback from the placement team.</p>
     <form id="callback-form" class="form" action="/api/forms" method="post">
 <input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important">
       <input type="hidden" name="form_type" value="callback-lead">
@@ -321,7 +322,7 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
     <div class="cols">
       <div>
         <h3>Programs</h3>
-        <a href="/bootcamps/">CERT+ certifications</a>
+        <a href="/cert-plus/">CERT+ certifications</a>
         <a href="/prep+/companies/">Prep+ practice</a>
         <a href="/placement/">Placement programme</a>
         <a href="/projects/">Projects</a>
@@ -346,7 +347,7 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
     </div>
     <div class="legal-line">
       &copy; 2022 The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io" style="display:inline">hello@thecodingcompany.io</a><br>
-      The Coding Company is an independent education company. We are not affiliated with, endorsed by, or sponsored by any of the employers named on this site. Employer and salary information is illustrative and is not a live job feed or a guarantee of employment.
+      The Coding Company is an independent education company. We are not affiliated with, endorsed by or sponsored by any of the employers named on this site. TCC CERT+ is an industry credential issued by The Coding Company; it is not a government licence or a regulated professional qualification. Employer names identify practice contexts only. Placement support is not a job guarantee.
     </div>
   </div>
 </footer>

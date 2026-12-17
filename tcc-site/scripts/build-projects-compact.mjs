@@ -239,7 +239,7 @@ function footer() {
       </div>
       <div class="footer-col">
         <h3>TCC</h3>
-        <a href="/bootcamps/">CERT+</a><a href="/prep+/companies/">Prep+ practice</a><a href="/roadmaps/">Roadmaps</a><a href="/domains/">Domains</a><a href="/blog/">Blog &amp; guides</a>
+        <a href="/cert-plus/">CERT+</a><a href="/prep+/companies/">Prep+ practice</a><a href="/roadmaps/">Roadmaps</a><a href="/domains/">Domains</a><a href="/blog/">Blog &amp; guides</a>
       </div>
       <div class="footer-col">
         <h3>Data</h3>
@@ -256,13 +256,13 @@ function footer() {
 
 function shell(content) {
   const sideLinks = [
-    ['/', 'Home'], ['/bootcamps/', 'CERT+'], ['/prep+/companies/', 'Prep+'],
+    ['/', 'Home'], ['/cert-plus/', 'CERT+'], ['/prep+/companies/', 'Prep+'],
     ['/projects/', 'Projects'], ['/domains/', 'Domains'], ['/roadmaps/', 'Roadmaps'],
   ].map(([href, label]) =>
     `<a href="${href}" class="sidebar-link${href === '/projects/' ? ' active' : ''}"><span class="label">${esc(label)}</span></a>`
   ).join('');
   const bottomLinks = [
-    ['/', 'Home'], ['/bootcamps/', 'CERT+'], ['/prep+/companies/', 'Prep+'],
+    ['/', 'Home'], ['/cert-plus/', 'CERT+'], ['/prep+/companies/', 'Prep+'],
     ['/projects/', 'Projects'], ['/roadmaps/', 'Roadmaps'],
   ].map(([href, label]) =>
     `<a href="${href}" class="bottom-link${href === '/projects/' ? ' active' : ''}"><span>${esc(label)}</span></a>`
@@ -333,12 +333,12 @@ function page({ title, description, canonical, body, jsonld = [] }) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <script>document.documentElement.classList.remove('no-js');</script>
-  <title>${esc(title)} | TCC Projects</title>
+  <title>${esc(title)}</title>
   <meta name="description" content="${attr(description)}" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="${attr(canonical)}" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="${attr(`${title} | Projects | TCC`)}" />
+  <meta property="og:title" content="${attr(title)}" />
   <meta property="og:description" content="${attr(description)}" />
   <meta property="og:url" content="${attr(canonical)}" />
   <meta property="og:site_name" content="The Coding Company" />
@@ -346,7 +346,7 @@ function page({ title, description, canonical, body, jsonld = [] }) {
   <meta property="og:image" content="${SITE}/tcc-og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="${attr(canonical)}" />
-  <meta name="twitter:title" content="${attr(`${title} | Projects | TCC`)}" />
+  <meta name="twitter:title" content="${attr(title)}" />
   <meta name="twitter:description" content="${attr(description)}" />
   <meta name="twitter:image" content="${SITE}/tcc-og.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -376,8 +376,8 @@ ${shell(body)}
 const hero = `<section class="pj-hero">
     <div class="pj-container">
       <div class="pj-kicker"><span class="pj-kicker-dot" aria-hidden="true"></span>Curated open source · Reviewed ${esc(REVIEWED_DAY)}</div>
-      <h1 class="pj-title">Find the tools.<br /><em>Build the thing.</em></h1>
-      <p class="pj-lede">A hand-picked directory of ${total} open-source projects worth your time. Browse ${categoryCount} disciplines, filter by language, and go straight to the repository. No scraped duplicates, no sponsored slots.</p>
+      <h1 class="pj-title">Projects: <em>proof you can show.</em></h1>
+      <p class="pj-lede">A curated directory of public repositories you can use to build portfolio work. Pick a project, understand its architecture, run it and be ready to explain the decisions and limits.</p>
       <dl class="pj-catalog-facts" aria-label="Directory facts">
         <div><dt>Projects</dt><dd>${total}</dd></div>
         <div><dt>Disciplines</dt><dd>${categoryCount}</dd></div>
@@ -385,8 +385,8 @@ const hero = `<section class="pj-hero">
         <div><dt>Reviewed</dt><dd>${esc(REVIEWED_DAY)}</dd></div>
       </dl>
       <div class="pj-actions">
-        <a class="pj-btn pj-btn-primary" href="#catalog">Browse the directory ${icon('arrow')}</a>
-        <a class="pj-btn" href="#about">How we choose</a>
+        <a class="pj-btn pj-btn-primary" href="#catalog">Explore projects ${icon('arrow')}</a>
+        <a class="pj-btn" href="/cert-plus/">Find your certification</a>
       </div>
     </div>
   </section>`;
@@ -434,13 +434,14 @@ const about = `<section class="pj-section" id="about" aria-labelledby="about-tit
         <article class="pj-panel pj-about-card"><span class="pj-about-num">02</span><h3>Chosen for usefulness</h3><p>We look for tools and references people actually reach for: a strong README, a clear licence where one applies, and evidence of real-world use.</p></article>
         <article class="pj-panel pj-about-card"><span class="pj-about-num">03</span><h3>No paid placement</h3><p>Nothing here is sponsored or affiliate-linked. Stars, descriptions and links come from the public GitHub API and were checked on ${esc(REVIEWED_DAY)}.</p></article>
       </div>
+      <p class="pj-about-note">External repositories are not TCC qualifications and retain their own licences. TCC does not guarantee their maintenance or security.</p>
       <p class="pj-about-note">TCC is independent of the projects listed. Stars are rounded and change over time. Spot a mistake or want to suggest a project? <a href="/contact/">Tell us</a>.</p>
       <div class="pj-actions"><a class="pj-btn" href="/contact/">Suggest a project ${icon('arrow')}</a></div>
     </div>
   </section>`;
 
-const description = `A hand-picked directory of ${total} open-source projects across ${categoryCount} disciplines, from AI and web development to databases and security. Every entry links to GitHub.`;
-const title = `${total} open-source projects worth knowing`;
+const description = 'Explore curated public GitHub repositories to build practical AI, data and software projects for your portfolio. A starting point for evidence you can explain.';
+const title = 'Open-Source Projects for Your AI Portfolio | TCC';
 
 const html = page({
   title,
@@ -450,7 +451,7 @@ const html = page({
   jsonld: [{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Open-source project directory',
+    name: 'Open-Source Projects for Your AI Portfolio | TCC',
     description,
     url: `${SITE}/projects/`,
     mainEntity: {

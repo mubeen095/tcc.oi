@@ -297,69 +297,6 @@ const ROLES = [
   }
 ];
 
-const BOARDS = [
-  {
-    slug: 'mubeen-masudi', name: 'Mubeen Masudi', initials: 'MM',
-    role: 'Founder & CEO, The Coding Company', focus: 'Founder accountability',
-    bio: [
-      'Mubeen leads The Coding Company and the CERT+ programme. His focus is simple: make AI capability something a person can prove and an employer can check.',
-      'He works across curriculum, assessment and partner delivery — and holds the final call on standards, claims and the public commitments CERT+ makes.'
-    ],
-    facts: [['Based in', 'Hyderabad, India'], ['Focus', 'Strategy, standards, partnerships'], ['At TCC', 'Founder & CEO']],
-    links: [['About TCC CERT+', '/cert-plus/about-us/'], ['Our team', '/cert-plus/our-team/'], ['Contact', '/cert-plus/contact-us/']]
-  },
-  {
-    slug: 'curriculum-council', name: 'Curriculum Council', initials: 'CC',
-    role: 'Standards body · Role and curriculum design', focus: 'Role validity',
-    bio: [
-      'The Curriculum Council owns the map between real job roles and CERT+ tracks. It reviews role definitions, level placement and the outcomes every certification must evidence.',
-      'Members include practitioners and learning designers who build the work, not just talk about it. Changes to a track are reviewed against the role it serves.'
-    ],
-    facts: [['Scope', 'Role maps, levels, outcomes'], ['Cadence', 'Quarterly review'], ['Reports to', 'CERT+ governance']],
-    links: [['Role tracks', '/cert-plus/roles/'], ['Certification process', '/cert-plus/certification-process/'], ['Our team', '/cert-plus/our-team/']]
-  },
-  {
-    slug: 'assessment-board', name: 'Assessment Board', initials: 'AB',
-    role: 'Standards body · Assessment quality and integrity', focus: 'Assessment integrity',
-    bio: [
-      'The Assessment Board sets the standard for item quality, exam delivery, scoring and appeals. It reviews the blueprint for every track and signs off changes to pass standards.',
-      'The board also owns incident review: any suspected breach, anomaly or disputed result is examined against a documented process.'
-    ],
-    facts: [['Scope', 'Items, scoring, security, appeals'], ['Cadence', 'Monthly + incident review'], ['Reports to', 'CERT+ governance']],
-    links: [['Quality assurance', '/cert-plus/quality-assurance-certification/'], ['Certification process', '/cert-plus/certification-process/'], ['Recertification', '/cert-plus/recertification/']]
-  },
-  {
-    slug: 'industry-advisory-council', name: 'Industry Advisory Council', initials: 'IA',
-    role: 'Standards body · Employer and industry input', focus: 'Real-world relevance',
-    bio: [
-      'The Industry Advisory Council brings employer and practitioner perspective into the catalogue. It challenges whether a credential reflects the work teams actually need.',
-      'Council input shapes new tracks, retirement of stale ones and the scenarios used in assessments.'
-    ],
-    facts: [['Scope', 'Demand signals, role relevance'], ['Cadence', 'Twice a year'], ['Reports to', 'CERT+ governance']],
-    links: [['Business advisory board', '/cert-plus/business-advisory-board/'], ['Case studies', '/cert-plus/case-studies/'], ['For business', '/cert-plus/business-home/']]
-  },
-  {
-    slug: 'partner-advisory-council', name: 'Partner Advisory Council', initials: 'PA',
-    role: 'Standards body · Delivery partner input', focus: 'Delivery quality',
-    bio: [
-      'The Partner Advisory Council represents training, academic and association partners. It reviews delivery standards, learner support and the consistency of the CERT+ experience across markets.',
-      'The council is a feedback channel, not a sales channel: its job is to surface delivery problems before learners do.'
-    ],
-    facts: [['Scope', 'Delivery, learner support, consistency'], ['Cadence', 'Quarterly'], ['Reports to', 'CERT+ governance']],
-    links: [['Partner advisory board', '/cert-plus/partner-advisory-board/'], ['Authorized partners', '/cert-plus/authorized-partners/'], ['Become a partner', '/cert-plus/become-an-authorized-partner/']]
-  },
-  {
-    slug: 'ethics-and-standards-council', name: 'Ethics & Standards Council', initials: 'ES',
-    role: 'Standards body · Ethics, claims and public trust', focus: 'Responsible claims',
-    bio: [
-      'The Ethics & Standards Council reviews the claims CERT+ makes, the data it collects and the way credentials are described in public.',
-      'It also reviews edge cases: disputed credentials, misuse of the CERT+ name and situations where a certification could create a safety risk.'
-    ],
-    facts: [['Scope', 'Claims, privacy, misuse, appeals'], ['Cadence', 'Quarterly + escalated cases'], ['Reports to', 'CERT+ governance']],
-    links: [['Compliance & policies', '/cert-plus/compliance-and-polices/'], ['Data security', '/cert-plus/data-security-privacy/'], ['Terms', '/cert-plus/terms/']]
-  }
-];
-
 const TAGS = [
   {
     slug: 'ai-certification', name: 'AI certification', desc: 'How role-based AI credentials are built, assessed and used by employers.',
@@ -398,15 +335,6 @@ const TAGS = [
   }
 ];
 
-const JOBS = [
-  ['AI Curriculum Designer', '/cert-plus/careers/ai-curriculum-designer/', 'Hybrid · Hyderabad', 'Full-time', 'Design role-mapped curricula and assessment blueprints.'],
-  ['Full Stack Engineer', '/cert-plus/careers/full-stack-engineer/', 'Hybrid · Hyderabad', 'Full-time', 'Build the CERT+ platform, verification and partner tooling.'],
-  ['Growth Marketer', '/cert-plus/careers/growth-marketer/', 'Remote · India', 'Full-time', 'Own acquisition, activation and learner growth.'],
-  ['Partnerships Lead', '/cert-plus/careers/partnerships-lead/', 'Hybrid · Hyderabad', 'Full-time', 'Build training, academic and association partnerships.'],
-  ['Program Coordinator', '/cert-plus/careers/program-coordinator/', 'Hybrid · Hyderabad', 'Full-time', 'Run cohorts, schedules and learner support.'],
-  ['Community Manager', '/cert-plus/careers/community-manager/', 'Remote · India', 'Full-time', 'Grow the builder community and learner network.']
-];
-
 const SCORE_QUESTIONS = [
   { dim: 'fluency', dimLabel: 'Fluency', q: 'Most people on my team can explain what a large language model is — and where it fails.' },
   { dim: 'fluency', dimLabel: 'Fluency', q: 'We have a shared standard for prompting and reviewing AI-assisted work.' },
@@ -436,4 +364,4 @@ const DOMAIN_OPTIONS = [
   ['blockchain-bitcoin', 'Blockchain & Bitcoin']
 ];
 
-module.exports = { EMAIL, COURSES, COURSE_MODULES, ROLES, BOARDS, TAGS, JOBS, SCORE_QUESTIONS, DOMAIN_OPTIONS };
+module.exports = { EMAIL, COURSES, COURSE_MODULES, ROLES, TAGS, SCORE_QUESTIONS, DOMAIN_OPTIONS };

@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <title>Verifiable Credential Token | TCC CERT+</title>
-  <meta name="description" content="How CERT+ credential records work: holder, certification, assessment result, issuer, verification link and status. Share proof without oversharing personal data." />
+  <title>Verifiable Credential Record | TCC CERT+</title>
+  <meta name="description" content="What a TCC CERT+ credential record is designed to show: holder, role, level, validity and status. Sample clearly marked; no unverified token claims." />
   <link rel="canonical" href="https://thecodingcompany.io/cert-plus/token/" />
-  <meta property="og:title" content="Verifiable Credential Token | TCC CERT+" />
-  <meta property="og:description" content="How CERT+ credential records work: holder, certification, assessment result, issuer, verification link and status. Share proof without oversharing personal data." />
+  <meta property="og:title" content="Verifiable Credential Record | TCC CERT+" />
+  <meta property="og:description" content="What a TCC CERT+ credential record is designed to show: holder, role, level, validity and status. Sample clearly marked; no unverified token claims." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thecodingcompany.io/cert-plus/token/" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -26,14 +26,14 @@
       <a class="brand" href="/cert-plus/">TCC <span>CERT+</span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/cert-plus/certifications/">Certifications</a>
-        <a href="/cert-plus/roles/">Role Tracks</a>
-        <a href="/cert-plus/authorized-partners/">Partners</a>
-        <a href="/cert-plus/ai-score/">AI Score</a>
-        <a href="/cert-plus/blogs/">Resources</a>
-        <a href="/cert-plus/about-us/">About</a>
+        <a href="/cert-plus/roles/">Role Guides</a>
+        <a href="/cert-plus/courses/">Courses</a>
+        <a href="/cert-plus/blogs/">Guides</a>
+        <a href="/cert-plus/business-home/">For Business</a>
+        <a href="/cert-plus/about-us/" class="active">About</a>
       </nav>
       <div class="nav-cta">
-        <a class="btn btn-primary-outline btn-ghost-head" href="/cert-plus/find-a-training-partner/" style="padding:10px 18px;font-size:14px">Find a Partner</a>
+        <a class="btn btn-primary-outline btn-ghost-head" href="/cert-plus/ai-score/" style="padding:10px 18px;font-size:14px">AI Readiness Check</a>
         <a class="btn btn-primary" href="/cert-plus/certifications/" style="padding:10px 18px;font-size:14px">Get Certified</a>
         <button class="mobile-menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -43,22 +43,22 @@
   </header>
   <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
     <a href="/cert-plus/certifications/">Certifications</a>
-    <a href="/cert-plus/roles/">Role Tracks</a>
-    <a href="/cert-plus/authorized-partners/">Partners</a>
-    <a href="/cert-plus/ai-score/">AI Score</a>
-    <a href="/cert-plus/blogs/">Resources</a>
+    <a href="/cert-plus/roles/">Role Guides</a>
+    <a href="/cert-plus/courses/">Courses</a>
+    <a href="/cert-plus/blogs/">Guides</a>
+    <a href="/cert-plus/business-home/">For Business</a>
     <a href="/cert-plus/about-us/">About</a>
     <a href="/cert-plus/certifications/" style="color:#7fb4ff">Get Certified →</a>
   </div>
   <main>
-<section class="x-hero"><div class="container"><nav class="cp-crumb" aria-label="Breadcrumb"><a href="/cert-plus/">Home</a><span>/</span><span aria-current="page">Credential Token</span></nav><div class="x-hero-grid"><div><span class="cp-eyebrow">Verifiable credentials</span><h1 class="cp-title">A credential that <em>proves itself.</em></h1><p class="cp-lede">Every CERT+ certification is recorded against a credential ID: who earned it, what was assessed, when it was issued and whether it is still active.</p><div class="cp-actions"><a class="btn btn-primary" href="#verify">Verify a credential</a><a class="btn btn-primary-outline" href="/cert-plus/certifications/">Explore certifications</a></div></div><div class="x-hero-art"><div class="x-cred"><div class="x-cred-top"><span class="x-cred-brand">TCC <span>CERT+</span></span><span class="x-cred-level">Practitioner</span></div><h3>AI Marketing</h3><p class="x-cred-role">Marketing Manager</p><div class="x-cred-meta"><div><span>Credential ID</span><strong>MK-101-8F2C</strong></div><div><span>Issued</span><strong>12 Dec 2026</strong></div><div><span>Assessment</span><strong>Proctored · Passed</strong></div><div><span>Status</span><strong>Active</strong></div></div><div class="x-cred-foot"><span class="x-cred-id">Record MK-101-8F2C</span><span class="x-cred-qr" aria-hidden="true"></span></div></div></div></div></div></section><section class="cp-section"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Anatomy</span><h2 class="cp-h2">What is inside a <em>credential record.</em></h2><p class="cp-sub">A credential is only useful if the important fields are visible and checkable.</p></div><div class="x-grid x-grid--3"><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0M4 21v-1a6 6 0 0 1 12 0v1M17 7a3 3 0 0 1 0 6M21 21v-1a5 5 0 0 0-3-4.6"/></svg></span><h3>The holder</h3><p>The name and identity reference attached to the certification. Employers can confirm the record belongs to the person in front of them.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 10.5 15l5.5-6"/></svg></span><h3>The certification</h3><p>The exact track, level and version of the standard. A credential issued against an older blueprint is labelled as such.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>The assessment result</h3><p>Pass/fail status, assessment date and the blueprint version used. We do not publish raw item-level scores.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 21h8V9l-8-3"/><path d="M7 8v.01M7 12v.01M7 16v.01M16 12v.01M16 16v.01"/></svg></span><h3>The issuer</h3><p>TCC CERT+ as the issuing body, with the assessment standard and the date the credential was signed.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9Z"/></svg></span><h3>The verification route</h3><p>A credential ID and a documented way to confirm it. Employers request verification instead of relying on a public directory or a screenshot.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0 1 12 0v2"/><rect x="5" y="10" width="14" height="10" rx="2"/></svg></span><h3>The status</h3><p>Recertification and revocation are visible. A credential that no longer meets the standard stops showing as active.</p></div></div></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Verification</span><h2 class="cp-h2">How verification <em>works.</em></h2><p class="cp-sub">A manual, documented process today. No public credential directory.</p></div><div class="x-steps"><div class="x-step"><div><h3>Get the credential ID</h3><p>The holder shares the credential ID printed on their record. It is not a public profile and cannot be looked up by name.</p></div></div><div class="x-step"><div><h3>Send a verification request</h3><p>Use the form below, or your scoped partner API if one is provisioned. Tell us which credential and what you need to confirm.</p></div></div><div class="x-step"><div><h3>Receive a written confirmation</h3><p>We confirm the holder, certification, level, issue date and current status. We aim to respond within two business days.</p></div></div></div></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Privacy</span><h2 class="cp-h2">Shareable, <em>not oversharing.</em></h2><p class="cp-sub">A credential should prove the claim without exposing the person behind it.</p></div><div class="x-grid x-grid--4"><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></span><h3>Minimum data</h3><p>The public record shows the name, certification, level, issue date and status. It does not show exam answers, scores or personal contact details.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0 1 12 0v2"/><rect x="5" y="10" width="14" height="10" rx="2"/></svg></span><h3>Holder control</h3><p>The holder decides who to send the link to. There is no public directory that can be scraped for personal data.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12.5 11 15l4-5"/></svg></span><h3>Revocation</h3><p>If a credential is revoked, the next verification response reflects that. Old screenshots are not proof.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg></span><h3>Correction path</h3><p>Name changes and errors can be corrected through a documented request, with an audit trail.</p></div></div></div></section><section class="cp-section"><div class="container"><div class="x-split" id="verify"><div><span class="cp-eyebrow">For employers</span><h2 class="cp-h2">Check a credential <em>before</em> the interview.</h2><p class="cp-sub" style="margin-bottom:22px">A CV can claim anything. A verification record confirms the certification, the level and whether it is still active. If you need a batch check or an API, tell us how your hiring or compliance process works.</p><ul class="x-list"><li>Confirm the holder and the certification track.</li><li>See the level, issue date and current status.</li><li>Request a batch verification for a cohort or vendor.</li><li>Get a documented response you can attach to an audit file.</li></ul><p class="x-note">We aim to respond to verification requests within two business days.</p></div><form class="x-form x-form--single" data-mailto data-to="hello@thecodingcompany.io" data-subject="CERT+ credential verification request"><div class="x-field"><label for="v-name">Your name</label><input id="v-name" name="name" autocomplete="name" required /></div><div class="x-field"><label for="v-email">Work email</label><input id="v-email" name="email" type="email" autocomplete="email" required /></div><div class="x-field"><label for="v-cred">Credential ID or verification link</label><input id="v-cred" name="credential" required /></div><div class="x-field"><label for="v-holder">Credential holder <span>(optional)</span></label><input id="v-holder" name="holder" /></div><div class="x-field"><label for="v-context">What are you verifying for? <span>(optional)</span></label><textarea id="v-context" name="context" placeholder="Hiring, vendor onboarding, audit sample…"></textarea></div><div class="x-field"><button class="btn btn-primary" type="submit">Send verification request</button><p class="x-status-msg" role="status"></p><p class="x-hint">This opens your email app with the details filled in.</p></div></form></div></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="cp-head"><span class="cp-eyebrow">FAQ</span><h2 class="cp-h2">Questions about <em>credentials.</em></h2></div><div class="faq-list"><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Is the credential a blockchain token?</button><div class="faq-a">No. “Token” here means the credential record and its verification link. We do not require a wallet, and we do not put personal data on a public chain.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Can I add the credential to LinkedIn?</button><div class="faq-a">Yes. Use the credential ID and the certification name as issued. Employers can confirm the record through the verification route.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">What happens when the certification version changes?</button><div class="faq-a">The record shows the blueprint version used at issue. If recertification is required, the status changes and the holder is notified.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Can someone fake a verification screenshot?</button><div class="faq-a">They can fake an image. That is why a screenshot is not proof. Verification is a written response tied to the credential ID, so always confirm through the verification route.</div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">Do you publish a public directory?</button><div class="faq-a">No. Credentials are shared by the holder or released with consent. This prevents scraping and protects people who are exploring a career move quietly.</div></div></div></div></section><section class="cta-band section-space-y"><div class="container"><div class="inner reveal"><div class="section-label">Check, do not assume</div><h2>A claim is not a <em>credential.</em></h2><p>Open the verification link, confirm the fields and check the status. If something does not match, ask us before you decide.</p><div class="cta-actions"><a class="btn btn-primary btn-with-icon hvr-arrow" href="#verify">Verify a credential<span class="btn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn-primary-outline" href="/cert-plus/quality-assurance-certification/">See how assessment works</a></div></div></div></section>
+<section class="x-hero"><div class="container"><nav class="cp-crumb" aria-label="Breadcrumb"><a href="/cert-plus/">Home</a><span>/</span><span aria-current="page">Credential Record</span></nav><div class="x-hero-grid"><div><span class="cp-eyebrow">Verifiable credential record</span><h1 class="cp-title">What a CERT+ credential record is <em>designed to show.</em></h1><p class="cp-lede">A TCC CERT+ credential is designed to be shareable and verifiable. This page explains the record structure. The sample below is illustrative and is not an issued credential.</p><div class="cp-actions"><a class="btn btn-primary" href="/verify/">Verify our claims</a><a class="btn btn-primary-outline" href="/cert-plus/recertification/">Credential validity</a></div></div><div class="x-hero-art"><div class="x-orbit" aria-hidden="true"></div><div class="cp-hero-ring"><span class="cp-seal cp-seal--xl" data-level="Practitioner" aria-hidden="true"><span class="cp-seal-initials">VR</span><span class="cp-seal-label">CERT+</span></span></div><div class="x-hero-badges"><span class="cp-chip cp-chip--tl"><strong>Role</strong> named</span><span class="cp-chip cp-chip--tr">Level named</span><span class="cp-chip cp-chip--bl">3-year validity</span></div></div></div></div></section><section class="cp-section"><div class="container"><div class="x-split"><div><span class="cp-eyebrow">What the record shows</span><h2 class="cp-h2">A credential is more than <em>a badge image.</em></h2><ul class="x-list"><li>The holder and the credential title.</li><li>The role, level and assessment standard.</li><li>Issue date and three-year validity period.</li><li>A record identifier designed for verification.</li><li>A status field that reflects the current record.</li></ul><div class="cp-actions"><a class="btn btn-primary" href="/verify/rubric/">Read the marking rubric</a></div></div><div class="x-panel"><span class="x-kicker">Sample — not an issued credential</span><div class="x-cred"><div class="x-cred-top"><span class="x-cred-brand">TCC <span>CERT+</span></span><span class="x-cred-level">SAMPLE</span></div><h3>Sample Credential Record</h3><p class="x-cred-role">SAMPLE — NOT AN ISSUED CREDENTIAL</p><div class="x-cred-meta"><div><span>Credential ID</span><strong>SAMPLE-0000</strong></div><div><span>Issued</span><strong>Sample only</strong></div><div><span>Assessment</span><strong>Rubric-based · Passed</strong></div><div><span>Status</span><strong>Active</strong></div></div><div class="x-cred-foot"><span class="x-cred-id">Record SAMPLE-0000</span><span class="x-cred-qr" aria-hidden="true"></span></div></div><p class="x-note">This record is a layout illustration. It does not represent a real person, result or verification lookup.</p></div></div></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Claims we avoid</span><h2 class="cp-h2">No unverified <em>token or blockchain claims.</em></h2><p class="cp-sub">A credential record does not need hype to be useful.</p></div><div class="x-grid x-grid--3"><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12.5 11 15l4-5"/></svg></span><h3>No blockchain claim</h3><p>We do not claim a blockchain, token standard or wallet integration unless it is actually implemented and documented.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 10.5 15l5.5-6"/></svg></span><h3>No fake verification lookup</h3><p>This page does not pretend to be a live verification portal. It describes the record design and links to our published standards.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></svg></span><h3>Renewal terms confirmed separately</h3><p>Credentials are designed to be valid for three years. Renewal and recertification terms are confirmed separately in writing.</p></div></div></div></section><section class="cta-band section-space-y"><div class="container"><div class="inner reveal"><div class="section-label">Read before you share</div><h2>What we claim, and <em>what we do not.</em></h2><p>Inspect the rubric, assessment format and non-claims behind every TCC CERT+ credential.</p><div class="cta-actions"><a class="btn btn-primary btn-with-icon hvr-arrow" href="/verify/">Verify our claims<span class="btn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn-primary-outline" href="/verify/what-we-dont-claim/">Read what we do not claim</a></div></div></div></section>
   </main>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about-col">
           <a class="footer-brand" href="/cert-plus/">TCC <span>CERT+</span></a>
-          <p class="footer-about">Role-based AI certifications for every professional. Built by The Coding Company to turn AI skill into verifiable proof.</p>
+          <p class="footer-about">Role-based AI credentials from The Coding Company. Industry credentials designed to show what you can do — not a government licence or a job guarantee.</p>
         </div>
         <div class="footer-col">
           <h4>Certifications</h4>
@@ -66,58 +66,61 @@
           <a href="/cert-plus/certifications/essentials/">AI Essentials</a>
           <a href="/cert-plus/certifications/business/">Business</a>
           <a href="/cert-plus/certifications/executive/">Executive</a>
-          <a href="/cert-plus/certifications/healthcare/">Healthcare</a>
           <a href="/cert-plus/certifications/security/">Security</a>
           <a href="/cert-plus/certifications/data-robotics/">Data &amp; Robotics</a>
-          <a href="/cert-plus/roadmap/">Roadmap</a>
+          <a href="/cert-plus/roles/">Role Guides</a>
+          <a href="/cert-plus/courses/">Short Courses</a>
         </div>
         <div class="footer-col">
-          <h4>Programs</h4>
-          <a href="/cert-plus/role-based-solution/">Role-Based Solution</a>
-          <a href="/cert-plus/certification-process/">Certification Process</a>
-          <a href="/cert-plus/courses/">Courses</a>
-          <a href="/cert-plus/ai-certs-labs/">Labs</a>
-          <a href="/cert-plus/ai-score/">AI Readiness Score</a>
+          <h4>Programmes</h4>
           <a href="/cert-plus/business-home/">For Business</a>
-          <a href="/cert-plus/find-a-training-partner/">Find a Training Partner</a>
-          <a href="/cert-plus/become-a-trainer/">Become a Trainer</a>
+          <a href="/cert-plus/ai-score/">AI Readiness Check</a>
+          <a href="/cert-plus/ai-score-tool/">Readiness Self-Assessment</a>
+          <a href="/cert-plus/roi/">ROI Calculator</a>
+          <a href="/cert-plus/ai-certs-labs/">CERT+ Labs</a>
+          <a href="/diagnostic/">Placement Diagnostic</a>
+          <a href="/placement/">Placement Partner</a>
+          <a href="/prep+/">Prep+ Practice</a>
         </div>
         <div class="footer-col">
-          <h4>Platform</h4>
-          <a href="/cert-plus/token/">Credential Token</a>
-          <a href="/cert-plus/integrations/">Integrations</a>
-          <a href="/cert-plus/mobile-app/">Mobile App</a>
-          <a href="/cert-plus/quality-assurance-certification/">Quality Assurance</a>
-          <a href="/cert-plus/vendor-microsoft/">Vendor Ecosystem</a>
-          <a href="/cert-plus/ai-military/">Military &amp; Veterans</a>
+          <h4>Resources</h4>
+          <a href="/cert-plus/blogs/">Guides</a>
+          <a href="/cert-plus/insights/">Insights</a>
+          <a href="/cert-plus/tag/">Topics</a>
+          <a href="/blog/">TCC Blog</a>
+          <a href="/roadmaps/">Roadmaps</a>
+          <a href="/projects/">Projects</a>
+          <a href="/ai-courses-for/">AI Courses by Industry</a>
+          <a href="/verify/">Verify Our Claims</a>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
-          <a href="/cert-plus/about-us/">About Us</a>
-          <a href="/cert-plus/our-team/">Our Team</a>
-          <a href="/cert-plus/careers/">Careers</a>
-          <a href="/cert-plus/jobs/">Jobs</a>
-          <a href="/cert-plus/blogs/">Blog</a>
-          <a href="/cert-plus/news/">News</a>
-          <a href="/cert-plus/contact-us/">Contact</a>
+          <a href="/cert-plus/about-us/">About TCC CERT+</a>
+          <a href="/contact/">Contact</a>
+          <a href="/careers/">Careers</a>
+          <a href="/partners/">Partners</a>
+          <a href="/outcomes/">Outcomes</a>
+          <a href="/cert-plus/recertification/">Credential Validity</a>
+          <a href="/cert-plus/recertification-request-form/">Credential Request</a>
         </div>
         <div class="footer-col">
           <h4>Legal</h4>
-          <a href="/cert-plus/privacy-policy/">Privacy Policy</a>
-          <a href="/cert-plus/terms/">Terms &amp; Conditions</a>
-          <a href="/cert-plus/compliance-and-polices/">Compliance &amp; Policies</a>
-          <a href="/cert-plus/data-security-privacy/">Data Security</a>
-          <a href="/cert-plus/gdpr-compliance/">GDPR</a>
-          <a href="/cert-plus/recertification/">Recertification</a>
-          <a href="/cert-plus/re-attempt/">Re-attempt</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms-of-service/">Terms of Service</a>
+          <a href="/refund-policy/">Refund Policy</a>
+          <a href="/verify/what-we-dont-claim/">What We Do Not Claim</a>
+          <a href="/verify/rubric/">Marking Rubric</a>
+          <a href="/verify/exam/">Assessment Format</a>
+          <a href="/cert-plus/token/">Credential Record</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 The Coding Company. TCC CERT+.</p>
+        <p>© 2026 The Coding Company. TCC CERT+ is an industry credential, not a government licence or regulated qualification.</p>
         <div class="footer-bottom-links">
-          <a href="/cert-plus/privacy-policy/">Privacy</a>
-          <a href="/cert-plus/terms/">Terms</a>
-          <a href="/cert-plus/contact-us/">Contact</a>
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/terms-of-service/">Terms</a>
+          <a href="/refund-policy/">Refunds</a>
+          <a href="/contact/">Contact</a>
         </div>
       </div>
     </div>

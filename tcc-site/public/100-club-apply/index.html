@@ -19,8 +19,8 @@
         meta.setAttribute('content', '#000000');
       })();
     </script>
-    <title>Apply to 100 Club | The Coding Company</title>
-    <meta name="description" content="Apply to 100 Club, the AI community for student builders. Build your SaaS, ship daily, become a founder before graduation." />
+    <title>Apply to 100 Club | TCC</title>
+    <meta name="description" content="Apply for the 100 Club chapter kit or builder route. Tell us about your campus, your interests and what you want to build. Every application is reviewed." />
     <meta name="author" content="The Coding Company" />
     <link rel="canonical" href="https://thecodingcompany.io/100-club-apply/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -31,8 +31,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
-    <meta property="og:title" content="Apply to 100 Club | The Coding Company" />
-    <meta property="og:description" content="Apply to 100 Club, the AI community for student builders. Build your SaaS, ship daily, become a founder before graduation." />
+    <meta property="og:title" content="Apply to 100 Club | TCC" />
+    <meta property="og:description" content="Apply for the 100 Club chapter kit or builder route. Tell us about your campus, your interests and what you want to build. Every application is reviewed." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -47,7 +47,7 @@
   "@type": "WebPage",
   "@id": "https://thecodingcompany.io/100-club-apply/#webpage",
   "url": "https://thecodingcompany.io/100-club-apply/",
-  "name": "Apply to 100 Club | The Coding Company",
+  "name": "Apply to 100 Club | TCC",
   "isPartOf": {
     "@id": "https://thecodingcompany.io/#website"
   },
@@ -201,8 +201,9 @@
     <main class="apply" id="main-content" tabindex="-1">
       <div class="apply-head">
         <div class="apply-pill"><span class="dot"></span>Apply · 100 Club</div>
-        <h1 class="apply-h1">Stop watching. <br /><em class="serif-i">Start building.</em></h1>
-        <p class="apply-sub">100 Club is the network for students who build startups, ship tools, and learn AI by doing. We review every application. Don't be boring.</p>
+        <h1 class="apply-h1">Apply to 100 Club.</h1>
+        <p class="apply-sub">100 Club is for students who want to build products, ship tools and learn AI by doing. Tell us about your chapter or what you want to build. We review every application and reply by email.</p>
+        <p class="apply-sub" style="font-size:14px;margin-top:12px">Be specific about what you want to build. A rough idea with evidence of initiative is more useful than a polished pitch.</p>
       </div>
 
       <div class="apply-card">
@@ -227,14 +228,14 @@
             </label>
             <label class="field"><span>GitHub / LinkedIn</span><input type="text" id="f-link" name="link" placeholder="Optional but respected" /></label>
           </div>
-          <label class="field"><span>What do you want to build?</span><textarea id="f-mission" name="mission" required placeholder="The 100 Club is for builders. Tell us what you're shipping, a SaaS, an AI tool, something nobody asked for yet."></textarea></label>
+          <label class="field"><span>What do you want to build?</span><textarea id="f-mission" name="mission" required placeholder="Tell us what you want to build and what you have tried so far."></textarea></label>
           <button type="submit" class="btn" id="submitBtn">Submit Application </button>
           <p class="form-status" id="formStatus"></p>
         </form>
       </div>
 
       <a href="/100-club/" class="back-link">← Back to 100 Club</a>
-      <p class="apply-note">WARNING: High probability of becoming a Founder</p>
+      <p class="apply-note">Build something worth showing.</p>
     </main>
 
     <script>
@@ -266,10 +267,10 @@
         }).then(function () {
           form.reset();
           status.className = 'form-status ok';
-          status.textContent = "Application received. We'll hit you back before your next deadline.";
+          status.textContent = 'Application received. We review every application and reply by email.';
         }).catch(function () {
           status.className = 'form-status err';
-          status.textContent = 'Something broke. Try again or DM us on Instagram.';
+          status.textContent = 'Something went wrong. Try again or email hello@thecodingcompany.io.';
         }).finally(function () {
           btn.innerHTML = old;
           btn.disabled = false;

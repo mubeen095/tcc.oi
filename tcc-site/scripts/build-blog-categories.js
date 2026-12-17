@@ -30,6 +30,7 @@ const IMG = '/assets/img/blog';
 const REL_IMG = '../../assets/img/blog';
 
 const hub = fs.readFileSync(path.join(BLOG, 'index.html'), 'utf8');
+const fixRoutes = (html) => html.replace(/\/bootcamps\/?/g, '/cert-plus/');
 function slice(start, end) {
   const a = hub.indexOf(start);
   const b = hub.indexOf(end, a);
@@ -40,12 +41,12 @@ const STYLE = slice('<style>', '</style>')
      used on category pages. Drop them so their hub-relative URLs never 404. */
   .replace(/^\s*\.hero-bg \{[^\n]*\n/m, '')
   .replace(/^\s*\.news-visual \{[^\n]*\n/m, '');
-const SIDEBAR = slice('<aside class="sidebar">', '</aside>');
-const HEADER = slice('<header class="mobile-header">', '</header>');
-const NAV = slice('<nav class="bottom-nav">', '</nav>');
+const SIDEBAR = fixRoutes(slice('<aside class="sidebar">', '</aside>'));
+const HEADER = fixRoutes(slice('<header class="mobile-header">', '</header>'));
+const NAV = fixRoutes(slice('<nav class="bottom-nav">', '</nav>'));
 /* Category pages live one directory deeper than the blog hub, so every
    relative asset path inherited from the hub needs an extra "../". */
-const FOOTER = slice('<footer class="footer">', '</footer>').replace(/\.\.\//g, '../../');
+const FOOTER = fixRoutes(slice('<footer class="footer">', '</footer>').replace(/\.\.\//g, '../../'));
 
 const CAT_CSS = `
       /* ══════════ CATEGORY ══════════ */
@@ -112,6 +113,8 @@ function postCard(p) {
 function render(c) {
   const url = `${SITE}/blog/category/${c.slug}`;
   const img = `${SITE}${IMG}/${c.image}`;
+  const metaTitle = `${c.name} Guides | TCC Blog`;
+  const metaDescription = `Practical TCC guides on ${c.topic}: what to learn, what to build and how to judge your next step.`;
 
   const items = c.from.map((f) => POSTS.find((p) => p.file === f)).filter(Boolean);
   const cards = items.map(postCard);
@@ -121,7 +124,7 @@ function render(c) {
     title: 'Prove the work you can do.<br /><span class="serif-i">Build role-ready proof.</span>',
     desc: 'Choose a role, practise the work it needs, and show evidence an employer can understand.',
     primary: 'Explore all certifications',
-    primaryHref: '/bootcamps/',
+    primaryHref: '/cert-plus/',
     secondary: 'How placements work',
     secondaryHref: '/placement/',
   };
@@ -130,8 +133,8 @@ function render(c) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     '@id': url + '#collection',
-    name: `${c.crumb}, TCC Blog`,
-    description: c.sub,
+    name: metaTitle,
+    description: metaDescription,
     url,
     inLanguage: 'en',
     isPartOf: { '@id': `${SITE}/blog/#blog` },
@@ -169,20 +172,20 @@ function render(c) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${c.name}, TCC Blog</title>
-    <meta name="description" content="${c.sub.replace(/"/g, '&quot;')}" />
+<title>${metaTitle}</title>
+    <meta name="description" content="${metaDescription.replace(/"/g, '&quot;')}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content="The Coding Company" />
     <meta name="theme-color" content="#000000" />
     <link rel="canonical" href="${url}" />
-    <meta property="og:title" content="${c.name}, TCC Blog" />
-    <meta property="og:description" content="${c.sub.replace(/"/g, '&quot;')}" />
+    <meta property="og:title" content="${metaTitle}" />
+    <meta property="og:description" content="${metaDescription.replace(/"/g, '&quot;')}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="${url}" />
     <meta property="og:site_name" content="The Coding Company" />
     <meta property="og:image" content="${img}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="alternate" type="application/rss+xml" title="TCC Blog, AI Courses, Certifications &amp; Placement" href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="TCC Blog: AI Careers, Internships and Placement" href="/feed.xml" />
     <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/tcc-favicon-96.png" />
@@ -233,9 +236,9 @@ ${HEADER}
 ${cards.join('\n')}
               </div>
 
-              <div class="eyebrow reveal" style="margin-top:56px;margin-bottom:14px">Browse other topics</div>
+              <div class="eyebrow reveal" style="margin-top:56px;margin-bottom:14px">Other categories</div>
               <div class="c-others reveal">
-                <a class="c-oth" href="/blog/">All guides</a>
+                <a class="c-oth" href="/blog/">View all guides</a>
 ${others}
               </div>
             </div>

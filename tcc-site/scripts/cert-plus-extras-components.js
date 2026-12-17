@@ -67,10 +67,10 @@ function head(title, description, canonical, opts) {
 function header(active) {
   const links = [
     ['Certifications', '/cert-plus/certifications/'],
-    ['Role Tracks', '/cert-plus/roles/'],
-    ['Partners', '/cert-plus/authorized-partners/'],
-    ['AI Score', '/cert-plus/ai-score/'],
-    ['Resources', '/cert-plus/blogs/'],
+    ['Role Guides', '/cert-plus/roles/'],
+    ['Courses', '/cert-plus/courses/'],
+    ['Guides', '/cert-plus/blogs/'],
+    ['For Business', '/cert-plus/business-home/'],
     ['About', '/cert-plus/about-us/']
   ];
   const nav = links.map(function (l) {
@@ -82,7 +82,7 @@ function header(active) {
     '      <a class="brand" href="/cert-plus/">TCC <span>CERT+</span></a>\n' +
     '      <nav class="nav-links" aria-label="Primary">\n' + nav + '\n      </nav>\n' +
     '      <div class="nav-cta">\n' +
-    '        <a class="btn btn-primary-outline btn-ghost-head" href="/cert-plus/find-a-training-partner/" style="padding:10px 18px;font-size:14px">Find a Partner</a>\n' +
+    '        <a class="btn btn-primary-outline btn-ghost-head" href="/cert-plus/ai-score/" style="padding:10px 18px;font-size:14px">AI Readiness Check</a>\n' +
     '        <a class="btn btn-primary" href="/cert-plus/certifications/" style="padding:10px 18px;font-size:14px">Get Certified</a>\n' +
     '        <button class="mobile-menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">\n' +
     '          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>\n' +
@@ -101,7 +101,7 @@ function footer() {
     '      <div class="footer-grid">\n' +
     '        <div class="footer-about-col">\n' +
     '          <a class="footer-brand" href="/cert-plus/">TCC <span>CERT+</span></a>\n' +
-    '          <p class="footer-about">Role-based AI certifications for every professional. Built by The Coding Company to turn AI skill into verifiable proof.</p>\n' +
+    '          <p class="footer-about">Role-based AI credentials from The Coding Company. Industry credentials designed to show what you can do — not a government licence or a job guarantee.</p>\n' +
     '        </div>\n' +
     '        <div class="footer-col">\n' +
     '          <h4>Certifications</h4>\n' +
@@ -109,58 +109,61 @@ function footer() {
     '          <a href="/cert-plus/certifications/essentials/">AI Essentials</a>\n' +
     '          <a href="/cert-plus/certifications/business/">Business</a>\n' +
     '          <a href="/cert-plus/certifications/executive/">Executive</a>\n' +
-    '          <a href="/cert-plus/certifications/healthcare/">Healthcare</a>\n' +
     '          <a href="/cert-plus/certifications/security/">Security</a>\n' +
     '          <a href="/cert-plus/certifications/data-robotics/">Data &amp; Robotics</a>\n' +
-    '          <a href="/cert-plus/roadmap/">Roadmap</a>\n' +
+    '          <a href="/cert-plus/roles/">Role Guides</a>\n' +
+    '          <a href="/cert-plus/courses/">Short Courses</a>\n' +
     '        </div>\n' +
     '        <div class="footer-col">\n' +
-    '          <h4>Programs</h4>\n' +
-    '          <a href="/cert-plus/role-based-solution/">Role-Based Solution</a>\n' +
-    '          <a href="/cert-plus/certification-process/">Certification Process</a>\n' +
-    '          <a href="/cert-plus/courses/">Courses</a>\n' +
-    '          <a href="/cert-plus/ai-certs-labs/">Labs</a>\n' +
-    '          <a href="/cert-plus/ai-score/">AI Readiness Score</a>\n' +
+    '          <h4>Programmes</h4>\n' +
     '          <a href="/cert-plus/business-home/">For Business</a>\n' +
-    '          <a href="/cert-plus/find-a-training-partner/">Find a Training Partner</a>\n' +
-    '          <a href="/cert-plus/become-a-trainer/">Become a Trainer</a>\n' +
+    '          <a href="/cert-plus/ai-score/">AI Readiness Check</a>\n' +
+    '          <a href="/cert-plus/ai-score-tool/">Readiness Self-Assessment</a>\n' +
+    '          <a href="/cert-plus/roi/">ROI Calculator</a>\n' +
+    '          <a href="/cert-plus/ai-certs-labs/">CERT+ Labs</a>\n' +
+    '          <a href="/diagnostic/">Placement Diagnostic</a>\n' +
+    '          <a href="/placement/">Placement Partner</a>\n' +
+    '          <a href="/prep+/">Prep+ Practice</a>\n' +
     '        </div>\n' +
     '        <div class="footer-col">\n' +
-    '          <h4>Platform</h4>\n' +
-    '          <a href="/cert-plus/token/">Credential Token</a>\n' +
-    '          <a href="/cert-plus/integrations/">Integrations</a>\n' +
-    '          <a href="/cert-plus/mobile-app/">Mobile App</a>\n' +
-    '          <a href="/cert-plus/quality-assurance-certification/">Quality Assurance</a>\n' +
-    '          <a href="/cert-plus/vendor-microsoft/">Vendor Ecosystem</a>\n' +
-    '          <a href="/cert-plus/ai-military/">Military &amp; Veterans</a>\n' +
+    '          <h4>Resources</h4>\n' +
+    '          <a href="/cert-plus/blogs/">Guides</a>\n' +
+    '          <a href="/cert-plus/insights/">Insights</a>\n' +
+    '          <a href="/cert-plus/tag/">Topics</a>\n' +
+    '          <a href="/blog/">TCC Blog</a>\n' +
+    '          <a href="/roadmaps/">Roadmaps</a>\n' +
+    '          <a href="/projects/">Projects</a>\n' +
+    '          <a href="/ai-courses-for/">AI Courses by Industry</a>\n' +
+    '          <a href="/verify/">Verify Our Claims</a>\n' +
     '        </div>\n' +
     '        <div class="footer-col">\n' +
     '          <h4>Company</h4>\n' +
-    '          <a href="/cert-plus/about-us/">About Us</a>\n' +
-    '          <a href="/cert-plus/our-team/">Our Team</a>\n' +
-    '          <a href="/cert-plus/careers/">Careers</a>\n' +
-    '          <a href="/cert-plus/jobs/">Jobs</a>\n' +
-    '          <a href="/cert-plus/blogs/">Blog</a>\n' +
-    '          <a href="/cert-plus/news/">News</a>\n' +
-    '          <a href="/cert-plus/contact-us/">Contact</a>\n' +
+    '          <a href="/cert-plus/about-us/">About TCC CERT+</a>\n' +
+    '          <a href="/contact/">Contact</a>\n' +
+    '          <a href="/careers/">Careers</a>\n' +
+    '          <a href="/partners/">Partners</a>\n' +
+    '          <a href="/outcomes/">Outcomes</a>\n' +
+    '          <a href="/cert-plus/recertification/">Credential Validity</a>\n' +
+    '          <a href="/cert-plus/recertification-request-form/">Credential Request</a>\n' +
     '        </div>\n' +
     '        <div class="footer-col">\n' +
     '          <h4>Legal</h4>\n' +
-    '          <a href="/cert-plus/privacy-policy/">Privacy Policy</a>\n' +
-    '          <a href="/cert-plus/terms/">Terms &amp; Conditions</a>\n' +
-    '          <a href="/cert-plus/compliance-and-polices/">Compliance &amp; Policies</a>\n' +
-    '          <a href="/cert-plus/data-security-privacy/">Data Security</a>\n' +
-    '          <a href="/cert-plus/gdpr-compliance/">GDPR</a>\n' +
-    '          <a href="/cert-plus/recertification/">Recertification</a>\n' +
-    '          <a href="/cert-plus/re-attempt/">Re-attempt</a>\n' +
+    '          <a href="/privacy-policy/">Privacy Policy</a>\n' +
+    '          <a href="/terms-of-service/">Terms of Service</a>\n' +
+    '          <a href="/refund-policy/">Refund Policy</a>\n' +
+    '          <a href="/verify/what-we-dont-claim/">What We Do Not Claim</a>\n' +
+    '          <a href="/verify/rubric/">Marking Rubric</a>\n' +
+    '          <a href="/verify/exam/">Assessment Format</a>\n' +
+    '          <a href="/cert-plus/token/">Credential Record</a>\n' +
     '        </div>\n' +
     '      </div>\n' +
     '      <div class="footer-bottom">\n' +
-    '        <p>© 2026 The Coding Company. TCC CERT+.</p>\n' +
+    '        <p>© 2026 The Coding Company. TCC CERT+ is an industry credential, not a government licence or regulated qualification.</p>\n' +
     '        <div class="footer-bottom-links">\n' +
-    '          <a href="/cert-plus/privacy-policy/">Privacy</a>\n' +
-    '          <a href="/cert-plus/terms/">Terms</a>\n' +
-    '          <a href="/cert-plus/contact-us/">Contact</a>\n' +
+    '          <a href="/privacy-policy/">Privacy</a>\n' +
+    '          <a href="/terms-of-service/">Terms</a>\n' +
+    '          <a href="/refund-policy/">Refunds</a>\n' +
+    '          <a href="/contact/">Contact</a>\n' +
     '        </div>\n' +
     '      </div>\n' +
     '    </div>\n' +
@@ -288,7 +291,7 @@ function credentialCard(o) {
     '<div class="x-cred-meta">' +
     '<div><span>Credential ID</span><strong>' + esc(o.code) + '</strong></div>' +
     '<div><span>Issued</span><strong>' + esc(o.date) + '</strong></div>' +
-    '<div><span>Assessment</span><strong>Proctored · Passed</strong></div>' +
+    '<div><span>Assessment</span><strong>Rubric-based · Passed</strong></div>' +
     '<div><span>Status</span><strong>Active</strong></div>' +
     '</div>' +
     '<div class="x-cred-foot"><span class="x-cred-id">Record ' + esc(o.code) + '</span><span class="x-cred-qr" aria-hidden="true"></span></div>' +
