@@ -1,0 +1,107 @@
+[
+  {
+    "path": "tcc-site/public/images/tcc/ai-learning/tcc-ai-learning-floating-seminar-v1.webp",
+    "concept": "floating-seminar",
+    "aspect": "16:9",
+    "width": 1280,
+    "height": 720,
+    "bytes": 78004,
+    "seed": 20261218,
+    "steps": 4,
+    "model": "black-forest-labs/FLUX.1-schnell (public HF Space)"
+  },
+  {
+    "path": "tcc-site/public/images/tcc/ai-learning/tcc-ai-learning-knowledge-greenhouse-v1.webp",
+    "concept": "knowledge-greenhouse",
+    "aspect": "4:5",
+    "width": 1024,
+    "height": 1280,
+    "bytes": 181746,
+    "seed": 20261219,
+    "steps": 4,
+    "model": "black-forest-labs/FLUX.1-schnell (public HF Space)"
+  },
+  {
+    "path": "tcc-site/public/images/tcc/ai-learning/tcc-ai-learning-chalk-orbit-v1.webp",
+    "concept": "chalk-orbit",
+    "aspect": "1:1",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 66230,
+    "seed": 20261220,
+    "steps": 4,
+    "model": "black-forest-labs/FLUX.1-schnell (public HF Space)"
+  },
+  {
+    "path": "tcc-site/public/images/tcc/ai-agents/tcc-ai-agents-many-handed-conductor-v1.webp",
+    "concept": "many-handed-conductor",
+    "aspect": "16:9",
+    "width": 1280,
+    "height": 720,
+    "bytes": 34686,
+    "seed": 20261221,
+    "steps": 20,
+    "model": "black-forest-labs/FLUX.1-dev (public HF Space)",
+    "guidance": 3.5
+  },
+  {
+    "path": "tcc-site/public/images/tcc/ai-agents/tcc-ai-agents-agent-constellation-v1.webp",
+    "concept": "agent-constellation",
+    "aspect": "1:1",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 58274,
+    "seed": 20261222,
+    "steps": 20,
+    "model": "black-forest-labs/FLUX.1-dev (public HF Space)",
+    "guidance": 3.5
+  },
+  {
+    "path": "tcc-site/public/images/tcc/ai-agents/tcc-ai-agents-lighthouse-of-tasks-v1.webp",
+    "concept": "lighthouse-of-tasks",
+    "aspect": "9:16",
+    "width": 720,
+    "height": 1280,
+    "bytes": 51120,
+    "seed": 20261223,
+    "steps": 20,
+    "model": "black-forest-labs/FLUX.1-dev (public HF Space)",
+    "guidance": 3.5
+  },
+  {
+    "path": "tcc-site/public/images/tcc/automation/tcc-ai-automation-quiet-assembly-line-v1.webp",
+    "concept": "quiet-assembly-line",
+    "aspect": "16:9",
+    "width": 1280,
+    "height": 720,
+    "bytes": 37210,
+    "seed": 20261224,
+    "steps": 20,
+    "model": "black-forest-labs/FLUX.1-dev (public HF Space)",
+    "guidance": 3.5
+  },
+  {
+    "path": "tcc-site/public/images/tcc/automation/tcc-ai-automation-paper-crane-machine-v1.webp",
+    "concept": "paper-crane-machine",
+    "aspect": "4:5",
+    "width": 1024,
+    "height": 1280,
+    "bytes": 71060,
+    "seed": 20261225,
+    "steps": 20,
+    "model": "black-forest-labs/FLUX.1-dev (public HF Space)",
+    "guidance": 3.5
+  },
+  {
+    "path": "tcc-site/public/images/tcc/automation/tcc-ai-automation-time-weaver-v1.webp",
+    "concept": "time-weaver",
+    "aspect": "9:16",
+    "width": 720,
+    "height": 1280,
+    "bytes": 30886,
+    "seed": 20261226,
+    "steps": 20,
+    "model": "black-forest-labs/FLUX.1-dev (public HF Space)",
+    "guidance": 3.5
+  }
+]

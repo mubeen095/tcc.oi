@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TCC Surreal AI Imagery — Batch 01 Contact Sheet</title>
+<style>
+  :root {
+    --midnight: #071d26;
+    --teal: #0b3c49;
+    --teal-2: #0f4f5e;
+    --cyan: #58d6e8;
+    --orange: #f29b4b;
+    --gold: #e8c06a;
+    --ink: #eaf6f7;
+    --muted: #9fc4ca;
+    --line: rgba(88, 214, 232, 0.22);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px clamp(18px, 4vw, 56px) 72px;
+    background: radial-gradient(1200px 600px at 15% -10%, #0f4f5e 0%, var(--midnight) 58%) fixed;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  header { max-width: 920px; margin-bottom: 34px; }
+  .kicker { color: var(--cyan); letter-spacing: .16em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+  h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.12; margin: 10px 0 12px; }
+  .lede { color: var(--muted); max-width: 760px; font-size: 15px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .stat { border: 1px solid var(--line); background: rgba(11, 60, 73, .55); padding: 6px 12px; border-radius: 999px; font-size: 12px; color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+  .card {
+    background: linear-gradient(160deg, rgba(15, 79, 94, .72), rgba(7, 29, 38, .94));
+    border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .34);
+  }
+  .pending-card { border-style: dashed; opacity: .78; }
+  .frame { display: flex; align-items: center; justify-content: center; background: #05161d; overflow: hidden; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .aspect-16x9 .frame, .frame.aspect-16x9 { aspect-ratio: 16 / 9; }
+  .aspect-4x5 .frame, .frame.aspect-4x5 { aspect-5 / 4; aspect-ratio: 4 / 5; }
+  .aspect-1x1 .frame, .frame.aspect-1x1 { aspect-ratio: 1 / 1; }
+  .aspect-9x16 .frame, .frame.aspect-9x16 { aspect-ratio: 9 / 16; max-height: 520px; }
+  .pending { color: var(--muted); font-size: 13px; padding: 40px 12px; text-align: center; }
+  .meta { padding: 14px 16px 16px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .num { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: .08em; }
+  .badge { font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; color: var(--cyan); }
+  .status { margin-left: auto; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  h3 { margin: 0 0 2px; font-size: 17px; line-height: 1.25; }
+  .cat { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--orange); }
+  .path { margin: 0; font-size: 11px; color: var(--muted); word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .size { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+  footer { margin-top: 36px; color: var(--muted); font-size: 12px; max-width: 900px; }
+  footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">The Coding Company · Surreal AI Visual Engine</div>
+  <h1>Batch 01 — AI learning, AI agents &amp; AI automation</h1>
+  <p class="lede">Photorealistic surrealist conceptual advertising direction in deep teal, midnight blue, cyan, warm orange and golden highlights. Nine selected concepts across 16:9, 4:5, 1:1 and 9:16 formats. No robots, no laptops, no readable text.</p>
+  <div class="stats">
+    <span class="stat">9 / 9 generated</span>
+    <span class="stat">15 concepts defined (9 in batch 01, 6 reserve)</span>
+    <span class="stat">Backend: FLUX via public Hugging Face Space API</span>
+    <span class="stat">Reference images: not supplied (written art direction used)</span>
+  </div>
+</header>
+<main class="grid">
+<article class="card">
+  <div class="frame aspect-16x9"><img src="ai-learning/tcc-ai-learning-floating-seminar-v1.webp" alt="Floating Seminar" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">01</span><span class="badge">16:9</span><span class="status">Generated</span></div>
+    <h3>Floating Seminar</h3>
+    <p class="cat">Ai Learning</p>
+    <p class="path">ai-learning/tcc-ai-learning-floating-seminar-v1.webp</p>
+    <p class="size">1280 × 720 px · 76 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-4x5"><img src="ai-learning/tcc-ai-learning-knowledge-greenhouse-v1.webp" alt="Knowledge Greenhouse" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">02</span><span class="badge">4:5</span><span class="status">Generated</span></div>
+    <h3>Knowledge Greenhouse</h3>
+    <p class="cat">Ai Learning</p>
+    <p class="path">ai-learning/tcc-ai-learning-knowledge-greenhouse-v1.webp</p>
+    <p class="size">1024 × 1280 px · 177 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-1x1"><img src="ai-learning/tcc-ai-learning-chalk-orbit-v1.webp" alt="Chalk Orbit" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">03</span><span class="badge">1:1</span><span class="status">Generated</span></div>
+    <h3>Chalk Orbit</h3>
+    <p class="cat">Ai Learning</p>
+    <p class="path">ai-learning/tcc-ai-learning-chalk-orbit-v1.webp</p>
+    <p class="size">1024 × 1024 px · 65 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-16x9"><img src="ai-agents/tcc-ai-agents-many-handed-conductor-v1.webp" alt="Many Handed Conductor" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">04</span><span class="badge">16:9</span><span class="status">Generated</span></div>
+    <h3>Many Handed Conductor</h3>
+    <p class="cat">Ai Agents</p>
+    <p class="path">ai-agents/tcc-ai-agents-many-handed-conductor-v1.webp</p>
+    <p class="size">1280 × 720 px · 34 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-1x1"><img src="ai-agents/tcc-ai-agents-agent-constellation-v1.webp" alt="Agent Constellation" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">05</span><span class="badge">1:1</span><span class="status">Generated</span></div>
+    <h3>Agent Constellation</h3>
+    <p class="cat">Ai Agents</p>
+    <p class="path">ai-agents/tcc-ai-agents-agent-constellation-v1.webp</p>
+    <p class="size">1024 × 1024 px · 57 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-9x16"><img src="ai-agents/tcc-ai-agents-lighthouse-of-tasks-v1.webp" alt="Lighthouse Of Tasks" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">06</span><span class="badge">9:16</span><span class="status">Generated</span></div>
+    <h3>Lighthouse Of Tasks</h3>
+    <p class="cat">Ai Agents</p>
+    <p class="path">ai-agents/tcc-ai-agents-lighthouse-of-tasks-v1.webp</p>
+    <p class="size">720 × 1280 px · 50 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-16x9"><img src="automation/tcc-ai-automation-quiet-assembly-line-v1.webp" alt="Quiet Assembly Line" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">07</span><span class="badge">16:9</span><span class="status">Generated</span></div>
+    <h3>Quiet Assembly Line</h3>
+    <p class="cat">Automation</p>
+    <p class="path">automation/tcc-ai-automation-quiet-assembly-line-v1.webp</p>
+    <p class="size">1280 × 720 px · 36 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-4x5"><img src="automation/tcc-ai-automation-paper-crane-machine-v1.webp" alt="Paper Crane Machine" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">08</span><span class="badge">4:5</span><span class="status">Generated</span></div>
+    <h3>Paper Crane Machine</h3>
+    <p class="cat">Automation</p>
+    <p class="path">automation/tcc-ai-automation-paper-crane-machine-v1.webp</p>
+    <p class="size">1024 × 1280 px · 69 KB</p>
+  </div>
+</article><article class="card">
+  <div class="frame aspect-9x16"><img src="automation/tcc-ai-automation-time-weaver-v1.webp" alt="Time Weaver" loading="lazy" /></div>
+  <div class="meta">
+    <div class="row"><span class="num">09</span><span class="badge">9:16</span><span class="status">Generated</span></div>
+    <h3>Time Weaver</h3>
+    <p class="cat">Automation</p>
+    <p class="path">automation/tcc-ai-automation-time-weaver-v1.webp</p>
+    <p class="size">720 × 1280 px · 30 KB</p>
+  </div>
+</article>
+</main>
+<footer>
+  <p><strong>Naming:</strong> <code>tcc-[category]-[concept]-v1.webp</code> under <code>public/images/tcc/[category]/</code>.</p>
+  <p>Concepts, full prompts, workflow, repository review and delivery notes live in <code>docs/image-generation/</code>. Supplied reference images (when available) belong in <code>public/images/tcc/references/</code> and were not replaced with invented substitutes.</p>
+</footer>
+</body>
+</html>
