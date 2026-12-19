@@ -15,10 +15,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="/cert-plus/assets/css/cert-plus.css" />
-  <link rel="stylesheet" href="/cert-plus/assets/css/certifications.css" />
-  <link rel="stylesheet" href="/cert-plus/assets/css/extras.css" />
-  <link rel="stylesheet" href="/cert-plus/assets/css/dark.css" />
     <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
     <link rel="alternate" type="text/plain" title="TCC full reference for AI assistants (llms-full.txt)" href="/llms-full.txt" />
     <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
@@ -62,114 +58,791 @@
       <meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />
       <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="/cert-plus/wp-content/themes/aicerts/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+    <link href="/cert-plus/wp-content/themes/aicerts/css/owl.carousel.min.css" rel="stylesheet" type="text/css">
+    <link href="/cert-plus/wp-content/themes/aicerts/css/aos.css" rel="stylesheet" type="text/css">
+    <link href="/cert-plus/wp-content/themes/aicerts/css/base.css" rel="stylesheet" type="text/css">
+    <link href="/cert-plus/wp-content/themes/aicerts/style.css" rel="stylesheet" type="text/css">
+    <link href="/cert-plus/wp-content/themes/aicerts/css/style.css" rel="stylesheet" type="text/css">
+    <link href="/cert-plus/wp-content/themes/aicerts/css/home2.css" rel="stylesheet" type="text/css">
+    <link href="/cert-plus/wp-content/themes/aicerts/css/media.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="/cert-plus/assets/tcc/shell.css" />
+    <link rel="stylesheet" href="/cert-plus/assets/tcc/aicerts-dark.css" />
+    <script src="/cert-plus/wp-includes/js/jquery/jquery.min.js"></script>
+    <script src="/cert-plus/wp-includes/js/jquery/jquery-migrate.min.js"></script>
+    <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"EducationalOrganization","name":"The Coding Company","alternateName":"TCC","url":"https://thecodingcompany.io/cert-plus/","description":"TCC CERT+ publishes 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels.","parentOrganization":{"@type":"Organization","name":"The Coding Company","url":"https://thecodingcompany.io/"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"TCC CERT+","credentialCategory":"Professional certification"}}
+    </script>
   </head>
-<body class="cp-page">
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/cert-plus/">TCC <span>CERT+</span></a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/cert-plus/certifications/">Certifications</a>
-        <a href="/cert-plus/roles/">Role Guides</a>
-        <a href="/cert-plus/courses/">Courses</a>
-        <a href="/cert-plus/blogs/">Guides</a>
-        <a href="/cert-plus/business-home/">For Business</a>
-        <a href="/cert-plus/about-us/">About</a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn btn-primary-outline btn-ghost-head" href="/cert-plus/ai-score/" style="padding:10px 18px;font-size:14px">AI Readiness Check</a>
-        <a class="btn btn-primary" href="/cert-plus/certifications/" style="padding:10px 18px;font-size:14px">Get Certified</a>
-        <button class="mobile-menu-btn" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+<body class="certplus-shell home" data-theme="dark" id="main">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="tcc-sidebar" aria-label="The Coding Company">
+    <div class="tcc-sidebar-head">
+      <a href="/" class="tcc-sidebar-brand">thecodingcompany</a>
+    </div>
+    <nav class="tcc-sidebar-nav" aria-label="Primary">
+      <a href="/" class="tcc-sidebar-link"><span class="tcc-dot" aria-hidden="true"></span><span class="tcc-label">Home</span></a>
+      <a href="/cert-plus/" class="tcc-sidebar-link"><span class="tcc-dot" aria-hidden="true"></span><span class="tcc-label">CERT+</span></a>
+      <a href="/prep+/companies/" class="tcc-sidebar-link"><span class="tcc-dot" aria-hidden="true"></span><span class="tcc-label">Prep+</span></a>
+      <a href="/projects/" class="tcc-sidebar-link"><span class="tcc-dot" aria-hidden="true"></span><span class="tcc-label">Projects</span></a>
+      <a href="/domains" class="tcc-sidebar-link"><span class="tcc-dot" aria-hidden="true"></span><span class="tcc-label">Domains</span></a>
+      <a href="/roadmaps/" class="tcc-sidebar-link"><span class="tcc-dot" aria-hidden="true"></span><span class="tcc-label">Roadmaps</span></a>
+    </nav>
+    <div class="tcc-sidebar-bottom">
+      <a href="/webinars" class="tcc-sidebar-webinars">Webinars</a>
+      <a href="/login" class="tcc-sidebar-login"><span>Member Login</span></a>
+    </div>
+  </aside>
+
+  <header class="tcc-mobile-header">
+    <a href="/" class="tcc-mobile-brand">thecodingcompany</a>
+    <div class="tcc-mobile-actions">
+      <a href="/login" class="tcc-mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <a href="/become-a-member" class="tcc-mobile-cta">Become a member</a>
     </div>
   </header>
-  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
-    <a href="/cert-plus/certifications/">Certifications</a>
-    <a href="/cert-plus/roles/">Role Guides</a>
-    <a href="/cert-plus/courses/">Courses</a>
-    <a href="/cert-plus/blogs/">Guides</a>
-    <a href="/cert-plus/business-home/">For Business</a>
-    <a href="/cert-plus/about-us/">About</a>
-    <a href="/cert-plus/certifications/" style="color:#7fb4ff">Get Certified →</a>
-  </div>
-  <main>
-<section class="x-hero"><div class="container"><div class="x-hero-grid"><div><span class="cp-eyebrow">TCC CERT+</span><h1 class="cp-title">Every role is becoming an AI role. <em>Prove yours with a real credential.</em></h1><p class="cp-lede">TCC CERT+ maps 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels — Foundation, Practitioner, Strategist and Executive. Start with the role you have, or the one you want next.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/certifications/">Explore all certifications</a><a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a></div></div><div class="x-hero-art"><div class="x-orbit" aria-hidden="true"></div><div class="cp-hero-ring"><span class="cp-seal cp-seal--xl" data-level="Executive" aria-hidden="true"><span class="cp-seal-initials">CERT+</span><span class="cp-seal-label">CERT+</span></span></div><div class="x-hero-badges"><span class="cp-chip cp-chip--tl"><strong>1,048</strong> credentials</span><span class="cp-chip cp-chip--tr">262 job roles</span><span class="cp-chip cp-chip--bl">32 industries</span><span class="cp-chip cp-chip--br">4 levels</span></div></div></div></div></section><section class="cp-section"><div class="container"><div class="x-stats"><div class="x-stat"><strong>1,048</strong><span>Role-based credentials</span></div><div class="x-stat"><strong>262</strong><span>Validated job roles</span></div><div class="x-stat"><strong>32</strong><span>Industries</span></div><div class="x-stat"><strong>4</strong><span>Levels per role</span></div></div><p class="x-note">Industry credentials issued by The Coding Company. Not a government licence or regulated qualification.</p></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Who it is for</span><h2 class="cp-h2">Built for learners, teams and <em>training partners.</em></h2><p class="cp-sub">Use CERT+ to structure your own AI development, map AI upskilling across a team, or add a role-based credential catalogue to your training offering. Every credential is tied to a job role, a level and a published assessment standard.</p></div><div class="x-grid x-grid--3"><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h8M8 11h6"/></svg></span><h3>Learners and professionals</h3><p>Find the credential that matches the work you do or want to do next, and start at the level that fits your experience.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0M4 21v-1a6 6 0 0 1 12 0v1M17 7a3 3 0 0 1 0 6M21 21v-1a5 5 0 0 0-3-4.6"/></svg></span><h3>Teams and managers</h3><p>Map AI upskilling to roles, set a shared standard and give learners a verifiable record.</p></div><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 21h8V9l-8-3"/><path d="M7 8v.01M7 12v.01M7 16v.01M16 12v.01M16 16v.01"/></svg></span><h3>Training partners</h3><p>Discuss adding role-based credentials to your programmes. Commercial scope is confirmed in writing.</p></div></div></div></section><section class="cp-section"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Find your role</span><h2 class="cp-h2">Find your role. <em>See your credential.</em></h2><p class="cp-sub">TCC CERT+ covers 262 validated job roles across 32 industries. Each role has four levels, so you can start at the level that matches your experience and move up as your responsibilities grow.</p></div><div class="x-grid x-grid--3"><a class="x-card" href="/cert-plus/certifications/"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h3>Search by job title</h3><p>Type the role you have or want. We map common titles to the closest validated role.</p><span class="x-link">Search the catalogue <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><div class="x-card"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg></span><h3>Choose your level</h3><p>Foundation for practical AI literacy; Practitioner for applied role workflows; Strategist for initiative design and adoption; Executive for strategy and governance.</p></div><a class="x-card" href="/verify/rubric/"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12.5 11 15l4-5"/></svg></span><h3>Check the standard</h3><p>Read what is assessed, how marks are earned and what invalidates a result before you enrol.</p><span class="x-link">Read the rubric <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div><div class="x-callout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><p>Not sure which level fits? <a href="/diagnostic/">Take the 15-minute diagnostic</a>.</p></div></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="cp-head"><span class="cp-eyebrow">How CERT+ works</span><h2 class="cp-h2">From role to evidence in <em>three steps.</em></h2><p class="cp-sub">A clear path from the job you do to a credential you can defend.</p></div><div class="x-steps"><div class="x-step"><div><h3>Choose your role and level</h3><p>Start with the job you do or want. Each role has four levels, from Foundation to Executive.</p></div></div><div class="x-step"><div><h3>Learn and build</h3><p>Work through applied learning and produce a role-relevant artifact that a colleague or reviewer could inspect.</p></div></div><div class="x-step"><div><h3>Assess and verify</h3><p>Sit the level-specific assessment against the published rubric. If you pass, your credential is designed to be verifiable and valid for three years.</p></div></div></div></div></section><section class="cp-section"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Catalogue preview</span><h2 class="cp-h2">262 role tracks. 32 industries. <em>Four levels.</em></h2><p class="cp-sub">Role-based credentials built for the work people actually do. Browse by industry or search the full catalogue.</p></div><div class="x-grid x-grid--4"><a class="x-card" href="/ai-courses-for/foundation/"><span class="x-kicker">6 role tracks in this industry</span><h3>Foundation</h3><p>Explore credentials mapped to roles in foundation.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/software/"><span class="x-kicker">21 role tracks in this industry</span><h3>Software & IT</h3><p>Explore credentials mapped to roles in software & it.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/data/"><span class="x-kicker">14 role tracks in this industry</span><h3>AI, Data & Emerging Tech</h3><p>Explore credentials mapped to roles in ai, data & emerging tech.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/security/"><span class="x-kicker">9 role tracks in this industry</span><h3>Cybersecurity</h3><p>Explore credentials mapped to roles in cybersecurity.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/healthcare/"><span class="x-kicker">13 role tracks in this industry</span><h3>Healthcare</h3><p>Explore credentials mapped to roles in healthcare.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/pharma/"><span class="x-kicker">6 role tracks in this industry</span><h3>Pharma & Biotech</h3><p>Explore credentials mapped to roles in pharma & biotech.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/finance/"><span class="x-kicker">11 role tracks in this industry</span><h3>Finance & Banking</h3><p>Explore credentials mapped to roles in finance & banking.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/insurance/"><span class="x-kicker">5 role tracks in this industry</span><h3>Insurance & Risk</h3><p>Explore credentials mapped to roles in insurance & risk.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/legal/"><span class="x-kicker">8 role tracks in this industry</span><h3>Legal</h3><p>Explore credentials mapped to roles in legal.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/government/"><span class="x-kicker">7 role tracks in this industry</span><h3>Government & Public Sector</h3><p>Explore credentials mapped to roles in government & public sector.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/defence/"><span class="x-kicker">6 role tracks in this industry</span><h3>Defence & Military</h3><p>Explore credentials mapped to roles in defence & military.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/education/"><span class="x-kicker">9 role tracks in this industry</span><h3>Education & Academia</h3><p>Explore credentials mapped to roles in education & academia.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/marketing/"><span class="x-kicker">11 role tracks in this industry</span><h3>Marketing & PR</h3><p>Explore credentials mapped to roles in marketing & pr.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/sales/"><span class="x-kicker">8 role tracks in this industry</span><h3>Sales & Customer Success</h3><p>Explore credentials mapped to roles in sales & customer success.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/hr/"><span class="x-kicker">7 role tracks in this industry</span><h3>HR & Recruiting</h3><p>Explore credentials mapped to roles in hr & recruiting.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/design/"><span class="x-kicker">9 role tracks in this industry</span><h3>Design & Creative</h3><p>Explore credentials mapped to roles in design & creative.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/media/"><span class="x-kicker">11 role tracks in this industry</span><h3>Media & Journalism</h3><p>Explore credentials mapped to roles in media & journalism.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/gaming/"><span class="x-kicker">6 role tracks in this industry</span><h3>Gaming & Esports</h3><p>Explore credentials mapped to roles in gaming & esports.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/manufacturing/"><span class="x-kicker">8 role tracks in this industry</span><h3>Manufacturing</h3><p>Explore credentials mapped to roles in manufacturing.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/construction/"><span class="x-kicker">9 role tracks in this industry</span><h3>Construction & Real Estate</h3><p>Explore credentials mapped to roles in construction & real estate.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/retail/"><span class="x-kicker">7 role tracks in this industry</span><h3>Retail & E-commerce</h3><p>Explore credentials mapped to roles in retail & e-commerce.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/supplychain/"><span class="x-kicker">7 role tracks in this industry</span><h3>Supply Chain & Logistics</h3><p>Explore credentials mapped to roles in supply chain & logistics.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/agriculture/"><span class="x-kicker">6 role tracks in this industry</span><h3>Agriculture & Food</h3><p>Explore credentials mapped to roles in agriculture & food.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/energy/"><span class="x-kicker">6 role tracks in this industry</span><h3>Energy & Sustainability</h3><p>Explore credentials mapped to roles in energy & sustainability.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/telecom/"><span class="x-kicker">6 role tracks in this industry</span><h3>Telecom & Networking</h3><p>Explore credentials mapped to roles in telecom & networking.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/transport/"><span class="x-kicker">8 role tracks in this industry</span><h3>Transport & Aviation</h3><p>Explore credentials mapped to roles in transport & aviation.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/hospitality/"><span class="x-kicker">6 role tracks in this industry</span><h3>Hospitality & Travel</h3><p>Explore credentials mapped to roles in hospitality & travel.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/mining/"><span class="x-kicker">5 role tracks in this industry</span><h3>Mining & Resources</h3><p>Explore credentials mapped to roles in mining & resources.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/consulting/"><span class="x-kicker">6 role tracks in this industry</span><h3>Consulting & Strategy</h3><p>Explore credentials mapped to roles in consulting & strategy.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/blockchain/"><span class="x-kicker">5 role tracks in this industry</span><h3>Blockchain & Web3</h3><p>Explore credentials mapped to roles in blockchain & web3.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/nonprofit/"><span class="x-kicker">6 role tracks in this industry</span><h3>Non-Profit, Sports & Service</h3><p>Explore credentials mapped to roles in non-profit, sports & service.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/ai-courses-for/executive/"><span class="x-kicker">10 role tracks in this industry</span><h3>Executive & Leadership</h3><p>Explore credentials mapped to roles in executive & leadership.</p><span class="x-link">View industry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div><div class="cp-actions" style="margin-top:22px"><a class="btn btn-primary" href="/cert-plus/certifications/">Open the full catalogue</a></div></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Proof</span><h2 class="cp-h2">Proof you can check. <em>Not claims you have to trust.</em></h2><p class="cp-sub">CERT+ is built around a published assessment standard. You can inspect the rubric, assessment format and graded examples before you pay.</p></div><div class="x-grid x-grid--4"><a class="x-card" href="/verify/"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5 10.5 15l5.5-6"/></svg></span><h3>A credential designed to resolve</h3><p>Every credential maps to a role, a level and a verification design. Employers can check the claim rather than read a badge image.</p><span class="x-link">See how verification works <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/diagnostic/"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>A diagnostic, not a guess</h3><p>The 15-minute diagnostic gives a baseline and points to a relevant pathway.</p><span class="x-link">Take the diagnostic <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/prep+/"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span><h3>Practice that mirrors the round</h3><p>Prep+ adds original company-style practice, aptitude, coding, DSA and technical drills.</p><span class="x-link">Open Prep+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/placement/"><span class="x-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0-8 0M4 21v-1a6 6 0 0 1 12 0v1M17 7a3 3 0 0 1 0 6M21 21v-1a5 5 0 0 0-3-4.6"/></svg></span><h3>Support through the offer</h3><p>Placement Partner adds portfolio, resume and interview support for eligible learners. Outcomes are counted in the open.</p><span class="x-link">Explore Placement Partner <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div></section><section class="cp-section"><div class="container"><div class="cp-head"><span class="cp-eyebrow">Resources</span><h2 class="cp-h2">Guides and <em>practical next steps.</em></h2></div><div class="x-grid x-grid--3"><a class="x-card" href="/blog/role-based-ai-certifications-vs-generic.html"><span class="x-kicker">Guide</span><h3>Role-based certifications vs generic certificates</h3><p>Why role and level matter more than another generic certificate.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/blog/how-to-get-ai-internship-2026.html"><span class="x-kicker">Guide</span><h3>How to get an AI internship</h3><p>A step-by-step route from skills and portfolio to outreach and interviews.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/blog/how-to-read-a-job-description.html"><span class="x-kicker">Guide</span><h3>How to read a job description</h3><p>Decode the three tiers of requirement and map your evidence to them.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/blog/how-to-work-with-ai.html"><span class="x-kicker">Guide</span><h3>How to work with AI</h3><p>A practical workflow for using AI on real work with review and judgement.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/blog/ai-tools-in-interviews.html"><span class="x-kicker">Guide</span><h3>AI tools in interviews</h3><p>What is allowed, what gets candidates rejected and how to disclose tool use.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/placement/"><span class="x-kicker">Guide</span><h3>Placement Partner overview</h3><p>How structured placement support works for eligible learners.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/projects/"><span class="x-kicker">Guide</span><h3>Projects</h3><p>Curated public repositories you can use to build portfolio work.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/worksim/"><span class="x-kicker">Guide</span><h3>WorkSim (pilot)</h3><p>Practise scoping, building and explaining AI work tasks in the browser.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="x-card" href="/verify/"><span class="x-kicker">Guide</span><h3>Verify our claims</h3><p>The rubric, assessment format, graded samples and non-claims behind CERT+.</p><span class="x-link">Read more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div><div class="cp-actions" style="margin-top:22px"><a class="btn btn-primary-outline" href="/cert-plus/blogs/">Read all CERT+ guides</a><a class="btn btn-primary-outline" href="/cert-plus/courses/">Explore short courses</a></div></div></section><section class="cp-section cp-section--cream"><div class="container"><div class="x-split"><div><span class="cp-eyebrow">Business and partners</span><h2 class="cp-h2">Bring CERT+ to your team or <em>classroom.</em></h2><p class="cp-sub" style="margin-bottom:20px">Use CERT+ to structure AI upskilling across a workforce, or discuss adding role-based credentials to your training programmes. Commercial scope is confirmed in writing; no partnership, accreditation or endorsement is implied by this page.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/business-home/">Explore CERT+ for business</a><a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a></div></div><div class="x-panel"><span class="x-kicker">CERT+ at a glance</span><ul class="x-list x-list--tight"><li>1,048 role-based credentials</li><li>262 validated job roles across 32 industries</li><li>Four levels: Foundation, Practitioner, Strategist, Executive</li><li><a href="/cert-plus/certifications/">Browse the catalogue</a></li><li><a href="/verify/rubric/">Read the marking rubric</a></li></ul></div></div></div></section><section class="cta-band section-space-y"><div class="container"><div class="inner reveal"><div class="section-label">Find your credential</div><h2>AI capability, <em>made provable.</em></h2><p>Start with the role you have or the one you want next. CERT+ is a TCC programme.</p><div class="cta-actions"><a class="btn btn-primary btn-with-icon hvr-arrow" href="/cert-plus/certifications/">Explore all certifications<span class="btn-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn-primary-outline" href="/diagnostic/">Take the diagnostic</a></div></div></div></section>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-about-col">
-          <a class="footer-brand" href="/cert-plus/">TCC <span>CERT+</span></a>
-          <p class="footer-about">Role-based AI credentials from The Coding Company. Industry credentials designed to show what you can do — not a government licence or a job guarantee.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Certifications</h4>
-          <a href="/cert-plus/certifications/">All Certifications</a>
-          <a href="/cert-plus/certifications/essentials/">AI Essentials</a>
-          <a href="/cert-plus/certifications/business/">Business</a>
-          <a href="/cert-plus/certifications/executive/">Executive</a>
-          <a href="/cert-plus/certifications/security/">Security</a>
-          <a href="/cert-plus/certifications/data-robotics/">Data &amp; Robotics</a>
-          <a href="/cert-plus/roles/">Role Guides</a>
-          <a href="/cert-plus/courses/">Short Courses</a>
-        </div>
-        <div class="footer-col">
-          <h4>Programmes</h4>
-          <a href="/cert-plus/business-home/">For Business</a>
-          <a href="/cert-plus/ai-score/">AI Readiness Check</a>
-          <a href="/cert-plus/ai-score-tool/">Readiness Self-Assessment</a>
-          <a href="/cert-plus/roi/">ROI Calculator</a>
-          <a href="/cert-plus/ai-certs-labs/">CERT+ Labs</a>
-          <a href="/diagnostic/">Placement Diagnostic</a>
-          <a href="/placement/">Placement Partner</a>
-          <a href="/prep+/">Prep+ Practice</a>
-        </div>
-        <div class="footer-col">
-          <h4>Resources</h4>
-          <a href="/cert-plus/blogs/">Guides</a>
-          <a href="/cert-plus/insights/">Insights</a>
-          <a href="/cert-plus/tag/">Topics</a>
-          <a href="/blog/">TCC Blog</a>
-          <a href="/roadmaps/">Roadmaps</a>
-          <a href="/projects/">Projects</a>
-          <a href="/ai-courses-for/">AI Courses by Industry</a>
-          <a href="/verify/">Verify Our Claims</a>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <a href="/cert-plus/about-us/">About TCC CERT+</a>
-          <a href="/contact/">Contact</a>
-          <a href="/careers/">Careers</a>
-          <a href="/partners/">Partners</a>
-          <a href="/outcomes/">Outcomes</a>
-          <a href="/cert-plus/recertification/">Credential Validity</a>
-          <a href="/cert-plus/recertification-request-form/">Credential Request</a>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <a href="/privacy-policy/">Privacy Policy</a>
-          <a href="/terms-of-service/">Terms of Service</a>
-          <a href="/refund-policy/">Refund Policy</a>
-          <a href="/verify/what-we-dont-claim/">What We Do Not Claim</a>
-          <a href="/verify/rubric/">Marking Rubric</a>
-          <a href="/verify/exam/">Assessment Format</a>
-          <a href="/cert-plus/token/">Credential Record</a>
+
+  <nav class="tcc-bottom-nav" aria-label="Mobile">
+    <div class="tcc-bottom-inner">
+      <a href="/" class="tcc-bottom-link"><span>Home</span></a>
+      <a href="/cert-plus/" class="tcc-bottom-link"><span>CERT+</span></a>
+      <a href="/prep+/companies/" class="tcc-bottom-link"><span>Prep+</span></a>
+      <a href="/projects/" class="tcc-bottom-link"><span>Projects</span></a>
+      <a href="/roadmaps/" class="tcc-bottom-link"><span>Roadmaps</span></a>
+    </div>
+  </nav>
+
+
+<div id="main-container" class="aos-all">
+  <div class="new-ai-home-page top-header-blank">
+
+    <!-- HERO -->
+    <section class="home_page_banner">
+      <video class="home_page_banner_video" autoplay muted loop playsinline preload="metadata" poster="/bootcamp-hero-poster.webp">
+        <source src="/bootcamp-hero.mp4" type="video/mp4">
+      </video>
+      <div class="home_page_banner_overlay"></div>
+      <div class="container">
+        <div class="home_page_banner_content">
+          <div class="typing-text">
+            <h1>Every role is becoming an AI role.</h1>
+            <h2>Prove yours with a real credential.</h2>
+          </div>
+          <p>TCC CERT+ maps 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels &mdash; Foundation, Practitioner, Strategist and Executive. Start with the role you have, or the one you want next.</p>
+          <div class="home_page_banner_buttons">
+            <a href="/cert-plus/certifications/" class="btn btn-primary">Explore all certifications</a>
+            <a href="/contact/" class="btn btn-primary-outline">Talk to the CERT+ team</a>
+          </div>
+          <div class="home_page_banner_stats">
+            <div class="hero_stat"><strong>1,048</strong><span>Role-based credentials</span></div>
+            <div class="hero_stat"><strong>262</strong><span>Validated job roles</span></div>
+            <div class="hero_stat"><strong>32</strong><span>Industries covered</span></div>
+            <div class="hero_stat"><strong>4</strong><span>Certification levels</span></div>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>© 2026 The Coding Company. TCC CERT+ is an industry credential, not a government licence or regulated qualification.</p>
-        <div class="footer-bottom-links">
-          <a href="/privacy-policy/">Privacy</a>
-          <a href="/terms-of-service/">Terms</a>
-          <a href="/refund-policy/">Refunds</a>
-          <a href="/contact/">Contact</a>
+    </section>
+
+    <!-- WHO IT IS FOR -->
+    <section class="assess-certify-section section-space-y">
+      <div class="container">
+        <div class="section-heading text-center">
+          <h2 class="section-title">Built for learners, teams and training partners.</h2>
+          <div class="section-description">Use CERT+ to structure your own AI development, map AI upskilling across a team, or add a role-based credential catalogue to your training offering. Every credential is tied to a job role, a level and a published assessment standard.</div>
         </div>
+        <div class="row justify-content-center g-3 g-lg-4 g-md-3">
+          <div class="col-md-4">
+            <div class="assess-card">
+              <div class="assess-card-icon"><span class="tcc-step-num">01</span></div>
+              <h3>Learners and professionals</h3>
+              <p>Find the credential that matches the work you do or want to do next, and start at the level that fits your experience.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="assess-card">
+              <div class="assess-card-icon"><span class="tcc-step-num">02</span></div>
+              <h3>Teams and managers</h3>
+              <p>Map AI upskilling to roles, set a shared standard and give learners a verifiable record.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="assess-card">
+              <div class="assess-card-icon"><span class="tcc-step-num">03</span></div>
+              <h3>Training partners</h3>
+              <p>Discuss adding role-based credentials to your programmes. Commercial scope is confirmed in writing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="certification-journey-section section-space-y mt-md-0">
+      <div class="container">
+        <div class="row flex-column-reverse flex-lg-row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="certification-journey-content">
+              <h2 class="section-title">Find your role. See your credential.</h2>
+              <p>TCC CERT+ covers 262 validated job roles across 32 industries. Each role has four levels, so you can start at the level that matches your experience and move up as your responsibilities grow.</p>
+              <h6>Not sure which level fits? Take the 15-minute diagnostic.</h6>
+              <div class="text-start text-md-center text-lg-start">
+                <a href="/diagnostic/" class="btn btn-primary">Take the 15-minute diagnostic</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="certification-journey-video tcc-journey-media">
+              <img class="tcc-journey-image" src="/build-real-world-ai-skills.webp" alt="A TCC learner building real AI skills" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW CERT+ WORKS -->
+    <section class="assess-certify-section section-space-y">
+      <div class="container">
+        <div class="section-heading text-center">
+          <h2 class="section-title">From role to evidence in three steps.</h2>
+          <div class="section-description">A clear path from the job you do to a credential you can defend.</div>
+        </div>
+        <div class="row justify-content-center g-3 g-lg-4 g-md-3">
+          <div class="col-md-4">
+            <div class="assess-card">
+              <div class="assess-card-icon"><span class="tcc-step-num">01</span></div>
+              <h3>Choose your role and level</h3>
+              <p>Start with the job you do or want. Each role has four levels, from Foundation to Executive.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="assess-card">
+              <div class="assess-card-icon"><span class="tcc-step-num">02</span></div>
+              <h3>Learn and build</h3>
+              <p>Work through applied learning and produce a role-relevant artifact that a colleague or reviewer could inspect.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="assess-card">
+              <div class="assess-card-icon"><span class="tcc-step-num">03</span></div>
+              <h3>Assess and verify</h3>
+              <p>Sit the level-specific assessment against the published rubric. If you pass, your credential is designed to be verifiable and valid for three years.</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center assess-cta">
+          <a href="/verify/" class="btn btn-primary">See how assessment and verification work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATION CATALOGUE -->
+    <section class="ai-certification-build section-space-y pb-2 pb-md-0">
+      <div class="container">
+        <div class="ai-header text-center">
+          <h2 class="section-title">262 role tracks. 32 industries. Four levels.</h2>
+          <div class="section-description">Role-based credentials built for the work people actually do. Browse by industry or search the full catalogue.</div>
+        </div>
+        <div class="architect-tab-container">
+          <ul class="ai-architect-tab">
+            <li class="active">Software &amp; IT</li>
+<li>AI, Data &amp; Emerging Tech</li>
+<li>Cybersecurity</li>
+<li>Healthcare</li>
+<li>Finance &amp; Banking</li>
+<li>Marketing &amp; PR</li>
+<li>Executive &amp; Leadership</li>
+<li>Foundation</li>
+          </ul>
+          <div class="ai-architect-card-wrapper">
+
+                        <div class="ai-architect-card active">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/ai-content-system.webp" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">Engineering, product and platform roles where AI is now part of the job, not a side project.</p>
+                                <div class="ai-essentials-count">21 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI Software Engineer<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Full-Stack Developer<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Frontend Developer<small>Practitioner</small></div>
+                                    <div class="certificate-more"><strong>+18</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/software/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>Software &amp; IT</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-architect-card">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/assets/img/blog/hero-data.jpg" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">Data, ML and emerging-technology roles for people building the systems others use.</p>
+                                <div class="ai-essentials-count">14 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI Data Scientist<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Data Analyst<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ ML Engineer<small>Strategist</small></div>
+                                    <div class="certificate-more"><strong>+11</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/data/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>AI, Data &amp; Emerging Tech</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-architect-card">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/networking.webp" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">Security, risk and compliance roles where AI changes both the attack surface and the controls.</p>
+                                <div class="ai-essentials-count">9 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI Security Analyst<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Ethical Hacker<small>Strategist</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Security Architect<small>Strategist</small></div>
+                                    <div class="certificate-more"><strong>+6</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/security/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>Cybersecurity</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-architect-card">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/learn-from-industry-experts.webp" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">Clinical, administrative and health-operations roles applying AI with evidence and accountability.</p>
+                                <div class="ai-essentials-count">13 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI Doctor<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Nurse<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Pharmacist<small>Practitioner</small></div>
+                                    <div class="certificate-more"><strong>+10</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/healthcare/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>Healthcare</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-architect-card">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/automate-business.webp" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">Analysts, auditors and risk teams who need AI output they can defend to a regulator.</p>
+                                <div class="ai-essentials-count">11 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI Financial Analyst<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Accountant<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Auditor<small>Practitioner</small></div>
+                                    <div class="certificate-more"><strong>+8</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/finance/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>Finance &amp; Banking</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-architect-card">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/marketing.webp" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">Content, growth and brand roles where AI fluency has to show up in the work, not the bio.</p>
+                                <div class="ai-essentials-count">11 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI Marketing Manager<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI Digital Marketer<small>Practitioner</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI SEO Specialist<small>Practitioner</small></div>
+                                    <div class="certificate-more"><strong>+8</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/marketing/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>Marketing &amp; PR</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-architect-card">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/scale-and-grow.webp" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">C-suite and senior leadership credentials for setting AI direction, governance and investment.</p>
+                                <div class="ai-essentials-count">10 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI CEO<small>Executive</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI CFO<small>Executive</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI CTO<small>Executive</small></div>
+                                    <div class="certificate-more"><strong>+7</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/executive/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>Executive &amp; Leadership</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-architect-card">
+                            <div class="ai-essentials-decoration">
+                                <img loading="lazy" src="/build-real-world-ai-skills.webp" alt="" />
+                            </div>
+                            <div class="ai-essentials-content">
+                                <p class="ai-essentials-description">The starting point for any professional: practical AI literacy, prompting and responsible use.</p>
+                                <div class="ai-essentials-count">6 role tracks in this industry</div>
+                                <div class="ai-essentials-certificates">
+                                    <div class="certificate-card tcc-cert-pill">CERT+ AI Foundation<small>Foundation</small></div><div class="certificate-card tcc-cert-pill">CERT+ AI for Everyone<small>Foundation</small></div><div class="certificate-card tcc-cert-pill">CERT+ Prompting Fundamentals<small>Foundation</small></div>
+                                    <div class="certificate-more"><strong>+3</strong><span>More<br>Role tracks</span></div>
+                                </div>
+                                <a href="/ai-courses-for/foundation/" class="ai-essentials-btn btn btn-primary">
+                                    <span>Explore this industry</span>
+                                    <span class="ai-essentials-arrow">&rsaquo;</span>
+                                </a>
+                                <div class="ai-essentials-side-text"><span>Foundation</span></div>
+                            </div>
+                        </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="ai-certification-results-section section-space-y pb-0">
+      <div class="ai-certification-results-section-wrapper">
+        <div class="container">
+          <h2 class="section-title mx-auto text-center">Proof you can check. Not claims you have to trust.</h2>
+          <p class="section-description text-center">CERT+ is built around a published assessment standard. You can inspect the rubric, assessment format and graded examples before you pay.</p>
+          <div class="results-stats">
+            <div class="result-stat active"><strong>1,048</strong><span>Role-based credentials</span></div>
+            <div class="result-stat"><strong>262</strong><span>Validated job roles</span></div>
+            <div class="result-stat"><strong>32</strong><span>Industries mapped</span></div>
+            <div class="result-stat"><strong>4</strong><span>Certification levels</span></div>
+            <div class="result-stat"><strong>1</strong><span>Verification standard</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDES / SESSIONS / PROOF -->
+    <section class="enterprise-use-section section-space-y">
+      <div class="container">
+        <div class="text-center enterprise-use-header">
+          <h2 class="section-title">Guides and practical next steps.</h2>
+          <p class="section-description" id="enterprise-use-description">Guides, live sessions and proof from the TCC ecosystem.</p>
+        </div>
+        <div class="d-flex flex-wrap justify-content-center align-items-center mb-md-5 mb-2">
+          <ul class="nav nav-tabs h2_blog_resource_tabs" id="blog-resource-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="blogs" data-description="Guides, live sessions and proof from the TCC ecosystem." data-bs-toggle="tab" data-bs-target="#blogs-pane" type="button" role="tab" aria-controls="blogs-pane" aria-selected="true">Guides</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="events" data-description="Live sessions on role mapping, interviews and portfolio proof." data-bs-toggle="tab" data-bs-target="#events-pane" type="button" role="tab" aria-controls="events-pane" aria-selected="false">Sessions</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="case-studies" data-description="How CERT+ connects to projects, WorkSim and Placement." data-bs-toggle="tab" data-bs-target="#case-studies-pane" type="button" role="tab" aria-controls="case-studies-pane" aria-selected="false">Proof</button>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-content h2_blog_resource_content">
+          <div class="tab-pane fade show active" id="blogs-pane" role="tabpanel" aria-labelledby="blogs" tabindex="0">
+            <div class="enterprise-case-slider owl-carousel">
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/assets/img/blog/hero-ai-abstract.jpg" alt="Role-based AI certifications vs generic certificates" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">GUIDE</div>
+                                    <h3>Role-based AI certifications vs generic certificates</h3>
+                                    <p>What employers can actually check, and why a course completion badge is not the same as a credential.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/blog/role-based-ai-certifications-vs-generic.html" class="btn btn-primary-outline">Read guide</a>
+                                        <a href="/blog/" class="btn btn-primary-outline">View all guides</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/assets/img/blog/hero-people-work.jpg" alt="How to get an AI internship in 2026" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">GUIDE</div>
+                                    <h3>How to get an AI internship in 2026</h3>
+                                    <p>A practical route from practice and projects to the interview, written for students and career switchers.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/blog/how-to-get-ai-internship-2026.html" class="btn btn-primary-outline">Read guide</a>
+                                        <a href="/blog/" class="btn btn-primary-outline">View all guides</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/assets/img/blog/hero-analytics.jpg" alt="How to read a job description" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">GUIDE</div>
+                                    <h3>How to read a job description</h3>
+                                    <p>Find the role behind the keywords, then map it to the right CERT+ level and industry.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/blog/how-to-read-a-job-description.html" class="btn btn-primary-outline">Read guide</a>
+                                        <a href="/blog/" class="btn btn-primary-outline">View all guides</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/assets/img/blog/hero-ai-neural.jpg" alt="How to work with AI" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">GUIDE</div>
+                                    <h3>How to work with AI</h3>
+                                    <p>The working habits that make AI output reviewable, repeatable and safe to ship.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/blog/how-to-work-with-ai.html" class="btn btn-primary-outline">Read guide</a>
+                                        <a href="/blog/" class="btn btn-primary-outline">View all guides</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/assets/img/blog/hero-chip.jpg" alt="AI tools in interviews" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">GUIDE</div>
+                                    <h3>AI tools in interviews</h3>
+                                    <p>What interviewers look for when they ask you to use AI in a live exercise.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/blog/ai-tools-in-interviews.html" class="btn btn-primary-outline">Read guide</a>
+                                        <a href="/blog/" class="btn btn-primary-outline">View all guides</a>
+                                    </div>
+                                </div>
+                            </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="events-pane" role="tabpanel" aria-labelledby="events" tabindex="0">
+            <div class="enterprise-case-slider owl-carousel">
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/learn-from-industry-experts.webp" alt="From your current role to an AI role" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">Live session</div>
+                                    <h3>From your current role to an AI role</h3>
+                                    <p>A career roadmap session for professionals who want to move into AI work without starting over.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/webinars/" class="btn btn-primary-outline">Join the next session</a>
+                                        <a href="/webinars/" class="btn btn-primary-outline">View all sessions</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/build-real-world-ai-skills.webp" alt="How to prove AI capability in interviews" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">Live session</div>
+                                    <h3>How to prove AI capability in interviews</h3>
+                                    <p>Walk through the evidence employers ask for, and how a verifiable credential fits into the conversation.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/webinars/" class="btn btn-primary-outline">Join the next session</a>
+                                        <a href="/webinars/" class="btn btn-primary-outline">View all sessions</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image">
+                                    <img src="/scale-and-grow.webp" alt="Build a portfolio that survives review" loading="lazy" decoding="async" />
+                                </div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">Live session</div>
+                                    <h3>Build a portfolio that survives review</h3>
+                                    <p>A project-first session on showing what you can do, not just what you have studied.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/webinars/" class="btn btn-primary-outline">Join the next session</a>
+                                        <a href="/webinars/" class="btn btn-primary-outline">View all sessions</a>
+                                    </div>
+                                </div>
+                            </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="case-studies-pane" role="tabpanel" aria-labelledby="case-studies" tabindex="0">
+            <div class="enterprise-case-slider owl-carousel">
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image"><img src="/learn-from-industry-experts.webp" alt="TCC Placement Partner" loading="lazy" decoding="async" /></div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">PLACEMENT</div>
+                                    <h3>Placement Partner: from practice to offer</h3>
+                                    <p>Interview readiness, company patterns and offer support for learners who have the skills and need the route.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/placement/" class="btn btn-primary-outline">Explore Placement</a>
+                                        <a href="/outcomes/" class="btn btn-primary-outline">See the outcomes ledger</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image"><img src="/build-real-world-ai-skills.webp" alt="TCC Projects" loading="lazy" decoding="async" /></div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">PROJECTS</div>
+                                    <h3>Projects: proof you can show</h3>
+                                    <p>Build real artefacts you can walk an interviewer through, with the decisions and trade-offs still attached.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/projects/" class="btn btn-primary-outline">Explore Projects</a>
+                                        <a href="/worksim/" class="btn btn-primary-outline">Try WorkSim</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="enterprise-case-study">
+                                <div class="enterprise-case-image"><img src="/scale-and-grow.webp" alt="TCC WorkSim" loading="lazy" decoding="async" /></div>
+                                <div class="enterprise-case-content">
+                                    <div class="enterprise-case-meta">WORKSIM</div>
+                                    <h3>WorkSim: evidence before the job</h3>
+                                    <p>Simulated work that produces a reviewable record of how you scope, build and explain an AI task.</p>
+                                    <div class="gap-2 button-group">
+                                        <a href="/worksim/" class="btn btn-primary-outline">Explore WorkSim</a>
+                                        <a href="/verify/" class="btn btn-primary-outline">Verify our claims</a>
+                                    </div>
+                                </div>
+                            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF -->
+    <section class="customer-testimonials-section section-space-y">
+      <div class="container">
+        <div class="customer-testimonials-heading text-center">
+          <h2 class="section-title">Proof, not promises.</h2>
+          <p class="section-description">How TCC makes AI capability checkable at every step.</p>
+        </div>
+        <div class="tcc-proof-grid">
+                <article class="tcc-proof-card">
+                    <span class="tcc-proof-num">01</span>
+                    <h3>A credential designed to resolve</h3>
+                    <p>Every credential maps to a role, a level and a verification design. Employers can check the claim rather than read a badge image.</p>
+                    <a href="/verify/">See how verification works <span aria-hidden="true">&rarr;</span></a>
+                </article>
+                <article class="tcc-proof-card">
+                    <span class="tcc-proof-num">02</span>
+                    <h3>A diagnostic, not a guess</h3>
+                    <p>The 15-minute diagnostic gives a baseline and points to a relevant pathway.</p>
+                    <a href="/diagnostic/">Take the diagnostic <span aria-hidden="true">&rarr;</span></a>
+                </article>
+                <article class="tcc-proof-card">
+                    <span class="tcc-proof-num">03</span>
+                    <h3>Practice that mirrors the round</h3>
+                    <p>Prep+ adds original company-style practice, aptitude, coding, DSA and technical drills.</p>
+                    <a href="/prep+/">Open Prep+ <span aria-hidden="true">&rarr;</span></a>
+                </article>
+                <article class="tcc-proof-card">
+                    <span class="tcc-proof-num">04</span>
+                    <h3>Support through the offer</h3>
+                    <p>Placement Partner adds portfolio, resume and interview support for eligible learners. Outcomes are counted in the open.</p>
+                    <a href="/placement/">Explore Placement Partner <span aria-hidden="true">&rarr;</span></a>
+                </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section class="learning-ecosystem-section section-space-y">
+      <div class="container">
+        <div class="learning-ecosystem-heading text-center">
+          <h2 class="section-title">Part of the TCC ecosystem</h2>
+          <p class="section-description">CERT+ sits alongside the programmes, practice tools and placement support that make up The Coding Company.</p>
+        </div>
+        <div class="ecosystem-wrapper">
+          <div class="row justify-content-center align-items-center g-0">
+                            <div class="col-6 col-md-auto">
+                                <div class="ecosystem-item">
+                                    <a href="/cert-plus/" class="ecosystem-circle">
+                                        <div class="ecosystem-logo"><div class="tcc-eco-mark">C+</div></div>
+                                        <span>CERT+</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ecosystem-connector"></div>
+                            <div class="col-6 col-md-auto">
+                                <div class="ecosystem-item">
+                                    <a href="/prep+/companies/" class="ecosystem-circle">
+                                        <div class="ecosystem-logo"><div class="tcc-eco-mark">P+</div></div>
+                                        <span>Prep+</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ecosystem-connector"></div>
+                            <div class="col-6 col-md-auto">
+                                <div class="ecosystem-item">
+                                    <a href="/projects/" class="ecosystem-circle">
+                                        <div class="ecosystem-logo"><div class="tcc-eco-mark">Pr</div></div>
+                                        <span>Projects</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ecosystem-connector"></div>
+                            <div class="col-6 col-md-auto">
+                                <div class="ecosystem-item">
+                                    <a href="/placement/" class="ecosystem-circle">
+                                        <div class="ecosystem-logo"><div class="tcc-eco-mark">Pl</div></div>
+                                        <span>Placement</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ecosystem-connector"></div>
+                            <div class="col-6 col-md-auto">
+                                <div class="ecosystem-item">
+                                    <a href="/worksim/" class="ecosystem-circle">
+                                        <div class="ecosystem-logo"><div class="tcc-eco-mark">W</div></div>
+                                        <span>WorkSim</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ecosystem-connector"></div>
+          </div>
+        </div>
+        <div class="text-center ecosystem-cta mt-4 mt-md-5">
+          <a href="/" class="btn btn-primary">Explore the TCC ecosystem <span>&rsaquo;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNER / EMPLOYER CTA -->
+    <section class="training-partner-section section-space-y">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-stretch">
+          <div class="col-lg-6">
+            <div class="training-partner-cta">
+              <h2>Bring CERT+ to your team or your <span>classroom.</span></h2>
+              <p>Use CERT+ to structure AI upskilling across a workforce, or discuss adding role-based credentials to your training programmes. Commercial scope is confirmed in writing; no partnership, accreditation or endorsement is implied by this page.</p>
+              <a href="/contact/" class="training-partner-cta-button">Talk to the CERT+ team <span class="icon">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="training-partner-list">
+              <div class="training-partner-card">
+                <div class="training-partner-image"><img loading="lazy" src="/learn-from-industry-experts.webp" alt="TCC team working with learners" /></div>
+                <div class="training-partner-content">
+                  <h3>For employers</h3>
+                  <p>Map roles to credentials, run a diagnostic across a team, and give people a verification page they can share with clients and auditors.</p>
+                  <a href="/cert-plus/business-home/" class="btn btn-primary-outline">Explore CERT+ for business <span class="icon">&rarr;</span></a>
+                </div>
+              </div>
+              <div class="training-partner-card">
+                <div class="training-partner-image"><img loading="lazy" src="/scale-and-grow.webp" alt="A training partner building a programme" /></div>
+                <div class="training-partner-content">
+                  <h3>For training partners</h3>
+                  <p>Add a role-based credential catalogue to your programmes without building a curriculum or exam infrastructure from scratch.</p>
+                  <a href="/contact/" class="btn btn-primary-outline">Talk to the CERT+ team <span class="icon">&rarr;</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var enterpriseDescription = document.querySelector("#enterprise-use-description");
+      document.querySelectorAll("#blog-resource-tab [data-description]").forEach(function (tab) {
+        tab.addEventListener("shown.bs.tab", function () {
+          if (enterpriseDescription) enterpriseDescription.textContent = tab.dataset.description;
+        });
+      });
+      var video = document.querySelector(".home_page_banner_video");
+      if (video) { video.muted = true; video.play().catch(function () {}); }
+    });
+  </script>
+
+  <footer class="tcc-footer" aria-label="The Coding Company footer">
+    <div class="tcc-footer-brand">
+      <img src="/assets/img/tcc-logo.png" alt="The Coding Company" />
+      <p>AI capability, made provable. CERT+ is a TCC programme.</p>
+    </div>
+
+    <div class="tcc-footer-grid">
+      <div class="tcc-footer-col">
+        <h3>Programs</h3>
+        <a href="/cert-plus/">CERT+</a>
+        <a href="/prep+/companies/">Prep+ practice</a>
+        <a href="/placement/">Placement programme</a>
+        <a href="/projects/">Projects</a>
+        <a href="/gigs">Gigs</a>
+        <a href="/domains">Domains</a>
+        <a href="/worksim/">WorkSim (pilot)</a>
+      </div>
+      <div class="tcc-footer-col">
+        <h3>Prepare</h3>
+        <a href="/prep+/companies/">Company patterns</a>
+        <a href="/prep+/aptitude/">Aptitude &amp; Reasoning</a>
+        <a href="/prep+/programming/">Programming</a>
+        <a href="/prep+/dsa/">DSA Patterns</a>
+        <a href="/prep+/mcq/">Technical MCQs</a>
+        <a href="/prep+/mock-tests/">Mock Tests</a>
+      </div>
+      <div class="tcc-footer-col">
+        <h3>Resources</h3>
+        <a href="/blog">Blog &amp; guides</a>
+        <a href="/ai-courses-for/">AI courses by role</a>
+        <a href="/blog/role-based-ai-certifications-vs-generic.html">CERT+ vs generic certificates</a>
+        <a href="/blog/how-to-get-ai-internship-2026.html">Get an AI internship</a>
+        <a href="/webinars">AI career sessions</a>
+      </div>
+      <div class="tcc-footer-col">
+        <h3>Company</h3>
+        <a href="/careers/">Careers</a>
+        <a href="/diagnostic/">Placement diagnostic</a>
+        <a href="/verify/">Verify our claims</a>
+        <a href="/partners/">Partners</a>
+        <a href="/contact">Contact us</a>
+        <a href="/login">Login</a>
+        <a href="/terms-of-service">Terms of use</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/refund-policy/">Refund Policy</a>
+      </div>
+      <div class="tcc-footer-col">
+        <h3>CERT+ archive</h3>
+        <a href="/cert-plus/news/">News</a>
+        <a href="/cert-plus/press-release/">Press releases</a>
+        <a href="/cert-plus/aict-advisory-board/">Advisory board</a>
+        <a href="/cert-plus/careers/">CERT+ careers</a>
+        <a href="/cert-plus/case-studies/">Case studies</a>
+      </div>
+      <div class="tcc-footer-col">
+        <h3>Talk to us</h3>
+        <a href="https://wa.me/919182160152" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:hello@thecodingcompany.io">hello@<wbr>thecodingcompany.io</a>
+        <a href="mailto:admissions@thecodingcompany.io">admissions@<wbr>thecodingcompany.io</a>
+        <a href="https://www.linkedin.com/company/112741155/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/thecodingcompany.io/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
+
+    <div class="tcc-footer-bottom">
+      <p>&copy; 2026 The Coding Company. All rights reserved.</p>
+      <a href="/privacy-policy">Privacy &middot; Terms</a>
+    </div>
+    <p class="tcc-footer-legal">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io">hello@<wbr>thecodingcompany.io</a> &middot; <a href="https://wa.me/919182160152" target="_blank" rel="noopener">+91 91821 60152</a></p>
+    <p class="tcc-footer-legal">The Coding Company is an independent education company. We are not affiliated with, endorsed by or sponsored by any of the employers named on this site. TCC CERT+ is an industry credential issued by The Coding Company; it is not a government licence or a regulated professional qualification. Employer names identify practice contexts only. Placement support is not a job guarantee.</p>
   </footer>
-  <script src="/cert-plus/assets/js/cert-plus.js"></script>
-  <script src="/cert-plus/assets/js/certifications.js"></script>
-  <script src="/cert-plus/assets/js/extras.js"></script>
+
+</div>
+<script src="/cert-plus/wp-content/themes/aicerts/js/bootstrap.bundle.min.js" defer></script>
+<script src="/cert-plus/wp-content/themes/aicerts/js/owl.carousel.js"></script>
+<script src="/cert-plus/wp-content/themes/aicerts/js/aos.js"></script>
+<script>AOS.init({ easing: 'ease-in-out-sine', once: true });</script>
+<script src="/cert-plus/wp-content/themes/aicerts/js/custom.js?ver=1796626380"></script>
+<script src="/cert-plus/assets/tcc/shell.js"></script>
 </body>
 </html>
