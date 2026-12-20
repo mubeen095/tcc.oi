@@ -13,7 +13,7 @@
   --muted-2: #6b6b6b;
   --line: rgba(0, 0, 0, 0.14);
   --line-soft: rgba(0, 0, 0, 0.07);
-  --accent: #0057de;
+  --accent: #CFA935;
   --accent-ink: #ffffff;
   --good: #0f7b4f;
   --warn: #a35a00;
@@ -240,7 +240,7 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
 }
 
-.pill.accent { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: #7fb4ff; }
+.pill.accent { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: #E7C766; }
 
 .card-role {
   font-family: var(--mono);
@@ -518,7 +518,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 10.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #7fb4ff;
+  color: #E7C766;
   margin: 0 0 16px;
 }
 

@@ -160,6 +160,15 @@ async function serveMockApi(req, res, url) {
   const method = req.method;
   const setCookie = (token) => res.setHeader('Set-Cookie', `tcc_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000`);
 
+  /* Live students-trained counter. Local dev uses an ignored JSON state file
+     via lib/student-count-local.cjs with the same once-per-visitor-per-day
+     dedupe as api/student-count.js. */
+  if (route === 'student-count') {
+    return require('./lib/student-count-local.cjs').handle(req, res, {
+      stateFile: path.join(__dirname, 'data', 'student-count.local.json'),
+    });
+  }
+
   /* The diagnostic handler needs no database, so local dev runs the real
      code path instead of a mock. Same questions, same scoring. */
   if (route === 'diagnostic') {

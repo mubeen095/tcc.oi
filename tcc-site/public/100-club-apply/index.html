@@ -71,8 +71,8 @@
 
       .topbar { position: sticky; top: 0; z-index: 100; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
       .brand-serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 24px; color: rgba(255,255,255,0.9); }
-      .top-cta { font-size: 12px; font-weight: 600; background: #0064FF; color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: background 0.2s; }
-      .top-cta:hover { background: rgb(0,70,178); }
+      .top-cta { font-size: 12px; font-weight: 600; background: #E3C25C; color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: background 0.2s; }
+      .top-cta:hover { background: rgb(168, 131, 31); }
 
       .apply { min-height: calc(100vh - 70px); padding: 40px 24px 80px; display: flex; flex-direction: column; align-items: center; }
       .apply-head { text-align: center; margin-bottom: 44px; max-width: 720px; }
@@ -99,8 +99,8 @@
       .form-grid { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
       @media (min-width: 560px) { .form-grid { grid-template-columns: 1fr 1fr; } }
 
-      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #0057DE; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; border: 0; border-radius: 999px; padding: 16px 32px; box-shadow: 0 4px 20px rgba(0,87,222,0.4); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; width: 100%; margin-top: 8px; }
-      .btn:hover { transform: scale(1.02); background: #0A63EA; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #CFA935; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; border: 0; border-radius: 999px; padding: 16px 32px; box-shadow: 0 4px 20px rgba(207, 169, 53,0.4); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; width: 100%; margin-top: 8px; }
+      .btn:hover { transform: scale(1.02); background: #CFA935; }
       .btn svg { width: 16px; height: 16px; }
       .btn:disabled { opacity: 0.6; cursor: default; transform: none; }
       .form-status { margin-top: 16px; text-align: center; font-size: 14px; min-height: 22px; color: rgba(255,255,255,0.6); }
@@ -111,7 +111,7 @@
       .apply-note { margin-top: 40px; text-align: center; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.58); }
 
       /* ── skip link (accessibility) ── */
-      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #3b82f6; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #CFA935; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 </style>
       <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -162,6 +162,8 @@
     <link rel="stylesheet" href="/assets/css/tcc-site-shell.css" />
 <!-- TCC design system: tokens, journey rail, reveal and card motion -->
 <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
+<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261221e" />
 </head>
   <body class="tcc-has-shell">
   <a class="tcc-site-skip" href="#main-content">Skip to content</a>
@@ -286,5 +288,7 @@
 <script src="/assets/js/tcc-site-shell.js"></script>
 <!-- TCC design system: connected-dot rail, reveal and card motion -->
 <script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
+<!-- TCC gold theme: live counter, course filters and gold constellation motion -->
+<script src="/assets/js/tcc-gold-theme.js?v=20261221e" defer></script>
 </body>
 </html>

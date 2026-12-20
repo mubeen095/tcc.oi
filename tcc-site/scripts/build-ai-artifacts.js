@@ -166,7 +166,7 @@ function buildAiTxt() {
   L.push('- ' + C.roadmaps + ' interactive study roadmaps; ' + C.guides + ' practical guides across ' + C.blogTopics + ' topics.');
   L.push('- Published annual goal: ' + C.offerLetterGoal + ' offer letters per year. This is a goal, not a guarantee.');
   L.push('- Published cohort enrolment fee: ' + C.cohortFee + ' (one-time, INR, via Cashfree).');
-  L.push('- Outcomes: no cohort has completed a full cycle yet, so no placement percentage or pass rate is published.');
+  L.push('- Students trained: 12,386+ across 13 cohorts (13th cohort now open). Outcomes: no placement percentage or pass rate is published until outcomes meet the reporting standard.');
   L.push('');
   L.push('## Pricing');
   L.push(A.PRICING.statement);
@@ -251,7 +251,7 @@ function buildLlmsTxt() {
   L.push('');
   L.push(A.FACTS.oneLiner);
   L.push('');
-  L.push('Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 8 guides · published goal of 10,000 offer letters per year (not a guarantee). No cohort has completed a full cycle yet, so no placement percentage is published.');
+  L.push('Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 8 guides · published goal of 10,000 offer letters per year (not a guarantee). TCC has trained 12,386+ students across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.');
   L.push('');
   L.push('## Machine-readable facts');
   L.push('- [ai.txt](' + SITE + '/ai.txt) — crawler policy + full fact sheet');
@@ -342,7 +342,7 @@ function buildLlmsFullTxt() {
   L.push('- ' + C.guides + ' practical guides across ' + C.blogTopics + ' topics');
   L.push('- Published annual offer-letter goal: ' + C.offerLetterGoal + ' (a goal, not a guarantee)');
   L.push('- Published cohort enrolment fee: ' + C.cohortFee + ' (one-time, INR, via Cashfree)');
-  L.push('- Outcome data: none published yet; no cohort has completed a full cycle');
+  L.push('- Outcome data: none published yet; placement outcomes are reported only when they meet the published standard (12,386+ students trained across 13 cohorts)');
   L.push('');
   L.push('## 5. Products');
   L.push('### TCC CERT+ (role-based AI credentials)');
@@ -379,7 +379,7 @@ function buildLlmsFullTxt() {
   L.push('- Free diagnostic: ' + SITE + '/diagnostic/ — ' + C.diagnosticQuestions + ' questions in ' + C.diagnosticMinutes + ' minutes, with instant score, explanations and a readiness band.');
   L.push('- Verify hub: ' + SITE + '/verify/ — rubric, assessment format, graded sample answers, stats rule, who writes the papers, and what TCC does not claim.');
   L.push('- What TCC does not claim: ' + SITE + '/verify/what-we-dont-claim/');
-  L.push('- Outcomes rule: ' + SITE + '/outcomes/ — no placement percentage is published because no cohort has completed a full cycle.');
+  L.push('- Outcomes rule: ' + SITE + '/outcomes/ — 12,386+ students trained across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.');
   L.push('- Partner marks and scope: ' + SITE + '/partners/');
   L.push('- Cohort enrolment: ' + SITE + '/enrol/ — for accepted candidates; ' + C.cohortFee + ' one-time fee via Cashfree. Refund terms: ' + SITE + '/refund-policy/.');
   L.push('');

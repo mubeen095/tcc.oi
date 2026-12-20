@@ -83,7 +83,7 @@
     .tab-underline { position: relative; cursor: pointer; }
     .tab-underline::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: white; transform: scaleX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .tab-underline.active::after { transform: scaleX(1); }
-    .orb-bg { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0; background: radial-gradient(ellipse at 30% 20%, rgba(59,130,246,0.03) 0%, transparent 50%), radial-gradient(ellipse at 70% 60%, rgba(139,92,246,0.03) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(16,185,129,0.02) 0%, transparent 50%); animation: orbFloat 20s ease-in-out infinite; }
+    .orb-bg { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0; background: radial-gradient(ellipse at 30% 20%, rgba(207, 169, 53,0.03) 0%, transparent 50%), radial-gradient(ellipse at 70% 60%, rgba(168, 131, 31,0.03) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(16,185,129,0.02) 0%, transparent 50%); animation: orbFloat 20s ease-in-out infinite; }
     @keyframes orbFloat { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(0, -0.4%); } 50% { transform: translate(0, 0.6%); } 75% { transform: translate(0, 0.2%); } }
     .curriculum-module { border-left: 2px solid rgba(255,255,255,0.08); position: relative; padding-left: 20px; }
     .curriculum-module::before { content: ''; position: absolute; left: -4px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: all 0.3s ease; }
@@ -266,6 +266,8 @@
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <!-- TCC design system: tokens, journey rail, reveal and card motion -->
   <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
+<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261221e" />
 </head>
   <body>
     <a href="#root" class="skip-link" id="skip-link">Skip to main content</a>
@@ -302,5 +304,7 @@
     <script src="/assets/js/tcc-theme.js" defer></script>
 <!-- TCC design system: connected-dot rail, reveal and card motion -->
 <script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
+<!-- TCC gold theme: live counter, course filters and gold constellation motion -->
+<script src="/assets/js/tcc-gold-theme.js?v=20261221e" defer></script>
 </body>
 </html>

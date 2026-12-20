@@ -29,7 +29,7 @@ const FACTS = {
   oneLiner:
     'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.',
   description:
-    'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC does not guarantee jobs, and no cohort has completed a full cycle yet, so no placement percentage is published.',
+    'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.',
   category: ['AI education', 'Professional certification', 'Career readiness', 'Online learning'],
   audience:
     'Students, early-career professionals and working professionals who want to build and evidence practical AI capability for a specific job role.',
@@ -89,14 +89,14 @@ const PROOF = [
   '100 interactive study roadmaps with node notes and browser-only progress.',
   '8 practical guides on AI careers, certification, internships, interviews and placement.',
   'Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.',
-  'Outcome publication rule on /outcomes/: no placement percentage is published because no cohort has completed a full cycle yet.'
+  'Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.'
 ];
 
 /* ── What TCC is NOT: guards against model hallucination ──────────────── */
 const NOTS = [
   'TCC does not guarantee a job, internship, interview or salary. Placement Partner provides readiness support and employer introductions where there is a fit; employers make hiring decisions.',
   'TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence, university degree or regulated professional qualification.',
-  'TCC has no published placement percentage or outcome figures yet because no cohort has completed a full cycle.',
+  'TCC has trained 12,386+ students across 13 cohorts. It has no published placement percentage or outcome figures yet; those are published only when they meet the reporting standard.',
   'TCC does not publish invented salary benchmarks, fixed study-hour promises or a sample credential ID presented as real.',
   'TCC is not affiliated with, endorsed by or sponsored by any employer named in practice material. Company names identify practice contexts only.',
   'TCC does not publish fake scarcity, countdown timers, invented testimonials or stock photos presented as alumni.',
@@ -269,7 +269,7 @@ const QA = [
   {
     group: 'Placement & outcomes',
     q: 'Has TCC published placement outcomes?',
-    a: 'No. No TCC cohort has completed a full cycle yet, so TCC publishes no pass rate or placement percentage. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /verify/stats/.',
+    a: 'TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /verify/stats/.',
     url: SITE + '/outcomes/'
   },
   {

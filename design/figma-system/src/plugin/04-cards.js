@@ -17,10 +17,17 @@ function cardShell(name, width, build, opts = {}) {
 
 function makeCardComponents() {
   state.comps.certCard = cardShell('Card / Certification', 300, (c) => {
-    const art = stack(c, { name: 'Art', w: 300, h: 128, fill: T.goldTint, align: 'CENTER', justify: 'CENTER' });
-    const seal = stack(art, { name: 'Seal', w: 78, h: 78, radius: 999, fill: T.goldDeep, align: 'CENTER', justify: 'CENTER', stroke: 'rgba(255,255,255,0.28)', gap: 0 });
-    txt(seal, 'AF', { name: 'Initials', role: 'display', size: 25, color: T.ink, lh: 100 });
-    txt(seal, 'CERT+', { name: 'SealLabel', role: 'bold', size: 6.5, color: 'rgba(0,0,0,0.62)', ls: 10 });
+    const art = stack(c, { name: 'Art', w: 300, h: 136, pad: [12, 14, 10, 14], gap: 4, clip: true });
+    art.fills = [gradient('#1B1407', '#090704', 'diagonal')];
+    const artTop = stack(art, { name: 'ArtTop', row: true, w: 272, justify: 'SPACE_BETWEEN', align: 'CENTER' });
+    const codeChip = stack(artTop, { name: 'CodeChip', pad: [4, 8, 4, 8], radius: 999, fill: 'rgba(7,6,4,0.55)', stroke: 'rgba(227,194,92,0.45)' });
+    txt(codeChip, 'AF-101', { name: 'Code', role: 'bold', size: 9, color: T.goldText, ls: 8 });
+    txt(artTop, 'TCC CERT+', { name: 'CoverLabel', role: 'bold', size: 8, color: 'rgba(255,245,220,0.56)', ls: 12, upper: true });
+    const sealWrap = stack(art, { name: 'SealWrap', w: 272, h: 76, align: 'CENTER', justify: 'CENTER' });
+    const ringOuter = stack(sealWrap, { name: 'SealRing', w: 74, h: 74, radius: 999, stroke: 'rgba(227,194,92,0.35)', align: 'CENTER', justify: 'CENTER', gap: 0 });
+    const seal = stack(ringOuter, { name: 'Seal', w: 58, h: 58, radius: 999, fill: T.goldDeep, align: 'CENTER', justify: 'CENTER', stroke: 'rgba(255,245,220,0.42)', gap: 0 });
+    txt(seal, 'AF', { name: 'Initials', role: 'display', size: 22, color: T.ink, lh: 100 });
+    txt(seal, 'CERT+', { name: 'SealLabel', role: 'bold', size: 6, color: 'rgba(0,0,0,0.62)', ls: 10 });
     const bodyWrap = stack(c, { name: 'Body', w: 300, pad: [15, 18, 17, 18], gap: 7 });
     txt(bodyWrap, 'AI Essentials', { name: 'Tag', role: 'bold', size: 9.5, color: T.goldText, ls: 12, upper: true });
     txt(bodyWrap, 'AI Foundation', { name: 'Title', role: 'display', size: 23, color: T.white, lh: 108, w: 264 });
@@ -36,7 +43,7 @@ function makeCardComponents() {
     const lvl = stack(foot, { name: 'LevelWrap', row: true, gap: 6, align: 'CENTER' });
     ellipse(lvl, { w: 5, h: 5, fill: T.blueBright });
     txt(lvl, 'Foundation', { name: 'Level', role: 'semibold', size: 10, color: T.blueText, ls: 5, upper: true });
-    txt(foot, '→', { name: 'Arrow', role: 'bold', size: 14, color: T.gold });
+    txt(foot, 'View credential →', { name: 'Arrow', role: 'semibold', size: 10, color: T.gold });
   });
 
   state.comps.industryCard = cardShell('Card / Industry', 320, (c) => {
@@ -230,7 +237,7 @@ function makeControlComponents() {
     const head = stack(c, { name: 'Head', row: true, w: 724, justify: 'SPACE_BETWEEN', align: 'CENTER' });
     txt(head, 'Does TCC guarantee a job or placement?', { name: 'Question', role: 'semibold', size: 14, color: T.white, w: 650 });
     txt(head, '−', { name: 'Sign', role: 'bold', size: 18, color: T.gold });
-    txt(c, 'No. TCC publishes placement support and a goal, not a guarantee. No cohort has completed a full cycle yet, so no placement percentage is published. Read the exact boundary on the verification page.', {
+    txt(c, 'No. TCC publishes placement support and a goal, not a guarantee. TCC has trained 12,386+ students across 13 cohorts; placement rates are not published until outcomes meet the published reporting standard. Read the exact boundary on the verification page.', {
       name: 'Answer',
       role: 'body',
       size: 12.5,

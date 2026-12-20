@@ -294,7 +294,7 @@ function responsivePage() {
     body(bd, 'TCC connects role-based AI certification, original interview practice and career support in one clear pathway.', { w: 354, size: 13, color: T.ink2 });
     button(bd, 'Take the 15-minute diagnostic', { kind: 'primary' });
     button(bd, 'Find your certification', { kind: 'gold' });
-    inst(bd, 'certCard', { Title: 'AI Foundation', Tag: 'AI Essentials', Level: 'Foundation', initials: 'AF' }, { w: 300 });
+    inst(bd, 'certCard', { Title: 'AI Foundation', Tag: 'AI Essentials', Level: 'Foundation', Initials: 'AF', Code: 'AF-101' }, { w: 300 });
     caption(bd, 'Single column · 18px gutters · 44px targets · bottom nav 56px', { color: T.ink4, size: 10.5, w: 354 });
     const n = state.comps['mobile-nav'].createInstance();
     f.appendChild(n);

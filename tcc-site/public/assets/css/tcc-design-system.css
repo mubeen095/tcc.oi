@@ -7,16 +7,16 @@
  * own stylesheet, so existing layouts and shells stay untouched.
  *
  * Tokens mirror design/figma-system/tokens.json and the Figma plugin:
- *   TCC blue #0057DE for core actions · CERT+ gold #CFA935 for credentials
+ *   TCC blue #CFA935 for core actions · CERT+ gold #CFA935 for credentials
  *   Newsreader (display serif) + Gilroy (sans), Inter fallback
  *   fast 150ms · base 300ms · slow 500ms · spring 620ms
  * ==========================================================================*/
 
 :root {
   /* Brand accents */
-  --tcc-ds-blue: #0057DE;
-  --tcc-ds-blue-bright: #2F7BFF;
-  --tcc-ds-blue-text: #9CC4FF;
+  --tcc-ds-blue: #CFA935;
+  --tcc-ds-blue-bright: #E3C25C;
+  --tcc-ds-blue-text: #F4D888;
   --tcc-ds-gold: #CFA935;
   --tcc-ds-gold-light: #E3C25C;
   --tcc-ds-gold-text: #E7C766;
@@ -33,7 +33,7 @@
   --tcc-ds-ink-4: rgba(255, 255, 255, 0.38);
   --tcc-ds-line: rgba(255, 255, 255, 0.12);
   --tcc-ds-line-soft: rgba(255, 255, 255, 0.08);
-  --tcc-ds-focus: #2F7BFF;
+  --tcc-ds-focus: #E3C25C;
 
   /* Typography */
   --tcc-ds-font-serif: 'Newsreader', 'Instrument Serif', Georgia, 'Times New Roman', serif;
@@ -72,7 +72,7 @@ html[data-theme="light"] {
   --tcc-ds-ink-4: #7a7a7a;
   --tcc-ds-line: rgba(0, 0, 0, 0.12);
   --tcc-ds-line-soft: rgba(0, 0, 0, 0.08);
-  --tcc-ds-focus: #0057DE;
+  --tcc-ds-focus: #CFA935;
   --tcc-ds-rail-dot: rgba(0, 0, 0, 0.38);
   --tcc-ds-rail-line: rgba(0, 0, 0, 0.14);
   --tcc-ds-rail-label-bg: rgba(255, 255, 255, 0.96);

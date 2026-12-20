@@ -27,7 +27,7 @@ This scans the live site (761 routes, 57 published certification cards, 12 categ
 4. Run **Plugins → Development → TCC Design System Builder**.
 5. Leave the three options checked and press **Build Figma file**.
 
-The build takes roughly 5–10 minutes in Figma Desktop (761 route frames, 594 card instances, 955 prototype links). Use a dedicated Figma file: Figma Starter caps a file at 3 pages, so the plugin packs all 37 logical pages into 3 physical pages and reuses/clears those pages on re-run.
+The build takes roughly 5–10 minutes in Figma Desktop (761 route frames, 594 card instances, 955 prototype links). Every programme card carries the real cover code, initials and per-domain gold gradient from `public/assets/gold/courses/manifest.json`. Use a dedicated Figma file: Figma Starter caps a file at 3 pages, so the plugin packs all 37 logical pages into 3 physical pages and reuses/clears those pages on re-run.
 
 ## What gets created
 
@@ -46,7 +46,7 @@ Every route/section frame remains a top-level frame on its physical page, so pro
 | `02 · Motion & Journey Map` | Motion tokens, dot-rail states, card → detail shared element, clickable journey constellation |
 | `03 · Shell & Navigation` | Desktop shell anatomy, mobile, drawer overlay, collapsed rail |
 | `04 · Components` | Shell, buttons (4 kinds × 4 states), level chips, 13 card masters, controls, mobile masters |
-| `05 · Homepage` | Full homepage plus each of the 11 sections as its own frame |
+| `05 · Homepage` | Full restored homepage plus each of the 11 sections as its own frame |
 | `06 · CERT+ Hub` | Full CERT+ hub plus each of its 9 sections as its own frame |
 | `07 · Catalogue & Category` | Search/filter anatomy, full catalogue, all 57 cards, 12 category cards, category template |
 | `08 · Credential Detail` | Full credential template + all 57 programme cards |
@@ -94,9 +94,12 @@ Open `motion-preview.html` in a browser to see the connected-dot rail and shared
 
 The same tokens are shipped as an additive, idempotent layer on all 761 public routes (including the CERT+ / verify / careers pages that use their own shells):
 
-- `tcc-site/public/assets/css/tcc-design-system.css` — `--tcc-ds-*` tokens, dual accent (blue actions, gold credentials), focus-visible rings, the connected-dot journey rail, section reveal, card micro-interactions and cross-document View Transitions.
+- `tcc-site/public/assets/css/tcc-design-system.css` — `--tcc-ds-*` tokens, focus-visible rings, the connected-dot journey rail, section reveal, card micro-interactions and cross-document View Transitions. The full-site gold theme lives in `tcc-site/public/assets/css/tcc-gold-theme.css` and is wired after it on every route.
 - `tcc-site/public/assets/js/tcc-design-system.js` — builds the rail from each page's real `<section>` headings (window scroll or the `.main-scroll` shell), tracks scroll with `requestAnimationFrame`, marks sections `data-journey-step`, and skips reveal/smooth scroll under `prefers-reduced-motion`.
-- `tcc-site/scripts/inject-design-system.mjs` — wires both tags into every page; run via `npm run inject:design`. It is part of `build:seo` and `build:full` so generator runs cannot drop the layer. Pages with fewer than three meaningful sections get no rail; the rail is hidden below 960px.
+- `tcc-site/scripts/inject-design-system.mjs` — wires the design-system and gold-theme tags into every page; run via `npm run inject:design`. It is part of `build:seo` and `build:full` so generator runs cannot drop the layer. Pages with fewer than three meaningful sections get no rail; the rail is hidden below 960px.
+- `tcc-site/api/student-count.js` + `server.js` — server-backed live counter (`12,386` baseline, `13th cohort`) that increments once per visitor per UTC day; production uses Postgres (`student_counter`, `student_visits`) and falls back to local JSON in dev.
+- `tcc-site/scripts/build-cert-plus-pages.js` + `build-home-courses.mjs` — generate the 57 unique gold course cover SVGs, catalogue cards and the filterable homepage course grid from one manifest.
+- `design/figma-system/build.mjs` — consumes the course manifest, route data and gold tokens to rebuild `dist/code.js`; the Figma plugin mirrors the restored homepage, the 57 gold course cover cards and the updated cohort/outcome copy.
 
 ## Notes
 

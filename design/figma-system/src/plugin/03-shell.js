@@ -58,7 +58,8 @@ function setFill(root, nodeName, fill) {
   const n = root.findOne((x) => x.name === nodeName);
   if (n) {
     try {
-      n.fills = [solid(fill)];
+      if (Array.isArray(fill)) n.fills = [gradient(fill[0], fill[1], fill[2] || 'diagonal')];
+      else n.fills = [solid(fill)];
     } catch (e) {}
   }
 }

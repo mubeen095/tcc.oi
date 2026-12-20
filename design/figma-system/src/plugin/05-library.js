@@ -36,7 +36,7 @@ function componentsPage() {
   place(barGroup, state.comps.topbar);
   place(barGroup, state.comps.footer);
 
-  const btnGroup = group('Buttons', 'Primary (TCC blue) · Gold (CERT+) · Ghost · Link — each with Default, Hover, Focus and Disabled variants.');
+  const btnGroup = group('Buttons', 'Primary (gold) · Gold (CERT+) · Ghost · Link — each with Default, Hover, Focus and Disabled variants.');
   ['primary', 'gold', 'ghost', 'link'].forEach((k) => place(btnGroup, state.comps['button-' + k]));
 
   const chipGroup = group('Level chips', 'Foundation · Practitioner · Strategist · Executive. One colour + dot per level.');
@@ -113,7 +113,7 @@ function shellPage() {
   const mrow = stack(mb, { row: true, gap: 10, wrap: true });
   button(mrow, 'Take diagnostic', { kind: 'gold' });
   button(mrow, 'Explore catalogue', { kind: 'ghost' });
-  inst(mb, 'certCard', { Title: 'AI Foundation', Tag: 'AI Essentials', Level: 'Foundation', initials: 'AF' });
+  inst(mb, 'certCard', { Title: 'AI Foundation', Tag: 'AI Essentials', Level: 'Foundation', Initials: 'AF', Code: 'AF-101' });
   phone.appendChild(state.comps['mobile-nav'].createInstance());
 
   // drawer overlay

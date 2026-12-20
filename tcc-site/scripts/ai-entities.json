@@ -4,7 +4,7 @@
     "alternateName": "TCC",
     "url": "https://thecodingcompany.io",
     "logo": "https://thecodingcompany.io/assets/img/tcc-logo.png",
-    "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC does not guarantee jobs, and no cohort has completed a full cycle yet, so no placement percentage is published.",
+    "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.",
     "slogan": "Learn AI. Get Certified. Get Placed.",
     "knowsAbout": [
       "role-based AI credentials",
@@ -133,7 +133,7 @@
     },
     {
       "q": "Has TCC published placement outcomes?",
-      "a": "No. No TCC cohort has completed a full cycle yet, so TCC publishes no pass rate or placement percentage. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /verify/stats/."
+      "a": "TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /verify/stats/."
     },
     {
       "q": "What does the 10,000 offer-letters goal mean?",

@@ -7,10 +7,12 @@ function certByHref(href) {
 }
 
 function sealBlock(parent, cert, size = 96) {
-  const art = stack(parent, { name: 'Seal art', w: size, h: size, radius: 999, fill: cert.toneA || T.goldTint, stroke: 'rgba(255,255,255,0.25)', align: 'CENTER', justify: 'CENTER' });
-  const seal = stack(art, { name: 'Seal', w: size * 0.64, h: size * 0.64, radius: 999, fill: cert.toneB || T.goldDeep, align: 'CENTER', justify: 'CENTER' });
-  txt(seal, cert.initials || 'TC', { role: 'display', size: size * 0.24, color: T.ink, lh: 100 });
-  txt(seal, 'CERT+', { role: 'bold', size: 6.5, color: 'rgba(0,0,0,0.6)', ls: 10 });
+  const art = stack(parent, { name: 'Seal art', w: size, h: size, radius: Math.round(size * 0.2), stroke: 'rgba(227,194,92,0.3)', align: 'CENTER', justify: 'CENTER' });
+  art.fills = [gradient(cert.coverA || '#1B1407', cert.coverB || '#090704', 'diagonal')];
+  const seal = stack(art, { name: 'Seal', w: size * 0.58, h: size * 0.58, radius: 999, fill: T.goldDeep, align: 'CENTER', justify: 'CENTER', stroke: 'rgba(255,245,220,0.42)' });
+  txt(seal, cert.initials || 'TC', { role: 'display', size: size * 0.23, color: T.ink, lh: 100 });
+  txt(seal, 'CERT+', { role: 'bold', size: 6, color: 'rgba(0,0,0,0.6)', ls: 10 });
+  caption(art, cert.code || 'CERT+', { color: T.goldText, size: 7.5, ls: 8 });
   return art;
 }
 
@@ -150,7 +152,8 @@ function credentialPage() {
       Description: c.desc || '',
       Level: c.level || 'Foundation',
       Initials: c.initials || c.title.slice(0, 2).toUpperCase(),
-      Art: c.toneA,
+      Code: c.code || 'CERT+',
+      Art: [c.coverA || '#1B1407', c.coverB || '#090704', 'diagonal'],
     }, { name: 'Programme card / ' + c.title });
     state.compFrames['cert-card:' + c.href] = i;
   });

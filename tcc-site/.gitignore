@@ -26,3 +26,6 @@ data/projects-directory/sitemap.json
 public/projects/*
 !public/projects/assets/
 
+
+# Local counter state (dev only)
+data/student-count.local.json

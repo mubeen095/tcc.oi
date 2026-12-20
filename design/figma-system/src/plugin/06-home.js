@@ -84,7 +84,7 @@ function hsHero(parent) {
   const actions = stack(left, { row: true, gap: 12, wrap: true, w: 640 });
   button(actions, 'Take the 15-minute diagnostic', { kind: 'primary' });
   button(actions, 'Find your certification', { kind: 'gold' });
-  caption(left, 'Free diagnostic · No account, card or phone number required · 70+ role-based certifications across 32 industries', { color: T.ink4, size: 11 });
+  caption(left, 'Free diagnostic · No account, card or phone number required · 12,386+ students trained & counting · 70+ role-based certifications across 32 industries', { color: T.ink4, size: 11 });
   txt(left, 'See how we verify every claim →', { role: 'semibold', size: 12, color: T.goldText });
   const media = stack(row, { name: 'Hero media', w: 420, h: 400, radius: 20, fill: '#101010', stroke: T.line, align: 'CENTER', justify: 'CENTER', gap: 10 });
   media.fills = [gradient('#0E1A3A', '#1A1407')];
@@ -266,7 +266,7 @@ function hsFaq(parent) {
   const list = stack(s, { w: 1128, gap: 8 });
   [
     ['How many credentials does TCC certify?', 'TCC CERT+ publishes 70+ role-based AI certifications across 32 industries and four levels.', true],
-    ['Does TCC guarantee a job or placement?', 'No. TCC publishes placement support and a goal, not a guarantee. No cohort has completed a full cycle yet, so no placement percentage is published.', false],
+    ['Does TCC guarantee a job or placement?', 'No. TCC publishes placement support and a goal, not a guarantee. TCC has trained 12,386+ students across 13 cohorts; placement rates are not published until outcomes meet the published reporting standard.', false],
     ['Is a TCC credential a government qualification?', 'No. TCC CERT+ is an industry credential issued by The Coding Company, not a government licence, university degree or regulated professional qualification.', false],
     ['How long is a credential valid?', 'Credentials are designed to be verifiable and valid for three years.', false],
   ].forEach(([q, a, open]) => {

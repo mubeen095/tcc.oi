@@ -18,6 +18,7 @@ const C = require('./cert-plus-extras-components');
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const OUT = path.join(PUBLIC, 'cert-plus/certifications');
+const COVER_DIR = path.join(PUBLIC, 'assets/gold/courses');
 const DATA = fs.readFileSync(path.join(PUBLIC, 'certs-data.js'), 'utf8');
 
 const ctx = { console };
@@ -319,6 +320,182 @@ function detailRef(def) {
   return { entry, detail };
 }
 
+
+/* ------------------------------------------------------------------ gold covers
+ * Every one of the published credentials gets its own deterministic cover
+ * artwork. Seed = slug hash, so the 57 covers look related but never repeat:
+ * different composition, orbit positions, ray count and gradient angle.
+ * ------------------------------------------------------------------------ */
+
+function hashSeed(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function rng(seed) {
+  let a = seed || 1;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const LEVEL_PALETTE = {
+  Foundation: { a: '#F6E8B8', b: '#C9A54A', ink: '#2A1E05', glow: '#F7E7B4' },
+  Practitioner: { a: '#F2D27A', b: '#B98A22', ink: '#241805', glow: '#F4D37F' },
+  Strategist: { a: '#E9BD56', b: '#8C6414', ink: '#1F1403', glow: '#F0C469' },
+  Executive: { a: '#FFE9A6', b: '#CFA935', ink: '#1C1302', glow: '#FFE7A0' }
+};
+
+function courseCoverSvg(page, domain) {
+  const seed = hashSeed(page.slug + '|' + page.level);
+  const rand = rng(seed);
+  const pal = LEVEL_PALETTE[page.level] || LEVEL_PALETTE.Practitioner;
+  const variant = seed % 5;
+  const angle = Math.round(rand() * 90) + 115;
+  const cx = 860 + Math.round((rand() - 0.5) * 70);
+  const cy = 338 + Math.round((rand() - 0.5) * 46);
+
+  // Deterministic connected-dot constellation.
+  const nodes = [];
+  const nodeCount = 9 + Math.floor(rand() * 4);
+  for (let i = 0; i < nodeCount; i++) {
+    const x = 70 + Math.round(rand() * 1060);
+    const y = 60 + Math.round(rand() * 560);
+    const r = 2.2 + rand() * 3.6;
+    nodes.push({ x, y, r });
+  }
+  // connect each node to its nearest neighbour (avoids noisy crossings)
+  let lines = '';
+  for (let i = 0; i < nodes.length; i++) {
+    let best = -1, bestD = Infinity;
+    for (let j = 0; j < nodes.length; j++) {
+      if (i === j) continue;
+      const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+      const d = dx * dx + dy * dy;
+      if (d < bestD) { bestD = d; best = j; }
+    }
+    if (best > -1 && i < best) {
+      const a = nodes[i], b = nodes[best];
+      lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="url(#line)" stroke-width="1.1" opacity=".55"/>`;
+    }
+  }
+  const dots = nodes.map((n, i) => {
+    const bright = i % 3 === 0;
+    return `<circle cx="${n.x}" cy="${n.y}" r="${n.r.toFixed(1)}" fill="${bright ? pal.a : pal.b}" opacity="${bright ? 0.95 : 0.65}"/>` +
+      (bright ? `<circle cx="${n.x}" cy="${n.y}" r="${(n.r * 3.2).toFixed(1)}" fill="none" stroke="${pal.a}" stroke-width="0.9" opacity=".32"/>` : '');
+  }).join('');
+
+  // Variant-specific geometry, still seeded per credential.
+  let geometry = '';
+  if (variant === 0) {
+    // concentric orbit rings
+    for (let i = 0; i < 4; i++) {
+      const rad = 140 + i * 78;
+      geometry += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 1.6 : 1}" opacity="${(0.36 - i * 0.065).toFixed(2)}" stroke-dasharray="${i % 2 ? '3 11' : 'none'}"/>`;
+    }
+    for (let i = 0; i < 7; i++) {
+      const ang = (Math.PI * 2 * i) / 7 + rand();
+      const rx = cx + Math.cos(ang) * 300;
+      const ry = cy + Math.sin(ang) * 300;
+      geometry += `<circle cx="${rx.toFixed(0)}" cy="${ry.toFixed(0)}" r="${(3 + rand() * 5).toFixed(1)}" fill="${pal.glow}" opacity=".8"/>`;
+    }
+  } else if (variant === 1) {
+    // rising connected path across the whole card
+    let d = `M -20 ${480 + Math.round(rand() * 40)}`;
+    for (let i = 1; i <= 6; i++) {
+      const x = i * 210;
+      const y = 460 - i * (52 + Math.round(rand() * 24));
+      d += ` C ${x - 90} ${y + 70}, ${x - 60} ${y - 20}, ${x} ${y}`;
+    }
+    geometry += `<path d="${d}" fill="none" stroke="${pal.a}" stroke-width="1.6" opacity=".5"/>`;
+    for (let i = 1; i <= 6; i++) {
+      const x = i * 210;
+      const y = 460 - i * (52 + Math.round(rand() * 24));
+      geometry += `<circle cx="${x}" cy="${y}" r="${i % 2 ? 7 : 4}" fill="${pal.a}" opacity=".85"/><circle cx="${x}" cy="${y}" r="${i % 2 ? 19 : 11}" fill="none" stroke="${pal.a}" stroke-width="1" opacity=".28"/>`;
+    }
+  } else if (variant === 2) {
+    // diamond lattice radiating from the seal
+    for (let i = -4; i <= 4; i++) {
+      geometry += `<path d="M ${cx + i * 72} 60 L ${cx + i * 72 - 210} 640 M ${cx + i * 72} 60 L ${cx + i * 72 + 210} 640" stroke="${pal.a}" stroke-width="1" opacity="${i % 2 ? 0.17 : 0.28}" fill="none"/>`;
+    }
+  } else if (variant === 3) {
+    // layered arcs and a halo of dots
+    for (let i = 0; i < 3; i++) {
+      const rad = 190 + i * 70;
+      const start = rand() * Math.PI;
+      const end = start + 1.25 + rand() * 0.9;
+      const x1 = cx + Math.cos(start) * rad, y1 = cy + Math.sin(start) * rad;
+      const x2 = cx + Math.cos(end) * rad, y2 = cy + Math.sin(end) * rad;
+      geometry += `<path d="M ${x1.toFixed(0)} ${y1.toFixed(0)} A ${rad} ${rad} 0 0 1 ${x2.toFixed(0)} ${y2.toFixed(0)}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 2.2 : 1.2}" opacity="${(0.48 - i * 0.1).toFixed(2)}" stroke-linecap="round"/>`;
+    }
+    for (let i = 0; i < 18; i++) {
+      const ang = (Math.PI * 2 * i) / 18;
+      const rad = 260;
+      geometry += `<circle cx="${(cx + Math.cos(ang) * rad).toFixed(0)}" cy="${(cy + Math.sin(ang) * rad).toFixed(0)}" r="${i % 3 === 0 ? 4 : 2}" fill="${pal.a}" opacity=".55"/>`;
+    }
+  } else {
+    // soft ribbon bands
+    for (let i = 0; i < 4; i++) {
+      const y = 130 + i * 135 + Math.round(rand() * 20);
+      geometry += `<path d="M -40 ${y} C 260 ${y - 110}, 520 ${y + 120}, 820 ${y - 10} S 1180 ${y + 80}, 1260 ${y - 30}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 2 : 1.1}" opacity="${(0.32 - i * 0.05).toFixed(2)}"/>`;
+    }
+  }
+
+  const rings = [110, 86, 64].map((r, i) =>
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 1.8 : 1}" opacity="${i === 0 ? 0.7 : 0.35}" ${i === 1 ? 'stroke-dasharray="2 8"' : ''}/>`
+  ).join('');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="${esc(page.title)} cover artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171207"/>
+      <stop offset=".48" stop-color="#090704"/>
+      <stop offset="1" stop-color="#1b1407"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="${(cx / 1200).toFixed(2)}" cy="${(cy / 675).toFixed(2)}" r=".52">
+      <stop offset="0" stop-color="${pal.a}" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="${pal.b}" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(${angle} .5 .5)">
+      <stop offset="0" stop-color="${pal.a}"/>
+      <stop offset=".45" stop-color="${pal.b}"/>
+      <stop offset=".7" stop-color="${pal.a}"/>
+      <stop offset="1" stop-color="${pal.b}"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${pal.a}" stop-opacity="0"/>
+      <stop offset=".5" stop-color="${pal.a}" stop-opacity=".8"/>
+      <stop offset="1" stop-color="${pal.a}" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="46"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="520" ry="330" fill="url(#glow)"/>
+  <circle cx="${cx - 160}" cy="${cy + 60}" r="200" fill="${pal.b}" opacity=".16" filter="url(#blur)"/>
+  <g>${lines}</g>
+  <g>${geometry}</g>
+  <g>${dots}</g>
+  <g opacity=".95">${rings}</g>
+  <circle cx="${cx}" cy="${cy}" r="96" fill="url(#metal)" opacity=".96"/>
+  <circle cx="${cx}" cy="${cy}" r="96" fill="none" stroke="#fff6d8" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="${cx}" cy="${cy}" r="82" fill="none" stroke="${pal.ink}" stroke-opacity=".32" stroke-width="1" stroke-dasharray="2 7"/>
+  <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="Gilroy, Inter, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-2" fill="${pal.ink}">${esc(page.initials)}</text>
+  <text x="${cx}" y="${cy + 48}" text-anchor="middle" font-family="Gilroy, Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="${pal.ink}" opacity=".72">CERT+</text>
+  <text x="70" y="86" font-family="Gilroy, Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="5" fill="${pal.a}" opacity=".72">TCC CERT+</text>
+  <text x="70" y="118" font-family="Georgia, serif" font-style="italic" font-size="30" fill="${pal.a}" opacity=".9">${esc(domain.short)}</text>
+  <text x="70" y="606" font-family="Gilroy, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.4" fill="${pal.a}" opacity=".64">${esc(page.level.toUpperCase())} · ${esc(page.code)}</text>
+  <rect x="24" y="24" width="1152" height="627" rx="26" fill="none" stroke="${pal.a}" stroke-opacity=".2"/>
+</svg>`;
+}
+
 const PAGES = CERT_DEFS.map(def => {
   const { entry, detail } = detailRef(def);
   const domain = domainOf(def.cat);
@@ -399,7 +576,8 @@ function certCard(page, opts = {}) {
   const href = opts.href || page.href;
   return `<a class="cp-card" href="${href}" data-cp-card data-domain="${esc(opts.filterDomain || page.cat)}" data-level="${esc(page.level)}" data-name="${esc(page.title + ' ' + page.role + ' ' + page.tagline)}">
       <div class="cp-art" style="--tone-a:${tone[0]};--tone-b:${tone[1]}">
-        ${seal(page.initials, page.level)}
+        <img class="cp-cover" src="/assets/gold/courses/${esc(page.slug)}.svg" alt="" loading="lazy" decoding="async" width="1200" height="675" />
+        <span class="cp-art-code">${esc(page.code)}</span>
       </div>
       <div class="cp-card-body">
         <span class="cp-card-tag">${esc(label)}</span>
@@ -781,10 +959,10 @@ function buildDetail(page) {
     <section class="cp-section cp-section--cream" id="recommended">
       <div class="container">
         <div class="cp-head"><span class="cp-eyebrow">Related roles</span><h2 class="cp-h2">Related <em>credentials.</em></h2></div>
-        <div class="cp-rec-grid">
-          ${relatedFilled.map(p => `<a class="cp-rec" href="${p.href}">${seal(p.initials, p.level, 'cp-seal--sm')}<span><strong>${esc(p.title)}</strong><span>${esc(p.level)} · ${esc(domainOf(p.cat).short)}</span></span></a>`).join('')}
-          <a class="cp-rec" href="/cert-plus/certifications/">${seal('CP', 'Practitioner', 'cp-seal--sm')}<span><strong>All certifications</strong><span>Browse the full catalogue</span></span></a>
+        <div class="cp-grid cp-grid--related">
+          ${relatedFilled.map(p => certCard(p)).join('')}
         </div>
+        <p style="text-align:center;margin-top:30px"><a class="btn btn-primary-outline" href="/cert-plus/certifications/">Browse the full catalogue</a></p>
       </div>
     </section>
     ${darkCta('Find the right level for <em>your role.</em>', 'Take the 15-minute diagnostic for a starting point, or browse related credentials.', ['Take the diagnostic', '/diagnostic/'], ['Browse related credentials', '/cert-plus/certifications/'])}
@@ -798,6 +976,23 @@ function write(file, html) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html, 'utf8');
 }
+
+// Write the per-course gold cover artwork + a manifest for the homepage grid.
+fs.mkdirSync(COVER_DIR, { recursive: true });
+for (const page of PAGES) {
+  write(path.join(COVER_DIR, page.slug + '.svg'), courseCoverSvg(page, domainOf(page.cat)));
+}
+write(path.join(COVER_DIR, 'manifest.json'), JSON.stringify({
+  generatedAt: new Date().toISOString(),
+  count: PAGES.length,
+  domains: DOMAINS.map(d => ({ slug: d.slug, name: d.name, short: d.short, initials: d.initials })),
+  levels: ['Foundation', 'Practitioner', 'Strategist', 'Executive'],
+  courses: PAGES.map(p => ({
+    slug: p.slug, title: p.title, tagline: p.tagline, code: p.code, level: p.level,
+    cat: p.cat, domainName: p.domainName, domainShort: p.domainShort, initials: p.initials,
+    role: p.role, industry: p.industry, href: p.href, cover: '/assets/gold/courses/' + p.slug + '.svg'
+  }))
+}, null, 2));
 
 // Remove legacy flat certification pages so the tree contains only TCC domains.
 fs.rmSync(OUT, { recursive: true, force: true });

@@ -341,7 +341,7 @@ function buildCardPages() {
   cardIndexHeader(
     certPage,
     'Programme cards · ' + cards.length + ' certifications',
-    'One component instance per published certification. Every instance is overridable (Tag, Title, Description, Level, Initials) and linked to its credential route frame in prototype mode.'
+    'One component instance per published certification. Every instance is overridable (Tag, Title, Description, Level, Initials, Code, Art gradient) with its unique gold seal/cover and linked to its credential route frame in prototype mode.'
   );
   {
     const boardWrap = stack(certPage, { name: 'Cards / Certifications', w: 1440, fill: T.canvas, pad: [36, 56, 48, 56], gap: 20, radius: 20, stroke: T.line });
@@ -358,7 +358,8 @@ function buildCardPages() {
         Description: c.desc || '',
         Level: c.level || 'Foundation',
         Initials: c.initials || c.title.slice(0, 2).toUpperCase(),
-        Art: c.toneA,
+        Code: c.code || 'CERT+',
+        Art: [c.coverA || '#1B1407', c.coverB || '#090704', 'diagonal'],
       }, { name: 'Certification card / ' + c.title });
       state.compFrames['cert-card:' + c.href] = i;
       state.cardsBuilt = (state.cardsBuilt || 0) + 1;

@@ -127,6 +127,11 @@ export function renderCohort(kind, res = resolveCohort(), opts = {}) {
   const applyBy = formatDate(c.applyBy);
   const nextStart = next ? formatDate(next.start) : '';
 
+  if (kind === 'stat') {
+    if (!c) return 'Next cohort';
+    return c.label;
+  }
+
   if (kind === 'banner') {
     if (state === 'open') {
       return `<span>${c.label} starts <strong>${start}</strong> &middot; ${seatsLabel(res)} &middot; apply by <strong>${applyBy}</strong></span>`;

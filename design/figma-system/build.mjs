@@ -143,9 +143,32 @@ function parsePage(file, route) {
 }
 
 /* ── structured card sources ─────────────────────────────────────────────── */
+const COVER_PALETTE = {
+  essentials: ['#1B1407', '#090704'],
+  business: ['#16130A', '#090704'],
+  executive: ['#1C1505', '#0A0803'],
+  security: ['#14130B', '#070705'],
+  cloud: ['#10140E', '#070806'],
+  development: ['#191207', '#080604'],
+  specialization: ['#1A1309', '#090704'],
+  healthcare: ['#0F1610', '#060907'],
+  'data-robotics': ['#12140F', '#070805'],
+  'learning-education': ['#1A140A', '#090704'],
+  'design-creative': ['#19110E', '#090605'],
+  'blockchain-bitcoin': ['#161307', '#080703'],
+};
+
 function extractCertCards() {
   const file = path.join(PUBLIC, 'cert-plus/certifications/index.html');
   if (!fs.existsSync(file)) return [];
+  const manifestFile = path.join(PUBLIC, 'assets/gold/courses/manifest.json');
+  let manifestByHref = {};
+  if (fs.existsSync(manifestFile)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+      for (const c of manifest.courses || []) manifestByHref[(c.href || '').replace(/\/$/, '')] = c;
+    } catch (e) {}
+  }
   const html = fs.readFileSync(file, 'utf8');
   const cards = [];
   for (const m of html.matchAll(/<a class="cp-card"[^>]*>[\s\S]*?<\/a>/g)) {
@@ -157,10 +180,32 @@ function extractCertCards() {
     const tag = text((/<span class="cp-card-tag"[^>]*>([\s\S]*?)<\/span>/i.exec(block) || [])[1] || '');
     const levelRaw = text((/<span class="cp-level"[^>]*>([\s\S]*?)<\/span>/i.exec(block) || [])[1] || '');
     const level = attr(open, 'data-level') || levelRaw.replace(/^[^A-Za-z]+/, '');
-    const initials = text((/<span class="cp-seal-initials"[^>]*>([\s\S]*?)<\/span>/i.exec(block) || [])[1] || '');
+    const manifest = manifestByHref[(href || '').replace(/\/$/, '')] || {};
+    const initials = manifest.initials || text((/<span class="cp-seal-initials"[^>]*>([\s\S]*?)<\/span>/i.exec(block) || [])[1] || '') || title.slice(0, 2).toUpperCase();
+    const code = manifest.code || text((/<span class="cp-art-code"[^>]*>([\s\S]*?)<\/span>/i.exec(block) || [])[1] || '');
+    const domain = manifest.cat || attr(open, 'data-domain') || '';
+    const palette = COVER_PALETTE[domain] || ['#1B1407', '#090704'];
     const toneA = (/--tone-a:\s*([^;"]+)/.exec(block) || [])[1] || '#1a1a1a';
     const toneB = (/--tone-b:\s*([^;"]+)/.exec(block) || [])[1] || '#2a2a2a';
-    if (title && href) cards.push({ href, title, desc, tag, level, initials, toneA: toneA.trim(), toneB: toneB.trim() });
+    if (title && href) {
+      cards.push({
+        href,
+        title,
+        desc: desc || manifest.tagline || '',
+        tag: tag || manifest.domainName || 'CERT+',
+        level: level || manifest.level || 'Foundation',
+        initials,
+        code,
+        domain,
+        role: manifest.role || '',
+        industry: manifest.industry || '',
+        cover: manifest.cover || '',
+        coverA: palette[0],
+        coverB: palette[1],
+        toneA: toneA.trim(),
+        toneB: toneB.trim(),
+      });
+    }
   }
   return cards;
 }

@@ -80,8 +80,9 @@ check(
 if (cohort.cohort) {
   const homepage = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
   check(
-    homepage.includes('cohort-line') &&
-      !homepage.includes('<!-- cohort:hero --><!-- /cohort:hero -->'),
+    (homepage.includes('cohort-line') || homepage.includes('data-cohort-stat')) &&
+      !homepage.includes('<!-- cohort:hero --><!-- /cohort:hero -->') &&
+      !homepage.includes('<!-- cohort:stat --><!-- /cohort:stat -->'),
     'Homepage cohort line rendered',
     'run node scripts/build-cohorts.mjs, the marker is empty'
   );

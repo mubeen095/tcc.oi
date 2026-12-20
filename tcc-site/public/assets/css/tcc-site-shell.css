@@ -7,10 +7,10 @@
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2') format('woff2'); }
 :root {
   --tcc-shell-rail: 200px;
-  --tcc-shell-blue: #7fb4ff;
-  --tcc-shell-blue-strong: #9cc4ff;
-  --tcc-shell-deep: #0057de;
-  --tcc-shell-bright: #0064ff;
+  --tcc-shell-blue: #E7C766;
+  --tcc-shell-blue-strong: #F4D888;
+  --tcc-shell-deep: #CFA935;
+  --tcc-shell-bright: #E3C25C;
   --tcc-shell-line: rgba(255, 255, 255, .08);
 }
 

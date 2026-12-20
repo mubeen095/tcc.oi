@@ -8,7 +8,9 @@
  *
  *   1. /assets/css/tcc-design-system.css before </head> (last, so it layers
  *      over the page family's own CSS);
- *   2. /assets/js/tcc-design-system.js deferred before </body>.
+ *   2. /assets/js/tcc-design-system.js deferred before </body>;
+ *   3. /assets/css/tcc-gold-theme.css + /assets/js/tcc-gold-theme.js after it,
+ *      so the full golden theme is the final layer on every page.
  *
  * Mirrors the route scanner in design/figma-system/build.mjs: skips the legacy
  * projects snapshot, WordPress internals, assets/images and the untouched
@@ -40,6 +42,11 @@ const JS_SRC = '/assets/js/tcc-design-system.js?v=20261220a';
 const CSS_MARKER = '<!-- TCC design system: tokens, journey rail, reveal and card motion -->';
 const JS_MARKER = '<!-- TCC design system: connected-dot rail, reveal and card motion -->';
 
+const GOLD_CSS_HREF = '/assets/css/tcc-gold-theme.css?v=20261221e';
+const GOLD_JS_SRC = '/assets/js/tcc-gold-theme.js?v=20261221e';
+const GOLD_CSS_MARKER = '<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->';
+const GOLD_JS_MARKER = '<!-- TCC gold theme: live counter, course filters and gold constellation motion -->';
+
 function walkHtml(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -54,7 +61,7 @@ function walkHtml(dir, acc = []) {
 }
 
 const files = walkHtml(ROOT).sort();
-const report = { total: files.length, cssAdded: 0, jsAdded: 0, changed: 0, skipped: 0, missing: [] };
+const report = { total: files.length, cssAdded: 0, jsAdded: 0, goldCssAdded: 0, goldJsAdded: 0, changed: 0, skipped: 0, missing: [] };
 
 for (const file of files) {
   const html = fs.readFileSync(file, 'utf8');
@@ -90,6 +97,36 @@ for (const file of files) {
     touched = true;
   }
 
+  if (next.includes('/assets/css/tcc-gold-theme.css')) {
+    const updated = next.replace(/\/assets\/css\/tcc-gold-theme\.css(?:\?v=[^"'\s>]*)?/g, GOLD_CSS_HREF);
+    if (updated !== next) { next = updated; touched = true; }
+  }
+
+  if (!next.includes('/assets/css/tcc-gold-theme.css')) {
+    const indent = /\n([ \t]*)<\/head>/i.exec(next);
+    const pad = indent ? indent[1] : '';
+    const block = `${pad}${GOLD_CSS_MARKER}\n${pad}<link rel="stylesheet" href="${GOLD_CSS_HREF}" />\n`;
+    const at = next.toLowerCase().indexOf('</head>');
+    next = next.slice(0, at) + block + next.slice(at);
+    report.goldCssAdded += 1;
+    touched = true;
+  }
+
+  if (next.includes('/assets/js/tcc-gold-theme.js')) {
+    const updated = next.replace(/\/assets\/js\/tcc-gold-theme\.js(?:\?v=[^"'\s>]*)?/g, GOLD_JS_SRC);
+    if (updated !== next) { next = updated; touched = true; }
+  }
+
+  if (!next.includes('/assets/js/tcc-gold-theme.js')) {
+    const close = next.toLowerCase().lastIndexOf('</body>');
+    const indent = /\n([ \t]*)<\/body>/i.exec(next);
+    const pad = indent ? indent[1] : '';
+    const block = `${pad}${GOLD_JS_MARKER}\n${pad}<script src="${GOLD_JS_SRC}" defer></script>\n`;
+    next = next.slice(0, close) + block + next.slice(close);
+    report.goldJsAdded += 1;
+    touched = true;
+  }
+
   if (!touched) {
     report.skipped += 1;
     continue;
@@ -102,7 +139,7 @@ for (const file of files) {
 if (!QUIET || DRY) {
   console.log(`${DRY ? '[dry run] ' : ''}pages: ${report.total}`);
 }
-console.log(`design system wired: ${report.changed} changed, ${report.skipped} already wired (css +${report.cssAdded}, js +${report.jsAdded})`);
+console.log(`design system + gold theme wired: ${report.changed} changed, ${report.skipped} already wired (ds css +${report.cssAdded}, ds js +${report.jsAdded}, gold css +${report.goldCssAdded}, gold js +${report.goldJsAdded})`);
 if (report.missing.length) {
   console.log(`missing anchors: ${report.missing.length}`);
   for (const entry of report.missing.slice(0, 20)) console.log(`  ${entry}`);

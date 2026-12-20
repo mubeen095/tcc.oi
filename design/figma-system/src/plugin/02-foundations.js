@@ -356,7 +356,7 @@ function coverPage() {
     ['Routes', DATA.routeCount + ' site pages'],
     ['Certifications', DATA.certCards.length + ' published cards'],
     ['Categories', DATA.categories.length + ' category frames'],
-    ['Accent', 'TCC blue + CERT+ gold'],
+    ['Accent', 'Obsidian + champagne gold'],
     ['Type', 'Newsreader + Gilroy'],
   ].forEach(([k, v]) => {
     const c = stack(metaRow, { w: 228, gap: 5, pad: [14, 16, 14, 16], radius: 12, fill: T.surface, stroke: T.line });
@@ -372,7 +372,7 @@ function coverPage() {
     ['03', 'One shell everywhere', 'The same 200px rail, mobile header and bottom nav across every page family, CERT+ included.'],
     ['04', 'Motion that connects', 'Dots, lines and shared-element transitions show where you are and where a card will take you.'],
     ['05', 'Accessible by default', 'AA contrast, 44px targets, visible focus, reduced-motion parity and keyboard paths for every interaction.'],
-    ['06', 'Dual accent, one system', 'TCC blue for learning and action; CERT+ gold for credentials. They never compete in one component.'],
+    ['06', 'One gold system', 'Obsidian surfaces and champagne gold carry learning, action and credentials across every page family.'],
   ].forEach(([n, t, d]) => {
     const c = stack(grid, { w: 476, gap: 8, pad: [20, 20, 20, 20], radius: 16, fill: T.surface, stroke: T.line });
     txt(c, n, { role: 'display', size: 26, color: T.gold, lh: 100 });
@@ -429,7 +429,7 @@ function foundationsPage() {
   const b = board(
     page,
     'Foundations',
-    'One colour system, one type system, one spacing and motion scale. TCC blue carries learning and action; CERT+ gold carries credentials. Every page uses these tokens.',
+    'One colour system, one type system, one spacing and motion scale. Obsidian surfaces and champagne gold carry learning, action and credentials. Every page uses these tokens.',
     { kicker: '01 · Foundations', titleSize: 64 }
   );
 
@@ -448,8 +448,8 @@ function foundationsPage() {
     ['Ink 4', T.ink4, 'Metadata'],
   ]);
   swatchRow(b, 'Accents', [
-    ['TCC blue', T.blue, 'Primary action'],
-    ['Blue text', T.blueText, 'Links on black'],
+    ['Gold', T.blue, 'Primary action'],
+    ['Gold text', T.blueText, 'Links on black'],
     ['CERT+ gold', T.gold, 'Credential accent'],
     ['Gold light', T.goldLight, 'Hover'],
     ['Gold tint', T.goldTint, 'Gold surface'],
@@ -462,7 +462,7 @@ function foundationsPage() {
   const specimens = [
     ['Display / 96 · Newsreader', 'Your Unfair Advantage.', 84, 'display', T.white, 96, -3],
     ['H1 / 56 · Newsreader', 'Prove yours with a real credential.', 54, 'display', T.white, 104, -2],
-    ['H2 / 36 · Newsreader', 'Four levels. One standard of proof.', 36, 'display', T.white, 110, -1.5],
+    ['H2 / 36 · Newsreader', 'Certifications for the work you actually do.', 36, 'display', T.white, 110, -1.5],
     ['H3 / 20 · Gilroy SemiBold', 'What is assessed, how, and what evidence you leave with.', 20, 'semibold', T.white, 140, 0],
     ['Body / 16 · Gilroy', 'TCC CERT+ maps 70+ role-based AI certifications across 32 industries and four levels. Every credential is designed to be verified.', 16, 'body', T.ink2, 160, 0],
     ['Eyebrow / 11 · Gilroy Bold', 'CERT+ · ROLE-BASED CERTIFICATION', 11, 'bold', T.gold, 140, 16],
@@ -508,7 +508,7 @@ function foundationsPage() {
   const rules = stack(a11y, { row: true, w: 1472, gap: 12, wrap: true, gapY: 12 });
   [
     ['Contrast', 'Body ≥ 4.5:1; large text ≥ 3:1. Gold on black passes at display sizes; never use gold for body text.'],
-    ['Focus', '2px gold ring + 2px offset on dark; 2px blue ring on gold surfaces. Never remove the outline.'],
+    ['Focus', '2px light-gold ring + 2px offset on dark; 2px obsidian ring on gold surfaces. Never remove the outline.'],
     ['Targets', '44 × 44 px minimum for every control; 8px spacing between adjacent targets.'],
     ['Keyboard', 'Tabs, accordions, carousels and dialogs are operable with Tab / arrows / Esc; focus is trapped only in modals.'],
     ['Motion', 'Reduced-motion mode swaps transforms for opacity and stops marquees.'],

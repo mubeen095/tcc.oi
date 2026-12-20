@@ -42,22 +42,22 @@ html[data-theme="light"] .tag.high,
 html[data-theme="light"] .text-blue,
 html[data-theme="light"] .track-go,
 html[data-theme="light"] a {
-  color: #7fb4ff;
+  color: #E7C766;
 }
 html[data-theme="light"] .field input:focus,
 html[data-theme="light"] .field select:focus,
 html[data-theme="light"] .field textarea:focus {
-  border-color: #0057DE;
+  border-color: #CFA935;
 }
 html[data-theme="light"] .eval-spinner {
-  border-top-color: #0057DE;
+  border-top-color: #CFA935;
 }
 html[data-theme="light"] .a-body a:hover {
-  text-decoration-color: #0057DE;
+  text-decoration-color: #CFA935;
 }
 html[data-theme="light"] .apply-pill .dot,
 html[data-theme="light"] .concept-list li::before {
-  background: #0057DE;
+  background: #CFA935;
 }
 html[data-theme="light"] .band-strong,
 html[data-theme="light"] .qa-opts li.correct,
@@ -363,7 +363,7 @@ html[data-theme="light"] .ladder-line {
 html[data-theme="light"] .rd-btn:focus-visible,
 html[data-theme="light"] .rm-card:focus-visible,
 html[data-theme="light"] .rmp-link:focus-visible::after {
-  outline: 2px solid #0057DE;
+  outline: 2px solid #CFA935;
 }
 html[data-theme="light"] .curriculum-module {
   border-left: 2px solid rgba(0,0,0,0.116);
@@ -399,7 +399,7 @@ html[data-theme="light"] .sect-filter button::after {
   background: linear-gradient(115deg, transparent 22%, rgba(0,0,0,0.216) 48%, transparent 74%);
 }
 html[data-theme="light"] .feature-media::after {
-  background: linear-gradient(120deg, rgba(247,247,245,0.85) 0%, rgba(0,87,222,0.22) 100%);
+  background: linear-gradient(120deg, rgba(247,247,245,0.85) 0%, rgba(207, 169, 53,0.22) 100%);
 }
 html[data-theme="light"] .major-project-card {
   background: linear-gradient(135deg, rgba(0,0,0,0.036), rgba(0,0,0,0.02));
@@ -408,10 +408,10 @@ html[data-theme="light"] .freelance-page #root main .rounded-2xl {
   background: linear-gradient(135deg, rgba(0,0,0,0.09), rgba(0,0,0,0.032)) !important;
 }
 html[data-theme="light"] .testi-av {
-  background: linear-gradient(135deg, rgba(0,87,222,0.2), rgba(0,87,222,0.2));
+  background: linear-gradient(135deg, rgba(207, 169, 53,0.2), rgba(207, 169, 53,0.2));
 }
 html[data-theme="light"] .a-cta {
-  background: linear-gradient(140deg, rgba(0,87,222,0.16), rgba(247,247,245,0.85));
+  background: linear-gradient(140deg, rgba(207, 169, 53,0.16), rgba(247,247,245,0.85));
 }
 html[data-theme="light"] .rc-mark {
   background: linear-gradient(155deg, rgba(0,0,0,0.099), rgba(0,0,0,0.032));
@@ -420,10 +420,10 @@ html[data-theme="light"] .sect-filter button {
   background: linear-gradient(160deg, rgba(0,0,0,0.09), rgba(0,0,0,0.032));
 }
 html[data-theme="light"] .newsletter {
-  background: linear-gradient(160deg, rgba(0,87,222,0.16), rgba(0,0,0,0.027));
+  background: linear-gradient(160deg, rgba(207, 169, 53,0.16), rgba(0,0,0,0.027));
 }
 html[data-theme="light"] .news-visual::after {
-  background: linear-gradient(160deg, rgba(0,87,222,0.28), rgba(247,247,245,0.85));
+  background: linear-gradient(160deg, rgba(207, 169, 53,0.28), rgba(247,247,245,0.85));
 }
 html[data-theme="light"] .rd-focus article,
 html[data-theme="light"] .rd-steps li {
@@ -441,13 +441,13 @@ html[data-theme="light"] .pt-lead {
 }
 html[data-theme="light"] .band,
 html[data-theme="light"] .proof-band {
-  background: linear-gradient(180deg, rgba(0,87,222,0.05), rgba(0,0,0,0.02));
+  background: linear-gradient(180deg, rgba(207, 169, 53,0.05), rgba(0,0,0,0.02));
 }
 html[data-theme="light"] .cta-band {
-  background: linear-gradient(180deg, rgba(0,87,222,0.1), rgba(0,0,0,0.02));
+  background: linear-gradient(180deg, rgba(207, 169, 53,0.1), rgba(0,0,0,0.02));
 }
 html[data-theme="light"] .rm-card:hover {
-  background: linear-gradient(180deg, rgba(0,87,222,0.1), rgba(0,87,222,0.03));
+  background: linear-gradient(180deg, rgba(207, 169, 53,0.1), rgba(207, 169, 53,0.03));
 }
 html[data-theme="light"] .nfe-fade-bot {
   background: linear-gradient(180deg, rgba(247,247,245,0) 0%, rgba(247,247,245,0.65) 45%, var(--tcc-canvas) 100%);
@@ -505,7 +505,7 @@ html[data-theme="light"] .credits-fade-bot {
   background: linear-gradient(to top, var(--tcc-canvas) 52%, rgba(247,247,245,0.92) 78%, transparent 100%);
 }
 html[data-theme="light"] .prep-hero {
-  background: radial-gradient(120% 120% at 50% 0%, rgba(0,87,222,0.14) 0%, rgba(247,247,245,0.85) 62%);
+  background: radial-gradient(120% 120% at 50% 0%, rgba(207, 169, 53,0.14) 0%, rgba(247,247,245,0.85) 62%);
 }
 html[data-theme="light"] .rc-mark::after {
   background: radial-gradient(125% 95% at 20% 0%, rgba(0,0,0,0.18), rgba(0,0,0,0.02) 62%);
@@ -514,19 +514,19 @@ html[data-theme="light"] .sidebar-link.active {
   background: radial-gradient(circle at 20% 50%, rgba(0,0,0,0.108), transparent 70%);
 }
 html[data-theme="light"] #catalog {
-  background: radial-gradient(ellipse 62% 42% at 50% 0%, rgba(0,87,222,0.09), rgba(247,247,245,0.85) 72%);
+  background: radial-gradient(ellipse 62% 42% at 50% 0%, rgba(207, 169, 53,0.09), rgba(247,247,245,0.85) 72%);
 }
 html[data-theme="light"] .rd-hero {
-  background: radial-gradient(ellipse at 15% 0%, rgba(0,87,222,0.15), transparent 55%), var(--tcc-canvas);
+  background: radial-gradient(ellipse at 15% 0%, rgba(207, 169, 53,0.15), transparent 55%), var(--tcc-canvas);
 }
 html[data-theme="light"] .rm-hero {
-  background: radial-gradient(ellipse at 20% 0%, rgba(0,87,222,0.14), transparent 55%), var(--tcc-canvas);
+  background: radial-gradient(ellipse at 20% 0%, rgba(207, 169, 53,0.14), transparent 55%), var(--tcc-canvas);
 }
 html[data-theme="light"] .eco-card::after {
   background: radial-gradient(ellipse at 25% 25%, rgba(0,0,0,0.041) 0%, transparent 65%);
 }
 html[data-theme="light"] .orb-bg {
-  background: radial-gradient(ellipse at 30% 20%, rgba(0,87,222,0.03) 0%, transparent 50%), radial-gradient(ellipse at 70% 60%, rgba(0,87,222,0.03) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(11,107,64,0.03) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 30% 20%, rgba(207, 169, 53,0.03) 0%, transparent 50%), radial-gradient(ellipse at 70% 60%, rgba(207, 169, 53,0.03) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(11,107,64,0.03) 0%, transparent 50%);
 }
 html[data-theme="light"] .finder-chip.on,
 html[data-theme="light"] .hub-tab.on,
@@ -788,10 +788,10 @@ html[data-theme="light"] .sect-filter button[aria-pressed="true"] {
   border-color: rgba(0,0,0,0.55);
 }
 html[data-theme="light"] .qa-explain {
-  background: rgba(0,87,222,0.06);
+  background: rgba(207, 169, 53,0.06);
 }
 html[data-theme="light"] .rd-official {
-  background: rgba(0,87,222,0.07);
+  background: rgba(207, 169, 53,0.07);
 }
 html[data-theme="light"] .cert-go,
 html[data-theme="light"] .field input:focus,
@@ -799,11 +799,11 @@ html[data-theme="light"] .field select:focus,
 html[data-theme="light"] .field textarea:focus,
 html[data-theme="light"] .guided-rec,
 html[data-theme="light"] .tier-card.on {
-  background: rgba(0,87,222,0.08);
+  background: rgba(207, 169, 53,0.08);
 }
 html[data-theme="light"] .a-tag,
 html[data-theme="light"] .nav-siblings a.on {
-  background: rgba(0,87,222,0.1);
+  background: rgba(207, 169, 53,0.1);
 }
 html[data-theme="light"] .a-body ol li::before,
 html[data-theme="light"] .aud-ico,
@@ -811,25 +811,25 @@ html[data-theme="light"] .band-competitive,
 html[data-theme="light"] .pillar-icon,
 html[data-theme="light"] .step-icon,
 html[data-theme="light"] .tick {
-  background: rgba(0,87,222,0.12);
+  background: rgba(207, 169, 53,0.12);
 }
 html[data-theme="light"] .pt-level input:checked + span,
 html[data-theme="light"] .verdict-badge,
 html[data-theme="light"] a.cert-card:hover .cert-go,
 html[data-theme="light"] a.cert-card:focus-visible .cert-go {
-  background: rgba(0,87,222,0.16);
+  background: rgba(207, 169, 53,0.16);
 }
 html[data-theme="light"] .rd-phase-steps li::before {
-  background: rgba(0,87,222,0.2);
+  background: rgba(207, 169, 53,0.2);
 }
 html[data-theme="light"] .a-body a {
-  text-decoration-color: rgba(0,87,222,0.402);
+  text-decoration-color: rgba(207, 169, 53,0.402);
 }
 html[data-theme="light"] .cert-foot-label {
-  color: rgba(127,180,255,0.862);
+  color: rgba(231, 199, 102,0.862);
 }
 html[data-theme="light"] .cert-go {
-  color: rgba(127,180,255,1);
+  color: rgba(231, 199, 102,1);
 }
 html[data-theme="light"] .a-rel .rl-tag,
 html[data-theme="light"] .admin-link,

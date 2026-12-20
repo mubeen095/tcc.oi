@@ -113,12 +113,12 @@ function hubResults(parent) {
   const s = stack(parent, { name: 'CERT+ / Results band', w: 1240, fill: '#080705', pad: [44, 56, 44, 56], gap: 18, stroke: T.lineSoft });
   eyebrow(s, 'The numbers we stand behind', T.gold);
   const row = stack(s, { row: true, w: 1128, gap: 14, wrap: true, gapY: 14 });
-  [['70+', 'Role-based certifications'], ['32', 'Industries covered'], ['4', 'Levels per role'], ['3 yr', 'Credential validity'], ['60/100', 'Pass mark overall']].forEach(([v, l]) => {
+  [['12,386+', 'Students trained'], ['70+', 'Role-based certifications'], ['32', 'Industries covered'], ['4', 'Levels per role'], ['13th', 'Current cohort']].forEach(([v, l]) => {
     const c = stack(row, { w: 212, gap: 4, pad: [14, 14, 14, 14], radius: 12, fill: T.surface, stroke: T.line });
     txt(c, v, { role: 'display', size: 34, color: T.goldText, lh: 100 });
     caption(c, l, { color: T.ink4, size: 9.5, ls: 4, upper: true, w: 184 });
   });
-  caption(s, 'Counts reflect the published catalogue. No placement percentage is published until a cohort completes a full cycle.', { color: T.ink4, size: 10.5 });
+  caption(s, 'Counts reflect the published catalogue. 12,386+ students trained across 13 cohorts. Placement rates are not published until outcomes meet the published reporting standard.', { color: T.ink4, size: 10.5 });
   return s;
 }
 
@@ -227,7 +227,8 @@ function certGrid(parent, cards, cols = 3, cardW = 300) {
       Description: c.desc || '',
       Level: c.level || 'Foundation',
       Initials: c.initials || (c.title || 'C').slice(0, 2).toUpperCase(),
-      Art: c.toneA,
+      Code: c.code || 'CERT+',
+      Art: [c.coverA || '#1B1407', c.coverB || '#090704', 'diagonal'],
     }, { w: cardW, name: 'Cert card / ' + c.title });
     try {
       i.resize(cardW, i.height);

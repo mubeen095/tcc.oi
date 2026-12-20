@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="jbase" cx="50%" cy="44%" r="80%">
+      <stop offset="0" stop-color="#1b1408"/>
+      <stop offset=".5" stop-color="#0b0805"/>
+      <stop offset="1" stop-color="#040302"/>
+    </radialGradient>
+    <radialGradient id="jglow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F2D27A" stop-opacity=".42"/>
+      <stop offset=".5" stop-color="#CFA935" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#CFA935" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#CFA935" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#E3C25C" stop-opacity=".6"/>
+      <stop offset=".5" stop-color="#FFF0BE" stop-opacity=".95"/>
+      <stop offset=".8" stop-color="#E3C25C" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#CFA935" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="jb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="42"/></filter>
+    <filter id="jg" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#jbase)"/>
+  <ellipse cx="800" cy="450" rx="760" ry="480" fill="url(#jglow)" filter="url(#jb)"/>
+  <g fill="none" stroke="#E3C25C">
+    <circle cx="800" cy="450" r="150" stroke-opacity=".16"/>
+    <circle cx="800" cy="450" r="260" stroke-opacity=".12" stroke-dasharray="3 16"/>
+    <circle cx="800" cy="450" r="390" stroke-opacity=".08"/>
+    <circle cx="800" cy="450" r="540" stroke-opacity=".06"/>
+    <circle cx="800" cy="450" r="700" stroke-opacity=".05" stroke-dasharray="2 22"/>
+  </g>
+  <!-- rising connected pathway -->
+  <path d="M 40 760 C 260 720, 360 600, 540 610 S 800 520, 960 430 S 1260 340, 1560 140" fill="none" stroke="url(#jline)" stroke-width="2.4" opacity=".8"/>
+  <path d="M 40 780 C 260 745, 380 640, 560 650 S 830 560, 990 470 S 1280 380, 1580 180" fill="none" stroke="url(#jline)" stroke-width="1" opacity=".35"/>
+  <g fill="#FFE9A6" filter="url(#jg)">
+    <circle cx="180" cy="736" r="4.5"/><circle cx="540" cy="610" r="5"/><circle cx="800" cy="532" r="6"/><circle cx="960" cy="430" r="5"/><circle cx="1260" cy="304" r="6.5"/><circle cx="1448" cy="214" r="4.5"/>
+  </g>
+  <g fill="none" stroke="#E3C25C" stroke-opacity=".45">
+    <circle cx="180" cy="736" r="16"/><circle cx="540" cy="610" r="18"/><circle cx="800" cy="532" r="22"/><circle cx="960" cy="430" r="18"/><circle cx="1260" cy="304" r="24"/><circle cx="1448" cy="214" r="16"/>
+  </g>
+  <g fill="#E3C25C" opacity=".45">
+    <circle cx="300" cy="180" r="2"/><circle cx="440" cy="330" r="1.6"/><circle cx="1120" cy="160" r="2.2"/><circle cx="1340" cy="620" r="2"/><circle cx="1500" cy="460" r="1.8"/><circle cx="640" cy="760" r="1.8"/><circle cx="1060" cy="780" r="2"/><circle cx="220" cy="480" r="1.6"/>
+  </g>
+  <rect width="1600" height="900" fill="#040302" opacity=".18"/>
+</svg>

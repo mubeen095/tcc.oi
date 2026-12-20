@@ -473,15 +473,15 @@ write(
   shell({
     route: '/verify/stats/',
     title: 'Outcome Numbers We Publish — and When | TCC Verify',
-    desc: 'No cohort has completed a full cycle yet, so TCC publishes no placement percentage. Read the definitions, triggers and reporting rules we will follow.',
+    desc: 'TCC has trained 12,386+ students across 13 cohorts and publishes no placement percentage until outcomes meet its reporting standard. Read the definitions, triggers and rules.',
     eyebrow: 'Verification · Numbers',
     h1: 'The numbers we publish, and the ones we refuse to.',
-    lede: 'We have no outcome percentages to publish yet, because no cohort has completed a full cycle. Here is the rule that will govern what we publish when one does.',
+    lede: 'TCC has trained 12,386+ students across 13 cohorts. We do not yet publish outcome percentages; here is the rule that will govern what we publish when outcomes meet our standard.',
     body: `
     <h2>Where we stand today</h2>
     <div class="card">
-      <p style="margin:0 0 8px"><span class="tag warn">No cohort has completed a full cycle</span></p>
-      <p style="margin:0">The first CERT+ cohort has not yet finished assessment, so there is no pass rate to report and no placement data to aggregate. This page will stay in this state until there is. We would rather show you an empty table with a rule attached than a number with no denominator.</p>
+      <p style="margin:0 0 8px"><span class="tag warn">Outcome figures not yet published</span></p>
+      <p style="margin:0">TCC has trained 12,386+ students across 13 cohorts, but we have not yet published a pass rate or placement percentage. This page will carry outcome figures once they meet the publication rule below. We would rather show you an empty table with a rule attached than a number with no denominator.</p>
     </div>
 
     <h2>The publication rule</h2>
@@ -569,7 +569,7 @@ write(
 const nonClaims = [
   ['We do not guarantee a job.', 'We provide preparation, assessment and employer introductions. Hiring decisions belong to employers, and any provider promising you an offer is either lying or charging you for a lottery ticket.'],
   ['We are not a government-accredited institution.', 'TCC CERT+ is an industry credential issued by The Coding Company. It is not a UGC-recognised degree, a government licence or a regulated professional qualification.'],
-  ['We do not publish a placement percentage yet.', 'No cohort has completed the placement window. See the publication rule instead of a number.'],
+  ['We do not publish a placement percentage yet.', 'TCC has trained 12,386+ students across 13 cohorts, but placement outcomes are published only when they meet the reporting standard. See the publication rule instead of a number.'],
   ['We do not promise a salary.', 'We can show you what roles pay in the market and what the work requires. We cannot promise what a company will offer you.'],
   ['We do not claim a deeper partnership than the stated scope.', 'Each partner mark on this site has a stated scope. Read the exact wording rather than inferring an endorsement.'],
   ['We do not use stock photos as alumni.', 'Every face on this site will be a real person who agreed to be there, or there will be no face.'],

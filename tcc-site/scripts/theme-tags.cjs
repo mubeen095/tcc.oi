@@ -32,19 +32,24 @@ const twitterCard = '<meta name="twitter:card" content="summary_large_image" />'
 const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
 const cssPages = '/assets/css/tcc-theme-pages.css';
 const cssDesign = '/assets/css/tcc-design-system.css?v=20261220a';
+const cssGold = '/assets/css/tcc-gold-theme.css?v=20261221e';
 
 const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="${cssMain}" />
     <link rel="stylesheet" href="${cssPages}" />
-    <link rel="stylesheet" href="${cssDesign}" />`;
+    <link rel="stylesheet" href="${cssDesign}" />
+    <link rel="stylesheet" href="${cssGold}" />`;
 
 const jsTheme = '/assets/js/tcc-theme.js';
 const jsDesign = '/assets/js/tcc-design-system.js?v=20261220a';
+const jsGold = '/assets/js/tcc-gold-theme.js?v=20261221e';
 
 const jsTag = `<!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="${jsTheme}" defer></script>
     <!-- TCC design system: connected-dot rail, reveal and card motion -->
-    <script src="${jsDesign}" defer></script>`;
+    <script src="${jsDesign}" defer></script>
+    <!-- TCC gold theme: live counter, course filters and gold constellation motion -->
+    <script src="${jsGold}" defer></script>`;
 
 /**
  * Insert the theme head tags into a complete HTML document string.
@@ -92,6 +97,14 @@ function withTheme(html) {
     }
   }
 
+  if (!html.includes('/assets/css/tcc-gold-theme.css')) {
+    const headClose = html.toLowerCase().indexOf('</head>');
+    if (headClose !== -1) {
+      const block = `<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->\n    <link rel="stylesheet" href="${cssGold}" />`;
+      html = html.slice(0, headClose) + block + '\n  ' + html.slice(headClose);
+    }
+  }
+
   const needJsDesign = !html.includes(jsDesign);
   if (!html.includes(jsTheme) || needJsDesign) {
     const bodyClose = html.toLowerCase().lastIndexOf('</body>');
@@ -107,6 +120,14 @@ function withTheme(html) {
     }
   }
 
+  if (!html.includes('/assets/js/tcc-gold-theme.js')) {
+    const bodyClose = html.toLowerCase().lastIndexOf('</body>');
+    if (bodyClose !== -1) {
+      const block = `<!-- TCC gold theme: live counter, course filters and gold constellation motion -->\n    <script src="${jsGold}" defer></script>`;
+      html = html.slice(0, bodyClose) + '    ' + block + '\n  ' + html.slice(bodyClose);
+    }
+  }
+
   return html;
 }
 
@@ -117,9 +138,11 @@ module.exports = {
   cssMain,
   cssPages,
   cssDesign,
+  cssGold,
   cssLinks,
   jsTheme,
   jsDesign,
+  jsGold,
   jsTag,
   withTheme,
 };

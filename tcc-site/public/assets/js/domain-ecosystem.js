@@ -33,7 +33,7 @@
     '.tcc-eco-more a:hover{color:#fff;border-color:rgba(255,255,255,.55)}',
     '.tcc-eco-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1)}',
     '.tcc-eco-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#000;font-size:13px;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;transition:background .2s ease,color .2s ease}',
-    '.tcc-eco-btn:hover{background:#0057DE;color:#fff}',
+    '.tcc-eco-btn:hover{background:#CFA935;color:#fff}',
     '.tcc-eco-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28)}',
     '.tcc-eco-ghost:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.5)}',
     '.tcc-eco-note{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.5);margin:0;flex:1 1 240px;min-width:220px}',

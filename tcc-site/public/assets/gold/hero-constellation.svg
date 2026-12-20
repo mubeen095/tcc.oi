@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="base" cx="72%" cy="38%" r="85%">
+      <stop offset="0" stop-color="#261b08"/>
+      <stop offset=".34" stop-color="#120d05"/>
+      <stop offset=".72" stop-color="#080604"/>
+      <stop offset="1" stop-color="#030302"/>
+    </radialGradient>
+    <radialGradient id="aur1" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F6D77F" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#CFA935" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#CFA935" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aur2" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#B47B1E" stop-opacity=".5"/>
+      <stop offset=".6" stop-color="#7A4E0C" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#7A4E0C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#CFA935" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#E9C86B" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#FFF0BE" stop-opacity=".85"/>
+      <stop offset=".78" stop-color="#C9992B" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8C6414" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silk2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8C6414" stop-opacity="0"/>
+      <stop offset=".3" stop-color="#B98A22" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#F2D27A" stop-opacity=".6"/>
+      <stop offset=".8" stop-color="#8C6414" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#8C6414" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vign" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050403" stop-opacity=".94"/>
+      <stop offset=".38" stop-color="#080604" stop-opacity=".68"/>
+      <stop offset=".7" stop-color="#080604" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#080604" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="vignB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030302" stop-opacity=".45"/>
+      <stop offset=".35" stop-color="#030302" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#030302" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#050403" stop-opacity=".95"/>
+    </linearGradient>
+    <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter>
+    <filter id="b2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="b3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#CFA935" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#base)"/>
+  <rect width="1600" height="1000" fill="url(#grid)" opacity=".8"/>
+  <!-- warm aurora fields -->
+  <ellipse cx="1130" cy="300" rx="560" ry="360" fill="url(#aur1)" filter="url(#b1)"/>
+  <ellipse cx="820" cy="640" rx="480" ry="260" fill="url(#aur2)" filter="url(#b1)"/>
+  <ellipse cx="1380" cy="780" rx="300" ry="260" fill="url(#aur2)" filter="url(#b1)" opacity=".7"/>
+  <!-- flowing gold silk ribbons -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-80 690 C 280 520, 520 880, 900 640 S 1430 320, 1720 470" stroke="url(#silk)" stroke-width="54" opacity=".25" filter="url(#b2)"/>
+    <path d="M-120 760 C 250 640, 540 930, 940 720 S 1450 420, 1740 560" stroke="url(#silk)" stroke-width="14" opacity=".72"/>
+    <path d="M-140 820 C 300 710, 600 980, 1010 770 S 1480 510, 1740 620" stroke="url(#silk2)" stroke-width="3" opacity=".8"/>
+    <path d="M120 180 C 430 60, 650 380, 980 170 S 1440 40, 1700 200" stroke="url(#silk2)" stroke-width="28" opacity=".2" filter="url(#b2)"/>
+    <path d="M60 130 C 420 20, 690 290, 1010 110 S 1430 10, 1700 150" stroke="url(#silk)" stroke-width="5" opacity=".45"/>
+    <path d="M520 1040 C 700 760, 980 860, 1190 650 S 1470 480, 1660 420" stroke="url(#silk)" stroke-width="7" opacity=".38"/>
+    <path d="M600 1080 C 760 840, 1020 900, 1230 710 S 1490 560, 1700 500" stroke="url(#silk2)" stroke-width="2" opacity=".65"/>
+    <path d="M1130 20 C 1200 190, 1420 230, 1640 190" stroke="url(#silk)" stroke-width="3" opacity=".5"/>
+  </g>
+  <!-- large orbital rings behind the constellation -->
+  <g fill="none" stroke="#E3C25C">
+    <circle cx="1100" cy="420" r="340" stroke-opacity=".16" stroke-width="1.4"/>
+    <circle cx="1100" cy="420" r="344" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="2 18" stroke-linecap="round"/>
+    <circle cx="1100" cy="420" r="470" stroke-opacity=".1" stroke-width="1.2"/>
+    <circle cx="1100" cy="420" r="620" stroke-opacity=".07" stroke-width="1.2"/>
+    <path d="M 760 420 A 340 340 0 0 1 1100 80" stroke="#F4D888" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 1570 420 A 470 470 0 0 0 1440 100" stroke="#CFA935" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <!-- isolated light bokeh -->
+  <g fill="#F4D888">
+    <circle cx="1260" cy="210" r="4" opacity=".9" filter="url(#glow)"/>
+    <circle cx="1430" cy="540" r="5" opacity=".75" filter="url(#glow)"/>
+    <circle cx="910" cy="170" r="3" opacity=".8" filter="url(#glow)"/>
+    <circle cx="1180" cy="730" r="3.5" opacity=".7" filter="url(#glow)"/>
+    <circle cx="780" cy="520" r="2.4" opacity=".7"/>
+    <circle cx="1340" cy="360" r="2.2" opacity=".8"/>
+    <circle cx="1540" cy="740" r="2.8" opacity=".5"/>
+    <circle cx="1010" cy="880" r="2.4" opacity=".5"/>
+    <circle cx="650" cy="260" r="1.8" opacity=".45"/>
+    <circle cx="1500" cy="210" r="2" opacity=".55"/>
+  </g>
+  <!-- editorial vignette for headline contrast -->
+  <rect width="1600" height="1000" fill="url(#vign)"/>
+  <rect width="1600" height="1000" fill="url(#vignB)"/>
+</svg>

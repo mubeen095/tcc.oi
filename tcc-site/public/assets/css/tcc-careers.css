@@ -14,7 +14,7 @@
   --c-ink3:var(--tcc-ink-3,rgba(255,255,255,.55));
   --c-line:var(--tcc-line,rgba(255,255,255,.12));
   --c-line-strong:var(--tcc-line-strong,rgba(255,255,255,.4));
-  --c-accent:#0057de;
+  --c-accent:#CFA935;
   --c-good:#2e9e63;
 }
 html[data-theme="light"]{--c-good:#1d7a4a}
@@ -97,8 +97,8 @@ hr.rule{height:1px;background:var(--c-line);border:0;margin:40px 0}
 .fn-desc{font-size:14.5px;color:var(--c-ink2);line-height:1.65;margin:0}
 .fn-levels{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .chip{font-size:11.5px;color:var(--c-ink2);border:1px solid var(--c-line);border-radius:999px;padding:6px 10px}
-.fn-go{font-size:13px;font-weight:600;color:#7fb4ff;margin-top:4px}
-html[data-theme="light"] .fn-go{color:#7fb4ff}
+.fn-go{font-size:13px;font-weight:600;color:#E7C766;margin-top:4px}
+html[data-theme="light"] .fn-go{color:#E7C766}
 
 /* ── all-roles directory ───────────────────────────────── */
 .role-index{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}

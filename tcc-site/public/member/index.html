@@ -55,8 +55,8 @@
 
       .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 13px 26px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; border: 0; transition: all 0.25s; }
-      .btn-primary { background: #0057DE; color: #fff; }
-      .btn-primary:hover { background: #0A63EA; }
+      .btn-primary { background: #CFA935; color: #fff; }
+      .btn-primary:hover { background: #CFA935; }
       .btn-ghost { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.12); }
       .btn-ghost:hover { background: rgba(255,255,255,0.12); }
       .btn-ghost.danger:hover { border-color: #E5352B; color: #E5352B; }
@@ -68,7 +68,7 @@
       .admin-link { display: inline-block; margin-top: 24px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
 
       /* ── skip link (accessibility) ── */
-      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #3b82f6; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #CFA935; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 </style>
       <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -119,6 +119,8 @@
     <link rel="stylesheet" href="/assets/css/tcc-site-shell.css" />
 <!-- TCC design system: tokens, journey rail, reveal and card motion -->
 <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
+<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261221e" />
 </head>
   <body class="tcc-has-shell">
   <a class="tcc-site-skip" href="#view">Skip to content</a>
@@ -217,5 +219,7 @@
 <script src="/assets/js/tcc-site-shell.js"></script>
 <!-- TCC design system: connected-dot rail, reveal and card motion -->
 <script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
+<!-- TCC gold theme: live counter, course filters and gold constellation motion -->
+<script src="/assets/js/tcc-gold-theme.js?v=20261221e" defer></script>
 </body>
 </html>

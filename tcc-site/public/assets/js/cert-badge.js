@@ -10,7 +10,7 @@
 (function () {
   var LEVEL_COLORS = {
     Foundation: '#c9c9c9',
-    Practitioner: '#4d8dff',
+    Practitioner: '#E3C25C',
     Strategist: '#9b86ff',
     Executive: '#e8b84b'
   };
