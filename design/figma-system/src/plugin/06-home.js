@@ -292,11 +292,8 @@ function hsFinalCta(parent) {
 
 const HOME_SECTIONS = [
   ['Hero', hsHero],
-  ['Official partners', hsPartners],
   ['Practice by company', hsPrep],
   ['Growth loop', hsGrowth],
-  ['Four levels', hsLevels],
-  ['Pricing', hsPricing],
   ['Not for everyone', hsNfe],
   ['Guides', hsGuides],
   ['Ecosystem', hsEcosystem],

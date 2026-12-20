@@ -24,7 +24,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
 
 const TARGETS = [
-  { file: 'index.html', slots: ['pricing'] },
+  { file: 'index.html', slots: ['stat'] },
   { file: 'become-a-member/index.html', slots: ['apply'] },
 ];
 
