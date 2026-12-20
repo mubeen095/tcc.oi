@@ -46,7 +46,7 @@ Every route/section frame remains a top-level frame on its physical page, so pro
 | `02 · Motion & Journey Map` | Motion tokens, dot-rail states, card → detail shared element, clickable journey constellation |
 | `03 · Shell & Navigation` | Desktop shell anatomy, mobile, drawer overlay, collapsed rail |
 | `04 · Components` | Shell, buttons (4 kinds × 4 states), level chips, 13 card masters, controls, mobile masters |
-| `05 · Homepage` | Full restored homepage plus each of the 11 sections as its own frame |
+| `05 · Homepage` | Full restored homepage plus each of the 9 sections (hero, partners, practice, growth loop, community, guides, ecosystem, FAQ, final CTA) as its own frame |
 | `06 · CERT+ Hub` | Full CERT+ hub plus each of its 9 sections as its own frame |
 | `07 · Catalogue & Category` | Search/filter anatomy, full catalogue, all 57 cards, 12 category cards, category template |
 | `08 · Credential Detail` | Full credential template + all 57 programme cards |
@@ -104,7 +104,7 @@ The same tokens are shipped as an additive, idempotent layer on all 761 public r
 ## Notes
 
 - No network access: all frames, icons and components are native Figma nodes and vectors.
-- Fonts: Newsreader (display) and Gilroy (UI), with Inter fallback if Gilroy is not installed in your Figma account.
+- Fonts: Gilroy across display, headings, UI and body, with Inter fallback if Gilroy is not installed in your Figma account.
 - Variables collection: `TCC / Foundations` (colour, spacing, radius, motion).
 - Styles: `TCC / *` paint, text and effect styles.
 - Re-running the plugin rebuilds the TCC page groups. Because Starter files are capped at 3 pages, use a dedicated file; the plugin reuses the three physical pages and clears them before rebuilding.

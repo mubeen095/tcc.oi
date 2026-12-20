@@ -54,7 +54,7 @@ async function initFonts() {
   };
 
   const sans = (await tryFamily('Gilroy', sansSpec)) || (await tryFamily('Inter', sansSpec));
-  const serif = (await tryFamily('Newsreader', serifSpec)) || (await tryFamily('Instrument Serif', serifSpec)) || sans;
+  const serif = sans;
   const fallback = { family: 'Inter', style: 'Regular' };
   const pick = (obj, key) => (obj && obj[key]) || (sans && sans.regular) || fallback;
   state.fonts = {
@@ -63,11 +63,11 @@ async function initFonts() {
     semibold: pick(sans, 'semibold'),
     bold: pick(sans, 'bold'),
     black: pick(sans, 'black'),
-    display: pick(serif, 'regular'),
-    displayItalic: pick(serif, 'italic'),
-    displayMedium: pick(serif, 'medium'),
-    displaySemi: pick(serif, 'semibold'),
-    displayBold: pick(serif, 'bold'),
+    display: pick(sans, 'bold'),
+    displayItalic: pick(sans, 'bold'),
+    displayMedium: pick(sans, 'bold'),
+    displaySemi: pick(sans, 'semibold'),
+    displayBold: pick(sans, 'bold'),
   };
   log(`Fonts: ${state.fonts.body.family} ${state.fonts.body.style} · ${state.fonts.display.family} ${state.fonts.display.style}`);
 }
@@ -357,7 +357,7 @@ function coverPage() {
     ['Certifications', DATA.certCards.length + ' published cards'],
     ['Categories', DATA.categories.length + ' category frames'],
     ['Accent', 'Obsidian + champagne gold'],
-    ['Type', 'Newsreader + Gilroy'],
+    ['Type', 'Gilroy · one family sitewide'],
   ].forEach(([k, v]) => {
     const c = stack(metaRow, { w: 228, gap: 5, pad: [14, 16, 14, 16], radius: 12, fill: T.surface, stroke: T.line });
     caption(c, k, { color: T.ink4 });
@@ -460,9 +460,9 @@ function foundationsPage() {
   const typeBlock = stack(b, { name: 'Typography', w: 1472, gap: 14 });
   eyebrow(typeBlock, 'Typography', T.gold);
   const specimens = [
-    ['Display / 96 · Newsreader', 'Your Unfair Advantage.', 84, 'display', T.white, 96, -3],
-    ['H1 / 56 · Newsreader', 'Prove yours with a real credential.', 54, 'display', T.white, 104, -2],
-    ['H2 / 36 · Newsreader', 'Certifications for the work you actually do.', 36, 'display', T.white, 110, -1.5],
+    ['Display / 96 · Gilroy', 'Certifications for the work you do.', 84, 'display', T.white, 96, -3],
+    ['H1 / 56 · Gilroy', 'Prove yours with a real credential.', 54, 'display', T.white, 104, -2],
+    ['H2 / 36 · Gilroy', 'Certifications for the work you actually do.', 36, 'display', T.white, 110, -1.5],
     ['H3 / 20 · Gilroy SemiBold', 'What is assessed, how, and what evidence you leave with.', 20, 'semibold', T.white, 140, 0],
     ['Body / 16 · Gilroy', 'TCC CERT+ maps 70+ role-based AI certifications across 32 industries and four levels. Every credential is designed to be verified.', 16, 'body', T.ink2, 160, 0],
     ['Eyebrow / 11 · Gilroy Bold', 'CERT+ · ROLE-BASED CERTIFICATION', 11, 'bold', T.gold, 140, 16],
@@ -472,7 +472,7 @@ function foundationsPage() {
     caption(row, label, { w: 250, color: T.ink4, size: 11 });
     txt(row, sample, { role, size, color, lh, ls, w: 1160 });
   });
-  caption(typeBlock, 'Display: Newsreader (local / Google). UI and body: Gilroy, fallback Inter. Serif italic is reserved for one emphasis per heading.', { color: T.ink4, size: 12 });
+  caption(typeBlock, 'All type: Gilroy, fallback Inter. One family across display, headings, UI and body.', { color: T.ink4, size: 12 });
 
   const scale = stack(b, { name: 'Spacing & radius', w: 1472, gap: 12 });
   eyebrow(scale, 'Spacing · radius · elevation', T.gold);

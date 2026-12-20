@@ -32,7 +32,7 @@ const twitterCard = '<meta name="twitter:card" content="summary_large_image" />'
 const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
 const cssPages = '/assets/css/tcc-theme-pages.css';
 const cssDesign = '/assets/css/tcc-design-system.css?v=20261220a';
-const cssGold = '/assets/css/tcc-gold-theme.css?v=20261221e';
+const cssGold = '/assets/css/tcc-gold-theme.css?v=20261221g';
 
 const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="${cssMain}" />
@@ -42,7 +42,7 @@ const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode 
 
 const jsTheme = '/assets/js/tcc-theme.js';
 const jsDesign = '/assets/js/tcc-design-system.js?v=20261220a';
-const jsGold = '/assets/js/tcc-gold-theme.js?v=20261221e';
+const jsGold = '/assets/js/tcc-gold-theme.js?v=20261221g';
 
 const jsTag = `<!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="${jsTheme}" defer></script>

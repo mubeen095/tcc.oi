@@ -77,14 +77,7 @@ function hsHero(parent) {
   s.fills = [solid('#070604')];
   const row = stack(s, { row: true, w: 1128, gap: 40, align: 'CENTER' });
   const left = stack(row, { w: 660, gap: 16 });
-  eyebrow(left, 'The Coding Company · Learn AI. Prove it.', T.gold);
-  heading(left, 'Your Unfair', { size: 92, w: 660, lh: 92 });
-  txt(left, 'Advantage.', { role: 'displayItalic', size: 92, color: T.goldText, lh: 92, ls: -3 });
-  body(left, 'TCC connects role-based AI certification, original interview practice and career support in one clear pathway. Start with the free diagnostic, then choose the certification that matches the work you do.', { size: 16, w: 560, color: T.ink2 });
-  const actions = stack(left, { row: true, gap: 12, wrap: true, w: 640 });
-  button(actions, 'Take the 15-minute diagnostic', { kind: 'primary' });
-  button(actions, 'Find your certification', { kind: 'gold' });
-  caption(left, 'Free diagnostic · No account, card or phone number required · 12,386+ students trained & counting · 70+ role-based certifications across 32 industries', { color: T.ink4, size: 11 });
+  caption(left, 'Free diagnostic · No account, card or phone number required · 12,386+ students trained & counting · 13th cohort now open · 70+ role-based certifications across 32 industries', { color: T.ink4, size: 11 });
   txt(left, 'See how we verify every claim →', { role: 'semibold', size: 12, color: T.goldText });
   const media = stack(row, { name: 'Hero media', w: 420, h: 400, radius: 20, fill: '#101010', stroke: T.line, align: 'CENTER', justify: 'CENTER', gap: 10 });
   media.fills = [gradient('#0E1A3A', '#1A1407')];
@@ -97,25 +90,27 @@ function hsHero(parent) {
 function hsPartners(parent) {
   const s = stack(parent, { name: 'Home / Official partners', w: 1240, fill: T.canvas, pad: [40, 56, 44, 56], gap: 22, stroke: T.lineSoft });
   const head = stack(s, { w: 1128, gap: 6, align: 'CENTER' });
-  eyebrow(head, 'Official partners', T.ink4);
-  txt(head, 'A partner ecosystem, with stated scope.', { role: 'display', size: 30, color: T.white });
-  body(head, 'We work with tool and platform partners where it improves practice — and we say exactly what each partnership covers.', { w: 760, align: 'CENTER', color: T.ink3, size: 13 });
-  const marquee = stack(s, { name: 'Partner marquee · 12s linear loop', row: true, w: 1128, gap: 10, wrap: true, gapY: 10 });
-  ['OpenAI', 'Claude', 'Google', 'Microsoft', 'Meta', 'Lovable', 'ElevenLabs', 'Notion', 'Sarvam AI', 'Wispr Flow', 'Palantir', 'Razorpay'].forEach((n) => {
+  heading(head, 'Official partners', { size: 32, w: 760, align: 'CENTER' });
+  body(head, 'We work with tool and platform partners where it improves what learners can build. Partner marks do not accredit our assessments or guarantee outcomes.', { w: 760, align: 'CENTER', color: T.ink3, size: 13 });
+  const marquee = stack(s, { name: 'Partner logo marquee · 12s linear loop', row: true, w: 1128, gap: 10, wrap: true, gapY: 10 });
+  ['OpenAI', 'Lovable', 'Claude', 'Emergent', 'Webflow', 'Wix Studio', 'Duolingo', 'Fireflies.ai', 'Bluehost', 'Gusto'].forEach((n) => {
     const p = stack(marquee, { w: 172, h: 58, radius: 10, fill: T.surface, stroke: T.line, align: 'CENTER', justify: 'CENTER' });
     txt(p, n, { role: 'semibold', size: 13, color: T.ink2 });
   });
+  txt(head, 'A partner ecosystem, with stated scope.', { role: 'display', size: 28, color: T.white });
   const scopes = stack(s, { row: true, w: 1128, gap: 14, wrap: true, gapY: 14 });
   [
-    ['Tool access', 'Credits and workspaces for building real artifacts.'],
-    ['Applied practice', 'Partner tools used inside role workflows, not as ads.'],
-    ['Curriculum review', 'Where a partner reviews a module, we say so.'],
-    ['No placement claim', 'A partnership is never presented as a hiring guarantee.'],
-  ].forEach(([t, d]) => {
+    ['Lovable', 'Official Solutions Partner', 'We build and teach with Lovable.'],
+    ['Emergent', 'Solutions Partner', 'In Emergent’s partner network. Current status subject to confirmation.'],
+    ['OpenAI', 'Affiliate Partner', 'We use OpenAI models in parts of our curriculum and tooling.'],
+    ['Anthropic (Claude)', 'Affiliate Partner', 'We use Claude models in parts of our curriculum and simulations.'],
+  ].forEach(([t, tag, d]) => {
     const c = stack(scopes, { w: 271, gap: 6, pad: [16, 16, 16, 16], radius: 12, fill: T.surface, stroke: T.line });
     txt(c, t, { role: 'semibold', size: 12.5, color: T.white });
+    caption(c, tag.toUpperCase(), { color: T.goldText, size: 9, w: 240 });
     caption(c, d, { color: T.ink3, size: 11, w: 240 });
   });
+  caption(s, 'Read partner scope →  ·  No monetary value of tool credits or benefits is promised. Availability depends on partner terms at the time you start.', { color: T.ink4, size: 10.5 });
   return s;
 }
 
@@ -292,6 +287,7 @@ function hsFinalCta(parent) {
 
 const HOME_SECTIONS = [
   ['Hero', hsHero],
+  ['Official partners', hsPartners],
   ['Practice by company', hsPrep],
   ['Growth loop', hsGrowth],
   ['Not for everyone', hsNfe],

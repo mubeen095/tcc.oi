@@ -2137,8 +2137,7 @@ h1,
 h2,
 .rmg-heading,
 .rmg-drawer-title {
-  font-family: 'Instrument Serif', Georgia, serif !important;
-  font-weight: 400 !important;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif !important;
   letter-spacing: -0.02em;
 }
 
@@ -2154,14 +2153,13 @@ h1 .accent,
 h2 .accent,
 h1 .serif-i,
 h2 .serif-i {
-  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif !important;
   font-style: italic;
-  font-weight: 400 !important;
 }
 
 /* Wordmark: sidebar, mobile header, footer, roadmap footer (445 pages). */
 .brand-serif {
-  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif !important;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
