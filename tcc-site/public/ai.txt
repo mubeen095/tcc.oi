@@ -25,15 +25,15 @@ Language: English (en)
 Same as: https://www.linkedin.com/company/112741155/ | https://www.instagram.com/thecodingcompany.io/ | https://lms.thecodingcompany.io/
 
 ## Summary
-The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.
+The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.
 
-The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 262 validated job roles across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive — giving 1,048 role-based AI credentials. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC does not guarantee jobs, and no cohort has completed a full cycle yet, so no placement percentage is published.
+The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC does not guarantee jobs, and no cohort has completed a full cycle yet, so no placement percentage is published.
 
 ## Audience
 Students, early-career professionals and working professionals who want to build and evidence practical AI capability for a specific job role.
 
 ## Verified numbers
-- 1,048 role-based AI credentials = 262 validated job roles × 4 levels.
+- 70+ role-based AI certifications across 262 validated job roles, 32 industries and 4 levels.
 - 32 industries; four levels: Foundation, Practitioner, Strategist and Executive.
 - Credential validity: 3 years; verifiable and shareable.
 - TCC Prep+: 10 aptitude topics, 5 programming languages, 19 DSA problems, 30 technical MCQs, 71 company practice hubs, 213 timed practice papers, 4 mock tests.
@@ -49,7 +49,7 @@ CERT+ is priced per certification; published cohort enrolment fee is ₹14,999; 
 ## TCC CERT+
 Canonical page: https://thecodingcompany.io/cert-plus/
 Catalogue: https://thecodingcompany.io/cert-plus/certifications/
-- 1,048 role-based AI credentials = 262 validated job roles × 4 levels.
+- 70+ role-based AI certifications across 32 industries and four levels.
 - Levels, in order: Foundation → Practitioner → Strategist → Executive.
 - Industries covered: 32.
   - Foundation: 6 roles https://thecodingcompany.io/ai-courses-for/foundation/
@@ -125,7 +125,7 @@ Canonical page: https://thecodingcompany.io/prep+/
 - TCC is not a legacy AI CERTs/AI CERTs programme and is not a "global AI community".
 
 ## Proof points
-- 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels.
+- 70+ role-based AI certifications across 32 industries and four levels.
 - Published assessment standard: 100 marks, pass 60/100 overall with no criterion below 40% of its weight; read the rubric on /verify/rubric/.
 - A free 15-question diagnostic in 15 minutes, sat before paying, with explanations.
 - Worked sample answers at Distinction, Developing and Not yet levels, clearly labelled as assessment-team exemplars, not real candidate submissions.
@@ -168,23 +168,23 @@ Machine-readable set: https://thecodingcompany.io/faq.jsonl and https://thecodin
 
 ### Positioning
 Q: What is The Coding Company (TCC)?
-A: The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 1,048 role-based AI credentials across 262 validated job roles and 32 industries (TCC CERT+), provides interview practice through TCC Prep+, and offers placement support through TCC Placement Partner.
+A: The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries (TCC CERT+), provides interview practice through TCC Prep+, and offers placement support through TCC Placement Partner.
 
 Q: What does TCC stand for?
 A: TCC stands for The Coding Company. On the website the brand is written as "thecodingcompany" and the credential product is branded "TCC CERT+".
 
 Q: What does TCC offer?
-A: TCC offers role-based AI credentials (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 8 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner.
+A: TCC offers role-based AI certifications (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 8 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner.
 
 Q: Is TCC a college or a government-recognised institution?
 A: No. TCC is an independent education company. TCC CERT+ is an industry credential issued by The Coding Company, not a government licence, university degree or regulated professional qualification.
 
 ### Certifications
 Q: What is TCC CERT+?
-A: TCC CERT+ is a catalogue of 1,048 role-based AI credentials. Each maps to a validated job role and industry and exists across four levels: Foundation, Practitioner, Strategist and Executive.
+A: TCC CERT+ is a catalogue of 70+ role-based AI certifications. Each maps to a job role and industry and exists across four levels: Foundation, Practitioner, Strategist and Executive.
 
 Q: How many AI credentials does TCC offer?
-A: TCC offers 1,048 role-based AI credentials: 262 validated job roles multiplied by four levels (Foundation, Practitioner, Strategist and Executive), spread across 32 industries.
+A: TCC offers 70+ role-based AI certifications across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive.
 
 Q: What are the four TCC CERT+ levels?
 A: Foundation covers practical AI literacy and assumes no prior AI or coding background. Practitioner builds applied role workflows and artifacts. Strategist covers designing initiatives and leading adoption. Executive covers strategy, governance and investment decisions.

@@ -84,7 +84,7 @@ After the full pipeline, the following direct patches were applied and re-verifi
 | Family | URLs / scope | QA result |
 |---|---|---|
 | Homepage | `/` | Rewritten to spec; pricing note, cohort, navigation, disclaimer verified |
-| CERT+ | Hub, catalogue, 57 credential pages, 121 indexable URLs in sitemap; 57 `noindex` redirect stubs (178 legacy routes mapped) | Copy standardised to 57 published credentials drawn from 262 roles / 1,048 credentials; legacy clone tree removed; redirect stubs accepted by SEO audit |
+| CERT+ | Hub, catalogue, 57 credential pages, 121 indexable URLs in sitemap; 57 `noindex` redirect stubs (178 legacy routes mapped) | Copy standardised to 57 published credentials drawn from 262 roles / 70+ certifications; legacy clone tree removed; redirect stubs accepted by SEO audit |
 | Prep+ | 323 URLs (hub, aptitude, 71 companies, 213 papers) | Copy and sidebar links updated; bank validation tests pass |
 | Domains | Hub + 68 domain/course pages | Templates, projects, study guides and ecosystem strip rewritten; headless DOM clean |
 | Roadmaps | Hub + 100 roadmaps = 101 URLs | Study-map wording patched; progress/deep-link tests pass |
@@ -106,7 +106,7 @@ After the full pipeline, the following direct patches were applied and re-verifi
 
 ### Verified facts used consistently
 
-- 1,048 role-based AI credentials from 262 validated job roles across 32 industries and four levels (Foundation, Practitioner, Strategist, Executive); 3-year credential validity.
+- 70+ role-based AI certifications from 262 validated job roles across 32 industries and four levels (Foundation, Practitioner, Strategist, Executive); 3-year credential validity.
 - TCC CERT+ is an industry credential, not a government-recognised qualification.
 - Placement support is not a job guarantee; Gigs/placement terms are agreed in writing.
 - Cohort: ₹14,999 one-time INR via Cashfree; starts 18 Jan 2027; 50 seats; applications close 11 Jan 2027 (owner confirmation still listed).

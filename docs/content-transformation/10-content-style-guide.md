@@ -69,7 +69,7 @@ We write like an experienced operator explaining a decision to a smart colleague
 | TCC Outcomes / Outcomes | Placement report, results page |
 | Foundation, Practitioner, Strategist, Executive | foundation level, practitioner tier (lowercase) |
 | role-based credential | role certificate, micro-certification, nano-degree |
-| 262 validated job roles · 1,048 credentials | "262 credentials", "500+ courses", "thousands of certifications" |
+| 262 validated job roles · 70+ certifications | "262 credentials", "500+ courses", "thousands of certifications" |
 | role artifact | "capstone project" only when describing a course; artifacts are assessed outputs |
 | published rubric | scoring criteria, marking scheme (use "marking rubric" sparingly) |
 
@@ -114,7 +114,7 @@ We write like an experienced operator explaining a decision to a smart colleague
 ## 5. Evidence, numbers and claims
 
 1. **Every number has an owner and a source.** Use only numbers in `09-claim-verification-register.md`.
-2. **Standard counts:** 1,048 credentials; 262 validated job roles; 32 industries; 4 levels; 3-year validity; 71 company practice hubs; 213 timed papers; 10 aptitude topics; 5 languages; 19 DSA problems; 30 technical MCQs; 4 mock tests; 100 roadmaps; 8 guides / 7 topics; 15-question diagnostic.
+2. **Standard counts:** 70+ certifications; 262 validated job roles; 32 industries; 4 levels; 3-year validity; 71 company practice hubs; 213 timed papers; 10 aptitude topics; 5 languages; 19 DSA problems; 30 technical MCQs; 4 mock tests; 100 roadmaps; 8 guides / 7 topics; 15-question diagnostic.
 3. **Goals are labelled goals.** "Our published goal is 10,000 offer letters per year" — never "we place 10,000 students".
 4. **No invented evidence.** No testimonials, ratings, logos, salary figures, placement percentages, partner endorsements, accreditations or founding stories without written approval.
 5. **Explain the boundary next to the benefit.** If a credential is not a government qualification, say so on the same page; if support is not a job guarantee, say so near the CTA.
@@ -246,7 +246,7 @@ Keep disclaimers readable: standard body size, not hidden in collapsed accordion
 - [ ] H1 is concrete; heading order H1 → H2 → H3 is valid.
 - [ ] Every claim matches the claim verification register; no new unverified number, price, duration, testimonial, logo or partner.
 - [ ] Price/eligibility/refund conditions are accurate and linked to the governing page.
-- [ ] Product counts consistent (1,048 credentials / 262 roles / 32 industries / 4 levels).
+- [ ] Product counts consistent (70+ certifications / 262 roles / 32 industries / 4 levels).
 - [ ] No legacy AI CERTs/AICERTs text, no placeholders, no unverified staff/boards/testimonials.
 - [ ] CTAs have descriptive labels and working destinations; primary action obvious.
 - [ ] At least one internal link to a related product and one trust/verification link.

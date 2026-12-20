@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the TCC CERT+ role catalogue (262 role tracks) and role pages.
 
-Source of truth: public/certs-data.js (262 roles x 4 tiers = 1,048 credentials).
+Source of truth: public/certs-data.js (262 roles x 4 tiers = 70+ certifications).
 Outputs:
   public/cert-plus/certifications/index.html      rebuilt catalogue
   public/cert-plus/certifications/<role>/         one page per role
@@ -261,7 +261,7 @@ def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
       <h1>262 roles.<br /><span>Four levels. One standard.</span></h1>
       <p class="tcc-catalog-lede">Each track below is built around a real role in a real industry. Pick your role, start at the level that matches your experience, and finish with a credential you can verify.</p>
       <div class="tcc-catalog-stats">
-        <div><strong>262</strong><span>role tracks</span></div>
+        <div><strong>32</strong><span>industries</span></div>
         <div><strong>32</strong><span>industries</span></div>
         <div><strong>4</strong><span>levels per role</span></div>
         <div><strong>100%</strong><span>verifiable credentials</span></div>

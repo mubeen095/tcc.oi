@@ -798,7 +798,7 @@ const ARTICLES = [
         html: `<p>Across 262 roles and 32 industries, that mapping is the spine of the whole program. Start by finding <a href="/ai-courses-for/">the hub for your industry</a>, identify the tier that matches your experience, and work backwards from there.</p>`,
       },
       {
-        html: `<div class="a-cta reveal"><div class="ct-t">See how TCC Placement Partner works</div><p class="ct-d">Portfolio building, role-aligned positioning, interview readiness and employer connections, with a published goal of 10,000 offer letters per year.</p><div class="ct-row"><a class="btn btn-sm" href="/placement/">Explore Placement Partner</a><a class="btn btn-ghost btn-sm" href="/cert-plus/">Browse 1,048 certifications</a></div></div>`,
+        html: `<div class="a-cta reveal"><div class="ct-t">See how TCC Placement Partner works</div><p class="ct-d">Portfolio building, role-aligned positioning, interview readiness and employer connections, with a published goal of 10,000 offer letters per year.</p><div class="ct-row"><a class="btn btn-sm" href="/placement/">Explore Placement Partner</a><a class="btn btn-ghost btn-sm" href="/cert-plus/">Browse 70+ certifications</a></div></div>`,
       },
     ],
     faq: [
@@ -1068,7 +1068,7 @@ const ARTICLES = [
         html: `<p>Once you have the credential, the last mile is the same for everyone: make sure the work is visible before you apply anywhere. That is what <a href="/placement/">TCC Placement Partner</a> is built around, proof first, positioning second, introductions last.</p>`,
       },
       {
-        html: `<div class="a-cta reveal"><div class="ct-t">Find the certification that names your job.</div><p class="ct-d">1,048 role-based AI certifications across 262 roles and 32 industries, in four tiers from Foundation to Executive.</p><div class="ct-row"><a class="btn btn-sm" href="/cert-plus/">Browse the catalogue</a><a class="btn btn-ghost btn-sm" href="/ai-courses-for/">Browse by industry</a></div></div>`,
+        html: `<div class="a-cta reveal"><div class="ct-t">Find the certification that names your job.</div><p class="ct-d">70+ role-based AI certifications across 262 roles and 32 industries, in four tiers from Foundation to Executive.</p><div class="ct-row"><a class="btn btn-sm" href="/cert-plus/">Browse the catalogue</a><a class="btn btn-ghost btn-sm" href="/ai-courses-for/">Browse by industry</a></div></div>`,
       },
     ],
     faq: [
@@ -1086,7 +1086,7 @@ const ARTICLES = [
       },
       {
         q: 'How many roles does TCC CERT+ cover?',
-        a: 'TCC CERT+ covers 262 roles across 32 industries, with four certification tiers per role, 1,048 certifications in total. Each role also has an industry hub page describing what the AI version of that role looks like.',
+        a: 'TCC CERT+ covers 70+ role-based AI certifications across 32 industries, each offered at four levels. Each certification also has an industry hub page describing what the AI version of that role looks like.',
       },
       {
         q: 'Do employers recognise role-based AI certifications?',
@@ -1096,7 +1096,7 @@ const ARTICLES = [
     cta: {
       title: 'Stop collecting certificates nobody opens.',
       desc: 'Choose the credential that names your job title and ends in work you can show.',
-      primary: 'Browse 1,048 certifications',
+      primary: 'Browse 70+ certifications',
       primaryHref: '/cert-plus/',
       secondary: 'Browse by industry',
       secondaryHref: '/ai-courses-for/',

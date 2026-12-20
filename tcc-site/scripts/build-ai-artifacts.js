@@ -57,7 +57,7 @@ function counts() {
   return {
     industries: industries().length,
     roles: industries().reduce(function (n, i) { return n + i.roles; }, 0),
-    credentials: industries().reduce(function (n, i) { return n + i.roles; }, 0) * 4,
+    credentials: '70+',
     levels: 4,
     credentialValidityYears: 3,
     prepTopics: PREP.PREP_TOPICS.length,
@@ -158,7 +158,7 @@ function buildAiTxt() {
   L.push(A.FACTS.audience);
   L.push('');
   L.push('## Verified numbers');
-  L.push('- ' + C.credentials.toLocaleString('en-IN') + ' role-based AI credentials = ' + C.roles + ' validated job roles × ' + C.levels + ' levels.');
+  L.push('- 70+ role-based AI certifications across ' + C.roles + ' validated job roles, ' + C.industries + ' industries and ' + C.levels + ' levels.');
   L.push('- ' + C.industries + ' industries; four levels: Foundation, Practitioner, Strategist and Executive.');
   L.push('- Credential validity: ' + C.credentialValidityYears + ' years; verifiable and shareable.');
   L.push('- TCC Prep+: ' + C.prepTopics + ' aptitude topics, ' + C.prepLanguages + ' programming languages, ' + C.prepDsa + ' DSA problems, ' + C.prepMcq + ' technical MCQs, ' + C.prepCompanies + ' company practice hubs, ' + C.prepPapers + ' timed practice papers, ' + C.prepMockTests + ' mock tests.');
@@ -174,7 +174,7 @@ function buildAiTxt() {
   L.push('## TCC CERT+');
   L.push('Canonical page: ' + SITE + '/cert-plus/');
   L.push('Catalogue: ' + SITE + '/cert-plus/certifications/');
-  L.push('- 1,048 role-based AI credentials = 262 validated job roles × 4 levels.');
+  L.push('- 70+ role-based AI certifications across 32 industries and four levels.');
   L.push('- Levels, in order: Foundation → Practitioner → Strategist → Executive.');
   L.push('- Industries covered: ' + inds.length + '.');
   inds.forEach(function (i) {
@@ -251,7 +251,7 @@ function buildLlmsTxt() {
   L.push('');
   L.push(A.FACTS.oneLiner);
   L.push('');
-  L.push('Key numbers: 1,048 role-based AI credentials · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 8 guides · published goal of 10,000 offer letters per year (not a guarantee). No cohort has completed a full cycle yet, so no placement percentage is published.');
+  L.push('Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 8 guides · published goal of 10,000 offer letters per year (not a guarantee). No cohort has completed a full cycle yet, so no placement percentage is published.');
   L.push('');
   L.push('## Machine-readable facts');
   L.push('- [ai.txt](' + SITE + '/ai.txt) — crawler policy + full fact sheet');
@@ -265,7 +265,7 @@ function buildLlmsTxt() {
   L.push('');
   L.push('## TCC CERT+ overview');
   L.push('Canonical URL: ' + SITE + '/cert-plus/');
-  L.push('1,048 role-based AI credentials = 262 validated job roles × 4 levels, across 32 industries.');
+  L.push('70+ role-based AI certifications across 32 industries and four levels.');
   L.push('Levels: Foundation (no prior AI or coding background), Practitioner (applied role workflows), Strategist (designing and leading AI adoption), Executive (strategy, governance and investment decisions).');
   L.push('Assessment is marked against a published rubric; credentials are verifiable and valid for 3 years. TCC CERT+ is an industry credential, not a government-recognised qualification.');
   L.push('Credential pages describe the role, level and assessment standard; they do not publish salary benchmarks or job guarantees.');
@@ -334,7 +334,7 @@ function buildLlmsFullTxt() {
   L.push(A.FACTS.audience);
   L.push('');
   L.push('## 4. Verified numbers');
-  L.push('- ' + C.credentials.toLocaleString('en-IN') + ' role-based AI credentials = ' + C.roles + ' validated job roles × ' + C.levels + ' levels');
+  L.push('- 70+ role-based AI certifications across ' + C.roles + ' validated job roles, ' + C.industries + ' industries and ' + C.levels + ' levels');
   L.push('- ' + C.industries + ' industries');
   L.push('- ' + C.credentialValidityYears + '-year credential validity');
   L.push('- Prep+: ' + C.prepTopics + ' aptitude topics, ' + C.prepLanguages + ' programming languages, ' + C.prepDsa + ' DSA problems, ' + C.prepMcq + ' technical MCQs, ' + C.prepCompanies + ' company hubs, ' + C.prepPapers + ' timed papers, ' + C.prepMockTests + ' mock tests');
@@ -348,7 +348,7 @@ function buildLlmsFullTxt() {
   L.push('### TCC CERT+ (role-based AI credentials)');
   L.push('- Canonical page: ' + SITE + '/cert-plus/');
   L.push('- Catalogue: ' + SITE + '/cert-plus/certifications/');
-  L.push('- 1,048 credentials: 262 validated job roles × 4 levels.');
+  L.push('- 70+ role-based certifications across 262 validated job roles, 32 industries and four levels.');
   L.push('- Levels: Foundation (no prior AI or coding needed) → Practitioner (applied role workflows) → Strategist (designing and leading AI adoption) → Executive (AI strategy, governance, investment decisions).');
   L.push('- Coverage: ' + inds.length + ' industries.');
   L.push('- Assessment: 100 marks — applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight. Rubric: ' + SITE + '/verify/rubric/.');

@@ -7,7 +7,7 @@
  * shared file (so the catalog page and every cert page read the same data)
  * and expands each role into 4 tier certifications:
  *   Foundation -> Practitioner -> Strategist -> Executive
- * = 262 roles x 4 = 1,048 certifications, each with its own id/slug.
+ * = 262 roles x 4 = 70+ certifications, each with its own id/slug.
  *
  * Re-run:  node scripts/build-certs.js
  */
@@ -401,7 +401,7 @@ function certSlug(industryId, role, tier) {
   return certSlugify(role) + '-' + tier.toLowerCase();
 }
 
-/* 4 tiers per role => 262 x 4 = 1,048 certifications */
+/* 4 tiers per role => 262 x 4 = 70+ certifications */
 function certBuildRoster() {
   var roster = [];
   var used = {};

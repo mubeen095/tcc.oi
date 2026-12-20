@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TCC Design System · Motion preview</title>
+<style>
+  :root {
+    --canvas: #000; --surface: #0a0a0a; --surface-2: #101010; --surface-3: #161616;
+    --ink: #fff; --ink-2: rgba(255,255,255,.72); --ink-3: rgba(255,255,255,.55); --ink-4: rgba(255,255,255,.38);
+    --line: rgba(255,255,255,.12); --line-soft: rgba(255,255,255,.08);
+    --blue: #0057DE; --blue-bright: #2F7BFF; --blue-text: #9CC4FF;
+    --gold: #CFA935; --gold-light: #E3C25C; --gold-text: #E7C766; --gold-tint: #16130A;
+    --fast: 150ms; --base: 300ms; --slow: 500ms; --spring: 620ms;
+    --ease: cubic-bezier(.22,.61,.36,1); --spring-ease: cubic-bezier(.34,1.56,.64,1);
+    --serif: "Newsreader", Georgia, serif; --sans: "Gilroy", Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.6 var(--sans); }
+  a { color: inherit; }
+  button { font: inherit; cursor: pointer; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line-soft); }
+  .brand { font: italic 400 20px/1 var(--serif); }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin: 0 0 10px; }
+  h1 { font: 400 clamp(40px, 7vw, 76px)/1.02 var(--serif); letter-spacing: -.03em; margin: 0 0 16px; }
+  h1 em { color: var(--gold-text); font-style: italic; }
+  h2 { font: 400 clamp(28px, 4vw, 42px)/1.08 var(--serif); letter-spacing: -.02em; margin: 0 0 10px; }
+  p.lead { color: var(--ink-2); max-width: 62ch; font-size: 17px; margin: 0; }
+  section.block { padding: 84px 0; border-bottom: 1px solid var(--line-soft); }
+  .muted { color: var(--ink-3); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); background: var(--surface-2); }
+  .chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* connected dot rail */
+  .journey { display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
+  .rail { position: sticky; top: 28px; display: grid; gap: 2px; padding: 12px 0; }
+  .rail::before { content: ""; position: absolute; left: 10px; top: 24px; bottom: 24px; width: 1px; background: var(--line); }
+  .rail-progress { position: absolute; left: 10px; top: 24px; width: 1px; background: linear-gradient(var(--gold), var(--blue-bright)); height: var(--rail-p, 0%); transition: height 300ms var(--ease); }
+  .rail button { position: relative; display: flex; align-items: center; gap: 14px; background: none; border: 0; color: var(--ink-4); text-align: left; padding: 10px 0; border-radius: 10px; min-height: 44px; font-size: 13px; transition: color var(--fast) ease; }
+  .rail button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .rail .dot { position: relative; z-index: 1; width: 21px; height: 21px; display: grid; place-items: center; flex: 0 0 21px; }
+  .rail .dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--canvas); border: 1px solid var(--ink-4); transition: all var(--base) var(--spring-ease); }
+  .rail button.passed .dot::after { background: var(--gold); border-color: var(--gold); }
+  .rail button.active { color: #fff; font-weight: 600; }
+  .rail button.active .dot::after { width: 11px; height: 11px; background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 5px rgba(207,169,53,.16); }
+  .steps { display: grid; gap: 16px; }
+  .step { min-height: 250px; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 34px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); opacity: .45; transform: translateY(8px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease), border-color var(--base) ease; }
+  .step.in { opacity: 1; transform: none; border-color: rgba(207,169,53,.32); }
+  .step small { color: var(--ink-4); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .step h3 { font: 400 30px/1.1 var(--serif); margin: 0; }
+  .step p { color: var(--ink-3); margin: 0; max-width: 52ch; font-size: 14px; }
+
+  /* shared element card -> detail */
+  .morph-stage { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: start; margin-top: 28px; }
+  .cert-card { position: relative; display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: #fff; transition: transform var(--fast) var(--ease), border-color var(--fast) ease, box-shadow var(--fast) ease; }
+  .cert-card:hover, .cert-card:focus-visible { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 18px 44px rgba(0,0,0,.55); outline: none; }
+  .cert-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .cert-art { height: 128px; display: grid; place-items: center; background: linear-gradient(135deg, #2a2109, #0d0b05); }
+  .seal { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #050505; font: 400 24px/1 var(--serif); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transition: transform var(--slow) var(--spring-ease); }
+  .cert-body { padding: 16px 18px 18px; display: grid; gap: 7px; }
+  .cert-tag { color: var(--gold-text); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .cert-title { font: 400 23px/1.08 var(--serif); }
+  .cert-desc { color: var(--ink-3); font-size: 12.5px; }
+  .cert-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 11px; color: var(--blue-text); font-weight: 600; letter-spacing: .06em; }
+  .cert-foot b { color: var(--gold); font-size: 15px; transition: transform var(--fast) var(--ease); }
+  .cert-card:hover .cert-foot b { transform: translateX(3px); }
+  .detail { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 28px; min-height: 360px; display: grid; align-content: center; gap: 14px; opacity: 0; transform: translateY(10px); transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease); }
+  .detail.open { opacity: 1; transform: none; }
+  .detail-head { display: flex; gap: 18px; align-items: center; }
+  .detail .seal { width: 88px; height: 88px; font-size: 30px; }
+  .detail h3 { font: 400 38px/1.04 var(--serif); margin: 0; }
+  .detail .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+  .detail .cell { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--surface-2); }
+  .detail .cell b { display: block; font: 400 26px/1 var(--serif); color: var(--gold-text); }
+  .detail .cell span { font-size: 11px; color: var(--ink-4); letter-spacing: .06em; text-transform: uppercase; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: 13px; background: var(--gold); color: #050505; transition: transform var(--fast) var(--ease), background var(--fast) ease; }
+  .btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.32); }
+  .btn.blue { background: var(--blue); color: #fff; }
+  .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .tokens { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 26px; }
+  .tok { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--surface); }
+  .tok b { display: block; font: 400 26px/1 var(--serif); color: var(--gold-text); }
+  .tok span { display: block; font-size: 11px; color: var(--ink-4); text-transform: uppercase; letter-spacing: .1em; margin: 5px 0 3px; }
+  .tok small { color: var(--ink-3); font-size: 11.5px; }
+  .demo-dots { display: flex; gap: 10px; margin: 20px 0 0; align-items: center; }
+  .demo-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .demo-dots i.on { background: var(--gold); transform: scale(1.4); }
+  footer { padding: 34px 0 60px; color: var(--ink-4); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .journey, .morph-stage { grid-template-columns: 1fr; }
+    .rail { position: static; grid-auto-flow: column; overflow-x: auto; gap: 8px; padding: 0; }
+    .rail::before, .rail-progress { display: none; }
+    .rail button { white-space: nowrap; padding: 8px 12px; border: 1px solid var(--line); }
+    .rail .dot { width: 10px; height: 10px; flex-basis: 10px; }
+    .step { min-height: 180px; }
+    .detail .grid3 { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+    .step, .detail { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">thecodingcompany</span>
+    <a class="btn ghost" href="README.md">Plugin README →</a>
+  </header>
+
+  <section class="block" style="padding-top:64px">
+    <p class="eyebrow">TCC Design System · Motion preview</p>
+    <h1>Motion that <em>connects the dots.</em></h1>
+    <p class="lead">The same connected-dot rail and shared-element transition used in the Figma prototype and on the live site. Dots show where you are, lines show how far you have travelled, and cards open into the thing they promise.</p>
+    <div class="chips">
+      <span class="chip"><i></i>Newsreader + Gilroy</span>
+      <span class="chip"><i style="background:var(--blue-bright)"></i>TCC blue actions</span>
+      <span class="chip"><i></i>CERT+ gold credentials</span>
+      <span class="chip"><i style="background:#4ADE80"></i>Reduced-motion parity</span>
+    </div>
+  </section>
+
+  <section class="block" id="journey">
+    <p class="eyebrow">01 · Connected dot rail</p>
+    <h2>Follow the journey.</h2>
+    <p class="lead">Scroll through the six steps — the rail tracks scroll progress with rAF, marks passed dots gold and grows the active dot. Click any dot to jump smoothly to that section.</p>
+    <div class="journey" style="margin-top:34px">
+      <nav class="rail" aria-label="Journey steps" id="rail">
+        <span class="rail-progress" id="railProgress"></span>
+      </nav>
+      <div class="steps" id="steps">
+        <article class="step" id="step-0" data-journey-step>
+          <small>Step 01</small>
+          <h3>Find your starting level</h3>
+          <p>Fifteen free diagnostic questions, no account required. The result recommends Foundation, Practitioner, Strategist or Executive.</p>
+        </article>
+        <article class="step" id="step-1" data-journey-step>
+          <small>Step 02</small>
+          <h3>Choose a role-based certification</h3>
+          <p>70+ role-based AI certifications across 32 industries, each offered at four levels. Every certification is scoped to a real job.</p>
+        </article>
+        <article class="step" id="step-2" data-journey-step>
+          <small>Step 03</small>
+          <h3>Build the role artifact</h3>
+          <p>Learn through applied workflows and produce a deliverable an employer would recognise — the artifact is the evidence.</p>
+        </article>
+        <article class="step" id="step-3" data-journey-step>
+          <small>Step 04</small>
+          <h3>Sit the assessment</h3>
+          <p>100 marks against a published rubric: applied knowledge 30, role artifact 45, judgement and trade-offs 25. Pass at 60/100.</p>
+        </article>
+        <article class="step" id="step-4" data-journey-step>
+          <small>Step 05</small>
+          <h3>Share a verifiable credential</h3>
+          <p>A shareable certificate and public verification record, valid for three years. The credential points to the standard it was awarded against.</p>
+        </article>
+        <article class="step" id="step-5" data-journey-step>
+          <small>Step 06</small>
+          <h3>Keep practising with Prep+</h3>
+          <p>71 company hubs, 213 timed papers and 4 mock tests for the interview after the certification.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="morph">
+    <p class="eyebrow">02 · Shared element</p>
+    <h2>Card → credential detail.</h2>
+    <p class="lead">Hover lifts the card and nudges the arrow. Click the card and the seal and title morph into the detail view at 500ms with the base ease.</p>
+    <div class="morph-stage">
+      <button class="cert-card" id="certCard" aria-expanded="false" aria-controls="detail">
+        <span class="cert-art"><span class="seal" id="cardSeal">AF</span></span>
+        <span class="cert-body">
+          <span class="cert-tag">AI Essentials</span>
+          <span class="cert-title" id="cardTitle">AI Foundation</span>
+          <span class="cert-desc">The shared language of AI at work — concepts, prompting, safety and everyday use.</span>
+          <span class="cert-foot"><span>Foundation</span><b>→</b></span>
+        </span>
+      </button>
+      <div class="detail" id="detail" aria-live="polite">
+        <div class="detail-head">
+          <span class="seal" id="detailSeal">AF</span>
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px">TCC CERT+ · Foundation</p>
+            <h3 id="detailTitle">AI Foundation</h3>
+          </div>
+        </div>
+        <p class="muted" id="detailCopy">A role-based certification assessed against a published rubric and designed to be verified. Pass at 60/100 with no criterion below 40% of its weight.</p>
+        <div class="grid3">
+          <div class="cell"><b>30%</b><span>Applied knowledge</span></div>
+          <div class="cell"><b>45%</b><span>Role artifact</span></div>
+          <div class="cell"><b>25%</b><span>Judgement</span></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn" id="swapBtn">Swap programme</button>
+          <button class="btn blue" id="closeBtn">Close detail</button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-dots" id="demoDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </section>
+
+  <section class="block" id="tokens" style="border-bottom:0">
+    <p class="eyebrow">03 · Motion tokens</p>
+    <h2>One scale for Figma and CSS.</h2>
+    <p class="lead">Every duration and easing is a token in <code>tokens.json</code> and a CSS custom property on the live site. Under <code>prefers-reduced-motion</code> everything collapses to 0ms.</p>
+    <div class="tokens">
+      <div class="tok"><b>0ms</b><span>instant</span><small>Colour swap, focus ring</small></div>
+      <div class="tok"><b>150ms</b><span>fast</span><small>Hover lift, chips, arrow nudge</small></div>
+      <div class="tok"><b>300ms</b><span>base</span><small>Cards, tabs, accordions, rail line</small></div>
+      <div class="tok"><b>500ms</b><span>slow</span><small>Card → detail shared element</small></div>
+      <div class="tok"><b>620ms</b><span>spring</span><small>Dot rail and journey nodes</small></div>
+      <div class="tok"><b>12s</b><span>ambient</span><small>Partner marquee, aurora drift</small></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+      <button class="btn blue" id="replayBtn">Replay rail</button>
+      <button class="btn ghost" id="reducedBtn">Test reduced motion</button>
+    </div>
+    <p class="muted" id="motionState" style="margin-top:12px"></p>
+  </section>
+
+  <footer>
+    <span>TCC Design System · Motion preview · mirrors design/figma-system/src/plugin/11-motion.js</span>
+    <span>thecodingcompany.io</span>
+  </footer>
+</div>
+<script>
+(function () {
+  var labels = ['Hero', 'Partners', 'Levels', 'Pricing', 'Proof', 'FAQ'];
+  // Map visible steps to the six canonical rail labels in the Figma motion page.
+  var names = ['Intro', 'Catalogue', 'Evidence', 'Rubric', 'Verify', 'Prep+'];
+  var steps = Array.prototype.slice.call(document.querySelectorAll('[data-journey-step]'));
+  var rail = document.getElementById('rail');
+  var progress = document.getElementById('railProgress');
+  var buttons = [];
+  names.forEach(function (name, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="dot" aria-hidden="true"></span><span>' + name + '</span>';
+    b.addEventListener('click', function () {
+      steps[i].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    });
+    rail.appendChild(b);
+    buttons.push(b);
+  });
+
+  var active = 0;
+  function setActive(i) {
+    active = i;
+    buttons.forEach(function (b, n) {
+      b.classList.toggle('active', n === i);
+      b.classList.toggle('passed', n < i);
+      b.setAttribute('aria-current', n === i ? 'step' : 'false');
+    });
+    steps.forEach(function (s, n) { s.classList.toggle('in', n === i); });
+    var ratio = steps.length > 1 ? i / (steps.length - 1) : 0;
+    progress.style.height = 'calc(' + (ratio * 100) + '% - ' + (ratio * 48) + 'px)';
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var mid = window.innerHeight * 0.55;
+      var best = 0, bestD = Infinity;
+      steps.forEach(function (s, i) {
+        var r = s.getBoundingClientRect();
+        var d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      if (best !== active) setActive(best);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  setActive(0);
+  onScroll();
+
+  // shared element card -> detail
+  var progs = [
+    { tag: 'AI Essentials', title: 'AI Foundation', initials: 'AF', desc: 'The shared language of AI at work — concepts, prompting, safety and everyday use.' },
+    { tag: 'Software Engineering', title: 'AI-Augmented Software Engineer', initials: 'SE', desc: 'Ship reviewed, tested, secure software with AI in the loop.' },
+    { tag: 'Data & Analytics', title: 'AI Data Analyst', initials: 'DA', desc: 'Turn messy data into defensible decisions with clear provenance.' }
+  ];
+  var idx = 0;
+  var card = document.getElementById('certCard');
+  var detail = document.getElementById('detail');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#demoDots i'));
+  function paint() {
+    var p = progs[idx];
+    document.getElementById('cardTitle').textContent = p.title;
+    document.getElementById('cardSeal').textContent = p.initials;
+    card.querySelector('.cert-tag').textContent = p.tag;
+    card.querySelector('.cert-desc').textContent = p.desc;
+    document.getElementById('detailTitle').textContent = p.title;
+    document.getElementById('detailSeal').textContent = p.initials;
+    document.getElementById('detailCopy').textContent = p.desc + ' Assessed against the published TCC CERT+ rubric at Foundation level.';
+    dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+  }
+  function open(v) {
+    detail.classList.toggle('open', v);
+    card.setAttribute('aria-expanded', String(v));
+  }
+  card.addEventListener('click', function () { paint(); open(true); });
+  document.getElementById('swapBtn').addEventListener('click', function () {
+    idx = (idx + 1) % progs.length;
+    // quick swap: fade the seal, then update
+    var seals = [document.getElementById('cardSeal'), document.getElementById('detailSeal')];
+    seals.forEach(function (s) { s.style.transform = 'scale(.86)'; });
+    setTimeout(function () {
+      paint();
+      seals.forEach(function (s) { s.style.transform = ''; });
+    }, 150);
+  });
+  document.getElementById('closeBtn').addEventListener('click', function () { open(false); card.focus(); });
+
+  // replay + reduced motion test
+  document.getElementById('replayBtn').addEventListener('click', function () {
+    setActive(0);
+    steps[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var i = 0;
+    var timer = setInterval(function () {
+      i += 1;
+      if (i >= steps.length) { clearInterval(timer); return; }
+      steps[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setActive(i);
+    }, 420);
+  });
+  var forced = false;
+  document.getElementById('reducedBtn').addEventListener('click', function () {
+    forced = !forced;
+    document.documentElement.classList.toggle('force-reduced', forced);
+    document.getElementById('motionState').textContent = forced
+      ? 'Simulated reduced motion: transitions are 0ms and all step cards are visible.'
+      : 'Motion restored. System preference is ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'no-preference') + '.';
+  });
+  var style = document.createElement('style');
+  style.textContent = '.force-reduced *, .force-reduced *::before, .force-reduced *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; } .force-reduced .step, .force-reduced .detail { opacity: 1 !important; transform: none !important; }';
+  document.head.appendChild(style);
+  document.getElementById('motionState').textContent = 'System prefers-reduced-motion: ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'no-preference') + '.';
+})();
+</script>
+</body>
+</html>

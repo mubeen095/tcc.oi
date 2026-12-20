@@ -36,7 +36,7 @@ Every substantial page follows the same underlying argument, compressed or expan
 
 | Page family | Core message | Audience | Primary CTA | Required proof / boundary |
 |---|---|---|---|---|
-| Homepage | TCC connects role-based AI learning, practice and career support into one checkable pathway | All; students first | Take the diagnostic / Explore CERT+ | 1,048 credentials · 262 roles · 32 industries · no job guarantee |
+| Homepage | TCC connects role-based AI learning, practice and career support into one checkable pathway | All; students first | Take the diagnostic / Explore CERT+ | 70+ certifications · 262 roles · 32 industries · no job guarantee |
 | CERT+ hub | Prove AI capability for your actual role, at the right level | Students, professionals, leaders | Find your certification | Catalogue counts, assessment/verification links, not a government licence |
 | CERT+ catalogue & credential pages | One role, four levels, one verifiable standard | Role seekers / professionals | View/explore credential / talk to team | Role-specific outcomes, level, rubric; no invented price, duration or proctoring claim |
 | CERT+ short courses / role guides | Focused applied learning that leads to a credential | Learners needing a short route | Browse certifications | Short courses are not automatically certification |
@@ -103,10 +103,10 @@ Not every small page needs all 13 sections, but the logic must hold.
 The Coding Company (TCC) is an AI education company offering role-based certifications, interview practice and career support for students and professionals across India.
 
 ### Medium company description (50–60 words)
-The Coding Company (TCC) connects AI learning with practical application and career advancement. Through TCC CERT+, it offers 1,048 role-based AI credentials across 262 job roles and 32 industries. Prep+ provides original interview practice, while Placement Partner supports eligible learners with portfolio, resume and interview readiness. TCC publishes its assessment standards and outcomes rules openly.
+The Coding Company (TCC) connects AI learning with practical application and career advancement. Through TCC CERT+, it offers 70+ role-based AI certifications across 32 industries. Prep+ provides original interview practice, while Placement Partner supports eligible learners with portfolio, resume and interview readiness. TCC publishes its assessment standards and outcomes rules openly.
 
 ### Long company description (100–120 words)
-The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. Its role-based certification catalogue, TCC CERT+, maps 262 validated job roles across 32 industries to four levels: Foundation, Practitioner, Strategist and Executive. Learners can prepare with Prep+, an original practice library covering aptitude, programming, DSA, technical concepts, company patterns and mock tests. TCC Placement Partner provides structured career support to eligible learners, while Gigs, Projects, Roadmaps and the 100 Club support proof-building and community learning. TCC is not a government-accredited institution and does not guarantee employment. It publishes its assessment rubric, assessment format, partner scopes and outcome publication rules on its website.
+The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. Its role-based certification catalogue, TCC CERT+, maps 70+ role-based AI certifications across 32 industries to four levels: Foundation, Practitioner, Strategist and Executive. Learners can prepare with Prep+, an original practice library covering aptitude, programming, DSA, technical concepts, company patterns and mock tests. TCC Placement Partner provides structured career support to eligible learners, while Gigs, Projects, Roadmaps and the 100 Club support proof-building and community learning. TCC is not a government-accredited institution and does not guarantee employment. It publishes its assessment rubric, assessment format, partner scopes and outcome publication rules on its website.
 
 ### Certification disclaimer (short)
 TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence or a regulated professional qualification.
@@ -141,7 +141,7 @@ TCC publishes outcome metrics only when its fixed publication rule is met. No co
 
 **CERT+**
 - What is TCC CERT+?
-- How many credentials does CERT+ include? (1,048 credentials across 262 roles, 32 industries, 4 levels)
+- How many credentials does CERT+ include? (70+ certifications across 262 roles, 32 industries, 4 levels)
 - Which level should I start at?
 - How is CERT+ assessed?
 - How long is a CERT+ credential valid? (3 years; renewal terms confirmed separately)

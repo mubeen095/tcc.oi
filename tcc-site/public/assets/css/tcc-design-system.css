@@ -1,0 +1,361 @@
+/* ============================================================================
+ * TCC Design System v1 — live layer
+ *
+ * Additive only: tokens, accessible focus rings, the connected-dot journey
+ * rail, subtle section reveal, card micro-interactions and shared-element
+ * view transitions. Loaded last on every public page, after the page family's
+ * own stylesheet, so existing layouts and shells stay untouched.
+ *
+ * Tokens mirror design/figma-system/tokens.json and the Figma plugin:
+ *   TCC blue #0057DE for core actions · CERT+ gold #CFA935 for credentials
+ *   Newsreader (display serif) + Gilroy (sans), Inter fallback
+ *   fast 150ms · base 300ms · slow 500ms · spring 620ms
+ * ==========================================================================*/
+
+:root {
+  /* Brand accents */
+  --tcc-ds-blue: #0057DE;
+  --tcc-ds-blue-bright: #2F7BFF;
+  --tcc-ds-blue-text: #9CC4FF;
+  --tcc-ds-gold: #CFA935;
+  --tcc-ds-gold-light: #E3C25C;
+  --tcc-ds-gold-text: #E7C766;
+  --tcc-ds-gold-tint: #16130A;
+
+  /* Surfaces and ink (dark baseline; light overrides below) */
+  --tcc-ds-canvas: #000000;
+  --tcc-ds-surface: #0a0a0a;
+  --tcc-ds-surface-2: #101010;
+  --tcc-ds-surface-3: #161616;
+  --tcc-ds-ink: #ffffff;
+  --tcc-ds-ink-2: rgba(255, 255, 255, 0.72);
+  --tcc-ds-ink-3: rgba(255, 255, 255, 0.55);
+  --tcc-ds-ink-4: rgba(255, 255, 255, 0.38);
+  --tcc-ds-line: rgba(255, 255, 255, 0.12);
+  --tcc-ds-line-soft: rgba(255, 255, 255, 0.08);
+  --tcc-ds-focus: #2F7BFF;
+
+  /* Typography */
+  --tcc-ds-font-serif: 'Newsreader', 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --tcc-ds-font-sans: 'Gilroy', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape */
+  --tcc-ds-radius-sm: 10px;
+  --tcc-ds-radius-md: 16px;
+  --tcc-ds-radius-lg: 20px;
+  --tcc-ds-radius-pill: 999px;
+
+  /* Motion */
+  --tcc-ds-dur-instant: 0ms;
+  --tcc-ds-dur-fast: 150ms;
+  --tcc-ds-dur-base: 300ms;
+  --tcc-ds-dur-slow: 500ms;
+  --tcc-ds-dur-spring: 620ms;
+  --tcc-ds-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --tcc-ds-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Journey rail */
+  --tcc-ds-rail-dot: rgba(255, 255, 255, 0.38);
+  --tcc-ds-rail-line: rgba(255, 255, 255, 0.12);
+  --tcc-ds-rail-label-bg: rgba(10, 10, 10, 0.94);
+  --tcc-ds-rail-label-ink: #ffffff;
+}
+
+html[data-theme="light"] {
+  --tcc-ds-canvas: #f7f7f5;
+  --tcc-ds-surface: #ffffff;
+  --tcc-ds-surface-2: #f0efec;
+  --tcc-ds-surface-3: #e8e6e1;
+  --tcc-ds-ink: #0a0a0a;
+  --tcc-ds-ink-2: #3d3d3d;
+  --tcc-ds-ink-3: #5f5f5f;
+  --tcc-ds-ink-4: #7a7a7a;
+  --tcc-ds-line: rgba(0, 0, 0, 0.12);
+  --tcc-ds-line-soft: rgba(0, 0, 0, 0.08);
+  --tcc-ds-focus: #0057DE;
+  --tcc-ds-rail-dot: rgba(0, 0, 0, 0.38);
+  --tcc-ds-rail-line: rgba(0, 0, 0, 0.14);
+  --tcc-ds-rail-label-bg: rgba(255, 255, 255, 0.96);
+  --tcc-ds-rail-label-ink: #0a0a0a;
+}
+
+/* CERT+ credential surfaces use the gold accent for focus and progress. */
+body.certplus-shell,
+body.tcc-cert-surface {
+  --tcc-ds-focus: #E3C25C;
+}
+
+/* --------------------------------------------------------------------------
+ * 1. Accessible focus ring — visible on keyboard, quiet on pointer.
+ * ------------------------------------------------------------------------*/
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--tcc-ds-focus);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Typography helpers (mirror the Figma text styles).
+ * ------------------------------------------------------------------------*/
+.tcc-ds-serif {
+  font-family: var(--tcc-ds-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.tcc-ds-eyebrow {
+  font-family: var(--tcc-ds-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tcc-ds-gold-text);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Connected-dot journey rail.
+ *
+ * Built by tcc-design-system.js on pages with 3+ meaningful sections. A dot
+ * per section, a line that fills gold→blue as you scroll, and a label that
+ * appears on hover or keyboard focus. Hidden below 960px so it never sits on
+ * top of tablet or phone content.
+ * ------------------------------------------------------------------------*/
+.tcc-journey {
+  --tcc-journey-p: 0;
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right, 0px));
+  top: 50%;
+  z-index: 880;
+  display: none;
+  padding: 10px 4px;
+  transform: translateY(-50%);
+  font-family: var(--tcc-ds-font-sans);
+  opacity: 0;
+  transition: opacity var(--tcc-ds-dur-base) var(--tcc-ds-ease);
+}
+.tcc-journey.is-ready {
+  opacity: 1;
+}
+.tcc-journey-inner {
+  position: relative;
+}
+.tcc-journey-track {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  left: 13px;
+  width: 1px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--tcc-ds-rail-line);
+  pointer-events: none;
+}
+.tcc-journey-fill {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: block;
+  height: calc(var(--tcc-journey-p) * 100%);
+  background: linear-gradient(to bottom, var(--tcc-ds-gold), var(--tcc-ds-blue-bright));
+  transition: height var(--tcc-ds-dur-base) var(--tcc-ds-ease);
+}
+.tcc-journey-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tcc-journey-list li {
+  margin: 0;
+  padding: 0;
+}
+.tcc-journey-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tcc-journey-dot:focus-visible {
+  outline: 2px solid var(--tcc-ds-focus);
+  outline-offset: 1px;
+}
+.tcc-journey-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tcc-ds-canvas);
+  box-shadow: inset 0 0 0 1px var(--tcc-ds-rail-dot);
+  transition:
+    width var(--tcc-ds-dur-base) var(--tcc-ds-spring),
+    height var(--tcc-ds-dur-base) var(--tcc-ds-spring),
+    background-color var(--tcc-ds-dur-base) var(--tcc-ds-ease),
+    box-shadow var(--tcc-ds-dur-base) var(--tcc-ds-ease);
+}
+.tcc-journey-dot.is-passed .tcc-journey-mark {
+  background: var(--tcc-ds-gold);
+  box-shadow: inset 0 0 0 1px var(--tcc-ds-gold);
+}
+.tcc-journey-dot.is-active .tcc-journey-mark {
+  width: 12px;
+  height: 12px;
+  background: var(--tcc-ds-gold);
+  box-shadow:
+    inset 0 0 0 1px var(--tcc-ds-gold),
+    0 0 0 5px rgba(207, 169, 53, 0.16);
+}
+.tcc-journey-dot[data-cert="true"].is-active .tcc-journey-mark {
+  box-shadow:
+    inset 0 0 0 1px var(--tcc-ds-gold),
+    0 0 0 5px rgba(207, 169, 53, 0.22);
+}
+.tcc-journey-label {
+  position: absolute;
+  top: 50%;
+  right: 34px;
+  max-width: 240px;
+  padding: 5px 11px;
+  overflow: hidden;
+  border: 1px solid var(--tcc-ds-line);
+  border-radius: var(--tcc-ds-radius-pill);
+  background: var(--tcc-ds-rail-label-bg);
+  color: var(--tcc-ds-rail-label-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition:
+    opacity var(--tcc-ds-dur-fast) var(--tcc-ds-ease),
+    transform var(--tcc-ds-dur-fast) var(--tcc-ds-ease);
+}
+.tcc-journey-dot:hover .tcc-journey-label,
+.tcc-journey-dot:focus-visible .tcc-journey-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (min-width: 960px) {
+  .tcc-journey {
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Section reveal — applied by JS only after the observer is wired, so
+ *    content is never hidden when JS is off or reduced motion is requested.
+ * ------------------------------------------------------------------------*/
+.tcc-ds-reveal-pending {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.tcc-ds-reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--tcc-ds-dur-slow) var(--tcc-ds-ease),
+    transform var(--tcc-ds-dur-slow) var(--tcc-ds-ease);
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Card micro-interactions.
+ * :where() keeps specificity at one class so each page family's own resting
+ * and hover styles still win where they already exist.
+ * ------------------------------------------------------------------------*/
+:where(.cp-card, .rec-card, .rm-card, .prep-card, .ladder-card, .loop-card, .pj-card) {
+  transition:
+    transform var(--tcc-ds-dur-fast) var(--tcc-ds-ease),
+    border-color var(--tcc-ds-dur-fast) var(--tcc-ds-ease),
+    box-shadow var(--tcc-ds-dur-fast) var(--tcc-ds-ease),
+    background-color var(--tcc-ds-dur-fast) var(--tcc-ds-ease);
+}
+:where(.cp-card, .rec-card, .rm-card, .prep-card, .ladder-card, .loop-card, .pj-card):active {
+  transform: translateY(-1px) scale(0.995);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.rm-card, .rec-card, .prep-card, .ladder-card, .loop-card, .pj-card):hover {
+    transform: translateY(-4px);
+  }
+  :where(.rm-card):hover .rm-card-arrow,
+  :where(.rec-card):hover .rec-go,
+  :where(.prep-card):hover .pc-go {
+    transform: translateX(3px);
+  }
+  .cp-card:hover {
+    border-color: var(--tcc-ds-gold);
+  }
+}
+:where(.rm-card-arrow, .rec-go, .pc-go) {
+  transition: transform var(--tcc-ds-dur-fast) var(--tcc-ds-ease);
+}
+
+/* Gold selection on credential pages; blue elsewhere keeps the dual accent. */
+body.certplus-shell ::selection,
+body.tcc-cert-surface ::selection {
+  background: var(--tcc-ds-gold);
+  color: #050505;
+}
+body:not(.certplus-shell) ::selection {
+  background: var(--tcc-ds-blue);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Shared-element transitions across page navigations where supported.
+ *    Chrome/Edge cross-document View Transitions give the card → detail feel;
+ *    browsers without it keep an instant, flicker-free navigation.
+ * ------------------------------------------------------------------------*/
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--tcc-ds-dur-base);
+  animation-timing-function: var(--tcc-ds-ease);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Reduced motion parity — mirrors the Figma reduced-motion board.
+ * ------------------------------------------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .tcc-journey,
+  .tcc-journey-fill,
+  .tcc-journey-mark,
+  .tcc-journey-label,
+  .tcc-ds-reveal-pending,
+  .tcc-ds-reveal-in,
+  :where(.cp-card, .rec-card, .rm-card, .prep-card, .ladder-card, .loop-card, .pj-card),
+  :where(.rm-card-arrow, .rec-go, .pc-go) {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+  .tcc-ds-reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms !important;
+  }
+}

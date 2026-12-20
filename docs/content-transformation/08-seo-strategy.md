@@ -26,7 +26,7 @@ Success is measured by: indexed TCC-owned URLs, unique titles/descriptions, rank
 | Duplicate title groups | 1 (legacy security pages) | Legacy pages removed; generated titles unique |
 | Thin pages (<300 words) | 47 | Rewritten or consolidated; utility/redirect pages noindexed |
 | Blog category duplicate titles | 5 categories | Unique title/description/H1 per category |
-| 262 vs 1,048 credential mismatch | CERT+ hub, industry pages, AI facts | Standardised everywhere |
+| 262 vs 70+ credential mismatch | CERT+ hub, industry pages, AI facts | Standardised everywhere |
 | Unverified partner/credential claims | Homepage, legacy CERT+ | Replaced with scoped partner disclosure and verified facts |
 
 ---
@@ -208,8 +208,8 @@ TCC publishes large generated families (credential pages, company practice paper
 | URL | Title | Meta description |
 |---|---|---|
 | `/` | Role-Based AI Certifications & Interview Prep | TCC | Learn AI for your role, practise with original company papers and build a credential employers can check. Explore TCC CERT+, Prep+ and Placement Partner. |
-| `/cert-plus/` | TCC CERT+ | Role-Based AI Certifications | 1,048 role-based AI credentials across 262 job roles, 32 industries and four levels. Explore TCC CERT+ and see how capability is assessed and verified. |
-| `/cert-plus/certifications/` | All CERT+ Role-Based AI Credentials | TCC | Browse 262 role tracks and 1,048 TCC CERT+ credentials across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive. |
+| `/cert-plus/` | TCC CERT+ | Role-Based AI Certifications | 70+ role-based AI certifications across 32 industries and four levels. Explore TCC CERT+ and see how capability is assessed and verified. |
+| `/cert-plus/certifications/` | All CERT+ Role-Based AI Credentials | TCC | Browse 70+ TCC CERT+ certifications across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive. |
 | `/prep+/` | Interview & Placement Preparation | TCC Prep+ | Original practice for aptitude, programming, DSA, technical MCQs, company patterns and mock tests. 71 company hubs, 213 timed papers and worked solutions. |
 | `/diagnostic/` | Free 15-Minute Placement Diagnostic | TCC | Take a free 15-question, 15-minute diagnostic covering quantitative, reasoning, technical and data interpretation. Get an instant score with worked explanations. |
 | `/placement/` | TCC Placement Partner | Career Support for Students | Portfolio, resume, interview and employer-connection support for eligible Indian college students. Placement support, not a job guarantee. |

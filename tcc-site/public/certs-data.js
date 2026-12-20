@@ -1383,7 +1383,7 @@ function certSlug(industryId, role, tier) {
   return certSlugify(role) + '-' + tier.toLowerCase();
 }
 
-/* 4 tiers per role => 262 x 4 = 1,048 certifications */
+/* 4 tiers per role => 262 x 4 = 70+ certifications */
 function certBuildRoster() {
   var roster = [];
   var used = {};

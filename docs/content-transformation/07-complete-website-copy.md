@@ -44,7 +44,7 @@ The Coding Company is an independent education company. We are not affiliated wi
 **Hero paragraph:** TCC connects role-based AI certification, original interview practice and career support in one clear pathway. Start with a free readiness check, build capability for the work you do or want to do, and earn evidence you can defend.  
 **Primary CTA:** Take the 15-minute diagnostic  
 **Secondary CTA:** Find your certification  
-**Trust line:** Free diagnostic · No account, card or phone number required · 1,048 role-based credentials across 262 job roles
+**Trust line:** Free diagnostic · No account, card or phone number required · 70+ role-based certifications across 32 industries
 
 **Partner section**  
 **H2:** A partner ecosystem, with stated scope.  
@@ -69,7 +69,7 @@ The Coding Company is an independent education company. We are not affiliated wi
 **H2:** One pathway. Six practical ways in.  
 **Paragraph:** You do not have to buy everything to start. Use the free tools to find your baseline, then choose a credential, practice library or career programme that matches your goal.  
 **Cards:**  
-1. **TCC CERT+** — Role-based AI credentials across 262 job roles, 32 industries and four levels. Prove capability for the work you do. → Find your certification  
+1. **TCC CERT+** — Role-based AI certifications across 32 industries and four levels. Prove capability for the work you do. → Find your certification  
 2. **Prep+** — Six practice tracks, 71 company hubs and 213 timed TCC papers with worked solutions. → Open Prep+  
 3. **TCC Diagnostic** — 15 questions in 15 minutes, scored instantly with explanations. → Take the diagnostic  
 4. **TCC Placement Partner** — Portfolio, resume and interview support for eligible learners. Not a job guarantee. → Check eligibility  
@@ -78,7 +78,7 @@ The Coding Company is an independent education company. We are not affiliated wi
 
 **Path section**  
 **H2:** Four CERT+ levels. One standard of proof.  
-**Paragraph:** TCC CERT+ covers 262 validated job roles across 32 industries, with four credentials per role: Foundation, Practitioner, Strategist and Executive. Every credential is designed to show what you can do — and how you would handle the trade-offs.  
+**Paragraph:** TCC CERT+ covers 70+ role-based AI certifications across 32 industries, with four credentials per role: Foundation, Practitioner, Strategist and Executive. Every credential is designed to show what you can do — and how you would handle the trade-offs.  
 **Level row:** Foundation — practical AI literacy for any professional · Practitioner — applied role workflows and artifacts · Strategist — designing initiatives and leading adoption · Executive — strategy, governance and investment decisions.  
 **Link:** Explore the CERT+ catalogue
 
@@ -101,7 +101,7 @@ The Coding Company is an independent education company. We are not affiliated wi
 2. **Which TCC product should I start with?** If you are unsure, take the free 15-minute diagnostic. If you want interview practice, open Prep+. If you want a credential for a specific role, search the CERT+ catalogue. If you want structured placement support, check Placement Partner eligibility first.  
 3. **Is TCC a college or a government-recognised institution?** No. TCC is an independent education company. TCC CERT+ is an industry credential, not a government licence, university degree or regulated professional qualification.  
 4. **Does TCC guarantee a job?** No. TCC provides learning, practice, assessment and placement support. Employers make hiring decisions. Our published goal of 10,000 offer letters per year is a goal, not a guarantee.  
-5. **How many credentials does TCC CERT+ include?** 1,048 credentials: 262 validated job roles, each offered at four levels, across 32 industries.  
+5. **How many credentials does TCC CERT+ include?** 70+ certifications across 32 industries, each offered at four levels.  
 6. **Is Prep+ free?** Every question, exercise and mock test on Prep+ is available while you prepare. TCC CERT+ and Placement Partner are separate paid programmes.  
 7. **Can I use Prep+ without buying a certification?** Yes. Prep+ is open practice. You can use it alongside a credential or on its own.  
 8. **Who is eligible for Placement Partner?** Indian college students and early-career candidates who have completed a relevant TCC CERT+ credential or TCC in-depth course and meet the portfolio-readiness criteria.  
@@ -118,19 +118,19 @@ The Coding Company is an independent education company. We are not affiliated wi
 ## 2. TCC CERT+ hub — `/cert-plus/`
 
 **SEO title:** TCC CERT+ | Role-Based AI Certifications  
-**Meta description:** 1,048 role-based AI credentials across 262 job roles, 32 industries and four levels. Explore TCC CERT+ and see how capability is assessed and verified.  
+**Meta description:** 70+ role-based AI certifications across 32 industries and four levels. Explore TCC CERT+ and see how capability is assessed and verified.  
 **Primary keyword:** role-based AI certification  
 **Intent:** Commercial investigation.  
 **Primary audience:** Students, early-career and working professionals; secondary: managers, training partners.
 
 **Eyebrow:** TCC CERT+  
 **H1:** Every role is becoming an AI role. Prove yours with a real credential.  
-**Hero paragraph:** TCC CERT+ maps 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels — Foundation, Practitioner, Strategist and Executive. Start with the role you have, or the one you want next.  
+**Hero paragraph:** TCC CERT+ maps 70+ role-based AI certifications across 32 industries and four levels — Foundation, Practitioner, Strategist and Executive. Start with the role you have, or the one you want next.  
 **Primary CTA:** Explore all certifications  
 **Secondary CTA:** Talk to the CERT+ team  
 **Trust line:** Industry credentials issued by The Coding Company. Not a government licence or regulated qualification.
 
-**Stat band:** 1,048 role-based credentials · 262 validated job roles · 32 industries · 4 certification levels
+**Stat band:** 70+ role-based certifications · 262 validated job roles · 32 industries · 4 certification levels
 
 **Section: Who it is for**  
 **H2:** Built for learners, teams and training partners.  
@@ -139,7 +139,7 @@ The Coding Company is an independent education company. We are not affiliated wi
 
 **Section: Find your role**  
 **H2:** Find your role. See your credential.  
-**Paragraph:** TCC CERT+ covers 262 validated job roles across 32 industries. Each role has four levels, so you can start at the level that matches your experience and move up as your responsibilities grow.  
+**Paragraph:** TCC CERT+ covers 70+ role-based AI certifications across 32 industries. Each role has four levels, so you can start at the level that matches your experience and move up as your responsibilities grow.  
 **Support line:** Not sure which level fits? Take the 15-minute diagnostic.  
 **Feature cards:**  
 - **Search by job title** — Type the role you have or want. We map common titles to the closest validated role.  
@@ -154,7 +154,7 @@ The Coding Company is an independent education company. We are not affiliated wi
 **Link:** See how assessment and verification work (`/verify/`)
 
 **Section: Catalogue preview**  
-**H2:** 262 role tracks. 32 industries. Four levels.  
+**H2:** 70+ certifications. 32 industries. Four levels.  
 **Intro:** Role-based credentials built for the work people actually do. Browse by industry or search the full catalogue. *(Industry cards retain data-driven counts, e.g., "21 role tracks in this industry" — not "credentials in this industry". Example roles remain as in `certs-data.js`.)*  
 **CTA:** Open the full catalogue (`/cert-plus/certifications/`)
 
@@ -184,10 +184,10 @@ Cards: Role-based certifications vs generic certificates · How to get an AI int
 ### 3.1 Catalogue index — `/cert-plus/certifications/`
 
 **SEO title:** All CERT+ Role-Based AI Credentials | TCC  
-**Meta description:** Browse 262 role tracks and 1,048 TCC CERT+ credentials across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive.  
+**Meta description:** Browse 70+ TCC CERT+ certifications across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive.  
 **H1:** Find the credential for your role.  
 **Lede:** Each track below is built around a real role in a real industry. Choose your role, start at the level that matches your experience, and finish with a credential designed to be verified.  
-**Stats:** 1,048 credentials · 262 role tracks · 32 industries · 4 levels per role  
+**Stats:** 70+ certifications · 262 role tracks · 32 industries · 4 levels  
 **Search placeholder:** Search roles, industries or credentials  
 **Helper copy:** Every role track runs Foundation, Practitioner, Strategist and Executive. Not sure where to start? Take the diagnostic.  
 **Filters:** keep labels and behaviour.
@@ -863,9 +863,9 @@ Keep 8 article URLs. Shared intro line: "This guide is part of TCC's practical c
 **Meta description:** Explore role-based AI credentials for 32 industries, from marketing and finance to healthcare, software and manufacturing. Find the TCC CERT+ track for your work.  
 **Primary keyword:** AI courses by industry, role-based AI certification  
 **H1:** AI courses and credentials for your industry.  
-**Lede:** Generic AI courses teach the same tools to everyone. TCC CERT+ maps 262 validated job roles across 32 industries to four levels, giving 1,048 role-based credentials built around the work people actually do. Start with your industry or search the catalogue.  
+**Lede:** Generic AI courses teach the same tools to everyone. TCC CERT+ maps 70+ role-based AI certifications across 32 industries and four levels, built around the work people actually do. Start with your industry or search the catalogue.  
 **Industry grid:** keep 32 industry links and labels.  
-**CTA:** Explore all 1,048 TCC CERT+ credentials · Take the 15-minute diagnostic  
+**CTA:** Explore all 70+ TCC CERT+ certifications · Take the 15-minute diagnostic  
 **Section: Why role-based beats generic**  
 **H2:** Start with your job, not the tool.  
 **Paragraph:** A marketer learns AI for campaign planning and creative testing. An HR lead learns AI for screening, onboarding and policy drafting. A finance analyst learns AI for forecasting and reconciliation. Role-based learning starts from the tasks, decisions and outcomes your role owns.  
@@ -963,7 +963,7 @@ Retain the DPDP Act 2023-aligned policy sections: data fiduciary, data collected
 
 Rewrite `data/ai-answers.js` and regenerate `ai.txt`, `llms.txt`, `llms-full.txt`, `llms.json`, `faq.jsonl` with:
 - Canonical entity: The Coding Company (TCC), independent AI education and career-readiness company, Hyderabad, India.
-- Verified numbers: 1,048 role-based credentials; 262 validated job roles; 32 industries; 4 levels; 3-year credential validity; Prep+ counts; 100 roadmaps; 8 guides; 10,000 offer-letter annual goal (goal, not guarantee); no cohort outcome data yet; ₹14,999 cohort fee where published.
+- Verified numbers: 70+ role-based certifications; 262 validated job roles; 32 industries; 4 levels; 3-year credential validity; Prep+ counts; 100 roadmaps; 8 guides; 10,000 offer-letter annual goal (goal, not guarantee); no cohort outcome data yet; ₹14,999 cohort fee where published.
 - Canonical URLs: `/cert-plus/` (not `/bootcamps/`) for CERT+; `/placement/`; `/prep+/`; `/verify/`; `/outcomes/`; `/partners/`; `/enrol/`.
 - Remove: "global AI community", "in-depth AI courses" if not clearly verified as standalone, "650 common job titles" (not verified), salary benchmark claims on credential pages, "internships" as a guaranteed product, "interviews" generic, any AI CERTs/legacy claims.
 - Pricing statement: "CERT+ is priced per certification; published cohort enrolment fee is ₹14,999; some programme fees are confirmed in writing after eligibility review."

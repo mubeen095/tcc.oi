@@ -73,7 +73,7 @@ Needs work:
 - `/outcomes/` final breadcrumb points to `/contact/`.
 - Blog `BlogPosting.headline` values differ from visible H1s.
 - Blog `wordCount` values are overstated.
-- Numeric claims (`1,048` credentials, `262` roles, `32` industries) appear in organization/AI artifacts but need a clear crawlable evidence page or softer wording.
+- Numeric claims (`70+` credentials, `262` roles, `32` industries) appear in organization/AI artifacts but need a clear crawlable evidence page or softer wording.
 - `JobPosting.validThrough` dates need monitoring.
 
 ### Internal linking and crawlability

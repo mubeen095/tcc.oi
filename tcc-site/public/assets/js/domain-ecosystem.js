@@ -45,7 +45,7 @@
 
   var CARDS = [
     { n: '01', t: 'Domains', d: 'A planning guide to how this field connects to practical AI work and role-based study routes.', href: null, tag: 'You are here' },
-    { n: '02', t: 'CERT+', d: 'Role-based AI credentials: 1,048 across 262 validated job roles, 32 industries and four levels. Separate paid product.', href: '/cert-plus/' },
+    { n: '02', t: 'CERT+', d: 'Role-based AI certifications: 70+ across 32 industries and four levels. Separate paid product.', href: '/cert-plus/' },
     { n: '03', t: 'Prep+', d: 'Original practice for aptitude, programming, DSA, technical MCQs, company patterns and mock tests. Open to start.', href: '/prep+/' },
     { n: '04', t: 'Placement Partner', d: 'Structured readiness and interview practice. Placement support is not a job guarantee.', href: '/placement/' },
     { n: '05', t: 'Gigs', d: 'Short-term paid work when opportunities are listed. Scope and pay are agreed in writing before work starts.', href: '/gigs/' },

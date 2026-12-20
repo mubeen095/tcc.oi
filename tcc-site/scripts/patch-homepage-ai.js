@@ -51,7 +51,7 @@ const orgGraph = {
         name: 'TCC CERT+',
         credentialCategory: 'certification',
         description:
-          '1,048 role-based AI certifications across 262 job roles and 32 industries, issued in four tiers: Foundation, Practitioner, Strategist and Executive.'
+          '70+ role-based AI certifications across 262 job roles and 32 industries, issued in four tiers: Foundation, Practitioner, Strategist and Executive.'
       }
     },
     {

@@ -215,7 +215,7 @@ function rolesIndex() {
       }), 3)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Full catalogue</span><h2 class="cp-h2">Looking beyond these <em>eight guides?</em></h2><p class="cp-sub" style="margin-bottom:20px">TCC CERT+ maps 262 validated job roles across 32 industries and four levels, giving 1,048 role-based credentials. Browse the catalogue or start with your industry.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/certifications/">Open the catalogue</a><a class="btn btn-primary-outline" href="/ai-courses-for/">Browse by industry</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">Full catalogue</span><h2 class="cp-h2">Looking beyond these <em>eight guides?</em></h2><p class="cp-sub" style="margin-bottom:20px">TCC CERT+ maps 262 validated job roles across 32 industries and four levels, with 70+ role-based certifications. Browse the catalogue or start with your industry.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/certifications/">Open the catalogue</a><a class="btn btn-primary-outline" href="/ai-courses-for/">Browse by industry</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">Independent credential</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0 0 12px">TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence, university degree or regulated professional qualification.</p>' + C.note('These role guides describe capability expectations. Employers make hiring decisions.') + '</div></div>',
       { cream: true }
     ) +
@@ -357,7 +357,7 @@ const GUIDES = [
     dek: 'What changes between the four CERT+ levels — and how to choose the one that matches your work now.',
     kicker: 'Levels',
     sections: [
-      ['Four levels, one standard of proof', 'Every validated role in TCC CERT+ has four credentials: Foundation, Practitioner, Strategist and Executive. That gives 1,048 role-based credentials from 262 validated job roles across 32 industries. The levels describe increasing responsibility, not just increasing tool skill.'],
+      ['Four levels, one standard of proof', 'Every TCC CERT+ certification is offered at four levels: Foundation, Practitioner, Strategist and Executive. The catalogue covers 70+ role-based certifications across 32 industries. The levels describe increasing responsibility, not just increasing tool skill.'],
       ['Foundation: practical AI literacy', 'Foundation covers the shared language of AI at work: what models can and cannot do, safe use, prompting fundamentals and one repeatable workflow. It suits anyone who needs to use AI responsibly and does not assume a technical background. Assessment is closed-book.'],
       ['Practitioner: applied role workflows', 'Practitioner asks you to apply AI to the real tasks of your role and produce an artifact a colleague or reviewer could inspect. Assessment allows AI tools with required disclosure; you are marked on verification and judgement, not on whether you used a tool.'],
       ['Strategist: design and adoption', 'Strategist is for people who design initiatives, lead adoption or own systems and risk in a domain. Expect to work on trade-offs across teams, governance and measurement. The assessment includes a written case response and a defence of your decisions.'],
@@ -398,7 +398,7 @@ const GUIDES = [
       ['AI is changing what “qualified” looks like', 'Most job descriptions now mention AI, but the work differs by role. A finance analyst needs forecasting and control workflows; a security analyst needs threat triage and AI risk controls; a product designer needs prototyping and review judgement. A generic “AI for everyone” course cannot evidence all three.'],
       ['From tool knowledge to role capability', 'Role-based learning starts with the tasks, decisions and limits of a specific job. It asks what a competent person should be able to do, what trade-offs they should explain and what artifact would show their work. That makes assessment more concrete and feedback more useful.'],
       ['Why the level matters', 'Two people in the same role may need different depth. Foundation proves shared literacy; Practitioner proves applied workflows; Strategist proves ability to design initiatives and lead adoption; Executive proves judgement on direction, investment and governance. A credential that states its level is easier to interpret than a single generic badge.'],
-      ['How TCC CERT+ is structured', 'TCC CERT+ maps 262 validated job roles across 32 industries, with four credentials per role: 1,048 role-based credentials in total. Each credential is designed around the role, a level and a published assessment standard. Credential validity is three years; renewal terms are confirmed separately.'],
+      ['How TCC CERT+ is structured', 'TCC CERT+ maps 70+ role-based AI certifications across 32 industries, each offered at four levels. Each credential is designed around the role, a level and a published assessment standard. Credential validity is three years; renewal terms are confirmed separately.'],
       ['Read the evidence before you choose', 'Any credential is only useful if you can explain what it assessed and who stands behind it. TCC is an independent education company. TCC CERT+ is an industry credential issued by The Coding Company, not a government licence or regulated qualification, and it does not guarantee a job.']
     ],
     links: [
@@ -436,7 +436,7 @@ function guidesIndex() {
     C.ctaBand({
       label: 'Put it into practice',
       title: 'Find the credential that matches <em>your role.</em>',
-      text: 'Browse 262 validated job roles across 32 industries, or take the free diagnostic to see where to start.',
+      text: 'Browse 70+ role-based AI certifications across 32 industries, or take the free diagnostic to see where to start.',
       primary: ['Find your certification', '/cert-plus/certifications/'],
       secondary: ['Take the diagnostic', '/diagnostic/']
     });
@@ -632,12 +632,12 @@ function aboutPage() {
         C.btn('Explore certifications', '/cert-plus/certifications/'),
         C.btn('Verify our claims', '/verify/', 'outline')
       ),
-      art: C.sealArt('TCC', 'Executive', ['<strong>1,048</strong> credentials', '262 job roles', '32 industries'])
+      art: C.sealArt('TCC', 'Executive', ['<strong>70+</strong> credentials', '262 job roles', '32 industries'])
     }) +
     C.section(
       C.headBlock('What CERT+ is', 'One catalogue, four <em>levels.</em>')
-      + C.statRow([['1,048', 'Role-based credentials'], ['262', 'Validated job roles'], ['32', 'Industries'], ['4', 'Levels per role']]) +
-      '<p class="cp-sub" style="margin-top:24px">Every validated role has four credentials: Foundation, Practitioner, Strategist and Executive. A credential is designed to be shareable and verifiable, with a three-year validity. Renewal terms are confirmed separately.</p>'
+      + C.statRow([['70+', 'Role-based certifications'], ['3 yr', 'Credential validity'], ['32', 'Industries'], ['4', 'Levels per role']]) +
+      '<p class="cp-sub" style="margin-top:24px">Every certification is offered at four levels: Foundation, Practitioner, Strategist and Executive. A credential is designed to be shareable and verifiable, with a three-year validity. Renewal terms are confirmed separately.</p>'
     ) +
     C.section(
       C.headBlock('What CERT+ is not', 'Clear <em>boundaries.</em>') +
@@ -661,7 +661,7 @@ function aboutPage() {
     });
   return C.shell({
     title: 'About TCC CERT+ | Role-Based AI Credentials | TCC',
-    description: 'TCC CERT+ is an independent industry credential from The Coding Company: 1,048 role-based credentials across 262 job roles, 32 industries and four levels.',
+    description: 'TCC CERT+ is an independent industry credential from The Coding Company: 70+ role-based certifications across 32 industries and four levels.',
     canonical: C.BASE + '/cert-plus/about-us/',
     body: body,
     active: 'About'
@@ -684,7 +684,7 @@ function businessHome() {
       art: C.sealArt('B2B', 'Executive', ['<strong>Role-mapped</strong> tracks', '<strong>Assessed</strong> capability', 'Verifiable record'])
     }) +
     C.section(
-      C.statRow([['1,048', 'Role-based credentials', true], ['262', 'Job roles covered', true], ['32', 'Industries', true], ['4', 'Levels per role']]) +
+      C.statRow([['70+', 'Role-based certifications', true], ['3 yr', 'Credential validity', true], ['32', 'Industries', true], ['4', 'Levels per role']]) +
       '<p class="cp-note" style="text-align:center">Every credential maps to a role, a level and a published assessment standard.</p>'
     ) +
     C.section(
@@ -1271,7 +1271,7 @@ function hubPage() {
   const industries = CERT.industries || [];
   const roleTracks = industries.reduce(function (n, ind) { return n + (ind.roles ? ind.roles.length : 0); }, 0);
   const quick = [
-    { title: 'TCC CERT+', text: 'Role-based AI credentials across 262 job roles, 32 industries and four levels. Prove capability for the work you do.', href: '/cert-plus/certifications/', link: 'Find your certification', kicker: 'Credential' },
+    { title: 'TCC CERT+', text: 'Role-based AI certifications across 32 industries and four levels. Prove capability for the work you do.', href: '/cert-plus/certifications/', link: 'Find your certification', kicker: 'Credential' },
     { title: 'Prep+', text: 'Six practice tracks, 71 company hubs and 213 timed TCC papers with worked solutions.', href: '/prep+/companies/', link: 'Open Prep+', kicker: 'Practice' },
     { title: 'TCC Diagnostic', text: '15 questions in 15 minutes, scored instantly with explanations.', href: '/diagnostic/', link: 'Take the diagnostic', kicker: 'Free baseline' },
     { title: 'TCC Placement Partner', text: 'Portfolio, resume and interview support for eligible learners. Not a job guarantee.', href: '/placement/', link: 'Check eligibility', kicker: 'Career support' },
@@ -1299,28 +1299,28 @@ function hubPage() {
     C.pageHero({
       eyebrow: 'TCC CERT+',
       title: 'Every role is becoming an AI role. <em>Prove yours with a real credential.</em>',
-      lede: 'TCC CERT+ maps 1,048 role-based AI credentials across 262 validated job roles, 32 industries and four levels — Foundation, Practitioner, Strategist and Executive. Start with the role you have, or the one you want next.',
+      lede: 'TCC CERT+ maps 70+ role-based AI certifications across 32 industries and four levels — Foundation, Practitioner, Strategist and Executive. Start with the role you have, or the one you want next.',
       actions: C.actions(
         C.btn('Explore all certifications', '/cert-plus/certifications/'),
         C.btn('Talk to the CERT+ team', '/contact/', 'outline')
       ),
-      art: C.sealArt('CERT+', 'Executive', ['<strong>1,048</strong> credentials', '262 job roles', '32 industries', '4 levels'])
+      art: C.sealArt('CERT+', 'Executive', ['<strong>70+</strong> credentials', '262 job roles', '32 industries', '4 levels'])
     }) +
     C.section(
-      C.statRow([['1,048', 'Role-based credentials'], ['262', 'Validated job roles'], ['32', 'Industries'], ['4', 'Levels per role']]) +
+      C.statRow([['70+', 'Role-based certifications'], ['3 yr', 'Credential validity'], ['32', 'Industries'], ['4', 'Levels per role']]) +
       C.note('Industry credentials issued by The Coding Company. Not a government licence or regulated qualification.')
     ) +
     C.section(
       C.headBlock('Who it is for', 'Built for learners, teams and <em>training partners.</em>', 'Use CERT+ to structure your own AI development, map AI upskilling across a team, or add a role-based credential catalogue to your training offering. Every credential is tied to a job role, a level and a published assessment standard.') +
       C.cards([
-        { icon: 'book', title: 'Learners and professionals', text: 'Find the credential that matches the work you do or want to do next, and start at the level that fits your experience.' },
+        { icon: 'book', title: 'Learners and professionals', text: 'Find the certification that matches the work you do or want to do next, and start at the level that fits your experience.' },
         { icon: 'users', title: 'Teams and managers', text: 'Map AI upskilling to roles, set a shared standard and give learners a verifiable record.' },
         { icon: 'building', title: 'Training partners', text: 'Discuss adding role-based credentials to your programmes. Commercial scope is confirmed in writing.' }
       ], 3),
       { cream: true }
     ) +
     C.section(
-      C.headBlock('Find your role', 'Find your role. <em>See your credential.</em>', 'TCC CERT+ covers 262 validated job roles across 32 industries. Each role has four levels, so you can start at the level that matches your experience and move up as your responsibilities grow.') +
+      C.headBlock('Find your role', 'Find your role. <em>See your credential.</em>', 'TCC CERT+ covers 70+ role-based AI certifications across 32 industries. Each role has four levels, so you can start at the level that matches your experience and move up as your responsibilities grow.') +
       C.cards([
         { icon: 'target', title: 'Search by job title', text: 'Type the role you have or want. We map common titles to the closest validated role.', href: '/cert-plus/certifications/', link: 'Search the catalogue' },
         { icon: 'layers', title: 'Choose your level', text: 'Foundation for practical AI literacy; Practitioner for applied role workflows; Strategist for initiative design and adoption; Executive for strategy and governance.' },
@@ -1358,7 +1358,7 @@ function hubPage() {
       '<div class="cp-actions" style="margin-top:22px"><a class="btn btn-primary-outline" href="/cert-plus/blogs/">Read all CERT+ guides</a><a class="btn btn-primary-outline" href="/cert-plus/courses/">Explore short courses</a></div>'
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Business and partners</span><h2 class="cp-h2">Bring CERT+ to your team or <em>classroom.</em></h2><p class="cp-sub" style="margin-bottom:20px">Use CERT+ to structure AI upskilling across a workforce, or discuss adding role-based credentials to your training programmes. Commercial scope is confirmed in writing; no partnership, accreditation or endorsement is implied by this page.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/business-home/">Explore CERT+ for business</a><a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a></div></div><div class="x-panel"><span class="x-kicker">CERT+ at a glance</span><ul class="x-list x-list--tight"><li>1,048 role-based credentials</li><li>262 validated job roles across 32 industries</li><li>Four levels: Foundation, Practitioner, Strategist, Executive</li><li><a href="/cert-plus/certifications/">Browse the catalogue</a></li><li><a href="/verify/rubric/">Read the marking rubric</a></li></ul></div></div>',
+      '<div class="x-split"><div><span class="cp-eyebrow">Business and partners</span><h2 class="cp-h2">Bring CERT+ to your team or <em>classroom.</em></h2><p class="cp-sub" style="margin-bottom:20px">Use CERT+ to structure AI upskilling across a workforce, or discuss adding role-based credentials to your training programmes. Commercial scope is confirmed in writing; no partnership, accreditation or endorsement is implied by this page.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/business-home/">Explore CERT+ for business</a><a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a></div></div><div class="x-panel"><span class="x-kicker">CERT+ at a glance</span><ul class="x-list x-list--tight"><li>70+ role-based certifications</li><li>262 validated job roles across 32 industries</li><li>Four levels: Foundation, Practitioner, Strategist, Executive</li><li><a href="/cert-plus/certifications/">Browse the catalogue</a></li><li><a href="/verify/rubric/">Read the marking rubric</a></li></ul></div></div>',
       { cream: true }
     ) +
     C.ctaBand({
@@ -1370,7 +1370,7 @@ function hubPage() {
     });
   return C.shell({
     title: 'TCC CERT+ | Role-Based AI Certifications',
-    description: '1,048 role-based AI credentials across 262 job roles, 32 industries and four levels. Explore TCC CERT+ and see how capability is assessed and verified.',
+    description: '70+ role-based AI certifications across 32 industries and four levels. Explore TCC CERT+ and see how capability is assessed and verified.',
     canonical: C.BASE + '/cert-plus/',
     body: body,
     active: ''

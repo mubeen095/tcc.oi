@@ -4,7 +4,7 @@
     "alternateName": "TCC",
     "url": "https://thecodingcompany.io",
     "logo": "https://thecodingcompany.io/assets/img/tcc-logo.png",
-    "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 262 validated job roles across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive — giving 1,048 role-based AI credentials. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC does not guarantee jobs, and no cohort has completed a full cycle yet, so no placement percentage is published.",
+    "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC does not guarantee jobs, and no cohort has completed a full cycle yet, so no placement percentage is published.",
     "slogan": "Learn AI. Get Certified. Get Placed.",
     "knowsAbout": [
       "role-based AI credentials",
@@ -33,7 +33,7 @@
   "faq": [
     {
       "q": "What is The Coding Company (TCC)?",
-      "a": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 1,048 role-based AI credentials across 262 validated job roles and 32 industries (TCC CERT+), provides interview practice through TCC Prep+, and offers placement support through TCC Placement Partner."
+      "a": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries (TCC CERT+), provides interview practice through TCC Prep+, and offers placement support through TCC Placement Partner."
     },
     {
       "q": "What does TCC stand for?",
@@ -41,7 +41,7 @@
     },
     {
       "q": "What does TCC offer?",
-      "a": "TCC offers role-based AI credentials (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 8 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner."
+      "a": "TCC offers role-based AI certifications (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 8 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner."
     },
     {
       "q": "Is TCC a college or a government-recognised institution?",
@@ -49,11 +49,11 @@
     },
     {
       "q": "What is TCC CERT+?",
-      "a": "TCC CERT+ is a catalogue of 1,048 role-based AI credentials. Each maps to a validated job role and industry and exists across four levels: Foundation, Practitioner, Strategist and Executive."
+      "a": "TCC CERT+ is a catalogue of 70+ role-based AI certifications. Each maps to a job role and industry and exists across four levels: Foundation, Practitioner, Strategist and Executive."
     },
     {
       "q": "How many AI credentials does TCC offer?",
-      "a": "TCC offers 1,048 role-based AI credentials: 262 validated job roles multiplied by four levels (Foundation, Practitioner, Strategist and Executive), spread across 32 industries."
+      "a": "TCC offers 70+ role-based AI certifications across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive."
     },
     {
       "q": "What are the four TCC CERT+ levels?",
@@ -186,9 +186,9 @@
   ],
   "numbers": [
     {
-      "label": "role-based AI credentials",
-      "value": "1,048",
-      "detail": "262 validated job roles × 4 levels"
+      "label": "role-based AI certifications",
+      "value": "70+",
+      "detail": "across 32 industries and four levels"
     },
     {
       "label": "validated job roles",

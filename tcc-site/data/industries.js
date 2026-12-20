@@ -2,7 +2,7 @@
  * TCC CERT+ role catalogue — SOURCE OF TRUTH.
  * 32 industries / 262 roles. Each role is [title, base cert name, default tier].
  * scripts/build-certs.js expands this into the 4-tier CERT+ catalog
- * (262 roles x 4 tiers = 1,048 certifications) at public/certs-data.js
+ * (70+ role-based certifications across 262 roles and 4 tiers) at public/certs-data.js
  * ==========================================================================*/
 module.exports = [
         { id: "foundation", name: "Foundation", roles: [

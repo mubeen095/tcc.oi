@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+/**
+ * inject-design-system.mjs
+ *
+ * Idempotently wires the live TCC design-system layer into every public HTML
+ * page — including the ~200 shell pages (CERT+, verify, careers, enrol,
+ * bootcamps, partners) that do not load the theme stylesheet:
+ *
+ *   1. /assets/css/tcc-design-system.css before </head> (last, so it layers
+ *      over the page family's own CSS);
+ *   2. /assets/js/tcc-design-system.js deferred before </body>.
+ *
+ * Mirrors the route scanner in design/figma-system/build.mjs: skips the legacy
+ * projects snapshot, WordPress internals, assets/images and the untouched
+ * contact-sheet.html. Safe to re-run; run after every generator in the build.
+ *
+ * Usage: node scripts/inject-design-system.mjs [--dry-run] [--quiet]
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve('public');
+const DRY = process.argv.includes('--dry-run');
+const QUIET = process.argv.includes('--quiet');
+
+const SKIP_DIRS = new Set([
+  'projects',
+  'wp-content',
+  'wp-includes',
+  'node_modules',
+  '.git',
+  'assets',
+  'images',
+]);
+const SKIP_FILES = new Set(['contact-sheet.html']);
+
+const CSS_HREF = '/assets/css/tcc-design-system.css?v=20261220a';
+const JS_SRC = '/assets/js/tcc-design-system.js?v=20261220a';
+const CSS_MARKER = '<!-- TCC design system: tokens, journey rail, reveal and card motion -->';
+const JS_MARKER = '<!-- TCC design system: connected-dot rail, reveal and card motion -->';
+
+function walkHtml(dir, acc = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue;
+      walkHtml(full, acc);
+    } else if (entry.name.endsWith('.html') && !SKIP_FILES.has(entry.name)) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
+
+const files = walkHtml(ROOT).sort();
+const report = { total: files.length, cssAdded: 0, jsAdded: 0, changed: 0, skipped: 0, missing: [] };
+
+for (const file of files) {
+  const html = fs.readFileSync(file, 'utf8');
+  const rel = path.relative(ROOT, file);
+  const headClose = html.toLowerCase().indexOf('</head>');
+  const bodyClose = html.toLowerCase().lastIndexOf('</body>');
+
+  if (headClose === -1 || bodyClose === -1) {
+    report.missing.push(rel);
+    continue;
+  }
+
+  let next = html;
+  let touched = false;
+
+  if (!next.includes('/assets/css/tcc-design-system.css')) {
+    const indent = /\n([ \t]*)<\/head>/i.exec(next);
+    const pad = indent ? indent[1] : '';
+    const block = `${pad}${CSS_MARKER}\n${pad}<link rel="stylesheet" href="${CSS_HREF}" />\n`;
+    const at = next.toLowerCase().indexOf('</head>');
+    next = next.slice(0, at) + block + next.slice(at);
+    report.cssAdded += 1;
+    touched = true;
+  }
+
+  if (!next.includes('/assets/js/tcc-design-system.js')) {
+    const close = next.toLowerCase().lastIndexOf('</body>');
+    const indent = /\n([ \t]*)<\/body>/i.exec(next);
+    const pad = indent ? indent[1] : '';
+    const block = `${pad}${JS_MARKER}\n${pad}<script src="${JS_SRC}" defer></script>\n`;
+    next = next.slice(0, close) + block + next.slice(close);
+    report.jsAdded += 1;
+    touched = true;
+  }
+
+  if (!touched) {
+    report.skipped += 1;
+    continue;
+  }
+
+  report.changed += 1;
+  if (!DRY) fs.writeFileSync(file, next);
+}
+
+if (!QUIET || DRY) {
+  console.log(`${DRY ? '[dry run] ' : ''}pages: ${report.total}`);
+}
+console.log(`design system wired: ${report.changed} changed, ${report.skipped} already wired (css +${report.cssAdded}, js +${report.jsAdded})`);
+if (report.missing.length) {
+  console.log(`missing anchors: ${report.missing.length}`);
+  for (const entry of report.missing.slice(0, 20)) console.log(`  ${entry}`);
+}

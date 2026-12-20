@@ -59,7 +59,7 @@ These pages were accessible directly even where absent from the original sitemap
 |---|---|---|---|
 | Homepage partner strip | "Real perks for members: AI credits worth $7,000" | No approved partner benefit schedule; `PRODUCT.md` warns against inventing tool credits | Remove monetary credit claim; say partner benefits depend on terms/availability; link `/partners/` |
 | Homepage / CERT+ | "Official partners" with company marks used broadly | Partner scope page restricts each mark to stated scope; only limited partner marks are disclosed | Present partner marks with scope and disclaimer; confirm current partner list |
-| CERT+ hub | "262 role-based credentials" | Data is 262 roles × 4 tiers = 1,048 credentials | Standardise "1,048 credentials across 262 role tracks" |
+| CERT+ hub | "262 role-based credentials" | Data maps 262 roles to four tiers; present as 70+ certifications | Standardise "70+ role-based AI certifications across 262 role tracks" |
 | CERT+ hub | "100% verifiable credentials" | Vague and potentially misleading if all records are not yet issued | Replace with "verifiable credential design" / "public verification" language; confirm live workflow |
 | Generated cert detail pages | "online proctored exam", fixed study hours, "Enrol now", eligibility/price implications | Not all these specifics are confirmed in central verification policy; generated copy invented certainty | Rewrite template; cite `/verify/exam/`, `/verify/rubric/`; remove unsupported proctoring, hours and price claims |
 | `/gigs/` | Three testimonial quotes; one repeated first-name attribution ("Priya · Engineering") | No verifiable source or consent evident | Remove testimonials; replace with transparent proof policy |
@@ -68,7 +68,7 @@ These pages were accessible directly even where absent from the original sitemap
 | `/cert-plus/board-member/` | Six "governance bodies" with mandates/cadence described as established, no public membership evidence | Extras generator content; conflicts with owner-approval item that founder/team facts are unconfirmed | Replace with honest standards/review process page; no invented councils; owner to confirm team publication |
 | `/cert-plus/` extras (`about-us`, `testimonials`, `authorized-*`, `events`, etc.) | Legacy AI CERTs claims; fake partner lists; other company's story | Direct page inspection | Remove/redirect or regenerate accurate TCC page |
 | `/prep+/companies/` | Employer official facts marked "not published" (good), but old helper copy could imply more | Data schema has `status: not published`; preserve discipline | Keep "not published" status; ensure no intro suggests official patterns are verified |
-| `/ai-courses-for/` | "250+ more roles" vs 262 roles / 1,048 credentials | Minor copy inconsistency | Standardise to 262 roles / 1,048 credentials |
+| `/ai-courses-for/` | "250+ more roles" vs 262 roles / 70+ certifications | Minor copy inconsistency | Standardise to 262 roles / 70+ certifications |
 | `/outcomes/` | Good disclosure ("no cohort completed full cycle") but headline framing "numbers, before you trust us with your year" could imply more data exists | Empty state by design | Keep empty-state honesty; tighten subhead and CTA |
 
 ### 2.3 High — messaging and conversion weaknesses
@@ -117,13 +117,13 @@ These pages were accessible directly even where absent from the original sitemap
 
 ### TCC CERT+ hub (`/cert-plus/`)
 - **Good:** strong visual system, catalogue framing, clear four-level model.
-- **Problems:** 262 vs 1,048 inconsistency; "100% verifiable"; "built for teams from organisations where TCC learners already work" with logo strip (unverified employer claims); stale AI CERTs contamination in linked subpages; "CERT+ for business" link points into legacy clone pages.
+- **Problems:** 262 vs 70+ inconsistency; "100% verifiable"; "built for teams from organisations where TCC learners already work" with logo strip (unverified employer claims); stale AI CERTs contamination in linked subpages; "CERT+ for business" link points into legacy clone pages.
 - **Action:** rewrite hero/stat band/positioning/process/business section; fix counts; replace unverified logo strip with an honest statement (or verified partner/organisation list only if owner provides); update linked ecosystem cards; clean CTAs.
 
 ### CERT+ catalogue, categories and credential pages
 - **Good:** structured 12 domains, 262 role tracks, generated data.
 - **Problems:** detail template claims unverified specifics (proctoring, hours, prices, enrolment CTA); old legacy clone files in subdirectories; long meta descriptions; generated role descriptions may repeat generic copy.
-- **Action:** update generator to use verified level descriptions, assessment policy links, no invented hours/proctoring/prices, clear boundary that a credential is not a job guarantee; standardise "1,048 credentials / 262 role tracks". Remove unreferenced legacy files.
+- **Action:** update generator to use verified level descriptions, assessment policy links, no invented hours/proctoring/prices, clear boundary that a credential is not a job guarantee; standardise "70+ certifications / 262 role tracks". Remove unreferenced legacy files.
 
 ### CERT+ extras (courses, roles, blogs, governance, news, case studies, tools, partner pages)
 - **Good:** some TCC-owned content (12 short courses, 8 role guides, 6 CERT+ guides, tool pages like ROI/Token/Labs/Military) is directionally aligned.
@@ -206,7 +206,7 @@ These pages were accessible directly even where absent from the original sitemap
 
 ## 4. Contradictions and repetition
 
-1. **Credential count:** 262 vs 1,048.
+1. **Credential count:** 262 vs 70+.
 2. **Credential validity:** legacy pages say 1 year; TCC facts say 3 years.
 3. **Refund terms:** three different statements.
 4. **Placement fee:** placeholder vs no price.

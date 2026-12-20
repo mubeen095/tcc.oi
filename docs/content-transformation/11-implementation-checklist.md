@@ -32,7 +32,7 @@ This checklist records what was implemented, where, how to maintain it, and what
 - Product names preserved: The Coding Company (TCC), TCC CERT+, Prep+, Placement Partner, Gigs, 100 Club, Domains, Roadmaps, Projects, Verify, Outcomes.
 - Existing routes, forms, payment flows, navigation structure, visual design system and responsive behaviour preserved.
 - INR formatting for prices (`₹14,999`, `₹0`, `INR`).
-- Canonical credential scale standardised everywhere: **1,048 role-based AI credentials** from **262 validated job roles** across **32 industries** and four levels. Never “262 credentials”.
+- Canonical credential scale standardised everywhere: **70+ role-based AI certifications** from **262 validated job roles** across **32 industries** and four levels. Never “262 credentials”.
 - Refund messaging points to the single canonical `/refund-policy/`; no competing 7-day or no-questions-asked promises elsewhere.
 - `/cert-plus/` is the canonical catalogue URL; `/bootcamps/` and legacy `/cert-plus/*` routes redirect with `noindex, follow`.
 
@@ -77,7 +77,7 @@ This checklist records what was implemented, where, how to maintain it, and what
 
 ### Phase D — Generated page families (complete)
 
-- [x] CERT+ catalogue and 57 published credential pages (regenerated; catalogue copy aligned to 57 published credentials drawn from 262 roles / 1,048 credentials)
+- [x] CERT+ catalogue and 57 published credential pages (regenerated; catalogue copy aligned to 57 published credentials drawn from 262 roles / 70+ certifications)
 - [x] Legacy CERT+ clone tree removed; only TCC-owned pages remain under `/cert-plus/`
 - [x] Prep+ 323 URLs: aptitude topics, company hubs (71 companies) and 213 paper pages across 3 years
 - [x] Industry pages: hub + 32 `/ai-courses-for/` industry pages
@@ -175,7 +175,7 @@ This checklist records what was implemented, where, how to maintain it, and what
 3. **Exclude the local projects snapshot** (`public/projects/projects/**`, ~135,000 files, gitignored, not deployed) from greps, audits and deploy packaging. The canonical projects index lives at `/projects/` and is listed in its own sitemap.
 4. **Regenerate AI artefacts** with `node scripts/build-ai-artifacts.js` whenever verified product counts, pricing statements or guide metadata change; counts are derived from `data/industries.js`, `data/companies-v3.js`, `data/prep-papers-v2.js`, `data/prep.js`, roadmap directories and `scripts/blog-meta.cjs`.
 5. **Keep one canonical refund policy.** Any refund-related copy must link to `/refund-policy/` rather than restating terms.
-6. **Never reintroduce legacy claims or counts.** Use 1,048 credentials / 262 validated job roles / 32 industries / 4 levels; do not revert to “262 credentials”, “7-day no-reason refund”, unverified placement stats, salaries or partner logos.
+6. **Never reintroduce legacy claims or counts.** Use 70+ certifications / 262 validated job roles / 32 industries / 4 levels; do not revert to “262 credentials”, “7-day no-reason refund”, unverified placement stats, salaries or partner logos.
 7. **Owner sign-off gates:** the 13 items in §9 of `09-claim-verification-register.md` remain open. Any confirmed fact can replace the current neutral/conditional wording, then rerun SEO/QA checks.
 
 ---

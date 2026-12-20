@@ -655,7 +655,7 @@
             "@type": "ImageObject",
             "url": "https://thecodingcompany.io/assets/img/tcc-logo.png"
           },
-          "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 1,048 role-based AI credentials across 262 validated job roles and 32 industries (TCC CERT+), each issued in four levels: Foundation, Practitioner, Strategist and Executive. It also provides interview practice through Prep+, curated project directories, study roadmaps and placement support through TCC Placement Partner.",
+          "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries (TCC CERT+), each issued in four levels: Foundation, Practitioner, Strategist and Executive. It also provides interview practice through Prep+, curated project directories, study roadmaps and placement support through TCC Placement Partner.",
           "slogan": "Learn AI. Build. Prepare.",
           "foundingLocation": {
             "@type": "Place",
@@ -700,7 +700,7 @@
             "@type": "EducationalOccupationalCredential",
             "name": "TCC CERT+",
             "credentialCategory": "certification",
-            "description": "1,048 role-based AI credentials across 32 industries, built from 262 validated job roles. Each role is issued in four tiers: Foundation, Practitioner, Strategist and Executive."
+            "description": "70+ role-based AI certifications across 32 industries. Each role is issued in four tiers: Foundation, Practitioner, Strategist and Executive."
           }
         },
         {
@@ -822,7 +822,7 @@
           "name": "How many credentials does TCC CERT+ include?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1,048 credentials: 262 validated job roles, each offered at four levels, across 32 industries."
+            "text": "70+ certifications across 32 industries, each offered at four levels."
           }
         },
         {
@@ -901,7 +901,9 @@
       ]
     }
     </script>
-  </head>
+    <!-- TCC design system: tokens, journey rail, reveal and card motion -->
+  <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
+</head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="loader" id="loader"><p class="loader-text">Loading thecodingcompany&hellip;</p></div>
@@ -956,7 +958,7 @@
                 <a class="hero-btn hero-btn-primary" href="/diagnostic/">Take the 15-minute diagnostic</a>
                 <a class="hero-btn hero-btn-ghost" href="/cert-plus/">Find your certification</a>
               </div>
-              <p class="hero-sub" style="margin-top:14px;font-size:12.5px">Free diagnostic &middot; No account, card or phone number required &middot; 1,048 role-based credentials across 262 job roles</p>
+              <p class="hero-sub" style="margin-top:14px;font-size:12.5px">Free diagnostic &middot; No account, card or phone number required &middot; 70+ role-based certifications across 32 industries</p>
               <a class="hero-roadmap-link" href="/verify/">See how we verify every claim <span aria-hidden="true">&rarr;</span></a>
             </div>
           </section>
@@ -1198,7 +1200,7 @@
           <section id="ai-product-ladder-section" class="sec sec-pad">
             <div class="reveal">
               <h2 class="sec-title" style="margin-top:0">Four CERT+ levels. One standard of proof.</h2>
-              <p class="sec-sub muted">TCC CERT+ covers 262 validated job roles across 32 industries, with four credentials per role: Foundation, Practitioner, Strategist and Executive. Every credential is designed to show what you can do &mdash; and how you would handle the trade-offs.</p>
+              <p class="sec-sub muted">TCC CERT+ covers 70+ role-based AI certifications across 32 industries, with four credentials per role: Foundation, Practitioner, Strategist and Executive. Every credential is designed to show what you can do &mdash; and how you would handle the trade-offs.</p>
             </div>
             <div class="ladder-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
               <div class="ladder-card reveal">
@@ -1333,7 +1335,7 @@
                   <div class="eco-icon" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
                   <div class="eco-body">
                     <div class="eco-name">TCC CERT+</div>
-                    <p class="eco-desc">Role-based AI credentials across 262 job roles, 32 industries and four levels. Prove capability for the work you do. Find your certification.</p>
+                    <p class="eco-desc">Role-based AI certifications across 32 industries and four levels. Prove capability for the work you do. Find your certification.</p>
                   </div>
                   <div class="eco-hair-t" aria-hidden="true"></div><div class="eco-hair-b" aria-hidden="true"></div>
                 </a>
@@ -1431,7 +1433,7 @@
             </div>
             <div class="faq-item reveal">
               <button class="faq-q" type="button">How many credentials does TCC CERT+ include?<span class="plus">+</span></button>
-              <div class="faq-a"><div class="faq-a-inner">1,048 credentials: 262 validated job roles, each offered at four levels, across 32 industries.</div></div>
+              <div class="faq-a"><div class="faq-a-inner">70+ certifications across 32 industries, each offered at four levels.</div></div>
             </div>
             <div class="faq-item reveal">
               <button class="faq-q" type="button">Is Prep+ free?<span class="plus">+</span></button>
@@ -1645,5 +1647,7 @@
     </script>
       <!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="/assets/js/tcc-theme.js" defer></script>
+<!-- TCC design system: connected-dot rail, reveal and card motion -->
+<script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
 </body>
 </html>

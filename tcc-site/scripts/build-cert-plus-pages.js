@@ -424,8 +424,8 @@ function domainCard(domain) {
 
 function statsBand() {
   return `<div class="container cp-stats-wrap"><div class="cp-stats">
-      <div class="cp-stat"><strong>1,048</strong><span>Role-based credentials</span></div>
-      <div class="cp-stat"><strong>262</strong><span>Validated job roles</span></div>
+      <div class="cp-stat"><strong>70+</strong><span>Role-based certifications</span></div>
+      <div class="cp-stat"><strong>3 yr</strong><span>Credential validity</span></div>
       <div class="cp-stat"><strong>32</strong><span>Industries</span></div>
       <div class="cp-stat"><strong>4</strong><span>Levels per role</span></div>
     </div></div>`;
@@ -515,8 +515,8 @@ function buildIndex() {
               <a class="btn btn-primary-outline" href="/diagnostic/">Take the diagnostic</a>
             </div>
             <div class="cp-hero-stats">
-              <span class="cp-hero-stat"><strong>1,048</strong> credentials</span>
-              <span class="cp-hero-stat"><strong>262</strong> role tracks</span>
+              <span class="cp-hero-stat"><strong>70+</strong> certifications</span>
+              <span class="cp-hero-stat"><strong>32</strong> industries</span>
               <span class="cp-hero-stat"><strong>32</strong> industries</span>
               <span class="cp-hero-stat"><strong>4</strong> levels per role</span>
             </div>
@@ -524,7 +524,7 @@ function buildIndex() {
           <div class="cp-hero-art" aria-hidden="true">
             <div class="cp-hero-ring"></div>
             ${seal('CP', 'Practitioner', 'cp-seal--xl')}
-            <span class="cp-chip cp-chip--tl">${CHECK}<span><strong>1,048</strong> credentials</span></span>
+            <span class="cp-chip cp-chip--tl">${CHECK}<span><strong>70+</strong> certifications</span></span>
             <span class="cp-chip cp-chip--tr">${CHECK}<span>32 industries</span></span>
             <span class="cp-chip cp-chip--bl">${CHECK}<span>Role-based</span></span>
             <span class="cp-chip cp-chip--br">${CHECK}<span>Verifiable design</span></span>
@@ -538,7 +538,7 @@ function buildIndex() {
         <div class="cp-head">
           <span class="cp-eyebrow">The catalogue</span>
           <h2 class="cp-h2">Explore the <em>role tracks.</em></h2>
-          <p class="cp-sub">Every role track runs Foundation, Practitioner, Strategist and Executive. Not sure where to start? <a href="/diagnostic/">Take the diagnostic</a>. ${PAGES.length} detailed credential pages are published here today, drawn from the full map of 262 validated job roles and 1,048 credentials in TCC CERT+.</p>
+          <p class="cp-sub">Every certification is offered at Foundation, Practitioner, Strategist and Executive. Not sure where to start? <a href="/diagnostic/">Take the diagnostic</a>. ${PAGES.length} detailed credential pages are published here today, drawn from the 70+ role-based AI certifications in TCC CERT+.</p>
         </div>
         <div class="cp-filters">
           <label class="cp-search">
@@ -573,7 +573,7 @@ function buildIndex() {
     ${assessmentSection(true)}
     ${darkCta('Not sure which level<br><em>fits your work?</em>', 'Take the 15-minute diagnostic for a starting point, or talk to the CERT+ team.', ['Take the diagnostic', '/diagnostic/'], ['Talk to the CERT+ team', '/contact/'])}
   `;
-  return shell('All CERT+ Role-Based AI Credentials | TCC', 'Browse 262 role tracks and 1,048 TCC CERT+ credentials across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive.', 'https://thecodingcompany.io/cert-plus/certifications/', body);
+  return shell('All CERT+ Role-Based AI Credentials | TCC', 'Browse 70+ TCC CERT+ certifications across 32 industries and four levels: Foundation, Practitioner, Strategist and Executive.', 'https://thecodingcompany.io/cert-plus/certifications/', body);
 }
 
 /* ------------------------------------------------------------------ category */

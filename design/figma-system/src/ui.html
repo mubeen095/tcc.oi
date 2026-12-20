@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; padding: 18px; background: #0a0a0a; color: #fff;
+        font: 13px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      h1 { font-size: 17px; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .sub { color: rgba(255,255,255,.6); margin: 0 0 14px; font-size: 12px; }
+      .brand { color: #CFA935; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+      label.opt { display: flex; gap: 9px; align-items: flex-start; padding: 9px 11px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; margin-bottom: 8px; cursor: pointer; background: #101010; }
+      label.opt input { margin-top: 2px; accent-color: #CFA935; }
+      label.opt b { display: block; font-weight: 600; font-size: 12.5px; }
+      label.opt span { color: rgba(255,255,255,.55); font-size: 11.5px; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 14px; }
+      .stat { background: #101010; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; padding: 7px 8px; }
+      .stat b { display: block; font-size: 14px; color: #fff; }
+      .stat span { font-size: 10px; color: rgba(255,255,255,.5); }
+      button {
+        width: 100%; border: 0; border-radius: 999px; padding: 12px 16px; cursor: pointer;
+        background: #CFA935; color: #000; font: 700 13px/1 Inter, sans-serif; letter-spacing: .01em;
+      }
+      button:disabled { opacity: .55; cursor: default; }
+      .bar { height: 6px; border-radius: 999px; background: #1c1c1c; overflow: hidden; margin: 14px 0 8px; display: none; }
+      .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #0057DE, #CFA935); transition: width .25s ease; }
+      .status { font-size: 12px; color: rgba(255,255,255,.7); min-height: 18px; }
+      .log { margin-top: 10px; max-height: 118px; overflow: auto; background: #060606; border: 1px solid rgba(255,255,255,.08); border-radius: 9px; padding: 9px 10px; font: 11px/1.55 ui-monospace, Menlo, monospace; color: rgba(255,255,255,.6); display: none; white-space: pre-wrap; }
+      .done { color: #8ee0a6; }
+      .err { color: #ff8a8a; }
+      .hint { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,.42); line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <div class="brand">TCC · Design System</div>
+    <h1>Build the full Figma file</h1>
+    <p class="sub">Generates pages, variables, components, section frames, every route frame and connected-dot prototypes from the live site output.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="sRoutes">–</b><span>site routes</span></div>
+      <div class="stat"><b id="sCards">–</b><span>cert cards</span></div>
+      <div class="stat"><b id="sCats">–</b><span>categories</span></div>
+      <div class="stat"><b id="sPages">18+</b><span>pages</span></div>
+    </div>
+
+    <label class="opt">
+      <input type="checkbox" id="fullRoutes" checked />
+      <b>Full route coverage<span>Every page of the site as its own frame (760+), grouped by family, with text content from the repo.</span></b>
+    </label>
+    <label class="opt">
+      <input type="checkbox" id="cardIndex" checked />
+      <b>All programmes &amp; cards<span>A card instance for every certification, category, industry, Prep+ page, roadmap, domain and guide.</span></b>
+    </label>
+    <label class="opt">
+      <input type="checkbox" id="linksOn" checked />
+      <b>Connected-dot prototypes<span>Prototype reactions: journey nodes, cards → detail, nav, CTA buttons, smart-animate transitions.</span></b>
+    </label>
+
+    <button id="build">Build Figma file</button>
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <div class="status" id="status">Ready. The build creates new pages and keeps your existing pages.</div>
+    <div class="log" id="log"></div>
+    <p class="hint">Tip: run this once. Re-running rebuilds only pages named by TCC (00–17, Routes, Cards) and leaves any page you created untouched.</p>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      $('sRoutes').textContent = __ROUTE_COUNT__;
+      $('sCards').textContent = __CARD_COUNT__;
+      $('sCats').textContent = __CAT_COUNT__;
+      let busy = false;
+      $('build').addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+        $('build').disabled = true;
+        $('build').textContent = 'Building…';
+        $('bar').style.display = 'block';
+        $('log').style.display = 'block';
+        $('log').textContent = '';
+        $('status').className = 'status';
+        $('status').textContent = 'Starting…';
+        parent.postMessage({
+          pluginMessage: {
+            type: 'build',
+            opts: {
+              fullRoutes: $('fullRoutes').checked,
+              cardIndex: $('cardIndex').checked,
+              links: $('linksOn').checked
+            }
+          }
+        }, '*');
+      });
+      onmessage = (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+        if (msg.type === 'progress') {
+          $('fill').style.width = Math.max(0, Math.min(100, msg.pct)) + '%';
+          $('status').textContent = msg.label + (msg.pct != null ? ' · ' + Math.round(msg.pct) + '%' : '');
+        } else if (msg.type === 'log') {
+          $('log').textContent += msg.line + '\n';
+          $('log').scrollTop = $('log').scrollHeight;
+        } else if (msg.type === 'done') {
+          busy = false;
+          $('build').disabled = false;
+          $('build').textContent = 'Rebuild Figma file';
+          $('fill').style.width = '100%';
+          $('status').className = 'status done';
+          $('status').textContent = msg.summary;
+        } else if (msg.type === 'error') {
+          busy = false;
+          $('build').disabled = false;
+          $('build').textContent = 'Try again';
+          $('status').className = 'status err';
+          $('status').textContent = msg.message;
+        }
+      };
+    </script>
+  </body>
+</html>

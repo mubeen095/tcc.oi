@@ -31,7 +31,7 @@
 
 | ID | Claim | Status | Evidence / source | Publish rule |
 |---|---|---|---|---|
-| C-11 | TCC CERT+ publishes **1,048 role-based AI credentials** | VERIFIED | `data/industries.js`: 32 industries, 262 roles, 4 credentials/role = 1,048 | State as **1,048 credentials across 262 role tracks** |
+| C-11 | TCC CERT+ publishes **70+ role-based AI certifications** | VERIFIED | `data/industries.js`: 32 industries, 262 roles, four levels; public figure 70+ | State as **70+ role-based AI certifications across 262 role tracks** |
 | C-12 | **262 validated job roles** across **32 industries** | VERIFIED | `data/industries.js`; `public/certs-data.js` | Use exactly; do not write "262 credentials" |
 | C-13 | Four levels: Foundation, Practitioner, Strategist, Executive | VERIFIED | `data/industries.js`, `/verify/rubric/` | Always capitalise and order Foundation → Executive |
 | C-14 | Credential validity is **3 years** | PUBLISHED — OWNER CONFIRM | `data/ai-answers.js`, certification copy | State 3 years; do not state renewal fees/process until confirmed |
@@ -46,7 +46,7 @@
 | C-23 | Salary benchmarks on credential pages (INR/USD) | DO NOT PUBLISH | `data/ai-answers.js`/legacy template — no sourced ranges | Remove; never present as data |
 | C-24 | Public verification of credentials exists / "100% verifiable credentials" | PUBLISHED — OWNER CONFIRM | Product design stated on site; verification workflow/URL not independently evidenced | Say "designed to be verifiable" / "verification design"; confirm live lookup before stating process details |
 | C-25 | "Government recognised", "ISO/IEC 17024", "accredited" | DO NOT PUBLISH | Legacy clone; no evidence | State not a government licence or regulated qualification |
-| C-26 | CERT+ is priced per certification, not one fee for all 1,048 | PUBLISHED — OWNER CONFIRM | `PRODUCT.md`/`data/ai-answers.js` | State "priced per certification" without amount |
+| C-26 | CERT+ is priced per certification, not one fee for all 70+ | PUBLISHED — OWNER CONFIRM | `PRODUCT.md`/`data/ai-answers.js` | State "priced per certification" without amount |
 | C-27 | CERT+ tracks/roles are "validated" | VERIFIED (internal term) | `PRODUCT.md`, data | Use "262 validated job roles" as product descriptor |
 
 ---

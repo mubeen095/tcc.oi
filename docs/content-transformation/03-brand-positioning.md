@@ -77,7 +77,7 @@ The Coding Company exists because the gap between "I studied AI" and "I can prov
 
 Most AI education is organised around tools. Tools matter, but tools change. Work roles, decisions and judgement endure. TCC organises learning around the work a person does or wants to do: a nurse documenting care, a marketer building a campaign, an analyst challenging a forecast, a developer shipping a reliable AI feature, a manager deciding where AI investment will pay off.
 
-That role-first structure is the core of TCC CERT+. Each of the 1,048 credentials maps to one of 262 job roles across 32 industries, at one of four levels: Foundation, Practitioner, Strategist or Executive. Learners can search by their current job title or the role they want next. Every credential is designed to be verifiable, and the assessment standards are published rather than hidden: what is assessed, how marks are earned, what invalidates a result and what TCC refuses to claim.
+That role-first structure is the core of TCC CERT+. Each of the 70+ certifications maps to one of 262 job roles across 32 industries, at one of four levels: Foundation, Practitioner, Strategist or Executive. Learners can search by their current job title or the role they want next. Every credential is designed to be verifiable, and the assessment standards are published rather than hidden: what is assessed, how marks are earned, what invalidates a result and what TCC refuses to claim.
 
 Learning does not end with a credential. Prep+ gives candidates original, worked practice across aptitude, programming, DSA, technical concepts, company patterns and mock tests. Projects help learners build things they can show. Placement Partner adds portfolio, resume and interview support for learners who meet eligibility and portfolio-readiness criteria. The 100 Club brings the same build-first principle to campus communities.
 
@@ -97,7 +97,7 @@ TCC is honest about where the evidence stands. No cohort has completed a full cy
 
 | Offer | Concrete value | Proof / mechanism |
 |---|---|---|
-| TCC CERT+ | Role-specific credential at the right level; 1,048 credentials from 262 roles × 4 levels | Published catalogue, rubric, verification pages, 3-year validity |
+| TCC CERT+ | Role-specific credential at the right level; 70+ role-based AI certifications across 262 validated job roles, 32 industries and four levels | Published catalogue, rubric, verification pages, 3-year validity |
 | Prep+ | Original practice with worked solutions, timed papers and topic-level feedback | 6 tracks; 71 company practice hubs; 213 timed papers; 4 mock tests |
 | Diagnostic | Immediate, low-stakes baseline of current readiness | 15 questions, 15 minutes, scored report with explanations |
 | Placement Partner | Structure for portfolio, resume, interviews and employer connections | 4-phase process; eligibility criteria; published outcome rules; no job guarantee |

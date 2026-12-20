@@ -75,13 +75,13 @@ The site must not address all seven audiences with the same paragraph. Each page
 
 ### 4.1 TCC CERT+ — role-based AI certifications
 
-- **What it is:** A catalogue of **1,048 role-based AI credentials** generated from **262 validated job roles × 4 levels**, spanning **32 industries**.
+- **What it is:** A catalogue of **70+ role-based AI certifications**, mapped to **262 validated job roles** across **32 industries**, each offered at **four levels**.
 - **Levels:** Foundation, Practitioner, Strategist, Executive.
 - **Structure:** Each credential maps to a role, an industry and a level. The catalogue can be filtered by industry and searched by role title.
 - **Assessment:** Existing verification pages describe level-specific assessment formats (objective items plus written responses, role artifacts, case defences or decision memos), a published rubric, a 60/100 pass mark with no criterion below 40%, one retake within 30 days, and a published process for AI-tool use and result invalidation. Assessment specifics on generated credential pages must match this policy and must not claim proctoring or formats that are not confirmed.
 - **Credential validity:** **3 years** is the published validity stated in the product data and machine-readable facts. Recertification and renewal pricing are **not confirmed** and must not be invented.
 - **Verification:** Public credential verification pages are a core product promise (`/verify/` and per-credential records). How an individual credential is issued and looked up must be described accurately; no sample credential ID should be presented as a real issued credential.
-- **Price:** The product data states CERT+ is priced per certification, not one fee for all 1,048 credentials. Specific per-credential prices are not consistently published in the repository. **Owner confirmation required** before any price is stated on a credential page.
+- **Price:** The product data states CERT+ is priced per certification, not one fee for all 70+ certifications. Specific per-credential prices are not consistently published in the repository. **Owner confirmation required** before any price is stated on a credential page.
 - **What it is not:** Not a job guarantee; not a government-recognised qualification; not a single generic AI course.
 
 ### 4.2 Preparation and interview readiness
@@ -221,7 +221,7 @@ No revenue figure, margin, customer count or valuation is published. Do not crea
 
 These differentiators are supportable from published material:
 
-1. **Role-based structure:** 1,048 credentials mapped to 262 job roles across 32 industries and four levels, rather than one generic AI course.
+1. **Role-based structure:** 70+ certifications mapped to 262 job roles across 32 industries and four levels, rather than one generic AI course.
 2. **A connected pathway:** certification, interview practice and placement support are designed to sit on one journey.
 3. **Published assessment standards:** the `/verify/` cluster publishes rubric weights, pass rule, assessment format, worked exemplars, publication rules for outcomes and a non-claims list.
 4. **Radical transparency about what is not yet known:** no historical placement percentage is published because no cohort has completed a full cycle; partner marks have stated scope; test questions are original; outcome metrics have pre-committed definitions and thresholds.
@@ -258,7 +258,7 @@ TCC cannot credibly promise:
 
 | Claim | Existing evidence in repo | Status |
 |---|---|---|
-| 1,048 CERT+ credentials; 262 job roles; 32 industries; 4 levels | `data/industries.js`, `scripts/build-certs.js`, `public/certs-data.js` | **Verified in product data** |
+| 70+ CERT+ credentials; 262 job roles; 32 industries; 4 levels | `data/industries.js`, `scripts/build-certs.js`, `public/certs-data.js` | **Verified in product data** |
 | 3-year credential validity | `data/ai-answers.js`, site copy | **Published; owner confirmation recommended for consistency** |
 | Public verification/credential records | `/verify/`, cert-plus generator, cert data | **Product design claim; need exact verification workflow/URL accuracy** |
 | Prep+ counts: 10 topics, 5 languages, 4 DSA sets (19 problems), 5 MCQ sets (30 questions), 71 companies, 213 papers, 4 mock tests | `data/prep.js`, `data/companies-v3.js`, `public/prep+/` | **Verified in data/published pages** |

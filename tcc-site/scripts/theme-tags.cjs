@@ -31,15 +31,20 @@ const twitterCard = '<meta name="twitter:card" content="summary_large_image" />'
 
 const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
 const cssPages = '/assets/css/tcc-theme-pages.css';
+const cssDesign = '/assets/css/tcc-design-system.css?v=20261220a';
 
 const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="${cssMain}" />
-    <link rel="stylesheet" href="${cssPages}" />`;
+    <link rel="stylesheet" href="${cssPages}" />
+    <link rel="stylesheet" href="${cssDesign}" />`;
 
 const jsTheme = '/assets/js/tcc-theme.js';
+const jsDesign = '/assets/js/tcc-design-system.js?v=20261220a';
 
 const jsTag = `<!-- TCC theme: toggle, persistence and cross-tab sync -->
-    <script src="${jsTheme}" defer></script>`;
+    <script src="${jsTheme}" defer></script>
+    <!-- TCC design system: connected-dot rail, reveal and card motion -->
+    <script src="${jsDesign}" defer></script>`;
 
 /**
  * Insert the theme head tags into a complete HTML document string.
@@ -74,21 +79,31 @@ function withTheme(html) {
 
   const needMain = !html.includes(cssMain);
   const needPages = !html.includes(cssPages);
-  if (needMain || needPages) {
+  const needDesign = !html.includes('/assets/css/tcc-design-system.css');
+  if (needMain || needPages || needDesign) {
     const headClose = html.toLowerCase().indexOf('</head>');
     if (headClose !== -1) {
       const links = [];
       if (needMain) links.push(`<link rel="stylesheet" href="${cssMain}" />`);
       if (needPages) links.push(`<link rel="stylesheet" href="${cssPages}" />`);
+      if (needDesign) links.push(`<link rel="stylesheet" href="${cssDesign}" />`);
       const block = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->\n    ${links.join('\n    ')}`;
       html = html.slice(0, headClose) + block + '\n  ' + html.slice(headClose);
     }
   }
 
-  if (!html.includes(jsTheme)) {
+  const needJsDesign = !html.includes(jsDesign);
+  if (!html.includes(jsTheme) || needJsDesign) {
     const bodyClose = html.toLowerCase().lastIndexOf('</body>');
     if (bodyClose !== -1) {
-      html = html.slice(0, bodyClose) + '    ' + jsTag + '\n  ' + html.slice(bodyClose);
+      const tags = [];
+      if (!html.includes(jsTheme)) tags.push(`<script src="${jsTheme}" defer></script>`);
+      if (needJsDesign) tags.push(`<script src="${jsDesign}" defer></script>`);
+      const comment = !html.includes(jsTheme)
+        ? '<!-- TCC theme: toggle, persistence and cross-tab sync -->'
+        : '<!-- TCC design system: connected-dot rail, reveal and card motion -->';
+      const block = `${comment}\n    ${tags.join('\n    ')}`;
+      html = html.slice(0, bodyClose) + '    ' + block + '\n  ' + html.slice(bodyClose);
     }
   }
 
@@ -101,8 +116,10 @@ module.exports = {
   colorScheme,
   cssMain,
   cssPages,
+  cssDesign,
   cssLinks,
   jsTheme,
+  jsDesign,
   jsTag,
   withTheme,
 };
