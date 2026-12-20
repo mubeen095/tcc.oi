@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>TCC × Figma — Reference Board</title>
+  <meta name="description" content="Curated visual references, page map and foundations for designing the TCC full site system in Figma." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <style>
+    :root {
+      --bg: #000;
+      --ink: #050505;
+      --surface: #0b0b0b;
+      --surface-2: #111;
+      --surface-3: #161616;
+      --line: rgba(255, 255, 255, .14);
+      --line-soft: rgba(255, 255, 255, .08);
+      --text: #fff;
+      --muted: rgba(255, 255, 255, .68);
+      --dim: rgba(255, 255, 255, .46);
+      --gold: #CFA935;
+      --gold-light: #E3C25C;
+      --gold-deep: #BA982F;
+      --gold-soft: rgba(207, 169, 53, .12);
+      --sidebar: 228px;
+      --radius: 18px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #000; }
+    body {
+      margin: 0;
+      background: #000;
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(207, 169, 53, .35); color: #fff; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .serif { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
+    .gold { color: var(--gold); }
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 200;
+      background: var(--gold); color: #111; padding: 10px 16px; border-radius: 999px;
+      font-weight: 700; text-decoration: none; transition: top .2s;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ---------- shell ---------- */
+    .rail {
+      position: fixed; inset: 0 auto 0 0; width: var(--sidebar); z-index: 100;
+      display: flex; flex-direction: column; gap: 28px;
+      padding: 28px 20px 24px;
+      background: linear-gradient(180deg, #050505 0%, #000 100%);
+      border-right: 1px solid var(--line-soft);
+    }
+    .rail-brand {
+      font-family: 'Newsreader', Georgia, serif; font-size: 23px; font-weight: 700;
+      letter-spacing: -.02em; text-decoration: none; color: #fff; white-space: nowrap;
+    }
+    .rail-kicker {
+      margin: 6px 0 0; color: var(--gold); font-size: 10.5px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .rail-nav { display: flex; flex-direction: column; gap: 3px; margin-top: 8vh; }
+    .rail-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 11px; text-decoration: none;
+      color: var(--muted); font-size: 13.5px; font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+    .rail-link:hover { color: #fff; background: rgba(255, 255, 255, .05); }
+    .rail-link.active { color: #fff; background: radial-gradient(circle at 20% 50%, rgba(255,255,255,.13), transparent 72%); }
+    .rail-link .num { color: var(--dim); font-size: 11px; font-variant-numeric: tabular-nums; width: 18px; }
+    .rail-link.active .num { color: var(--gold); }
+    .rail-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
+    .rail-meta { color: var(--dim); font-size: 11.5px; line-height: 1.55; }
+    .rail-meta strong { display: block; color: rgba(255,255,255,.8); font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+    .rail-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(255,255,255,.04); color: #fff; text-decoration: none;
+      font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+      transition: all .25s;
+    }
+    .rail-cta:hover { border-color: rgba(207,169,53,.55); color: var(--gold-light); background: var(--gold-soft); }
+
+    main { margin-left: var(--sidebar); }
+    .section {
+      padding: 76px 56px;
+      border-bottom: 1px solid var(--line-soft);
+      max-width: 1440px;
+      scroll-margin-top: 20px;
+    }
+    .section-head { max-width: 860px; margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px;
+      color: var(--gold); font-size: 11.5px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
+    .section h2 {
+      margin: 0 0 14px; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.05;
+      letter-spacing: -.035em; font-weight: 700;
+    }
+    .section h2 em { font-family: 'Newsreader', Georgia, serif; font-weight: 400; color: var(--gold); }
+    .section-lede { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 760px; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 82px 56px 68px;
+      border-bottom: 1px solid var(--line-soft);
+      background:
+        radial-gradient(ellipse 48% 70% at 88% 8%, rgba(207,169,53,.18), transparent 65%),
+        radial-gradient(ellipse 35% 60% at 5% 100%, rgba(207,169,53,.08), transparent 70%),
+        linear-gradient(180deg, #070707 0%, #000 100%);
+      max-width: 1440px;
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none; opacity: .35;
+      background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+    }
+    .hero-inner { position: relative; max-width: 1120px; }
+    .hero h1 {
+      margin: 0 0 26px;
+      font-size: clamp(48px, 6.7vw, 92px);
+      line-height: .96; letter-spacing: -.052em; font-weight: 800;
+    }
+    .hero h1 em { display: block; font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -.035em; color: var(--gold); padding-bottom: .08em; }
+    .hero-lede { margin: 0 0 30px; max-width: 760px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+    .hero-lede strong { color: #fff; font-weight: 600; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255,255,255,.035);
+      color: var(--muted); font-size: 12px; font-weight: 500;
+    }
+    .pill b { color: #fff; font-weight: 600; }
+    .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 44px; padding: 12px 22px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      border: 1px solid transparent; cursor: pointer; transition: all .25s var(--ease);
+    }
+    .btn-primary { background: var(--gold); color: #111; }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost { color: #fff; border-color: var(--line); background: rgba(255,255,255,.03); }
+    .btn-ghost:hover { border-color: rgba(207,169,53,.6); color: var(--gold-light); }
+    .btn .arrow { transition: transform .25s var(--ease); }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    /* ---------- TCC now ---------- */
+    .current-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .current-card {
+      overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line);
+      background: var(--surface); transition: border-color .25s, transform .25s var(--ease);
+    }
+    .current-card:hover { border-color: rgba(207,169,53,.4); transform: translateY(-2px); }
+    .current-shot { aspect-ratio: 16 / 10; overflow: hidden; background: #050505; border-bottom: 1px solid var(--line-soft); }
+    .current-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    .current-meta { padding: 18px 20px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: space-between; }
+    .current-meta h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+    .current-meta p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; max-width: 440px; }
+    .current-tag { flex: none; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); border: 1px solid rgba(207,169,53,.25); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .guardrails { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .guardrail { padding: 18px; border-radius: 14px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.025); }
+    .guardrail span { display: block; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 7px; }
+    .guardrail strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .guardrail p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+
+    /* ---------- reference cards ---------- */
+    .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 20px; }
+    .ref-card {
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface);
+      transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+    }
+    .ref-card:hover { border-color: rgba(207,169,53,.45); transform: translateY(-3px); box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+    .ref-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0a0a; border-bottom: 1px solid var(--line-soft); }
+    .ref-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
+    .ref-card:hover .ref-shot img { transform: scale(1.025); }
+    .ref-shot::after { content: ""; position: absolute; inset: auto 0 0 0; height: 42%; background: linear-gradient(180deg, transparent, rgba(0,0,0,.62)); pointer-events: none; }
+    .ref-index {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.62);
+      border: 1px solid rgba(255,255,255,.16); color: #fff;
+      font-size: 10.5px; font-weight: 700; letter-spacing: .14em; backdrop-filter: blur(8px);
+    }
+    .ref-live {
+      position: absolute; right: 12px; bottom: 12px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,.7);
+      border: 1px solid rgba(255,255,255,.18); color: #fff; text-decoration: none;
+      font-size: 11px; font-weight: 600; backdrop-filter: blur(8px);
+      transition: all .2s;
+    }
+    .ref-live:hover { border-color: var(--gold); color: var(--gold-light); }
+    .ref-shot--placeholder {
+      aspect-ratio: auto; min-height: 344px;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 22px;
+      background:
+        radial-gradient(ellipse 60% 80% at 85% 15%, rgba(207,169,53,.24), transparent 65%),
+        radial-gradient(ellipse 50% 70% at 8% 95%, rgba(255,255,255,.06), transparent 70%),
+        linear-gradient(135deg, #0d0d0d, #050505);
+    }
+    .ref-shot--placeholder::after { display: none; }
+    .ref-shot--placeholder .ph-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ref-shot--placeholder .ph-mark { font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 26px; letter-spacing: -.03em; }
+    .ref-shot--placeholder .ph-mark span { color: var(--gold); }
+    .ref-shot--placeholder .ph-note { color: var(--dim); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; text-align: right; }
+    .ref-shot--placeholder h4 { margin: auto 0 6px; font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-style: italic; font-size: clamp(28px, 3.2vw, 42px); line-height: 1; letter-spacing: -.03em; }
+    .ref-shot--placeholder h4 span { color: var(--gold); }
+    .ref-shot--placeholder p { margin: 0; color: var(--muted); font-size: 12px; max-width: 360px; }
+    .ref-shot--placeholder .ref-live { position: static; align-self: flex-start; margin-top: 16px; }
+    .ref-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .ref-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .ref-head h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.025em; }
+    .ref-cat { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .ref-url { display: inline-block; margin-top: 3px; color: var(--muted); font-size: 12.5px; text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .ref-url:hover { color: var(--gold-light); border-color: rgba(207,169,53,.5); }
+    .ref-two { display: flex; flex-direction: column; gap: 14px; }
+    .ref-two > div:last-child .chips { margin-top: 2px; }
+    .ref-label { margin: 0 0 8px; color: var(--dim); font-size: 10.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .ref-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .ref-list li { position: relative; padding-left: 15px; color: var(--muted); font-size: 13px; line-height: 1.52; }
+    .ref-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .ref-list li strong { color: #fff; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.045); border: 1px solid var(--line-soft);
+      color: var(--muted); font-size: 11.5px; font-weight: 500; line-height: 1.2;
+    }
+    .chip--gold { background: var(--gold-soft); border-color: rgba(207,169,53,.24); color: var(--gold-light); }
+    .avoid {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-soft);
+      color: var(--dim); font-size: 12.5px; line-height: 1.55;
+    }
+    .avoid b { color: rgba(255,255,255,.72); font-weight: 600; }
+
+    /* ---------- page map ---------- */
+    .map-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .map-card {
+      padding: 20px; border-radius: 16px; border: 1px solid var(--line-soft);
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.015));
+      transition: border-color .25s, transform .25s var(--ease);
+    }
+    .map-card:hover { border-color: rgba(207,169,53,.35); transform: translateY(-2px); }
+    .map-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .map-num { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+    .map-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; letter-spacing: -.015em; }
+    .map-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.58; }
+    .map-card p strong { color: #fff; font-weight: 600; }
+    .map-refs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .map-components { margin: 0; padding: 12px 0 0; border-top: 1px solid var(--line-soft); list-style: none; display: flex; flex-wrap: wrap; gap: 5px 14px; color: var(--dim); font-size: 11.5px; }
+    .map-components li::before { content: "· "; color: var(--gold); }
+
+    /* ---------- foundations ---------- */
+    .found-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 18px; }
+    .panel {
+      padding: 24px; border-radius: var(--radius); border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .panel h3 { margin: 0 0 4px; font-size: 18px; font-weight: 650; letter-spacing: -.02em; }
+    .panel-sub { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+    .swatch { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-soft); background: #0a0a0a; }
+    .swatch-color { height: 62px; border-bottom: 1px solid var(--line-soft); }
+    .swatch-meta { padding: 9px 10px 10px; }
+    .swatch-meta strong { display: block; font-size: 11.5px; font-weight: 600; }
+    .swatch-meta code { display: block; color: var(--dim); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; margin-top: 2px; overflow-wrap: anywhere; }
+    .type-list { display: flex; flex-direction: column; }
+    .type-row { display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+    .type-row:first-child { padding-top: 0; }
+    .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .type-meta { color: var(--dim); font-size: 10.5px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; line-height: 1.5; }
+    .type-meta span { display: block; color: rgba(255,255,255,.36); letter-spacing: .04em; text-transform: none; font-weight: 400; margin-top: 3px; }
+    .type-display { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(32px, 4vw, 50px); line-height: 1; letter-spacing: -.035em; }
+    .type-display span { color: var(--gold); }
+    .type-h { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
+    .type-body { color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .type-eyebrow { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .type-note { color: var(--dim); font-size: 12.5px; }
+    .scales { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .scale-block h4 { margin: 0 0 10px; color: var(--dim); font-size: 10.5px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .space-row { display: flex; align-items: flex-end; gap: 7px; margin-bottom: 12px; }
+    .space { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--dim); font-size: 10px; }
+    .space i { display: block; width: 12px; background: linear-gradient(180deg, var(--gold), rgba(207,169,53,.35)); border-radius: 2px 2px 0 0; }
+    .token-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; color: var(--muted); font-size: 12.5px; }
+    .token-list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line-soft); padding-bottom: 6px; }
+    .token-list li:last-child { border-bottom: 0; }
+    .token-list code { color: var(--gold-light); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; text-align: right; }
+    .component-stage {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      padding: 24px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.13);
+      background:
+        radial-gradient(ellipse 55% 90% at 80% 10%, rgba(207,169,53,.12), transparent 65%),
+        #070707;
+      margin-bottom: 16px;
+    }
+    .demo-card { width: 230px; padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: #0d0d0d; }
+    .demo-card .eyebrow { margin-bottom: 8px; font-size: 9.5px; }
+    .demo-card h4 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.015em; }
+    .demo-card p { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+    .demo-card a { color: var(--gold-light); font-size: 12px; font-weight: 600; text-decoration: none; }
+    .component-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .component-note { padding: 14px; border-radius: 12px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.025); }
+    .component-note strong { display: block; font-size: 12.5px; margin-bottom: 4px; }
+    .component-note span { color: var(--dim); font-size: 11.5px; line-height: 1.5; display: block; }
+
+    /* ---------- figma setup ---------- */
+    .setup-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: start; }
+    .setup-list { counter-reset: setup; display: flex; flex-direction: column; gap: 10px; }
+    .setup-item {
+      counter-increment: setup;
+      display: grid; grid-template-columns: 38px 1fr auto; gap: 14px; align-items: start;
+      padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line-soft); background: var(--surface);
+      transition: border-color .25s, background .25s;
+    }
+    .setup-item:hover { border-color: rgba(207,169,53,.3); background: #0e0e0e; }
+    .setup-item::before {
+      content: counter(setup, decimal-leading-zero);
+      color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      padding-top: 2px;
+    }
+    .setup-item h3 { margin: 0 0 3px; font-size: 15px; font-weight: 650; }
+    .setup-item p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+    .setup-item .tag { color: var(--dim); font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding-top: 3px; white-space: nowrap; }
+    .setup-side { display: flex; flex-direction: column; gap: 14px; }
+    .side-card { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+    .side-card h3 { margin: 0 0 14px; font-size: 15px; font-weight: 650; }
+    .param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .param { padding: 12px; border-radius: 11px; border: 1px solid var(--line-soft); background: rgba(255,255,255,.025); }
+    .param strong { display: block; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+    .param span { display: block; color: var(--dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: .12em; margin-top: 2px; }
+    .side-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; color: var(--muted); font-size: 12.5px; }
+    .side-list li { display: flex; gap: 9px; }
+    .side-list li::before { content: "✓"; color: var(--gold); font-size: 11px; margin-top: 1px; }
+    .side-list.side-links li::before { content: "↗"; }
+    .side-links a { color: rgba(255,255,255,.78); text-decoration: none; }
+    .side-links a:hover { color: var(--gold-light); }
+    .copy-btn { width: 100%; margin-top: 16px; }
+    .copy-state { color: var(--gold-light); font-size: 11px; margin-top: 8px; min-height: 16px; }
+
+    footer {
+      padding: 34px 56px 46px; max-width: 1440px;
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+      color: var(--dim); font-size: 12px;
+    }
+    footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+    footer a:hover { color: var(--gold-light); }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1200px) {
+      .setup-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1120px) {
+      .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .guardrails { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      :root { --sidebar: 0px; }
+      .rail {
+        position: relative; inset: auto; width: 100%; height: auto;
+        padding: 16px 20px; gap: 14px; border-right: 0; border-bottom: 1px solid var(--line-soft);
+        background: rgba(0,0,0,.92); backdrop-filter: blur(14px);
+        flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      }
+      .rail-kicker, .rail-bottom { display: none; }
+      .rail-brand { font-size: 20px; }
+      .rail-nav { flex-direction: row; margin-top: 0; gap: 2px; overflow-x: auto; width: 100%; padding-bottom: 2px; }
+      .rail-link { padding: 8px 11px; font-size: 12.5px; white-space: nowrap; }
+      .rail-link .num { display: none; }
+      main { margin-left: 0; }
+      .section, .hero, footer { padding-left: 24px; padding-right: 24px; }
+      .hero { padding-top: 58px; padding-bottom: 52px; }
+      .setup-grid { grid-template-columns: 1fr; }
+      .found-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .section { padding-top: 56px; padding-bottom: 56px; }
+      .current-grid, .ref-grid, .map-grid { grid-template-columns: 1fr; }
+      .guardrails { grid-template-columns: 1fr 1fr; }
+      .ref-two { grid-template-columns: 1fr; gap: 14px; }
+      .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .scales { grid-template-columns: 1fr; }
+      .component-notes { grid-template-columns: 1fr; }
+      .type-row { grid-template-columns: 1fr; gap: 6px; }
+      .setup-item { grid-template-columns: 30px 1fr; }
+      .setup-item .tag { display: none; }
+    }
+    @media (max-width: 480px) {
+      .section, .hero, footer { padding-left: 18px; padding-right: 18px; }
+      .guardrails { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .param-grid { grid-template-columns: 1fr 1fr; }
+      .ref-shot--placeholder h4 { font-size: 26px; }
+      .hero-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to reference board</a>
+
+  <aside class="rail" aria-label="Reference board navigation">
+    <div>
+      <a class="rail-brand" href="#top">thecodingcompany</a>
+      <p class="rail-kicker">Figma reference board</p>
+    </div>
+    <nav class="rail-nav" aria-label="Sections">
+      <a href="#tcc-now" class="rail-link"><span class="num">01</span> TCC now</a>
+      <a href="#references" class="rail-link"><span class="num">02</span> References</a>
+      <a href="#page-map" class="rail-link"><span class="num">03</span> Page map</a>
+      <a href="#foundations" class="rail-link"><span class="num">04</span> Foundations</a>
+      <a href="#figma-setup" class="rail-link"><span class="num">05</span> Figma setup</a>
+    </nav>
+    <div class="rail-bottom">
+      <p class="rail-meta"><strong>Direction</strong>Refine current TCC<br />Dark editorial · Proof over promises</p>
+      <a class="rail-cta" href="#figma-setup">Figma checklist <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Figma reference board · Full site system</p>
+        <h1>Dark editorial.<em>Proof over promises.</em></h1>
+        <p class="hero-lede">A working reference board for designing the full TCC site system in Figma. It keeps the visual language we restored — <strong>black canvas, fixed sidebar, serif italic headlines, restrained gold, cinematic people-first imagery</strong> — and borrows specific craft ideas from seven live sites.</p>
+        <div class="hero-meta">
+          <span class="pill"><span class="dot"></span><b>7</b> live references</span>
+          <span class="pill"><b>4</b> TCC captures</span>
+          <span class="pill">1440 · 768 · 390</span>
+          <span class="pill">Prepared <b>20 Dec 2026</b></span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#references">Browse references <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-ghost" href="#figma-setup">Open Figma setup</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 TCC NOW -->
+    <section class="section" id="tcc-now" aria-labelledby="tcc-now-title">
+      <div class="section-head">
+        <p class="eyebrow">01 · Source of truth</p>
+        <h2 id="tcc-now-title">What we are <em>refining.</em></h2>
+        <p class="section-lede">These are the restored TCC pages as they run locally. Use them as the visual baseline in Figma: structure, tone, shell and image treatment stay recognisably TCC; the references add polish and consistency.</p>
+      </div>
+
+      <div class="current-grid">
+        <article class="current-card">
+          <div class="current-shot"><img src="assets/tcc-home.jpg" alt="TCC homepage hero with the Your Unfair Advantage tagline, cinematic doorway video and fixed sidebar" width="1600" height="1000" /></div>
+          <div class="current-meta">
+            <div>
+              <h3>Homepage</h3>
+              <p>Keep the doorway video, serif italic tagline, gold primary CTA, partner marquee + scoped partner cards, three-step loop and Prep+ cards.</p>
+            </div>
+            <span class="current-tag">Baseline</span>
+          </div>
+        </article>
+
+        <article class="current-card">
+          <div class="current-shot"><img src="assets/tcc-certplus.jpg" alt="TCC CERT+ hub hero with video background, 1,048 credential stats and gold buttons" width="1600" height="1000" /></div>
+          <div class="current-meta">
+            <div>
+              <h3>CERT+ hub</h3>
+              <p>Keep the original AICerts layout energy: hero video, four stat columns, tabbed industry cards, proof rows, ecosystem circles and training-partner CTA.</p>
+            </div>
+            <span class="current-tag">Baseline</span>
+          </div>
+        </article>
+
+        <article class="current-card">
+          <div class="current-shot"><img src="assets/tcc-verify.jpg" alt="TCC Verify page with serif headline Everything we claim and how to check it and claim rows" width="1600" height="1000" /></div>
+          <div class="current-meta">
+            <div>
+              <h3>Verify &amp; standards</h3>
+              <p>Keep the calm, evidence-led density. This is TCC's strongest trust surface: oversized serif headline, numbered claim rows, direct links to proof.</p>
+            </div>
+            <span class="current-tag">Proof layer</span>
+          </div>
+        </article>
+
+        <article class="current-card">
+          <div class="current-shot"><img src="assets/tcc-guides.jpg" alt="TCC blog hero with serif italic headline Guides that turn AI learning into career evidence" width="1600" height="1000" /></div>
+          <div class="current-meta">
+            <div>
+              <h3>Guides &amp; blog</h3>
+              <p>Keep the film-still hero, serif italic headline, pill filters and article cards. Bring more editorial pacing and consistent card hierarchy.</p>
+            </div>
+            <span class="current-tag">Editorial</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="guardrails" aria-label="Design guardrails">
+        <div class="guardrail">
+          <span>Keep</span>
+          <strong>Fixed sidebar shell</strong>
+          <p>200px desktop sidebar, 64px collapsed rail, mobile header + bottom nav. The shell is part of TCC's identity.</p>
+        </div>
+        <div class="guardrail">
+          <span>Keep</span>
+          <strong>Black + gold restraint</strong>
+          <p>Gold is for action, emphasis and small labels — never whole backgrounds or large gradients.</p>
+        </div>
+        <div class="guardrail">
+          <span>Keep</span>
+          <strong>Serif italic accent</strong>
+          <p>One serif word or phrase per headline carries the editorial voice. Everything else is crisp Inter.</p>
+        </div>
+        <div class="guardrail">
+          <span>Keep</span>
+          <strong>Honest copy facts</strong>
+          <p>1,048 credentials · 262 validated job roles · 32 industries · 4 levels. Never add unverified claims or logos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 REFERENCES -->
+    <section class="section" id="references" aria-labelledby="references-title">
+      <div class="section-head">
+        <p class="eyebrow">02 · Curated references</p>
+        <h2 id="references-title">Seven sites. <em>One clear borrow each.</em></h2>
+        <p class="section-lede">Each card shows a live capture, the exact ideas worth taking, where they apply in the TCC system and what to leave behind. Open any reference at full size before building frames.</p>
+      </div>
+
+      <div class="ref-grid">
+        <article class="ref-card" id="ref-masterclass">
+          <div class="ref-shot ref-shot--placeholder">
+            <div class="ph-top">
+              <div class="ph-mark">Master<span>Class</span></div>
+              <div class="ph-note">Live site verifies humans<br />open in browser to view</div>
+            </div>
+            <div>
+              <h4>Learn from the <span>best.</span></h4>
+              <p>Cinematic hero, editorial serif + sans pairing, premium curriculum hierarchy.</p>
+            </div>
+            <a class="ref-live" href="https://www.masterclass.com/" target="_blank" rel="noopener noreferrer">Open live site <span aria-hidden="true">&nearr;</span></a>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <div>
+                <h3>MasterClass</h3>
+                <a class="ref-url" href="https://www.masterclass.com/" target="_blank" rel="noopener noreferrer">masterclass.com</a>
+              </div>
+              <span class="ref-cat">Premium learning</span>
+            </div>
+            <div class="ref-two">
+              <div>
+                <p class="ref-label">Borrow</p>
+                <ul class="ref-list">
+                  <li><strong>Cinematic single-promise hero</strong> with restrained supporting copy</li>
+                  <li><strong>Serif display + clean sans</strong> for an editorial/premium feel</li>
+                  <li><strong>Role and category cards</strong> that feel curated, not listed</li>
+                  <li><strong>Promise → proof → curriculum</strong> course-detail hierarchy</li>
+                  <li><strong>Dark premium sections</strong> that let one image carry the page</li>
+                </ul>
+              </div>
+              <div>
+                <p class="ref-label">Apply to TCC</p>
+                <div class="chips">
+                  <span class="chip chip--gold">Homepage hero</span>
+                  <span class="chip chip--gold">CERT+ hub</span>
+                  <span class="chip">Prep+</span>
+                  <span class="chip">Course detail</span>
+                </div>
+              </div>
+            </div>
+            <p class="avoid"><b>Avoid:</b> celebrity-first positioning or entertainment spectacle. TCC leads with role capability and checkable proof.</p>
+          </div>
+        </article>
+
+        <article class="ref-card" id="ref-mubi">
+          <div class="ref-shot">
+            <img src="assets/mubi.jpg" alt="MUBI homepage with a full-bleed cinematic still and large white headline Watch Great Cinema" width="1600" height="1000" loading="lazy" />
+            <span class="ref-index">02 · MUBI</span>
+            <a class="ref-live" href="https://mubi.com/" target="_blank" rel="noopener noreferrer">mubi.com <span aria-hidden="true">&nearr;</span></a>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <div>
+                <h3>MUBI</h3>
+                <a class="ref-url" href="https://mubi.com/" target="_blank" rel="noopener noreferrer">mubi.com</a>
+              </div>
+              <span class="ref-cat">Dark editorial curation</span>
+            </div>
+            <div class="ref-two">
+              <div>
+                <p class="ref-label">Borrow</p>
+                <ul class="ref-list">
+                  <li><strong>Black canvas + one cool accent</strong> so imagery carries emotion</li>
+                  <li><strong>Film-still hero</strong> with minimal chrome and clear login entry</li>
+                  <li><strong>Curated rows</strong> for “featured”, “collections” and “guides”</li>
+                  <li><strong>Editorial card pacing</strong> — image, title, one supporting line</li>
+                  <li><strong>Confident restraint</strong>: fewer borders, more breathing room</li>
+                </ul>
+              </div>
+              <div>
+                <p class="ref-label">Apply to TCC</p>
+                <div class="chips">
+                  <span class="chip chip--gold">Homepage imagery</span>
+                  <span class="chip chip--gold">Guides / blog</span>
+                  <span class="chip">Industry cards</span>
+                  <span class="chip">CERT+ journey</span>
+                </div>
+              </div>
+            </div>
+            <p class="avoid"><b>Avoid:</b> copying the blue accent or an entertainment-browsing feel. Keep TCC's gold and clear pathways to diagnostic + certification.</p>
+          </div>
+        </article>
+
+        <article class="ref-card" id="ref-linear">
+          <div class="ref-shot">
+            <img src="assets/linear.jpg" alt="Linear homepage with dark surface, crisp heading and subtle rounded app interface" width="1600" height="1000" loading="lazy" />
+            <span class="ref-index">03 · LINEAR</span>
+            <a class="ref-live" href="https://linear.app/" target="_blank" rel="noopener noreferrer">linear.app <span aria-hidden="true">&nearr;</span></a>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <div>
+                <h3>Linear</h3>
+                <a class="ref-url" href="https://linear.app/" target="_blank" rel="noopener noreferrer">linear.app</a>
+              </div>
+              <span class="ref-cat">Dark product craft</span>
+            </div>
+            <div class="ref-two">
+              <div>
+                <p class="ref-label">Borrow</p>
+                <ul class="ref-list">
+                  <li><strong>Near-black surfaces with subtle borders</strong> and controlled gradients</li>
+                  <li><strong>Disciplined 8pt rhythm</strong> and consistent section spacing</li>
+                  <li><strong>One idea per bento card</strong>; tight headline, short single-line support</li>
+                  <li><strong>Small eyebrow + crisp headline + muted body</strong> hierarchy</li>
+                  <li><strong>Consistent states, icons and hover polish</strong> across components</li>
+                </ul>
+              </div>
+              <div>
+                <p class="ref-label">Apply to TCC</p>
+                <div class="chips">
+                  <span class="chip chip--gold">Foundations</span>
+                  <span class="chip chip--gold">Levels + pricing</span>
+                  <span class="chip">FAQ</span>
+                  <span class="chip">Ecosystem</span>
+                  <span class="chip">Components</span>
+                </div>
+              </div>
+            </div>
+            <p class="avoid"><b>Avoid:</b> SaaS feature-grid overload and abstract app screenshots. Every TCC card must point to a real role, level or proof link.</p>
+          </div>
+        </article>
+
+        <article class="ref-card" id="ref-raycast">
+          <div class="ref-shot">
+            <img src="assets/raycast.jpg" alt="Raycast homepage with dark rounded navigation bar, red textured hero and centered white headline" width="1600" height="1000" loading="lazy" />
+            <span class="ref-index">04 · RAYCAST</span>
+            <a class="ref-live" href="https://www.raycast.com/" target="_blank" rel="noopener noreferrer">raycast.com <span aria-hidden="true">&nearr;</span></a>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <div>
+                <h3>Raycast</h3>
+                <a class="ref-url" href="https://www.raycast.com/" target="_blank" rel="noopener noreferrer">raycast.com</a>
+              </div>
+              <span class="ref-cat">Shell &amp; UI detail</span>
+            </div>
+            <div class="ref-two">
+              <div>
+                <p class="ref-label">Borrow</p>
+                <ul class="ref-list">
+                  <li><strong>Sidebar/nav treatment</strong> with quiet active states and clear hierarchy</li>
+                  <li><strong>Fine 1px borders + soft glow</strong> on dark surfaces and cards</li>
+                  <li><strong>Compact metadata chips</strong> and icon containers</li>
+                  <li><strong>One controlled accent</strong> for primary actions and status</li>
+                  <li><strong>Premium utility density</strong> — detailed but never noisy</li>
+                </ul>
+              </div>
+              <div>
+                <p class="ref-label">Apply to TCC</p>
+                <div class="chips">
+                  <span class="chip chip--gold">Sidebar shell</span>
+                  <span class="chip chip--gold">Mobile nav</span>
+                  <span class="chip">Stat chips</span>
+                  <span class="chip">Proof cards</span>
+                  <span class="chip">Hover states</span>
+                </div>
+              </div>
+            </div>
+            <p class="avoid"><b>Avoid:</b> launcher gimmicks, red glow or keyboard-first mechanics. Translate the surface craft, not the theme.</p>
+          </div>
+        </article>
+
+        <article class="ref-card" id="ref-anthropic">
+          <div class="ref-shot">
+            <img src="assets/anthropic.jpg" alt="Anthropic homepage with bold sans headline followed by large serif editorial copy on a light warm background" width="1600" height="1000" loading="lazy" />
+            <span class="ref-index">05 · ANTHROPIC</span>
+            <a class="ref-live" href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">anthropic.com <span aria-hidden="true">&nearr;</span></a>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <div>
+                <h3>Anthropic</h3>
+                <a class="ref-url" href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer">anthropic.com</a>
+              </div>
+              <span class="ref-cat">Editorial trust</span>
+            </div>
+            <div class="ref-two">
+              <div>
+                <p class="ref-label">Borrow</p>
+                <ul class="ref-list">
+                  <li><strong>Serif-led long-form typography</strong> with generous line-height</li>
+                  <li><strong>Calm hierarchy</strong> that makes serious claims feel considered</li>
+                  <li><strong>Editorial + proof + policy</strong> layers kept clearly separate</li>
+                  <li><strong>Large quiet image blocks</strong> between dense text sections</li>
+                  <li><strong>Less hype, more substance</strong> in headings and supporting copy</li>
+                </ul>
+              </div>
+              <div>
+                <p class="ref-label">Apply to TCC</p>
+                <div class="chips">
+                  <span class="chip chip--gold">Guides / blog</span>
+                  <span class="chip chip--gold">Verify / rubric</span>
+                  <span class="chip">Standards</span>
+                  <span class="chip">Privacy / terms</span>
+                  <span class="chip">Proof sections</span>
+                </div>
+              </div>
+            </div>
+            <p class="avoid"><b>Avoid:</b> the warm cream/light palette. Keep TCC black + gold and borrow the editorial discipline and calm.</p>
+          </div>
+        </article>
+
+        <article class="ref-card" id="ref-stripe">
+          <div class="ref-shot">
+            <img src="assets/stripe.jpg" alt="Stripe homepage with structured top navigation, gradient image and large clear product headline" width="1600" height="1000" loading="lazy" />
+            <span class="ref-index">06 · STRIPE</span>
+            <a class="ref-live" href="https://stripe.com/" target="_blank" rel="noopener noreferrer">stripe.com <span aria-hidden="true">&nearr;</span></a>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <div>
+                <h3>Stripe</h3>
+                <a class="ref-url" href="https://stripe.com/" target="_blank" rel="noopener noreferrer">stripe.com</a>
+              </div>
+              <span class="ref-cat">IA &amp; trust blocks</span>
+            </div>
+            <div class="ref-two">
+              <div>
+                <p class="ref-label">Borrow</p>
+                <ul class="ref-list">
+                  <li><strong>Clear structure for complex products</strong> with obvious next steps</li>
+                  <li><strong>Stats, pricing, FAQ and comparison blocks</strong> with strong grids</li>
+                  <li><strong>Credible enterprise pages</strong> without visual clutter</li>
+                  <li><strong>Scannable tables and detail rows</strong> for specifications</li>
+                  <li><strong>Footer and legal navigation</strong> that stays organised at scale</li>
+                </ul>
+              </div>
+              <div>
+                <p class="ref-label">Apply to TCC</p>
+                <div class="chips">
+                  <span class="chip chip--gold">Pricing / cohorts</span>
+                  <span class="chip chip--gold">Business + partners</span>
+                  <span class="chip">Catalog filters</span>
+                  <span class="chip">Detail tables</span>
+                  <span class="chip">Footer / legal</span>
+                </div>
+              </div>
+            </div>
+            <p class="avoid"><b>Avoid:</b> the bright gradient fintech look. Use Stripe's information architecture and proof blocks in TCC's dark/gold skin.</p>
+          </div>
+        </article>
+
+        <article class="ref-card" id="ref-runway">
+          <div class="ref-shot">
+            <img src="assets/runway.jpg" alt="Runway homepage with a full-bleed cinematic snow cliff image and large white editorial headline" width="1600" height="1000" loading="lazy" />
+            <span class="ref-index">07 · RUNWAY</span>
+            <a class="ref-live" href="https://runway.com/" target="_blank" rel="noopener noreferrer">runway.com <span aria-hidden="true">&nearr;</span></a>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <div>
+                <h3>Runway</h3>
+                <a class="ref-url" href="https://runway.com/" target="_blank" rel="noopener noreferrer">runway.com</a>
+              </div>
+              <span class="ref-cat">Cinematic AI media</span>
+            </div>
+            <div class="ref-two">
+              <div>
+                <p class="ref-label">Borrow</p>
+                <ul class="ref-list">
+                  <li><strong>Full-bleed motion hero</strong> with text overlaid in a calm zone</li>
+                  <li><strong>Editorial overlays</strong>: one headline, short paragraph, single CTA</li>
+                  <li><strong>Gallery and card grids</strong> that make AI output feel tangible</li>
+                  <li><strong>One focal motion per section</strong>; everything else holds still</li>
+                  <li><strong>Framed media cards</strong> with strong rounded corners and cover crops</li>
+                </ul>
+              </div>
+              <div>
+                <p class="ref-label">Apply to TCC</p>
+                <div class="chips">
+                  <span class="chip chip--gold">Homepage video</span>
+                  <span class="chip chip--gold">CERT+ hero</span>
+                  <span class="chip">Guide thumbnails</span>
+                  <span class="chip">Industry imagery</span>
+                </div>
+              </div>
+            </div>
+            <p class="avoid"><b>Avoid:</b> abstract demo-reel only. Keep people, roles and real work outcomes visible — TCC's imagery is human capability, not model spectacle.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 PAGE MAP -->
+    <section class="section" id="page-map" aria-labelledby="page-map-title">
+      <div class="section-head">
+        <p class="eyebrow">03 · Reference → TCC map</p>
+        <h2 id="page-map-title">Where each idea <em>lands.</em></h2>
+        <p class="section-lede">Use this map when setting up Figma pages. Each TCC page has a clear reference mix and a short component checklist.</p>
+      </div>
+
+      <div class="map-grid">
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">01 · HOME</span><span class="chip chip--gold">Primary</span></div>
+          <h3>Homepage</h3>
+          <p><strong>Lead with one promise:</strong> “Your Unfair Advantage.” Let the door video create atmosphere, then move quickly into partners, proof and pathway.</p>
+          <div class="map-refs"><span class="chip">MUBI</span><span class="chip">Runway</span><span class="chip">Linear</span><span class="chip">MasterClass</span></div>
+          <ul class="map-components"><li>Video hero</li><li>Tagline + dual CTA</li><li>Partner marquee + 4 cards</li><li>3-step loop</li><li>4-level ladder</li><li>Pricing</li><li>NFE</li><li>Guides</li><li>Ecosystem</li><li>Prep+</li><li>FAQ</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">02 · CERT+ HUB</span><span class="chip chip--gold">Primary</span></div>
+          <h3>CERT+ hub</h3>
+          <p><strong>Carry the old AICerts energy</strong> with sharper rhythm: hero video, four verified stats, tabbed industry cards, proof rows and concise CTAs.</p>
+          <div class="map-refs"><span class="chip">MasterClass</span><span class="chip">MUBI</span><span class="chip">Stripe</span><span class="chip">Raycast</span></div>
+          <ul class="map-components"><li>Banner video</li><li>1,048 / 262 / 32 / 4 stats</li><li>Who it is for</li><li>Industry tabs</li><li>Proof carousel</li><li>Ecosystem</li><li>Partner CTA</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">03 · CATALOGUE</span><span class="chip">Core</span></div>
+          <h3>Catalogue &amp; certification detail</h3>
+          <p><strong>Structure for scale:</strong> filterable catalogue, clear level chips and a detail template that answers what is assessed, how, and what evidence is issued.</p>
+          <div class="map-refs"><span class="chip">Linear</span><span class="chip">Stripe</span><span class="chip">Raycast</span></div>
+          <ul class="map-components"><li>Search + filters</li><li>Role cards</li><li>Level tabs</li><li>Sticky summary</li><li>Assessment format</li><li>Rubric link</li><li>Related tracks</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">04 · PREP+</span><span class="chip">Practice</span></div>
+          <h3>Prep+</h3>
+          <p><strong>Show the practice loop:</strong> company patterns, aptitude, programming, DSA and mock tests — presented as calm, practical cards with clear starting points.</p>
+          <div class="map-refs"><span class="chip">MasterClass</span><span class="chip">Raycast</span><span class="chip">Linear</span></div>
+          <ul class="map-components"><li>Prep hero</li><li>3 practice pillars</li><li>Company cards</li><li>Mock test CTA</li><li>Progress/stat chips</li><li>FAQ</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">05 · TRUST</span><span class="chip chip--gold">Proof layer</span></div>
+          <h3>Verify, standards &amp; legal</h3>
+          <p><strong>Calm authority:</strong> every claim gets a clear row and a link to evidence. Same system for rubric, exam format, team and legal pages.</p>
+          <div class="map-refs"><span class="chip">Anthropic</span><span class="chip">Stripe</span></div>
+          <ul class="map-components"><li>Serif page headline</li><li>Principle callout</li><li>Numbered claim rows</li><li>Evidence links</li><li>Rubric tables</li><li>Legal prose</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">06 · EDITORIAL</span><span class="chip">Content</span></div>
+          <h3>Guides &amp; blog</h3>
+          <p><strong>Editorial rhythm:</strong> cinematic cover, serif italic promise, topic pills and a readable article template with a wide visual break and narrow prose column.</p>
+          <div class="map-refs"><span class="chip">MUBI</span><span class="chip">Anthropic</span><span class="chip">Runway</span></div>
+          <ul class="map-components"><li>Editorial hero</li><li>Topic pills</li><li>Featured guide</li><li>Article cards</li><li>Reading layout</li><li>Related guides</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">07 · BUSINESS</span><span class="chip">B2B</span></div>
+          <h3>Business &amp; partners</h3>
+          <p><strong>Make scope explicit:</strong> who it is for, what is offered, what a partner mark does and does not mean, and one unambiguous contact action.</p>
+          <div class="map-refs"><span class="chip">Stripe</span><span class="chip">Linear</span><span class="chip">MasterClass</span></div>
+          <ul class="map-components"><li>Scope statement</li><li>Partner cards</li><li>Who it is for</li><li>Team diagnostic CTA</li><li>Contact band</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">08 · COMMERCIAL</span><span class="chip">Conversion</span></div>
+          <h3>Pricing, cohorts &amp; FAQ</h3>
+          <p><strong>Clarity beats pressure:</strong> one price card structure, cohort date notice, refund/terms links and short FAQ answers that resolve real objections.</p>
+          <div class="map-refs"><span class="chip">Linear</span><span class="chip">Stripe</span><span class="chip">Raycast</span></div>
+          <ul class="map-components"><li>Price cards</li><li>Cohort line</li><li>What's included</li><li>Comparison</li><li>FAQ accordions</li><li>Final CTA</li></ul>
+        </article>
+
+        <article class="map-card">
+          <div class="map-top"><span class="map-num">09 · SHELL</span><span class="chip chip--gold">System</span></div>
+          <h3>Shell, navigation &amp; mobile</h3>
+          <p><strong>The frame stays consistent:</strong> fixed dark sidebar on desktop, compact mobile header and bottom nav, and a structured dark footer with the Talk to us column.</p>
+          <div class="map-refs"><span class="chip">Raycast</span><span class="chip">MUBI</span><span class="chip">Linear</span></div>
+          <ul class="map-components"><li>Sidebar 200px</li><li>Collapsed rail 64px</li><li>Mobile header 52px</li><li>Bottom nav 56px</li><li>6-col footer</li><li>Menu overlay</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 FOUNDATIONS -->
+    <section class="section" id="foundations" aria-labelledby="foundations-title">
+      <div class="section-head">
+        <p class="eyebrow">04 · Foundations</p>
+        <h2 id="foundations-title">Tokens taken from <em>the restored TCC look.</em></h2>
+        <p class="section-lede">Create these once as Figma colour, text and effect styles. Every page should pull from them instead of ad-hoc hex codes.</p>
+      </div>
+
+      <div class="found-grid">
+        <div class="panel">
+          <h3>Colour</h3>
+          <p class="panel-sub">Black is the canvas. White is the ink. Gold is the signal.</p>
+          <div class="swatches">
+            <div class="swatch"><div class="swatch-color" style="background:#000"></div><div class="swatch-meta"><strong>Void</strong><code>#000000</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#050505"></div><div class="swatch-meta"><strong>Ink</strong><code>#050505</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#0B0B0B"></div><div class="swatch-meta"><strong>Surface</strong><code>#0B0B0B</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#111111"></div><div class="swatch-meta"><strong>Raised</strong><code>#111111</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#16130A"></div><div class="swatch-meta"><strong>Gold tint</strong><code>#16130A</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#CFA935"></div><div class="swatch-meta"><strong>Gold</strong><code>#CFA935</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#E3C25C"></div><div class="swatch-meta"><strong>Gold light</strong><code>#E3C25C</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#BA982F"></div><div class="swatch-meta"><strong>Gold deep</strong><code>#BA982F</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:rgba(255,255,255,.68)"></div><div class="swatch-meta"><strong>Muted text</strong><code>#FFFFFF / 68%</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:rgba(255,255,255,.14)"></div><div class="swatch-meta"><strong>Hairline</strong><code>#FFFFFF / 14%</code></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Typography</h3>
+          <p class="panel-sub">One serif italic accent per headline. Inter does everything else.</p>
+          <div class="type-list">
+            <div class="type-row">
+              <div class="type-meta">Display<span>Newsreader 400 italic · 64–84px · -3.5%</span></div>
+              <div class="type-display">Your Unfair <span>Advantage.</span></div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">Heading<span>Inter 700 · 32–56px · -3.5%</span></div>
+              <div class="type-h">Every role is becoming an AI role.</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">Eyebrow<span>Inter 700 · 11–12px · +18%</span></div>
+              <div class="type-eyebrow">Role-based credentials · 32 industries</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">Body<span>Inter 400 · 15–18px · 1.6</span></div>
+              <div class="type-body">TCC connects role-based AI certification, original interview practice and career support in one clear pathway.</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta">Micro / legal<span>Inter 400 · 12–12.5px · muted</span></div>
+              <div class="type-note">The Coding Company · Hyderabad · TCC CERT+ is an industry credential, not a government licence.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Space, radius &amp; effects</h3>
+          <p class="panel-sub">8pt rhythm with a few spacious exceptions for hero and proof sections.</p>
+          <div class="scales">
+            <div class="scale-block">
+              <h4>Spacing scale</h4>
+              <div class="space-row" aria-label="Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96">
+                <span class="space"><i style="height:4px"></i>4</span>
+                <span class="space"><i style="height:8px"></i>8</span>
+                <span class="space"><i style="height:12px"></i>12</span>
+                <span class="space"><i style="height:16px"></i>16</span>
+                <span class="space"><i style="height:24px"></i>24</span>
+                <span class="space"><i style="height:32px"></i>32</span>
+                <span class="space"><i style="height:48px"></i>48</span>
+                <span class="space"><i style="height:64px"></i>64</span>
+                <span class="space"><i style="height:96px"></i>96</span>
+              </div>
+              <h4 style="margin-top:20px">Grid</h4>
+              <ul class="token-list">
+                <li>Max content width <code>1290px</code></li>
+                <li>Desktop side padding <code>48–64px</code></li>
+                <li>Mobile side padding <code>18–24px</code></li>
+                <li>Section padding <code>48–96px</code></li>
+              </ul>
+            </div>
+            <div class="scale-block">
+              <h4>Radii</h4>
+              <ul class="token-list">
+                <li>Buttons / pills <code>999px</code></li>
+                <li>Cards <code>14–18px</code></li>
+                <li>Small chips <code>8px</code></li>
+                <li>Sidebar links <code>11–12px</code></li>
+              </ul>
+              <h4 style="margin-top:20px">Effects</h4>
+              <ul class="token-list">
+                <li>Hairline border <code>1px / 14%</code></li>
+                <li>Soft border <code>1px / 8%</code></li>
+                <li>Card lift shadow <code>0 14px 30px #000 / 55%</code></li>
+                <li>Gold glow <code>radial 16%</code></li>
+                <li>Blur / backdrop <code>14px</code></li>
+                <li>Motion <code>200–400ms · ease-out</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Component cues</h3>
+          <p class="panel-sub">Simple defaults that carry the whole site.</p>
+          <div class="component-stage" aria-label="TCC component examples">
+            <a class="btn btn-primary" href="#foundations">Take the diagnostic <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost" href="#foundations">Find your certification</a>
+            <span class="chip chip--gold">1,048 credentials</span>
+            <span class="chip">262 job roles</span>
+            <span class="chip">32 industries</span>
+            <div class="demo-card">
+              <p class="eyebrow">Certification</p>
+              <h4>CERT+ AI Marketer</h4>
+              <p>Practitioner · Assessed against a published rubric. Valid for three years.</p>
+              <a href="#foundations">View credential <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="component-notes">
+            <div class="component-note"><strong>Primary button</strong><span>Gold pill, dark text, never gradient. One per view block.</span></div>
+            <div class="component-note"><strong>Cards</strong><span>#0B0B0B on #000, 1px hairline, 18px radius, gold only on links.</span></div>
+            <div class="component-note"><strong>Imagery</strong><span>People / work / cinematic surreal. Dark overlay under text, one focal motion.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 FIGMA SETUP -->
+    <section class="section" id="figma-setup" aria-labelledby="figma-setup-title">
+      <div class="section-head">
+        <p class="eyebrow">05 · Figma setup</p>
+        <h2 id="figma-setup-title">Build the file in <em>twelve pages.</em></h2>
+        <p class="section-lede">Set up foundations first, then components, then pages. Keep desktop and mobile frames next to each other so every page is designed as one system rather than a stack of screenshots.</p>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-list" id="figma-checklist">
+          <div class="setup-item">
+            <div><h3>Cover &amp; principles</h3><p>Title, date, direction and the four guardrails: shell, black + gold, serif accent, honest facts.</p></div>
+            <span class="tag">Start</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Foundations</h3><p>Publish colour variables, text styles, 8pt spacing, radii, borders, shadows and motion notes.</p></div>
+            <span class="tag">Tokens</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Shell &amp; navigation</h3><p>Desktop sidebar 200px + collapsed 64px rail; mobile header 52px + bottom nav 56px; overlay menu; 6-column footer with Talk to us.</p></div>
+            <span class="tag">Chrome</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Homepage</h3><p>Hero, partners, partner scope cards, growth loop, ladder, pricing, NFE, guides, ecosystem, Prep+, FAQ, final CTA, footer.</p></div>
+            <span class="tag">Primary</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>CERT+ hub</h3><p>Banner video, stats, who it is for, journey, three steps, industry tabs, results, proof carousel, ecosystem, business CTA.</p></div>
+            <span class="tag">Primary</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Catalogue &amp; certification detail</h3><p>Search/filter directory, category template, credential detail with level tabs, assessment format, rubric link and related tracks.</p></div>
+            <span class="tag">Core</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Prep+ &amp; practice</h3><p>Practice pillars, company patterns, mock tests and progress/state chips.</p></div>
+            <span class="tag">Core</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Verify, standards &amp; legal</h3><p>Proof rows, rubric tables, exam format, team, what-we-don't-claim and policy templates.</p></div>
+            <span class="tag">Trust</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Guides &amp; blog</h3><p>Editorial hero, topic filters, featured card, article grid and long-form reading template.</p></div>
+            <span class="tag">Content</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Business &amp; partners</h3><p>Scope statement, who it is for, partner cards, employer CTA and contact band.</p></div>
+            <span class="tag">B2B</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Commercial: pricing, cohorts, FAQ</h3><p>Price cards, cohort notice, inclusions, comparison, FAQ and final CTA.</p></div>
+            <span class="tag">Conversion</span>
+          </div>
+          <div class="setup-item">
+            <div><h3>Components library</h3><p>Buttons, links, chips, cards, stat blocks, tabs, accordions, form fields, tables, banners, footer columns — with default/hover/focus/active/disabled states.</p></div>
+            <span class="tag">System</span>
+          </div>
+        </div>
+
+        <aside class="setup-side" aria-label="Figma parameters and checklist actions">
+          <div class="side-card">
+            <h3>Frame parameters</h3>
+            <div class="param-grid">
+              <div class="param"><strong>1440</strong><span>Desktop frame</span></div>
+              <div class="param"><strong>1290</strong><span>Content max</span></div>
+              <div class="param"><strong>200 / 64</strong><span>Sidebar / rail</span></div>
+              <div class="param"><strong>52 / 56</strong><span>Mobile header / nav</span></div>
+              <div class="param"><strong>768</strong><span>Tablet frame</span></div>
+              <div class="param"><strong>390</strong><span>Mobile frame</span></div>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h3>Design rules</h3>
+            <ul class="side-list">
+              <li>Build mobile after desktop, never as an afterthought.</li>
+              <li>Use auto-layout for every card, row and section.</li>
+              <li>Name layers by role, not by appearance.</li>
+              <li>Use gold for one action per view block.</li>
+              <li>No new claim, logo or salary figure without a source.</li>
+              <li>Keep images people-first; avoid generic robot/AI clichés.</li>
+            </ul>
+            <button class="btn btn-ghost copy-btn" type="button" id="copyChecklist">Copy page checklist</button>
+            <div class="copy-state" id="copyState" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="side-card">
+            <h3>Live references</h3>
+            <ul class="side-list side-links">
+              <li><a href="https://www.masterclass.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">MasterClass — premium learning</a></li>
+              <li><a href="https://mubi.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">MUBI — dark editorial curation</a></li>
+              <li><a href="https://linear.app/" target="_blank" rel="noopener noreferrer" style="color:inherit">Linear — dark product craft</a></li>
+              <li><a href="https://www.raycast.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">Raycast — shell &amp; UI detail</a></li>
+              <li><a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">Anthropic — editorial trust</a></li>
+              <li><a href="https://stripe.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">Stripe — IA &amp; trust blocks</a></li>
+              <li><a href="https://runway.com/" target="_blank" rel="noopener noreferrer" style="color:inherit">Runway — cinematic AI media</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <span>TCC × Figma Reference Board · Internal design reference · Prepared 20 Dec 2026</span>
+      <span><a href="#top">Back to top &uarr;</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.rail-link'));
+      var sections = links.map(function (link) {
+        return document.querySelector(link.getAttribute('href'));
+      }).filter(Boolean);
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (l) {
+              l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+            });
+          });
+        }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+      }
+
+      var btn = document.getElementById('copyChecklist');
+      var state = document.getElementById('copyState');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var items = Array.prototype.map.call(document.querySelectorAll('#figma-checklist .setup-item h3'), function (h, i) {
+            return (i + 1 < 10 ? '0' : '') + (i + 1) + ' · ' + h.textContent;
+          });
+          var text = 'TCC Figma file pages\n' + items.join('\n');
+          var old = document.getElementById('copyFallback');
+          if (old) old.remove();
+          function done(ok) {
+            state.textContent = ok ? 'Checklist copied.' : 'Select the text below and press Ctrl/⌘ + C.';
+            if (ok) setTimeout(function () { state.textContent = ''; }, 2200);
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.id = 'copyFallback';
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.setAttribute('aria-label', 'Figma page checklist');
+            ta.style.cssText = 'width:100%;min-height:168px;margin-top:10px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#111;color:#fff;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical';
+            state.after(ta);
+            ta.focus();
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            done(ok);
+            if (!ok) setTimeout(function () { state.textContent = 'Press Ctrl/⌘ + C to copy the selected checklist.'; }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
