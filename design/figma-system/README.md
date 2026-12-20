@@ -27,11 +27,19 @@ This scans the live site (761 routes, 57 published certification cards, 12 categ
 4. Run **Plugins → Development → TCC Design System Builder**.
 5. Leave the three options checked and press **Build Figma file**.
 
-The build typically takes a minute or two. It keeps any pages you created yourself; it only rebuilds pages named by the plugin (`00–17`, `Routes · *`, `Cards · *`).
+The build takes roughly 5–10 minutes in Figma Desktop (761 route frames, 594 card instances, 955 prototype links). Use a dedicated Figma file: Figma Starter caps a file at 3 pages, so the plugin packs all 37 logical pages into 3 physical pages and reuses/clears those pages on re-run.
 
 ## What gets created
 
-| Page | Contents |
+Figma Starter files are limited to 3 pages, so the 37 logical pages below are arranged as non-overlapping named frame groups on three physical pages:
+
+- `TCC · Design System` — Cover, Foundations, Motion & Journey Map, Shell & Navigation, Components, Prototype Flows, Responsive Boards.
+- `TCC · Site Sections` — Homepage through Diagnostic & Utility (logical pages `05`–`15`).
+- `TCC · Routes & Cards` — all `Routes · *` family boards and all `Cards · *` boards.
+
+Every route/section frame remains a top-level frame on its physical page, so prototype links and presentation flows work normally. The table lists the logical page groups:
+
+| Logical page group | Contents |
 | --- | --- |
 | `00 · Cover & Principles` | Cover, meta, design principles, file map |
 | `01 · Foundations` | Colour, type specimens, spacing, radius, elevation, motion table, accessibility rules |
@@ -96,4 +104,4 @@ The same tokens are shipped as an additive, idempotent layer on all 761 public r
 - Fonts: Newsreader (display) and Gilroy (UI), with Inter fallback if Gilroy is not installed in your Figma account.
 - Variables collection: `TCC / Foundations` (colour, spacing, radius, motion).
 - Styles: `TCC / *` paint, text and effect styles.
-- Re-running the plugin rebuilds the TCC pages and leaves other pages untouched.
+- Re-running the plugin rebuilds the TCC page groups. Because Starter files are capped at 3 pages, use a dedicated file; the plugin reuses the three physical pages and clears them before rebuilding.

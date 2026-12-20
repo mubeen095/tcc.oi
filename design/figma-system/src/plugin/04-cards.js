@@ -280,7 +280,6 @@ function makeControlComponents() {
     c.paddingLeft = 30;
     c.paddingRight = 30;
     c.itemSpacing = 10;
-    c.align = 'CENTER';
     const iconBox = stack(c, { w: 42, h: 42, radius: 12, fill: T.surface2, stroke: T.line, align: 'CENTER', justify: 'CENTER' });
     icon(iconBox, 'search', { size: 18, color: T.ink4 });
     txt(c, 'No certifications match that search', { name: 'Title', role: 'display', size: 24, color: T.white, align: 'CENTER' });

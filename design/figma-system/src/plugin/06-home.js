@@ -46,7 +46,7 @@ function appFrame(name, opts = {}) {
   opts.build(content, root, body, top, foot);
   body.appendChild(foot);
   try {
-    figma.currentPage.appendChild(root);
+    appendToActivePage(root);
   } catch (e) {}
   return root;
 }

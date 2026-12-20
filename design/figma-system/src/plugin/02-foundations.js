@@ -192,20 +192,133 @@ function makeStyles() {
   }
 }
 
-/* ── pages ─────────────────────────────────────────────────────────────── */
+/* ── pages ────────────────────────────────────────────────────────────────
+ * Figma Starter caps a file at a small number of pages, so logical pages are
+ * packed as non-overlapping groups of top-level frames across 3 physical pages.
+ * Every route/section frame stays a top-level frame (so prototypes and flow
+ * starting points work normally); a lightweight proxy isolates each logical
+ * page while it is being assembled, then its frames are shelved into a grid.
+ * ------------------------------------------------------------------------- */
+const PHYSICAL_PAGES = ['TCC · Design System', 'TCC · Site Sections', 'TCC · Routes & Cards'];
+const shelfState = { ready: false, pages: [], shelves: [], active: null, meta: {}, physOf: {} };
+
+function initPhysicalPages() {
+  if (shelfState.ready) return;
+  shelfState.ready = true;
+  let existing = figma.root.children.slice();
+  let chosen = PHYSICAL_PAGES.map((name) => existing.find((p) => p.name === name)).filter(Boolean);
+  // Reuse any other existing pages up to 3, then remove extras.
+  for (const p of existing) {
+    if (chosen.length >= 3) break;
+    if (!chosen.includes(p)) chosen.push(p);
+  }
+  if (chosen.length) {
+    try { figma.currentPage = chosen[0]; } catch (e) {}
+  }
+  existing.forEach((p) => {
+    if (!chosen.includes(p)) {
+      try { p.remove(); } catch (e) {}
+    }
+  });
+  while (chosen.length < 3) {
+    const p = figma.createPage();
+    chosen.push(p);
+  }
+  chosen.forEach((p, i) => {
+    p.name = PHYSICAL_PAGES[i];
+    try { p.backgrounds = [solid('#060606')]; } catch (e) {}
+    p.children.slice().forEach((c) => c.remove());
+  });
+  shelfState.pages = chosen;
+  shelfState.shelves = chosen.map(() => ({ x: 0, y: 0, rowH: 0, maxW: 14000 }));
+  shelfState.active = null;
+  shelfState.meta = {};
+  shelfState.physOf = {};
+}
+
+function physicalGroupFor(name) {
+  if (/^(00|01|02|03|04|16|17)\b/.test(name)) return 0;
+  if (/^(Routes?\b|Cards\b)/.test(name)) return 2;
+  return 1;
+}
+
+function finalizeActivePages() {
+  const a = shelfState.active;
+  if (!a) return;
+  const nodes = a.nodes.filter((n) => !n.removed);
+  if (!nodes.length) { shelfState.active = null; return; }
+  let minL = Infinity, minT = Infinity, maxR = 0, maxB = 0;
+  for (const n of nodes) {
+    const x = n.x || 0, y = n.y || 0;
+    minL = Math.min(minL, x); minT = Math.min(minT, y);
+    maxR = Math.max(maxR, x + (n.width || 0));
+    maxB = Math.max(maxB, y + (n.height || 0));
+  }
+  const w = Math.max(1, maxR - minL), h = Math.max(1, maxB - minT);
+  const shelf = shelfState.shelves[a.physIndex];
+  const GAP = 500;
+  if (shelf.x > 0 && shelf.x + w > shelf.maxW) {
+    shelf.x = 0;
+    shelf.y += shelf.rowH + GAP;
+    shelf.rowH = 0;
+  }
+  const dx = shelf.x - minL, dy = shelf.y - minT;
+  for (const n of nodes) { n.x = (n.x || 0) + dx; n.y = (n.y || 0) + dy; }
+  shelf.x += w + GAP;
+  shelf.rowH = Math.max(shelf.rowH, h);
+  shelfState.meta[a.name] = { width: w, height: h, x: shelf.x - w - GAP, y: shelf.y, physIndex: a.physIndex };
+  shelfState.active = null;
+}
+
 function createPage(name) {
-  let page = figma.root.children.find((p) => p.name === name);
-  if (!page) page = figma.createPage();
-  page.name = name;
-  try {
-    figma.currentPage = page;
-  } catch (e) {}
-  page.children.slice().forEach((c) => c.remove());
-  try {
-    page.backgrounds = [solid('#060606')];
-  } catch (e) {}
-  state.pages[name] = page;
-  return page;
+  initPhysicalPages();
+  finalizeActivePages();
+  const physIndex = physicalGroupFor(name);
+  const phys = shelfState.pages[physIndex];
+  try { figma.currentPage = phys; } catch (e) {}
+  const record = { name, nodes: [], physIndex, phys };
+  shelfState.active = record;
+  shelfState.physOf[name] = phys;
+  const proxy = {
+    name,
+    type: 'PAGE_PROXY',
+    width: 0,
+    height: 0,
+    paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0,
+    layoutMode: 'NONE',
+    get children() { return record.nodes; },
+    appendChild(node) {
+      if (!node) return node;
+      try { phys.appendChild(node); } catch (e) {}
+      record.nodes.push(node);
+      return node;
+    },
+    insertChild(index, node) { return this.appendChild(node); },
+    findAll(fn) {
+      const out = [];
+      const walk = (n) => {
+        let kids = [];
+        try { kids = n.children || []; } catch (e) {}
+        for (const k of kids) {
+          if (!fn || fn(k)) out.push(k);
+          walk(k);
+        }
+      };
+      record.nodes.forEach((n) => { if (!fn || fn(n)) out.push(n); walk(n); });
+      return out;
+    },
+    findOne(fn) { return this.findAll(fn)[0] || null; },
+    setPluginData(key, value) { record[key] = value; },
+  };
+  state.pages[name] = proxy;
+  return proxy;
+}
+
+function appendToActivePage(node) {
+  const a = shelfState.active;
+  if (!a || !node) return;
+  try { a.phys.appendChild(node); } catch (e) {}
+  a.nodes.push(node);
 }
 
 function board(page, title, subtitle, opts = {}) {

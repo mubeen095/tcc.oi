@@ -156,7 +156,6 @@ function shellTopbar() {
     c.strokes = [solid(T.lineSoft)];
     c.strokeWeight = 1;
     c.strokeAlign = 'INSIDE';
-    c.row = true;
     c.layoutMode = 'HORIZONTAL';
     c.primaryAxisSizingMode = 'FIXED';
     c.counterAxisSizingMode = 'FIXED';

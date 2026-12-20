@@ -529,19 +529,21 @@ function wirePrimaryFlows() {
     'diagnostic-question': state.frames['diagnostic-result'],
     'diagnostic-result': state.frames.catalogue,
   };
-  // in-frame primary buttons already wired by label; set flow starting points on their pages
+  // in-frame primary buttons already wired by label; set flow starting points on their physical pages
   try {
-    const homePage = state.pages['05 · Homepage'];
-    if (homePage && figma.setFlowStartingPoints) {
-      figma.setFlowStartingPoints([{ nodeId: state.frames.home.id, name: 'Core learner journey — Home' }]);
-    }
-  } catch (e) {}
-  try {
-    const p = state.pages['07 · Catalogue & Category'];
-    if (p && figma.setFlowStartingPoints) {
-      const existing = (p.flowStartingPoints || []).map((f) => ({ nodeId: f.nodeId, name: f.name }));
-      if (!existing.some((e) => e.nodeId === state.frames.catalogue.id)) {
-        figma.setFlowStartingPoints([...existing, { nodeId: state.frames.catalogue.id, name: 'Catalogue → credential' }]);
+    if (figma.setFlowStartingPoints) {
+      const startsByPage = new Map();
+      const addStart = (logicalName, dest, label) => {
+        const phys = state.pages[logicalName] && shelfState.physOf[logicalName];
+        if (!phys || !dest) return;
+        if (!startsByPage.has(phys)) startsByPage.set(phys, []);
+        startsByPage.get(phys).push({ nodeId: dest.id, name: label });
+      };
+      addStart('05 · Homepage', state.frames.home, 'Core learner journey — Home');
+      addStart('07 · Catalogue & Category', state.frames.catalogue, 'Catalogue → credential');
+      for (const [phys, list] of startsByPage.entries()) {
+        figma.currentPage = phys;
+        figma.setFlowStartingPoints(list);
       }
     }
   } catch (e) {}
@@ -603,6 +605,7 @@ async function runBuild(opts) {
   await tick();
   wireRoutes();
   wirePrimaryFlows();
+  finalizeActivePages();
   progress(100, 'Done');
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   const summary = `Built ${Object.keys(state.pages).length} pages · ${Object.keys(state.routeFrames).length} route frames · ${state.cardsBuilt || 0} card instances · ${state.counts.links} prototype links · ${state.counts.components} components · ${secs}s`;
