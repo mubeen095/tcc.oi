@@ -77,6 +77,7 @@ function hsHero(parent) {
   s.fills = [solid('#070604')];
   const row = stack(s, { row: true, w: 1128, gap: 40, align: 'CENTER' });
   const left = stack(row, { w: 660, gap: 16 });
+  heading(left, 'Your Unfair Advantage.', { size: 62, w: 640, lh: 102 });
   caption(left, 'Free diagnostic · No account, card or phone number required · 12,386+ students trained & counting · 13th cohort now open · 70+ role-based certifications across 32 industries', { color: T.ink4, size: 11 });
   txt(left, 'See how we verify every claim →', { role: 'semibold', size: 12, color: T.goldText });
   const media = stack(row, { name: 'Hero media', w: 420, h: 400, radius: 20, fill: '#101010', stroke: T.line, align: 'CENTER', justify: 'CENTER', gap: 10 });
