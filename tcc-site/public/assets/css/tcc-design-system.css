@@ -81,6 +81,7 @@ html[data-theme="light"] {
 
 /* CERT+ credential surfaces use the gold accent for focus and progress. */
 body.certplus-shell,
+body.cp-page,
 body.tcc-cert-surface {
   --tcc-ds-focus: #E3C25C;
 }
@@ -309,11 +310,12 @@ summary:focus-visible,
 
 /* Gold selection on credential pages; blue elsewhere keeps the dual accent. */
 body.certplus-shell ::selection,
+body.cp-page ::selection,
 body.tcc-cert-surface ::selection {
   background: var(--tcc-ds-gold);
   color: #050505;
 }
-body:not(.certplus-shell) ::selection {
+body:not(.certplus-shell):not(.cp-page):not(.tcc-cert-surface) ::selection {
   background: var(--tcc-ds-blue);
   color: #ffffff;
 }

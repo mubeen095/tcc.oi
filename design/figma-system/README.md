@@ -82,6 +82,14 @@ The tokens in `tokens.json` and the Motion page are the source of truth for both
 
 Open `motion-preview.html` in a browser to see the connected-dot rail and shared-element card → detail interaction without Figma. On the live site, `tcc-design-system.js` builds the same rail from `[data-journey-step]` sections, tracks scroll with `requestAnimationFrame` and disables transforms under `prefers-reduced-motion`.
 
+## Live site layer
+
+The same tokens are shipped as an additive, idempotent layer on all 761 public routes (including the CERT+ / verify / careers pages that use their own shells):
+
+- `tcc-site/public/assets/css/tcc-design-system.css` — `--tcc-ds-*` tokens, dual accent (blue actions, gold credentials), focus-visible rings, the connected-dot journey rail, section reveal, card micro-interactions and cross-document View Transitions.
+- `tcc-site/public/assets/js/tcc-design-system.js` — builds the rail from each page's real `<section>` headings (window scroll or the `.main-scroll` shell), tracks scroll with `requestAnimationFrame`, marks sections `data-journey-step`, and skips reveal/smooth scroll under `prefers-reduced-motion`.
+- `tcc-site/scripts/inject-design-system.mjs` — wires both tags into every page; run via `npm run inject:design`. It is part of `build:seo` and `build:full` so generator runs cannot drop the layer. Pages with fewer than three meaningful sections get no rail; the rail is hidden below 960px.
+
 ## Notes
 
 - No network access: all frames, icons and components are native Figma nodes and vectors.

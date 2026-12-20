@@ -226,7 +226,9 @@
     }
 
     function goTo(item) {
-      var behavior = reduced() ? 'auto' : 'smooth';
+      // 'instant' overrides any CSS scroll-behavior: smooth on the page when
+      // reduced motion is requested; 'smooth' is the default journey motion.
+      var behavior = reduced() ? 'instant' : 'smooth';
       var target = Math.max(0, absTop(item.el) - 16);
       if (scroller) {
         scroller.scrollTo({ top: target, behavior: behavior });
