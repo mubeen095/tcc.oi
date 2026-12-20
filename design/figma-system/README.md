@@ -104,7 +104,7 @@ The same tokens are shipped as an additive, idempotent layer on all 761 public r
 ## Notes
 
 - No network access: all frames, icons and components are native Figma nodes and vectors.
-- Fonts: Gilroy across display, headings, UI and body, with Inter fallback if Gilroy is not installed in your Figma account.
+- Fonts: Newsreader (display) and Gilroy (UI), with Inter fallback if Gilroy is not installed in your Figma account.
 - Variables collection: `TCC / Foundations` (colour, spacing, radius, motion).
 - Styles: `TCC / *` paint, text and effect styles.
 - Re-running the plugin rebuilds the TCC page groups. Because Starter files are capped at 3 pages, use a dedicated file; the plugin reuses the three physical pages and clears them before rebuilding.

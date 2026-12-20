@@ -285,11 +285,6 @@ html[data-theme="light"] {
 .brand-serif {
   color: var(--tcc-ink);
 }
-/* Gilroy is wider than the old serif mark; keep the 200px sidebar wordmark unclipped. */
-.sidebar-brand {
-  font-size: 15px;
-  letter-spacing: -0.01em;
-}
 .sidebar-brand:hover {
   text-shadow: 0 0 20px rgba(207, 169, 53, 0.5);
 }
@@ -2269,16 +2264,4 @@ body.cp-page {
 [style*="background:#E3C25C"],
 [style*="background: #E3C25C"] {
   color: #1a1203 !important;
-}
-
-
-/* ── One typeface across the complete site ────────────────────────────────
-   Gilroy is the brand family (loaded locally from /assets/fonts/gilroy).
-   This final layer removes the mixed serif / Inter / system stacks from
-   headings, accents, app pages and embedded widgets. */
-html body,
-html body *:not(#tcc-font-a):not(#tcc-font-b),
-html body *:not(#tcc-font-a):not(#tcc-font-b)::before,
-html body *:not(#tcc-font-a):not(#tcc-font-b)::after {
-  font-family: 'Gilroy', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
 }

@@ -42,8 +42,8 @@ const JS_SRC = '/assets/js/tcc-design-system.js?v=20261220a';
 const CSS_MARKER = '<!-- TCC design system: tokens, journey rail, reveal and card motion -->';
 const JS_MARKER = '<!-- TCC design system: connected-dot rail, reveal and card motion -->';
 
-const GOLD_CSS_HREF = '/assets/css/tcc-gold-theme.css?v=20261221g';
-const GOLD_JS_SRC = '/assets/js/tcc-gold-theme.js?v=20261221g';
+const GOLD_CSS_HREF = '/assets/css/tcc-gold-theme.css?v=20261221h';
+const GOLD_JS_SRC = '/assets/js/tcc-gold-theme.js?v=20261221h';
 const GOLD_CSS_MARKER = '<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->';
 const GOLD_JS_MARKER = '<!-- TCC gold theme: live counter, course filters and gold constellation motion -->';
 
