@@ -138,7 +138,7 @@
 .x-field label span{font-weight:400;color:#8A8678}
 .x-field input,.x-field select,.x-field textarea{
   width:100%;border:1px solid var(--cp-line);border-radius:12px;background:#fff;color:var(--cp-ink);
-  font-size:15px;padding:0 14px;height:48px;outline:none;transition:border-color .2s,box-shadow .2s;
+  font-size:16px;padding:0 14px;height:48px;outline:none;transition:border-color .2s,box-shadow .2s;
 }
 .x-field textarea{height:auto;min-height:132px;padding:12px 14px;line-height:1.6;resize:vertical}
 .x-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23575247' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:15px;padding-right:38px}
@@ -331,6 +331,9 @@
   .x-scale span b{font-size:13px}
   .x-roi-grid{grid-template-columns:1fr}
   .x-cred-meta{grid-template-columns:1fr}
+}
+@media(max-width:1023px){
+  .x-list a{display:flex;align-items:center;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
   .x-card,.x-dial,.x-bar i,.x-scale span{transition:none!important}

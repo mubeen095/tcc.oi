@@ -61,7 +61,8 @@
 }
 
 @media (max-width: 1020px) {
-  .studio-grid { grid-template-columns: 1fr; }
+  .studio-grid { grid-template-columns: minmax(0, 1fr); }
+  .studio-grid > * { min-width: 0; }
   .studio-side { position: static; }
 }
 

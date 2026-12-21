@@ -35,9 +35,9 @@
       .wrap { width: min(1080px, 92vw); margin: 0 auto; }
       header.club-head { border-bottom: 1px solid rgba(255,255,255,.08); padding: 18px 0; }
       header.club-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-      .club-brand { font-weight: 700; letter-spacing: -.01em; text-decoration: none; font-size: 1.05rem; }
-      .club-nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: .92rem; }
-      .club-nav a { color: rgba(244,246,251,.72); text-decoration: none; }
+      .club-brand { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; font-size: 1.05rem; }
+      .club-nav { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: .92rem; }
+      .club-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; color: rgba(244,246,251,.72); text-decoration: none; }
       .club-nav a:hover { color: #fff; }
       main { padding: 56px 0 72px; }
       .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; color: #7fd7e8; margin: 0 0 12px; }
@@ -59,7 +59,7 @@
       .skip-link:focus { position: fixed; left: 8px; top: 8px; z-index: 1000; background: #fff; color: #000; padding: 10px 16px; border-radius: 8px; }
       footer.club-foot { border-top: 1px solid rgba(255,255,255,.08); padding: 24px 0 40px; font-size: .86rem; color: rgba(244,246,251,.55); }
       footer.club-foot .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
-      footer.club-foot a { color: rgba(244,246,251,.7); text-decoration: none; margin-right: 12px; }
+      footer.club-foot a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(244,246,251,.7); text-decoration: none; margin-right: 12px; }
       @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
     <!-- Google tag (gtag.js) -->

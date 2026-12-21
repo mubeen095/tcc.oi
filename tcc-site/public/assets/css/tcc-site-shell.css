@@ -23,6 +23,10 @@ body.tcc-has-shell {
 }
 
 body.tcc-has-shell .tcc-site-skip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   position: fixed;
   top: -100px;
   left: 12px;
@@ -86,11 +90,11 @@ body.tcc-has-shell .tcc-site-skip:focus { top: 12px; }
   box-shadow: 0 10px 26px rgba(0,0,0,.28);
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
 }
-.tcc-site-mobile-brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; white-space: nowrap; }
+.tcc-site-mobile-brand { display: flex; align-items: center; min-height: 44px; font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; white-space: nowrap; }
 .tcc-site-mobile-actions { display: flex; align-items: center; gap: 10px; }
-.tcc-site-mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.82); }
+.tcc-site-mobile-login { width: 44px; height: 44px; min-width: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.82); }
 .tcc-site-mobile-login svg { width: 20px; height: 20px; }
-.tcc-site-mobile-cta { font-size: 12px; font-weight: 600; background: var(--tcc-shell-deep); color: #fff; border-radius: 999px; padding: 9px 16px; white-space: nowrap; text-decoration: none; }
+.tcc-site-mobile-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 12px; font-weight: 600; background: var(--tcc-shell-deep); color: #fff; border-radius: 999px; padding: 9px 16px; white-space: nowrap; text-decoration: none; }
 .tcc-site-mobile-cta:hover { background: var(--tcc-shell-bright); color: #fff; }
 
 /* ------------------------------------------------------------ bottom nav */
@@ -127,12 +131,12 @@ body.tcc-has-shell .tcc-site-skip:focus { top: 12px; }
   .tcc-site-mobile-header { padding: 0 12px; gap: 8px; }
   .tcc-site-mobile-brand { font-size: 16px; }
   .tcc-site-mobile-actions { gap: 8px; }
-  .tcc-site-mobile-login { width: 36px; height: 36px; }
+  .tcc-site-mobile-login { width: 44px; height: 44px; min-width: 44px; }
   .tcc-site-mobile-cta { font-size: 11px; padding: 8px 12px; }
 }
 @media (max-width: 360px) {
   .tcc-site-bottom-link { font-size: 11px; }
-  .tcc-site-mobile-header { padding: 8px 12px; gap: 8px; }
+  .tcc-site-mobile-header { padding: 0 10px; gap: 8px; }
   .tcc-site-mobile-brand { font-size: 15px; }
-  .tcc-site-mobile-cta { font-size: 10.5px; padding: 7px 10px; }
+  .tcc-site-mobile-cta { font-size: 11px; padding: 8px 10px; }
 }

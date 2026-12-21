@@ -422,6 +422,25 @@
   .cp-filters{flex-direction:column;align-items:stretch}
   .cp-search{flex:0 0 auto;height:48px;max-width:none}
 }
+/* ---------- touch targets and mobile controls ---------- */
+.cp-search input{font-size:16px}
+.cp-filter{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.cp-related a{min-height:44px;display:inline-flex;align-items:center}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.footer-brand{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:767px){
+  .cp-crumb{padding-top:8px}
+  .cp-crumb a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;margin-inline:-4px}
+  .cp-card-link{min-height:44px}
+  .footer-col a{display:flex;align-items:center;min-height:44px;line-height:1.4}
+  .footer-bottom-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+}
+@media(max-width:480px){
+  .site-header .header-inner{width:calc(100% - 32px);gap:10px}
+  .site-header .brand{font-size:19px}
+  .site-header .nav-cta{gap:8px}
+  .site-header .nav-cta .btn-primary{padding:10px 12px!important;font-size:13px!important}
+}
 @media(prefers-reduced-motion:reduce){
   .cp-hero-art .cp-seal{animation:none}
   .cp-card,.cp-domain,.cp-rec{transition:none}

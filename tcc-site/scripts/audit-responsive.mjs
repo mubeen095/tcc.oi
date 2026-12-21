@@ -117,7 +117,8 @@ else pages = SAMPLE;
 /* ── CDP plumbing ───────────────────────────────────────────────────────── */
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const PORT = 9500 + Math.floor(Math.random() * 200);
+const PORT = 9500 + Math.floor(Math.random() * 400);
+const PROFILE = fs.mkdtempSync('/tmp/tcc-responsive-');
 const chrome = spawn(
   CHROME,
   [
@@ -128,7 +129,7 @@ const chrome = spawn(
     '--disable-dev-shm-usage',
     '--hide-scrollbars',
     `--remote-debugging-port=${PORT}`,
-    `--user-data-dir=/tmp/tcc-responsive-${PORT}`,
+    `--user-data-dir=${PROFILE}`,
     'about:blank',
   ],
   { stdio: 'ignore' }
@@ -189,7 +190,7 @@ await send('Network.enable');
 await send('Network.setBlockedURLs', { urls: ['*.mp4', '*.webm'] });
 
 const DIAGNOSTIC = `(function () {
-  var vw = window.innerWidth;
+  var vw = document.documentElement.clientWidth || window.innerWidth;
   var doc = document.documentElement;
   var pageOverflow = doc.scrollWidth - vw;
 
@@ -345,6 +346,7 @@ for (const route of pages) {
 
 ws.close();
 chrome.kill('SIGTERM');
+try { fs.rmSync(PROFILE, { recursive: true, force: true }); } catch {}
 
 /* ── report ─────────────────────────────────────────────────────────────── */
 

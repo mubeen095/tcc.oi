@@ -136,24 +136,29 @@ body.certplus-sidebar-collapsed .tcc-sidebar-login::after { content: '→'; font
   box-shadow: 0 10px 26px rgba(0,0,0,.28);
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
 }
-.tcc-mobile-brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; white-space: nowrap; }
+.tcc-mobile-brand { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; white-space: nowrap; }
 .tcc-mobile-actions { display: flex; align-items: center; gap: 10px; }
-.tcc-mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.82); }
+.tcc-mobile-login { width: 44px; height: 44px; min-width: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.82); }
 .tcc-mobile-login svg { width: 20px; height: 20px; }
 body.certplus-shell .tcc-sidebar-brand,
 body.certplus-shell .tcc-mobile-brand {
   font-family: 'Instrument Serif', Georgia, serif !important;
 }
 
-.tcc-mobile-cta { font-size: 12px; font-weight: 600; background: var(--cp-accent-deep); color: #111; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; text-decoration: none; }
+.tcc-mobile-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 12px; font-weight: 600; background: var(--cp-accent-deep); color: #111; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; text-decoration: none; }
 .tcc-mobile-cta:hover { background: var(--cp-accent-bright); color: #111; }
 @media (max-width: 767px) { .tcc-mobile-header { display: flex; } }
 @media (max-width: 430px) {
   .tcc-mobile-header { padding: 0 12px; gap: 8px; }
   .tcc-mobile-brand { font-size: 16px; }
   .tcc-mobile-actions { gap: 8px; }
-  .tcc-mobile-login { width: 36px; height: 36px; }
+  .tcc-mobile-login { width: 44px; height: 44px; min-width: 44px; }
   .tcc-mobile-cta { font-size: 11px; padding: 8px 12px; }
+}
+@media (max-width: 360px) {
+  .tcc-mobile-header { padding: 0 10px; }
+  .tcc-mobile-brand { font-size: 15px; }
+  .tcc-mobile-cta { font-size: 11px; padding: 8px 10px; }
 }
 
 /* ------------------------------------------------------------ bottom nav */
@@ -199,6 +204,8 @@ body.certplus-shell .tcc-mobile-brand {
 @media (max-width: 767px) {
   .tcc-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
   .tcc-footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tcc-footer-col a { display: flex; align-items: center; min-height: 44px; line-height: 1.4; }
+  .tcc-footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 560px) {
   .tcc-footer-grid { grid-template-columns: 1fr; }

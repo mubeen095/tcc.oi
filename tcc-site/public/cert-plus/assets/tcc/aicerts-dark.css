@@ -880,3 +880,80 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
   .home_page_banner .home_page_banner_content h2 { font-size: 32px; }
   .ai-architect-tab li { font-size: 12px; }
 }
+
+/* ------------------------------------------------- responsive polish */
+/* The ecosystem row is a fixed-width flex chain in the upstream theme.
+   Let the connectors flex on desktop and wrap the circles on narrow and
+   tablet viewports so they stay inside the shell's content column. */
+body.certplus-shell .learning-ecosystem-section .ecosystem-wrapper .row {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  flex-wrap: nowrap;
+}
+body.certplus-shell .learning-ecosystem-section .ecosystem-connector {
+  flex: 1 1 16px;
+  width: auto;
+  min-width: 12px;
+  max-width: 73px;
+}
+body.certplus-shell .learning-ecosystem-section .ecosystem-connector:last-child {
+  display: none;
+}
+@media (min-width: 900px) and (max-width: 1399px) {
+  body.certplus-shell .learning-ecosystem-section .ecosystem-circle {
+    width: clamp(120px, 12.5vw, 170px);
+    height: clamp(120px, 12.5vw, 170px);
+  }
+  body.certplus-shell .learning-ecosystem-section .ecosystem-connector {
+    flex: 1 1 10px;
+    min-width: 10px;
+    max-width: 40px;
+  }
+}
+@media (max-width: 767px) {
+  body.certplus-shell .learning-ecosystem-section .ecosystem-wrapper .row {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  body.certplus-shell .learning-ecosystem-section .ecosystem-wrapper .row {
+    flex-wrap: wrap;
+    max-width: 420px;
+    column-gap: 18px;
+    row-gap: 18px;
+  }
+  body.certplus-shell .learning-ecosystem-section .ecosystem-wrapper .col-6 {
+    flex: 0 0 auto;
+    width: auto;
+  }
+  body.certplus-shell .learning-ecosystem-section .ecosystem-connector {
+    display: none;
+  }
+  body.certplus-shell .learning-ecosystem-section .ecosystem-circle {
+    width: 120px;
+    height: 120px;
+  }
+  body.certplus-shell .learning-ecosystem-section .tcc-eco-mark {
+    width: 68px;
+    height: 68px;
+    font-size: 16px;
+  }
+}
+
+/* Tabs need a thumb-sized hit area on phones. */
+body.certplus-shell .h2_blog_resource_tabs .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* Bootstrap's negative row gutters need matching container padding so
+   feature rows (g-4/g-5 = 24px) do not spill past the shell content column. */
+@media (min-width: 768px) {
+  body.certplus-shell .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
