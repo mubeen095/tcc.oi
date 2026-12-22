@@ -167,10 +167,29 @@ ws.onmessage = (event) => {
     msg.error ? p.reject(new Error(JSON.stringify(msg.error))) : p.resolve(msg.result);
   }
 };
-const send = (method, params = {}) => {
+const send = (method, params = {}, timeout = 20000) => {
   const id = ++seq;
-  ws.send(JSON.stringify({ id, method, params }));
-  return new Promise((res, rej) => pending.set(id, { resolve: res, reject: rej }));
+  return new Promise((res, rej) => {
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      rej(new Error(`CDP timeout: ${method}`));
+    }, timeout);
+    pending.set(id, {
+      resolve: (value) => { clearTimeout(timer); res(value); },
+      reject: (err) => { clearTimeout(timer); rej(err); },
+    });
+    try {
+      ws.send(JSON.stringify({ id, method, params }));
+    } catch (err) {
+      clearTimeout(timer);
+      pending.delete(id);
+      rej(err);
+    }
+  });
+};
+ws.onclose = () => {
+  for (const p of pending.values()) p.reject(new Error('CDP connection closed'));
+  pending.clear();
 };
 const evaluate = async (expression) => {
   const out = await send('Runtime.evaluate', {

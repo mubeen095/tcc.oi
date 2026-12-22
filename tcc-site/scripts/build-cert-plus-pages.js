@@ -695,7 +695,7 @@ function buildIndex() {
             <div class="cp-hero-stats">
               <span class="cp-hero-stat"><strong>70+</strong> certifications</span>
               <span class="cp-hero-stat"><strong>32</strong> industries</span>
-              <span class="cp-hero-stat"><strong>32</strong> industries</span>
+              <span class="cp-hero-stat"><strong>3 yr</strong> validity</span>
               <span class="cp-hero-stat"><strong>4</strong> levels per role</span>
             </div>
           </div>

@@ -236,6 +236,60 @@ a:hover { color: #fff; }
   border-color: rgba(255, 255, 255, .14);
 }
 .ai-certification-build .certificate-more span { color: rgba(255, 255, 255, .58); }
+
+/* Gold cover thumbnails inside the classic certificate cards. */
+.ai-certification-build .certificate-card.tcc-cert-pill {
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 9px;
+  padding: 10px 11px !important;
+  text-align: left;
+  transition: border-color .25s, background .25s;
+}
+.ai-certification-build .certificate-card.tcc-cert-pill:hover {
+  border-color: rgba(227, 194, 92, .5) !important;
+  background: rgba(207, 169, 53, .07) !important;
+}
+.ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb {
+  flex: 0 0 auto;
+  display: block;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border: 1px solid rgba(207, 169, 53, .34);
+  border-radius: 10px;
+  background: #0b0805;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .45);
+}
+.ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 50%;
+  transform: scale(2.2);
+  transform-origin: 69% 47%;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.ai-certification-build .certificate-card.tcc-cert-pill:hover .tcc-cert-pill-thumb img {
+  transform: scale(2.45);
+}
+.ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-text {
+  display: block;
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  .ai-certification-build .certificate-card.tcc-cert-pill { gap: 8px; padding: 8px 9px !important; }
+  /* Full-width rows use the phone's width for the role name instead of
+     squeezing three stacked 132px tiles into a 244px panel. */
+  body.certplus-shell .ai-certification-build .certificate-card.tcc-cert-pill { width: 100%; }
+}
 .ai-certification-build .ai-essentials-side-text { color: rgba(255, 255, 255, .28); }
 .ai-certification-build .next-prev-btn-wrapper > span {
   border-color: rgba(255, 255, 255, .18);

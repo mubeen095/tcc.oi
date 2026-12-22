@@ -2265,3 +2265,130 @@ body.cp-page {
 [style*="background: #E3C25C"] {
   color: #1a1203 !important;
 }
+
+/* --------------------------------------------------------------------------
+ * CERT+ typography parity with the rest of the site.
+ *
+ * The mirrored AICerts templates ship their own bold Gilroy display stack
+ * with Newsreader accents. Everywhere else the site renders h1/h2 and accent
+ * words in Instrument Serif, with Gilroy for body/UI (see tcc-theme.css).
+ * These overrides apply the same stack to every CERT+ page without touching
+ * layout, spacing or component geometry.
+ * ------------------------------------------------------------------------*/
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2') format('woff2');
+}
+
+body.certplus-shell,
+body.cp-page {
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+}
+
+body.certplus-shell h1,
+body.certplus-shell h2,
+body.certplus-shell .section-title,
+body.certplus-shell .section-header,
+body.certplus-shell .cmn-hd,
+body.cp-page h1,
+body.cp-page h2,
+body.cp-page .section-title,
+body.cp-page .section-header,
+body.cp-page .cmn-hd {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em;
+  color: var(--tcc-ink) !important;
+}
+
+/* Accent words inside display headings keep their gold ink but move to the
+   site serif, so a headline never mixes two different serif families. */
+body.certplus-shell h1 em,
+body.certplus-shell h2 em,
+body.certplus-shell h1 .accent,
+body.certplus-shell h2 .accent,
+body.certplus-shell .section-title span,
+body.certplus-shell .training-cta h2 span,
+body.cp-page h1 em,
+body.cp-page h2 em,
+body.cp-page h1 .accent,
+body.cp-page h2 .accent,
+body.cp-page .accent-serif,
+body.cp-page .section-title span,
+body.cp-page .section-title .accent,
+body.cp-page .cp-title em,
+body.cp-page .cp-h2 em,
+body.cp-page .cp-dhero h1 em,
+body.cp-page .cp-dhead h2 em,
+body.cp-page .cp-dcta h2 em {
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 400 !important;
+}
+
+/* Optical spacing for the serif display sizes, kept close to the original
+   line boxes so the section rhythm does not shift. */
+body.certplus-shell .home_page_banner h1 { font-style: italic; line-height: 1.04 !important; }
+body.certplus-shell .home_page_banner h2 { line-height: 1.08 !important; }
+body.certplus-shell .section-title,
+body.cp-page .section-title { line-height: 1.1 !important; letter-spacing: -0.02em; }
+body.cp-page .cp-title { line-height: 1.04 !important; letter-spacing: -0.02em; }
+body.cp-page .cp-h2,
+body.cp-page .cp-dhead h2,
+body.cp-page .cp-dcta h2 { line-height: 1.12 !important; letter-spacing: -0.02em; }
+body.cp-page .cp-dhero h1 { line-height: 1.04 !important; letter-spacing: -0.02em; }
+
+/* Serif quote marks and pull quotes follow the same family. */
+body.cp-page .cp-quote-mark,
+body.cp-page .cp-quote,
+body.cp-page .x-quote { font-family: 'Instrument Serif', Georgia, serif !important; }
+
+/* The mirrored header wordmark matches the main site's serif wordmark. */
+body.cp-page .site-header .brand {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+body.cp-page .site-header .brand span { font-family: inherit; }
+
+/* The fixed dot rail is redundant beside the CERT+ sidebar and overlapped the
+   right edge of cards at desktop widths. */
+@media (min-width: 960px) {
+  body.certplus-shell .tcc-journey,
+  body.cp-page .tcc-journey { display: none; }
+}
+
+/* Taller certificate cards (cover thumbnails) need the classic panel to grow
+   on tablet/phone instead of clipping the third card and the CTA. */
+@media (max-width: 991px) {
+  body.certplus-shell .ai-certification-build .ai-architect-card-wrapper {
+    height: auto;
+    min-height: 330px;
+  }
+  body.certplus-shell .ai-certification-build .ai-architect-card {
+    top: 0;
+    bottom: 0;
+    height: auto;
+  }
+  body.certplus-shell .ai-certification-build .ai-architect-card.active {
+    position: relative;
+  }
+  body.certplus-shell .ai-certification-build .ai-architect-card.active .ai-essentials-content {
+    position: relative;
+    inset: auto;
+  }
+  body.certplus-shell .ai-certification-build .ai-essentials-btn {
+    min-width: 0;
+    width: 100%;
+  }
+}
