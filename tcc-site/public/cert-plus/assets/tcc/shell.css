@@ -398,12 +398,12 @@ body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
   height: 100%;
   object-fit: cover;
 }
-body.certplus-shell .ai-certification-build .ai-essentials-side-text { color: rgba(207,169,53, .62); }
+body.certplus-shell .ai-certification-build .ai-essentials-side-text { color: rgba(214, 177, 102, .8); }
 body.certplus-shell .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-content > *:not(.ai-essentials-side-text) {
   visibility: hidden;
 }
 body.certplus-shell .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-decoration img {
-  opacity: .45;
+  opacity: .92;
 }
 body.certplus-shell .ai-certification-build .ai-essentials-certificates {
   flex-wrap: wrap;
@@ -412,6 +412,30 @@ body.certplus-shell .ai-certification-build .ai-essentials-certificates {
 }
 body.certplus-shell .ai-certification-build .certificate-card.tcc-cert-pill { width: 160px; }
 body.certplus-shell .ai-certification-build .certificate-more { flex: 0 0 100px; }
+
+/* Industry plates: below desktop width the card grows taller than 16:9, so
+   scale the whole plate to the card width as a top header band instead of
+   cropping it. On phones the band is also softly dimmed behind the copy. */
+@media (max-width: 992px) {
+  body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
+    inset: 0 0 auto 0;
+    height: auto;
+    aspect-ratio: 1200 / 640;
+    object-fit: fill;
+  }
+}
+/* On tablets (767-992px) the description runs two lines; drop the plate
+   header just below it so the sheet title sits in the clear band. */
+@media (min-width: 768px) and (max-width: 992px) {
+  body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
+    top: 26px;
+  }
+}
+@media (max-width: 767px) {
+  body.certplus-shell .ai-certification-build .ai-essentials-decoration::after {
+    background: linear-gradient(180deg, rgba(22, 18, 12, .8) 0%, rgba(22, 18, 12, .9) 26%, #16120c 54%);
+  }
+}
 
 /* Resource slider: reserve image space before lazy images load. */
 body.certplus-shell .enterprise-use-section .enterprise-case-image {

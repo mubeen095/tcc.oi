@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-12-25T15:27:00.361Z",
+  "count": 8,
+  "plates": [
+    {
+      "file": "software.svg",
+      "slug": "software",
+      "index": "01",
+      "industry": "SOFTWARE & IT",
+      "tracks": "21 ROLE TRACKS",
+      "aria": "An editorial specimen pull-request review sheet from software work: a dark diff block, three pre-merge checks and a tear-off sign-off slip stamped reviewed"
+    },
+    {
+      "file": "data.svg",
+      "slug": "data",
+      "index": "02",
+      "industry": "AI, DATA & TECH",
+      "tracks": "14 ROLE TRACKS",
+      "aria": "An editorial specimen model note with a scatter plot, a fitted trend line and a dashed baseline, two checked evidence rows and a tear-off slip stamped evaluated"
+    },
+    {
+      "file": "security.svg",
+      "slug": "security",
+      "index": "03",
+      "industry": "CYBERSECURITY",
+      "tracks": "9 ROLE TRACKS",
+      "aria": "An editorial specimen access review matrix with read, write and approve permissions across four systems, one highlighted grant row and a tear-off slip stamped reviewed"
+    },
+    {
+      "file": "healthcare.svg",
+      "slug": "healthcare",
+      "index": "04",
+      "industry": "HEALTHCARE",
+      "tracks": "13 ROLE TRACKS",
+      "aria": "An editorial specimen care note with an observation trace, evidence rows checked and a tear-off slip stamped signed off"
+    },
+    {
+      "file": "finance.svg",
+      "slug": "finance",
+      "index": "05",
+      "industry": "FINANCE & BANKING",
+      "tracks": "11 ROLE TRACKS",
+      "aria": "An editorial specimen reconciliation sheet listing four ledger lines with checked statuses and a tear-off slip stamped reconciled"
+    },
+    {
+      "file": "marketing.svg",
+      "slug": "marketing",
+      "index": "06",
+      "industry": "MARKETING & PR",
+      "tracks": "11 ROLE TRACKS",
+      "aria": "An editorial specimen campaign proof sheet with an edited headline, margin note, three brief blocks and a tear-off slip stamped approved"
+    },
+    {
+      "file": "executive.svg",
+      "slug": "executive",
+      "index": "07",
+      "industry": "EXECUTIVE & LEADERSHIP",
+      "tracks": "10 ROLE TRACKS",
+      "aria": "An editorial specimen board memo with four numbered agenda items — direction, risk, investment and review — and a tear-off slip stamped minuted"
+    },
+    {
+      "file": "foundation.svg",
+      "slug": "foundation",
+      "index": "08",
+      "industry": "FOUNDATION",
+      "tracks": "6 ROLE TRACKS",
+      "aria": "An editorial specimen foundation learning path with four checked steps — use AI on real work, prompt with context, check the output, use it responsibly — and a tear-off slip stamped foundation"
+    }
+  ]
+}

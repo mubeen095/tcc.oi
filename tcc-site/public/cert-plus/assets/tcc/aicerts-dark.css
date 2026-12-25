@@ -212,8 +212,8 @@ a:hover { color: #fff; }
   border-color: rgba(207,169,53,.45);
 }
 .ai-architect-card-wrapper .ai-architect-card {
-  background: #0a0a0a;
-  border-color: rgba(255, 255, 255, .14);
+  background: #16120c;
+  border-color: rgba(244, 236, 220, .14);
 }
 .ai-architect-card-wrapper .ai-architect-card.active {
   border-color: rgba(207,169,53,.45);
@@ -223,17 +223,15 @@ a:hover { color: #fff; }
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, .94) 42%, rgba(5, 5, 5, .62) 72%, rgba(5, 5, 5, .42) 100%),
-    radial-gradient(80% 100% at 100% 50%, rgba(207,169,53, .16), transparent 62%);
+  background: linear-gradient(90deg, #16120c 0%, rgba(22, 18, 12, .95) 26%, rgba(22, 18, 12, .68) 40%, rgba(22, 18, 12, .24) 54%, rgba(22, 18, 12, 0) 68%);
   pointer-events: none;
   z-index: 1;
 }
-.ai-essentials-decoration img { filter: brightness(.34) sepia(.24); }
+.ai-essentials-decoration img { filter: none; }
 .ai-certification-build .ai-essentials-content { z-index: 2; }
 .ai-certification-build .ai-essentials-certificates {
-  background: rgba(10, 10, 10, .72);
-  border-color: rgba(255, 255, 255, .14);
+  background: rgba(15, 12, 8, .86);
+  border-color: rgba(244, 236, 220, .14);
 }
 .ai-certification-build .certificate-more span { color: rgba(255, 255, 255, .58); }
 
