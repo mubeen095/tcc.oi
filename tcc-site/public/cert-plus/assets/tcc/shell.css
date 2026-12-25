@@ -398,7 +398,10 @@ body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
   height: 100%;
   object-fit: cover;
 }
-body.certplus-shell .ai-certification-build .ai-essentials-side-text { color: rgba(214, 177, 102, .8); }
+body.certplus-shell .ai-certification-build .ai-essentials-side-text {
+  color: rgba(255, 244, 214, .94);
+  text-shadow: 0 1px 2px rgba(15, 12, 8, .55), 0 0 14px rgba(15, 12, 8, .4);
+}
 body.certplus-shell .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-content > *:not(.ai-essentials-side-text) {
   visibility: hidden;
 }
@@ -433,7 +436,7 @@ body.certplus-shell .ai-certification-build .certificate-more { flex: 0 0 100px;
 }
 @media (max-width: 767px) {
   body.certplus-shell .ai-certification-build .ai-essentials-decoration::after {
-    background: linear-gradient(180deg, rgba(22, 18, 12, .8) 0%, rgba(22, 18, 12, .9) 26%, #16120c 54%);
+    background: linear-gradient(180deg, rgba(22, 18, 12, .66) 0%, rgba(22, 18, 12, .82) 26%, #16120c 60%);
   }
 }
 

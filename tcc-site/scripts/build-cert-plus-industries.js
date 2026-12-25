@@ -3,9 +3,11 @@
  * Builds the eight editorial backdrop plates for the CERT+ industry catalogue
  * cards on /cert-plus/ ("70+ certifications. 32 industries. Four levels.").
  *
- * Each plate is a bespoke specimen document drawn in the same system as the
- * CERT+ resource plates: warm dark ground, cream paper, Instrument Serif, one
- * gold accent. They replace the old stock-photo backdrops.
+ * Each plate is a bold flat still life of the tools people in that industry
+ * actually work with: a code editor and checks, a trend chart and magnifier,
+ * a padlock and access card, a stethoscope and heart trace, and so on. They
+ * use the CERT+ palette (warm dark ground, cream, one muted colour field,
+ * gold accent) and replace the old stock-photo backdrops.
  *
  * Re-run: node scripts/build-cert-plus-industries.js
  */
@@ -30,7 +32,7 @@ for (const spec of plates) {
     file,
     slug: spec.slug,
     index: spec.index,
-    industry: spec.sheetRight,
+    industry: spec.industry,
     tracks: spec.tracks,
     aria: spec.aria
   });

@@ -1,490 +1,627 @@
 'use strict';
 
 /**
- * Eight editorial backdrop plates for the CERT+ industry catalogue cards on
- * /cert-plus/. Each plate shows one specimen document from that industry's
- * actual work (pull-request review, model note, access matrix, care note,
- * reconciliation, campaign proof, board memo, foundation path) in the same
- * paper-on-warm-dark language as the resource plates.
+ * Eight backdrop plates for the CERT+ industry catalogue cards on /cert-plus/.
  *
- * Canvas 1200x640. The card renders 741x397 on desktop: card copy covers the
- * left, the certificates panel dims the middle band (plate y 245-455) and the
- * CTA button covers plate x<=837 at y 513-580. So every document keeps its
- * content in the sheet (y 112-512) and its sign-off on a tear-off slip in the
- * clear bottom-right corner. The right 76px stays quiet for the vertical
- * industry label.
+ * Direction: "tools of the trade" — a bold, flat, cut-paper still life of the
+ * objects people in each industry actually work with. A warm dark ground
+ * carries a single muted colour field; the hero objects sit upper-right and
+ * lower-right so they stay visible around the card copy, certificates tray
+ * and CTA. No stock photos, no UI screenshots, no abstract tech clichés.
+ *
+ * Canvas 1200x640. Active desktop card is 741x397 (plate scale 0.6175):
+ *   - card copy:  plate y 68-116 (one description line), count pill x 68-397
+ *   - tray:       plate x 68-1111, y 246-456 (semi-transparent over the art)
+ *   - CTA button: plate x 68-837, y 515-583
+ * so the clear zones are the top band y 122-246 and the bottom-right
+ * x 837-1074, y 456-594.
  */
 
 const fs = require('fs');
 const path = require('path');
-const {
-  esc, palette,
-  sans, mono, serif, micro,
-  rule, check, checkCircle, cropMarks, paper, paperSkeleton, stamp
-} = require('../cert-plus-resources/kit');
 
 const ROOT = path.resolve(__dirname, '../..');
-const SERIF_REGULAR = fs.readFileSync(path.join(ROOT, 'public/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2')).toString('base64');
-const SERIF_ITALIC = fs.readFileSync(path.join(ROOT, 'public/assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2')).toString('base64');
+void fs;
+void path;
 
 const W = 1200;
 const H = 640;
 const ACCENT = '#D6B166';
 
-/* ------------------------------------------------------------------ shared */
+/* --------------------------------------------------------------- palette */
 
-const SHEET = { x: 644, y: 112, w: 452, h: 400 };
-const SLIP = { x: 846, y: 524, w: 246, h: 72 };
-const PAD = 26;
+const INK = '#16120c';
+const INK2 = '#221a12';
+const INK3 = '#2c2318';
+const CREAM = '#EFE7D6';
+const CREAM2 = '#D9CEB8';
+const PAPER = '#F5EDDC';
+const GOLD = '#D6B166';
+const GOLD_DEEP = '#B0863C';
+const GOLD_LIGHT = '#F1DDA8';
 
-function sheetChrome(x, y, w, h, C, left, right) {
-  const bar = 34;
-  return `
-  ${cropMarks(x, y, w, h, 'rgba(244,236,220,0.34)', 9, 5)}
-  ${paper(x, y, w, h, C)}
-  <path d="M${x} ${y + bar} V${y} H${x + w} V${y + bar} Z" fill="${C.paperChrome}"/>
-  ${rule(x, y + bar, x + w, y + bar, C.paperRule)}
-  ${sans(x + PAD, y + 22, left, { size: 11, fill: C.paperInk, weight: 700, ls: 1.5 })}
-  ${micro(x + w - PAD, y + 22, right, C, { fill: C.paperMuted, anchor: 'end', size: 9.4, ls: 1.2 })}`;
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
 }
 
-function sheetHead(C, kicker, title, titleSize = 44) {
-  const x0 = SHEET.x + PAD;
-  return `
-  ${micro(x0, 174, kicker, C, { fill: C.paperAccent, size: 11.4, ls: 1.6 })}
-  ${serif(x0, 216, title, { size: titleSize, fill: C.paperInk })}
-  ${rule(x0, 232, SHEET.x + SHEET.w - PAD, 232, C.paperRule)}`;
+function mix(a, b, t) {
+  const A = hexToRgb(a);
+  const B = hexToRgb(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
-/** Tear-off sign-off slip pinned in the bottom-right clear zone. */
-function slip(C, label, line1, line2, stampText) {
-  const { x, y, w, h } = SLIP;
-  return `
-  <rect x="${x + 5}" y="${y + 6}" width="${w}" height="${h}" fill="#000000" fill-opacity="0.32"/>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.paper}" stroke="${C.paperEdge}" stroke-width="1"/>
-  <rect x="${x}" y="${y}" width="${w}" height="4" fill="${C.paperChrome}"/>
-  ${micro(x + 16, y + 23, label, C, { fill: C.paperAccent, size: 8.6, ls: 1.1 })}
-  ${serif(x + 16, y + 42, line1, { size: 15.5, fill: C.paperInk, italic: true })}
-  ${serif(x + 16, y + 58, line2, { size: 15.5, fill: C.paperInk, italic: true })}
-  ${stamp(x + w - 54, y + 37, stampText, C, { angle: -4, color: C.paperAccent, size: 9.6, padX: 8, padY: 6, ls: 1.1 })}`;
+/* ---------------------------------------------------------------- helpers */
+
+function txt(x, y, t, o = {}) {
+  return `<text x="${x}" y="${y}" class="${o.mono ? 'm' : 't'}" font-size="${o.size || 11}" font-weight="${o.weight || 400}" fill="${o.fill || CREAM}" fill-opacity="${o.op ?? 1}" letter-spacing="${o.ls || 0}" text-anchor="${o.anchor || 'start'}">${esc(t)}</text>`;
 }
+
+function checkMark(x, y, size, color, width = 3) {
+  return `<path d="M ${x} ${y} l ${(size * 0.34).toFixed(1)} ${(size * 0.34).toFixed(1)} l ${(size * 0.68).toFixed(1)} ${(-size * 0.78).toFixed(1)}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+/** Smooth SVG path through points (Catmull-Rom → cubic Bézier). */
+function smooth(points) {
+  if (!points.length) return '';
+  let d = `M ${points[0][0]} ${points[0][1]}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] || points[i];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2] || p2;
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+
+/** The shared colour field behind every still life. */
+function slab(accent) {
+  const fill = mix(accent, INK, 0.14);
+  return `
+  <rect x="556" y="136" width="720" height="472" rx="38" fill="#000000" fill-opacity="0.3"/>
+  <rect x="548" y="122" width="720" height="472" rx="38" fill="${fill}"/>
+  <rect x="548" y="122" width="720" height="472" rx="38" fill="url(#ht)"/>
+  <g clip-path="url(#slab-clip)">
+    <circle cx="548" cy="122" r="188" fill="${CREAM}" fill-opacity="0.08"/>
+    <circle cx="1074" cy="594" r="210" fill="${INK}" fill-opacity="0.14"/>
+  </g>
+  <rect x="562" y="136" width="720" height="444" rx="28" fill="none" stroke="${CREAM}" stroke-opacity="0.16"/>`;
+}
+
+/* ------------------------------------------------------------------ frame */
 
 function frame(spec) {
-  const C = palette(ACCENT);
-  const { x, y, w, h } = SHEET;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(spec.aria)}">
   <title>${esc(spec.aria)}</title>
   <style>
-    @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${SERIF_REGULAR}) format('woff2')}
-    @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${SERIF_ITALIC}) format('woff2')}
     .t{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
-    .s{font-family:'Instrument Serif',Georgia,'Times New Roman',serif}
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <defs>
-    <pattern id="pc-dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="1.6" cy="1.6" r="1.05" fill="#F4ECDC" fill-opacity="0.06"/>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#F4ECDC" fill-opacity="0.05"/>
     </pattern>
+    <pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="${INK}" fill-opacity="0.13"/>
+    </pattern>
+    <clipPath id="slab-clip">
+      <rect x="548" y="122" width="720" height="472" rx="38"/>
+    </clipPath>
+    ${spec.defs || ''}
   </defs>
-  <rect width="${W}" height="${H}" fill="${C.bg}"/>
-  <rect x="520" y="0" width="604" height="${H}" fill="url(#pc-dots)"/>
-  <rect x="14" y="14" width="${W - 28}" height="${H - 28}" fill="none" stroke="${C.ink}" stroke-opacity="0.055" stroke-width="1"/>
 
-  ${micro(64, 46, `TCC CERT+ / INDUSTRY ${spec.index}`, C, { fill: C.faint, size: 11, ls: 1.9 })}
-  ${micro(1050, 46, spec.tracks, C, { fill: C.accent, size: 11, ls: 1.6, anchor: 'end' })}
+  <rect width="${W}" height="${H}" fill="${INK}"/>
+  <rect width="${W}" height="${H}" fill="url(#dots)"/>
+  <rect x="16" y="16" width="${W - 32}" height="${H - 32}" rx="4" fill="none" stroke="${CREAM}" stroke-opacity="0.07"/>
 
-  <line x1="1124" y1="28" x2="1124" y2="${H - 28}" stroke="${C.ink}" stroke-opacity="0.1" stroke-width="1"/>
-  <rect x="1136" y="28" width="48" height="3" fill="${C.accent}" fill-opacity="0.85"/>
+  ${spec.art()}
 
-  ${sheetChrome(x, y, w, h, C, spec.sheetLeft, spec.sheetRight)}
-  ${spec.art(C)}
+  ${txt(56, 49, `TCC CERT+ / INDUSTRY ${spec.index}`, { size: 11, ls: 1.9, fill: CREAM, op: 0.55, weight: 500 })}
+  ${txt(1180, 52, spec.tracks, { size: 8.6, ls: 1.35, fill: CREAM, op: 0.82, weight: 600, anchor: 'end' })}
+  <rect x="1140" y="27" width="40" height="4" rx="2" fill="${GOLD}" fill-opacity="0.9"/>
 
-  ${micro(64, 610, 'THE CODING COMPANY / CERT+ INDUSTRIES', C, { fill: C.ghost, size: 10.4, ls: 1.5 })}
+  ${txt(56, 607, 'THE CODING COMPANY · CERT+ INDUSTRIES', { size: 9.8, ls: 1.5, fill: CREAM, op: 0.4, weight: 500 })}
+  ${spec.note ? txt(1088, 607, spec.note, { size: 9.2, ls: 1.3, fill: CREAM, op: 0.36, weight: 500, anchor: 'end' }) : ''}
 </svg>
 `;
 }
 
-/* ------------------------------------------------------------------ plates */
+/* ----------------------------------------------------- 01 Software & IT */
+
+function softwareArt() {
+  const accent = '#5E7F8C';
+  const rowSpecs = [
+    [[44, GOLD_DEEP], [76, '#3D5A63'], [30, '#2A2018']],
+    [[18, '#A45B3D'], [66, '#2A2018']],
+    [[28, '#2A2018'], [58, GOLD_DEEP], [42, '#2A2018']],
+    [[34, '#3D5A63'], [92, '#2A2018']],
+    [[22, '#2A2018'], [72, '#A45B3D'], [30, '#2A2018']],
+    [[40, GOLD_DEEP], [48, '#2A2018'], [50, '#3D5A63']],
+    [[26, '#2A2018'], [82, '#2A2018']],
+    [[56, '#3D5A63'], [34, GOLD_DEEP]],
+    [[30, GOLD_DEEP], [68, '#2A2018']]
+  ];
+  const rows = rowSpecs.map((tokens, i) => {
+    const y = 190 + i * 18.6;
+    const indent = i === 2 || i === 3 || i === 6 ? 14 : 0;
+    let x = 690 + indent;
+    const parts = tokens.map(([w, fill]) => {
+      const r = `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${fill}" fill-opacity="${fill === '#2A2018' ? 0.82 : 0.95}"/>`;
+      x += w + 7;
+      return r;
+    }).join('');
+    return parts;
+  }).join('');
+
+  const gutters = Array.from({ length: 9 }, (_, i) =>
+    `<rect x="664" y="${192 + i * 18.6}" width="8" height="2.6" rx="1.3" fill="${INK}" fill-opacity="0.34"/>`
+  ).join('');
+
+  const checks = [
+    ['tests pass', 500],
+    ['scope matches', 523],
+    ['rollback ready', 546]
+  ].map(([t, y]) => `
+    <circle cx="826" cy="${y - 4}" r="8" fill="${GOLD}"/>
+    ${checkMark(820.5, y - 4.5, 11, INK, 2)}
+    ${txt(842, y, t, { size: 11.8, fill: CREAM, op: 0.88 })}`
+  ).join('');
+
+  return `
+  ${slab(accent)}
+  <g>
+    <rect x="650" y="161" width="332" height="236" rx="18" fill="#000000" fill-opacity="0.28"/>
+    <rect x="640" y="150" width="332" height="236" rx="18" fill="#1E1811" stroke="${CREAM}" stroke-opacity="0.26" stroke-width="2"/>
+    <circle cx="806" cy="161" r="3" fill="${CREAM}" fill-opacity="0.4"/>
+    <rect x="656" y="172" width="300" height="196" rx="6" fill="#F4ECD9"/>
+    <rect x="656" y="172" width="26" height="196" rx="6" fill="#E4D9C2"/>
+    ${gutters}
+    <rect x="680" y="184" width="268" height="18" rx="4" fill="${GOLD}" fill-opacity="0.22"/>
+    ${rows}
+    <path d="M 632 386 H 980 L 1022 420 H 590 Z" fill="#241C14" stroke="${CREAM}" stroke-opacity="0.22" stroke-width="2"/>
+    <path d="M 610 400 H 1002 M 600 411 H 1012" stroke="${CREAM}" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8"/>
+  </g>
+  <g>
+    <rect x="806" y="432" width="252" height="150" rx="12" fill="#000000" fill-opacity="0.32"/>
+    <rect x="800" y="426" width="252" height="150" rx="12" fill="#1B1510" stroke="${GOLD}" stroke-opacity="0.72" stroke-width="1.6"/>
+    <circle cx="819" cy="444" r="3.6" fill="${GOLD}"/>
+    <circle cx="832" cy="444" r="3.6" fill="${CREAM}" fill-opacity="0.5"/>
+    <circle cx="845" cy="444" r="3.6" fill="#A45B3D"/>
+    <text x="1036" y="448" class="m" font-size="8.4" letter-spacing="1.4" fill="${CREAM}" fill-opacity="0.38" text-anchor="end">CHECKS</text>
+    <line x1="816" y1="458" x2="1036" y2="458" stroke="${CREAM}" stroke-opacity="0.12"/>
+    <text x="818" y="482" class="m" font-size="12.2" fill="${CREAM}" fill-opacity="0.92"><tspan fill="${GOLD}">$</tspan> npm run checks</text>
+    ${checks}
+    <text x="818" y="565" class="m" font-size="7.6" letter-spacing="1.05" fill="${CREAM}" fill-opacity="0.36">SPECIMEN · NOT A LIVE BUILD</text>
+  </g>`;
+}
+
+/* ---------------------------------------- 02 AI, Data & Emerging Tech */
+
+function dataArt() {
+  const accent = '#4F8C7C';
+  const pts = [
+    [604, 508], [652, 474], [700, 486], [746, 432], [794, 446], [836, 384],
+    [878, 396], [916, 328], [950, 250], [988, 208], [1030, 184]
+  ];
+  const line = smooth(pts);
+  const area = `${line} L ${pts[pts.length - 1][0]} 560 L ${pts[0][0]} 560 Z`;
+  const grid = [196, 252, 308, 364, 420, 476, 532].map((y) =>
+    `<line x1="590" y1="${y}" x2="1040" y2="${y}" stroke="${CREAM}" stroke-opacity="0.13"/>`
+  ).join('');
+  const dots = pts.map(([x, y], i) =>
+    `<circle cx="${x}" cy="${y}" r="${i % 2 ? 6.5 : 8}" fill="${i === 8 ? GOLD_LIGHT : GOLD}" stroke="${INK}" stroke-width="2.6"/>`
+  ).join('');
+  const heat = [
+    [0.14, 0.24, 0.55, 0.85, 0.4, 0.2],
+    [0.2, 0.62, 0.9, 0.35, 0.16, 0.12],
+    [0.12, 0.3, 0.45, 0.72, 0.58, 0.24],
+    [0.08, 0.14, 0.2, 0.4, 0.86, 0.64]
+  ];
+  const cells = heat.map((row, r) =>
+    row.map((v, c) => {
+      const x = 862 + c * 30;
+      const y = 480 + r * 21;
+      const fill = v > 0.7 ? GOLD : v > 0.35 ? CREAM : '#6FB09D';
+      return `<rect x="${x}" y="${y}" width="25" height="14" rx="3" fill="${fill}" fill-opacity="${v}"/>`;
+    }).join('')
+  ).join('');
+
+  return `
+  ${slab(accent)}
+  <g clip-path="url(#slab-clip)">
+    ${grid}
+    <path d="${area}" fill="${INK}" fill-opacity="0.24"/>
+    <path d="${line}" fill="none" stroke="${CREAM}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dots}
+  </g>
+  <g>
+    <circle cx="963" cy="243" r="58" fill="#000000" fill-opacity="0.28"/>
+    <line x1="1002" y1="286" x2="1050" y2="334" stroke="${INK}" stroke-width="24" stroke-linecap="round"/>
+    <line x1="1000" y1="284" x2="1046" y2="330" stroke="${GOLD}" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="958" cy="236" r="58" fill="#1F1811" stroke="${GOLD}" stroke-width="14"/>
+    <circle cx="958" cy="236" r="48" fill="none" stroke="${CREAM}" stroke-opacity="0.26" stroke-width="2"/>
+    <g clip-path="url(#lens-clip)">
+      <path d="M 918 268 C 936 244, 956 252, 974 230 S 996 206, 1004 200" fill="none" stroke="${CREAM}" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="944" cy="246" r="7" fill="${GOLD}"/>
+      <circle cx="980" cy="222" r="7" fill="${GOLD}"/>
+    </g>
+  </g>
+  <g>
+    <rect x="854" y="454" width="208" height="132" rx="10" fill="#000000" fill-opacity="0.3"/>
+    <rect x="848" y="448" width="208" height="132" rx="10" fill="#1B1510" stroke="${CREAM}" stroke-opacity="0.26" stroke-width="1.4"/>
+    ${txt(862, 470, 'DATA / SPECIMEN', { size: 8.2, ls: 1.2, fill: GOLD, weight: 600, mono: true })}
+    ${cells}
+    ${txt(862, 568, 'SPECIMEN · ILLUSTRATIVE', { size: 7.4, ls: 1, fill: CREAM, op: 0.38, mono: true })}
+  </g>`;
+}
+
+/* -------------------------------------------------- 03 Cybersecurity */
+
+function securityArt() {
+  const accent = '#B8573A';
+  return `
+  ${slab(accent)}
+  <g>
+    <path d="M 730 318 V 254 A 98 98 0 0 1 926 254 V 318" fill="none" stroke="#000000" stroke-opacity="0.28" stroke-width="52" stroke-linecap="round" transform="translate(6 8)"/>
+    <path d="M 730 318 V 254 A 98 98 0 0 1 926 254 V 318" fill="none" stroke="${INK}" stroke-width="50" stroke-linecap="round"/>
+    <path d="M 730 318 V 254 A 98 98 0 0 1 926 254 V 318" fill="none" stroke="${GOLD}" stroke-width="30" stroke-linecap="round"/>
+    <path d="M 735 300 V 256 A 93 93 0 0 1 812 165" fill="none" stroke="${GOLD_LIGHT}" stroke-opacity="0.5" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="702" y="290" width="288" height="242" rx="34" fill="#000000" fill-opacity="0.32"/>
+    <rect x="692" y="278" width="288" height="242" rx="34" fill="${CREAM}" stroke="${INK}" stroke-width="6"/>
+    <rect x="692" y="278" width="288" height="242" rx="34" fill="url(#ht)" opacity="0.55"/>
+    <rect x="708" y="294" width="256" height="210" rx="22" fill="none" stroke="${GOLD_DEEP}" stroke-opacity="0.55" stroke-width="2"/>
+    <circle cx="836" cy="366" r="48" fill="none" stroke="${GOLD_DEEP}" stroke-opacity="0.7" stroke-width="4"/>
+    <circle cx="836" cy="366" r="32" fill="${INK}"/>
+    <path d="M 823 382 H 849 L 859 452 H 813 Z" fill="${INK}"/>
+    <circle cx="748" cy="310" r="5.5" fill="${GOLD_DEEP}" fill-opacity="0.7"/>
+    <circle cx="924" cy="310" r="5.5" fill="${GOLD_DEEP}" fill-opacity="0.7"/>
+  </g>
+  <g transform="rotate(-8 976 520)">
+    <rect x="892" y="474" width="176" height="106" rx="14" fill="#000000" fill-opacity="0.3"/>
+    <rect x="888" y="468" width="176" height="106" rx="14" fill="${GOLD}" stroke="${INK}" stroke-width="5"/>
+    <rect x="892" y="482" width="168" height="18" rx="6" fill="${INK}"/>
+    <rect x="906" y="514" width="40" height="32" rx="6" fill="${CREAM}" stroke="${INK}" stroke-width="3"/>
+    <path d="M 918 514 V 506 H 934 V 514 M 916 526 H 936 M 916 535 H 928" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+    <rect x="962" y="518" width="76" height="7" rx="3.5" fill="${INK}" fill-opacity="0.75"/>
+    <rect x="962" y="534" width="52" height="7" rx="3.5" fill="${INK}" fill-opacity="0.42"/>
+    <g transform="translate(1016 540)">
+      <rect x="-9" y="-3" width="18" height="15" rx="3" fill="${INK}"/>
+      <path d="M -5 -3 V -7 A 5 5 0 0 1 5 -7 V -3" fill="none" stroke="${INK}" stroke-width="3"/>
+    </g>
+  </g>`;
+}
+
+/* ------------------------------------------------------ 04 Healthcare */
+
+function healthcareArt() {
+  const accent = '#6F8F6A';
+  const ecg = 'M 582 210 H 712 L 730 188 L 748 210 H 766 L 788 150 L 814 276 L 840 184 L 860 210 H 902 L 920 194 L 938 210 H 1044';
+  return `
+  ${slab(accent)}
+  <g clip-path="url(#slab-clip)">
+    <path d="${ecg}" fill="none" stroke="${INK}" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${ecg}" fill="none" stroke="${CREAM}" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="1044" cy="210" r="6" fill="${GOLD}"/>
+  </g>
+  <g>
+    <path d="M 752 166 C 716 232, 704 302, 752 350 C 794 392, 862 388, 904 444" fill="none" stroke="${INK}" stroke-opacity="0.28" stroke-width="28" stroke-linecap="round" transform="translate(6 8)"/>
+    <path d="M 752 166 C 716 232, 704 302, 752 350 C 794 392, 862 388, 904 444" fill="none" stroke="${INK}" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 872 166 C 890 230, 872 298, 830 334 C 802 358, 772 360, 752 350" fill="none" stroke="${INK}" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 752 166 C 716 232, 704 302, 752 350 C 794 392, 862 388, 904 444" fill="none" stroke="${CREAM}" stroke-width="16" stroke-linecap="round"/>
+    <path d="M 872 166 C 890 230, 872 298, 830 334 C 802 358, 772 360, 752 350" fill="none" stroke="${CREAM}" stroke-width="16" stroke-linecap="round"/>
+    <rect x="746" y="140" width="14" height="34" rx="7" fill="${GOLD}" stroke="${INK}" stroke-width="4"/>
+    <rect x="864" y="140" width="14" height="34" rx="7" fill="${GOLD}" stroke="${INK}" stroke-width="4"/>
+    <circle cx="752" cy="346" r="14" fill="${GOLD}" stroke="${INK}" stroke-width="4"/>
+  </g>
+  <g>
+    <circle cx="956" cy="506" r="76" fill="#000000" fill-opacity="0.3"/>
+    <circle cx="950" cy="500" r="72" fill="${GOLD}" stroke="${INK}" stroke-width="6"/>
+    <circle cx="950" cy="500" r="54" fill="${CREAM}" stroke="${INK}" stroke-width="4"/>
+    <circle cx="950" cy="500" r="36" fill="none" stroke="${GOLD_DEEP}" stroke-width="5"/>
+    <circle cx="950" cy="500" r="9" fill="${INK}"/>
+    <path d="M 888 456 L 904 444" stroke="${INK}" stroke-width="20" stroke-linecap="round"/>
+    <path d="M 888 456 L 904 444" stroke="${CREAM}" stroke-width="12" stroke-linecap="round"/>
+  </g>`;
+}
+
+/* ------------------------------------------------- 05 Finance & Banking */
+
+function financeArt() {
+  const accent = '#C2913F';
+  const keyRows = [
+    ['7', '8', '9', '÷'],
+    ['4', '5', '6', '×'],
+    ['1', '2', '3', '−'],
+    ['0', '.', '+', '=']
+  ];
+  const keys = keyRows.map((row, r) =>
+    row.map((k, c) => {
+      const x = 670 + c * 51;
+      const y = 258 + r * 53;
+      const op = c === 3 || k === '+' || k === '=';
+      const fill = op ? (k === '=' ? GOLD_DEEP : GOLD) : '#F3EAD6';
+      const col = op && k === '=' ? CREAM : INK;
+      return `
+      <rect x="${x}" y="${y}" width="43" height="44" rx="9" fill="${fill}" stroke="${INK}" stroke-opacity="0.25" stroke-width="1.5"/>
+      <text x="${x + 21.5}" y="${y + 29}" class="t" font-size="20" font-weight="600" fill="${col}" text-anchor="middle">${k}</text>`;
+    }).join('')
+  ).join('');
+
+  function stack(x, baseY, count, label) {
+    const coins = [];
+    for (let i = 0; i < count; i++) {
+      const cy = baseY - i * 13;
+      coins.push(`<ellipse cx="${x}" cy="${cy + 7}" rx="35" ry="12" fill="${GOLD_DEEP}" stroke="${INK}" stroke-width="3"/>`);
+      coins.push(`<ellipse cx="${x}" cy="${cy}" rx="35" ry="12" fill="${GOLD}" stroke="${INK}" stroke-width="3"/>`);
+      if (i === count - 1) coins.push(`<ellipse cx="${x}" cy="${cy}" rx="24" ry="7.5" fill="none" stroke="${GOLD_LIGHT}" stroke-opacity="0.7" stroke-width="2"/>`);
+    }
+    return `<g>${coins.join('')}${label ? `<text x="${x}" y="${baseY - (count - 1) * 13 + 5}" class="t" font-size="13" font-weight="700" fill="${INK}" text-anchor="middle">₹</text>` : ''}</g>`;
+  }
+
+  return `
+  ${slab(accent)}
+  <g transform="rotate(-2 772 320)">
+    <rect x="658" y="162" width="252" height="344" rx="24" fill="#000000" fill-opacity="0.3"/>
+    <rect x="650" y="150" width="252" height="344" rx="24" fill="${CREAM}" stroke="${INK}" stroke-width="6"/>
+    <rect x="650" y="150" width="252" height="344" rx="24" fill="url(#ht)" opacity="0.4"/>
+    <rect x="672" y="172" width="208" height="70" rx="10" fill="#1E1811"/>
+    <rect x="672" y="172" width="208" height="70" rx="10" fill="none" stroke="${GOLD_DEEP}" stroke-opacity="0.7" stroke-width="2"/>
+    <text x="692" y="224" class="t" font-size="44" font-weight="700" fill="${GOLD}">₹</text>
+    <circle cx="838" cy="207" r="17" fill="${GOLD}"/>
+    ${checkMark(830, 207, 17, INK, 3.2)}
+    ${keys}
+  </g>
+  <g>
+    ${stack(902, 568, 4, false)}
+    ${stack(966, 568, 7, true)}
+    ${stack(1028, 568, 3, true)}
+  </g>`;
+}
+
+/* --------------------------------------------------- 06 Marketing & PR */
+
+function marketingArt() {
+  const accent = '#C4685C';
+  return `
+  ${slab(accent)}
+  <g transform="rotate(-17 800 300)">
+    <rect x="738" y="356" width="60" height="122" rx="20" fill="#000000" fill-opacity="0.28" transform="translate(8 8)"/>
+    <rect x="738" y="356" width="60" height="122" rx="20" fill="${INK2}" stroke="${INK}" stroke-width="6"/>
+    <rect x="750" y="398" width="36" height="7" rx="3.5" fill="${GOLD}" fill-opacity="0.8"/>
+    <rect x="750" y="416" width="36" height="7" rx="3.5" fill="${GOLD}" fill-opacity="0.5"/>
+    <path d="M 690 280 L 958 198 Q 994 300 958 402 L 690 320 Z" fill="#000000" fill-opacity="0.28" transform="translate(8 9)"/>
+    <path d="M 690 280 L 958 198 Q 994 300 958 402 L 690 320 Z" fill="${CREAM}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 690 280 L 700 282 V 318 L 690 320 Z" fill="${GOLD}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="618" y="270" width="60" height="64" rx="16" fill="${GOLD}" stroke="${INK}" stroke-width="6"/>
+    <rect x="672" y="288" width="26" height="28" fill="${CREAM2}" stroke="${INK}" stroke-width="5"/>
+    <ellipse cx="958" cy="300" rx="42" ry="103" fill="${GOLD}" stroke="${INK}" stroke-width="7"/>
+    <ellipse cx="958" cy="300" rx="27" ry="80" fill="#201811"/>
+    <path d="M 760 279 L 770 322" stroke="${GOLD_DEEP}" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 840 256 L 848 338" stroke="${GOLD_DEEP}" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <g stroke-linecap="round" fill="none">
+    <path d="M 1006 208 L 1042 176" stroke="${INK}" stroke-width="22"/>
+    <path d="M 1006 208 L 1042 176" stroke="${GOLD}" stroke-width="13"/>
+    <path d="M 1012 244 L 1056 232" stroke="${INK}" stroke-width="22"/>
+    <path d="M 1012 244 L 1056 232" stroke="${GOLD}" stroke-width="13"/>
+    <path d="M 1004 278 L 1044 292" stroke="${INK}" stroke-width="22"/>
+    <path d="M 1004 278 L 1044 292" stroke="${CREAM}" stroke-width="13"/>
+  </g>
+  <g transform="rotate(-3 958 525)">
+    <rect x="864" y="474" width="198" height="118" rx="12" fill="#000000" fill-opacity="0.3"/>
+    <rect x="858" y="468" width="198" height="118" rx="12" fill="#1B1510" stroke="${GOLD}" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="872" y="482" width="54" height="19" rx="9.5" fill="${GOLD}"/>
+    <text x="899" y="495.5" class="t" font-size="8.6" font-weight="700" letter-spacing="1" fill="${INK}" text-anchor="middle">PRESS</text>
+    <text x="936" y="495" class="m" font-size="8" letter-spacing="1" fill="${CREAM}" fill-opacity="0.55">KIT</text>
+    <rect x="872" y="514" width="154" height="9" rx="4.5" fill="${CREAM}" fill-opacity="0.92"/>
+    <rect x="872" y="530" width="112" height="7" rx="3.5" fill="${CREAM}" fill-opacity="0.48"/>
+    <rect x="872" y="544" width="142" height="7" rx="3.5" fill="${CREAM}" fill-opacity="0.3"/>
+    <text x="872" y="573" class="m" font-size="7.4" letter-spacing="1" fill="${CREAM}" fill-opacity="0.38">SPECIMEN · NOT A LIVE CAMPAIGN</text>
+  </g>`;
+}
+
+/* -------------------------------------------- 07 Executive & Leadership */
+
+function kingPiece(cx, baseY) {
+  return `
+  <g transform="translate(${cx} ${baseY})">
+    <g fill="#000000" fill-opacity="0.28" transform="translate(9 5)">
+      <path d="M -86 0 H 86 L 76 -28 H -76 Z"/>
+      <path d="M -68 -28 H 68 L 60 -54 H -60 Z"/>
+      <path d="M -52 -54 C -46 -120, -30 -160, -26 -212 L 26 -212 C 30 -160, 46 -120, 52 -54 Z"/>
+      <rect x="-46" y="-240" width="92" height="28" rx="14"/>
+      <path d="M -40 -240 C -42 -292, -22 -318, 0 -322 C 22 -318, 42 -292, 40 -240 Z"/>
+      <path d="M -8 -374 H 8 V -350 H 30 V -334 H 8 V -318 H -8 V -334 H -30 V -350 H -8 Z"/>
+    </g>
+    <path d="M -86 0 H 86 L 76 -28 H -76 Z" fill="${CREAM}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="-78" y="-39" width="156" height="6" fill="${GOLD_DEEP}" fill-opacity="0.6"/>
+    <path d="M -68 -28 H 68 L 60 -54 H -60 Z" fill="${CREAM}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M -52 -54 C -46 -120, -30 -160, -26 -212 L 26 -212 C 30 -160, 46 -120, 52 -54 Z" fill="${CREAM}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M -30 -102 H 30 M -22 -130 H 22" stroke="${GOLD_DEEP}" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <rect x="-46" y="-240" width="92" height="28" rx="14" fill="${GOLD}" stroke="${INK}" stroke-width="6"/>
+    <path d="M -40 -240 C -42 -292, -22 -318, 0 -322 C 22 -318, 42 -292, 40 -240 Z" fill="${GOLD}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M -13 -374 H 13 V -350 H 30 V -334 H 13 V -318 H -13 V -334 H -30 V -350 H -13 Z" fill="${GOLD_LIGHT}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="0" cy="-282" r="6" fill="${INK}"/>
+  </g>`;
+}
+
+function queenPiece(cx, baseY) {
+  return `
+  <g transform="translate(${cx} ${baseY})">
+    <g fill="#000000" fill-opacity="0.28" transform="translate(8 5)">
+      <path d="M -72 0 H 72 L 62 -26 H -62 Z"/>
+      <path d="M -56 -26 H 56 L 48 -50 H -48 Z"/>
+      <path d="M -42 -50 C -38 -110, -24 -150, -22 -200 L 22 -200 C 24 -150, 38 -110, 42 -50 Z"/>
+      <path d="M -44 -200 L -52 -252 L -26 -230 L 0 -268 L 26 -230 L 52 -252 L 44 -200 Z"/>
+      <circle cx="0" cy="-278" r="10"/>
+    </g>
+    <path d="M -72 0 H 72 L 62 -26 H -62 Z" fill="${CREAM}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M -65 -37" stroke="${GOLD_DEEP}" stroke-width="0"/>
+    <rect x="-64" y="-37" width="128" height="6" fill="${GOLD_DEEP}" fill-opacity="0.6"/>
+    <path d="M -56 -26 H 56 L 48 -50 H -48 Z" fill="${CREAM}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M -42 -50 C -38 -110, -24 -150, -22 -200 L 22 -200 C 24 -150, 38 -110, 42 -50 Z" fill="${CREAM}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M -26 -94 H 26 M -18 -120 H 18" stroke="${GOLD_DEEP}" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M -44 -200 L -52 -252 L -26 -230 L 0 -268 L 26 -230 L 52 -252 L 44 -200 Z" fill="${GOLD}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="-52" cy="-254" r="7" fill="${GOLD_LIGHT}" stroke="${INK}" stroke-width="4"/>
+    <circle cx="52" cy="-254" r="7" fill="${GOLD_LIGHT}" stroke="${INK}" stroke-width="4"/>
+    <circle cx="0" cy="-272" r="9" fill="${GOLD_LIGHT}" stroke="${INK}" stroke-width="4"/>
+  </g>`;
+}
+
+function executiveArt() {
+  const accent = '#5E6C8F';
+  const boardX = 724;
+  const boardY = 506;
+  const sq = 41;
+  const squares = [];
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 8; c++) {
+      const dark = (r + c) % 2 === 0;
+      const hi = r === 0 && c === 5;
+      const fill = hi ? GOLD : dark ? INK2 : CREAM;
+      squares.push(`<rect x="${boardX + c * sq}" y="${boardY + r * sq}" width="${sq}" height="${sq}" fill="${fill}" fill-opacity="${dark && !hi ? 1 : 0.92}"/>`);
+    }
+  }
+  return `
+  ${slab(accent)}
+  <g>
+    <rect x="${boardX + 6}" y="${boardY + 8}" width="${sq * 8}" height="${sq * 2}" rx="6" fill="#000000" fill-opacity="0.3"/>
+    <g>${squares.join('')}</g>
+    <rect x="${boardX}" y="${boardY}" width="${sq * 8}" height="${sq * 2}" rx="4" fill="none" stroke="${GOLD}" stroke-width="3"/>
+  </g>
+  ${queenPiece(862, 524)}
+  ${kingPiece(974, 524)}
+  <g>
+    <circle cx="700" cy="524" r="26" fill="${CREAM}" stroke="${INK}" stroke-width="5"/>
+    <rect x="684" y="552" width="32" height="22" rx="6" fill="${CREAM}" stroke="${INK}" stroke-width="5"/>
+    <rect x="678" y="572" width="44" height="10" rx="4" fill="${GOLD}" stroke="${INK}" stroke-width="4"/>
+  </g>`;
+}
+
+/* ------------------------------------------------------ 08 Foundation */
+
+function foundationArt() {
+  const accent = '#8C9A5E';
+  const blocks = [
+    { x: 568, w: 112, top: 414, fill: GOLD, ink: INK, num: '01', label: 'TASK' },
+    { x: 694, w: 112, top: 316, fill: CREAM, ink: INK, num: '02', label: 'PROMPT' },
+    { x: 820, w: 112, top: 222, fill: GOLD, ink: INK, num: '03', label: 'CHECK' },
+    { x: 946, w: 112, top: 140, fill: CREAM, ink: INK, num: '04', label: 'USE' }
+  ];
+  const blockSvg = blocks.map((b, i) => {
+    const d = `M ${b.x} 574 V ${b.top + 14} Q ${b.x} ${b.top} ${b.x + 14} ${b.top} H ${b.x + b.w - 14} Q ${b.x + b.w} ${b.top} ${b.x + b.w} ${b.top + 14} V 574 Z`;
+    return `
+    <path d="${d}" fill="#000000" fill-opacity="0.26" transform="translate(7 6)"/>
+    <path d="${d}" fill="${b.fill}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <text x="${b.x + 16}" y="${b.top + 56}" class="t" font-size="${i === 3 ? 44 : 32}" font-weight="700" fill="${b.ink}" letter-spacing="-0.5">${b.num}</text>
+    <rect x="${b.x + 10}" y="478" width="${b.w - 20}" height="32" rx="6" fill="${INK}" fill-opacity="0.1"/>
+    <text x="${b.x + 19}" y="499" class="t" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="${b.ink}">${b.label}</text>`;
+  }).join('');
+  return `
+  ${slab(accent)}
+  <g>
+    ${blockSvg}
+    <rect x="558" y="574" width="510" height="16" rx="6" fill="${INK2}" stroke="${GOLD_DEEP}" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+  <g>
+    <circle cx="1034" cy="172" r="12" fill="${GOLD}" stroke="${INK}" stroke-width="4"/>
+    ${checkMark(1028, 172, 12, INK, 2.6)}
+  </g>`;
+}
+
+/* ------------------------------------------------------------------ specs */
 
 const plates = [
-  /* 01 — Software & IT */
   {
     slug: 'software',
     index: '01',
+    industry: 'Software & IT',
     tracks: '21 ROLE TRACKS',
-    aria: 'An editorial specimen pull-request review sheet from software work: a dark diff block, three pre-merge checks and a tear-off sign-off slip stamped reviewed',
-    sheetLeft: 'PULL REQUEST / SPECIMEN',
-    sheetRight: 'SOFTWARE & IT',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const diff = [0, 1, 2, 3].map((i) => {
-        const minus = i === 1;
-        const barW = [[214, 250, 172, 226][i], [232, 198, 244, 170][i]][minus ? 1 : 0];
-        return `
-  <text x="${x0 + 14}" y="${288 + i * 22}" class="m" font-size="12.5" fill="${minus ? '#F4ECDC' : '#D6B166'}" fill-opacity="${minus ? '0.55' : '1'}" font-weight="700">${minus ? '−' : '+'}</text>
-  <rect x="${x0 + 34}" y="${280 + i * 22}" width="${barW}" height="7" fill="#F4ECDC" fill-opacity="${minus ? '0.13' : '0.18'}"/>
-  <text x="${x1 - 14}" y="${288 + i * 22}" class="m" font-size="9.5" text-anchor="end" fill="#F4ECDC" fill-opacity="0.34">0${i + 1}</text>`;
-      }).join('');
-
-      const checks = [
-        'Scope matches the brief',
-        'Tests cover the failure path',
-        'Rollback is written down'
-      ].map((t, i) => {
-        const cy = 398 + i * 18;
-        return `
-  <rect x="${x0}" y="${cy - 11}" width="13" height="13" fill="none" stroke="${C.paperAccent}" stroke-width="1.4"/>
-  ${check(x0 + 6.5, cy - 4.5, C, { stroke: C.paperAccent, scale: 0.8, width: 1.6 })}
-  ${sans(x0 + 24, cy, t, { size: 15.2, fill: C.paperInk })}`;
-      }).join('');
-
-      return `
-  ${sheetHead(C, 'REVIEW / RELEASE GATE', 'Review, then ship.')}
-  ${micro(x0, 254, 'CHANGES', C, { fill: C.paperAccent, size: 10.4, ls: 1.4 })}
-  <rect x="${x0}" y="264" width="${x1 - x0}" height="102" fill="${C.paperInk}"/>
-  ${diff}
-  ${micro(x0, 378, 'CHECKS BEFORE MERGE', C, { fill: C.paperAccent, size: 10.4, ls: 1.4 })}
-  ${checks}
-  ${serif(x0, 482, 'Tests pass. Rollback ready.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · NOT A LIVE REPOSITORY', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'REVIEWER SIGN-OFF', 'Tests pass.', 'Rollback ready.', 'REVIEWED')}`;
-    }
+    note: 'SPECIMEN · NOT A LIVE BUILD',
+    aria: 'Flat illustration of a laptop code editor above a terminal showing three passing checks for software and IT roles',
+    defs: '',
+    art: softwareArt
   },
-
-  /* 02 — AI, Data & Emerging Tech */
   {
     slug: 'data',
     index: '02',
+    industry: 'AI, Data & Emerging Tech',
     tracks: '14 ROLE TRACKS',
-    aria: 'An editorial specimen model note with a scatter plot, a fitted trend line and a dashed baseline, two checked evidence rows and a tear-off slip stamped evaluated',
-    sheetLeft: 'MODEL NOTE / SPECIMEN',
-    sheetRight: 'AI, DATA & TECH',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const px = x0, py = 240, pw = x1 - x0, ph = 144;
-      const ax = px + 42, ay = py + 120;
-      const lifts = [22, 17, 27, 20, 35, 30, 45, 38, 53, 46, 60];
-      const pts = lifts.map((lift, i) => {
-        const cx = ax + 46 + i * 26;
-        return `<circle cx="${cx}" cy="${ay - lift}" r="4.2" fill="${C.paperAccent}"/>`;
-      }).join('');
-
-      const yticks = [0, 1, 2, 3, 4].map((i) =>
-        rule(ax, ay - i * 26, x1 - 16, ay - i * 26, C.paperRule, 1, '1 5')).join('');
-      const xticks = [0, 1, 2, 3, 4, 5].map((i) =>
-        rule(ax + 36 + i * 50, ay, ax + 36 + i * 50, ay + 5, C.paperFaint, 1)).join('');
-
-      const rows = [
-        'Inputs traced to sources',
-        'Outputs tested at the edges'
-      ].map((t, i) => {
-        const cy = 410 + i * 20;
-        return `
-  ${checkCircle(x0 + 10, cy - 5, C, 8.5, { stroke: C.paperAccent, checkStroke: C.paperAccent })}
-  ${sans(x0 + 30, cy, t, { size: 15.2, fill: C.paperInk })}`;
-      }).join('');
-
-      return `
-  ${sheetHead(C, 'EVALUATION / EVIDENCE', 'Plot the signal.')}
-  <rect x="${px}" y="${py}" width="${pw}" height="${ph}" fill="${C.paperFillSoft}" stroke="${C.paperRule}" stroke-width="1"/>
-  <path d="M${ax} ${ay} V${py + 14} M${ax} ${ay} H${x1 - 16}" fill="none" stroke="${C.paperMuted}" stroke-width="1.2"/>
-  ${yticks}
-  ${xticks}
-  <path d="M${ax + 4} ${ay - 6} C ${ax + 96} ${ay - 22}, ${ax + 150} ${ay - 26}, ${ax + 214} ${ay - 50} S ${ax + 312} ${ay - 64}, ${x1 - 16} ${ay - 72} L ${x1 - 16} ${ay} L ${ax + 4} ${ay} Z" fill="${C.accent}" fill-opacity="0.2"/>
-  <path d="M${ax + 4} ${ay - 6} C ${ax + 96} ${ay - 22}, ${ax + 150} ${ay - 26}, ${ax + 214} ${ay - 50} S ${ax + 312} ${ay - 64}, ${x1 - 16} ${ay - 72}" fill="none" stroke="${C.paperAccent}" stroke-width="2.4"/>
-  <path d="M${ax + 8} ${ay - 18} L ${x1 - 16} ${ay - 54}" fill="none" stroke="${C.paperAccent}" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 5"/>
-  ${pts}
-  ${micro(px + 12, py + 18, 'OUTCOME', C, { fill: C.paperMuted, size: 9.4, ls: 1.3 })}
-  ${micro(x1 - 14, py + ph - 10, 'TEST RUNS', C, { fill: C.paperMuted, size: 9.4, ls: 1.3, anchor: 'end' })}
-  ${serif(ax + 64, ay - 46, 'baseline', { size: 17, fill: C.paperMuted, italic: true })}
-  ${rule(x0, 392, x1, 392, C.paperRule)}
-  ${rows}
-  ${serif(x0, 482, 'Baseline checked.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · NOT A LIVE MODEL', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'EVIDENCE NOTE', 'Baseline first.', 'Limits stated.', 'EVALUATED')}`;
-    }
+    note: 'SPECIMEN · ILLUSTRATIVE DATA',
+    aria: 'Flat illustration of a rising chart under a magnifying glass with a data grid for AI, data and emerging tech roles',
+    defs: `<clipPath id="lens-clip"><circle cx="958" cy="236" r="48"/></clipPath>`,
+    art: dataArt
   },
-
-  /* 03 — Cybersecurity */
   {
     slug: 'security',
     index: '03',
+    industry: 'Cybersecurity',
     tracks: '9 ROLE TRACKS',
-    aria: 'An editorial specimen access review matrix with read, write and approve permissions across four systems, one highlighted grant row and a tear-off slip stamped reviewed',
-    sheetLeft: 'ACCESS REVIEW / SPECIMEN',
-    sheetRight: 'CYBERSECURITY',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const cols = [x0, x0 + 176, x0 + 250, x0 + 324, x1];
-      const rows = [
-        { label: 'Production data', marks: [1, 0, 0] },
-        { label: 'Model console', marks: [1, 1, 0], hi: true },
-        { label: 'Audit log', marks: [1, 0, 1] },
-        { label: 'Deploy keys', marks: [0, 0, 1] }
-      ];
-      const top = 246;
-      const rowH = 34;
-
-      const header = ['READ', 'WRITE', 'APPROVE'].map((t, i) => {
-        const cx = (cols[i + 1] + cols[i + 2]) / 2;
-        return micro(cx, top + 4, t, C, { fill: C.paperMuted, size: 9.2, ls: 1.2, anchor: 'middle' });
-      }).join('');
-
-      const body = rows.map((r, ri) => {
-        const ry = top + 16 + ri * rowH;
-        const mid = ry + rowH / 2;
-        const bg = r.hi
-          ? `<rect x="${x0}" y="${ry}" width="${x1 - x0}" height="${rowH}" fill="${C.paperFillSoft}"/>`
-          : '';
-        const marks = r.marks.map((m, ci) => {
-          const cx = (cols[ci + 1] + cols[ci + 2]) / 2;
-          if (!m) return rule(cx - 5, mid + 1, cx + 5, mid + 1, C.paperMuted, 1.4);
-          if (r.hi && ci === 1) {
-            return `<rect x="${cx - 10}" y="${mid - 10}" width="20" height="20" fill="${C.accent}"/>` +
-              check(cx, mid + 1, C, { stroke: C.paperInk, scale: 0.85, width: 1.8 });
-          }
-          return `<circle cx="${cx}" cy="${mid + 1}" r="8.5" fill="none" stroke="${C.paperAccent}" stroke-width="1.4"/>` +
-            check(cx, mid + 1, C, { stroke: C.paperAccent, scale: 0.72, width: 1.6 });
-        }).join('');
-        return `
-  ${bg}
-  ${sans(x0, mid + 5, r.label, { size: 14.8, fill: C.paperInk })}
-  ${marks}
-  ${rule(x0, ry + rowH, x1, ry + rowH, C.paperRule)}`;
-      }).join('');
-
-      return `
-  ${sheetHead(C, 'CONTROLS / LEAST PRIVILEGE', 'Least privilege.')}
-  ${header}
-  ${rule(x0, top + 16, x1, top + 16, C.paperRule)}
-  ${body}
-  ${rule(x0, 410, x1, 410, C.paperRule)}
-  ${sans(x0, 432, 'Exception logged with an owner and a date.', { size: 13.4, fill: C.paperMuted })}
-  ${serif(x0, 482, 'Reviewed, then revoked.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · NOT A LIVE SYSTEM', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'ACCESS REVIEW', 'Every grant', 'has a reason.', 'REVIEWED')}`;
-    }
+    note: '',
+    aria: 'Flat illustration of a gold padlock with an access keycard for cybersecurity roles',
+    defs: '',
+    art: securityArt
   },
-
-  /* 04 — Healthcare */
   {
     slug: 'healthcare',
     index: '04',
+    industry: 'Healthcare',
     tracks: '13 ROLE TRACKS',
-    aria: 'An editorial specimen care note with an observation trace, evidence rows checked and a tear-off slip stamped signed off',
-    sheetLeft: 'CARE NOTE / SPECIMEN',
-    sheetRight: 'HEALTHCARE',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const py = 262;
-      const traceY = py + 36;
-
-      const rows = [
-        'Guideline checked against the source',
-        'Limits and uncertainty noted'
-      ].map((t, i) => {
-        const cy = 376 + i * 22;
-        return `
-  ${checkCircle(x0 + 10, cy - 5, C, 8.5, { stroke: C.paperAccent, checkStroke: C.paperAccent })}
-  ${sans(x0 + 30, cy, t, { size: 14.6, fill: C.paperInk })}`;
-      }).join('');
-
-      const trace = `M${x0 + 14} ${traceY} H${x0 + 86} L${x0 + 98} ${traceY - 8} L${x0 + 108} ${traceY + 6} L${x0 + 122} ${traceY - 26} L${x0 + 136} ${traceY + 22} L${x0 + 148} ${traceY - 4} L${x0 + 158} ${traceY} H${x0 + 248} L${x0 + 260} ${traceY - 6} L${x0 + 272} ${traceY + 5} L${x0 + 284} ${traceY - 17} L${x0 + 296} ${traceY + 14} L${x0 + 308} ${traceY - 2} L${x0 + 318} ${traceY} H${x1 - 14}`;
-
-      return `
-  ${sheetHead(C, 'SUMMARY / EVIDENCE / PLAN', 'With evidence.')}
-  ${micro(x0, 252, 'OBSERVATIONS', C, { fill: C.paperAccent, size: 10.2, ls: 1.4 })}
-  <rect x="${x0}" y="${py}" width="${x1 - x0}" height="64" fill="${C.paperFillSoft}" stroke="${C.paperRule}" stroke-width="1"/>
-  ${rule(x0, py + 49, x1, py + 49, C.paperRule)}
-  <path d="${trace}" fill="none" stroke="${C.paperAccent}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
-  ${micro(x0, 352, 'EVIDENCE REVIEWED', C, { fill: C.paperAccent, size: 10.2, ls: 1.4 })}
-  ${rows}
-  ${sans(x0, 426, 'AI output is a draft, signed off by a person.', { size: 13.4, fill: C.paperMuted })}
-  ${serif(x0, 482, 'The clinician decides.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · NOT A CLINICAL RECORD', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'CLINICIAN SIGN-OFF', 'AI drafts.', 'Person signs off.', 'SIGNED OFF')}`;
-    }
+    note: '',
+    aria: 'Flat illustration of a stethoscope and heart trace for healthcare roles',
+    defs: '',
+    art: healthcareArt
   },
-
-  /* 05 — Finance & Banking */
   {
     slug: 'finance',
     index: '05',
+    industry: 'Finance & Banking',
     tracks: '11 ROLE TRACKS',
-    aria: 'An editorial specimen reconciliation sheet listing four ledger lines with checked statuses and a tear-off slip stamped reconciled',
-    sheetLeft: 'RECONCILIATION / SPECIMEN',
-    sheetRight: 'FINANCE & BANKING',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const rows = [
-        ['Opening position', 62],
-        ['Adjustments', 84, true],
-        ['Charges & fees', 48],
-        ['Audit trail', 72]
-      ];
-      const top = 246;
-      const rowH = 35;
-      const body = rows.map(([label, barW, hi], ri) => {
-        const ry = top + 16 + ri * rowH;
-        const mid = ry + rowH / 2;
-        return `
-  ${hi ? `<rect x="${x0}" y="${ry}" width="${x1 - x0}" height="${rowH}" fill="${C.paperFillSoft}"/>` : ''}
-  ${sans(x0, mid + 5, label, { size: 15, fill: C.paperInk })}
-  ${paperSkeleton(x1 - 154, mid - 1, barW, C, 6.5)}
-  ${checkCircle(x1 - 22, mid + 1, C, 8.5, { stroke: C.paperAccent, checkStroke: C.paperAccent })}
-  ${rule(x0, ry + rowH, x1, ry + rowH, C.paperRule)}`;
-      }).join('');
-
-      return `
-  ${sheetHead(C, 'AUDIT / CONTROLS', 'Every line checked.', 42)}
-  ${micro(x0, top + 4, 'LEDGER LINE', C, { fill: C.paperMuted, size: 9.2, ls: 1.3 })}
-  ${micro(x1, top + 4, 'STATUS', C, { fill: C.paperMuted, size: 9.2, ls: 1.3, anchor: 'end' })}
-  ${rule(x0, top + 16, x1, top + 16, C.paperRule)}
-  ${body}
-  ${micro(x0, 426, 'BALANCED · BOTH SIDES AGREE', C, { fill: C.paperAccent, size: 10.2, ls: 1.4 })}
-  ${check(x1 - 22, 421, C, { stroke: C.paperAccent, scale: 1.05, width: 2 })}
-  ${serif(x0, 482, 'Defensible to a regulator.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · NOT A FINANCIAL RECORD', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'RECONCILIATION', 'Source & audit', 'trail attached.', 'RECONCILED')}`;
-    }
+    note: '',
+    aria: 'Flat illustration of a calculator, rupee mark and coin stacks for finance and banking roles',
+    defs: '',
+    art: financeArt
   },
-
-  /* 06 — Marketing & PR */
   {
     slug: 'marketing',
     index: '06',
+    industry: 'Marketing & PR',
     tracks: '11 ROLE TRACKS',
-    aria: 'An editorial specimen campaign proof sheet with an edited headline, margin note, three brief blocks and a tear-off slip stamped approved',
-    sheetLeft: 'CAMPAIGN PROOF / SPECIMEN',
-    sheetRight: 'MARKETING & PR',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const blocks = [
-        ['AUDIENCE', [96, 74]],
-        ['MESSAGE', [108, 82]],
-        ['PROOF', [86, 108]]
-      ];
-      const colW = (x1 - x0) / 3;
-      const blockSvg = blocks.map(([title, bars], i) => {
-        const bx = x0 + i * colW;
-        return `
-  ${micro(bx, 346, title, C, { fill: C.paperAccent, size: 9.6, ls: 1.3 })}
-  ${bars.map((bw, j) => paperSkeleton(bx, 358 + j * 14, bw, C, 6.5)).join('')}`;
-      }).join('');
-
-      const checks = [
-        'Claims checked',
-        'Tone on brand',
-        'Proof attached'
-      ].map((t, i) => {
-        const cy = 402 + i * 18;
-        return `
-  ${checkCircle(x0 + 10, cy - 5, C, 8.5, { stroke: C.paperAccent, checkStroke: C.paperAccent })}
-  ${sans(x0 + 30, cy, t, { size: 15, fill: C.paperInk })}`;
-      }).join('');
-
-      return `
-  ${sheetHead(C, 'BRIEF / COPY / PROOF', 'Say it plainly.')}
-  ${micro(x0, 250, 'PROOF / HEADLINE', C, { fill: C.paperAccent, size: 10.2, ls: 1.4 })}
-  ${sans(x0, 286, 'Show it in', { size: 27, fill: C.paperInk, weight: 700 })}
-  ${sans(x0, 317, 'the work.', { size: 27, fill: C.paperInk, weight: 700 })}
-  <path d="M${x0 + 2} 327 C ${x0 + 44} 335, ${x0 + 90} 329, ${x0 + 124} 325" fill="none" stroke="${C.accent}" stroke-width="2.6" stroke-linecap="round"/>
-  ${serif(x0 + 238, 302, 'not the bio.', { size: 21, fill: C.paperAccent, italic: true })}
-  <path d="M${x0 + 238} 312 C ${x0 + 256} 312, ${x0 + 266} 306, ${x0 + 272} 298" fill="none" stroke="${C.paperAccent}" stroke-width="1.2" stroke-linecap="round"/>
-  ${rule(x0, 334, x1, 334, C.paperRule)}
-  ${blockSvg}
-  ${rule(x0 + colW, 344, x0 + colW, 382, C.paperRule)}
-  ${rule(x0 + colW * 2, 344, x0 + colW * 2, 382, C.paperRule)}
-  ${rule(x0, 392, x1, 392, C.paperRule)}
-  ${checks}
-  ${serif(x0, 482, 'Approve the work.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · NOT A LIVE CAMPAIGN', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'COPY SIGN-OFF', 'Claims checked.', 'Proof attached.', 'APPROVED')}`;
-    }
+    note: 'SPECIMEN · NOT A LIVE CAMPAIGN',
+    aria: 'Flat illustration of a megaphone with a press kit card for marketing and PR roles',
+    defs: '',
+    art: marketingArt
   },
-
-  /* 07 — Executive & Leadership */
   {
     slug: 'executive',
     index: '07',
+    industry: 'Executive & Leadership',
     tracks: '10 ROLE TRACKS',
-    aria: 'An editorial specimen board memo with four numbered agenda items — direction, risk, investment and review — and a tear-off slip stamped minuted',
-    sheetLeft: 'BOARD MEMO / SPECIMEN',
-    sheetRight: 'EXECUTIVE & LEADERSHIP',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const items = [
-        ['01', 'Direction', 'where AI plays'],
-        ['02', 'Risk', 'what could go wrong'],
-        ['03', 'Investment', 'what we fund'],
-        ['04', 'Review', 'how we measure']
-      ];
-      const ys = [286, 320, 354, 388];
-      const rows = items.map(([n, title, desc], i) => {
-        const by = ys[i];
-        return `
-  ${mono(x0, by - 2, n, { size: 12.5, fill: C.paperAccent })}
-  ${serif(x0 + 40, by, title, { size: 26, fill: C.paperInk })}
-  ${sans(x1, by - 2, desc, { size: 13, fill: C.paperMuted, anchor: 'end' })}
-  ${rule(x0, by + 10, x1, by + 10, C.paperRule)}`;
-      }).join('');
-
-      return `
-  ${sheetHead(C, 'DIRECTION / GOVERNANCE', 'Set the direction.', 42)}
-  ${micro(x0, 252, 'TO: THE BOARD', C, { fill: C.paperMuted, size: 9.6, ls: 1.3 })}
-  ${micro(x1, 252, 'PAPER 01', C, { fill: C.paperMuted, size: 9.6, ls: 1.3, anchor: 'end' })}
-  ${rule(x0, 262, x1, 262, C.paperRule)}
-  ${rows}
-  ${serif(x0, 482, 'Decisions recorded.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · BOARD PAPER', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'BOARD PAPER', 'Owner, budget', 'and review date.', 'MINUTED')}`;
-    }
+    note: '',
+    aria: 'Flat illustration of chess pieces on a board for executive and leadership roles',
+    defs: '',
+    art: executiveArt
   },
-
-  /* 08 — Foundation */
   {
     slug: 'foundation',
     index: '08',
+    industry: 'Foundation',
     tracks: '6 ROLE TRACKS',
-    aria: 'An editorial specimen foundation learning path with four checked steps — use AI on real work, prompt with context, check the output, use it responsibly — and a tear-off slip stamped foundation',
-    sheetLeft: 'START HERE / FOUNDATION',
-    sheetRight: 'FOUNDATION',
-    art(C) {
-      const x0 = SHEET.x + PAD;
-      const x1 = SHEET.x + SHEET.w - PAD;
-      const band = SHEET.x;
-      const steps = [
-        ['Use AI on real work', 'start with a task you already own'],
-        ['Prompt with context', 'give examples and constraints'],
-        ['Check the output', 'verify facts and cite sources'],
-        ['Use it responsibly', 'know what not to paste']
-      ];
-      const nodes = [252, 300, 348, 396];
-      const stepSvg = steps.map(([title, sub], i) => {
-        const cy = nodes[i];
-        return `
-  <circle cx="${x0 + 14}" cy="${cy}" r="12" fill="${C.paper}" stroke="${C.paperAccent}" stroke-width="1.5"/>
-  ${mono(x0 + 14, cy + 4, `0${i + 1}`, { size: 10, fill: C.paperAccent, anchor: 'middle', weight: 700 })}
-  ${sans(x0 + 42, cy + 6, title, { size: 17, fill: C.paperInk, weight: 700 })}
-  ${sans(x0 + 42, cy + 23, sub, { size: 13.2, fill: C.paperMuted })}`;
-      }).join('');
-
-      return `
-  <rect x="${band}" y="${SHEET.y}" width="7" height="${SHEET.h}" fill="${C.accent}"/>
-  <line x1="${x0 + 14}" y1="240" x2="${x0 + 14}" y2="412" stroke="${C.paperRule}" stroke-width="1.4"/>
-  ${sheetHead(C, 'PRACTICAL AI LITERACY', 'Start with the task.', 42)}
-  ${stepSvg}
-  ${serif(x0, 482, 'No prerequisites.', { size: 21.5, fill: C.paperInk, italic: true })}
-  ${micro(x0, 504, 'SPECIMEN · LEARNING PATH', C, { fill: C.paperFaint, size: 9.4, ls: 1.2 })}
-  ${slip(C, 'FOUNDATION', 'Practical use,', 'from day one.', 'FOUNDATION')}`;
-    }
+    note: '',
+    aria: 'Flat illustration of four ascending blocks labelled task, prompt, check and use for foundation roles',
+    defs: '',
+    art: foundationArt
   }
 ];
 
