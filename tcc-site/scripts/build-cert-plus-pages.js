@@ -321,178 +321,591 @@ function detailRef(def) {
 }
 
 
-/* ------------------------------------------------------------------ gold covers
- * Every one of the published credentials gets its own deterministic cover
- * artwork. Seed = slug hash, so the 57 covers look related but never repeat:
- * different composition, orbit positions, ray count and gradient angle.
+/* ------------------------------------------------------------------ editorial covers
+ * Every published credential gets its own typographic cover plate in a shared
+ * Swiss-editorial grid. The left column carries the credential's own title,
+ * role and description; the right column is an industry-specific composition
+ * built from real curriculum data (module sequence, study hours, published
+ * assessment weights and level). One restrained accent per domain provides
+ * subtle differentiation; no decorative gradients, glows or abstract art.
  * ------------------------------------------------------------------------ */
 
-function hashSeed(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
+const COVER_FONT = {
+  regular: fs.readFileSync(path.join(PUBLIC, 'assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2')).toString('base64'),
+  italic: fs.readFileSync(path.join(PUBLIC, 'assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2')).toString('base64')
+};
+
+const DOMAIN_ACCENT = {
+  essentials: '#D6B166',
+  business: '#D6A35A',
+  executive: '#C8A557',
+  security: '#C98C6A',
+  cloud: '#A9B9C3',
+  development: '#A3B49B',
+  specialization: '#C7A377',
+  healthcare: '#ACB99E',
+  'data-robotics': '#B6B48D',
+  'learning-education': '#D0B073',
+  'design-creative': '#DD9F87',
+  'blockchain-bitcoin': '#C9A761'
+};
+
+const LEVEL_INDEX = { Foundation: 1, Practitioner: 2, Strategist: 3, Executive: 4 };
+
+const COVER_ARCHETYPES = {
+  'ai-foundation': 'primer', 'ai-everyone': 'primer', 'ai-executive': 'memo', 'ai-prompt-engineer': 'editor',
+  'ai-marketing': 'campaign', 'ai-sales': 'campaign', 'ai-finance': 'statement', 'ai-human-resources': 'roadmap',
+  'ai-legal': 'statement', 'ai-customer-service': 'campaign', 'ai-product-manager': 'roadmap', 'ai-project-manager': 'roadmap',
+  'chief-ai-officer': 'memo', 'ai-ceo': 'memo', 'ai-cfo': 'statement', 'ai-cto': 'architecture', 'ai-board-director': 'memo',
+  'ai-security-level-1': 'audit', 'ai-security-level-2': 'audit', 'ai-ethical-hacker': 'audit',
+  'ai-cloud': 'architecture', 'ai-architect': 'architecture',
+  'ai-developer': 'editor', 'ai-engineer': 'editor', 'ai-prompt-engineer-2': 'editor',
+  'ai-government': 'protocol', 'ai-healthcare': 'protocol', 'ai-manufacturing': 'architecture', 'ai-telecom': 'architecture',
+  'ai-mining': 'architecture', 'ai-construction': 'architecture',
+  'ai-healthcare-practitioner': 'protocol', 'ai-doctor': 'protocol', 'ai-nurse': 'protocol', 'ai-pharma': 'protocol',
+  'ai-medical-assistant': 'protocol', 'ai-healthcare-administrator': 'protocol',
+  'ai-data': 'chart', 'ai-business-intelligence': 'chart', 'ai-robotics': 'architecture', 'ai-data-agent': 'architecture',
+  'ai-quantum': 'chart', 'ai-quality-assurance': 'audit',
+  'ai-educator': 'syllabus', 'ai-learning-development': 'syllabus',
+  'ai-design': 'poster', 'ai-ux-designer': 'poster', 'ai-video': 'poster', 'ai-audio': 'poster', 'ai-gaming': 'poster',
+  'ai-creative-director': 'poster',
+  'bitcoin-everyone': 'primer', 'blockchain-developer': 'ledger', 'bitcoin-developer': 'ledger',
+  'blockchain-executive': 'memo', 'bitcoin-security': 'audit', 'crypto-analyst': 'chart'
+};
+
+const COVER_GRID = {
+  W: 1200, H: 675, M: 56, R: 1144,
+  LEFT_W: 486,
+  PANEL_X: 590, PANEL_Y: 100, PANEL_W: 554, PANEL_H: 492,
+  IN_X: 616, IN_W: 502, IN_R: 1118,
+  CONTENT_TOP: 182, CONTENT_BOTTOM: 574, FOOTER_Y: 582,
+  PANEL_FOOT_RULE: 560
+};
+
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  return [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16));
 }
 
-function rng(seed) {
-  let a = seed || 1;
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+function mixHex(a, b, t) {
+  const A = hexToRgb(a), B = hexToRgb(b);
+  const c = A.map((v, i) => Math.round(v + (B[i] - v) * t));
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+
+function glyphWidth(ch, mode) {
+  if (ch === ' ') return mode === 'serif' ? 0.24 : 0.28;
+  if (ch === '·' || ch === '—') return 0.7;
+  if (ch === '&') return 0.72;
+  if (/[ilI.,:;'!|]/.test(ch)) return 0.28;
+  if (/[mwMW]/.test(ch)) return mode === 'mono' ? 0.6 : mode === 'serif' ? 0.78 : 0.84;
+  if (/[A-Z]/.test(ch)) return mode === 'mono' ? 0.62 : mode === 'serif' ? 0.58 : 0.68;
+  if (/[0-9]/.test(ch)) return mode === 'mono' ? 0.6 : 0.58;
+  if (/[a-z]/.test(ch)) return mode === 'mono' ? 0.6 : mode === 'serif' ? 0.42 : 0.53;
+  return 0.5;
+}
+
+function textWidth(str, size, mode = 'sans', ls = 0) {
+  const s = String(str || '');
+  let units = 0;
+  for (const ch of s) units += glyphWidth(ch, mode);
+  return units * size + Math.max(0, s.length - 1) * ls;
+}
+
+function wrap(str, maxWidth, size, mode = 'sans', ls = 0) {
+  const words = String(str || '').trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const word of words) {
+    const next = cur ? cur + ' ' + word : word;
+    if (cur && textWidth(next, size, mode, ls) > maxWidth) {
+      lines.push(cur);
+      cur = word;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines.length ? lines : [''];
+}
+
+function fitDisplayTitle(title, maxWidth, start = 104, min = 62, maxLines = 2) {
+  for (let size = start; size >= min; size -= 2) {
+    const lines = wrap(title, maxWidth, size, 'serif');
+    if (lines.length <= maxLines) return { size, lines };
+  }
+  return { size: min, lines: wrap(title, maxWidth, min, 'serif') };
+}
+
+function coverColors(page) {
+  const accent = DOMAIN_ACCENT[page.cat] || '#D6B166';
+  const bg = mixHex('#0d0b08', accent, 0.04);
+  const panel = mixHex('#12100c', accent, 0.075);
+  return {
+    accent,
+    bg,
+    panel,
+    node: mixHex(panel, '#f4ecdc', 0.035),
+    ink: '#F4ECDC',
+    soft: 'rgba(244,236,220,0.7)',
+    faint: 'rgba(244,236,220,0.47)',
+    rule: 'rgba(244,236,220,0.14)',
+    ruleStrong: 'rgba(244,236,220,0.3)'
   };
 }
 
-const LEVEL_PALETTE = {
-  Foundation: { a: '#F6E8B8', b: '#C9A54A', ink: '#2A1E05', glow: '#F7E7B4' },
-  Practitioner: { a: '#F2D27A', b: '#B98A22', ink: '#241805', glow: '#F4D37F' },
-  Strategist: { a: '#E9BD56', b: '#8C6414', ink: '#1F1403', glow: '#F0C469' },
-  Executive: { a: '#FFE9A6', b: '#CFA935', ink: '#1C1302', glow: '#FFE7A0' }
-};
+/* ---------- industry-specific curriculum panels ---------- */
+
+function panelEditor(page, d, C, accent) {
+  const x = COVER_GRID.IN_X, w = COVER_GRID.IN_W;
+  let out = '';
+  out += `<line x1="${x + 24}" y1="204" x2="${x + 24}" y2="540" stroke="${C.rule}" stroke-width="1"/>`;
+  let cur = 218;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, w - 58, 27, 'sans');
+    out += `<text x="${x}" y="${cur}" class="m" font-size="17" fill="${accent}">0${i + 1}</text>`;
+    lines.forEach((line, j) => {
+      out += `<text x="${x + 50}" y="${cur + j * 31}" class="t" font-size="27" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    cur += lines.length * 31 + 11;
+  });
+  out += `<line x1="${x}" y1="${COVER_GRID.PANEL_FOOT_RULE}" x2="${COVER_GRID.IN_R}" y2="${COVER_GRID.PANEL_FOOT_RULE}" stroke="${C.rule}" stroke-width="1"/>`;
+  out += `<text x="${x}" y="${COVER_GRID.FOOTER_Y}" class="m" font-size="15" fill="${C.faint}">${d.modules.length} modules  ·  ${esc(d.hours.toUpperCase())}</text>`;
+  return { label: 'CURRICULUM / CODE OUTLINE', note: `/curriculum/${page.slug}`, body: out };
+}
+
+function panelChart(page, d, C, accent) {
+  const x = COVER_GRID.IN_X, w = COVER_GRID.IN_W;
+  const weights = [
+    ['Applied knowledge', 30],
+    ['Role artifact', 45],
+    ['Judgement & trade-offs', 25]
+  ];
+  let out = '';
+  out += `<text x="${x}" y="184" class="t" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="${C.faint}">ASSESSMENT WEIGHTING</text>`;
+  weights.forEach(([label, val], i) => {
+    const y = 222 + i * 56;
+    out += `<text x="${x}" y="${y}" class="t" font-size="22" fill="${C.soft}">${esc(label)}</text>`;
+    out += `<text x="${COVER_GRID.IN_R}" y="${y}" text-anchor="end" class="t" font-size="22" font-weight="700" fill="${C.ink}">${val}%</text>`;
+    out += `<rect x="${x}" y="${y + 13}" width="${w}" height="7" fill="${C.rule}"/>`;
+    out += `<rect x="${x}" y="${y + 13}" width="${(w * val / 100).toFixed(1)}" height="7" fill="${accent}"/>`;
+  });
+  out += `<line x1="${x}" y1="378" x2="${COVER_GRID.IN_R}" y2="378" stroke="${C.rule}" stroke-width="1"/>`;
+  out += `<text x="${x}" y="406" class="t" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="${accent}">CURRICULUM / ${d.modules.length} MODULES</text>`;
+  let y = 438;
+  d.modules.forEach((m, i) => {
+    out += `<text x="${x}" y="${y}" class="m" font-size="15" fill="${C.faint}">0${i + 1}</text>`;
+    out += `<text x="${x + 40}" y="${y}" class="t" font-size="21" fill="${C.soft}">${esc(m)}</text>`;
+    y += 28;
+  });
+  return { label: 'ASSESSMENT PROFILE', note: `${esc(d.hours.toUpperCase())}`, body: out };
+}
+
+function panelStatement(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  let out = '';
+  out += `<text x="${x}" y="186" class="t" font-size="13" font-weight="700" letter-spacing="1.6" fill="${C.faint}">LINE</text>`;
+  out += `<text x="${x + 52}" y="186" class="t" font-size="13" font-weight="700" letter-spacing="1.6" fill="${C.faint}">CURRICULUM LINE ITEM</text>`;
+  out += `<line x1="${x}" y1="198" x2="${COVER_GRID.IN_R}" y2="198" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  let y = 226;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, 440, 23.5, 'sans');
+    out += `<text x="${x}" y="${y}" class="m" font-size="15" fill="${accent}">0${i + 1}</text>`;
+    lines.forEach((line, j) => {
+      out += `<text x="${x + 52}" y="${y + j * 27}" class="t" font-size="23.5" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    y += lines.length * 27 + 9;
+    out += `<line x1="${x}" y1="${y - 4}" x2="${COVER_GRID.IN_R}" y2="${y - 4}" stroke="${C.rule}" stroke-width="1"/>`;
+  });
+  const totals = [
+    ['TOTAL MODULES', `0${d.modules.length}`],
+    ['STUDY HOURS', d.hours.toUpperCase()],
+    ['CREDENTIAL VALIDITY', '3 YEARS']
+  ];
+  const top = 468;
+  out += `<line x1="${x}" y1="${top}" x2="${COVER_GRID.IN_R}" y2="${top}" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  out += `<line x1="${x}" y1="${top + 4}" x2="${COVER_GRID.IN_R}" y2="${top + 4}" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  totals.forEach(([k, v], i) => {
+    const ty = top + 34 + i * 28;
+    const kw = textWidth(k, 13, 'sans', 1.5);
+    const vw = textWidth(v, 14.5, 'sans', 1);
+    out += `<text x="${x}" y="${ty}" class="t" font-size="13" font-weight="700" letter-spacing="1.5" fill="${C.soft}">${esc(k)}</text>`;
+    out += `<line x1="${x + kw + 14}" y1="${ty - 4}" x2="${COVER_GRID.IN_R - vw - 12}" y2="${ty - 4}" stroke="${C.rule}" stroke-width="1" stroke-dasharray="1 5"/>`;
+    out += `<text x="${COVER_GRID.IN_R}" y="${ty}" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1" fill="${C.ink}">${esc(v)}</text>`;
+  });
+  return { label: 'CURRICULUM STATEMENT', note: page.code, body: out };
+}
+
+function panelCampaign(page, d, C, accent) {
+  const x = COVER_GRID.IN_X, w = COVER_GRID.IN_W;
+  let size = 38;
+  let lines = wrap(page.tagline, w, size, 'serif');
+  while (lines.length > 2 && size > 28) {
+    size -= 2;
+    lines = wrap(page.tagline, w, size, 'serif');
+  }
+  const lh = Math.round(size * 1.04);
+  let out = `<rect x="${x - 16}" y="182" width="3" height="${lh * lines.length - 8}" fill="${accent}"/>`;
+  lines.forEach((line, i) => {
+    out += `<text x="${x}" y="${210 + i * lh}" class="s" font-size="${size}" fill="${C.ink}">${esc(line)}</text>`;
+  });
+  const y = 210 + (lines.length - 1) * lh + 24;
+  out += `<line x1="${x}" y1="${y}" x2="${COVER_GRID.IN_R}" y2="${y}" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  out += `<text x="${x}" y="${y + 28}" class="t" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="${accent}">DELIVERABLES / ${d.modules.length} MODULES</text>`;
+  let my = y + 60;
+  d.modules.forEach((m, i) => {
+    const mLines = wrap(m, w - 38, 22, 'sans');
+    out += `<text x="${x}" y="${my}" class="m" font-size="15" fill="${C.faint}">0${i + 1}</text>`;
+    mLines.forEach((line, j) => {
+      out += `<text x="${x + 38}" y="${my + j * 26}" class="t" font-size="22" fill="${C.soft}">${esc(line)}</text>`;
+    });
+    my += mLines.length * 26 + 9;
+  });
+  return { label: 'CAMPAIGN BOARD', note: `ROLE / ${page.role.toUpperCase()}`, body: out };
+}
+
+function panelRoadmap(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  const spineX = x + 14;
+  const rows = [];
+  let cur = 216;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, 430, 25.5, 'sans');
+    rows.push({ lines, y: cur, last: i === d.modules.length - 1 });
+    cur += lines.length * 29 + 18;
+  });
+  let out = `<line x1="${spineX}" y1="${rows[0].y - 10}" x2="${spineX}" y2="${rows[rows.length - 1].y - 10}" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  rows.forEach((row, i) => {
+    out += `<rect x="${spineX - 6}" y="${row.y - 17}" width="12" height="12" fill="${row.last ? accent : C.panel}" stroke="${accent}" stroke-width="1.5"/>`;
+    row.lines.forEach((line, j) => {
+      out += `<text x="${spineX + 34}" y="${row.y + j * 29}" class="t" font-size="25.5" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    out += `<text x="${COVER_GRID.IN_R}" y="${row.y}" text-anchor="end" class="m" font-size="15" fill="${C.faint}">0${i + 1}</text>`;
+  });
+  return { label: 'ROADMAP', note: `${d.modules.length} MILESTONES`, body: out };
+}
+
+function panelAudit(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  let out = '';
+  let y = 214;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, 430, 23.5, 'sans');
+    out += `<text x="${x}" y="${y}" class="m" font-size="16" fill="${accent}">[0${i + 1}]</text>`;
+    lines.forEach((line, j) => {
+      out += `<text x="${x + 66}" y="${y + j * 27}" class="t" font-size="23.5" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    const ruleY = y + (lines.length - 1) * 27 + 12;
+    out += `<line x1="${x}" y1="${ruleY}" x2="${COVER_GRID.IN_R}" y2="${ruleY}" stroke="${C.rule}" stroke-width="1"/>`;
+    y += lines.length * 27 + 19;
+  });
+  const barY = 520;
+  out += `<line x1="${x}" y1="${barY}" x2="${COVER_GRID.IN_R}" y2="${barY}" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  out += `<rect x="${x}" y="${barY + 22}" width="8" height="8" fill="${accent}"/>`;
+  out += `<text x="${x + 20}" y="${barY + 31}" class="t" font-size="14" font-weight="700" letter-spacing="1.2" fill="${C.soft}">PASS 60/100  ·  NO CRITERION BELOW 40%</text>`;
+  return { label: 'CONTROL REVIEW', note: page.code, body: out };
+}
+
+function panelMemo(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  let out = '';
+  let y = 216;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, 430, 27.5, 'serif');
+    out += `<text x="${x}" y="${y + 2}" class="s" font-size="35" font-style="italic" fill="${accent}">0${i + 1}</text>`;
+    lines.forEach((line, j) => {
+      out += `<text x="${x + 62}" y="${y + j * 31}" class="s" font-size="27.5" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    y += lines.length * 31 + 14;
+    out += `<line x1="${x}" y1="${y - 11}" x2="${COVER_GRID.IN_R}" y2="${y - 11}" stroke="${C.rule}" stroke-width="1"/>`;
+  });
+  return { label: 'BOARD BRIEF', note: `LEVEL 0${LEVEL_INDEX[page.level] || 1} / 04`, body: out };
+}
+
+function panelProtocol(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  let out = '';
+  let y = 216;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, 430, 24, 'sans');
+    out += `<text x="${x}" y="${y + 4}" class="s" font-size="36" fill="${accent}">0${i + 1}</text>`;
+    lines.forEach((line, j) => {
+      out += `<text x="${x + 58}" y="${y + j * 27}" class="t" font-size="24" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    y += Math.max(48, lines.length * 27 + 18);
+  });
+  out += `<line x1="${x}" y1="536" x2="${COVER_GRID.IN_R}" y2="536" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  out += `<text x="${x}" y="562" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="${C.soft}">LEVEL 0${LEVEL_INDEX[page.level] || 1} / 04  ·  ${d.modules.length} MODULES  ·  3-YEAR VALIDITY</text>`;
+  return { label: 'PROTOCOL', note: `ROLE / ${page.role.toUpperCase()}`, body: out };
+}
+
+function panelSyllabus(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  let out = '';
+  out += `<text x="${x}" y="188" class="t" font-size="13" font-weight="700" letter-spacing="1.6" fill="${C.faint}">SESSION</text>`;
+  out += `<text x="${x + 82}" y="188" class="t" font-size="13" font-weight="700" letter-spacing="1.6" fill="${C.faint}">TOPIC</text>`;
+  out += `<line x1="${x}" y1="200" x2="${COVER_GRID.IN_R}" y2="200" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  let y = 236;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, 416, 27, 'serif');
+    out += `<text x="${x}" y="${y + 2}" class="m" font-size="15" fill="${accent}">0${i + 1}</text>`;
+    lines.forEach((line, j) => {
+      out += `<text x="${x + 82}" y="${y + j * 31}" class="s" font-size="27" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    y += lines.length * 31 + 17;
+    out += `<line x1="${x}" y1="${y - 12}" x2="${COVER_GRID.IN_R}" y2="${y - 12}" stroke="${C.rule}" stroke-width="1"/>`;
+  });
+  return { label: 'SYLLABUS', note: `${d.modules.length} SESSIONS · ${esc(d.hours.toUpperCase())}`, body: out };
+}
+
+function panelPoster(page, d, C, accent) {
+  const x = COVER_GRID.IN_X, w = COVER_GRID.IN_W;
+  let size = 40;
+  let lines = wrap(page.tagline, w, size, 'serif');
+  while (lines.length > 2 && size > 26) {
+    size -= 2;
+    lines = wrap(page.tagline, w, size, 'serif');
+  }
+  const lh = Math.round(size * 1.04);
+  let out = '';
+  lines.forEach((line, i) => {
+    out += `<text x="${x}" y="${208 + i * lh}" class="s" font-size="${size}" font-style="italic" fill="${i === lines.length - 1 ? accent : C.ink}">${esc(line)}</text>`;
+  });
+  const barY = 208 + (lines.length - 1) * lh + 24;
+  out += `<rect x="${x}" y="${barY}" width="60" height="5" fill="${accent}"/>`;
+  out += `<text x="${x}" y="${barY + 32}" class="t" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="${C.faint}">CURRICULUM / ${d.modules.length} MODULES</text>`;
+  let my = barY + 62;
+  d.modules.forEach((m, i) => {
+    const mLines = wrap(m, w - 40, 21, 'sans');
+    out += `<text x="${x}" y="${my}" class="m" font-size="15" fill="${accent}">0${i + 1}</text>`;
+    mLines.forEach((line, j) => {
+      out += `<text x="${x + 40}" y="${my + j * 25}" class="t" font-size="21" fill="${C.soft}">${esc(line)}</text>`;
+    });
+    my += mLines.length * 25 + 8;
+  });
+  return { label: 'STUDIO CURRICULUM', note: `LEVEL 0${LEVEL_INDEX[page.level] || 1} / 04`, body: out };
+}
+
+function panelLedger(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  let out = '';
+  d.modules.forEach((m, i) => {
+    const y = 184 + i * 75;
+    out += `<rect x="${x}" y="${y}" width="${COVER_GRID.IN_W}" height="64" fill="none" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+    out += `<rect x="${x}" y="${y}" width="4" height="64" fill="${accent}"/>`;
+    out += `<text x="${x + 18}" y="${y + 26}" class="m" font-size="13.5" fill="${accent}">BLK 0${i + 1}</text>`;
+    const lines = wrap(m, COVER_GRID.IN_W - 116, 21, 'sans').slice(0, 2);
+    lines.forEach((line, j) => {
+      const ty = lines.length === 1 ? y + 41 : y + 28 + j * 23;
+      out += `<text x="${x + 104}" y="${ty}" class="t" font-size="21" fill="${C.ink}">${esc(line)}</text>`;
+    });
+  });
+  return { label: 'BLOCK LEDGER', note: `BLOCKS 01–0${d.modules.length}`, body: out };
+}
+
+function panelArchitecture(page, d, C, accent) {
+  const x = COVER_GRID.IN_X, w = COVER_GRID.IN_W;
+  let out = '';
+  const nodeFill = C.node;
+  const nodeStroke = C.ruleStrong;
+  const drawNode = (nx, ny, nw, nh, idx, mod) => {
+    let s = `<rect x="${nx}" y="${ny}" width="${nw}" height="${nh}" fill="${nodeFill}" stroke="${nodeStroke}" stroke-width="1"/>`;
+    s += `<text x="${nx + 16}" y="${ny + 25}" class="m" font-size="13.5" fill="${accent}">0${idx}</text>`;
+    const maxW = nw - 32;
+    let size = 21;
+    let lh = 25;
+    let lines = wrap(mod, maxW, size, 'sans');
+    while (lines.length * lh > nh - 44 && size > 17) {
+      size -= 1;
+      lh = size + 3;
+      lines = wrap(mod, maxW, size, 'sans');
+    }
+    const first = ny + Math.max(48, (nh - lines.length * lh) / 2 + size * 0.8);
+    lines.forEach((line, j) => {
+      s += `<text x="${nx + 16}" y="${first + j * lh}" class="t" font-size="${size}" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    return s;
+  };
+  out += drawNode(x, 180, w, 78, 1, d.modules[0]);
+  const half = (w - 20) / 2;
+  const c1 = x + half / 2, c2 = x + half + 20 + half / 2;
+  const mid1 = x + w / 2;
+  out += `<path d="M ${mid1} 258 V 270 H ${c1} M ${mid1} 270 H ${c2} M ${c1} 270 V 284 M ${c2} 270 V 284" fill="none" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  out += drawNode(x, 284, half, 112, 2, d.modules[1]);
+  out += drawNode(x + half + 20, 284, half, 112, 3, d.modules[2]);
+  out += `<path d="M ${c1} 396 V 408 M ${c2} 396 V 408 M ${c1} 408 H ${c2} M ${c1} 408 V 422 M ${c2} 408 V 422" fill="none" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  out += drawNode(x, 422, half, 138, 4, d.modules[3]);
+  out += drawNode(x + half + 20, 422, half, 138, 5, d.modules[4]);
+  const label = page.slug === 'ai-cto' || page.cat === 'cloud' ? 'SYSTEM MAP' : 'WORKFLOW MAP';
+  return { label, note: `${d.modules.length} MODULES`, body: out };
+}
+
+function panelPrimer(page, d, C, accent) {
+  const x = COVER_GRID.IN_X;
+  let out = '';
+  let y = 222;
+  d.modules.forEach((m, i) => {
+    const lines = wrap(m, 414, 29, 'serif');
+    out += `<text x="${x}" y="${y + 2}" class="s" font-size="40" font-style="italic" fill="${accent}">0${i + 1}</text>`;
+    lines.forEach((line, j) => {
+      out += `<text x="${x + 74}" y="${y + j * 34}" class="s" font-size="29" fill="${C.ink}">${esc(line)}</text>`;
+    });
+    y += lines.length * 34 + 16;
+    out += `<line x1="${x}" y1="${y - 15}" x2="${COVER_GRID.IN_R}" y2="${y - 15}" stroke="${C.rule}" stroke-width="1"/>`;
+  });
+  return { label: 'PRIMER', note: `${d.modules.length} CHAPTERS`, body: out };
+}
+
+function coverPanel(page, d, C) {
+  const kind = COVER_ARCHETYPES[page.slug] || (
+    page.cat === 'executive' ? 'memo' :
+    page.cat === 'security' ? 'audit' :
+    page.cat === 'development' ? 'editor' :
+    page.cat === 'healthcare' ? 'protocol' :
+    page.cat === 'design-creative' ? 'poster' :
+    page.cat === 'blockchain-bitcoin' ? 'ledger' :
+    page.cat === 'cloud' ? 'architecture' :
+    page.cat === 'data-robotics' ? 'chart' :
+    page.cat === 'learning-education' ? 'syllabus' :
+    page.cat === 'specialization' ? 'protocol' :
+    page.cat === 'essentials' ? 'primer' :
+    'statement'
+  );
+  const accent = C.accent;
+  switch (kind) {
+    case 'editor': return panelEditor(page, d, C, accent);
+    case 'chart': return panelChart(page, d, C, accent);
+    case 'campaign': return panelCampaign(page, d, C, accent);
+    case 'roadmap': return panelRoadmap(page, d, C, accent);
+    case 'audit': return panelAudit(page, d, C, accent);
+    case 'memo': return panelMemo(page, d, C, accent);
+    case 'protocol': return panelProtocol(page, d, C, accent);
+    case 'syllabus': return panelSyllabus(page, d, C, accent);
+    case 'poster': return panelPoster(page, d, C, accent);
+    case 'ledger': return panelLedger(page, d, C, accent);
+    case 'architecture': return panelArchitecture(page, d, C, accent);
+    case 'primer': return panelPrimer(page, d, C, accent);
+    default: return panelStatement(page, d, C, accent);
+  }
+}
 
 function courseCoverSvg(page, domain) {
-  const seed = hashSeed(page.slug + '|' + page.level);
-  const rand = rng(seed);
-  const pal = LEVEL_PALETTE[page.level] || LEVEL_PALETTE.Practitioner;
-  const variant = seed % 5;
-  const angle = Math.round(rand() * 90) + 115;
-  const cx = 860 + Math.round((rand() - 0.5) * 70);
-  const cy = 338 + Math.round((rand() - 0.5) * 46);
+  const d = page.detail || {};
+  const modules = Array.isArray(d.modules) && d.modules.length ? d.modules : [];
+  const hours = d.hours || '';
+  const view = { ...page, detail: { ...d, modules, hours } };
+  const C = coverColors(page);
+  const G = COVER_GRID;
 
-  // Deterministic connected-dot constellation.
-  const nodes = [];
-  const nodeCount = 9 + Math.floor(rand() * 4);
-  for (let i = 0; i < nodeCount; i++) {
-    const x = 70 + Math.round(rand() * 1060);
-    const y = 60 + Math.round(rand() * 560);
-    const r = 2.2 + rand() * 3.6;
-    nodes.push({ x, y, r });
+  const title = fitDisplayTitle(page.title, G.LEFT_W, 104, 62, 2);
+  const titleLh = Math.round(title.size * 0.9);
+  const lastTitleBaseline = 242 + (title.lines.length - 1) * titleLh;
+
+  const deckText = (page.tagline || d.blurb || '').trim();
+  let deckSize = 29, deckLh = Math.round(deckSize * 1.32);
+  let deckLines = wrap(deckText, G.LEFT_W, deckSize, 'sans');
+  const deckStart = lastTitleBaseline + 50;
+  while (deckSize > 20 && (deckStart + (deckLines.length - 1) * deckLh > 492 || deckLines.length > 4)) {
+    deckSize -= 1;
+    deckLh = Math.round(deckSize * 1.32);
+    deckLines = wrap(deckText, G.LEFT_W, deckSize, 'sans');
   }
-  // connect each node to its nearest neighbour (avoids noisy crossings)
-  let lines = '';
-  for (let i = 0; i < nodes.length; i++) {
-    let best = -1, bestD = Infinity;
-    for (let j = 0; j < nodes.length; j++) {
-      if (i === j) continue;
-      const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-      const d = dx * dx + dy * dy;
-      if (d < bestD) { bestD = d; best = j; }
+
+  const roleText = `ROLE TRACK / ${page.role.toUpperCase()}`;
+  let roleSize = 18;
+  while (textWidth(roleText, roleSize, 'sans', 2) > G.LEFT_W && roleSize > 12) roleSize -= 1;
+
+  const mastLeft = `TCC CERT+`;
+  const mastLeftW = textWidth(mastLeft, 17, 'sans', 2.6);
+  const domainLabel = (domain && domain.short ? domain.short : page.domainShort || '').toUpperCase();
+  const mastRight = `${page.code}  ·  ${page.level.toUpperCase()}`;
+  const idx = LEVEL_INDEX[page.level] || 1;
+
+  const titleSvg = title.lines.map((line, i) => {
+    let content = esc(line);
+    if (i === title.lines.length - 1) {
+      const parts = line.match(/^(.*)\s+(\S+)$/);
+      content = parts
+        ? `${esc(parts[1])} <tspan font-style="italic">${esc(parts[2])}</tspan>`
+        : `<tspan font-style="italic">${esc(line)}</tspan>`;
     }
-    if (best > -1 && i < best) {
-      const a = nodes[i], b = nodes[best];
-      lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="url(#line)" stroke-width="1.1" opacity=".55"/>`;
-    }
-  }
-  const dots = nodes.map((n, i) => {
-    const bright = i % 3 === 0;
-    return `<circle cx="${n.x}" cy="${n.y}" r="${n.r.toFixed(1)}" fill="${bright ? pal.a : pal.b}" opacity="${bright ? 0.95 : 0.65}"/>` +
-      (bright ? `<circle cx="${n.x}" cy="${n.y}" r="${(n.r * 3.2).toFixed(1)}" fill="none" stroke="${pal.a}" stroke-width="0.9" opacity=".32"/>` : '');
+    return `<text x="${G.M}" y="${242 + i * titleLh}" class="s" font-size="${title.size}" fill="${C.ink}">${content}</text>`;
   }).join('');
 
-  // Variant-specific geometry, still seeded per credential.
-  let geometry = '';
-  if (variant === 0) {
-    // concentric orbit rings
-    for (let i = 0; i < 4; i++) {
-      const rad = 140 + i * 78;
-      geometry += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 1.6 : 1}" opacity="${(0.36 - i * 0.065).toFixed(2)}" stroke-dasharray="${i % 2 ? '3 11' : 'none'}"/>`;
-    }
-    for (let i = 0; i < 7; i++) {
-      const ang = (Math.PI * 2 * i) / 7 + rand();
-      const rx = cx + Math.cos(ang) * 300;
-      const ry = cy + Math.sin(ang) * 300;
-      geometry += `<circle cx="${rx.toFixed(0)}" cy="${ry.toFixed(0)}" r="${(3 + rand() * 5).toFixed(1)}" fill="${pal.glow}" opacity=".8"/>`;
-    }
-  } else if (variant === 1) {
-    // rising connected path across the whole card
-    let d = `M -20 ${480 + Math.round(rand() * 40)}`;
-    for (let i = 1; i <= 6; i++) {
-      const x = i * 210;
-      const y = 460 - i * (52 + Math.round(rand() * 24));
-      d += ` C ${x - 90} ${y + 70}, ${x - 60} ${y - 20}, ${x} ${y}`;
-    }
-    geometry += `<path d="${d}" fill="none" stroke="${pal.a}" stroke-width="1.6" opacity=".5"/>`;
-    for (let i = 1; i <= 6; i++) {
-      const x = i * 210;
-      const y = 460 - i * (52 + Math.round(rand() * 24));
-      geometry += `<circle cx="${x}" cy="${y}" r="${i % 2 ? 7 : 4}" fill="${pal.a}" opacity=".85"/><circle cx="${x}" cy="${y}" r="${i % 2 ? 19 : 11}" fill="none" stroke="${pal.a}" stroke-width="1" opacity=".28"/>`;
-    }
-  } else if (variant === 2) {
-    // diamond lattice radiating from the seal
-    for (let i = -4; i <= 4; i++) {
-      geometry += `<path d="M ${cx + i * 72} 60 L ${cx + i * 72 - 210} 640 M ${cx + i * 72} 60 L ${cx + i * 72 + 210} 640" stroke="${pal.a}" stroke-width="1" opacity="${i % 2 ? 0.17 : 0.28}" fill="none"/>`;
-    }
-  } else if (variant === 3) {
-    // layered arcs and a halo of dots
-    for (let i = 0; i < 3; i++) {
-      const rad = 190 + i * 70;
-      const start = rand() * Math.PI;
-      const end = start + 1.25 + rand() * 0.9;
-      const x1 = cx + Math.cos(start) * rad, y1 = cy + Math.sin(start) * rad;
-      const x2 = cx + Math.cos(end) * rad, y2 = cy + Math.sin(end) * rad;
-      geometry += `<path d="M ${x1.toFixed(0)} ${y1.toFixed(0)} A ${rad} ${rad} 0 0 1 ${x2.toFixed(0)} ${y2.toFixed(0)}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 2.2 : 1.2}" opacity="${(0.48 - i * 0.1).toFixed(2)}" stroke-linecap="round"/>`;
-    }
-    for (let i = 0; i < 18; i++) {
-      const ang = (Math.PI * 2 * i) / 18;
-      const rad = 260;
-      geometry += `<circle cx="${(cx + Math.cos(ang) * rad).toFixed(0)}" cy="${(cy + Math.sin(ang) * rad).toFixed(0)}" r="${i % 3 === 0 ? 4 : 2}" fill="${pal.a}" opacity=".55"/>`;
-    }
-  } else {
-    // soft ribbon bands
-    for (let i = 0; i < 4; i++) {
-      const y = 130 + i * 135 + Math.round(rand() * 20);
-      geometry += `<path d="M -40 ${y} C 260 ${y - 110}, 520 ${y + 120}, 820 ${y - 10} S 1180 ${y + 80}, 1260 ${y - 30}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 2 : 1.1}" opacity="${(0.32 - i * 0.05).toFixed(2)}"/>`;
-    }
-  }
-
-  const rings = [110, 86, 64].map((r, i) =>
-    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${pal.a}" stroke-width="${i === 0 ? 1.8 : 1}" opacity="${i === 0 ? 0.7 : 0.35}" ${i === 1 ? 'stroke-dasharray="2 8"' : ''}/>`
+  const deckSvg = deckLines.map((line, i) =>
+    `<text x="${G.M}" y="${deckStart + i * deckLh}" class="t" font-size="${deckSize}" fill="${C.soft}">${esc(line)}</text>`
   ).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="${esc(page.title)} cover artwork">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#171207"/>
-      <stop offset=".48" stop-color="#090704"/>
-      <stop offset="1" stop-color="#1b1407"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="${(cx / 1200).toFixed(2)}" cy="${(cy / 675).toFixed(2)}" r=".52">
-      <stop offset="0" stop-color="${pal.a}" stop-opacity=".42"/>
-      <stop offset=".45" stop-color="${pal.b}" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(${angle} .5 .5)">
-      <stop offset="0" stop-color="${pal.a}"/>
-      <stop offset=".45" stop-color="${pal.b}"/>
-      <stop offset=".7" stop-color="${pal.a}"/>
-      <stop offset="1" stop-color="${pal.b}"/>
-    </linearGradient>
-    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="${pal.a}" stop-opacity="0"/>
-      <stop offset=".5" stop-color="${pal.a}" stop-opacity=".8"/>
-      <stop offset="1" stop-color="${pal.a}" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="46"/></filter>
-  </defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <ellipse cx="${cx}" cy="${cy}" rx="520" ry="330" fill="url(#glow)"/>
-  <circle cx="${cx - 160}" cy="${cy + 60}" r="200" fill="${pal.b}" opacity=".16" filter="url(#blur)"/>
-  <g>${lines}</g>
-  <g>${geometry}</g>
-  <g>${dots}</g>
-  <g opacity=".95">${rings}</g>
-  <circle cx="${cx}" cy="${cy}" r="96" fill="url(#metal)" opacity=".96"/>
-  <circle cx="${cx}" cy="${cy}" r="96" fill="none" stroke="#fff6d8" stroke-opacity=".55" stroke-width="1.5"/>
-  <circle cx="${cx}" cy="${cy}" r="82" fill="none" stroke="${pal.ink}" stroke-opacity=".32" stroke-width="1" stroke-dasharray="2 7"/>
-  <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="Gilroy, Inter, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-2" fill="${pal.ink}">${esc(page.initials)}</text>
-  <text x="${cx}" y="${cy + 48}" text-anchor="middle" font-family="Gilroy, Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="${pal.ink}" opacity=".72">CERT+</text>
-  <text x="70" y="86" font-family="Gilroy, Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="5" fill="${pal.a}" opacity=".72">TCC CERT+</text>
-  <text x="70" y="118" font-family="Georgia, serif" font-style="italic" font-size="30" fill="${pal.a}" opacity=".9">${esc(domain.short)}</text>
-  <text x="70" y="606" font-family="Gilroy, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3.4" fill="${pal.a}" opacity=".64">${esc(page.level.toUpperCase())} · ${esc(page.code)}</text>
-  <rect x="24" y="24" width="1152" height="627" rx="26" fill="none" stroke="${pal.a}" stroke-opacity=".2"/>
+  const levelText = `LEVEL 0${idx} / 04`;
+  const levelTextW = textWidth(levelText, 14, 'sans', 1.8);
+  const squares = [1, 2, 3, 4].map((n) => {
+    const fill = n <= idx ? C.accent : 'none';
+    const op = n < idx ? '0.4' : '1';
+    return `<rect x="${G.M + levelTextW + 22 + (n - 1) * 21}" y="549" width="12" height="12" fill="${fill}" fill-opacity="${op}" stroke="${C.ruleStrong}" stroke-width="1"/>`;
+  }).join('');
+
+  const panel = coverPanel(view, view.detail, C);
+
+  const footerLeft = `${modules.length} MODULES  ·  ${hours.toUpperCase()}`;
+  const footerRight = '3-YEAR VALIDITY  ·  FOUR LEVELS';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="${esc(page.title)} course prospectus cover">
+  <style>
+    @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${COVER_FONT.regular}) format('woff2')}
+    @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${COVER_FONT.italic}) format('woff2')}
+    .t{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+    .s{font-family:'Instrument Serif',Georgia,'Times New Roman',serif}
+    .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+  </style>
+  <rect width="1200" height="675" fill="${C.bg}"/>
+  <text x="${G.M}" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="${C.ink}">${esc(mastLeft)}</text>
+  <text x="${G.M + mastLeftW + 14}" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="${C.accent}">${esc(domainLabel)}</text>
+  <text x="${G.R}" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="${C.soft}">${esc(mastRight)}</text>
+  <line x1="${G.M}" y1="84" x2="${G.R}" y2="84" stroke="${C.ruleStrong}" stroke-width="1"/>
+
+  <text x="${G.M}" y="148" class="t" font-size="${roleSize}" font-weight="700" letter-spacing="2" fill="${C.accent}">${esc(roleText)}</text>
+  ${titleSvg}
+  ${deckSvg}
+
+  <text x="${G.M}" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="${C.soft}">${levelText}</text>
+  ${squares}
+
+  <line x1="566" y1="100" x2="566" y2="592" stroke="${C.rule}" stroke-width="1"/>
+
+  <rect x="${G.PANEL_X}" y="${G.PANEL_Y}" width="${G.PANEL_W}" height="${G.PANEL_H}" fill="${C.panel}" stroke="${C.rule}" stroke-width="1"/>
+  <rect x="${G.PANEL_X}" y="${G.PANEL_Y}" width="${G.PANEL_W}" height="2" fill="${C.accent}"/>
+  <text x="${G.IN_X}" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="${C.accent}">${esc(panel.label)}</text>
+  <text x="${G.IN_R}" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="${C.faint}">${esc(panel.note)}</text>
+  <line x1="${G.IN_X}" y1="156" x2="${G.IN_R}" y2="156" stroke="${C.rule}" stroke-width="1"/>
+  ${panel.body}
+
+  <line x1="${G.M}" y1="610" x2="${G.R}" y2="610" stroke="${C.rule}" stroke-width="1"/>
+  <text x="${G.M}" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="${C.soft}">${esc(footerLeft)}</text>
+  <text x="${G.R}" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="${C.soft}">${esc(footerRight)}</text>
+</svg>`;
+}
+
+/* Compact typographic monogram used for the small thumbnails on /cert-plus/. */
+function courseThumbSvg(page) {
+  const C = coverColors(page);
+  const prefix = page.code.split('-')[0];
+  const idx = LEVEL_INDEX[page.level] || 1;
+  const dots = [1, 2, 3, 4].map((n) =>
+    `<rect x="${58 + (n - 1) * 14}" y="132" width="8" height="8" fill="${n <= idx ? (n < idx ? C.accent : C.accent) : 'none'}" fill-opacity="${n < idx ? 0.38 : 1}" stroke="${n > idx ? C.ruleStrong : 'none'}" stroke-width="1"/>`
+  ).join('');
+  const size = prefix.length >= 3 ? 56 : 76;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="${esc(page.title)}">
+  <style>
+    @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,${COVER_FONT.regular}) format('woff2')}
+    .s{font-family:'Instrument Serif',Georgia,'Times New Roman',serif}
+    .t{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+  </style>
+  <rect width="160" height="160" fill="${C.bg}"/>
+  <rect width="160" height="4" fill="${C.accent}"/>
+  <text x="20" y="30" class="t" font-size="11" font-weight="700" letter-spacing="1.6" fill="${C.faint}">CERT+</text>
+  <text x="80" y="102" text-anchor="middle" class="s" font-size="${size}" fill="${C.ink}">${esc(prefix)}</text>
+  ${dots}
 </svg>`;
 }
 
@@ -574,15 +987,18 @@ function certCard(page, opts = {}) {
   const tone = domain.tone;
   const label = opts.label || domain.name;
   const href = opts.href || page.href;
-  return `<a class="cp-card" href="${href}" data-cp-card data-domain="${esc(opts.filterDomain || page.cat)}" data-level="${esc(page.level)}" data-name="${esc(page.title + ' ' + page.role + ' ' + page.tagline)}">
+  const accent = DOMAIN_ACCENT[page.cat] || '#D6B166';
+  const modules = page.detail && Array.isArray(page.detail.modules) ? page.detail.modules.length : 0;
+  const hours = page.detail && page.detail.hours ? page.detail.hours : '';
+  return `<a class="cp-card" href="${href}" data-cp-card data-domain="${esc(opts.filterDomain || page.cat)}" data-level="${esc(page.level)}" data-name="${esc(page.title + ' ' + page.role + ' ' + page.tagline)}" style="--cp-accent:${accent}">
       <div class="cp-art" style="--tone-a:${tone[0]};--tone-b:${tone[1]}">
         <img class="cp-cover" src="/assets/gold/courses/${esc(page.slug)}.svg" alt="" loading="lazy" decoding="async" width="1200" height="675" />
-        <span class="cp-art-code">${esc(page.code)}</span>
       </div>
       <div class="cp-card-body">
         <span class="cp-card-tag">${esc(label)}</span>
         <h3>${esc(page.title)}</h3>
         <p>${esc(page.tagline)}</p>
+        <span class="cp-card-meta">${modules} modules · ${esc(hours)} · 3-year validity</span>
         <div class="cp-card-foot">
           <span class="cp-level" data-level="${esc(page.level)}"><i></i>${esc(page.level)}</span>
           <span class="cp-card-link">View credential ${ARROW}</span>
@@ -977,20 +1393,25 @@ function write(file, html) {
   fs.writeFileSync(file, html, 'utf8');
 }
 
-// Write the per-course gold cover artwork + a manifest for the homepage grid.
-fs.mkdirSync(COVER_DIR, { recursive: true });
+// Write the per-course editorial cover plates + compact monogram thumbs and a
+// manifest for the homepage grid and /cert-plus/ thumbnail pills.
+const THUMB_DIR = path.join(COVER_DIR, 'thumbs');
+fs.mkdirSync(THUMB_DIR, { recursive: true });
 for (const page of PAGES) {
   write(path.join(COVER_DIR, page.slug + '.svg'), courseCoverSvg(page, domainOf(page.cat)));
+  write(path.join(THUMB_DIR, page.slug + '.svg'), courseThumbSvg(page));
 }
 write(path.join(COVER_DIR, 'manifest.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   count: PAGES.length,
-  domains: DOMAINS.map(d => ({ slug: d.slug, name: d.name, short: d.short, initials: d.initials })),
+  domains: DOMAINS.map(d => ({ slug: d.slug, name: d.name, short: d.short, initials: d.initials, accent: DOMAIN_ACCENT[d.slug] || '#D6B166' })),
   levels: ['Foundation', 'Practitioner', 'Strategist', 'Executive'],
   courses: PAGES.map(p => ({
     slug: p.slug, title: p.title, tagline: p.tagline, code: p.code, level: p.level,
     cat: p.cat, domainName: p.domainName, domainShort: p.domainShort, initials: p.initials,
-    role: p.role, industry: p.industry, href: p.href, cover: '/assets/gold/courses/' + p.slug + '.svg'
+    role: p.role, industry: p.industry, href: p.href, accent: DOMAIN_ACCENT[p.cat] || '#D6B166',
+    cover: '/assets/gold/courses/' + p.slug + '.svg',
+    thumb: '/assets/gold/courses/thumbs/' + p.slug + '.svg'
   }))
 }, null, 2));
 

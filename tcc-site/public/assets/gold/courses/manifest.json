@@ -1,78 +1,90 @@
 {
-  "generatedAt": "2026-12-20T19:11:16.463Z",
+  "generatedAt": "2026-12-25T04:25:55.646Z",
   "count": 57,
   "domains": [
     {
       "slug": "essentials",
       "name": "AI Essentials",
       "short": "Essentials",
-      "initials": "AE"
+      "initials": "AE",
+      "accent": "#D6B166"
     },
     {
       "slug": "business",
       "name": "AI Business",
       "short": "Business",
-      "initials": "AB"
+      "initials": "AB",
+      "accent": "#D6A35A"
     },
     {
       "slug": "executive",
       "name": "AI Executive",
       "short": "Executive",
-      "initials": "EX"
+      "initials": "EX",
+      "accent": "#C8A557"
     },
     {
       "slug": "security",
       "name": "AI Security",
       "short": "Security",
-      "initials": "AS"
+      "initials": "AS",
+      "accent": "#C98C6A"
     },
     {
       "slug": "cloud",
       "name": "AI Cloud",
       "short": "Cloud",
-      "initials": "AC"
+      "initials": "AC",
+      "accent": "#A9B9C3"
     },
     {
       "slug": "development",
       "name": "AI Development",
       "short": "Development",
-      "initials": "AD"
+      "initials": "AD",
+      "accent": "#A3B49B"
     },
     {
       "slug": "specialization",
       "name": "AI Specialization",
       "short": "Specialization",
-      "initials": "SP"
+      "initials": "SP",
+      "accent": "#C7A377"
     },
     {
       "slug": "healthcare",
       "name": "AI Healthcare",
       "short": "Healthcare",
-      "initials": "HC"
+      "initials": "HC",
+      "accent": "#ACB99E"
     },
     {
       "slug": "data-robotics",
       "name": "AI Data & Robotics",
       "short": "Data & Robotics",
-      "initials": "DR"
+      "initials": "DR",
+      "accent": "#B6B48D"
     },
     {
       "slug": "learning-education",
       "name": "AI Learning & Education",
       "short": "Learning & Education",
-      "initials": "LE"
+      "initials": "LE",
+      "accent": "#D0B073"
     },
     {
       "slug": "design-creative",
       "name": "AI Design & Creative",
       "short": "Design & Creative",
-      "initials": "DC"
+      "initials": "DC",
+      "accent": "#DD9F87"
     },
     {
       "slug": "blockchain-bitcoin",
       "name": "Blockchain & Bitcoin",
       "short": "Blockchain",
-      "initials": "BB"
+      "initials": "BB",
+      "accent": "#C9A761"
     }
   ],
   "levels": [
@@ -95,7 +107,9 @@
       "role": "Any Professional",
       "industry": "foundation",
       "href": "/cert-plus/certifications/essentials/ai-foundation/",
-      "cover": "/assets/gold/courses/ai-foundation.svg"
+      "accent": "#D6B166",
+      "cover": "/assets/gold/courses/ai-foundation.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-foundation.svg"
     },
     {
       "slug": "ai-everyone",
@@ -110,7 +124,9 @@
       "role": "Everyone",
       "industry": "foundation",
       "href": "/cert-plus/certifications/essentials/ai-everyone/",
-      "cover": "/assets/gold/courses/ai-everyone.svg"
+      "accent": "#D6B166",
+      "cover": "/assets/gold/courses/ai-everyone.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-everyone.svg"
     },
     {
       "slug": "ai-executive",
@@ -125,7 +141,9 @@
       "role": "CEO",
       "industry": "executive",
       "href": "/cert-plus/certifications/essentials/ai-executive/",
-      "cover": "/assets/gold/courses/ai-executive.svg"
+      "accent": "#D6B166",
+      "cover": "/assets/gold/courses/ai-executive.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-executive.svg"
     },
     {
       "slug": "ai-prompt-engineer",
@@ -140,7 +158,9 @@
       "role": "Prompt Engineer",
       "industry": "software",
       "href": "/cert-plus/certifications/essentials/ai-prompt-engineer/",
-      "cover": "/assets/gold/courses/ai-prompt-engineer.svg"
+      "accent": "#D6B166",
+      "cover": "/assets/gold/courses/ai-prompt-engineer.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-prompt-engineer.svg"
     },
     {
       "slug": "ai-marketing",
@@ -155,7 +175,9 @@
       "role": "Marketing Manager",
       "industry": "marketing",
       "href": "/cert-plus/certifications/business/ai-marketing/",
-      "cover": "/assets/gold/courses/ai-marketing.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-marketing.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-marketing.svg"
     },
     {
       "slug": "ai-sales",
@@ -170,7 +192,9 @@
       "role": "Sales Manager",
       "industry": "sales",
       "href": "/cert-plus/certifications/business/ai-sales/",
-      "cover": "/assets/gold/courses/ai-sales.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-sales.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-sales.svg"
     },
     {
       "slug": "ai-finance",
@@ -185,7 +209,9 @@
       "role": "Financial Analyst",
       "industry": "finance",
       "href": "/cert-plus/certifications/business/ai-finance/",
-      "cover": "/assets/gold/courses/ai-finance.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-finance.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-finance.svg"
     },
     {
       "slug": "ai-human-resources",
@@ -200,7 +226,9 @@
       "role": "HR Generalist",
       "industry": "hr",
       "href": "/cert-plus/certifications/business/ai-human-resources/",
-      "cover": "/assets/gold/courses/ai-human-resources.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-human-resources.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-human-resources.svg"
     },
     {
       "slug": "ai-legal",
@@ -215,7 +243,9 @@
       "role": "Lawyer",
       "industry": "legal",
       "href": "/cert-plus/certifications/business/ai-legal/",
-      "cover": "/assets/gold/courses/ai-legal.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-legal.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-legal.svg"
     },
     {
       "slug": "ai-customer-service",
@@ -230,7 +260,9 @@
       "role": "Customer Support",
       "industry": "sales",
       "href": "/cert-plus/certifications/business/ai-customer-service/",
-      "cover": "/assets/gold/courses/ai-customer-service.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-customer-service.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-customer-service.svg"
     },
     {
       "slug": "ai-product-manager",
@@ -245,7 +277,9 @@
       "role": "Product Manager",
       "industry": "software",
       "href": "/cert-plus/certifications/business/ai-product-manager/",
-      "cover": "/assets/gold/courses/ai-product-manager.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-product-manager.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-product-manager.svg"
     },
     {
       "slug": "ai-project-manager",
@@ -260,7 +294,9 @@
       "role": "Transformation Lead",
       "industry": "consulting",
       "href": "/cert-plus/certifications/business/ai-project-manager/",
-      "cover": "/assets/gold/courses/ai-project-manager.svg"
+      "accent": "#D6A35A",
+      "cover": "/assets/gold/courses/ai-project-manager.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-project-manager.svg"
     },
     {
       "slug": "chief-ai-officer",
@@ -275,7 +311,9 @@
       "role": "Chief AI Officer",
       "industry": "executive",
       "href": "/cert-plus/certifications/executive/chief-ai-officer/",
-      "cover": "/assets/gold/courses/chief-ai-officer.svg"
+      "accent": "#C8A557",
+      "cover": "/assets/gold/courses/chief-ai-officer.svg",
+      "thumb": "/assets/gold/courses/thumbs/chief-ai-officer.svg"
     },
     {
       "slug": "ai-ceo",
@@ -290,7 +328,9 @@
       "role": "CEO",
       "industry": "executive",
       "href": "/cert-plus/certifications/executive/ai-ceo/",
-      "cover": "/assets/gold/courses/ai-ceo.svg"
+      "accent": "#C8A557",
+      "cover": "/assets/gold/courses/ai-ceo.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-ceo.svg"
     },
     {
       "slug": "ai-cfo",
@@ -305,7 +345,9 @@
       "role": "CFO",
       "industry": "executive",
       "href": "/cert-plus/certifications/executive/ai-cfo/",
-      "cover": "/assets/gold/courses/ai-cfo.svg"
+      "accent": "#C8A557",
+      "cover": "/assets/gold/courses/ai-cfo.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-cfo.svg"
     },
     {
       "slug": "ai-cto",
@@ -320,7 +362,9 @@
       "role": "CTO",
       "industry": "executive",
       "href": "/cert-plus/certifications/executive/ai-cto/",
-      "cover": "/assets/gold/courses/ai-cto.svg"
+      "accent": "#C8A557",
+      "cover": "/assets/gold/courses/ai-cto.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-cto.svg"
     },
     {
       "slug": "ai-board-director",
@@ -335,7 +379,9 @@
       "role": "Board Director",
       "industry": "executive",
       "href": "/cert-plus/certifications/executive/ai-board-director/",
-      "cover": "/assets/gold/courses/ai-board-director.svg"
+      "accent": "#C8A557",
+      "cover": "/assets/gold/courses/ai-board-director.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-board-director.svg"
     },
     {
       "slug": "ai-security-level-1",
@@ -350,7 +396,9 @@
       "role": "Security Analyst",
       "industry": "security",
       "href": "/cert-plus/certifications/security/ai-security-level-1/",
-      "cover": "/assets/gold/courses/ai-security-level-1.svg"
+      "accent": "#C98C6A",
+      "cover": "/assets/gold/courses/ai-security-level-1.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-security-level-1.svg"
     },
     {
       "slug": "ai-security-level-2",
@@ -365,7 +413,9 @@
       "role": "Security Architect",
       "industry": "security",
       "href": "/cert-plus/certifications/security/ai-security-level-2/",
-      "cover": "/assets/gold/courses/ai-security-level-2.svg"
+      "accent": "#C98C6A",
+      "cover": "/assets/gold/courses/ai-security-level-2.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-security-level-2.svg"
     },
     {
       "slug": "ai-ethical-hacker",
@@ -380,7 +430,9 @@
       "role": "Ethical Hacker",
       "industry": "security",
       "href": "/cert-plus/certifications/security/ai-ethical-hacker/",
-      "cover": "/assets/gold/courses/ai-ethical-hacker.svg"
+      "accent": "#C98C6A",
+      "cover": "/assets/gold/courses/ai-ethical-hacker.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-ethical-hacker.svg"
     },
     {
       "slug": "ai-cloud",
@@ -395,7 +447,9 @@
       "role": "Cloud Architect",
       "industry": "software",
       "href": "/cert-plus/certifications/cloud/ai-cloud/",
-      "cover": "/assets/gold/courses/ai-cloud.svg"
+      "accent": "#A9B9C3",
+      "cover": "/assets/gold/courses/ai-cloud.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-cloud.svg"
     },
     {
       "slug": "ai-architect",
@@ -410,7 +464,9 @@
       "role": "Solutions Architect",
       "industry": "software",
       "href": "/cert-plus/certifications/cloud/ai-architect/",
-      "cover": "/assets/gold/courses/ai-architect.svg"
+      "accent": "#A9B9C3",
+      "cover": "/assets/gold/courses/ai-architect.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-architect.svg"
     },
     {
       "slug": "ai-developer",
@@ -425,7 +481,9 @@
       "role": "Software Engineer",
       "industry": "software",
       "href": "/cert-plus/certifications/development/ai-developer/",
-      "cover": "/assets/gold/courses/ai-developer.svg"
+      "accent": "#A3B49B",
+      "cover": "/assets/gold/courses/ai-developer.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-developer.svg"
     },
     {
       "slug": "ai-engineer",
@@ -440,7 +498,9 @@
       "role": "AI Engineer",
       "industry": "software",
       "href": "/cert-plus/certifications/development/ai-engineer/",
-      "cover": "/assets/gold/courses/ai-engineer.svg"
+      "accent": "#A3B49B",
+      "cover": "/assets/gold/courses/ai-engineer.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-engineer.svg"
     },
     {
       "slug": "ai-prompt-engineer-2",
@@ -455,7 +515,9 @@
       "role": "Prompt Engineer",
       "industry": "software",
       "href": "/cert-plus/certifications/development/ai-prompt-engineer-2/",
-      "cover": "/assets/gold/courses/ai-prompt-engineer-2.svg"
+      "accent": "#A3B49B",
+      "cover": "/assets/gold/courses/ai-prompt-engineer-2.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-prompt-engineer-2.svg"
     },
     {
       "slug": "ai-government",
@@ -470,7 +532,9 @@
       "role": "Public Administrator",
       "industry": "government",
       "href": "/cert-plus/certifications/specialization/ai-government/",
-      "cover": "/assets/gold/courses/ai-government.svg"
+      "accent": "#C7A377",
+      "cover": "/assets/gold/courses/ai-government.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-government.svg"
     },
     {
       "slug": "ai-healthcare",
@@ -485,7 +549,9 @@
       "role": "Healthcare Administrator",
       "industry": "healthcare",
       "href": "/cert-plus/certifications/specialization/ai-healthcare/",
-      "cover": "/assets/gold/courses/ai-healthcare.svg"
+      "accent": "#C7A377",
+      "cover": "/assets/gold/courses/ai-healthcare.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-healthcare.svg"
     },
     {
       "slug": "ai-manufacturing",
@@ -500,7 +566,9 @@
       "role": "Manufacturing Engineer",
       "industry": "manufacturing",
       "href": "/cert-plus/certifications/specialization/ai-manufacturing/",
-      "cover": "/assets/gold/courses/ai-manufacturing.svg"
+      "accent": "#C7A377",
+      "cover": "/assets/gold/courses/ai-manufacturing.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-manufacturing.svg"
     },
     {
       "slug": "ai-telecom",
@@ -515,7 +583,9 @@
       "role": "Telecom Engineer",
       "industry": "telecom",
       "href": "/cert-plus/certifications/specialization/ai-telecom/",
-      "cover": "/assets/gold/courses/ai-telecom.svg"
+      "accent": "#C7A377",
+      "cover": "/assets/gold/courses/ai-telecom.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-telecom.svg"
     },
     {
       "slug": "ai-mining",
@@ -530,7 +600,9 @@
       "role": "Mining Engineer",
       "industry": "mining",
       "href": "/cert-plus/certifications/specialization/ai-mining/",
-      "cover": "/assets/gold/courses/ai-mining.svg"
+      "accent": "#C7A377",
+      "cover": "/assets/gold/courses/ai-mining.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-mining.svg"
     },
     {
       "slug": "ai-construction",
@@ -545,7 +617,9 @@
       "role": "Construction PM",
       "industry": "construction",
       "href": "/cert-plus/certifications/specialization/ai-construction/",
-      "cover": "/assets/gold/courses/ai-construction.svg"
+      "accent": "#C7A377",
+      "cover": "/assets/gold/courses/ai-construction.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-construction.svg"
     },
     {
       "slug": "ai-healthcare-practitioner",
@@ -560,7 +634,9 @@
       "role": "Healthcare Professional",
       "industry": "healthcare",
       "href": "/cert-plus/certifications/healthcare/ai-healthcare-practitioner/",
-      "cover": "/assets/gold/courses/ai-healthcare-practitioner.svg"
+      "accent": "#ACB99E",
+      "cover": "/assets/gold/courses/ai-healthcare-practitioner.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-healthcare-practitioner.svg"
     },
     {
       "slug": "ai-doctor",
@@ -575,7 +651,9 @@
       "role": "Doctor",
       "industry": "healthcare",
       "href": "/cert-plus/certifications/healthcare/ai-doctor/",
-      "cover": "/assets/gold/courses/ai-doctor.svg"
+      "accent": "#ACB99E",
+      "cover": "/assets/gold/courses/ai-doctor.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-doctor.svg"
     },
     {
       "slug": "ai-nurse",
@@ -590,7 +668,9 @@
       "role": "Nurse",
       "industry": "healthcare",
       "href": "/cert-plus/certifications/healthcare/ai-nurse/",
-      "cover": "/assets/gold/courses/ai-nurse.svg"
+      "accent": "#ACB99E",
+      "cover": "/assets/gold/courses/ai-nurse.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-nurse.svg"
     },
     {
       "slug": "ai-pharma",
@@ -605,7 +685,9 @@
       "role": "Pharma Researcher",
       "industry": "pharma",
       "href": "/cert-plus/certifications/healthcare/ai-pharma/",
-      "cover": "/assets/gold/courses/ai-pharma.svg"
+      "accent": "#ACB99E",
+      "cover": "/assets/gold/courses/ai-pharma.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-pharma.svg"
     },
     {
       "slug": "ai-medical-assistant",
@@ -620,7 +702,9 @@
       "role": "Medical Assistant",
       "industry": "healthcare",
       "href": "/cert-plus/certifications/healthcare/ai-medical-assistant/",
-      "cover": "/assets/gold/courses/ai-medical-assistant.svg"
+      "accent": "#ACB99E",
+      "cover": "/assets/gold/courses/ai-medical-assistant.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-medical-assistant.svg"
     },
     {
       "slug": "ai-healthcare-administrator",
@@ -635,7 +719,9 @@
       "role": "Healthcare Administrator",
       "industry": "healthcare",
       "href": "/cert-plus/certifications/healthcare/ai-healthcare-administrator/",
-      "cover": "/assets/gold/courses/ai-healthcare-administrator.svg"
+      "accent": "#ACB99E",
+      "cover": "/assets/gold/courses/ai-healthcare-administrator.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-healthcare-administrator.svg"
     },
     {
       "slug": "ai-data",
@@ -650,7 +736,9 @@
       "role": "Data Analyst",
       "industry": "data",
       "href": "/cert-plus/certifications/data-robotics/ai-data/",
-      "cover": "/assets/gold/courses/ai-data.svg"
+      "accent": "#B6B48D",
+      "cover": "/assets/gold/courses/ai-data.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-data.svg"
     },
     {
       "slug": "ai-business-intelligence",
@@ -665,7 +753,9 @@
       "role": "BI Analyst",
       "industry": "data",
       "href": "/cert-plus/certifications/data-robotics/ai-business-intelligence/",
-      "cover": "/assets/gold/courses/ai-business-intelligence.svg"
+      "accent": "#B6B48D",
+      "cover": "/assets/gold/courses/ai-business-intelligence.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-business-intelligence.svg"
     },
     {
       "slug": "ai-robotics",
@@ -680,7 +770,9 @@
       "role": "Robotics Engineer",
       "industry": "data",
       "href": "/cert-plus/certifications/data-robotics/ai-robotics/",
-      "cover": "/assets/gold/courses/ai-robotics.svg"
+      "accent": "#B6B48D",
+      "cover": "/assets/gold/courses/ai-robotics.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-robotics.svg"
     },
     {
       "slug": "ai-data-agent",
@@ -695,7 +787,9 @@
       "role": "AI Agent Developer",
       "industry": "data",
       "href": "/cert-plus/certifications/data-robotics/ai-data-agent/",
-      "cover": "/assets/gold/courses/ai-data-agent.svg"
+      "accent": "#B6B48D",
+      "cover": "/assets/gold/courses/ai-data-agent.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-data-agent.svg"
     },
     {
       "slug": "ai-quantum",
@@ -710,7 +804,9 @@
       "role": "Quantum Computing Specialist",
       "industry": "data",
       "href": "/cert-plus/certifications/data-robotics/ai-quantum/",
-      "cover": "/assets/gold/courses/ai-quantum.svg"
+      "accent": "#B6B48D",
+      "cover": "/assets/gold/courses/ai-quantum.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-quantum.svg"
     },
     {
       "slug": "ai-quality-assurance",
@@ -725,7 +821,9 @@
       "role": "QA / Test Engineer",
       "industry": "software",
       "href": "/cert-plus/certifications/data-robotics/ai-quality-assurance/",
-      "cover": "/assets/gold/courses/ai-quality-assurance.svg"
+      "accent": "#B6B48D",
+      "cover": "/assets/gold/courses/ai-quality-assurance.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-quality-assurance.svg"
     },
     {
       "slug": "ai-educator",
@@ -740,7 +838,9 @@
       "role": "Teacher",
       "industry": "education",
       "href": "/cert-plus/certifications/learning-education/ai-educator/",
-      "cover": "/assets/gold/courses/ai-educator.svg"
+      "accent": "#D0B073",
+      "cover": "/assets/gold/courses/ai-educator.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-educator.svg"
     },
     {
       "slug": "ai-learning-development",
@@ -755,7 +855,9 @@
       "role": "L&D Specialist",
       "industry": "education",
       "href": "/cert-plus/certifications/learning-education/ai-learning-development/",
-      "cover": "/assets/gold/courses/ai-learning-development.svg"
+      "accent": "#D0B073",
+      "cover": "/assets/gold/courses/ai-learning-development.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-learning-development.svg"
     },
     {
       "slug": "ai-design",
@@ -770,7 +872,9 @@
       "role": "Graphic Designer",
       "industry": "design",
       "href": "/cert-plus/certifications/design-creative/ai-design/",
-      "cover": "/assets/gold/courses/ai-design.svg"
+      "accent": "#DD9F87",
+      "cover": "/assets/gold/courses/ai-design.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-design.svg"
     },
     {
       "slug": "ai-ux-designer",
@@ -785,7 +889,9 @@
       "role": "UX / UI Designer",
       "industry": "design",
       "href": "/cert-plus/certifications/design-creative/ai-ux-designer/",
-      "cover": "/assets/gold/courses/ai-ux-designer.svg"
+      "accent": "#DD9F87",
+      "cover": "/assets/gold/courses/ai-ux-designer.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-ux-designer.svg"
     },
     {
       "slug": "ai-video",
@@ -800,7 +906,9 @@
       "role": "Video Editor",
       "industry": "media",
       "href": "/cert-plus/certifications/design-creative/ai-video/",
-      "cover": "/assets/gold/courses/ai-video.svg"
+      "accent": "#DD9F87",
+      "cover": "/assets/gold/courses/ai-video.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-video.svg"
     },
     {
       "slug": "ai-audio",
@@ -815,7 +923,9 @@
       "role": "Audio Engineer",
       "industry": "media",
       "href": "/cert-plus/certifications/design-creative/ai-audio/",
-      "cover": "/assets/gold/courses/ai-audio.svg"
+      "accent": "#DD9F87",
+      "cover": "/assets/gold/courses/ai-audio.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-audio.svg"
     },
     {
       "slug": "ai-gaming",
@@ -830,7 +940,9 @@
       "role": "Game Designer",
       "industry": "gaming",
       "href": "/cert-plus/certifications/design-creative/ai-gaming/",
-      "cover": "/assets/gold/courses/ai-gaming.svg"
+      "accent": "#DD9F87",
+      "cover": "/assets/gold/courses/ai-gaming.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-gaming.svg"
     },
     {
       "slug": "ai-creative-director",
@@ -845,7 +957,9 @@
       "role": "Creative Director",
       "industry": "design",
       "href": "/cert-plus/certifications/design-creative/ai-creative-director/",
-      "cover": "/assets/gold/courses/ai-creative-director.svg"
+      "accent": "#DD9F87",
+      "cover": "/assets/gold/courses/ai-creative-director.svg",
+      "thumb": "/assets/gold/courses/thumbs/ai-creative-director.svg"
     },
     {
       "slug": "bitcoin-everyone",
@@ -860,7 +974,9 @@
       "role": "Crypto Analyst",
       "industry": "blockchain",
       "href": "/cert-plus/certifications/blockchain-bitcoin/bitcoin-everyone/",
-      "cover": "/assets/gold/courses/bitcoin-everyone.svg"
+      "accent": "#C9A761",
+      "cover": "/assets/gold/courses/bitcoin-everyone.svg",
+      "thumb": "/assets/gold/courses/thumbs/bitcoin-everyone.svg"
     },
     {
       "slug": "blockchain-developer",
@@ -875,7 +991,9 @@
       "role": "Blockchain Developer",
       "industry": "blockchain",
       "href": "/cert-plus/certifications/blockchain-bitcoin/blockchain-developer/",
-      "cover": "/assets/gold/courses/blockchain-developer.svg"
+      "accent": "#C9A761",
+      "cover": "/assets/gold/courses/blockchain-developer.svg",
+      "thumb": "/assets/gold/courses/thumbs/blockchain-developer.svg"
     },
     {
       "slug": "bitcoin-developer",
@@ -890,7 +1008,9 @@
       "role": "Blockchain Developer",
       "industry": "blockchain",
       "href": "/cert-plus/certifications/blockchain-bitcoin/bitcoin-developer/",
-      "cover": "/assets/gold/courses/bitcoin-developer.svg"
+      "accent": "#C9A761",
+      "cover": "/assets/gold/courses/bitcoin-developer.svg",
+      "thumb": "/assets/gold/courses/thumbs/bitcoin-developer.svg"
     },
     {
       "slug": "blockchain-executive",
@@ -905,7 +1025,9 @@
       "role": "Web3 Product Manager",
       "industry": "blockchain",
       "href": "/cert-plus/certifications/blockchain-bitcoin/blockchain-executive/",
-      "cover": "/assets/gold/courses/blockchain-executive.svg"
+      "accent": "#C9A761",
+      "cover": "/assets/gold/courses/blockchain-executive.svg",
+      "thumb": "/assets/gold/courses/thumbs/blockchain-executive.svg"
     },
     {
       "slug": "bitcoin-security",
@@ -920,7 +1042,9 @@
       "role": "Smart Contract Auditor",
       "industry": "blockchain",
       "href": "/cert-plus/certifications/blockchain-bitcoin/bitcoin-security/",
-      "cover": "/assets/gold/courses/bitcoin-security.svg"
+      "accent": "#C9A761",
+      "cover": "/assets/gold/courses/bitcoin-security.svg",
+      "thumb": "/assets/gold/courses/thumbs/bitcoin-security.svg"
     },
     {
       "slug": "crypto-analyst",
@@ -935,7 +1059,9 @@
       "role": "Crypto Analyst",
       "industry": "blockchain",
       "href": "/cert-plus/certifications/blockchain-bitcoin/crypto-analyst/",
-      "cover": "/assets/gold/courses/crypto-analyst.svg"
+      "accent": "#C9A761",
+      "cover": "/assets/gold/courses/crypto-analyst.svg",
+      "thumb": "/assets/gold/courses/thumbs/crypto-analyst.svg"
     }
   ]
 }

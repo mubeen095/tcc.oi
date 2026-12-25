@@ -257,23 +257,22 @@ a:hover { color: #fff; }
   width: 42px;
   height: 42px;
   overflow: hidden;
-  border: 1px solid rgba(207, 169, 53, .34);
-  border-radius: 10px;
-  background: #0b0805;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .45);
+  border: 1px solid rgba(207, 169, 53, .26);
+  border-radius: 6px;
+  background: #100e09;
+  box-shadow: none;
 }
 .ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% 50%;
-  transform: scale(2.2);
-  transform-origin: 69% 47%;
-  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+  object-position: center;
+  transform: none;
+  transition: none;
 }
 .ai-certification-build .certificate-card.tcc-cert-pill:hover .tcc-cert-pill-thumb img {
-  transform: scale(2.45);
+  transform: none;
 }
 .ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-text {
   display: block;
@@ -283,7 +282,7 @@ a:hover { color: #fff; }
   .ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb {
     width: 34px;
     height: 34px;
-    border-radius: 8px;
+    border-radius: 5px;
   }
   .ai-certification-build .certificate-card.tcc-cert-pill { gap: 8px; padding: 8px 9px !important; }
   /* Full-width rows use the phone's width for the role name instead of
