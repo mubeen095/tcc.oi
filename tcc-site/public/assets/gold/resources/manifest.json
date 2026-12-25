@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:26:39.935Z",
+  "generatedAt": "2026-12-25T14:12:38.833Z",
   "count": 11,
   "plates": [
     {
@@ -7,77 +7,77 @@
       "group": "guide",
       "index": "01",
       "title": "A course covers AI. A credential maps to a role.",
-      "aria": "Comparison of a generic AI course and a role-based AI credential"
+      "aria": "A faded certificate of completion for a generic AI course beside a printed role-based credential for AI Marketing Manager, level 2 of 4, valid for 3 years"
     },
     {
       "file": "guide-ai-internship-2026.svg",
       "group": "guide",
       "index": "02",
       "title": "Pick one role. Ship three things.",
-      "aria": "Four-step route: pick one narrow role, build and deploy three projects, make the application easy, go warm not wide"
+      "aria": "Four-step route: pick one narrow role, ship three deployed projects, make the application easy, and go warm rather than wide"
     },
     {
       "file": "guide-read-job-description.svg",
       "group": "guide",
       "index": "03",
       "title": "Read the listing in three tiers.",
-      "aria": "Job description requirements sorted into three tiers: the deal-breaker, the real shortlist and the wishlist"
+      "aria": "An annotated specimen job posting with requirements highlighted in three tiers: the deal-breaker, the real shortlist and the wishlist"
     },
     {
       "file": "guide-work-with-ai.svg",
       "group": "guide",
       "index": "04",
       "title": "The loop that makes AI useful.",
-      "aria": "The four-step loop for working with AI: frame the job, supply context, ask for options and risks, verify and own"
+      "aria": "A four-station circular working loop: frame the job, supply context, ask for options and risks, verify and own, with the reminder that AI drafts and you sign off"
     },
     {
       "file": "guide-ai-tools-interviews.svg",
       "group": "guide",
       "index": "05",
       "title": "Judgement, not purity.",
-      "aria": "Three interview AI policies and the sequence to practise: read, plan, generate, verify, disclose"
+      "aria": "Three interview AI policies — closed, disclosed and expected — followed by the sequence to practise: read, plan, generate, verify, disclose"
     },
     {
       "file": "session-current-role-to-ai-role.svg",
       "group": "session",
       "index": "01",
       "title": "Move into AI without starting over.",
-      "aria": "Career roadmap moving from a current role through transferable skills to an AI role"
+      "aria": "Career roadmap moving from a current role as Marketing Manager to the AI role of AI Marketing Manager, with transferable context, workflows and practice crossing between them"
     },
     {
       "file": "session-prove-ai-capability.svg",
       "group": "session",
       "index": "02",
       "title": "Proof you can walk through.",
-      "aria": "Three layers of evidence for interviews: verifiable credential, project artefact and WorkSim record"
+      "aria": "Three layers of interview evidence shown as specimens: a verifiable credential card, a project artefact browser window, and a WorkSim review record"
     },
     {
       "file": "session-portfolio-review.svg",
       "group": "session",
       "index": "03",
       "title": "A portfolio that survives review.",
-      "aria": "Project case sheet sections with the three questions a reviewer asks"
+      "aria": "An annotated project case sheet with three reviewer questions in the margin: what was the problem, why this way, and what did you trade off"
     },
     {
       "file": "proof-placement-partner.svg",
       "group": "proof",
       "index": "01",
       "title": "From practice to offer.",
-      "aria": "Placement Partner preparation path: practice, proof, interview readiness and offer support"
+      "aria": "A four-phase preparation route: weeks 1 to 4 learn the role base, weeks 5 to 8 build two projects, weeks 9 to 12 prepare, weeks 12 to 24 apply with support. A typical preparation path, not a guarantee."
     },
     {
       "file": "proof-projects.svg",
       "group": "proof",
       "index": "02",
       "title": "Projects: proof you can show.",
-      "aria": "Project artefact sheet with decisions and trade-offs attached"
+      "aria": "A specimen project artefact in a browser window with a simple three-step architecture, beside the three things to explain: decisions, trade-offs and a walkthrough. Statistics: 144 projects, 12 disciplines, 24 languages."
     },
     {
       "file": "proof-worksim.svg",
       "group": "proof",
       "index": "03",
       "title": "Evidence before the job.",
-      "aria": "WorkSim reviewable record covering scope, build and explain around a task brief"
+      "aria": "A simulated WorkSim task brief with context and constraints beside a reviewable record covering scope, build and explain"
     }
   ]
 }
