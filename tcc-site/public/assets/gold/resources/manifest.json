@@ -1,0 +1,83 @@
+{
+  "generatedAt": "2026-12-25T13:26:39.935Z",
+  "count": 11,
+  "plates": [
+    {
+      "file": "guide-role-based-credentials.svg",
+      "group": "guide",
+      "index": "01",
+      "title": "A course covers AI. A credential maps to a role.",
+      "aria": "Comparison of a generic AI course and a role-based AI credential"
+    },
+    {
+      "file": "guide-ai-internship-2026.svg",
+      "group": "guide",
+      "index": "02",
+      "title": "Pick one role. Ship three things.",
+      "aria": "Four-step route: pick one narrow role, build and deploy three projects, make the application easy, go warm not wide"
+    },
+    {
+      "file": "guide-read-job-description.svg",
+      "group": "guide",
+      "index": "03",
+      "title": "Read the listing in three tiers.",
+      "aria": "Job description requirements sorted into three tiers: the deal-breaker, the real shortlist and the wishlist"
+    },
+    {
+      "file": "guide-work-with-ai.svg",
+      "group": "guide",
+      "index": "04",
+      "title": "The loop that makes AI useful.",
+      "aria": "The four-step loop for working with AI: frame the job, supply context, ask for options and risks, verify and own"
+    },
+    {
+      "file": "guide-ai-tools-interviews.svg",
+      "group": "guide",
+      "index": "05",
+      "title": "Judgement, not purity.",
+      "aria": "Three interview AI policies and the sequence to practise: read, plan, generate, verify, disclose"
+    },
+    {
+      "file": "session-current-role-to-ai-role.svg",
+      "group": "session",
+      "index": "01",
+      "title": "Move into AI without starting over.",
+      "aria": "Career roadmap moving from a current role through transferable skills to an AI role"
+    },
+    {
+      "file": "session-prove-ai-capability.svg",
+      "group": "session",
+      "index": "02",
+      "title": "Proof you can walk through.",
+      "aria": "Three layers of evidence for interviews: verifiable credential, project artefact and WorkSim record"
+    },
+    {
+      "file": "session-portfolio-review.svg",
+      "group": "session",
+      "index": "03",
+      "title": "A portfolio that survives review.",
+      "aria": "Project case sheet sections with the three questions a reviewer asks"
+    },
+    {
+      "file": "proof-placement-partner.svg",
+      "group": "proof",
+      "index": "01",
+      "title": "From practice to offer.",
+      "aria": "Placement Partner preparation path: practice, proof, interview readiness and offer support"
+    },
+    {
+      "file": "proof-projects.svg",
+      "group": "proof",
+      "index": "02",
+      "title": "Projects: proof you can show.",
+      "aria": "Project artefact sheet with decisions and trade-offs attached"
+    },
+    {
+      "file": "proof-worksim.svg",
+      "group": "proof",
+      "index": "03",
+      "title": "Evidence before the job.",
+      "aria": "WorkSim reviewable record covering scope, build and explain around a task brief"
+    }
+  ]
+}

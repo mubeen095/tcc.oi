@@ -324,13 +324,40 @@ body.certplus-shell .aim-banner { padding-top: 0 !important; }
   margin: 0 auto;
   border-radius: 50%;
   border: 1px solid rgba(207,169,53,.4);
-  background: radial-gradient(circle at 35% 30%, rgba(207,169,53,.18), rgba(255,255,255,.02));
-  color: #fff;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -.02em;
+  background: rgba(244,236,220,.025);
+  color: #F4ECDC;
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
 }
-.ecosystem-item:hover .tcc-eco-mark { border-color: var(--cp-accent); color: var(--cp-accent); }
+.tcc-eco-glyph {
+  display: block;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.certplus-shell .learning-ecosystem-section .ecosystem-circle:focus-visible {
+  background: var(--cp-accent);
+  outline: 2px solid var(--cp-accent);
+  outline-offset: 4px;
+}
+body.certplus-shell .learning-ecosystem-section .ecosystem-circle:focus-visible .tcc-eco-mark {
+  background: #0b0b0b;
+  border-color: #0b0b0b;
+  color: var(--cp-accent);
+}
+body.certplus-shell .learning-ecosystem-section .ecosystem-circle:focus-visible span { color: #111; }
+@media (hover: hover) {
+  body.certplus-shell .learning-ecosystem-section .ecosystem-circle:hover { background: var(--cp-accent); }
+  body.certplus-shell .learning-ecosystem-section .ecosystem-circle:hover .tcc-eco-mark {
+    background: #0b0b0b;
+    border-color: #0b0b0b;
+    color: var(--cp-accent);
+  }
+  body.certplus-shell .learning-ecosystem-section .ecosystem-circle:hover span { color: #111; }
+}
 
 /* --------------------------------------------------- page-level polish */
 /* Seamless logo marquee: the track holds four identical sets. */
