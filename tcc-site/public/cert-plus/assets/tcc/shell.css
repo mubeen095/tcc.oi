@@ -273,34 +273,6 @@ body.certplus-shell .aim-banner { padding-top: 0 !important; }
   font-weight: 700;
   letter-spacing: .06em;
 }
-.tcc-cert-pill {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  min-height: 56px;
-  padding: 10px 14px !important;
-  border: 1px solid rgba(255,255,255,.12) !important;
-  border-radius: 10px;
-  background: rgba(255,255,255,.04) !important;
-  color: #fff;
-  font-size: 12px;
-  line-height: 1.3;
-  font-weight: 600;
-  text-align: center;
-}
-.ai-certification-build .certificate-card.tcc-cert-pill {
-  width: 168px;
-  height: 100px;
-  padding: 10px 12px !important;
-}
-.ai-certification-build .certificate-card.tcc-cert-pill small { display: block; margin-top: 4px; color: var(--cp-accent); font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-@media (max-width: 1200px) {
-  .ai-certification-build .certificate-card.tcc-cert-pill { width: 150px; }
-}
-@media (max-width: 767px) {
-  .ai-certification-build .certificate-card.tcc-cert-pill { width: 132px; height: 92px; font-size: 10.5px; }
-}
-.tcc-cert-pill small { display: block; margin-top: 3px; color: var(--cp-accent); font-size: 9.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .tcc-journey-image { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; }
 .certification-journey-video.tcc-journey-media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; border: 1px solid rgba(255,255,255,.08); }
 .certification-journey-video.tcc-journey-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -382,62 +354,22 @@ body.certplus-shell .ai-certification-results-section .result-stat span {
   line-height: 1.45;
 }
 
-/* Catalogue deck */
-body.certplus-shell .ai-certification-build .ai-architect-tab { gap: 6px; justify-content: flex-start; }
-body.certplus-shell .ai-certification-build .ai-architect-tab li {
-  flex: 0 1 auto;
-  padding: 13px 9px;
-  font-size: 12.5px;
-  letter-spacing: -.01em;
-}
-body.certplus-shell .ai-certification-build .ai-architect-tab li.active { color: #111 !important; }
+/* Catalogue deck: fill each card with its industry plate; inactive cards
+   show only the plate and the vertical industry label. All colour and
+   surface styling lives in aicerts-dark.css (light TCC/AICerts treatment). */
 body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-body.certplus-shell .ai-certification-build .ai-essentials-side-text {
-  color: rgba(255, 244, 214, .94);
-  text-shadow: 0 1px 2px rgba(15, 12, 8, .55), 0 0 14px rgba(15, 12, 8, .4);
+  object-position: right center;
 }
 body.certplus-shell .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-content > *:not(.ai-essentials-side-text) {
   visibility: hidden;
 }
 body.certplus-shell .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-decoration img {
-  opacity: .92;
-}
-body.certplus-shell .ai-certification-build .ai-essentials-certificates {
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 14px 16px;
-}
-body.certplus-shell .ai-certification-build .certificate-card.tcc-cert-pill { width: 160px; }
-body.certplus-shell .ai-certification-build .certificate-more { flex: 0 0 100px; }
-
-/* Industry plates: below desktop width the card grows taller than 16:9, so
-   scale the whole plate to the card width as a top header band instead of
-   cropping it. On phones the band is also softly dimmed behind the copy. */
-@media (max-width: 992px) {
-  body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
-    inset: 0 0 auto 0;
-    height: auto;
-    aspect-ratio: 1200 / 640;
-    object-fit: fill;
-  }
-}
-/* On tablets (767-992px) the description runs two lines; drop the plate
-   header just below it so the sheet title sits in the clear band. */
-@media (min-width: 768px) and (max-width: 992px) {
-  body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
-    top: 26px;
-  }
-}
-@media (max-width: 767px) {
-  body.certplus-shell .ai-certification-build .ai-essentials-decoration::after {
-    background: linear-gradient(180deg, rgba(22, 18, 12, .66) 0%, rgba(22, 18, 12, .82) 26%, #16120c 60%);
-  }
+  opacity: 1;
 }
 
 /* Resource slider: reserve image space before lazy images load. */
@@ -462,8 +394,6 @@ body.certplus-shell .enterprise-use-section .enterprise-case-image img {
     width: 100%;
     aspect-ratio: 16 / 9;
   }
-  body.certplus-shell .ai-certification-build .certificate-card.tcc-cert-pill { width: 132px; }
-  body.certplus-shell .ai-certification-build .certificate-more { flex: 0 0 100px; }
 }
 
 body.certplus-shell .home_page_banner { min-height: 660px; }

@@ -197,104 +197,416 @@ a:hover { color: #fff; }
 .assess-certify-section .assess-card:hover { border-color: rgba(207,169,53,.45); }
 .assess-certify-section .assess-card:hover h3 { color: #CFA935; }
 
-/* ------------------------------------------------------ certifications */
-.ai-certification-build { background: #050505 !important; }
-.ai-certification-build .ai-essentials-description { color: rgba(255, 255, 255, .7); }
-.ai-architect-tab li {
-  background: #101010;
-  color: rgba(255, 255, 255, .62);
-  border: 1px solid rgba(255, 255, 255, .08);
+/* ------------------------------------------------------ certifications
+   AICerts-style light catalogue wall with TCC branding: warm cream section
+   ground, gold tabs, cream/gold line-art cards, frosted certificate tray
+   with TCC role badge tiles, dashed gold "more" tile and round prev/next
+   controls. A deliberate light island between the dark CERT+ sections. */
+.ai-certification-build {
+  background:
+    radial-gradient(62% 72% at 86% 10%, rgba(214, 177, 102, .22) 0%, rgba(214, 177, 102, 0) 64%),
+    linear-gradient(180deg, #FCFAF4 0%, #F8F2E5 100%) !important;
+  color: #2A2113;
+  padding-block: clamp(48px, 4.6vw, 72px) clamp(40px, 4vw, 60px) !important;
+  border-top: 1px solid rgba(207, 169, 53, .22);
+  border-bottom: 1px solid rgba(207, 169, 53, .22);
+}
+.ai-certification-build > .container { max-width: 1400px; }
+.ai-certification-build .ai-header { max-width: 1020px; margin-inline: auto; }
+body.certplus-shell .ai-certification-build .section-title {
+  color: #17130C !important;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.08 !important;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+.ai-certification-build .section-description {
+  color: #5E5546 !important;
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
+  margin-bottom: 32px;
+}
+
+/* Tabs: cream tabs rise off the card; active tab is TCC gold with dark ink. */
+.ai-certification-build .architect-tab-container { overflow: hidden; }
+.ai-certification-build .ai-architect-tab {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+.ai-certification-build .ai-architect-tab::-webkit-scrollbar { display: none; }
+.ai-certification-build .ai-architect-tab li {
+  flex: 0 0 auto;
+  padding: 14.5px 14px;
+  background: #FDF9F0;
+  color: #40372A;
+  border: 1px solid rgba(207, 169, 53, .16);
   border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
 }
-.ai-architect-tab li.active {
+.ai-certification-build .ai-architect-tab li:hover { background: #F6EDD9; }
+.ai-certification-build .ai-architect-tab li:focus-visible {
+  outline: 2px solid #1B1407;
+  outline-offset: -3px;
+}
+.ai-certification-build .ai-architect-tab li.active {
   background: #CFA935;
-  color: #111;
-  border-color: rgba(207,169,53,.45);
+  color: #1B1407;
+  border-color: rgba(166, 124, 46, .55);
+  font-weight: 700;
 }
+
+/* Card stack: active cream/gold card with gold edge and soft shadow. */
 .ai-architect-card-wrapper .ai-architect-card {
-  background: #16120c;
-  border-color: rgba(244, 236, 220, .14);
+  background: #FCF8EF;
+  border: 1px solid #E9DEC6;
+  border-radius: 0 10px 10px 0;
+  transition: transform .65s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, border-color .45s ease;
 }
 .ai-architect-card-wrapper .ai-architect-card.active {
-  border-color: rgba(207,169,53,.45);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
+  border-color: #CFA935;
+  box-shadow: 0 14px 18px rgba(42, 33, 19, .22);
 }
-.ai-essentials-decoration::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #16120c 0%, rgba(22, 18, 12, .95) 26%, rgba(22, 18, 12, .68) 40%, rgba(22, 18, 12, .24) 54%, rgba(22, 18, 12, 0) 68%);
-  pointer-events: none;
-  z-index: 1;
-}
-.ai-essentials-decoration img { filter: none; }
+.ai-certification-build .ai-essentials-decoration { border-radius: 0 10px 10px 0; }
+.ai-certification-build .ai-essentials-decoration::after { content: none; }
+.ai-certification-build .ai-essentials-decoration img { filter: none; }
 .ai-certification-build .ai-essentials-content { z-index: 2; }
-.ai-certification-build .ai-essentials-certificates {
-  background: rgba(15, 12, 8, .86);
-  border-color: rgba(244, 236, 220, .14);
-}
-.ai-certification-build .certificate-more span { color: rgba(255, 255, 255, .58); }
 
-/* Gold cover thumbnails inside the classic certificate cards. */
-.ai-certification-build .certificate-card.tcc-cert-pill {
-  flex-direction: row !important;
+/* Copy column */
+.ai-certification-build .ai-essentials-content {
+  padding: 36px 16px 28px 40px;
+}
+.ai-certification-build .ai-essentials-description {
+  max-width: 680px;
+  min-height: 50px;
+  color: #5C5345;
+  font-size: 16px;
+  line-height: 1.56;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+.ai-certification-build .ai-essentials-count {
+  background: #CFA935;
+  color: #1B1407;
+  border-radius: 99px;
+  margin-bottom: 18px;
+  padding: 6px 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+/* Frosted tray with TCC role badge tiles and dashed gold "more" tile. */
+.ai-certification-build .ai-essentials-certificates {
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-start !important;
-  gap: 9px;
-  padding: 10px 11px !important;
-  text-align: left;
-  transition: border-color .25s, background .25s;
+  gap: 12px;
+  padding: 16px 24px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, .88);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .62);
+  box-shadow: 0 1px 2px rgba(42, 33, 19, .06);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
-.ai-certification-build .certificate-card.tcc-cert-pill:hover {
-  border-color: rgba(227, 194, 92, .5) !important;
-  background: rgba(207, 169, 53, .07) !important;
-}
-.ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb {
-  flex: 0 0 auto;
-  display: block;
-  width: 42px;
-  height: 42px;
+.ai-certification-build .certificate-card {
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
   overflow: hidden;
-  border: 1px solid rgba(207, 169, 53, .26);
-  border-radius: 6px;
-  background: #100e09;
-  box-shadow: none;
+  background: #FCF8EF;
+  box-shadow: 0 2px 6px rgba(42, 33, 19, .12);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
-.ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb img {
+.ai-certification-build .certificate-card img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-  transform: none;
-  transition: none;
 }
-.ai-certification-build .certificate-card.tcc-cert-pill:hover .tcc-cert-pill-thumb img {
-  transform: none;
+.ai-certification-build .certificate-more {
+  width: 100px;
+  height: 100px;
+  border: 1px dashed #CFA935;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .34);
+  flex-direction: column;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
 }
-.ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-text {
+.ai-certification-build .certificate-more strong {
+  color: #A67C2E;
+  font-size: 28px;
+  line-height: 24px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.ai-certification-build .certificate-more span {
+  color: #6E6555;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Gold CTA */
+.ai-certification-build .ai-essentials-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 475px;
+  padding: 12px 24px;
+  border: 1px solid #B98F2C !important;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #D8B54C 0%, #CFA935 100%) !important;
+  color: #1B1407 !important;
+  box-shadow: 0 2px 0 rgba(42, 33, 19, .08);
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.ai-certification-build .ai-essentials-btn:hover {
+  background: linear-gradient(180deg, #E0BE59 0%, #C69D2B 100%) !important;
+  border-color: #A67C2E !important;
+  color: #1B1407 !important;
+  transform: translateY(-1px);
+}
+.ai-certification-build .ai-essentials-btn:focus-visible {
+  outline: 2px solid #1B1407;
+  outline-offset: 2px;
+}
+.ai-certification-build .ai-essentials-arrow {
+  font-size: 20px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+/* Vertical side label */
+.ai-certification-build .ai-essentials-side-text {
+  right: 19px;
+  color: rgba(42, 33, 19, .42);
+  font-size: 24px;
+  line-height: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: none;
+}
+
+/* Prev / next round controls */
+.ai-certification-build .next-prev-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.ai-certification-build .next-prev-btn-wrapper > span,
+.ai-certification-build .next-prev-btn-wrapper > button {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid #E4D7BC;
+  border-radius: 50%;
+  background: #FFFDF7;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.ai-certification-build .next-prev-btn-wrapper > span:hover,
+.ai-certification-build .next-prev-btn-wrapper > button:hover {
+  background: #1B1407;
+  border-color: #1B1407;
+  transform: translateY(-1px);
+}
+.ai-certification-build .next-prev-btn-wrapper > button:focus-visible {
+  outline: 2px solid #CFA935;
+  outline-offset: 3px;
+}
+.ai-certification-build .next-prev-btn-wrapper img {
   display: block;
-  min-width: 0;
+  width: 11px;
+  height: 16px;
+  transition: filter .25s ease;
 }
-@media (max-width: 767px) {
-  .ai-certification-build .certificate-card.tcc-cert-pill .tcc-cert-pill-thumb {
-    width: 34px;
-    height: 34px;
-    border-radius: 5px;
+.ai-certification-build .next-prev-btn-wrapper > span:hover img,
+.ai-certification-build .next-prev-btn-wrapper > button:hover img { filter: invert(1); }
+
+/* Tablet / compact desktop (<=1199px): page content is narrowed by TCC's
+   left rail, so cards shrink and auto-size around their copy while keeping
+   peeking industry strips visible on the right. */
+@media (max-width: 1199px) {
+  body.certplus-shell .ai-certification-build .section-title { font-size: clamp(30px, 4vw, 38px); }
+  .ai-certification-build .ai-header { max-width: 780px; }
+  .ai-certification-build .ai-architect-tab { gap: 10px; }
+  .ai-certification-build .ai-architect-tab li {
+    padding: 12px 12px;
+    font-size: 13px;
+    border-radius: 16px 16px 0 0;
   }
-  .ai-certification-build .certificate-card.tcc-cert-pill { gap: 8px; padding: 8px 9px !important; }
-  /* Full-width rows use the phone's width for the role name instead of
-     squeezing three stacked 132px tiles into a 244px panel. */
-  body.certplus-shell .ai-certification-build .certificate-card.tcc-cert-pill { width: 100%; }
+  .ai-certification-build .ai-architect-card-wrapper {
+    height: auto;
+    min-height: 330px;
+  }
+  body.certplus-shell .ai-certification-build .ai-architect-card-wrapper .ai-architect-card {
+    top: 0;
+    bottom: 0;
+    height: auto;
+    width: calc(100% - 96px);
+    max-width: 570px;
+    border-radius: 0 10px 10px 0;
+  }
+  body.certplus-shell .ai-certification-build .ai-architect-card-wrapper .ai-architect-card.active {
+    position: relative;
+  }
+  body.certplus-shell .ai-certification-build .ai-architect-card.active .ai-essentials-content {
+    position: relative;
+    inset: auto;
+  }
+  .ai-certification-build .ai-essentials-decoration { border-radius: 0 10px 10px 0; }
+  .ai-certification-build .ai-essentials-content { padding: 26px 24px 26px 28px; }
+  .ai-certification-build .ai-essentials-description {
+    max-width: 94%;
+    min-height: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+  }
+  .ai-certification-build .ai-essentials-count { margin-bottom: 16px; }
+  .ai-certification-build .ai-essentials-certificates {
+    padding: 13px 16px;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+  .ai-certification-build .certificate-card,
+  .ai-certification-build .certificate-more { width: 76px; height: 76px; }
+  .ai-certification-build .certificate-more strong { font-size: 23px; line-height: 21px; margin-bottom: 4px; }
+  .ai-certification-build .certificate-more span { font-size: 10.5px; line-height: 13px; }
+  .ai-certification-build .ai-essentials-btn { min-width: 0; width: calc(100% - 26px); }
+  .ai-certification-build .ai-essentials-side-text { right: 12px; font-size: 21px; letter-spacing: 1px; }
 }
-.ai-certification-build .ai-essentials-side-text { color: rgba(255, 255, 255, .28); }
-.ai-certification-build .next-prev-btn-wrapper > span {
-  border-color: rgba(255, 255, 255, .18);
-  background: #0b0b0b;
+
+/* Phone: art stays a faint watermark under the copy, tray wraps and centres. */
+@media (max-width: 767px) {
+  .ai-certification-build { padding-block: 40px 36px !important; }
+  .ai-certification-build > .container { padding-inline: 12px; }
+  .ai-certification-build .ai-header { margin-bottom: 4px; }
+  body.certplus-shell .ai-certification-build .section-title { font-size: clamp(27px, 7vw, 33px); margin-bottom: 12px; }
+  .ai-certification-build .section-description { font-size: 15px; line-height: 1.5; margin-bottom: 24px; }
+  .ai-certification-build .ai-architect-tab { gap: 8px; }
+  .ai-certification-build .ai-architect-tab li {
+    min-width: 112px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    border-radius: 14px 14px 0 0;
+  }
+  body.certplus-shell .ai-certification-build .ai-architect-card-wrapper .ai-architect-card,
+  body.certplus-shell .ai-certification-build .ai-architect-card-wrapper .ai-architect-card.active {
+    width: calc(100% - 60px);
+    max-width: calc(100% - 60px);
+  }
+  .ai-certification-build .ai-essentials-decoration::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(252, 249, 242, .78) 0%, rgba(250, 244, 232, .68) 55%, rgba(246, 235, 214, .58) 100%);
+    pointer-events: none;
+  }
+  .ai-certification-build .ai-essentials-content { padding: 22px 18px 20px; align-items: center; }
+  .ai-certification-build .ai-essentials-description {
+    max-width: 100%;
+    min-height: 0;
+    margin-bottom: 16px;
+    padding-right: 0;
+    font-size: 14.5px;
+    line-height: 1.48;
+    text-align: center;
+  }
+  .ai-certification-build .ai-essentials-count {
+    margin-inline: auto;
+    margin-bottom: 14px;
+    padding: 5px 12px;
+    font-size: 11px;
+    line-height: 15px;
+  }
+  .ai-certification-build .ai-essentials-certificates {
+    width: calc(100% - 22px);
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+  }
+  .ai-certification-build .certificate-card { width: 66px; height: 66px; border-radius: 8px; }
+  .ai-certification-build .certificate-more {
+    flex-direction: row;
+    gap: 6px;
+    width: auto;
+    height: auto;
+    padding: 8px 14px;
+    border-radius: 10px;
+  }
+  .ai-certification-build .certificate-more strong { font-size: 20px; line-height: 1; margin-bottom: 0; }
+  .ai-certification-build .certificate-more span { font-size: 11px; line-height: 13px; text-align: left; }
+  .ai-certification-build .ai-essentials-btn {
+    width: calc(100% - 26px);
+    margin-top: auto;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .ai-certification-build .ai-essentials-side-text { right: 5px; font-size: 17px; letter-spacing: 1px; }
+  .ai-certification-build .next-prev-btn-wrapper { margin-top: 16px; gap: 12px; }
+  .ai-certification-build .next-prev-btn-wrapper > span,
+  .ai-certification-build .next-prev-btn-wrapper > button { width: 36px; height: 36px; }
+  .ai-certification-build .next-prev-btn-wrapper img { width: 8px; height: 12px; }
 }
-.ai-certification-build .next-prev-btn-wrapper > span:hover { background: #CFA935; }
-.ai-certification-build .next-prev-btn-wrapper > span img { filter: invert(1); }
-.ai-certification-build .next-prev-btn-wrapper > span:hover img { filter: brightness(0); }
+
+@media (max-width: 370px) {
+  .ai-certification-build .ai-essentials-content { padding: 18px 14px 18px; }
+  .ai-certification-build .ai-essentials-certificates {
+    width: calc(100% - 26px);
+    padding: 8px 7px;
+    gap: 6px;
+  }
+  .ai-certification-build .certificate-card { width: 58px; height: 58px; }
+  .ai-certification-build .certificate-more { padding: 6px 6px; gap: 4px; }
+  .ai-certification-build .certificate-more strong { font-size: 18px; }
+  .ai-certification-build .certificate-more span { font-size: 10px; line-height: 12px; }
+  .ai-certification-build .ai-essentials-btn { width: calc(100% - 30px); font-size: 13px; padding: 11px; }
+}
 
 /* -------------------------------------------------------------- results */
 .ai-certification-results-section { background: #050505 !important; }

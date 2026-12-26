@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T18:34:14.097Z",
+  "generatedAt": "2026-12-25T23:57:23.019Z",
   "count": 8,
   "plates": [
     {
@@ -7,64 +7,291 @@
       "slug": "software",
       "index": "01",
       "industry": "Software & IT",
-      "tracks": "21 ROLE TRACKS",
-      "aria": "Flat illustration of a laptop code editor above a terminal showing three passing checks for software and IT roles"
+      "aria": "Gold line-art code brackets and slash inside concentric rings on a cream backdrop for software and IT roles"
     },
     {
       "file": "data.svg",
       "slug": "data",
       "index": "02",
       "industry": "AI, Data & Emerging Tech",
-      "tracks": "14 ROLE TRACKS",
-      "aria": "Flat illustration of a rising chart under a magnifying glass with a data grid for AI, data and emerging tech roles"
+      "aria": "Gold line-art rising data columns with node markers inside concentric rings on a cream backdrop for AI, data and emerging tech roles"
     },
     {
       "file": "security.svg",
       "slug": "security",
       "index": "03",
       "industry": "Cybersecurity",
-      "tracks": "9 ROLE TRACKS",
-      "aria": "Flat illustration of a gold padlock with an access keycard for cybersecurity roles"
+      "aria": "Gold line-art shield with a keyhole inside concentric rings on a cream backdrop for cybersecurity roles"
     },
     {
       "file": "healthcare.svg",
       "slug": "healthcare",
       "index": "04",
       "industry": "Healthcare",
-      "tracks": "13 ROLE TRACKS",
-      "aria": "Flat illustration of a stethoscope and heart trace for healthcare roles"
+      "aria": "Gold line-art heart with a heartbeat trace inside concentric rings on a cream backdrop for healthcare roles"
     },
     {
       "file": "finance.svg",
       "slug": "finance",
       "index": "05",
       "industry": "Finance & Banking",
-      "tracks": "11 ROLE TRACKS",
-      "aria": "Flat illustration of a calculator, rupee mark and coin stacks for finance and banking roles"
+      "aria": "Gold line-art rupee coin and stacked coins inside concentric rings on a cream backdrop for finance and banking roles"
     },
     {
       "file": "marketing.svg",
       "slug": "marketing",
       "index": "06",
       "industry": "Marketing & PR",
-      "tracks": "11 ROLE TRACKS",
-      "aria": "Flat illustration of a megaphone with a press kit card for marketing and PR roles"
+      "aria": "Gold line-art megaphone with sound arcs inside concentric rings on a cream backdrop for marketing and PR roles"
     },
     {
       "file": "executive.svg",
       "slug": "executive",
       "index": "07",
       "industry": "Executive & Leadership",
-      "tracks": "10 ROLE TRACKS",
-      "aria": "Flat illustration of chess pieces on a board for executive and leadership roles"
+      "aria": "Gold line-art chess king inside concentric rings on a cream backdrop for executive and leadership roles"
     },
     {
       "file": "foundation.svg",
       "slug": "foundation",
       "index": "08",
       "industry": "Foundation",
-      "tracks": "6 ROLE TRACKS",
-      "aria": "Flat illustration of four ascending blocks labelled task, prompt, check and use for foundation roles"
+      "aria": "Gold line-art ascending step blocks with a check badge inside concentric rings on a cream backdrop for foundation roles"
+    }
+  ],
+  "badges": [
+    {
+      "file": "ai-software-engineer.svg",
+      "slug": "ai-software-engineer",
+      "title": "AI Software Engineer",
+      "level": "Practitioner",
+      "lines": [
+        "AI Software",
+        "Engineer"
+      ]
+    },
+    {
+      "file": "ai-full-stack-developer.svg",
+      "slug": "ai-full-stack-developer",
+      "title": "AI Full-Stack Developer",
+      "level": "Practitioner",
+      "lines": [
+        "AI Full-Stack",
+        "Developer"
+      ]
+    },
+    {
+      "file": "ai-frontend-developer.svg",
+      "slug": "ai-frontend-developer",
+      "title": "AI Frontend Developer",
+      "level": "Practitioner",
+      "lines": [
+        "AI Frontend",
+        "Developer"
+      ]
+    },
+    {
+      "file": "ai-data-scientist.svg",
+      "slug": "ai-data-scientist",
+      "title": "AI Data Scientist",
+      "level": "Practitioner",
+      "lines": [
+        "AI Data",
+        "Scientist"
+      ]
+    },
+    {
+      "file": "ai-data-analyst.svg",
+      "slug": "ai-data-analyst",
+      "title": "AI Data Analyst",
+      "level": "Practitioner",
+      "lines": [
+        "AI Data",
+        "Analyst"
+      ]
+    },
+    {
+      "file": "ai-ml-engineer.svg",
+      "slug": "ai-ml-engineer",
+      "title": "AI ML Engineer",
+      "level": "Strategist",
+      "lines": [
+        "AI ML",
+        "Engineer"
+      ]
+    },
+    {
+      "file": "ai-security-analyst.svg",
+      "slug": "ai-security-analyst",
+      "title": "AI Security Analyst",
+      "level": "Practitioner",
+      "lines": [
+        "AI Security",
+        "Analyst"
+      ]
+    },
+    {
+      "file": "ai-ethical-hacker.svg",
+      "slug": "ai-ethical-hacker",
+      "title": "AI Ethical Hacker",
+      "level": "Strategist",
+      "lines": [
+        "AI Ethical",
+        "Hacker"
+      ]
+    },
+    {
+      "file": "ai-security-architect.svg",
+      "slug": "ai-security-architect",
+      "title": "AI Security Architect",
+      "level": "Strategist",
+      "lines": [
+        "AI Security",
+        "Architect"
+      ]
+    },
+    {
+      "file": "ai-doctor.svg",
+      "slug": "ai-doctor",
+      "title": "AI Doctor",
+      "level": "Practitioner",
+      "lines": [
+        "AI Doctor"
+      ]
+    },
+    {
+      "file": "ai-nurse.svg",
+      "slug": "ai-nurse",
+      "title": "AI Nurse",
+      "level": "Practitioner",
+      "lines": [
+        "AI Nurse"
+      ]
+    },
+    {
+      "file": "ai-pharmacist.svg",
+      "slug": "ai-pharmacist",
+      "title": "AI Pharmacist",
+      "level": "Practitioner",
+      "lines": [
+        "AI",
+        "Pharmacist"
+      ]
+    },
+    {
+      "file": "ai-financial-analyst.svg",
+      "slug": "ai-financial-analyst",
+      "title": "AI Financial Analyst",
+      "level": "Practitioner",
+      "lines": [
+        "AI Financial",
+        "Analyst"
+      ]
+    },
+    {
+      "file": "ai-accountant.svg",
+      "slug": "ai-accountant",
+      "title": "AI Accountant",
+      "level": "Practitioner",
+      "lines": [
+        "AI",
+        "Accountant"
+      ]
+    },
+    {
+      "file": "ai-auditor.svg",
+      "slug": "ai-auditor",
+      "title": "AI Auditor",
+      "level": "Practitioner",
+      "lines": [
+        "AI Auditor"
+      ]
+    },
+    {
+      "file": "ai-marketing-manager.svg",
+      "slug": "ai-marketing-manager",
+      "title": "AI Marketing Manager",
+      "level": "Practitioner",
+      "lines": [
+        "AI Marketing",
+        "Manager"
+      ]
+    },
+    {
+      "file": "ai-digital-marketer.svg",
+      "slug": "ai-digital-marketer",
+      "title": "AI Digital Marketer",
+      "level": "Practitioner",
+      "lines": [
+        "AI Digital",
+        "Marketer"
+      ]
+    },
+    {
+      "file": "ai-seo-specialist.svg",
+      "slug": "ai-seo-specialist",
+      "title": "AI SEO Specialist",
+      "level": "Practitioner",
+      "lines": [
+        "AI SEO",
+        "Specialist"
+      ]
+    },
+    {
+      "file": "ai-ceo.svg",
+      "slug": "ai-ceo",
+      "title": "AI CEO",
+      "level": "Executive",
+      "lines": [
+        "AI CEO"
+      ]
+    },
+    {
+      "file": "ai-cfo.svg",
+      "slug": "ai-cfo",
+      "title": "AI CFO",
+      "level": "Executive",
+      "lines": [
+        "AI CFO"
+      ]
+    },
+    {
+      "file": "ai-cto.svg",
+      "slug": "ai-cto",
+      "title": "AI CTO",
+      "level": "Executive",
+      "lines": [
+        "AI CTO"
+      ]
+    },
+    {
+      "file": "ai-foundation.svg",
+      "slug": "ai-foundation",
+      "title": "AI Foundation",
+      "level": "Foundation",
+      "lines": [
+        "AI Foundation"
+      ]
+    },
+    {
+      "file": "ai-for-everyone.svg",
+      "slug": "ai-for-everyone",
+      "title": "AI for Everyone",
+      "level": "Foundation",
+      "lines": [
+        "AI for",
+        "Everyone"
+      ]
+    },
+    {
+      "file": "prompting-fundamentals.svg",
+      "slug": "prompting-fundamentals",
+      "title": "Prompting Fundamentals",
+      "level": "Foundation",
+      "lines": [
+        "Prompting",
+        "Fundamentals"
+      ]
     }
   ]
 }

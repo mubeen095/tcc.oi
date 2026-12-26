@@ -1,75 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Flat illustration of a laptop code editor above a terminal showing three passing checks for software and IT roles">
-  <title>Flat illustration of a laptop code editor above a terminal showing three passing checks for software and IT roles</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Gold line-art code brackets and slash inside concentric rings on a cream backdrop for software and IT roles">
+  <title>Gold line-art code brackets and slash inside concentric rings on a cream backdrop for software and IT roles</title>
   <style>
     .t{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
-    .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    .k{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase}
   </style>
   <defs>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.05" fill="#F4ECDC" fill-opacity="0.05"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FEFCF7"/>
+      <stop offset="0.55" stop-color="#FBF5E9"/>
+      <stop offset="1" stop-color="#F8EFD9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.47" r="0.56">
+      <stop offset="0" stop-color="#F4D994" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#F4D994" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#F4D994" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#C7A151"/>
     </pattern>
-    <pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.5" fill="#16120c" fill-opacity="0.13"/>
-    </pattern>
-    <clipPath id="slab-clip">
-      <rect x="548" y="122" width="720" height="472" rx="38"/>
-    </clipPath>
+    <linearGradient id="dotFade" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.62" stop-color="#777777"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="dotMask">
+      <rect x="0" y="0" width="640" height="420" fill="url(#dotFade)"/>
+    </mask>
+    <clipPath id="plateClip"><rect width="1200" height="640"/></clipPath>
 
   </defs>
 
-  <rect width="1200" height="640" fill="#16120c"/>
-  <rect width="1200" height="640" fill="url(#dots)"/>
-  <rect x="16" y="16" width="1168" height="608" rx="4" fill="none" stroke="#EFE7D6" stroke-opacity="0.07"/>
+  <g clip-path="url(#plateClip)">
+    <rect width="1200" height="640" fill="url(#bg)"/>
+    <rect width="1200" height="640" fill="url(#glow)"/>
+    <rect x="0" y="0" width="640" height="420" fill="url(#dots)" fill-opacity="0.55" mask="url(#dotMask)"/>
 
-
-
-  <rect x="556" y="136" width="720" height="472" rx="38" fill="#000000" fill-opacity="0.3"/>
-  <rect x="548" y="122" width="720" height="472" rx="38" fill="#54707a"/>
-  <rect x="548" y="122" width="720" height="472" rx="38" fill="url(#ht)"/>
-  <g clip-path="url(#slab-clip)">
-    <circle cx="548" cy="122" r="188" fill="#EFE7D6" fill-opacity="0.08"/>
-    <circle cx="1074" cy="594" r="210" fill="#16120c" fill-opacity="0.14"/>
-  </g>
-  <rect x="562" y="136" width="720" height="444" rx="28" fill="none" stroke="#EFE7D6" stroke-opacity="0.16"/>
   <g>
-    <rect x="650" y="161" width="332" height="236" rx="18" fill="#000000" fill-opacity="0.28"/>
-    <rect x="640" y="150" width="332" height="236" rx="18" fill="#1E1811" stroke="#EFE7D6" stroke-opacity="0.26" stroke-width="2"/>
-    <circle cx="806" cy="161" r="3" fill="#EFE7D6" fill-opacity="0.4"/>
-    <rect x="656" y="172" width="300" height="196" rx="6" fill="#F4ECD9"/>
-    <rect x="656" y="172" width="26" height="196" rx="6" fill="#E4D9C2"/>
-    <rect x="664" y="192" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="210.6" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="229.2" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="247.8" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="266.4" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="285" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="303.6" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="322.20000000000005" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/><rect x="664" y="340.8" width="8" height="2.6" rx="1.3" fill="#16120c" fill-opacity="0.34"/>
-    <rect x="680" y="184" width="268" height="18" rx="4" fill="#D6B166" fill-opacity="0.22"/>
-    <rect x="690" y="190" width="44" height="7" rx="3.5" fill="#B0863C" fill-opacity="0.95"/><rect x="741" y="190" width="76" height="7" rx="3.5" fill="#3D5A63" fill-opacity="0.95"/><rect x="824" y="190" width="30" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="690" y="208.6" width="18" height="7" rx="3.5" fill="#A45B3D" fill-opacity="0.95"/><rect x="715" y="208.6" width="66" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="704" y="227.2" width="28" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="739" y="227.2" width="58" height="7" rx="3.5" fill="#B0863C" fill-opacity="0.95"/><rect x="804" y="227.2" width="42" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="704" y="245.8" width="34" height="7" rx="3.5" fill="#3D5A63" fill-opacity="0.95"/><rect x="745" y="245.8" width="92" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="690" y="264.4" width="22" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="719" y="264.4" width="72" height="7" rx="3.5" fill="#A45B3D" fill-opacity="0.95"/><rect x="798" y="264.4" width="30" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="690" y="283" width="40" height="7" rx="3.5" fill="#B0863C" fill-opacity="0.95"/><rect x="737" y="283" width="48" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="792" y="283" width="50" height="7" rx="3.5" fill="#3D5A63" fill-opacity="0.95"/><rect x="704" y="301.6" width="26" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="737" y="301.6" width="82" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/><rect x="690" y="320.20000000000005" width="56" height="7" rx="3.5" fill="#3D5A63" fill-opacity="0.95"/><rect x="753" y="320.20000000000005" width="34" height="7" rx="3.5" fill="#B0863C" fill-opacity="0.95"/><rect x="690" y="338.8" width="30" height="7" rx="3.5" fill="#B0863C" fill-opacity="0.95"/><rect x="727" y="338.8" width="68" height="7" rx="3.5" fill="#2A2018" fill-opacity="0.82"/>
-    <path d="M 632 386 H 980 L 1022 420 H 590 Z" fill="#241C14" stroke="#EFE7D6" stroke-opacity="0.22" stroke-width="2"/>
-    <path d="M 610 400 H 1002 M 600 411 H 1012" stroke="#EFE7D6" stroke-opacity="0.2" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8"/>
-  </g>
-  <g>
-    <rect x="806" y="432" width="252" height="150" rx="12" fill="#000000" fill-opacity="0.32"/>
-    <rect x="800" y="426" width="252" height="150" rx="12" fill="#1B1510" stroke="#D6B166" stroke-opacity="0.72" stroke-width="1.6"/>
-    <circle cx="819" cy="444" r="3.6" fill="#D6B166"/>
-    <circle cx="832" cy="444" r="3.6" fill="#EFE7D6" fill-opacity="0.5"/>
-    <circle cx="845" cy="444" r="3.6" fill="#A45B3D"/>
-    <text x="1036" y="448" class="m" font-size="8.4" letter-spacing="1.4" fill="#EFE7D6" fill-opacity="0.38" text-anchor="end">CHECKS</text>
-    <line x1="816" y1="458" x2="1036" y2="458" stroke="#EFE7D6" stroke-opacity="0.12"/>
-    <text x="818" y="482" class="m" font-size="12.2" fill="#EFE7D6" fill-opacity="0.92"><tspan fill="#D6B166">$</tspan> npm run checks</text>
-
-    <circle cx="826" cy="496" r="8" fill="#D6B166"/>
-    <path d="M 820.5 495.5 l 3.7 3.7 l 7.5 -8.6" fill="none" stroke="#16120c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="842" y="500" class="t" font-size="11.8" font-weight="400" fill="#EFE7D6" fill-opacity="0.88" letter-spacing="0" text-anchor="start">tests pass</text>
-    <circle cx="826" cy="519" r="8" fill="#D6B166"/>
-    <path d="M 820.5 518.5 l 3.7 3.7 l 7.5 -8.6" fill="none" stroke="#16120c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="842" y="523" class="t" font-size="11.8" font-weight="400" fill="#EFE7D6" fill-opacity="0.88" letter-spacing="0" text-anchor="start">scope matches</text>
-    <circle cx="826" cy="542" r="8" fill="#D6B166"/>
-    <path d="M 820.5 541.5 l 3.7 3.7 l 7.5 -8.6" fill="none" stroke="#16120c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="842" y="546" class="t" font-size="11.8" font-weight="400" fill="#EFE7D6" fill-opacity="0.88" letter-spacing="0" text-anchor="start">rollback ready</text>
-    <text x="818" y="565" class="m" font-size="7.6" letter-spacing="1.05" fill="#EFE7D6" fill-opacity="0.36">SPECIMEN · NOT A LIVE BUILD</text>
+    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520 V 640 H 0 Z" fill="#F0D9A4" fill-opacity="0.5"/>
+    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566 V 640 H 0 Z" fill="#E7C77F" fill-opacity="0.5"/>
+    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596 V 640 H 0 Z" fill="#D8B160" fill-opacity="0.42"/>
+    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520" fill="none" stroke="#C79E4A" stroke-width="2" stroke-opacity="0.55"/>
+    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566" fill="none" stroke="#B98E3A" stroke-width="1.8" stroke-opacity="0.4"/>
+    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596" fill="none" stroke="#B98E3A" stroke-width="1.6" stroke-opacity="0.32"/>
   </g>
 
-  <text x="56" y="49" class="t" font-size="11" font-weight="500" fill="#EFE7D6" fill-opacity="0.55" letter-spacing="1.9" text-anchor="start">TCC CERT+ / INDUSTRY 01</text>
-  <text x="1180" y="52" class="t" font-size="8.6" font-weight="600" fill="#EFE7D6" fill-opacity="0.82" letter-spacing="1.35" text-anchor="end">21 ROLE TRACKS</text>
-  <rect x="1140" y="27" width="40" height="4" rx="2" fill="#D6B166" fill-opacity="0.9"/>
+  <g fill="none" stroke="#C9A255" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42">
+    <path d="M -10 150 H 200 L 262 212 H 420"/>
+    <path d="M -10 196 H 150 L 196 242 H 300"/>
+    <path d="M -10 452 H 118 L 178 392 H 320"/>
+    <path d="M -10 500 H 188 L 244 444 H 384"/>
+    <path d="M 318 118 H 440 L 492 170"/>
+    <path d="M 60 654 V 596 L 128 528"/>
+  </g>
+  <g fill="#CFA94F" fill-opacity="0.7">
+    <circle cx="420" cy="212" r="5"/>
+    <circle cx="300" cy="242" r="5"/>
+    <circle cx="320" cy="392" r="5"/>
+    <circle cx="384" cy="444" r="5"/>
+    <circle cx="492" cy="170" r="5"/>
+    <circle cx="150" cy="140" r="3.5"/>
+    <circle cx="420" cy="414" r="3.5"/>
+  </g>
+  <g fill="none" stroke="#D3B06A" stroke-width="2" stroke-opacity="0.5">
+    <rect x="238" y="92" width="16" height="16" rx="3"/>
+    <rect x="410" y="576" width="16" height="16" rx="3"/>
+  </g>
 
-  <text x="56" y="607" class="t" font-size="9.8" font-weight="500" fill="#EFE7D6" fill-opacity="0.4" letter-spacing="1.5" text-anchor="start">THE CODING COMPANY · CERT+ INDUSTRIES</text>
-  <text x="1088" y="607" class="t" font-size="9.2" font-weight="500" fill="#EFE7D6" fill-opacity="0.36" letter-spacing="1.3" text-anchor="end">SPECIMEN · NOT A LIVE BUILD</text>
+  <g transform="translate(988 300)">
+    <circle r="246" fill="none" stroke="#D4B26B" stroke-width="1.2" stroke-opacity="0.32" stroke-dasharray="2 10"/>
+    <circle r="220" fill="none" stroke="#C9A255" stroke-width="1.5" stroke-opacity="0.34"/>
+    <path d="M -220 0 A 220 220 0 0 1 -71 -208" fill="none" stroke="#C79E4A" stroke-width="4" stroke-opacity="0.55" stroke-linecap="round"/>
+    <path d="M 128 -179 A 220 220 0 0 1 219 21" fill="none" stroke="#C79E4A" stroke-width="4" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M 211 60 A 220 220 0 0 1 60 211" fill="none" stroke="#D6B46C" stroke-width="3" stroke-opacity="0.5" stroke-linecap="round"/>
+    <circle r="178" fill="none" stroke="#D4B26B" stroke-width="1.3" stroke-opacity="0.4"/>
+    <path d="M 0 -178 A 178 178 0 0 1 160 -78" fill="none" stroke="#D9B968" stroke-width="2.4" stroke-opacity="0.55"/>
+    <circle r="142" fill="none" stroke="#C9A255" stroke-width="1.6" stroke-opacity="0.32"/>
+    <circle r="142" fill="none" stroke="#EAD3A0" stroke-width="12" stroke-opacity="0.32" stroke-dasharray="88 804" stroke-linecap="round" transform="rotate(-58)"/>
+    <circle r="142" fill="none" stroke="#EAD3A0" stroke-width="12" stroke-opacity="0.24" stroke-dasharray="54 838" stroke-linecap="round" transform="rotate(118)"/>
+    <g fill="#C9A255" fill-opacity="0.62">
+      <circle cx="220" cy="0" r="5"/>
+      <circle cx="0" cy="-220" r="4"/>
+      <circle cx="-155" cy="155" r="3.5"/>
+      <circle cx="-169" cy="-142" r="3.5"/>
+      <circle cx="160" cy="110" r="4"/>
+    </g>
+    <g fill="none" stroke="#C79E4A" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.6">
+      <path d="M -128 -196 v 12 M -134 -190 h 12"/>
+      <path d="M 190 -116 v 10 M 185 -111 h 10"/>
+      <path d="M -206 76 v 10 M -211 81 h 10"/>
+    </g>
+  </g>
+
+  <g transform="translate(988 300)">
+    <circle r="114" fill="#FDFAF3" fill-opacity="0.6"/>
+
+
+    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -88 -82 H -122 V -122"/>
+      <path d="M 88 82 H 122 V 122"/>
+      <path d="M 0 -98 V -130"/>
+      <path d="M -132 34 H -158"/>
+    </g>
+    <g fill="#CFA94F">
+      <circle cx="-122" cy="-122" r="6"/>
+      <circle cx="122" cy="122" r="6"/>
+      <circle cx="0" cy="-130" r="5.5"/>
+      <circle cx="-158" cy="34" r="5"/>
+    </g>
+    <polyline points="-42,-58 -96,0 -42,58" fill="none" stroke="#B58B3C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="42,-58 96,0 42,58" fill="none" stroke="#B58B3C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="20" y1="-74" x2="-20" y2="74" stroke="#C79E4A" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="-96" cy="0" r="9" fill="#D6B166" stroke="#A67C2E" stroke-width="4.5"/>
+    <circle cx="96" cy="0" r="9" fill="#D6B166" stroke="#A67C2E" stroke-width="4.5"/>
+    <rect x="-58" y="-82" width="20" height="7" rx="3.5" fill="#D6B166"/>
+    <rect x="38" y="75" width="20" height="7" rx="3.5" fill="#D6B166"/>
+
+  </g>
+  </g>
+
+  <text x="68" y="52" class="k" font-size="10.6" font-weight="700" fill="#A67C2E" fill-opacity="0.92" letter-spacing="1.7" text-anchor="start">TCC CERT+  ·  INDUSTRY 01</text>
+  <rect x="68" y="62" width="44" height="3" rx="1.5" fill="#CFA935" fill-opacity="0.9"/>
 </svg>
 

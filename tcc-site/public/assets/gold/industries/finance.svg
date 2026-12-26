@@ -1,90 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Flat illustration of a calculator, rupee mark and coin stacks for finance and banking roles">
-  <title>Flat illustration of a calculator, rupee mark and coin stacks for finance and banking roles</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Gold line-art rupee coin and stacked coins inside concentric rings on a cream backdrop for finance and banking roles">
+  <title>Gold line-art rupee coin and stacked coins inside concentric rings on a cream backdrop for finance and banking roles</title>
   <style>
     .t{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
-    .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    .k{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase}
   </style>
   <defs>
-    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.05" fill="#F4ECDC" fill-opacity="0.05"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FEFCF7"/>
+      <stop offset="0.55" stop-color="#FBF5E9"/>
+      <stop offset="1" stop-color="#F8EFD9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.47" r="0.56">
+      <stop offset="0" stop-color="#F4D994" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#F4D994" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#F4D994" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#C7A151"/>
     </pattern>
-    <pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.5" fill="#16120c" fill-opacity="0.13"/>
-    </pattern>
-    <clipPath id="slab-clip">
-      <rect x="548" y="122" width="720" height="472" rx="38"/>
-    </clipPath>
+    <linearGradient id="dotFade" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.62" stop-color="#777777"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="dotMask">
+      <rect x="0" y="0" width="640" height="420" fill="url(#dotFade)"/>
+    </mask>
+    <clipPath id="plateClip"><rect width="1200" height="640"/></clipPath>
 
   </defs>
 
-  <rect width="1200" height="640" fill="#16120c"/>
-  <rect width="1200" height="640" fill="url(#dots)"/>
-  <rect x="16" y="16" width="1168" height="608" rx="4" fill="none" stroke="#EFE7D6" stroke-opacity="0.07"/>
+  <g clip-path="url(#plateClip)">
+    <rect width="1200" height="640" fill="url(#bg)"/>
+    <rect width="1200" height="640" fill="url(#glow)"/>
+    <rect x="0" y="0" width="640" height="420" fill="url(#dots)" fill-opacity="0.55" mask="url(#dotMask)"/>
 
-
-
-  <rect x="556" y="136" width="720" height="472" rx="38" fill="#000000" fill-opacity="0.3"/>
-  <rect x="548" y="122" width="720" height="472" rx="38" fill="#aa7f38"/>
-  <rect x="548" y="122" width="720" height="472" rx="38" fill="url(#ht)"/>
-  <g clip-path="url(#slab-clip)">
-    <circle cx="548" cy="122" r="188" fill="#EFE7D6" fill-opacity="0.08"/>
-    <circle cx="1074" cy="594" r="210" fill="#16120c" fill-opacity="0.14"/>
-  </g>
-  <rect x="562" y="136" width="720" height="444" rx="28" fill="none" stroke="#EFE7D6" stroke-opacity="0.16"/>
-  <g transform="rotate(-2 772 320)">
-    <rect x="658" y="162" width="252" height="344" rx="24" fill="#000000" fill-opacity="0.3"/>
-    <rect x="650" y="150" width="252" height="344" rx="24" fill="#EFE7D6" stroke="#16120c" stroke-width="6"/>
-    <rect x="650" y="150" width="252" height="344" rx="24" fill="url(#ht)" opacity="0.4"/>
-    <rect x="672" y="172" width="208" height="70" rx="10" fill="#1E1811"/>
-    <rect x="672" y="172" width="208" height="70" rx="10" fill="none" stroke="#B0863C" stroke-opacity="0.7" stroke-width="2"/>
-    <text x="692" y="224" class="t" font-size="44" font-weight="700" fill="#D6B166">₹</text>
-    <circle cx="838" cy="207" r="17" fill="#D6B166"/>
-    <path d="M 830 207 l 5.8 5.8 l 11.6 -13.3" fill="none" stroke="#16120c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-
-      <rect x="670" y="258" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="691.5" y="287" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">7</text>
-      <rect x="721" y="258" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="742.5" y="287" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">8</text>
-      <rect x="772" y="258" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="793.5" y="287" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">9</text>
-      <rect x="823" y="258" width="43" height="44" rx="9" fill="#D6B166" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="844.5" y="287" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">÷</text>
-      <rect x="670" y="311" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="691.5" y="340" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">4</text>
-      <rect x="721" y="311" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="742.5" y="340" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">5</text>
-      <rect x="772" y="311" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="793.5" y="340" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">6</text>
-      <rect x="823" y="311" width="43" height="44" rx="9" fill="#D6B166" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="844.5" y="340" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">×</text>
-      <rect x="670" y="364" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="691.5" y="393" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">1</text>
-      <rect x="721" y="364" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="742.5" y="393" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">2</text>
-      <rect x="772" y="364" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="793.5" y="393" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">3</text>
-      <rect x="823" y="364" width="43" height="44" rx="9" fill="#D6B166" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="844.5" y="393" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">−</text>
-      <rect x="670" y="417" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="691.5" y="446" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">0</text>
-      <rect x="721" y="417" width="43" height="44" rx="9" fill="#F3EAD6" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="742.5" y="446" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">.</text>
-      <rect x="772" y="417" width="43" height="44" rx="9" fill="#D6B166" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="793.5" y="446" class="t" font-size="20" font-weight="600" fill="#16120c" text-anchor="middle">+</text>
-      <rect x="823" y="417" width="43" height="44" rx="9" fill="#B0863C" stroke="#16120c" stroke-opacity="0.25" stroke-width="1.5"/>
-      <text x="844.5" y="446" class="t" font-size="20" font-weight="600" fill="#EFE7D6" text-anchor="middle">=</text>
-  </g>
   <g>
-    <g><ellipse cx="902" cy="575" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="568" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="562" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="555" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="549" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="542" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="536" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="529" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="902" cy="529" rx="24" ry="7.5" fill="none" stroke="#F1DDA8" stroke-opacity="0.7" stroke-width="2"/></g>
-    <g><ellipse cx="966" cy="575" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="568" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="562" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="555" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="549" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="542" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="536" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="529" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="523" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="516" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="510" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="503" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="497" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="490" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="966" cy="490" rx="24" ry="7.5" fill="none" stroke="#F1DDA8" stroke-opacity="0.7" stroke-width="2"/><text x="966" y="495" class="t" font-size="13" font-weight="700" fill="#16120c" text-anchor="middle">₹</text></g>
-    <g><ellipse cx="1028" cy="575" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="1028" cy="568" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="1028" cy="562" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="1028" cy="555" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="1028" cy="549" rx="35" ry="12" fill="#B0863C" stroke="#16120c" stroke-width="3"/><ellipse cx="1028" cy="542" rx="35" ry="12" fill="#D6B166" stroke="#16120c" stroke-width="3"/><ellipse cx="1028" cy="542" rx="24" ry="7.5" fill="none" stroke="#F1DDA8" stroke-opacity="0.7" stroke-width="2"/><text x="1028" y="547" class="t" font-size="13" font-weight="700" fill="#16120c" text-anchor="middle">₹</text></g>
+    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520 V 640 H 0 Z" fill="#F0D9A4" fill-opacity="0.5"/>
+    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566 V 640 H 0 Z" fill="#E7C77F" fill-opacity="0.5"/>
+    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596 V 640 H 0 Z" fill="#D8B160" fill-opacity="0.42"/>
+    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520" fill="none" stroke="#C79E4A" stroke-width="2" stroke-opacity="0.55"/>
+    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566" fill="none" stroke="#B98E3A" stroke-width="1.8" stroke-opacity="0.4"/>
+    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596" fill="none" stroke="#B98E3A" stroke-width="1.6" stroke-opacity="0.32"/>
   </g>
 
-  <text x="56" y="49" class="t" font-size="11" font-weight="500" fill="#EFE7D6" fill-opacity="0.55" letter-spacing="1.9" text-anchor="start">TCC CERT+ / INDUSTRY 05</text>
-  <text x="1180" y="52" class="t" font-size="8.6" font-weight="600" fill="#EFE7D6" fill-opacity="0.82" letter-spacing="1.35" text-anchor="end">11 ROLE TRACKS</text>
-  <rect x="1140" y="27" width="40" height="4" rx="2" fill="#D6B166" fill-opacity="0.9"/>
+  <g fill="none" stroke="#C9A255" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42">
+    <path d="M -10 150 H 200 L 262 212 H 420"/>
+    <path d="M -10 196 H 150 L 196 242 H 300"/>
+    <path d="M -10 452 H 118 L 178 392 H 320"/>
+    <path d="M -10 500 H 188 L 244 444 H 384"/>
+    <path d="M 318 118 H 440 L 492 170"/>
+    <path d="M 60 654 V 596 L 128 528"/>
+  </g>
+  <g fill="#CFA94F" fill-opacity="0.7">
+    <circle cx="420" cy="212" r="5"/>
+    <circle cx="300" cy="242" r="5"/>
+    <circle cx="320" cy="392" r="5"/>
+    <circle cx="384" cy="444" r="5"/>
+    <circle cx="492" cy="170" r="5"/>
+    <circle cx="150" cy="140" r="3.5"/>
+    <circle cx="420" cy="414" r="3.5"/>
+  </g>
+  <g fill="none" stroke="#D3B06A" stroke-width="2" stroke-opacity="0.5">
+    <rect x="238" y="92" width="16" height="16" rx="3"/>
+    <rect x="410" y="576" width="16" height="16" rx="3"/>
+  </g>
 
-  <text x="56" y="607" class="t" font-size="9.8" font-weight="500" fill="#EFE7D6" fill-opacity="0.4" letter-spacing="1.5" text-anchor="start">THE CODING COMPANY · CERT+ INDUSTRIES</text>
+  <g transform="translate(988 300)">
+    <circle r="246" fill="none" stroke="#D4B26B" stroke-width="1.2" stroke-opacity="0.32" stroke-dasharray="2 10"/>
+    <circle r="220" fill="none" stroke="#C9A255" stroke-width="1.5" stroke-opacity="0.34"/>
+    <path d="M -220 0 A 220 220 0 0 1 -71 -208" fill="none" stroke="#C79E4A" stroke-width="4" stroke-opacity="0.55" stroke-linecap="round"/>
+    <path d="M 128 -179 A 220 220 0 0 1 219 21" fill="none" stroke="#C79E4A" stroke-width="4" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M 211 60 A 220 220 0 0 1 60 211" fill="none" stroke="#D6B46C" stroke-width="3" stroke-opacity="0.5" stroke-linecap="round"/>
+    <circle r="178" fill="none" stroke="#D4B26B" stroke-width="1.3" stroke-opacity="0.4"/>
+    <path d="M 0 -178 A 178 178 0 0 1 160 -78" fill="none" stroke="#D9B968" stroke-width="2.4" stroke-opacity="0.55"/>
+    <circle r="142" fill="none" stroke="#C9A255" stroke-width="1.6" stroke-opacity="0.32"/>
+    <circle r="142" fill="none" stroke="#EAD3A0" stroke-width="12" stroke-opacity="0.32" stroke-dasharray="88 804" stroke-linecap="round" transform="rotate(-58)"/>
+    <circle r="142" fill="none" stroke="#EAD3A0" stroke-width="12" stroke-opacity="0.24" stroke-dasharray="54 838" stroke-linecap="round" transform="rotate(118)"/>
+    <g fill="#C9A255" fill-opacity="0.62">
+      <circle cx="220" cy="0" r="5"/>
+      <circle cx="0" cy="-220" r="4"/>
+      <circle cx="-155" cy="155" r="3.5"/>
+      <circle cx="-169" cy="-142" r="3.5"/>
+      <circle cx="160" cy="110" r="4"/>
+    </g>
+    <g fill="none" stroke="#C79E4A" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.6">
+      <path d="M -128 -196 v 12 M -134 -190 h 12"/>
+      <path d="M 190 -116 v 10 M 185 -111 h 10"/>
+      <path d="M -206 76 v 10 M -211 81 h 10"/>
+    </g>
+  </g>
 
+  <g transform="translate(988 300)">
+    <circle r="114" fill="#FDFAF3" fill-opacity="0.6"/>
+
+
+    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -96 -74 H -128 V -108"/>
+      <path d="M 64 -86 H 96 V -118"/>
+    </g>
+    <g fill="#CFA94F">
+      <circle cx="-128" cy="-108" r="6"/>
+      <circle cx="96" cy="-118" r="6"/>
+    </g>
+    <ellipse cx="80" cy="86" rx="34" ry="11" fill="#D6B166" stroke="#A67C2E" stroke-width="8"/>
+    <ellipse cx="80" cy="72" rx="34" ry="11" fill="#E6C57F" stroke="#A67C2E" stroke-width="8"/>
+    <ellipse cx="80" cy="58" rx="34" ry="11" fill="#F3E0B4" stroke="#A67C2E" stroke-width="8"/>
+    <ellipse cx="80" cy="58" rx="21" ry="6" fill="none" stroke="#C79E4A" stroke-width="3"/>
+    <circle cx="-12" cy="-10" r="66" fill="#F6E9CC" stroke="#B58B3C" stroke-width="12"/>
+    <circle cx="-12" cy="-10" r="52" fill="none" stroke="#D9B968" stroke-width="3"/>
+    <text x="-12" y="17" class="t" font-size="78" font-weight="700" fill="#A67C2E" text-anchor="middle">₹</text>
+
+  </g>
+  </g>
+
+  <text x="68" y="52" class="k" font-size="10.6" font-weight="700" fill="#A67C2E" fill-opacity="0.92" letter-spacing="1.7" text-anchor="start">TCC CERT+  ·  INDUSTRY 05</text>
+  <rect x="68" y="62" width="44" height="3" rx="1.5" fill="#CFA935" fill-opacity="0.9"/>
 </svg>
 
