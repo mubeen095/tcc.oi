@@ -7,7 +7,7 @@
  * 2. Extensions → Apps Script
  * 3. Delete the default Code.gs content and paste this entire file.
  * 4. Click Save (disk icon).
- * 5. Top right → Deploy → New deployment → ⚙️ Type: "Web app"
+ * 5. Top right → Deploy → New deployment → gear icon → Type: "Web app"
  *    - Description: anything
  *    - Execute as: Me
  *    - Who has access: Anyone

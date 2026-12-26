@@ -185,7 +185,7 @@ function prototypeFlowsPage() {
   });
   const hints = stack(b, { w: 1472, gap: 10, pad: [24, 26, 24, 26], radius: 16, fill: T.surface2, stroke: T.line });
   eyebrow(hints, 'How to play', T.gold);
-  heading(hints, 'Select a start frame, then press ▶ Present.', { size: 30 });
+  heading(hints, 'Select a start frame, then press Present.', { size: 30 });
   body(hints, 'Each flow starts from the Home page, the CERT+ hub, the catalogue, the mobile shell or the business page. Click the dot rail to jump sections, click cards to open credential details, and use the nav rail to reach every family. Reactions fall back to instant navigation if Smart Animate is unavailable for a layer.', { w: 1180, size: 13, color: T.ink3 });
   caption(hints, 'Flow starting points are set on the start frames: ' + DATA.routeCount + ' route frames are linked by family and by card → detail where the route exists.', { color: T.ink4, size: 11 });
   return b;

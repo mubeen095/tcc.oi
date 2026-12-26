@@ -75,7 +75,7 @@ function prepPage() {
         txt(bar, 'TCS · Mock Test 01', { role: 'semibold', size: 13, color: T.white });
         const right = stack(bar, { row: true, gap: 8 });
         chip(right, 'Question 08 / 30', { fill: T.blueSoft, color: T.blueText });
-        chip(right, '⏱ 14:32 remaining', { fill: T.surface2, color: T.white });
+        chip(right, '14:32 remaining', { fill: T.surface2, color: T.white });
         chip(right, 'Pause', { fill: T.surface2 });
         const bodyRow = stack(content, { row: true, w: 1128, gap: 24, align: 'MIN' });
         const q = stack(bodyRow, { w: 780, gap: 16, pad: [26, 26, 26, 26], radius: 18, fill: T.surface, stroke: T.line });

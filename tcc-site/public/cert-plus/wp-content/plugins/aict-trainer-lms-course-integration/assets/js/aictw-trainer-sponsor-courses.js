@@ -524,7 +524,7 @@
 
 //         if (sponsorVal === 'No') {
 
-//             // 🔄 Switching to NO → keep only 1 (or clear all)
+//             // Switching to NO → keep only 1 (or clear all)
 //             if (selected.length > 0) {
 //                 jQuery(certSelector).val([selected[0]]);
 //             } else {
@@ -551,7 +551,7 @@
 
 // });
 
-// // ✅ Reuse existing disabledCoursesOnYes on submit
+// // Reuse existing disabledCoursesOnYes on submit
 // jQuery(document).on('gform_pre_submission', function (event, formId) {
 
 //     if (formId !== 29) return;

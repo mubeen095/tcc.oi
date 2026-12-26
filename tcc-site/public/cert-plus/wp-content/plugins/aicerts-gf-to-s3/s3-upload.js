@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const file = this.files[0];
         if (!file) return;
 
-        // ✅ Allowed extensions
+        // Allowed extensions
         const allowedTypes = [
             'video/mp4',
             'video/quicktime',
@@ -20,19 +20,19 @@ document.addEventListener('DOMContentLoaded', function () {
             'application/octet-stream'
         ];
 
-        // ✅ Max size 500MB
+        // Max size 500MB
         const maxSize = 500* 1024 * 1024;
 
-        // ❌ Invalid type
+        // Invalid type
         if (!allowedTypes.includes(file.type)) {
             statusDiv.innerHTML = "<span class='gfield_description validation_message gfield_validation_message' style='color:red;'> Invalid file type.</span>";
             fileInput.value = '';
             return;
         }
 
-        // ❌ Invalid size
+        // Invalid size
         if (file.size > maxSize) {
-            statusDiv.innerHTML = "<span class='gfield_description validation_message gfield_validation_message' style='color:red;'>❌ File size exceeds 500 MB.</span>";
+            statusDiv.innerHTML = "<span class='gfield_description validation_message gfield_validation_message' style='color:red;'>File size exceeds 500 MB.</span>";
             fileInput.value = '';
             return;
         }
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('s3_file_url').value = data.file_url;
             document.getElementById(`input_${formId}_${fieldId}`).value = data.file_url;
 
-            console.log("✅ URL saved to GF field:", data.file_url);
+            console.log("URL saved to GF field:", data.file_url);
             statusDiv.innerHTML = "<span style='color:green; font-size:13px;'>Video uploaded successfully</span>";
 
         } catch (err) {

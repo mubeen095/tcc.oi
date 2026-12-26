@@ -73,7 +73,7 @@ With **Connected-dot prototypes** on, the plugin attaches `ON_CLICK` reactions:
 
 Transitions use Smart Animate at 500ms with ease-out; route CTAs use 300ms. If a particular transition is unsupported for a layer, Figma keeps the link and navigates instantly.
 
-To play a flow: select a page with a start frame, press **Present ▶**, and click dots, cards, CTAs or nav items.
+To play a flow: select a page with a start frame, press **Present**, and click dots, cards, CTAs or nav items.
 
 ## Motion contract
 

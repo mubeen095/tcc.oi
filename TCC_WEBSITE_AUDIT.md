@@ -13,21 +13,21 @@
 |---|---|---|
 | **Built public output `.com` references** | 0 | All `.com` → `.io` migrated across 21 script files |
 | **Built public output `.io` references** | 576/576 sitemap URLs; 84/84 in llms.json; 29/29 in index.html | Fully consistent |
-| **Homepage canonical** | `https://thecodingcompany.io` | ✅ |
-| **`/verify/` canonical** | `https://thecodingcompany.io/verify/` | ✅ |
-| **`/bootcamps/` canonical** | `https://thecodingcompany.io/bootcamps/` | ✅ |
-| **`/domains/cse/` canonical** | `https://thecodingcompany.io/domains/cse` | ✅ |
-| **`llms.json` `url` field** | Was: `https://thecodingcompany.com` | ✅ **Fixed** → `https://thecodingcompany.io` |
-| **`llms.json` all keyPages URLs** | Were: `.com` | ✅ **Fixed** → `.io` |
-| **`llms.json` all industry/product URLs** | Were: `.com` | ✅ **Fixed** → `.io` |
-| **`data/ai-answers.js` SITE URL** | Was: `'https://thecodingcompany.com'` | ✅ **Fixed** → `'https://thecodingcompany.io'` |
-| **`scripts/ai-entities.json` org URL** | Was: `https://thecodingcompany.com` | ✅ **Fixed** → `https://thecodingcompany.io` |
-| **`scripts/og-card.html` partner URL** | Was: `thecodingcompany.com` | ✅ **Fixed** → `.io` |
-| **`public/ai.txt` preferred citations** | Were: `.com` | ✅ **Fixed** → `.io` |
-| **Archived `_archive/bootcamps-45day.html`** | Has `.com` canonical `https://thecodingcompany.com/bootcamps` | ⚠️ Outdated archive; not indexed if no inbound links |
-| **`robots.txt`** | Allows `/` for all crawlers | ✅ |
+| **Homepage canonical** | `https://thecodingcompany.io` | ✓ |
+| **`/verify/` canonical** | `https://thecodingcompany.io/verify/` | ✓ |
+| **`/bootcamps/` canonical** | `https://thecodingcompany.io/bootcamps/` | ✓ |
+| **`/domains/cse/` canonical** | `https://thecodingcompany.io/domains/cse` | ✓ |
+| **`llms.json` `url` field** | Was: `https://thecodingcompany.com` | ✓ **Fixed** → `https://thecodingcompany.io` |
+| **`llms.json` all keyPages URLs** | Were: `.com` | ✓ **Fixed** → `.io` |
+| **`llms.json` all industry/product URLs** | Were: `.com` | ✓ **Fixed** → `.io` |
+| **`data/ai-answers.js` SITE URL** | Was: `'https://thecodingcompany.com'` | ✓ **Fixed** → `'https://thecodingcompany.io'` |
+| **`scripts/ai-entities.json` org URL** | Was: `https://thecodingcompany.com` | ✓ **Fixed** → `https://thecodingcompany.io` |
+| **`scripts/og-card.html` partner URL** | Was: `thecodingcompany.com` | ✓ **Fixed** → `.io` |
+| **`public/ai.txt` preferred citations** | Were: `.com` | ✓ **Fixed** → `.io` |
+| **Archived `_archive/bootcamps-45day.html`** | Has `.com` canonical `https://thecodingcompany.com/bootcamps` | Warning: Outdated archive; not indexed if no inbound links |
+| **`robots.txt`** | Allows `/` for all crawlers | ✓ |
 
-**Acceptance criterion:** `grep -rl 'thecodingcompany\.com' public` returns **0** occurrences. ✅ Verified.
+**Acceptance criterion:** `grep -rl 'thecodingcompany\.com' public` returns **0** occurrences. ✓ Verified.
 
 ---
 
@@ -45,18 +45,18 @@
 
 | Page | Description Status |
 |---|---|
-| `/` (homepage) | ✅ Present: "AI certifications, real projects and placement support for students and working professionals. Prove your skills. Get hired." |
-| `/careers/` | ✅ Present: "Open roles across Inside Sales, Marketing, Revenue Operations, HR and Accounts & Finance. Every function hires from intern to manager." |
-| `/verify/` | ✅ Present: "Every claim The Coding Company makes, listed with the evidence behind it. If a claim is not on this page, treat it as marketing rather than fact." |
-| `/bootcamps/` | ✅ Present: "TCC CERT+ is role-based AI certification for every professional and every industry." |
-| `/domains/cse/` | ✅ Present: "Build the digital future with cutting-edge software, AI, and computing skills." |
-| All other individual domain/industry pages | ✅ Present, unique per page |
-| `/gigs/` | ✅ Present: "Internships in India | Student Internships & Freelance Jobs" |
-| `/learn/` | ✅ Present: "Learning Space | The Coding Company" |
-| `/100-club/` | ✅ Present (inferred from structure) |
-| `/admin/` | ✅ Present: "TCC admin panel for reviewing membership requests and managing member accounts." |
-| `/member/` | ✅ Present (conditional) |
-| `/enrol/paid/` | ✅ Present (noindex) |
+| `/` (homepage) | ✓ Present: "AI certifications, real projects and placement support for students and working professionals. Prove your skills. Get hired." |
+| `/careers/` | ✓ Present: "Open roles across Inside Sales, Marketing, Revenue Operations, HR and Accounts & Finance. Every function hires from intern to manager." |
+| `/verify/` | ✓ Present: "Every claim The Coding Company makes, listed with the evidence behind it. If a claim is not on this page, treat it as marketing rather than fact." |
+| `/bootcamps/` | ✓ Present: "TCC CERT+ is role-based AI certification for every professional and every industry." |
+| `/domains/cse/` | ✓ Present: "Build the digital future with cutting-edge software, AI, and computing skills." |
+| All other individual domain/industry pages | ✓ Present, unique per page |
+| `/gigs/` | ✓ Present: "Internships in India | Student Internships & Freelance Jobs" |
+| `/learn/` | ✓ Present: "Learning Space | The Coding Company" |
+| `/100-club/` | ✓ Present (inferred from structure) |
+| `/admin/` | ✓ Present: "TCC admin panel for reviewing membership requests and managing member accounts." |
+| `/member/` | ✓ Present (conditional) |
+| `/enrol/paid/` | ✓ Present (noindex) |
 
 ---
 
@@ -64,23 +64,23 @@
 
 | Field | Status | Notes |
 |---|---|---|
-| `@type` | ✅ `Organization` | Present on homepage |
-| `name` | ✅ "The Coding Company" | ✅ |
-| `alternateName` | ✅ "TCC" | ✅ |
-| `url` | ✅ `https://thecodingcompany.io` | ✅ Fixed from `.com` |
-| `logo` | ✅ ImageObject with `.io` URL | ✅ |
-| `description` | ✅ Comprehensive, product-based | ✅ |
-| `slogan` | ✅ "Learn AI. Get Certified. Get Placed." | ✅ |
-| `audience` | ✅ `EducationalAudience` | ✅ |
-| `knowsAbout` | ✅ 8 AI-related categories | ✅ |
-| `areaServed` | ✅ Worldwide (India-focussed) | ✅ |
-| `foundingLocation` | ✅ India | ✅ |
-| `sameAs` | ✅ LinkedIn, Instagram `.io`, LMS | ✅ All verified profiles |
-| `founder` | ❌ **Missing** | Not in Organization JSON-LD; flag for owner confirmation |
-| `priceRange` | ❌ **Missing** | Not in Organization JSON-LD |
-| `address` | ❌ **Missing** | Not in Organization JSON-LD |
-| `telephone` | ❌ **Missing** | Not in Organization JSON-LD |
-| `email` | ❌ **Missing** | Not in Organization JSON-LD (mailto: in HTML) |
+| `@type` | ✓ `Organization` | Present on homepage |
+| `name` | ✓ "The Coding Company" | ✓ |
+| `alternateName` | ✓ "TCC" | ✓ |
+| `url` | ✓ `https://thecodingcompany.io` | ✓ Fixed from `.com` |
+| `logo` | ✓ ImageObject with `.io` URL | ✓ |
+| `description` | ✓ Comprehensive, product-based | ✓ |
+| `slogan` | ✓ "Learn AI. Get Certified. Get Placed." | ✓ |
+| `audience` | ✓ `EducationalAudience` | ✓ |
+| `knowsAbout` | ✓ 8 AI-related categories | ✓ |
+| `areaServed` | ✓ Worldwide (India-focussed) | ✓ |
+| `foundingLocation` | ✓ India | ✓ |
+| `sameAs` | ✓ LinkedIn, Instagram `.io`, LMS | ✓ All verified profiles |
+| `founder` | ✗ **Missing** | Not in Organization JSON-LD; flag for owner confirmation |
+| `priceRange` | ✗ **Missing** | Not in Organization JSON-LD |
+| `address` | ✗ **Missing** | Not in Organization JSON-LD |
+| `telephone` | ✗ **Missing** | Not in Organization JSON-LD |
+| `email` | ✗ **Missing** | Not in Organization JSON-LD (mailto: in HTML) |
 
 **Action:** Add `founder`, `priceRange`, `address`, `telephone`, `email` if/when owner provides verified information. Do not fabricate.
 
@@ -90,15 +90,15 @@
 
 | Page | H1 Count | Issues |
 |---|---|---|
-| `/` (homepage) | 1 (hero headline) | ✅ Structure intact; hero headline/subline below video |
-| `/careers/` | 1 | ✅ |
-| `/verify/` | 1 | ✅ |
-| `/bootcamps/` | 1 | ✅ |
-| `/domains/cse/` | 1 | ✅ |
-| 5 blog category pages | 1 each | ✅ Each has H1, but **duplicate titles** (see above) |
-| `/admin/` | 2 H1s present but in conditional/JS-rendered contexts | ⚠️ Not a visible page issue; H1s appear behind tabs/conditional JS |
-| `/member/` | 2 H1s present but conditional (login/logout states) | ⚠️ Same as admin |
-| All other pages | 1 H1 each | ✅ |
+| `/` (homepage) | 1 (hero headline) | ✓ Structure intact; hero headline/subline below video |
+| `/careers/` | 1 | ✓ |
+| `/verify/` | 1 | ✓ |
+| `/bootcamps/` | 1 | ✓ |
+| `/domains/cse/` | 1 | ✓ |
+| 5 blog category pages | 1 each | ✓ Each has H1, but **duplicate titles** (see above) |
+| `/admin/` | 2 H1s present but in conditional/JS-rendered contexts | Warning: Not a visible page issue; H1s appear behind tabs/conditional JS |
+| `/member/` | 2 H1s present but conditional (login/logout states) | Warning: Same as admin |
+| All other pages | 1 H1 each | ✓ |
 
 **Issue:** `/admin/` and `/member/` each have 2 `<h1>` tags in the source, but they are rendered conditionally (behind auth state or JS). These are admin/internal pages marked `noindex`, so not a critical SEO issue, but the duplicate H1 structure should be cleaned if the pages remain public.
 
@@ -109,10 +109,10 @@
 | Metric | Value |
 |---|---|
 | **Total `<img>` elements** | 555 |
-| **Images with `alt` text** | 555/555 (100%) | ✅ |
-| **Images with `width` + `height` attributes** | 22/555 (4%) | ⚠️ Low — CLS contributor on mobile |
-| **Images with only `width` or only `height`** | Remaining | ⚠️ Incomplete |
-| **Images with neither** | Unknown (subset of above) | ⚠️ |
+| **Images with `alt` text** | 555/555 (100%) | ✓ |
+| **Images with `width` + `height` attributes** | 22/555 (4%) | Warning: Low — CLS contributor on mobile |
+| **Images with only `width` or only `height`** | Remaining | Warning: Incomplete |
+| **Images with neither** | Unknown (subset of above) | Warning: |
 
 **Specific finding:** `npm run audit:responsive` reported: "22/555 images have width+height". The 644 KB `assets/index-9c8563fc.js` and inline `<style>` 26.7 MB total are performance factors, but image CLS is the bigger concern.
 
@@ -124,11 +124,11 @@
 
 | Element | Status |
 |---|---|
-| **Partner heading** | ✅ "Our partners" (line 1084, `id="official-partners-section"`) |
-| **Official partners (3 only)** | ✅ OpenAI, Lovable ("Lovable — Official Solutions Partner"), Claude |
-| **Mobile layout** | ⚠️ Needs verification: partner logos should be side-by-side on mobile (currently `flex-direction: column` on small screens per CSS line 343) |
-| **Light-mode/dark-mode logos** | ✅ `.ps-logo-for-light` / `.ps-logo-for-dark` toggles based on `data-theme` |
-| **Partner link URLs** | ✅ All `.io`; OpenAI, Lovable, Claude logos with "Affiliate Partner"/"Official Solutions Partner" captions |
+| **Partner heading** | ✓ "Our partners" (line 1084, `id="official-partners-section"`) |
+| **Official partners (3 only)** | ✓ OpenAI, Lovable ("Lovable — Official Solutions Partner"), Claude |
+| **Mobile layout** | Warning: Needs verification: partner logos should be side-by-side on mobile (currently `flex-direction: column` on small screens per CSS line 343) |
+| **Light-mode/dark-mode logos** | ✓ `.ps-logo-for-light` / `.ps-logo-for-dark` toggles based on `data-theme` |
+| **Partner link URLs** | ✓ All `.io`; OpenAI, Lovable, Claude logos with "Affiliate Partner"/"Official Solutions Partner" captions |
 
 **Note:** The CSS rule `.partner-strip .ps-logo` appears **twice** (lines 340 and 2102 of `tcc-theme.css`) with identical declarations `height: 26px; width: auto;` — **duplicate rule, needs cleanup**.
 
@@ -138,9 +138,9 @@
 
 | Location | Content | Status |
 |---|---|---|
-| **Homepage FAQ section** | Referenced but specific text not extracted in audit | ⚠️ Needs verification against dedicated page |
-| **Refund policy page** | Not found as standalone `/refund-policy/` or similar; may be embedded in `/terms-of-service/` | ⚠️ **Requires owner confirmation** — locate and verify consistent wording |
-| **Terms of service** | May contain refund terms | ⚠️ Needs cross-reference |
+| **Homepage FAQ section** | Referenced but specific text not extracted in audit | Warning: Needs verification against dedicated page |
+| **Refund policy page** | Not found as standalone `/refund-policy/` or similar; may be embedded in `/terms-of-service/` | Warning: **Requires owner confirmation** — locate and verify consistent wording |
+| **Terms of service** | May contain refund terms | Warning: Needs cross-reference |
 
 **Issue:** The audit could not locate a dedicated refund policy page or confirm that the homepage FAQ, terms, and any other reference all state the same policy. **Create owner-approval item:** locate refund policy source and ensure one consistent description everywhere.
 
@@ -150,8 +150,8 @@
 
 | Cohort | Start | Apply By | Decide By | Seats | Status |
 |---|---|---|---|---|---|
-| **Cohort** | 2027-01-18 | 2027-01-11 | 2027-01-14 | 50 (capacity) | ✅ Active dates from `data/cohorts.json` |
-| **Cohort** | 2027-02-12 | 2027-02-05 | 2027-02-09 | 50 (capacity) | ✅ Active dates from `data/cohorts.json` |
+| **Cohort** | 2027-01-18 | 2027-01-11 | 2027-01-14 | 50 (capacity) | ✓ Active dates from `data/cohorts.json` |
+| **Cohort** | 2027-02-12 | 2027-02-05 | 2027-02-09 | 50 (capacity) | ✓ Active dates from `data/cohorts.json` |
 
 **Source of truth:** `data/cohorts.json` — "Single source of truth for cohort dates. Edit this file, then run `npm run build:seo`."
 
@@ -171,11 +171,11 @@
 
 | Claim Type | Status | Notes |
 |---|---|---|
-| **`10,000 placement goal`** | ✅ Present in `llms.json`, `ai.txt`, `faq.jsonl` | Explicitly stated as "published goal, not a guarantee" in all machine files |
-| **Salary benchmarks (₹ LPA)** | ✅ Present on individual certification pages | ✅ Labelled "illustrative sample data, not TCC fees and not guaranteed to candidates" |
-| **Specific earnings claims** | ⚠️ Found in `_archive/bootcamps-45day.html` only ("From ₹4 LPA to ₹20+ LPA AI Engineer in 45 Days.") | ⚠️ **Archive only**; live pages have no such specific claims. Delete or add strong disclaimer. |
-| **Placement guarantee** | ✅ Explicitly denied in 5+ places across machine files (`proof`, `negatives`, `ai.txt`, `faq.jsonl`) | ✅ "TCC is not a job guarantee" — repeated disclaimer |
-| **Gigs page claims** | ✅ "Internships in India | Student Internships & Freelance Jobs" — no specific numerical claims found | ✅ |
+| **`10,000 placement goal`** | ✓ Present in `llms.json`, `ai.txt`, `faq.jsonl` | Explicitly stated as "published goal, not a guarantee" in all machine files |
+| **Salary benchmarks (₹ LPA)** | ✓ Present on individual certification pages | ✓ Labelled "illustrative sample data, not TCC fees and not guaranteed to candidates" |
+| **Specific earnings claims** | Warning: Found in `_archive/bootcamps-45day.html` only ("From ₹4 LPA to ₹20+ LPA AI Engineer in 45 Days.") | Warning: **Archive only**; live pages have no such specific claims. Delete or add strong disclaimer. |
+| **Placement guarantee** | ✓ Explicitly denied in 5+ places across machine files (`proof`, `negatives`, `ai.txt`, `faq.jsonl`) | ✓ "TCC is not a job guarantee" — repeated disclaimer |
+| **Gigs page claims** | ✓ "Internships in India | Student Internships & Freelance Jobs" — no specific numerical claims found | ✓ |
 
 ---
 
@@ -183,14 +183,14 @@
 
 | Issue | Affected Pages | Severity |
 |---|---|---|
-| **`.com` → `.io` migration** | Was site-wide in scripts and built output | ✅ **Completed** — 0 `.com` in built public |
-| **Archived `.com` content** | `_archive/bootcamps-45day.html` | ⚠️ Not indexed if no inbound links, but visible in repo |
-| **5 blog category duplicate titles** | `blog/category/ai-career.html`, `ai-courses.html`, `internships.html`, `interview.html`, `placement.html` | 🔴 **High** — Identical `<title>` on 5 pages |
-| **No `/about/` or `/contact/` HTML pages** | Not in `public/` | ⚠️ Brand story and contact covered only in `llms-full.txt` |
-| **Cohort date assumptions** | Generated content throughout `/enrol/` and marketing pages | ⚠️ Unconfirmed; appear in generated output |
-| **Instructor facts** | Listed as "outstanding item from previous state" | ⚠️ Not verified; flag for owner confirmation |
-| **Partner scope lines** | Only 3 partners confirmed (OpenAI, Lovable, Claude) | ⚠️ No additional partner descriptions supplied |
-| **Gilroy self-hosting licence** | 7 TTF files confirmed; WOFF2 conversion/subsetting unconfirmed | 🔧 **Low** — performance improvement, not brand risk |
+| **`.com` → `.io` migration** | Was site-wide in scripts and built output | ✓ **Completed** — 0 `.com` in built public |
+| **Archived `.com` content** | `_archive/bootcamps-45day.html` | Warning: Not indexed if no inbound links, but visible in repo |
+| **5 blog category duplicate titles** | `blog/category/ai-career.html`, `ai-courses.html`, `internships.html`, `interview.html`, `placement.html` | **High** — Identical `<title>` on 5 pages |
+| **No `/about/` or `/contact/` HTML pages** | Not in `public/` | Warning: Brand story and contact covered only in `llms-full.txt` |
+| **Cohort date assumptions** | Generated content throughout `/enrol/` and marketing pages | Warning: Unconfirmed; appear in generated output |
+| **Instructor facts** | Listed as "outstanding item from previous state" | Warning: Not verified; flag for owner confirmation |
+| **Partner scope lines** | Only 3 partners confirmed (OpenAI, Lovable, Claude) | Warning: No additional partner descriptions supplied |
+| **Gilroy self-hosting licence** | 7 TTF files confirmed; WOFF2 conversion/subsetting unconfirmed | **Low** — performance improvement, not brand risk |
 
 ---
 
@@ -198,22 +198,22 @@
 
 | Item | Status | Notes |
 |---|---|---|
-| **XML sitemap** | ✅ 576 URLs, all `.io` | Generated by `scripts/build-sitemap.mjs` |
-| **`robots.txt`** | ✅ Allows all crawlers; `Content-Signal: search=yes, ai-input=yes, ai-train=yes` | ✅ |
-| **Canonical URLs** | ✅ All `.io`; 29/578 pages have canonical; rest are either `/404.html`, `noindex`, or self-referencing | ✅ |
-| **Meta titles** | ✅ All unique and descriptive | ✅ |
-| **Meta descriptions** | ✅ All present and unique (except 5 blog categories with duplicate) | ⚠️ 5 duplicate descriptions expected once titles are fixed |
-| **H1/H2 hierarchy** | ✅ 1 H1 per page (exceptions are `noindex` admin/member pages) | ✅ |
-| **Internal links** | ✅ 0 broken internal links (audit) | ✅ |
-| **Image alt text** | ✅ 555/555 have `alt` | ✅ |
-| **Open Graph metadata** | ✅ Present on key pages; `.io` og:image | ✅ |
-| **Twitter/X metadata** | ✅ Same as OG (via `og-card.html` mechanism) | ✅ |
-| **Mobile responsiveness** | ✅ `npm run audit:responsive`: 0 overflow, 0 inputs <16px, 0 tap targets <44px | ✅ |
-| **Core Web Vitals** | ⚠️ 644 KB `assets/index-.js` on 71 pages; inline `<style>` 26.7 MB total | ⚠️ Performance optimization needed |
-| **JavaScript-rendered content accessibility** | ⚠️ Some content generated by scripts (cohort dates, blog articles) may not be visible without JS | ⚠️ Standard for this scaffold; not a blocker |
-| **Duplicate URLs** | ⚠️ Trailing-slash convention not enforced sitewide | ⚠️ 78 canonical vs sitemap trailing-slash mismatches |
-| **Redirects** | ✅ `vercel.json`: www→apex, `/vybeclub*` → `/100-club*` | ✅ |
-| **Structured data validation** | ⚠️ Organization JSON-LD present on homepage; validate with Rich Results Test | 🔧 **Medium** — ensure no errors |
+| **XML sitemap** | ✓ 576 URLs, all `.io` | Generated by `scripts/build-sitemap.mjs` |
+| **`robots.txt`** | ✓ Allows all crawlers; `Content-Signal: search=yes, ai-input=yes, ai-train=yes` | ✓ |
+| **Canonical URLs** | ✓ All `.io`; 29/578 pages have canonical; rest are either `/404.html`, `noindex`, or self-referencing | ✓ |
+| **Meta titles** | ✓ All unique and descriptive | ✓ |
+| **Meta descriptions** | ✓ All present and unique (except 5 blog categories with duplicate) | Warning: 5 duplicate descriptions expected once titles are fixed |
+| **H1/H2 hierarchy** | ✓ 1 H1 per page (exceptions are `noindex` admin/member pages) | ✓ |
+| **Internal links** | ✓ 0 broken internal links (audit) | ✓ |
+| **Image alt text** | ✓ 555/555 have `alt` | ✓ |
+| **Open Graph metadata** | ✓ Present on key pages; `.io` og:image | ✓ |
+| **Twitter/X metadata** | ✓ Same as OG (via `og-card.html` mechanism) | ✓ |
+| **Mobile responsiveness** | ✓ `npm run audit:responsive`: 0 overflow, 0 inputs <16px, 0 tap targets <44px | ✓ |
+| **Core Web Vitals** | Warning: 644 KB `assets/index-.js` on 71 pages; inline `<style>` 26.7 MB total | Warning: Performance optimization needed |
+| **JavaScript-rendered content accessibility** | Warning: Some content generated by scripts (cohort dates, blog articles) may not be visible without JS | Warning: Standard for this scaffold; not a blocker |
+| **Duplicate URLs** | Warning: Trailing-slash convention not enforced sitewide | Warning: 78 canonical vs sitemap trailing-slash mismatches |
+| **Redirects** | ✓ `vercel.json`: www→apex, `/vybeclub*` → `/100-club*` | ✓ |
+| **Structured data validation** | Warning: Organization JSON-LD present on homepage; validate with Rich Results Test | **Medium** — ensure no errors |
 
 **Trailing-slash status:** 78 mismatches between canonical and sitemap. Recommendation: choose convention (slash vs no-slash) and enforce sitewide — **not yet approved by owner**.
 
@@ -252,7 +252,7 @@
 ## 14. RECOMMENDATIONS — IMMEDIATE ACTIONS
 
 ### P0 — Critical (fix already completed)
-- ✅ `.com` → `.io` migration across all scripts and built output verified
+- ✓ `.com` → `.io` migration across all scripts and built output verified
 
 ### P1 — High Priority
 - [ ] **Rewrite 5 blog category titles** to be unique and descriptive

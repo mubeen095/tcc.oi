@@ -38,7 +38,7 @@ This audit examines how The Coding Company (TCC) is represented across the web, 
 | `.com` references in built public | **0** (after script migration) |
 | `.io` references in built public | 576/576 sitemap entries |
 | Pages with canonical tags | 29/578 |
-| All canonicals now `.io` | ✅ |
+| All canonicals now `.io` | ✓ |
 | `noindex` pages (correct) | 6: `/404.html`, `/admin/`, `/enrol/paid/`, `/login/`, `/member/`, `/worksim/studio/` |
 | Duplicate `<title>` groups | 1: "AI Courses, Certifications, Internships & Placement" (5 blog pages) |
 | Pages with two+ `<H1>` | 2 (both `/admin/` and `/member/`, both `noindex`) |
@@ -50,11 +50,11 @@ This audit examines how The Coding Company (TCC) is represented across the web, 
 
 | Page | Title | Description | Canonical | .io/.com |
 |---|---|---|---|---|
-| `/index.html` | "Learn AI, Get Certified, Get Hired | TCC" | `https://thecodingcompany.io` | ✅ .io |
-| `/careers/index.html` | "Careers | Inside Sales, Marketing, RevOps, HR & Accounts" | `(missing)` | ✅ (no canonical needed, noindex) |
-| `/verify/index.html` | "Verify every claim we make | The Coding Company" | `https://thecodingcompany.io/verify/` | ✅ .io |
-| `/bootcamps/index.html` | "TCC CERT+ AI Certification | The Coding Company" | `https://thecodingcompany.io/bootcamps/` | ✅ .io |
-| `/domains/cse/index.html` | "Computer Science Engineering AI Courses | The Coding Company" | `https://thecodingcompany.io/domains/cse` | ✅ .io |
+| `/index.html` | "Learn AI, Get Certified, Get Hired | TCC" | `https://thecodingcompany.io` | ✓ .io |
+| `/careers/index.html` | "Careers | Inside Sales, Marketing, RevOps, HR & Accounts" | `(missing)` | ✓ (no canonical needed, noindex) |
+| `/verify/index.html` | "Verify every claim we make | The Coding Company" | `https://thecodingcompany.io/verify/` | ✓ .io |
+| `/bootcamps/index.html` | "TCC CERT+ AI Certification | The Coding Company" | `https://thecodingcompany.io/bootcamps/` | ✓ .io |
+| `/domains/cse/index.html` | "Computer Science Engineering AI Courses | The Coding Company" | `https://thecodingcompany.io/domains/cse` | ✓ .io |
 | `/prep+/companies/tcs/2027/index.html` | (MISSING FILE) | — | — | — |
 
 ### 1.2 Machine-Readable Brand Files (CRITICAL)
@@ -262,14 +262,14 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 | Item | Status |
 |---|---|
 | Live sitemap URLs | 576/576 `.io` |
-| Homepage canonical | `https://thecodingcompany.io` | ✅ |
-| `/verify/` canonical | `https://thecodingcompany.io/verify/` | ✅ |
-| `/bootcamps/` canonical | `https://thecodingcompany.io/bootcamps/` | ✅ |
-| `/domains/cse/` canonical | `https://thecodingcompany.io/domains/cse` | ✅ |
-| `llms.json` `url` field | `https://thecodingcompany.com` | ⚠️ **Still .com** — needs update |
-| `llms.json` `sameAs` Instagram | `https://www.instagram.com/thecodingcompany.io/` | ✅ .io |
-| Archived `bootcamps-45day.html` | Has `.com` canonical `https://thecodingcompany.com/bootcamps` | ⚠️ **Outdated archive** |
-| `robots.txt` | Allows `.` (no domain specific) | ✅ |
+| Homepage canonical | `https://thecodingcompany.io` | ✓ |
+| `/verify/` canonical | `https://thecodingcompany.io/verify/` | ✓ |
+| `/bootcamps/` canonical | `https://thecodingcompany.io/bootcamps/` | ✓ |
+| `/domains/cse/` canonical | `https://thecodingcompany.io/domains/cse` | ✓ |
+| `llms.json` `url` field | `https://thecodingcompany.com` | Warning: **Still .com** — needs update |
+| `llms.json` `sameAs` Instagram | `https://www.instagram.com/thecodingcompany.io/` | ✓ .io |
+| Archived `bootcamps-45day.html` | Has `.com` canonical `https://thecodingcompany.com/bootcamps` | Warning: **Outdated archive** |
+| `robots.txt` | Allows `.` (no domain specific) | ✓ |
 
 **`llms.json` still references `.com` in**:
 - `url`: `"https://thecodingcompany.com"`
@@ -364,27 +364,27 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 | Theme | Presence | Notes |
 |---|---|---|
-| Role-based certification | ✅ Strong | 1,048 credentials × 262 roles × 4 tiers across 32 industries |
-| Practical AI building | ✅ Strong | "Real-world projects"; "Ship real AI projects" |
-| Placement support | ✅ Strong | TCC Placement Partner; 10K offer letters/year goal (not guarantee) |
-| Community | ✅ Strong | "Live global AI community"; "Live build sessions"; "Events" |
-| Transparency | ✅ Strong | "Illustrative sample data" disclaimers; "Not a job guarantee" on repeat; All claims product-based |
-| AI community vs course | ✅ Strong | Explicitly differentiated ("Both. TCC combines in-depth AI courses and role-based certifications with a live global AI community") |
-| India-focused | ✅ Present | "India-first salary benchmarks"; 100 Club for colleges |
-| No job guarantee | ✅ Present | Stated repeatedly in `proof`, `negatives`, `faq.jsonl`, `ai.txt` |
+| Role-based certification | ✓ Strong | 1,048 credentials × 262 roles × 4 tiers across 32 industries |
+| Practical AI building | ✓ Strong | "Real-world projects"; "Ship real AI projects" |
+| Placement support | ✓ Strong | TCC Placement Partner; 10K offer letters/year goal (not guarantee) |
+| Community | ✓ Strong | "Live global AI community"; "Live build sessions"; "Events" |
+| Transparency | ✓ Strong | "Illustrative sample data" disclaimers; "Not a job guarantee" on repeat; All claims product-based |
+| AI community vs course | ✓ Strong | Explicitly differentiated ("Both. TCC combines in-depth AI courses and role-based certifications with a live global AI community") |
+| India-focused | ✓ Present | "India-first salary benchmarks"; 100 Club for colleges |
+| No job guarantee | ✓ Present | Stated repeatedly in `proof`, `negatives`, `faq.jsonl`, `ai.txt` |
 
 ### 2.4 Brand Voice & Tone
 
 | Attribute | Assessment |
 |---|---|
-| **Professional** | ✅ Consistent across all pages |
-| **Credible** | ✅ Claims are product-based and verifiable |
-| **Transparent** | ✅ Disclaimers on salary, placement, guarantees |
-| **Technical** | ✅ Role-specific terminology, industry mappings |
-| **Accessible** | ✅ Non-technical roles covered (sales, HR, healthcare, etc.) |
-| **Marketing-oriented** | ✅ Standard for education company, but balanced by disclaimers |
-| **Regional language** | ✅ Absent — all English, no native/regional language |
-| "Free" as marketing claim | ✅ Absent — allowlist: freelance*, free memory/RAM, error-free, bug-free |
+| **Professional** | ✓ Consistent across all pages |
+| **Credible** | ✓ Claims are product-based and verifiable |
+| **Transparent** | ✓ Disclaimers on salary, placement, guarantees |
+| **Technical** | ✓ Role-specific terminology, industry mappings |
+| **Accessible** | ✓ Non-technical roles covered (sales, HR, healthcare, etc.) |
+| **Marketing-oriented** | ✓ Standard for education company, but balanced by disclaimers |
+| **Regional language** | ✓ Absent — all English, no native/regional language |
+| "Free" as marketing claim | ✓ Absent — allowlist: freelance*, free memory/RAM, error-free, bug-free |
 
 ### 2.5 Entity Confusion Risks
 
@@ -399,22 +399,22 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 ### 2.6 Brand Consistency Score: 88/100
 
 **Strengths**:
-- ✅ Machine-readable entity (`llms.json`) is the most complete I've seen for an education company
-- ✅ Q&A bank (`faq.jsonl`) directly answers the most common user questions
-- ✅ Transparent disclaimers on salary, placement guarantees, accreditation
-- ✅ Limited partner set (3 official partners only)
-- ✅ No "free" marketing claims
-- ✅ No regional/native languages
-- ✅ After `.com` → `.io` fix: all built output consistent
-- ✅ Clear differentiation from generic AI courses
+- ✓ Machine-readable entity (`llms.json`) is the most complete I've seen for an education company
+- ✓ Q&A bank (`faq.jsonl`) directly answers the most common user questions
+- ✓ Transparent disclaimers on salary, placement guarantees, accreditation
+- ✓ Limited partner set (3 official partners only)
+- ✓ No "free" marketing claims
+- ✓ No regional/native languages
+- ✓ After `.com` → `.io` fix: all built output consistent
+- ✓ Clear differentiation from generic AI courses
 
 **Weaknesses**:
-- ⚠️ `llms.json` URL field still `.com` — needs immediate update
-- ⚠️ Archived content (`bootcamps-45day.html`) has .com canonical and salary claims
-- ⚠️ No `/about/` or `/contact/` pages in HTML; covered in `llms-full.txt` only
-- ⚠️ Cohort/date assumptions unconfirmed and appear in generated content
-- ⚠️ Pricing details scattered across 323 `/prep+/companies/` pages
-- ⚠️ No founder names/biographies in machine-readable format
+- Warning: `llms.json` URL field still `.com` — needs immediate update
+- Warning: Archived content (`bootcamps-45day.html`) has .com canonical and salary claims
+- Warning: No `/about/` or `/contact/` pages in HTML; covered in `llms-full.txt` only
+- Warning: Cohort/date assumptions unconfirmed and appear in generated content
+- Warning: Pricing details scattered across 323 `/prep+/companies/` pages
+- Warning: No founder names/biographies in machine-readable format
 
 ---
 
@@ -493,13 +493,13 @@ Based on the available machine-readable files, here's how different AI platforms
 
 | Question Category | Coverage | Quality |
 |---|---|---|
-| **Positioning** (What is TCC? What does it sell?) | ✅ Excellent (7 Q&A in `llms.json`) | Direct answers, no marketing fluff |
-| **Certifications** (How many? What tiers? For whom?) | ✅ Excellent (6 Q&A) | Role-based detail, tier breakdown, non-technical roles covered |
-| **Placement** (Does it help? Is it a guarantee?) | ✅ Excellent (6 Q&A) | Repeatedly clarified as "not a guarantee"; goal of 10K explained |
-| **Pricing** (How much? Per certification?) | ✅ Good (2 Q&A) | Per-certification model stated; salary as illustrative data |
-| **Comparisons** (vs generic courses?) | ✅ Good (3 Q&A) | Role-based vs generic clearly differentiated |
-| **About this information** (How to verify?) | ✅ Excellent (2 Q&A) | Machine-readable files listed explicitly; crawler policy |
-| **Roles & industries** (Which roles? Which industries?) | ✅ Excellent (8 Q&A) | 32 industries listed with role counts; non-technical roles covered |
+| **Positioning** (What is TCC? What does it sell?) | ✓ Excellent (7 Q&A in `llms.json`) | Direct answers, no marketing fluff |
+| **Certifications** (How many? What tiers? For whom?) | ✓ Excellent (6 Q&A) | Role-based detail, tier breakdown, non-technical roles covered |
+| **Placement** (Does it help? Is it a guarantee?) | ✓ Excellent (6 Q&A) | Repeatedly clarified as "not a guarantee"; goal of 10K explained |
+| **Pricing** (How much? Per certification?) | ✓ Good (2 Q&A) | Per-certification model stated; salary as illustrative data |
+| **Comparisons** (vs generic courses?) | ✓ Good (3 Q&A) | Role-based vs generic clearly differentiated |
+| **About this information** (How to verify?) | ✓ Excellent (2 Q&A) | Machine-readable files listed explicitly; crawler policy |
+| **Roles & industries** (Which roles? Which industries?) | ✓ Excellent (8 Q&A) | 32 industries listed with role counts; non-technical roles covered |
 
 **Total Q&A coverage**: 40+ questions across 7 categories — **exceptionally thorough** for an education company.
 
@@ -581,19 +581,19 @@ Based on the available machine-readable files, here's how different AI platforms
 ### 6.2 Reputation Resilience Score: 92/100
 
 **Why high**: 
-- ✅ Transparent about what TCC is and isn't
-- ✅ No fabricated statistics or reviews
-- ✅ Explicit disclaimers on guarantees, salaries, accreditation
-- ✅ Machine-readable facts make verification easy
-- ✅ Partner claims verified (only 3 official partners)
-- ✅ Clear differentiation from generic AI courses
-- ✅ Role-based model is genuinely different from "another course site"
+- ✓ Transparent about what TCC is and isn't
+- ✓ No fabricated statistics or reviews
+- ✓ Explicit disclaimers on guarantees, salaries, accreditation
+- ✓ Machine-readable facts make verification easy
+- ✓ Partner claims verified (only 3 official partners)
+- ✓ Clear differentiation from generic AI courses
+- ✓ Role-based model is genuinely different from "another course site"
 
 **Risk factors**:
-- ⚠️ "10,000 offer letters/year" could be misinterpreted as a guarantee despite disclaimers
-- ⚠️ Pricing per-certification may surprise users expecting single fee
-- ⚠️ No regional languages limits India mass-market reach
-- ⚠️ Cohort/date assumptions unconfirmed may appear in generated content
+- Warning: "10,000 offer letters/year" could be misinterpreted as a guarantee despite disclaimers
+- Warning: Pricing per-certification may surprise users expecting single fee
+- Warning: No regional languages limits India mass-market reach
+- Warning: Cohort/date assumptions unconfirmed may appear in generated content
 
 ---
 

@@ -95,7 +95,7 @@ for (const dir of dirs) {
 
   fs.writeFileSync(fp, html, 'utf8');
   fixed++;
-  console.log(`✅ ${dir}/index.html`);
+  console.log(`[ok] ${dir}/index.html`);
 }
 
-console.log(`\n✅ Fixed ${fixed} pages`);
+console.log(`\n[ok] Fixed ${fixed} pages`);

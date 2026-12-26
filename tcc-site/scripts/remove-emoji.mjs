@@ -9,7 +9,7 @@
  * roadmap assets. Vendor bundles under wp-content are left untouched.
  *
  * Typography (arrows, checks, crosses, © ® ™) is kept. Picture emoji such as
- * ✅ 🚀 👉 🔹 are removed; semantic checks become plain ✓ / ✗ marks.
+ * Picture emoji are removed; semantic checks become plain ✓ / ✗ marks.
  */
 
 import fs from 'node:fs';
@@ -41,10 +41,10 @@ const PLACEHOLDER_TO_CHAR = new Map(PLACEHOLDERS.map(([ch, ph]) => [ph, ch]));
 /* Replacements that keep the meaning of a frequent mark without the emoji. */
 function normaliseMarks(text) {
   return text
-    .replace(/✅/g, '✓')
-    .replace(/✔/g, '✓')
-    .replace(/❌/g, '✗')
-    .replace(/[↖↗↘↙↩⤵]/g, '→');
+    .replace(/\u2705/g, '✓')
+    .replace(/\u2714/g, '✓')
+    .replace(/\u274C/g, '✗')
+    .replace(/[\u2196\u2197\u2198\u2199\u21A9\u2935]/g, '→');
 }
 
 /* Numeric entities for emoji, e.g. &#128640; or &#x1F680;. */
@@ -62,7 +62,7 @@ function stripText(text) {
   let out = stripEmojiEntities(normaliseMarks(text));
 
   /* Protect typographic marks so their variation selector can be removed
-     without losing the base character (e.g. ™️ -> ™). */
+     without losing the base character (e.g. trademark sign with variation selector -> plain ™). */
   for (const [ch, ph] of PLACEHOLDERS) out = out.split(ch).join(ph);
 
   let count = 0;
