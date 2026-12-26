@@ -1178,6 +1178,44 @@
       html[data-theme="light"] .eligibility-form label { color: rgba(10,10,10,0.68); }
       html[data-theme="light"] .eligibility-form input, html[data-theme="light"] .eligibility-form select { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
 
+      /* Companies hub: align breadcrumbs, hero, sections and footer to the
+         same 18px phone / 40px tablet-and-desktop gutter, and trim the stacked
+         header offset and hero top padding. */
+      .main-scroll > .content-wrap.prep-companies-hub {
+        padding-bottom: 0;
+      }
+      .main-scroll > .mobile-header {
+        padding-left: max(18px, env(safe-area-inset-left, 0px)) !important;
+        padding-right: max(18px, env(safe-area-inset-right, 0px)) !important;
+      }
+      .prep-companies-hub .prep-crumbs {
+        max-width: 1436px;
+        padding: 16px 18px 0;
+      }
+      .prep-companies-hub .prep-hero {
+        padding: 24px 18px 32px;
+      }
+      .prep-companies-hub + .footer {
+        padding: 32px 18px calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+      .prep-companies-hub + .footer > * {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      @media (min-width: 768px) {
+        .prep-companies-hub .prep-crumbs {
+          max-width: 1480px;
+          padding: 32px 40px 0;
+        }
+        .prep-companies-hub .prep-hero {
+          padding: 32px 40px 48px;
+        }
+        .prep-companies-hub + .footer {
+          padding: 40px 40px 30px;
+        }
+      }
+
     </style>
     <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
     <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
@@ -1232,7 +1270,7 @@
             <button class="mobile-cta" type="button" onclick="window.location.href='/prep+/'">Prep+</button>
           </div>
         </header>
-        <div class="content-wrap">
+        <div class="content-wrap prep-companies-hub">
           <nav class="prep-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/prep+/">Prep+</a><span class="sep">/</span><span>Companies</span></nav>
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>

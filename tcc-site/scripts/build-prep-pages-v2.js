@@ -240,6 +240,47 @@ const ROUND_CSS = `
       html[data-theme="light"] .eligibility-form input, html[data-theme="light"] .eligibility-form select { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
 `;
 
+/* ── companies hub: one page gutter and steady rhythm from header to footer ── */
+const HUB_CSS = `
+      /* Companies hub: align breadcrumbs, hero, sections and footer to the
+         same 18px phone / 40px tablet-and-desktop gutter, and trim the stacked
+         header offset and hero top padding. */
+      .main-scroll > .content-wrap.prep-companies-hub {
+        padding-bottom: 0;
+      }
+      .main-scroll > .mobile-header {
+        padding-left: max(18px, env(safe-area-inset-left, 0px)) !important;
+        padding-right: max(18px, env(safe-area-inset-right, 0px)) !important;
+      }
+      .prep-companies-hub .prep-crumbs {
+        max-width: 1436px;
+        padding: 16px 18px 0;
+      }
+      .prep-companies-hub .prep-hero {
+        padding: 24px 18px 32px;
+      }
+      .prep-companies-hub + .footer {
+        padding: 32px 18px calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+      .prep-companies-hub + .footer > * {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      @media (min-width: 768px) {
+        .prep-companies-hub .prep-crumbs {
+          max-width: 1480px;
+          padding: 32px 40px 0;
+        }
+        .prep-companies-hub .prep-hero {
+          padding: 32px 40px 48px;
+        }
+        .prep-companies-hub + .footer {
+          padding: 40px 40px 30px;
+        }
+      }
+`;
+
 /* ── nominative company mark renderer ────────────────────────────────────
  * Company marks are identification only. TCC is unaffiliated with every
  * employer listed and no endorsement is implied. Logos are rendered as-is in
@@ -324,7 +365,7 @@ function rosterIndex() {
     editions: c.practice.years.length
   }));
 
-  const body = `        <div class="content-wrap">
+  const body = `        <div class="content-wrap prep-companies-hub">
           <nav class="prep-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/prep+/">Prep+</a><span class="sep">/</span><span>Companies</span></nav>
           <section class="prep-hero">
             <div class="grid-bg" aria-hidden="true"></div>
@@ -470,7 +511,7 @@ ${require('../data/prep-papers.js').REFERENCE_PAPERS.map(
       })();
     </script>`;
 
-  return withAssets(page({ url, title, description: desc, graph, body, extraScript, extraCss: ROUND_CSS, activeNav: 'prep', ogImage: '/assets/img/og/companies/index.svg', dateModified: BUILD_DATE }), url);
+  return withAssets(page({ url, title, description: desc, graph, body, extraScript, extraCss: ROUND_CSS + HUB_CSS, activeNav: 'prep', ogImage: '/assets/img/og/companies/index.svg', dateModified: BUILD_DATE }), url);
 }
 
 /* ───────────────────────────────────────────────────────────────────────── *
