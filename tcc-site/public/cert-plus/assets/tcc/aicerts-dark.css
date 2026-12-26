@@ -208,7 +208,6 @@ a:hover { color: #fff; }
   border-top: 1px solid rgba(255, 255, 255, .06);
   border-bottom: 1px solid rgba(255, 255, 255, .06);
 }
-.ai-certification-build > .container { max-width: 1400px; }
 .ai-certification-build .ai-header { max-width: 1020px; margin-inline: auto; }
 body.certplus-shell .ai-certification-build .section-title {
   color: #F4ECDC !important;
@@ -229,7 +228,7 @@ body.certplus-shell .ai-certification-build .section-title {
 .ai-certification-build .architect-tab-container { overflow: hidden; }
 .ai-certification-build .ai-architect-tab {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   justify-content: flex-start;
   flex-wrap: nowrap;
   overflow-x: auto;
@@ -523,7 +522,6 @@ body.certplus-shell .ai-certification-build .section-title {
 /* Phone: tray wraps and centres under the copy. */
 @media (max-width: 767px) {
   .ai-certification-build { padding-block: 40px 36px !important; }
-  .ai-certification-build > .container { padding-inline: 12px; }
   .ai-certification-build .ai-header { margin-bottom: 4px; }
   body.certplus-shell .ai-certification-build .section-title { font-size: clamp(27px, 7vw, 33px); margin-bottom: 12px; }
   .ai-certification-build .section-description { font-size: 15px; line-height: 1.5; margin-bottom: 24px; }
@@ -1313,11 +1311,11 @@ body.certplus-shell .h2_blog_resource_tabs .nav-link {
   min-height: 44px;
 }
 
-/* Bootstrap's negative row gutters need matching container padding so
-   feature rows (g-4/g-5 = 24px) do not spill past the shell content column. */
-@media (min-width: 768px) {
-  body.certplus-shell .container {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
+/* One page-wide gutter and container scale for every /cert-plus/ section:
+   16px min on phones, scaling to 32px on tablet/desktop, with the same
+   1400px content cap so all sections line up left and right. */
+body.certplus-shell .container {
+  max-width: 1400px;
+  padding-left: clamp(16px, 3.5vw, 32px);
+  padding-right: clamp(16px, 3.5vw, 32px);
 }
