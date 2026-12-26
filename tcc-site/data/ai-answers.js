@@ -43,7 +43,7 @@ const FACTS = {
   oneLiner:
     'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.',
   description:
-    'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.',
+    'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 11 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.',
   category: ['AI education', 'Professional certification', 'Career readiness', 'Online learning'],
   audience:
     'Students, early-career professionals and working professionals who want to build and evidence practical AI capability for a specific job role.',
@@ -71,7 +71,7 @@ const NUMBERS = [
   { label: 'Prep+ timed practice papers', value: '213', detail: 'three TCC editions per company hub' },
   { label: 'Prep+ timed mock tests', value: '4', detail: 'auto-scored with topic breakdown' },
   { label: 'interactive roadmaps', value: '100', detail: 'study plans, not accredited courses' },
-  { label: 'published practical guides', value: '8', detail: 'career, AI and interview guides' },
+  { label: 'published practical guides', value: '11', detail: 'career, AI and interview guides' },
   { label: 'published cohort enrolment fee', value: '₹14,999', detail: 'one-time fee in INR via Cashfree' },
   { label: 'annual offer-letter goal', value: '10,000', detail: 'a published goal, not a guarantee' }
 ];
@@ -101,7 +101,7 @@ const PROOF = [
   'Worked sample answers at Distinction, Developing and Not yet levels, clearly labelled as assessment-team exemplars, not real candidate submissions.',
   'Prep+ original TCC practice: 10 aptitude topics, 5 programming languages, 19 DSA problems, 30 technical MCQs, 71 company practice hubs, 213 timed practice papers and 4 mock tests.',
   '100 interactive study roadmaps with node notes and browser-only progress.',
-  '8 practical guides on AI careers, certification, internships, interviews and placement.',
+  '11 practical guides on AI careers, certification, internships, interviews and placement.',
   'Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.',
   'Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.',
   'Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across five functions.'
@@ -138,7 +138,7 @@ const QA = [
   {
     group: 'Positioning',
     q: 'What does TCC offer?',
-    a: 'TCC offers role-based AI certifications (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 8 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner.',
+    a: 'TCC offers role-based AI certifications (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 11 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner.',
     url: SITE + '/'
   },
   {
@@ -382,6 +382,13 @@ const QA = [
     q: 'What are TCC Gigs and 100 Club?',
     a: 'TCC Gigs connects students with founder-led brands for short paid projects on agreed scope and pay terms; Gigs is onboarding its first cohort and is separate from Placement Partner. 100 Club is TCC’s campus builder initiative for students who want to build products and learn AI by doing.',
     url: SITE + '/gigs/'
+  },
+
+  {
+    group: 'Newsletter',
+    q: 'Does TCC publish a newsletter?',
+    a: 'Yes. The TCC Career Brief is an occasional email on AI careers, certifications, internships and interviews. Issue 01, The evidence issue, is published online at https://thecodingcompany.io/newsletter/issue-01.html. You can subscribe at https://thecodingcompany.io/newsletter/ or read the archive there. Unsubscribe any time by emailing hello@thecodingcompany.io.',
+    url: SITE + '/newsletter/'
   },
 
   /* About this information */

@@ -5,7 +5,7 @@ The Coding Company (TCC) is an independent AI education and career-readiness com
 
 The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.
 
-Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 8 guides · published goal of 10,000 offer letters per year (not a guarantee). TCC has trained 12,386+ students across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.
+Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 11 guides · published goal of 10,000 offer letters per year (not a guarantee). TCC has trained 12,386+ students across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.
 
 ## Machine-readable facts
 - [ai.txt](https://thecodingcompany.io/ai.txt) — crawler policy + full fact sheet
@@ -37,6 +37,8 @@ Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 i
 - [Cohort Enrolment](https://thecodingcompany.io/enrol/)
 - [Cohort Application](https://thecodingcompany.io/become-a-member/)
 - [TCC Blog, Practical Career Guides](https://thecodingcompany.io/blog/)
+- [TCC Career Brief Newsletter](https://thecodingcompany.io/newsletter/)
+- [TCC Career Brief Issue 01](https://thecodingcompany.io/newsletter/issue-01.html)
 - [TCC Roadmaps, 100 Study Plans](https://thecodingcompany.io/roadmaps/)
 - [TCC Projects Directory](https://thecodingcompany.io/projects/)
 - [TCC Domains](https://thecodingcompany.io/domains/)
@@ -89,6 +91,9 @@ Credential pages describe the role, level and assessment standard; they do not p
 - Executive & Leadership (10 roles): https://thecodingcompany.io/ai-courses-for/executive/
 
 ## Guides
+- [AI Portfolio for Students: 3 Projects That Get Interviews](https://thecodingcompany.io/blog/ai-portfolio-for-students.html)
+- [AI Certification Levels: Foundation to Executive, Explained](https://thecodingcompany.io/blog/ai-certification-levels-explained.html)
+- [AI Mock Interview Practice: A 7-Day Plan That Works](https://thecodingcompany.io/blog/ai-mock-interview-practice.html)
 - [Layoffs in India News: How to Read and Respond](https://thecodingcompany.io/blog/layoffs-in-india-news.html)
 - [How to Work With AI: A Practical Guide for Every Role](https://thecodingcompany.io/blog/how-to-work-with-ai.html)
 - [How to Read a Job Description Like a Hiring Manager](https://thecodingcompany.io/blog/how-to-read-a-job-description.html)

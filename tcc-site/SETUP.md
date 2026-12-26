@@ -262,6 +262,18 @@ To publish a new article: add the body to `build-blog-articles.js` **and** the
 metadata entry to `blog-meta.cjs`, then run `npm run build:blog`. The hub,
 categories, feed and sitemap will all include it on the next build.
 
+## 4d. Newsletter pipeline
+
+`scripts/build-newsletter.mjs` generates `/newsletter/` and the first issue at
+`/newsletter/issue-01.html` (the TCC Career Brief). The signup form posts to
+`/api/forms` with `form_type=newsletter`, stores the address in `submissions`,
+and is handled by `public/assets/js/tcc-newsletter.js`; the blog hub uses the
+same form. The page says unsubscribe by emailing `hello@thecodingcompany.io`
+until an email provider is wired in.
+
+Run `npm run build:newsletter` after editing the issue copy, then
+`node scripts/build-sitemap.mjs` to add any new issue URL.
+
 ## 5. Notes
 
 - Passkeys are hashed with scrypt (`salt:hash` format) — never stored in plaintext.

@@ -55,7 +55,7 @@ const CAT_CSS = `
       .c-hero-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center 40%; opacity: 0.34; transform: scale(1.03); }
       .c-hero-veil { position: absolute; inset: 0; z-index: 1; background:
         linear-gradient(180deg, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0.88) 58%, #000000 100%),
-        radial-gradient(85% 78% at 18% 18%, rgba(0,87,222,0.30), transparent 62%); }
+        radial-gradient(85% 78% at 18% 18%, rgba(207, 169, 53,0.30), transparent 62%); }
       .c-hero-grid { position: absolute; inset: 0; z-index: 2; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(80% 70% at 50% 0%, #000 0%, transparent 78%); -webkit-mask-image: radial-gradient(80% 70% at 50% 0%, #000 0%, transparent 78%); }
       .c-hero-inner { position: relative; z-index: 3; max-width: 1400px; margin: 0 auto; }
       .crumbs { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.42); margin-bottom: 22px; flex-wrap: wrap; }
@@ -95,7 +95,7 @@ const POST_GRID_CSS = `
       .post-title { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.32; color: #fff; }
       .post-desc { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.65; }
       .post-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: rgba(255,255,255,0.42); }
-      .post-foot .go { color: #7fb4ff; font-weight: 600; }`;
+      .post-foot .go { color: #E7C766; font-weight: 600; }`;
 
 function postCard(p) {
   const href = p.href || `/blog/${p.file}`;

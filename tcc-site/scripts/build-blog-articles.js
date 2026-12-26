@@ -53,14 +53,14 @@ const ARTICLE_CSS = `
       .a-hero-bg { position: absolute; inset: 0; z-index: 0; background-size: cover; background-position: center 40%; opacity: 0.38; transform: scale(1.03); }
       .a-hero-veil { position: absolute; inset: 0; z-index: 1; background:
         linear-gradient(180deg, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0.88) 58%, #000000 100%),
-        radial-gradient(85% 78% at 18% 18%, rgba(0,87,222,0.30), transparent 62%); }
+        radial-gradient(85% 78% at 18% 18%, rgba(207, 169, 53,0.30), transparent 62%); }
       .a-hero-grid { position: absolute; inset: 0; z-index: 2; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(80% 70% at 50% 0%, #000 0%, transparent 78%); -webkit-mask-image: radial-gradient(80% 70% at 50% 0%, #000 0%, transparent 78%); }
       .a-hero-inner { position: relative; z-index: 3; max-width: 900px; margin: 0 auto; }
       .crumbs { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.42); margin-bottom: 22px; flex-wrap: wrap; }
       .crumbs a:hover { color: #fff; }
       .crumbs .sep { opacity: 0.4; }
       .crumbs .cur { color: rgba(255,255,255,0.7); }
-      .a-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #7fb4ff; background: rgba(0,100,255,0.1); border: 1px solid rgba(0,100,255,0.28); border-radius: 999px; padding: 8px 16px; margin-bottom: 20px; backdrop-filter: blur(8px); }
+      .a-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #E7C766; background: rgba(227, 194, 92,0.1); border: 1px solid rgba(227, 194, 92,0.28); border-radius: 999px; padding: 8px 16px; margin-bottom: 20px; backdrop-filter: blur(8px); }
       .a-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.045em; line-height: 1.06; font-size: clamp(30px, 4.6vw, 54px); color: #fff; }
       .a-title .accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
       .a-standfirst { margin-top: 20px; color: rgba(255,255,255,0.6); font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.7; max-width: 44em; }
@@ -75,22 +75,22 @@ const ARTICLE_CSS = `
       .a-body h3 { font-size: clamp(18px, 2vw, 21px); font-weight: 700; letter-spacing: -0.02em; color: #fff; margin-top: 38px; }
       .a-body p { color: rgba(255,255,255,0.68); font-size: 17px; line-height: 1.82; }
       .a-body strong, .a-body b { color: #fff; font-weight: 600; }
-      .a-body a { color: #7fb4ff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(127,180,255,0.35); transition: text-decoration-color 0.25s; }
-      .a-body a:hover { text-decoration-color: #7fb4ff; }
+      .a-body a { color: #E7C766; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(231, 199, 102,0.35); transition: text-decoration-color 0.25s; }
+      .a-body a:hover { text-decoration-color: #E7C766; }
       .a-body ul, .a-body ol { padding-left: 4px; display: flex; flex-direction: column; gap: 12px; }
       .a-body li { color: rgba(255,255,255,0.68); font-size: 17px; line-height: 1.75; padding-left: 26px; position: relative; }
-      .a-body ul li::before { content: ''; position: absolute; left: 4px; top: 12px; width: 7px; height: 7px; border-radius: 999px; background: #0064FF; box-shadow: 0 0 10px rgba(0,100,255,0.7); }
+      .a-body ul li::before { content: ''; position: absolute; left: 4px; top: 12px; width: 7px; height: 7px; border-radius: 999px; background: #E3C25C; box-shadow: 0 0 10px rgba(227, 194, 92,0.7); }
       .a-body ol { counter-reset: n; }
       .a-body ol li { padding-left: 40px; counter-increment: n; }
-      .a-body ol li::before { content: counter(n); position: absolute; left: 0; top: 1px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #7fb4ff; width: 26px; height: 26px; border-radius: 999px; background: rgba(0,100,255,0.12); border: 1px solid rgba(0,100,255,0.3); display: flex; align-items: center; justify-content: center; }
+      .a-body ol li::before { content: counter(n); position: absolute; left: 0; top: 1px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #E7C766; width: 26px; height: 26px; border-radius: 999px; background: rgba(227, 194, 92,0.12); border: 1px solid rgba(227, 194, 92,0.3); display: flex; align-items: center; justify-content: center; }
       .a-body hr { border: 0; border-top: 1px solid rgba(255,255,255,0.09); margin: 46px 0; }
       .a-lede { font-size: 20px !important; line-height: 1.75 !important; color: rgba(255,255,255,0.78) !important; }
 
-      .a-callout { border: 1px solid rgba(0,100,255,0.28); background: linear-gradient(140deg, rgba(0,87,222,0.13), rgba(0,87,222,0.02)); border-radius: 18px; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; }
-      .a-callout .co-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #7fb4ff; }
+      .a-callout { border: 1px solid rgba(227, 194, 92,0.28); background: linear-gradient(140deg, rgba(207, 169, 53,0.13), rgba(207, 169, 53,0.02)); border-radius: 18px; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px; }
+      .a-callout .co-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: #E7C766; }
       .a-callout p { font-size: 16px !important; color: rgba(255,255,255,0.74) !important; line-height: 1.72 !important; }
 
-      .a-quote { border-left: 2px solid #0064FF; padding: 6px 0 6px 24px; }
+      .a-quote { border-left: 2px solid #E3C25C; padding: 6px 0 6px 24px; }
       .a-quote p { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: italic; font-size: clamp(20px, 2.4vw, 26px) !important; line-height: 1.45 !important; color: rgba(255,255,255,0.86) !important; }
 
       .a-stats { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -101,7 +101,7 @@ const ARTICLE_CSS = `
 
       .a-phases { display: flex; flex-direction: column; gap: 14px; }
       .a-phase { display: flex; gap: 18px; border: 1px solid rgba(255,255,255,0.09); background: rgba(255,255,255,0.03); border-radius: 16px; padding: 22px 24px; }
-      .a-phase .ph-n { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: #7fb4ff; flex-shrink: 0; padding-top: 3px; letter-spacing: 0.1em; }
+      .a-phase .ph-n { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: #E7C766; flex-shrink: 0; padding-top: 3px; letter-spacing: 0.1em; }
       .a-phase .ph-t { font-size: 16.5px; font-weight: 700; color: #fff; letter-spacing: -0.01em; margin-bottom: 6px; }
       .a-phase .ph-d { font-size: 15px !important; color: rgba(255,255,255,0.6) !important; line-height: 1.7 !important; }
       .a-phase .ph-d { margin: 0 !important; }
@@ -119,10 +119,10 @@ const ARTICLE_CSS = `
       .a-faq summary { list-style: none; cursor: pointer; padding: 22px 44px 22px 0; position: relative; font-size: 17.5px; font-weight: 600; color: #fff; letter-spacing: -0.015em; line-height: 1.45; }
       .a-faq summary::-webkit-details-marker { display: none; }
       .a-faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.45); transition: transform 0.3s; }
-      .a-faq details[open] summary::after { content: '−'; color: #7fb4ff; }
+      .a-faq details[open] summary::after { content: '−'; color: #E7C766; }
       .a-faq details p { padding: 0 0 24px; color: rgba(255,255,255,0.62); font-size: 16px; line-height: 1.78; margin: 0; }
 
-      .a-cta { border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(140deg, rgba(0,87,222,0.16), rgba(0,0,0,0.4)); border-radius: 22px; padding: 40px 34px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+      .a-cta { border: 1px solid rgba(255,255,255,0.1); background: linear-gradient(140deg, rgba(207, 169, 53,0.16), rgba(0,0,0,0.4)); border-radius: 22px; padding: 40px 34px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
       .a-cta .ct-t { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(24px, 3vw, 34px); line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
       .a-cta .ct-d { color: rgba(255,255,255,0.58); font-size: 15.5px; line-height: 1.72; }
       .a-cta .ct-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
@@ -133,7 +133,7 @@ const ARTICLE_CSS = `
       .a-rel .rl-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
       .a-rel .rl-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.34; color: #fff; }
       .a-rel .rl-desc { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.62; }
-      .a-rel .rl-go { margin-top: auto; padding-top: 12px; color: #7fb4ff; font-weight: 600; font-size: 14px; }
+      .a-rel .rl-go { margin-top: auto; padding-top: 12px; color: #E7C766; font-weight: 600; font-size: 14px; }
 
       @media (prefers-reduced-motion: reduce) {
         .reveal { opacity: 1 !important; transform: none !important; }
@@ -258,6 +258,7 @@ function render(a) {
     <meta name="twitter:title" content="${a.seoTitle}" />
     <meta name="twitter:description" content="${a.description}" />
     <meta name="twitter:image" content="${img}" />
+    <meta name="twitter:url" content="${url}" />
     <link rel="alternate" type="application/rss+xml" title="TCC Blog, AI Courses, Certifications & Placement" href="/feed.xml" />
     <link rel="icon" type="image/x-icon" href="../favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/tcc-favicon-32.png" />
@@ -409,6 +410,435 @@ ${NAV}
 /* ══════════════════════ ARTICLES ══════════════════════ */
 
 const ARTICLES = [
+  /* ── AI portfolio for students ── */
+  {
+    file: 'ai-portfolio-for-students.html',
+    crumb: 'AI Portfolio for Students',
+    tag: 'Internships',
+    date: '2026-12-26',
+    dateLabel: '26 December 2026',
+    readTime: 9,
+    wordCount: 1545,
+    image: 'hero-people-work.jpg',
+    seoTitle: 'AI Portfolio for Students: 3 Projects That Get Interviews',
+    titlePlain: 'AI Portfolio for Students: 3 Projects That Get Interviews',
+    h1: 'An AI portfolio that gets <span class="accent">past the screenshot</span>.',
+    description:
+      'A practical guide for students: three deployed AI projects, the write-up that makes them legible, and how to turn them into an internship application.',
+    standfirst:
+      'A reviewer gives a student portfolio seconds. Three deployed projects, each with a clear problem and an honest write-up, do more for an internship application than a wall of certificates.',
+    keywords: ['AI portfolio', 'student portfolio', 'AI projects for students', 'AI internship portfolio', 'how to build an AI portfolio', 'portfolio for internships'],
+    about: ['AI portfolio', 'Internships', 'Students', 'Hiring'],
+    mentions: [
+      { name: 'AI courses by industry', url: `${SITE}/ai-courses-for/` },
+      { name: 'TCC careers and internships', url: `${SITE}/careers/`, type: 'WebPage' },
+    ],
+    body: [
+      {
+        html: `<p class="a-lede">A student portfolio has one job: let a busy reviewer confirm, in under a minute, that you can turn a real problem into something that works. Three deployed projects do that better than ten certificates, and they are easier to explain than most students expect.</p>`,
+      },
+      { h2: 'What a reviewer is actually asking', id: 'what-reviewers-ask' },
+      {
+        html: `<p>A resume says you have heard of a tool. A portfolio shows what you did with it. When someone screening internship applications opens your link, they are asking three silent questions: what problem did you choose, what did you decide when the obvious answer was wrong, and can I open the result without installing anything?</p>`,
+      },
+      {
+        html: `<p>If the link is a folder of notebooks, they stop. If it is a wall of course certificates, they already know what a certificate proves. If it is a working tool with a short write-up, they keep reading.</p>`,
+      },
+      {
+        html: `<div class="a-callout reveal"><div class="co-label">The evidence chain</div><p>A real user, a working artifact, a decision you can defend, and a test you can describe. Every project below is built to produce all four.</p></div>`,
+      },
+      {
+        html: `<div class="a-flag">
+          <div class="fl bad reveal"><strong class="fl-h">Screenshot in a PDF</strong><p>The reviewer cannot click it, cannot inspect it, and cannot tell whether it ever ran. It reads as a mock-up until proven otherwise.</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Live link with a README</strong><p>It opens in a browser, the README explains who it is for, and the repository shows how it was built and tested.</p></div>
+        </div>`,
+      },
+      { h2: 'Pick one role before you pick project one', id: 'pick-one-role' },
+      {
+        html: `<p>Portfolios are judged against a target. "AI projects" is not a target. "AI-assisted financial analysis", "marketing operations for a small team" and "document workflows for a college office" are targets. The role decides what your three projects should prove.</p>`,
+      },
+      {
+        html: `<p>Start with a role you can name and a user you can reach: a club, a family business, a lecturer's reading list, a society's event sign-up. You do not need a company to find a real problem. You need one real person who would notice if the tool disappeared. If you are unsure which roles exist in your field, start with the <a href="/ai-courses-for/">industry hubs</a>.</p>`,
+      },
+      { h2: 'Project 1: a small workflow tool for a real task', id: 'project-one' },
+      {
+        html: `<p>The first project should be almost boring. Pick a task a friend or a local organisation repeats every week, then build a small tool that turns messy input into a clear output. Examples: turning meeting notes into action items with owners; turning a folder of PDFs into a labelled index; drafting a standard reply that a human still reviews before sending.</p>`,
+      },
+      {
+        html: `<p>Keep the scope narrow: one input, one output, one user. Add one AI step where it earns its place, not because the brief says AI. A working one-page tool that a classmate uses beats a sprawling platform nobody can open. Your README should answer who this is for, what goes in, what comes out, where the AI step sits, and what the user still has to check.</p>`,
+      },
+      { h2: 'Project 2: a question-answering tool over real documents', id: 'project-two' },
+      {
+        html: `<p>The second project proves judgement. Build a tool that answers questions from a small set of documents you are allowed to use, such as a college handbook, a public scheme's guidelines or your own notes. Then make it behave honestly: cite the passage it used, say "not found" when the answer is not there, and refuse to guess.</p>`,
+      },
+      {
+        html: `<p>Test it on ten questions, including three you know the documents cannot answer. Record the failures in a short table: the question, what the tool said, and what it should have said. That table is the most valuable part of the project because it shows you understand evaluation, not just generation. Reviewers trust candidates who can name what their system gets wrong.</p>`,
+      },
+      { h2: 'Project 3: something that shows you can ship', id: 'project-three' },
+      {
+        html: `<p>The third project is about finishing. Choose something small enough to finish in a week or two: a browser tool, a simple API with one page, or a spreadsheet-and-script tool a team can run from a shared link. Deploy it, write setup steps that work on another computer, and hand it to at least one real user.</p>`,
+      },
+      {
+        html: `<p>If you can show honest usage evidence, include it. "Used by four members of our placement cell for two weeks" is useful. If nobody used it yet, say that and describe the feedback you collected when you walked one person through it. Do not invent numbers; interviewers will ask how you measured them.</p>`,
+      },
+      { h2: 'The write-up is part of the project', id: 'write-up' },
+      {
+        html: `<p>Each project gets a 150-word case study at the top of its README and a one-line description on your resume. Use the same shape every time:</p>`,
+      },
+      {
+        html: `<ol>
+          <li><strong>Problem.</strong> One sentence, with a named user.</li>
+          <li><strong>What you built.</strong> One sentence, concrete enough to picture.</li>
+          <li><strong>One decision.</strong> What you chose and why the alternative was worse.</li>
+          <li><strong>One failure.</strong> What did not work and what you changed after it failed.</li>
+          <li><strong>How to check.</strong> Live link, demo instructions if needed, tests or a sample input.</li>
+        </ol>`,
+      },
+      {
+        html: `<p>Then link all three from a single page with your email and phone. A reviewer should never have to hunt through your profile to find the work.</p>`,
+      },
+      { h2: 'Be exact about AI assistance', id: 'ai-assistance' },
+      {
+        html: `<p>If you used an AI assistant to write code, say which parts and what you checked. That is not a weakness; it is how the work is done now. What matters is that you can explain every line you submit and that your commit history is not one file dumped on the last day.</p>`,
+      },
+      {
+        html: `<div class="a-quote reveal"><p>"I used an assistant to draft the parsing function. I rewrote the error handling after it failed on empty input, and I tested three cases before running it."</p></div>`,
+      },
+      {
+        html: `<p>A short disclosure in the README beats an interviewer discovering the gap live. Also keep the parts you did yourself visible: the schema you designed, the questions you chose for evaluation, and the manual test you ran when the model was unavailable.</p>`,
+      },
+      { h2: 'What to leave out', id: 'leave-out' },
+      {
+        html: `<ul>
+          <li><strong>A wall of course certificates.</strong> Put at most one relevant credential near the top of your resume; let the projects carry the page.</li>
+          <li><strong>Tutorial clones with a new colour scheme.</strong> If you followed a tutorial, say so and add something the tutorial did not have.</li>
+          <li><strong>Broken or gated links.</strong> Every project link should open in a clean browser session without a login request.</li>
+          <li><strong>Invented metrics.</strong> "Saves ten hours a week" needs a measurement. "Used by our club for two weeks" is enough if true.</li>
+          <li><strong>A long list of tools.</strong> Reviewers care what you did with them, not which models you have tried.</li>
+        </ul>`,
+      },
+      { h2: 'Turn the portfolio into an internship application', id: 'apply' },
+      {
+        html: `<p>Once the three projects are live, applying becomes short. Write a four-line email: the role, one relevant project link, one sentence on why you chose it, and one clear ask. Attach a one-page resume only if the listing asks for one.</p>`,
+      },
+      {
+        html: `<p>If you are applying to TCC, internships are open to students and early-career candidates. There are <strong>2-month college internships and other internships</strong> across Inside Sales, Marketing, Revenue Operations, Human Resources, and Accounts &amp; Finance. Email <a href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a> with the function and the word "Internship" in the subject line, your CV, and one link or file that shows your work. Say whether you want the 2-month college internship or another internship. Full details are on the <a href="/careers/">careers page</a>.</p>`,
+      },
+      {
+        html: `<div class="a-cta reveal"><div class="ct-t">Show what you can build, then ask for the work.</div><p class="ct-d">TCC hires for 2-month college internships and other internships across five functions. Apply by email with one link to your work.</p><div class="ct-row"><a class="btn btn-sm" href="/careers/">See internships at TCC</a><a class="btn btn-ghost btn-sm" href="/blog/how-to-get-ai-internship-2026.html">Read the internship roadmap</a></div></div>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'How many projects should an AI portfolio have?',
+        a: 'Three deployed projects is enough for most student portfolios: a small workflow tool for a real task, a document question-answering tool with honest evaluation, and one shipped project with a live link and setup instructions. Three clear projects are stronger than ten unfinished ones.',
+      },
+      {
+        q: 'Do I need to know how to code to build an AI portfolio?',
+        a: 'Not for every role. Some roles can show value with spreadsheets, no-code tools and a documented workflow. Technical roles usually need a public repository and working code. The important thing is that the artifact is live, explainable and tested, whatever stack you use.',
+      },
+      {
+        q: 'Should I disclose AI assistance in my portfolio?',
+        a: 'Yes. Name which parts the assistant helped with and what you checked, changed or tested yourself. A precise disclosure shows judgement and protects you in the interview, where you will be asked to explain your own work.',
+      },
+      {
+        q: 'What if nobody is using my project yet?',
+        a: 'Say so, and show the feedback from walking one real person through it. Honest usage evidence, even one user for a week, is stronger than invented numbers. Never claim usage you cannot describe.',
+      },
+      {
+        q: 'How do I share my portfolio in an internship application?',
+        a: 'Use one link that opens a short page with your three projects, each with a live URL and a 150-word case study. In the application email, point to the project most relevant to the role instead of attaching a large file.',
+      },
+    ],
+    cta: {
+      title: 'Show what you can build, then ask for the work.',
+      desc: 'TCC hires for 2-month college internships and other internships across five functions. Apply by email with one link to your work.',
+      primary: 'See internships at TCC',
+      primaryHref: '/careers/',
+      secondary: 'Read the internship roadmap',
+      secondaryHref: '/blog/how-to-get-ai-internship-2026.html',
+    },
+    related: [
+      { tag: 'Internships', title: 'How to Get an AI Internship in 2026', desc: 'A step-by-step route from zero to a first AI internship: skills, portfolio, outreach and interviews.', href: '/blog/how-to-get-ai-internship-2026.html' },
+      { tag: 'AI at Work', title: 'How to Work With AI', desc: 'A practical workflow for using AI on real tasks, with review, verification and ownership.', href: '/blog/how-to-work-with-ai.html' },
+      { tag: 'AI Courses', title: 'AI Certification Levels: Foundation to Executive, Explained', desc: 'What each level proves, what it does not, and how to choose the one that matches your scope.', href: '/blog/ai-certification-levels-explained.html' },
+    ],
+  },
+
+  /* ── AI certification levels ── */
+  {
+    file: 'ai-certification-levels-explained.html',
+    crumb: 'AI Certification Levels',
+    tag: 'AI Courses',
+    date: '2026-12-26',
+    dateLabel: '26 December 2026',
+    readTime: 9,
+    wordCount: 1509,
+    image: 'hero-chip.jpg',
+    seoTitle: 'AI Certification Levels: Foundation to Executive, Explained',
+    titlePlain: 'AI Certification Levels: Foundation to Executive, Explained',
+    h1: 'AI certification levels, <span class="accent">matched to your scope</span>.',
+    description:
+      'What Foundation, Practitioner, Strategist and Executive levels prove, what they do not, and how to choose the tier that matches the work you can evidence.',
+    standfirst:
+      'A certification is only useful if its level matches the decisions you actually make. Here is what each tier proves, what it does not, and how to choose without over- or under-claiming.',
+    keywords: ['AI certification levels', 'AI certification Foundation Practitioner Strategist Executive', 'which AI certification level', 'role-based AI certification', 'AI certification for professionals', 'TCC CERT+ levels'],
+    about: ['AI certification', 'Career development', 'Professional development', 'TCC CERT+'],
+    mentions: [
+      { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
+      { name: 'TCC assessment rubric', url: `${SITE}/verify/rubric/`, type: 'WebPage' },
+      { name: 'AI courses by industry', url: `${SITE}/ai-courses-for/` },
+    ],
+    body: [
+      {
+        html: `<p class="a-lede">Job descriptions rarely name a credential. They describe a scope of responsibility: produce a report, own a workflow, set policy for a team, or decide where the budget goes. TCC CERT+ labels its four levels by that scope — Foundation, Practitioner, Strategist and Executive — so you can match the certification to the decisions you already make or are preparing to make.</p>`,
+      },
+      { h2: 'A level describes scope, not seniority', id: 'scope' },
+      {
+        html: `<p>Two people can share a job title and still need different AI credentials. A new analyst and a department head may both be asked to "use AI at work", but the analyst needs to produce trustworthy work products, while the head needs to decide which tools and controls the department should adopt. That is why a role-based ladder has levels.</p>`,
+      },
+      {
+        html: `<p>TCC CERT+ runs four levels: Foundation, Practitioner, Strategist and Executive. They are meant to match the scope of work you can evidence, not to replace your job title or years of experience.</p>`,
+      },
+      { h2: 'Foundation: use AI safely on core tasks', id: 'foundation' },
+      {
+        html: `<p>Foundation assumes no prior AI or coding background. It is about becoming productive with AI on the tasks the role already includes: drafting, summarising, structuring data, checking output, protecting sensitive information and disclosing tool use appropriately.</p>`,
+      },
+      {
+        html: `<p><strong>What it should prove:</strong> you can complete a real, bounded task with an AI step, show how you checked the result, and explain where the tool should not be trusted. <strong>What it does not prove:</strong> that you can design a team-wide workflow or make investment decisions. A Foundation artifact is usually a single working output with a clear before-and-after.</p>`,
+      },
+      {
+        html: `<p><strong>Who it fits:</strong> students, career starters, professionals whose role is only starting to include AI, and anyone returning to the tools after a break. Choose it when your evidence is one good deliverable, not a system.</p>`,
+      },
+      { h2: 'Practitioner: build repeatable workflows', id: 'practitioner' },
+      {
+        html: `<p>Practitioner is about applied role workflows. The difference from Foundation is repeatability. Instead of doing one task with AI, you build a workflow someone else can run, with inputs, checks, expected outputs and failure cases.</p>`,
+      },
+      {
+        html: `<p><strong>What it should prove:</strong> you can take a recurring process, design an AI-assisted workflow around it, compare the result with the old way, and show that the workflow survives normal variation. The artifact is often a small tool, a documented procedure with templates, or a tested prompt set with evaluation notes. The important word is measured: not "it feels faster", but what you tracked and what changed.</p>`,
+      },
+      {
+        html: `<p><strong>Who it fits:</strong> professionals with a year or two of experience in the role who are trusted with a process. Choose it when you can point to a workflow you own.</p>`,
+      },
+      { h2: 'Strategist: design AI adoption for a team', id: 'strategist' },
+      {
+        html: `<p>Strategist is for senior individual contributors and leads who are accountable for how a team or function uses AI, not just their own output. The work shifts from doing to designing: choosing where AI fits, setting evaluation criteria, identifying data-handling and quality risks, and planning the roll-out.</p>`,
+      },
+      {
+        html: `<p><strong>What it should prove:</strong> you can produce a credible adoption plan with a pilot, success measures, failure modes, training needs and guardrails. A good artifact includes what you would not automate and why. That restraint signals judgement, not weakness.</p>`,
+      },
+      {
+        html: `<p><strong>Who it fits:</strong> people who already influence how others work, or who have been asked to lead an AI pilot. Choose it when the evidence you can show is a plan and a decision, not only a personal tool.</p>`,
+      },
+      { h2: 'Executive: strategy, governance and investment', id: 'executive' },
+      {
+        html: `<p>Executive is about decisions that shape an organisation: which AI investments to back, how to govern risk and compliance, how roles and skills change, and how to know whether a programme is working. The credential should show you can reason about trade-offs across functions, not that you can build the tool yourself.</p>`,
+      },
+      {
+        html: `<p><strong>What it should prove:</strong> you can frame a portfolio choice, ask for the right evidence, set boundaries and communicate a decision to a board or leadership group. A strong artifact is a structured decision memo with assumptions, risks, costs and a stop condition.</p>`,
+      },
+      {
+        html: `<p><strong>Who it fits:</strong> managers, directors and senior leaders with budget or policy responsibility. Choose it when your work is setting direction, not shipping features.</p>`,
+      },
+      { h2: 'How to choose your tier in four questions', id: 'choose' },
+      {
+        html: `<div class="a-phases">
+          <div class="a-phase reveal"><div class="ph-n">01</div><div><div class="ph-t">What decisions do you own today?</div><p class="ph-d">If you decide your own tasks, Foundation. If you own a recurring process, Practitioner. If you set how a team works, Strategist. If you set policy, budget or governance, Executive.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">02</div><div><div class="ph-t">Who relies on your output?</div><p class="ph-d">If the answer is "me and my manager", look at the early tiers. If a team cannot start its week without your output, your scope is higher. Scope is visible in who is blocked when you are away.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">03</div><div><div class="ph-t">What can you show today?</div><p class="ph-d">Pick one real artifact from the last few months. Find the tier where that artifact would be strong, not merely acceptable. Choose a stretch tier only if you can produce evidence at that level in the assessment.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">04</div><div><div class="ph-t">Where is your evidence thin?</div><p class="ph-d">If you can use a tool but cannot evaluate it, you may need a lower-tier task with stronger measurement. If you can run a workflow but cannot explain the risk, look at Strategist. Choose where the gap is small enough to close.</p></div></div>
+        </div>`,
+      },
+      {
+        html: `<div class="a-callout reveal"><div class="co-label">A simple rule</div><p>Choose the level where your evidence is already close, then use the assessment to find the gap. Picking too high produces a rejected artifact and little learning. Picking too low wastes time.</p></div>`,
+      },
+      { h2: 'How tiers stay comparable across 70+ certifications', id: 'comparable' },
+      {
+        html: `<p>TCC CERT+ applies the same four-tier ladder across its role-based certifications, covering 262 validated job roles across 32 industries. That consistency helps a manager compare a Practitioner-level credential in one function with the same level in another, while keeping the role itself specific.</p>`,
+      },
+      {
+        html: `<p>The ladder is not a promise of promotion. It makes the scope of your capability legible. Assessment follows a published rubric — 100 marks, pass 60 overall with no criterion below 40% of its weight — and credentials are verifiable and valid for three years. Those rules matter because they keep the level meaningful. You can read the <a href="/verify/rubric/">assessment rubric</a> before choosing.</p>`,
+      },
+      { h2: 'Three mistakes that make levels meaningless', id: 'mistakes' },
+      {
+        html: `<div class="a-flag">
+          <div class="fl bad reveal"><strong class="fl-h">Choosing by prestige</strong><p>A senior-looking certificate you cannot defend in an interview is worse than a lower-level one you can explain. The interviewer sees the level and then tests the evidence.</p></div>
+          <div class="fl bad reveal"><strong class="fl-h">Treating a generic course as a level</strong><p>A completion certificate from a broad course has no scope attached. It may still be useful, but it does not tell a reviewer what you can own.</p></div>
+          <div class="fl bad reveal"><strong class="fl-h">Skipping the evidence</strong><p>A level is assessed against work, not intention. If you cannot show an artifact, you have not completed the proof yet.</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Choosing by the artifact</strong><p>Ask what deliverable you can produce at your best. That artifact points to the honest tier and gives you a clear target for the gap.</p></div>
+        </div>`,
+      },
+      {
+        html: `<p>If you are still deciding whether a role-based credential is the right purchase at all, compare the options in <a href="/blog/role-based-ai-certifications-vs-generic.html">role-based AI certifications vs generic AI courses</a>. If your portfolio is the weak part, start with the <a href="/blog/ai-portfolio-for-students.html">three-project portfolio guide</a>.</p>`,
+      },
+      {
+        html: `<div class="a-cta reveal"><div class="ct-t">Certification should describe what you can own.</div><p class="ct-d">TCC CERT+ maps 70+ role-based AI certifications across 262 validated job roles and 32 industries, in four levels from Foundation to Executive.</p><div class="ct-row"><a class="btn btn-sm" href="/cert-plus/">Browse certifications</a><a class="btn btn-ghost btn-sm" href="/ai-courses-for/">Compare AI courses by industry</a></div></div>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'What are the four TCC CERT+ levels?',
+        a: 'The four levels are Foundation, Practitioner, Strategist and Executive. Foundation is for using AI safely on core tasks with no prior AI or coding background. Practitioner is for repeatable role workflows. Strategist is for designing AI adoption for a team. Executive is for AI strategy, governance and investment decisions.',
+      },
+      {
+        q: 'Is Foundation only for students?',
+        a: 'No. Foundation assumes no prior AI or coding background, which includes students, career starters and working professionals whose role is only beginning to include AI. What makes it the right tier is the scope of the evidence, not your age or job title.',
+      },
+      {
+        q: 'Can I choose a level above Foundation?',
+        a: 'Choose the level that matches the evidence you can produce. Read the specific role and tier page for the expected artifact, and pick the tier where your current work is close to that standard. The assessment rubric is published so you can check before you commit.',
+      },
+      {
+        q: 'Does a higher certification level guarantee a better job?',
+        a: 'No. A credential describes the scope of work you have evidenced; employers make their own decisions. It can make your capability easier to read, but it is not a job or salary guarantee.',
+      },
+      {
+        q: 'How long is a TCC CERT+ credential valid?',
+        a: 'TCC CERT+ credentials are verifiable and valid for three years. The four-tier structure and the assessment rubric apply across the role-based certifications.',
+      },
+    ],
+    cta: {
+      title: 'Certification should describe what you can own.',
+      desc: 'TCC CERT+ maps 70+ role-based AI certifications across 262 validated job roles and 32 industries, in four levels from Foundation to Executive.',
+      primary: 'Browse certifications',
+      primaryHref: '/cert-plus/',
+      secondary: 'Compare AI courses by industry',
+      secondaryHref: '/ai-courses-for/',
+    },
+    related: [
+      { tag: 'AI Career', title: 'Role-Based AI Certifications vs Generic AI Courses', desc: 'Why a credential that names your job role differs from a general certificate, and when a broad course still makes sense.', href: '/blog/role-based-ai-certifications-vs-generic.html' },
+      { tag: 'Internships', title: 'AI Portfolio for Students: 3 Projects That Get Interviews', desc: 'Three deployed projects, the write-up that makes them legible, and how to turn them into an application.', href: '/blog/ai-portfolio-for-students.html' },
+      { tag: 'Interview', title: 'AI Mock Interview Practice: A 7-Day Plan That Works', desc: 'Turn an AI assistant into a demanding practice partner, with prompts, a rubric and a review loop.', href: '/blog/ai-mock-interview-practice.html' },
+    ],
+  },
+
+  /* ── AI mock interview practice ── */
+  {
+    file: 'ai-mock-interview-practice.html',
+    crumb: 'AI Mock Interview Practice',
+    tag: 'Interview',
+    date: '2026-12-26',
+    dateLabel: '26 December 2026',
+    readTime: 9,
+    wordCount: 1194,
+    image: 'hero-ai-neural.jpg',
+    seoTitle: 'AI Mock Interview Practice: A 7-Day Plan That Works',
+    titlePlain: 'AI Mock Interview Practice: A 7-Day Plan That Works',
+    h1: 'Use AI to rehearse the interview, <span class="accent">not to sit it for you</span>.',
+    description:
+      'A seven-day AI mock interview routine with prompts, a simple four-line rubric and a review loop that surfaces the answers you cannot yet defend.',
+    standfirst:
+      'A mock interview is useful only if it surfaces the answer you cannot defend. This seven-day routine turns an AI assistant into a demanding practice partner, with prompts, a rubric and a review loop.',
+    keywords: ['AI mock interview', 'mock interview practice', 'AI interview preparation', 'interview practice with AI', '7 day interview plan', 'AI interview questions'],
+    about: ['Job interviews', 'Interview preparation', 'AI at work', 'Career readiness'],
+    mentions: [
+      { name: 'TCC Prep+ company practice hubs', url: `${SITE}/prep+/companies/` },
+      { name: 'Free diagnostic', url: `${SITE}/diagnostic/` },
+      { name: 'TCC Placement Partner', url: `${SITE}/placement/`, type: 'Service' },
+    ],
+    body: [
+      {
+        html: `<p class="a-lede">Most mock interview practice is too gentle. You read a list of questions, think about your answer, and move on. A real interview is a conversation that follows up. An AI assistant can give you the follow-up if you set it up to stop being polite.</p>`,
+      },
+      { h2: 'What a mock interview should test', id: 'what' },
+      {
+        html: `<p>Every practice question is a proxy for one of four things: can you answer the question that was asked, do you have specific evidence, can you make and explain a judgement, and will you be honest about what you do not know?</p>`,
+      },
+      {
+        html: `<p>Those four categories are also your scoring rubric. They work for technical and non-technical roles. Before you start, map the job description to a handful of themes; <a href="/prep+/companies/">Prep+ company practice hubs</a> can help on the technical side.</p>`,
+      },
+      { h2: 'Set up three practice modes', id: 'modes' },
+      {
+        html: `<div class="a-phases">
+          <div class="a-phase reveal"><div class="ph-n">01</div><div><div class="ph-t">Briefing mode</div><p class="ph-d">Give the assistant the job description and your resume. Ask for ten likely questions grouped by theme, with one line on what evidence each question is testing. Do not ask for answers yet.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">02</div><div><div class="ph-t">Panel mode</div><p class="ph-d">Ask the assistant to act as the interviewer: one question at a time, wait for your answer, stay silent until you finish. Answer out loud and record yourself. Do not ask for feedback until the end.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">03</div><div><div class="ph-t">Pressure mode</div><p class="ph-d">Run a second pass where the interviewer asks one follow-up to every answer: "What did you personally do?", "What failed?", "How did you know it worked?", "What would you change?" If an answer collapses, that is the one to fix.</p></div></div>
+        </div>`,
+      },
+      { h2: 'A seven-day routine', id: 'seven-days' },
+      {
+        html: `<div class="a-phases">
+          <div class="a-phase reveal"><div class="ph-n">Day 1</div><div><div class="ph-t">Evidence inventory</div><p class="ph-d">List eight to ten real pieces of work: a project, a course artifact, an internship task, a volunteer role. For each, write the situation, what you did and how you know. No adjectives without a fact behind them.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">Day 2</div><div><div class="ph-t">Project walkthrough</div><p class="ph-d">Take your strongest project and explain it in 90 seconds: problem, what you built, one decision, one failure, what you would change. Do it three times without reading a script.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">Day 3</div><div><div class="ph-t">Role questions</div><p class="ph-d">Run briefing and panel mode on the job description. Score every answer on the four lines below. Keep the recording.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">Day 4</div><div><div class="ph-t">Behavioural stories</div><p class="ph-d">Prepare four stories: a conflict, a mistake, a deadline and a time you learned something fast. Keep each under two minutes and end with what changed in your behaviour.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">Day 5</div><div><div class="ph-t">AI and role judgement</div><p class="ph-d">Practise questions about how you use AI at work: where it helps, where you verify, and when you would not use it. Confirm the employer's policy before you rely on any tool live.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">Day 6</div><div><div class="ph-t">Full mock</div><p class="ph-d">Do one unbroken 30-minute mock with a colleague or in panel mode with the assistant. Record it. Do not stop to fix answers mid-way.</p></div></div>
+          <div class="a-phase reveal"><div class="ph-n">Day 7</div><div><div class="ph-t">Review and repeat one answer</div><p class="ph-d">Watch the recording. Pick the single weakest answer. Rewrite it with one concrete detail, rehearse it twice, and stop there. One fixed answer beats another ten half-finished ones.</p></div></div>
+        </div>`,
+      },
+      { h2: 'Prompts that make practice harder', id: 'prompts' },
+      {
+        html: `<ul>
+          <li><strong>Setup.</strong> "You are interviewing me for the role described below. Ask one question at a time. After each answer, ask one follow-up that tests whether my example is specific. Do not give feedback or hints until I say 'feedback'."</li>
+          <li><strong>Feedback.</strong> "Score my answers from 1 to 5 on structure, evidence, judgement and honesty. For each score, quote the weakest sentence I said and tell me what a stronger answer would have included. Do not rewrite my whole answer."</li>
+          <li><strong>Pressure.</strong> "Repeat the interview. For every answer, ask 'what did you personally do?' and 'what would you do differently?' Do not accept a general answer."</li>
+        </ul>`,
+      },
+      {
+        html: `<div class="a-callout reveal"><div class="co-label">The rule</div><p>No model answers until you have answered out loud yourself. Reading a good answer feels like progress, but it builds no retrieval under pressure.</p></div>`,
+      },
+      { h2: 'Score four lines, not a feeling', id: 'rubric' },
+      {
+        html: `<div class="a-flag">
+          <div class="fl good reveal"><strong class="fl-h">Structure</strong><p>Did you answer the question in the first sentence? Was there a beginning, middle and end?</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Evidence</strong><p>Did you name what you did, what the artifact was, and how you checked it?</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Judgement</strong><p>Did you explain a trade-off, a failure or a decision you would change?</p></div>
+          <div class="fl good reveal"><strong class="fl-h">Honesty</strong><p>Did you claim only what you can defend, and disclose AI help where it applies?</p></div>
+        </div>`,
+      },
+      {
+        html: `<p>A total score is less useful than the lowest line. Fix the lowest line first. If structure is low, practise answering in one sentence before explaining. If evidence is low, add a specific example to each claim. If judgement is low, add what you would do differently.</p>`,
+      },
+      { h2: 'Do not let AI answer for you live', id: 'live' },
+      {
+        html: `<p>Interview policies differ by employer, and some prohibit any AI assistance. Ask before the interview and follow the strictest reading of the answer. If you are allowed to use tools, disclose how you used them. If you are not, practising without them is part of your preparation. The three policies you are likely to meet are explained in <a href="/blog/ai-tools-in-interviews.html">AI tools in an interview</a>.</p>`,
+      },
+      { h2: 'The night before', id: 'night-before' },
+      {
+        html: `<p>Stop adding material. Review your five strongest examples, the role description and your questions for the interviewer. Sleep matters more than one more mock. If notes are allowed in the interview, keep one page with your examples and questions; if they are not, practise retrieving the first line of each story without them.</p>`,
+      },
+      {
+        html: `<div class="a-cta reveal"><div class="ct-t">Find your weak answer before an interviewer does.</div><p class="ct-d">The free 15-question diagnostic shows where marks go missing in 15 minutes, and TCC Placement Partner builds portfolio evidence, role positioning and interview readiness.</p><div class="ct-row"><a class="btn btn-sm" href="/diagnostic/">Sit the diagnostic</a><a class="btn btn-ghost btn-sm" href="/placement/">See placement support</a></div></div>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'How many AI mock interviews should I do?',
+        a: 'One full mock, a review, and one targeted redo of your weakest answer is a better use of time than endless repetition. Add a second full mock only if the first one exposed a structural problem, such as rambling answers or missing examples.',
+      },
+      {
+        q: 'Can AI interview me for a technical role?',
+        a: 'It can ask role-specific questions and follow-ups based on the job description and your project, which is useful for explaining decisions and evidence. For coding rounds, use a practice editor or timed paper as well; a conversation with an assistant cannot replicate the exact test environment.',
+      },
+      {
+        q: 'Should I record my mock interview?',
+        a: 'If you are comfortable, recording is the fastest way to catch filler and buried answers. Watch it once, note one fix, and store the recording privately or delete it afterwards.',
+      },
+      {
+        q: 'Is using AI to prepare for an interview cheating?',
+        a: 'No. Preparing with AI is like using a practice partner. Using an undisclosed AI tool during a live interview may break the employer rules, so ask first and follow their policy exactly.',
+      },
+      {
+        q: 'How long should an interview answer be?',
+        a: 'Aim for 60 to 90 seconds for the main answer. Be ready for a follow-up, because that is where the interviewer checks whether your example is specific and whether you personally did the work.',
+      },
+    ],
+    cta: {
+      title: 'Find your weak answer before an interviewer does.',
+      desc: 'The free 15-question diagnostic shows where marks go missing in 15 minutes, and TCC Placement Partner builds portfolio evidence, role positioning and interview readiness.',
+      primary: 'Sit the diagnostic',
+      primaryHref: '/diagnostic/',
+      secondary: 'See placement support',
+      secondaryHref: '/placement/',
+    },
+    related: [
+      { tag: 'Interview', title: 'AI Tools in an Interview: What Is Allowed, and What Gets You Rejected', desc: 'The common AI policies in interviews, the behaviour that ends a process early, and how to disclose tool use.', href: '/blog/ai-tools-in-interviews.html' },
+      { tag: 'Internships', title: 'AI Portfolio for Students: 3 Projects That Get Interviews', desc: 'Three deployed projects, the write-up that makes them legible, and how to turn them into an application.', href: '/blog/ai-portfolio-for-students.html' },
+      { tag: 'Placement', title: 'AI Placement Programs Explained', desc: 'What an AI placement programme actually does, how to judge red flags, and how TCC Placement Partner is structured.', href: '/blog/ai-placement-programs.html' },
+    ],
+  },
+
   /* ── 1. Layoffs in India news ── */
   {
     file: 'layoffs-in-india-news.html',

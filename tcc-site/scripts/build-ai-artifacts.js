@@ -102,6 +102,8 @@ function keyPages() {
     ['Cohort Enrolment', SITE + '/enrol/'],
     ['Cohort Application', SITE + '/become-a-member/'],
     ['TCC Blog, Practical Career Guides', SITE + '/blog/'],
+    ['TCC Career Brief Newsletter', SITE + '/newsletter/'],
+    ['TCC Career Brief Issue 01', SITE + '/newsletter/issue-01.html'],
     ['TCC Roadmaps, 100 Study Plans', SITE + '/roadmaps/'],
     ['TCC Projects Directory', SITE + '/projects/'],
     ['TCC Domains', SITE + '/domains/'],
@@ -266,7 +268,7 @@ function buildLlmsTxt() {
   L.push('');
   L.push(A.FACTS.oneLiner);
   L.push('');
-  L.push('Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · 8 guides · published goal of 10,000 offer letters per year (not a guarantee). TCC has trained 12,386+ students across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.');
+  L.push('Key numbers: 70+ role-based AI certifications · 262 validated job roles · 32 industries · four levels (Foundation, Practitioner, Strategist, Executive) · 3-year credential validity · Prep+ 71 company hubs, 213 timed papers and 4 mock tests · 100 roadmaps · ' + C.guides + ' guides · published goal of 10,000 offer letters per year (not a guarantee). TCC has trained 12,386+ students across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.');
   L.push('');
   L.push('## Machine-readable facts');
   L.push('- [ai.txt](' + SITE + '/ai.txt) — crawler policy + full fact sheet');

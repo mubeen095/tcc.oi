@@ -5,13 +5,40 @@
     <link>https://thecodingcompany.io/blog/</link>
     <description>AI courses, role-based AI certifications, internships, placement programs and interview guides for students and professionals. From The Coding Company (TCC).</description>
     <language>en-in</language>
-    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://thecodingcompany.io/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://thecodingcompany.io/tcc-og.png</url>
       <title>TCC Blog</title>
       <link>https://thecodingcompany.io/blog/</link>
     </image>
+    <item>
+      <title>AI Portfolio for Students: 3 Projects That Get Interviews</title>
+      <link>https://thecodingcompany.io/blog/ai-portfolio-for-students.html</link>
+      <guid isPermaLink="true">https://thecodingcompany.io/blog/ai-portfolio-for-students.html</guid>
+      <description>Build three deployed AI projects, write them up honestly and turn them into an internship application.</description>
+      <dc:creator>TCC Team</dc:creator>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Internships</category>
+    </item>
+    <item>
+      <title>AI Certification Levels: Foundation to Executive, Explained</title>
+      <link>https://thecodingcompany.io/blog/ai-certification-levels-explained.html</link>
+      <guid isPermaLink="true">https://thecodingcompany.io/blog/ai-certification-levels-explained.html</guid>
+      <description>What Foundation, Practitioner, Strategist and Executive levels prove, and how to choose the tier that matches the work you can show.</description>
+      <dc:creator>TCC Team</dc:creator>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <category>AI Courses</category>
+    </item>
+    <item>
+      <title>AI Mock Interview Practice: A 7-Day Plan That Works</title>
+      <link>https://thecodingcompany.io/blog/ai-mock-interview-practice.html</link>
+      <guid isPermaLink="true">https://thecodingcompany.io/blog/ai-mock-interview-practice.html</guid>
+      <description>A seven-day AI mock interview routine with prompts, a four-line rubric and a review loop that surfaces weak answers.</description>
+      <dc:creator>TCC Team</dc:creator>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Interview</category>
+    </item>
     <item>
       <title>Layoffs in India News: How to Read and Respond</title>
       <link>https://thecodingcompany.io/blog/layoffs-in-india-news.html</link>

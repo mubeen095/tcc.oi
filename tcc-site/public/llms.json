@@ -11,7 +11,7 @@
     "url": "https://thecodingcompany.io",
     "tagline": "Learn AI. Get Certified. Get Placed.",
     "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.",
-    "longDescription": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 8 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.",
+    "longDescription": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 11 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.",
     "category": [
       "AI education",
       "Professional certification",
@@ -97,7 +97,7 @@
     },
     {
       "label": "published practical guides",
-      "value": "8",
+      "value": "11",
       "detail": "career, AI and interview guides"
     },
     {
@@ -125,7 +125,7 @@
     "prepPapers": 213,
     "prepMockTests": 4,
     "roadmaps": 100,
-    "guides": 8,
+    "guides": 11,
     "blogTopics": 7,
     "diagnosticQuestions": 15,
     "diagnosticMinutes": 15,
@@ -154,7 +154,7 @@
     "Worked sample answers at Distinction, Developing and Not yet levels, clearly labelled as assessment-team exemplars, not real candidate submissions.",
     "Prep+ original TCC practice: 10 aptitude topics, 5 programming languages, 19 DSA problems, 30 technical MCQs, 71 company practice hubs, 213 timed practice papers and 4 mock tests.",
     "100 interactive study roadmaps with node notes and browser-only progress.",
-    "8 practical guides on AI careers, certification, internships, interviews and placement.",
+    "11 practical guides on AI careers, certification, internships, interviews and placement.",
     "Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.",
     "Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.",
     "Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across five functions."
@@ -477,6 +477,24 @@
   ],
   "guides": [
     {
+      "title": "AI Portfolio for Students: 3 Projects That Get Interviews",
+      "url": "https://thecodingcompany.io/blog/ai-portfolio-for-students.html",
+      "category": "Internships",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "AI Certification Levels: Foundation to Executive, Explained",
+      "url": "https://thecodingcompany.io/blog/ai-certification-levels-explained.html",
+      "category": "AI Courses",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "AI Mock Interview Practice: A 7-Day Plan That Works",
+      "url": "https://thecodingcompany.io/blog/ai-mock-interview-practice.html",
+      "category": "Interview",
+      "date": "2026-12-26"
+    },
+    {
       "title": "Layoffs in India News: How to Read and Respond",
       "url": "https://thecodingcompany.io/blog/layoffs-in-india-news.html",
       "category": "Career News",
@@ -615,6 +633,14 @@
       "url": "https://thecodingcompany.io/blog/"
     },
     {
+      "name": "TCC Career Brief Newsletter",
+      "url": "https://thecodingcompany.io/newsletter/"
+    },
+    {
+      "name": "TCC Career Brief Issue 01",
+      "url": "https://thecodingcompany.io/newsletter/issue-01.html"
+    },
+    {
       "name": "TCC Roadmaps, 100 Study Plans",
       "url": "https://thecodingcompany.io/roadmaps/"
     },
@@ -667,7 +693,7 @@
     {
       "group": "Positioning",
       "question": "What does TCC offer?",
-      "answer": "TCC offers role-based AI certifications (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 8 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner.",
+      "answer": "TCC offers role-based AI certifications (TCC CERT+), interview and placement preparation practice (TCC Prep+), a free 15-minute diagnostic, 100 study roadmaps, 11 practical guides, a curated projects directory, assessment and verification pages, and placement readiness support for eligible learners through TCC Placement Partner.",
       "source": "https://thecodingcompany.io/"
     },
     {
@@ -897,6 +923,12 @@
       "question": "What are TCC Gigs and 100 Club?",
       "answer": "TCC Gigs connects students with founder-led brands for short paid projects on agreed scope and pay terms; Gigs is onboarding its first cohort and is separate from Placement Partner. 100 Club is TCC’s campus builder initiative for students who want to build products and learn AI by doing.",
       "source": "https://thecodingcompany.io/gigs/"
+    },
+    {
+      "group": "Newsletter",
+      "question": "Does TCC publish a newsletter?",
+      "answer": "Yes. The TCC Career Brief is an occasional email on AI careers, certifications, internships and interviews. Issue 01, The evidence issue, is published online at https://thecodingcompany.io/newsletter/issue-01.html. You can subscribe at https://thecodingcompany.io/newsletter/ or read the archive there. Unsubscribe any time by emailing hello@thecodingcompany.io.",
+      "source": "https://thecodingcompany.io/newsletter/"
     },
     {
       "group": "About this information",
