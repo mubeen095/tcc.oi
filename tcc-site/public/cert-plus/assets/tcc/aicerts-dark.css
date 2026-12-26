@@ -198,37 +198,34 @@ a:hover { color: #fff; }
 .assess-certify-section .assess-card:hover h3 { color: #CFA935; }
 
 /* ------------------------------------------------------ certifications
-   AICerts-style light catalogue wall with TCC branding: warm cream section
-   ground, gold tabs, cream/gold line-art cards, frosted certificate tray
-   with TCC role badge tiles, dashed gold "more" tile and round prev/next
-   controls. A deliberate light island between the dark CERT+ sections. */
+   Dark CERT+ catalogue deck: AICerts-style tabs, stacked industry cards,
+   gold-accented certificate tray with TCC role badge tiles, dashed gold
+   "more" tile and round prev/next controls. Cards stay graphic-free so the
+   TCC badge tiles carry the colour. */
 .ai-certification-build {
-  background:
-    radial-gradient(62% 72% at 86% 10%, rgba(214, 177, 102, .22) 0%, rgba(214, 177, 102, 0) 64%),
-    linear-gradient(180deg, #FCFAF4 0%, #F8F2E5 100%) !important;
-  color: #2A2113;
+  background: #050505 !important;
   padding-block: clamp(48px, 4.6vw, 72px) clamp(40px, 4vw, 60px) !important;
-  border-top: 1px solid rgba(207, 169, 53, .22);
-  border-bottom: 1px solid rgba(207, 169, 53, .22);
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
 }
 .ai-certification-build > .container { max-width: 1400px; }
 .ai-certification-build .ai-header { max-width: 1020px; margin-inline: auto; }
 body.certplus-shell .ai-certification-build .section-title {
-  color: #17130C !important;
+  color: #F4ECDC !important;
   font-size: clamp(32px, 3.4vw, 48px);
   line-height: 1.08 !important;
   letter-spacing: -.02em;
   margin-bottom: 16px;
 }
 .ai-certification-build .section-description {
-  color: #5E5546 !important;
+  color: rgba(255, 255, 255, .68) !important;
   font-size: 17px;
   line-height: 1.55;
   font-weight: 400;
   margin-bottom: 32px;
 }
 
-/* Tabs: cream tabs rise off the card; active tab is TCC gold with dark ink. */
+/* Tabs: dark tabs rise off the card; active tab is TCC gold with dark ink. */
 .ai-certification-build .architect-tab-container { overflow: hidden; }
 .ai-certification-build .ai-architect-tab {
   display: flex;
@@ -248,9 +245,9 @@ body.certplus-shell .ai-certification-build .section-title {
 .ai-certification-build .ai-architect-tab li {
   flex: 0 0 auto;
   padding: 14.5px 14px;
-  background: #FDF9F0;
-  color: #40372A;
-  border: 1px solid rgba(207, 169, 53, .16);
+  background: #12100B;
+  color: rgba(255, 255, 255, .62);
+  border: 1px solid rgba(244, 236, 220, .1);
   border-bottom: 0;
   border-radius: 20px 20px 0 0;
   font-size: 14px;
@@ -261,32 +258,32 @@ body.certplus-shell .ai-certification-build .section-title {
   cursor: pointer;
   transition: background-color .25s ease, color .25s ease;
 }
-.ai-certification-build .ai-architect-tab li:hover { background: #F6EDD9; }
+.ai-certification-build .ai-architect-tab li:hover {
+  background: #1C1811;
+  color: rgba(255, 255, 255, .86);
+}
 .ai-certification-build .ai-architect-tab li:focus-visible {
-  outline: 2px solid #1B1407;
+  outline: 2px solid #CFA935;
   outline-offset: -3px;
 }
 .ai-certification-build .ai-architect-tab li.active {
   background: #CFA935;
   color: #1B1407;
-  border-color: rgba(166, 124, 46, .55);
+  border-color: rgba(207, 169, 53, .45);
   font-weight: 700;
 }
 
-/* Card stack: active cream/gold card with gold edge and soft shadow. */
+/* Card stack: solid dark cards, gold active edge and deep shadow. */
 .ai-architect-card-wrapper .ai-architect-card {
-  background: #FCF8EF;
-  border: 1px solid #E9DEC6;
+  background: #16120C;
+  border: 1px solid rgba(244, 236, 220, .14);
   border-radius: 0 10px 10px 0;
   transition: transform .65s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, border-color .45s ease;
 }
 .ai-architect-card-wrapper .ai-architect-card.active {
   border-color: #CFA935;
-  box-shadow: 0 14px 18px rgba(42, 33, 19, .22);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
 }
-.ai-certification-build .ai-essentials-decoration { border-radius: 0 10px 10px 0; }
-.ai-certification-build .ai-essentials-decoration::after { content: none; }
-.ai-certification-build .ai-essentials-decoration img { filter: none; }
 .ai-certification-build .ai-essentials-content { z-index: 2; }
 
 /* Copy column */
@@ -294,9 +291,9 @@ body.certplus-shell .ai-certification-build .section-title {
   padding: 36px 16px 28px 40px;
 }
 .ai-certification-build .ai-essentials-description {
-  max-width: 680px;
+  max-width: 640px;
   min-height: 50px;
-  color: #5C5345;
+  color: rgba(255, 255, 255, .72);
   font-size: 16px;
   line-height: 1.56;
   font-weight: 400;
@@ -314,19 +311,17 @@ body.certplus-shell .ai-certification-build .section-title {
   letter-spacing: .02em;
 }
 
-/* Frosted tray with TCC role badge tiles and dashed gold "more" tile. */
+/* Dark tray with TCC role badge tiles and dashed gold "more" tile. */
 .ai-certification-build .ai-essentials-certificates {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
   margin-bottom: 24px;
-  border: 1px solid rgba(255, 255, 255, .88);
+  border: 1px solid rgba(244, 236, 220, .14);
   border-radius: 22px;
-  background: rgba(255, 255, 255, .62);
-  box-shadow: 0 1px 2px rgba(42, 33, 19, .06);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 12, 8, .86);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
 }
 .ai-certification-build .certificate-card {
   width: 100px;
@@ -336,7 +331,7 @@ body.certplus-shell .ai-certification-build .section-title {
   border-radius: 10px;
   overflow: hidden;
   background: #FCF8EF;
-  box-shadow: 0 2px 6px rgba(42, 33, 19, .12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -352,21 +347,21 @@ body.certplus-shell .ai-certification-build .section-title {
   height: 100px;
   border: 1px dashed #CFA935;
   border-radius: 10px;
-  background: rgba(255, 255, 255, .34);
+  background: rgba(255, 255, 255, .03);
   flex-direction: column;
   gap: 0;
   justify-content: center;
   align-items: center;
 }
 .ai-certification-build .certificate-more strong {
-  color: #A67C2E;
+  color: #CFA935;
   font-size: 28px;
   line-height: 24px;
   font-weight: 700;
   margin-bottom: 7px;
 }
 .ai-certification-build .certificate-more span {
-  color: #6E6555;
+  color: rgba(255, 255, 255, .58);
   font-size: 13px;
   line-height: 16px;
   font-weight: 400;
@@ -385,7 +380,7 @@ body.certplus-shell .ai-certification-build .section-title {
   border-radius: 10px;
   background: linear-gradient(180deg, #D8B54C 0%, #CFA935 100%) !important;
   color: #1B1407 !important;
-  box-shadow: 0 2px 0 rgba(42, 33, 19, .08);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .22);
   font-size: 16px;
   line-height: 1;
   font-weight: 700;
@@ -401,8 +396,8 @@ body.certplus-shell .ai-certification-build .section-title {
   transform: translateY(-1px);
 }
 .ai-certification-build .ai-essentials-btn:focus-visible {
-  outline: 2px solid #1B1407;
-  outline-offset: 2px;
+  outline: 2px solid #F4ECDC;
+  outline-offset: 3px;
 }
 .ai-certification-build .ai-essentials-arrow {
   font-size: 20px;
@@ -413,12 +408,15 @@ body.certplus-shell .ai-certification-build .section-title {
 /* Vertical side label */
 .ai-certification-build .ai-essentials-side-text {
   right: 19px;
-  color: rgba(42, 33, 19, .42);
+  color: rgba(255, 255, 255, .28);
   font-size: 24px;
   line-height: 23px;
   font-weight: 700;
   letter-spacing: 2px;
   text-shadow: none;
+}
+.ai-certification-build .ai-architect-card:not(.active) .ai-essentials-side-text {
+  color: rgba(244, 236, 220, .62);
 }
 
 /* Prev / next round controls */
@@ -434,9 +432,9 @@ body.certplus-shell .ai-certification-build .section-title {
   width: 56px;
   height: 56px;
   padding: 0;
-  border: 1px solid #E4D7BC;
+  border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 50%;
-  background: #FFFDF7;
+  background: #0B0B0B;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -445,8 +443,8 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .ai-certification-build .next-prev-btn-wrapper > span:hover,
 .ai-certification-build .next-prev-btn-wrapper > button:hover {
-  background: #1B1407;
-  border-color: #1B1407;
+  background: #CFA935;
+  border-color: #CFA935;
   transform: translateY(-1px);
 }
 .ai-certification-build .next-prev-btn-wrapper > button:focus-visible {
@@ -457,10 +455,17 @@ body.certplus-shell .ai-certification-build .section-title {
   display: block;
   width: 11px;
   height: 16px;
+  filter: invert(1);
   transition: filter .25s ease;
 }
 .ai-certification-build .next-prev-btn-wrapper > span:hover img,
-.ai-certification-build .next-prev-btn-wrapper > button:hover img { filter: invert(1); }
+.ai-certification-build .next-prev-btn-wrapper > button:hover img { filter: brightness(0); }
+
+/* Narrow tablet widths: the peeking side label would touch the tray, so
+   keep labels on inactive strips only. */
+@media (min-width: 768px) and (max-width: 991px) {
+  .ai-certification-build .ai-architect-card.active .ai-essentials-side-text { display: none; }
+}
 
 /* Tablet / compact desktop (<=1199px): page content is narrowed by TCC's
    left rail, so cards shrink and auto-size around their copy while keeping
@@ -493,7 +498,6 @@ body.certplus-shell .ai-certification-build .section-title {
     position: relative;
     inset: auto;
   }
-  .ai-certification-build .ai-essentials-decoration { border-radius: 0 10px 10px 0; }
   .ai-certification-build .ai-essentials-content { padding: 26px 24px 26px 28px; }
   .ai-certification-build .ai-essentials-description {
     max-width: 94%;
@@ -516,7 +520,7 @@ body.certplus-shell .ai-certification-build .section-title {
   .ai-certification-build .ai-essentials-side-text { right: 12px; font-size: 21px; letter-spacing: 1px; }
 }
 
-/* Phone: art stays a faint watermark under the copy, tray wraps and centres. */
+/* Phone: tray wraps and centres under the copy. */
 @media (max-width: 767px) {
   .ai-certification-build { padding-block: 40px 36px !important; }
   .ai-certification-build > .container { padding-inline: 12px; }
@@ -535,17 +539,9 @@ body.certplus-shell .ai-certification-build .section-title {
     width: calc(100% - 60px);
     max-width: calc(100% - 60px);
   }
-  .ai-certification-build .ai-essentials-decoration::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(252, 249, 242, .78) 0%, rgba(250, 244, 232, .68) 55%, rgba(246, 235, 214, .58) 100%);
-    pointer-events: none;
-  }
   .ai-certification-build .ai-essentials-content { padding: 22px 18px 20px; align-items: center; }
   .ai-certification-build .ai-essentials-description {
-    max-width: 100%;
+    max-width: calc(100% - 16px);
     min-height: 0;
     margin-bottom: 16px;
     padding-right: 0;
@@ -595,6 +591,7 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 
 @media (max-width: 370px) {
+  .ai-certification-build .ai-architect-card.active .ai-essentials-side-text { display: none; }
   .ai-certification-build .ai-essentials-content { padding: 18px 14px 18px; }
   .ai-certification-build .ai-essentials-certificates {
     width: calc(100% - 26px);

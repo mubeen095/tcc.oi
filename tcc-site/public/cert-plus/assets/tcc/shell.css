@@ -354,22 +354,10 @@ body.certplus-shell .ai-certification-results-section .result-stat span {
   line-height: 1.45;
 }
 
-/* Catalogue deck: fill each card with its industry plate; inactive cards
-   show only the plate and the vertical industry label. All colour and
-   surface styling lives in aicerts-dark.css (light TCC/AICerts treatment). */
-body.certplus-shell .ai-certification-build .ai-essentials-decoration img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
-}
+/* Catalogue deck: inactive cards show only the vertical industry label.
+   All colour and surface styling lives in aicerts-dark.css. */
 body.certplus-shell .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-content > *:not(.ai-essentials-side-text) {
   visibility: hidden;
-}
-body.certplus-shell .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-decoration img {
-  opacity: 1;
 }
 
 /* Resource slider: reserve image space before lazy images load. */
