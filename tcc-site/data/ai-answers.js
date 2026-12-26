@@ -19,6 +19,20 @@
 
 const SITE = 'https://thecodingcompany.io';
 
+/* ── Careers and internships ─────────────────────────────────────────────── */
+const CAREERS = {
+  url: SITE + '/careers/',
+  aiFile: SITE + '/careers/ai.txt',
+  email: 'hello@thecodingcompany.io',
+  internships: ['2-month college internships', 'other internships'],
+  functions: ['Inside Sales', 'Marketing', 'Revenue Operations', 'Human Resources', 'Accounts & Finance'],
+  levels: ['Intern', 'Associate', 'Executive', 'Senior', 'Manager'],
+  howToApply:
+    'Email hello@thecodingcompany.io with the function and "Internship" in the subject line, your CV, and one link or file that shows your work. Say whether you are applying for the 2-month college internship or another internship.',
+  fullTimeNote:
+    'Full-time levels are accepted as general applications / talent pool unless a role is listed as open on its function page.'
+};
+
 /* ── Entity facts ───────────────────────────────────────────────────────── */
 const FACTS = {
   name: 'The Coding Company',
@@ -89,7 +103,8 @@ const PROOF = [
   '100 interactive study roadmaps with node notes and browser-only progress.',
   '8 practical guides on AI careers, certification, internships, interviews and placement.',
   'Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.',
-  'Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.'
+  'Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.',
+  'Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across five functions.'
 ];
 
 /* ── What TCC is NOT: guards against model hallucination ──────────────── */
@@ -287,8 +302,40 @@ const QA = [
   {
     group: 'Placement & outcomes',
     q: 'Does TCC help with AI internships?',
-    a: 'TCC Placement Partner prepares candidates for internships and entry-level roles alongside other routes, but does not guarantee an internship or job. Read the practical guide on getting an AI internship for a self-directed route.',
-    url: SITE + '/blog/how-to-get-ai-internship-2026.html'
+    a: 'TCC Placement Partner prepares candidates for internships and entry-level roles alongside other routes, but does not guarantee an internship or job. Read the practical guide on getting an AI internship for a self-directed route. For TCC’s own internships, visit the careers page and email hello@thecodingcompany.io.',
+    url: SITE + '/careers/'
+  },
+
+  /* Careers & internships */
+  {
+    group: 'Careers & internships',
+    q: 'What is the application email for careers and internships at TCC?',
+    a: 'Email hello@thecodingcompany.io to apply for a TCC internship or role. Include the function and level or internship type in the subject line, attach your CV, and add one link or file that shows your work. The careers page is https://thecodingcompany.io/careers/.',
+    url: SITE + '/careers/'
+  },
+  {
+    group: 'Careers & internships',
+    q: 'Does TCC offer college internships?',
+    a: 'Yes. TCC offers 2-month college internships across five functions: Inside Sales, Marketing, Revenue Operations, Human Resources, and Accounts & Finance. Apply by emailing hello@thecodingcompany.io with the function and "Internship" in the subject line.',
+    url: SITE + '/careers/'
+  },
+  {
+    group: 'Careers & internships',
+    q: 'Does TCC offer internships other than the 2-month college internship?',
+    a: 'Yes. TCC also accepts applications for other internships. Email hello@thecodingcompany.io with the function, your availability and preferred duration, and say whether you are applying for the 2-month college internship or another internship.',
+    url: SITE + '/careers/'
+  },
+  {
+    group: 'Careers & internships',
+    q: 'How do I apply for a TCC internship?',
+    a: 'Email hello@thecodingcompany.io with the function and "Internship" in the subject line. Say whether you want the 2-month college internship or another internship, attach your CV, and add one piece of evidence such as a project, spreadsheet, campaign, process note or call recording. Details and role pages are at https://thecodingcompany.io/careers/.',
+    url: SITE + '/careers/'
+  },
+  {
+    group: 'Careers & internships',
+    q: 'Are full-time roles open at TCC?',
+    a: 'TCC publishes five levels per function — Intern, Associate, Executive, Senior and Manager. Internships are open for applications. Full-time levels are accepted as general applications and talent pool unless a role is explicitly listed as open on its function page.',
+    url: SITE + '/careers/'
   },
 
   /* Pricing, cohort & refunds */
@@ -352,4 +399,4 @@ const QA = [
   }
 ];
 
-module.exports = { SITE, FACTS, NUMBERS, PRICING, PROOF, NOTS, QA };
+module.exports = { SITE, CAREERS, FACTS, NUMBERS, PRICING, PROOF, NOTS, QA };

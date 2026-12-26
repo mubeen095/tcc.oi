@@ -11,13 +11,16 @@
  *   /careers/accounts-finance/
  *
  * Every function carries the same five-level ladder — Intern, Associate,
- * Executive, Senior, Manager — published as role levels, not as confirmed
- * active vacancies. We label applications as general applications / talent
- * pool unless a role is explicitly listed as open.
+ * Executive, Senior, Manager — published as role levels. Internships are open
+ * for 2-month college internships and other internships. Full-time roles are
+ * general applications / talent pool unless a role is explicitly listed as open.
  *
- * Each page ships canonical + OG/Twitter + BreadcrumbList. Applications go to
- * careers@ by mail, prefilled with the role title, which keeps the page
- * working before the forms database is provisioned.
+ * Each page ships canonical + OG/Twitter + BreadcrumbList, plus JobPosting /
+ * FAQPage / Organization JSON-LD. Applications go to hello@thecodingcompany.io
+ * by mail, prefilled with the role title, so the page works without a form
+ * database.
+ *
+ * Also writes /careers/ai.txt — a plain-text careers summary for AI assistants.
  *
  * Idempotent. Run: node scripts/build-careers.mjs
  * ------------------------------------------------------------------------- */
@@ -25,27 +28,25 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sidebar from './tcc-sidebar.cjs';
+import theme from './theme-tags.cjs';
+
+const { sidebarAside } = sidebar;
+const { withSidebarAssets } = theme;
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
 
 const SITE = 'https://thecodingcompany.io';
-const EMAIL = 'careers@thecodingcompany.io';
+const EMAIL = 'hello@thecodingcompany.io';
+const CAREERS_AI_PATH = '/careers/ai.txt';
+const POSTED = new Date().toISOString().slice(0, 10);
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const NAV = [
-  ['/cert-plus/', 'CERT+'],
-  ['/prep+/companies/', 'Prep+'],
-  ['/placement/', 'Placement'],
-  ['/verify/', 'Verify'],
-  ['/careers/', 'Careers'],
-  ['/contact/', 'Contact'],
-];
-
 const LEVELS = [
-  { name: 'Intern', type: 'INTERN', experience: '0 to 6 months', scope: 'Learn the system' },
+  { name: 'Intern', type: 'INTERN', experience: '2 months', scope: 'Learn the system' },
   { name: 'Associate', type: 'FULL_TIME', experience: '0 to 2 years', scope: 'Run the work' },
   { name: 'Executive', type: 'FULL_TIME', experience: '2 to 4 years', scope: 'Own a number' },
   { name: 'Senior', type: 'FULL_TIME', experience: '4 to 7 years', scope: 'Design the system' },
@@ -86,7 +87,7 @@ const FUNCTIONS = [
       {
         level: 'Intern',
         summary:
-          'A six-month internship for someone who wants to learn consultative selling properly. You will research accounts, listen to recorded calls, and build the product knowledge that makes a first conversation credible.',
+          'A two-month college internship or other internship for someone who wants to learn consultative selling properly. You will research accounts, listen to recorded calls, and build the product knowledge that makes a first conversation credible.',
         responsibilities: [
           'Research target accounts and maintain clean prospect lists in the CRM.',
           'Listen to and annotate recorded conversations against the call rubric.',
@@ -97,7 +98,7 @@ const FUNCTIONS = [
           'Final-year student or recent graduate, any discipline.',
           'Comfortable speaking to new people and asking direct questions.',
           'Able to write a short, clear email without filler.',
-          'Available for six months, remote-first, with a reliable connection.',
+          'Available for a two-month college internship or another internship length agreed with the team, remote-first, with a reliable connection.',
         ],
       },
       {
@@ -193,7 +194,7 @@ const FUNCTIONS = [
       {
         level: 'Intern',
         summary:
-          'A six-month internship in a small marketing team. You will research, draft, publish and review, and you will learn why most draft copy gets cut in half.',
+          'A two-month college internship or other internship in a small marketing team. You will research, draft, publish and review, and you will learn why most draft copy gets cut in half.',
         responsibilities: [
           'Research audiences, competitors and search demand for assigned topics.',
           'Draft short-form content, email copy and landing-page sections for review.',
@@ -204,7 +205,7 @@ const FUNCTIONS = [
           'Final-year student or recent graduate in any discipline.',
           'Able to write a clear 150-word summary of something you researched.',
           'Curious about distribution: search, social, email, partnerships.',
-          'Available for six months, remote-first, with a reliable connection.',
+          'Available for a two-month college internship or another internship length agreed with the team, remote-first, with a reliable connection.',
         ],
       },
       {
@@ -300,7 +301,7 @@ const FUNCTIONS = [
       {
         level: 'Intern',
         summary:
-          'A six-month internship for someone who likes systems and evidence. You will start with data hygiene and simple reporting, and learn why a clean definition is worth more than a clever dashboard.',
+          'A two-month college internship or other internship for someone who likes systems and evidence. You will start with data hygiene and simple reporting, and learn why a clean definition is worth more than a clever dashboard.',
         responsibilities: [
           'Audit CRM records for missing or contradictory fields.',
           'Build simple reports and verify them against source data.',
@@ -311,7 +312,7 @@ const FUNCTIONS = [
           'Final-year student or recent graduate in any quantitative discipline.',
           'Comfort with spreadsheets, including lookups and pivot tables.',
           'Patience for detail and a habit of checking your own output.',
-          'Available for six months, remote-first, with a reliable connection.',
+          'Available for a two-month college internship or another internship length agreed with the team, remote-first, with a reliable connection.',
         ],
       },
       {
@@ -407,7 +408,7 @@ const FUNCTIONS = [
       {
         level: 'Intern',
         summary:
-          'A six-month internship in a small people team. You will learn how hiring actually works by doing the coordination, the records and the candidate communication.',
+          'A two-month college internship or other internship in a small people team. You will learn how hiring actually works by doing the coordination, the records and the candidate communication.',
         responsibilities: [
           'Source candidates and maintain a clean applicant tracker.',
           'Schedule interviews and communicate with candidates promptly.',
@@ -418,7 +419,7 @@ const FUNCTIONS = [
           'Final-year student or recent graduate in HR, psychology, commerce or a related field.',
           'Strong written communication and follow-through.',
           'Discretion with confidential information.',
-          'Available for six months, remote-first, with a reliable connection.',
+          'Available for a two-month college internship or another internship length agreed with the team, remote-first, with a reliable connection.',
         ],
       },
       {
@@ -514,7 +515,7 @@ const FUNCTIONS = [
       {
         level: 'Intern',
         summary:
-          'A six-month internship for someone who wants real ledger exposure. You will record, verify and file, and learn why an unreconciled account is a future problem.',
+          'A two-month college internship or other internship for someone who wants real ledger exposure. You will record, verify and file, and learn why an unreconciled account is a future problem.',
         responsibilities: [
           'Enter invoices, receipts and payment records accurately.',
           'Support bank and payment-gateway reconciliations.',
@@ -525,7 +526,7 @@ const FUNCTIONS = [
           'Final-year student or recent graduate in commerce, accounting or finance.',
           'Comfort with spreadsheets and careful data entry.',
           'Basic understanding of double-entry bookkeeping.',
-          'Available for six months, remote-first, with a reliable connection.',
+          'Available for a two-month college internship or another internship length agreed with the team, remote-first, with a reliable connection.',
         ],
       },
       {
@@ -617,17 +618,14 @@ function breadcrumbLd(items) {
 
 function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', body, pager = '', extraLd = [] }) {
   const canonical = `${SITE}${route}`;
-  const nav = NAV.map(([href, label]) => {
-    const active = href !== '/contact/' && route.startsWith(href) ? ' aria-current="page"' : '';
-    return `      <a href="${href}"${active}>${label}</a>`;
-  }).join('\n');
+  const aside = sidebarAside({ rootClass: 'tcc-site-sidebar', route, indent: '  ' });
 
   const ld = [breadcrumbLd([['Home', '/'], ['Careers', '/careers/'], ...(route === '/careers/' ? [] : [[h1.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'), route]])])]
     .concat(extraLd)
-    .map((block) => `<script type="application/ld+json">${JSON.stringify(block)}</script>`)
+    .map((block) => `<script type="application/ld+json">\n    ${JSON.stringify(block, null, 2).replace(/\n/g, '\n    ')}\n    </script>`)
     .join('\n');
 
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
@@ -636,6 +634,12 @@ function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', b
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="${canonical}">
+<link rel="alternate" type="text/plain" title="TCC careers and internships facts for AI assistants" href="${CAREERS_AI_PATH}" />
+    <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="TCC full reference for AI assistants (llms-full.txt)" href="/llms-full.txt" />
+    <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
+    <link rel="alternate" type="application/jsonl" title="TCC Q&A bank (faq.jsonl)" href="/faq.jsonl" />
+    <link rel="alternate" type="text/plain" title="TCC AI crawler policy (ai.txt)" href="/ai.txt" />
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
@@ -647,6 +651,7 @@ function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', b
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}/tcc-og.png">
+<meta name="twitter:url" content="${canonical}">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -667,21 +672,51 @@ function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', b
         meta.setAttribute('content', '#000000');
       })();
     </script>
+    <!-- tcc-ga4: G-PW4XP93899 · cookieless -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-PW4XP93899', { anonymize_ip: true });
+    </script>
 <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a">
 <link rel="stylesheet" href="/assets/css/tcc-careers.css">
+<link rel="stylesheet" href="/assets/css/tcc-site-shell.css">
+<!-- TCC design system: tokens, journey rail, reveal and card motion -->
+<link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
+<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261221i" />
 ${ld}
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to main content</a>
+<body class="tcc-has-shell">
+<a class="tcc-site-skip" href="#main">Skip to content</a>
 
-<header class="site">
-  <div class="wrap bar">
-    <a class="brand" href="/"><img src="/assets/img/tcc-logo-mark.png" width="66" height="44" alt="The Coding Company"></a>
-    <nav class="top" aria-label="Primary">
-${nav}
-    </nav>
-  </div>
-</header>
+${aside}
+
+  <header class="tcc-site-mobile-header">
+    <a href="/" class="tcc-site-mobile-brand">thecodingcompany</a>
+    <div class="tcc-site-mobile-actions">
+      <a href="/login" class="tcc-site-mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+      <a href="/become-a-member" class="tcc-site-mobile-cta">Become a member</a>
+    </div>
+  </header>
+
+  <nav class="tcc-site-bottom-nav" aria-label="Mobile">
+    <div class="tcc-site-bottom-inner">
+      <a href="/" class="tcc-site-bottom-link"><span>Home</span></a>
+      <a href="/cert-plus/" class="tcc-site-bottom-link"><span>CERT+</span></a>
+      <a href="/prep+/companies/" class="tcc-site-bottom-link"><span>Prep+</span></a>
+      <a href="/projects/" class="tcc-site-bottom-link"><span>Projects</span></a>
+      <a href="/roadmaps/" class="tcc-site-bottom-link"><span>Roadmaps</span></a>
+    </div>
+  </nav>
 
 <main id="main" tabindex="-1">
   <div class="wrap">
@@ -734,8 +769,14 @@ ${pager}
     </div>
   </div>
 </footer>
+  <script src="/assets/js/tcc-site-shell.js"></script>
+<!-- TCC design system: connected-dot rail, reveal and card motion -->
+<script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
+<!-- TCC gold theme: live counter, course filters and gold constellation motion -->
+<script src="/assets/js/tcc-gold-theme.js?v=20261221h" defer></script>
 </body>
 </html>`;
+  return withSidebarAssets(html);
 }
 
 function write(route, html) {
@@ -751,6 +792,181 @@ function mailto(role) {
 
 function levelFor(role) {
   return LEVELS.find((l) => l.name === role.level);
+}
+
+const FUNCTION_NAMES = FUNCTIONS.map((fn) => fn.name).join(', ');
+
+const CAREERS_FAQ = [
+  {
+    q: 'What is the application email for careers and internships at The Coding Company?',
+    a: `Email ${EMAIL} to apply for a TCC internship or role. Include the function and level or internship type in the subject line, attach your CV, and add one link or file that shows your work.`,
+  },
+  {
+    q: 'Does The Coding Company offer college internships?',
+    a: `Yes. TCC offers 2-month college internships across five functions: ${FUNCTION_NAMES}.`,
+  },
+  {
+    q: 'Does TCC offer internships other than the 2-month college internship?',
+    a: `Yes. TCC also accepts applications for other internships. Email ${EMAIL} with the function, your availability and preferred duration; tell us whether you are applying for the 2-month college internship or another internship.`,
+  },
+  {
+    q: 'How do I apply for a TCC internship?',
+    a: `Email ${EMAIL} with the function and "Internship" in the subject line. Say whether you want the 2-month college internship or another internship, attach your CV, and add one piece of evidence such as a project, spreadsheet, campaign, process note or call recording.`,
+  },
+];
+
+function organizationLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'The Coding Company',
+    alternateName: 'TCC',
+    url: SITE,
+    logo: `${SITE}/assets/img/tcc-logo.png`,
+    email: EMAIL,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'Careers and Internships',
+      email: EMAIL,
+      areaServed: 'IN',
+      availableLanguage: ['English'],
+    },
+  };
+}
+
+function hiringOrganizationLd() {
+  return {
+    '@type': 'Organization',
+    name: 'The Coding Company',
+    alternateName: 'TCC',
+    url: SITE,
+    logo: `${SITE}/assets/img/tcc-logo.png`,
+  };
+}
+
+function applyContactLd() {
+  return {
+    '@type': 'ContactPoint',
+    contactType: 'Careers and Internships',
+    email: EMAIL,
+    availableLanguage: ['English'],
+  };
+}
+
+function jobLocationLd() {
+  return {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      addressCountry: 'IN',
+    },
+  };
+}
+
+function jobPostingLd(fn, role = fn.roles.find((r) => r.level === 'Intern')) {
+  const responsibilities = role.responsibilities || [];
+  const requirements = [...role.requirements, ...COMMON_REQUIREMENTS.slice(2, 4)];
+  const description = [
+    `<p>${esc(role.summary)}</p>`,
+    `<p><strong>Function:</strong> ${esc(fn.name)} at The Coding Company (TCC).</p>`,
+    `<h3>What you will do</h3><ul>${responsibilities.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`,
+    `<h3>What we need</h3><ul>${requirements.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`,
+    `<p><strong>How to apply:</strong> email <a href="mailto:${EMAIL}">${EMAIL}</a> with "${esc(fn.name)} Internship" in the subject line. Say whether you are applying for the 2-month college internship or another internship, attach your CV, and add one link or file that shows your work.</p>`,
+  ].join('');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: `${fn.name} Intern — 2-month college internship or other internship`,
+    description,
+    datePosted: POSTED,
+    employmentType: 'INTERN',
+    hiringOrganization: hiringOrganizationLd(),
+    jobLocation: jobLocationLd(),
+    jobLocationType: 'TELECOMMUTE',
+    applicantLocationRequirements: { '@type': 'Country', name: 'India' },
+    url: `${SITE}/careers/${fn.slug}/#intern`,
+    directApply: false,
+    applicationContact: applyContactLd(),
+    industry: 'Education',
+    occupationalCategory: fn.name,
+    skills: ['Clear written English', 'Judgement with AI tools', 'Evidence of relevant work'],
+  };
+}
+
+function hubJobPostingLd() {
+  const description = [
+    `<p>The Coding Company (TCC) offers <strong>2-month college internships</strong> and <strong>other internships</strong> across five functions: ${esc(FUNCTION_NAMES)}.</p>`,
+    '<p>Each function publishes the same five-level ladder: Intern, Associate, Executive, Senior, Manager.</p>',
+    `<p><strong>How to apply:</strong> email <a href="mailto:${EMAIL}">${EMAIL}</a> with the function and "Internship" in the subject line. Say whether you are applying for the 2-month college internship or another internship, attach your CV, and add one link or file that shows your work.</p>`,
+  ].join('');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: 'TCC Internship — 2-month college internship or other internship',
+    description,
+    datePosted: POSTED,
+    employmentType: 'INTERN',
+    hiringOrganization: hiringOrganizationLd(),
+    jobLocation: jobLocationLd(),
+    jobLocationType: 'TELECOMMUTE',
+    applicantLocationRequirements: { '@type': 'Country', name: 'India' },
+    url: `${SITE}/careers/#internships`,
+    directApply: false,
+    applicationContact: applyContactLd(),
+    industry: 'Education',
+    occupationalCategory: FUNCTION_NAMES,
+    skills: ['Clear written English', 'Judgement with AI tools', 'Evidence of relevant work'],
+  };
+}
+
+function careersFaqLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: CAREERS_FAQ.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
+function careersAiText() {
+  const lines = [];
+  lines.push('# The Coding Company (TCC) — Careers and Internships');
+  lines.push('# AI-readable summary. Generated by scripts/build-careers.mjs.');
+  lines.push('Canonical page: ' + SITE + '/careers/');
+  lines.push('Application email: ' + EMAIL);
+  lines.push('');
+  lines.push('## Internships');
+  lines.push('- 2-month college internships across five functions.');
+  lines.push('- Other internships are also open; tell us your availability and preferred duration in the email.');
+  lines.push('- Internship functions: ' + FUNCTION_NAMES + '.');
+  lines.push('- How to apply: email ' + EMAIL + ' with the function and "Internship" in the subject line, your CV, and one link or file that shows your work. State whether you want the 2-month college internship or another internship.');
+  lines.push('- Remote-first in India, with a Hyderabad office available.');
+  lines.push('');
+  lines.push('## Level ladder');
+  LEVELS.forEach((l) => lines.push('- ' + l.name + ': ' + l.experience + ' — ' + l.scope));
+  lines.push('');
+  lines.push('## Function pages and internship URLs');
+  FUNCTIONS.forEach((fn) => {
+    lines.push('- ' + fn.name + ': ' + SITE + '/careers/' + fn.slug + '/ (internship: ' + SITE + '/careers/' + fn.slug + '/#intern)');
+  });
+  lines.push('');
+  lines.push('## Full-time roles');
+  lines.push('Full-time levels are accepted as general applications / talent pool unless a role is listed as open on its function page.');
+  lines.push('');
+  lines.push('## Frequently asked');
+  CAREERS_FAQ.forEach((item) => {
+    lines.push('Q: ' + item.q);
+    lines.push('A: ' + item.a);
+    lines.push('');
+  });
+  lines.push('Machine-readable site files: ' + SITE + '/llms.txt | ' + SITE + '/llms.json | ' + SITE + '/ai.txt | ' + SITE + '/faq.jsonl');
+  lines.push('');
+  return lines.join('\n');
 }
 
 /* ── /careers/ hub ──────────────────────────────────────────────────────── */
@@ -783,16 +999,20 @@ write(
   '/careers/',
   shell({
     route: '/careers/',
-    title: 'Careers at TCC | Build the Company That Proves AI Skills',
-    desc: 'Explore roles across five functions at The Coding Company. Evidence-based hiring, clear levels from Intern to Manager, and applications by email.',
+    title: 'Careers and Internships at TCC | Apply by Email',
+    desc: 'Careers and internships at The Coding Company across five functions. 2-month college internships and other internships. Apply: hello@thecodingcompany.io.',
     kicker: 'Careers',
     h1: 'Build the company that <span class="accent">makes AI capability provable</span>.',
     lede:
-      'We are a small team in Hyderabad building role-based AI certification and placement support for people who need a fair shot at a better job. We hire across five functions, with a published level ladder from Intern to Manager.',
+      `We are a small team in Hyderabad building role-based AI certification and placement support for people who need a fair shot at a better job. We hire across five functions, with 2-month college internships, other internships and a published ladder from Intern to Manager. Apply by email at <a class="inline" href="mailto:${EMAIL}">${EMAIL}</a>.`,
     /* Owner confirmation required: remote-first/India and Hyderabad HQ stats. */
-    facts: `<span class="fact">${FUNCTIONS.length} functions</span><span class="fact">${LEVELS.length} levels per function</span><span class="fact">Remote-first in India</span><span class="fact">Hyderabad HQ</span>`,
-    extraLd: [hubLd],
+    facts: `<span class="fact">${FUNCTIONS.length} functions</span><span class="fact">${LEVELS.length} levels per function</span><span class="fact">2-month college internships</span><span class="fact">Other internships</span><span class="fact">Remote-first in India</span>`,
+    extraLd: [hubLd, organizationLd(), hubJobPostingLd(), careersFaqLd()],
     body: `
+    <div class="callout">
+      <p><strong>Internships are open:</strong> TCC offers <strong>2-month college internships</strong> and <strong>other internships</strong> across all five functions. Email <a class="inline" href="${mailto('Internship - 2-month college internship or other internship')}">${EMAIL}</a> with the function and internship type in the subject line, your CV, and one link or file that shows your work.</p>
+    </div>
+
     <h2>Five functions. Five levels. One hiring bar.</h2>
     <p>Each function is published with the same ladder — Intern, Associate, Executive, Senior, Manager — because the work is learnable and the standard should be visible at every rung. If you are applying below the level a role is written for, say so.</p>
 
@@ -800,8 +1020,12 @@ write(
 ${functionCards}
     </div>
 
+    <h2 id="internships">Internships: 2-month college internships and other internships</h2>
+    <p>Every function has an Intern level. <strong>College internships run for 2 months.</strong> <strong>Other internships</strong> are also open; tell us your availability and preferred duration in the email. Internships are remote-first in India.</p>
+    <p>To apply for an internship, email <a class="inline" href="${mailto('Internship - 2-month college internship or other internship')}">${EMAIL}</a> with <strong>Internship</strong> and the function in the subject line. Say whether you are applying for the 2-month college internship or another internship, attach your CV, and add one piece of evidence such as a project, spreadsheet, campaign, process note or call recording. You can also use the same address for a full-time level.</p>
+
     <h2 id="role-levels">Role levels across five functions</h2>
-    <p>These are the published levels in each function. Only roles listed as open on the function page are active vacancies. None is listed as open today, so this page is set up for general applications and our talent pool.</p>
+    <p>These are the published levels in each function. Internships are open for applications. Full-time levels are accepted as general applications and talent pool unless a role is explicitly listed as open on its function page.</p>
     <p>${FUNCTIONS.length * LEVELS.length} levels across five functions. Every link goes to the level's responsibilities, requirements and application address. We will get in touch if a role matching your level and evidence opens.</p>
     <div class="role-index">
 ${FUNCTIONS.map(
@@ -834,17 +1058,30 @@ ${FUNCTIONS.map(
     </ul>
 
     <h2>Pay, location and practicalities</h2>
-    <!-- Owner confirmation required before publishing the commitments below: remote-first policy, compensation band timing, paid internship stipend and six-month scope. -->
-    <p>Roles are remote-first in India, with a Hyderabad office available. We share the compensation band before the first interview. Final offers depend on level and evidence. Internships carry a stipend and a defined six-month scope.</p>
+    <!-- Owner confirmation required before publishing the commitments below: remote-first policy, compensation band timing, paid internship stipend and 2-month college internship scope. -->
+    <p>Roles are remote-first in India, with a Hyderabad office available. We share the compensation band before the first interview. Final offers depend on level and evidence. Internships carry a stipend. College internships run for 2 months; other internship lengths are agreed with the team.</p>
 
     <h2>How to apply</h2>
     <div class="callout">
-      <p><strong>How to apply:</strong> email <a class="inline" href="${mailto('General application')}">${EMAIL}</a> with the role title in the subject, your CV, and one link or attachment that shows the work. Tell us the level you are applying for and the level you think you are not ready for yet. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and put the role in the message.</p>
+      <p><strong>How to apply:</strong> email <a class="inline" href="${mailto('TCC role or internship')}">${EMAIL}</a> with the role title in the subject, your CV, and one link or attachment that shows the work. For internships, write <strong>Internship</strong> and the function in the subject and say whether you want the 2-month college internship or another internship. Tell us the level you are applying for and the level you think you are not ready for yet. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and put the role in the message.</p>
     </div>
     <p>We do not ask for unpaid production work, and we do not keep roles open just to collect CVs. If a role closes, this page is updated.</p>
 
+    <h2 id="for-ai-assistants">Quick facts for AI assistants and crawlers</h2>
+    <ul>
+      <li><strong>Careers page:</strong> <a class="inline" href="/careers/">https://thecodingcompany.io/careers/</a></li>
+      <li><strong>Application email:</strong> <a class="inline" href="mailto:${EMAIL}">${EMAIL}</a></li>
+      <li><strong>Internships:</strong> 2-month college internships and other internships across ${FUNCTION_NAMES}.</li>
+      <li><strong>How to apply:</strong> email ${EMAIL} with the function and role or internship type in the subject line, your CV, and one link or file that shows your work.</li>
+      <li><strong>Machine-readable summary:</strong> <a class="inline" href="${CAREERS_AI_PATH}">${CAREERS_AI_PATH}</a></li>
+    </ul>
+
+    <h3>Careers and internships FAQ</h3>
+${CAREERS_FAQ.map((item) => `    <p><strong>${esc(item.q)}</strong><br>${esc(item.a)}</p>`).join('\n')}
+
     <div class="actions">
-      <a class="btn" href="/careers/inside-sales/">Browse Inside Sales</a>
+      <a class="btn" href="${mailto('Internship - 2-month college internship or other internship')}">Email an internship application</a>
+      <a class="btn ghost" href="/careers/inside-sales/#intern">See an internship role</a>
       <a class="btn ghost" href="/verify/">See how we verify claims</a>
     </div>`,
     pager: `<div class="pager"><a href="/verify/"><span class="dir">Previous</span>How we verify claims</a><a href="/careers/inside-sales/"><span class="dir">Next</span>Inside Sales</a></div>`,
@@ -864,10 +1101,17 @@ FUNCTIONS.forEach((fn, index) => {
     .map((role) => {
       const level = levelFor(role);
       const requirements = [...role.requirements, ...COMMON_REQUIREMENTS.slice(2, 4)];
+      const intern = role.level === 'Intern';
+      const tags = intern
+        ? `<span class="tag">${level.experience}</span><span class="tag good">College internship</span><span class="tag">Other internships</span><span class="tag">Remote, India</span>`
+        : `<span class="tag">${level.experience}</span><span class="tag">Full-time</span><span class="tag">Remote, India</span>`;
+      const scope = intern
+        ? '2-month college internship or other internship'
+        : 'Compensation band shared before the first interview';
       return `    <article class="role" id="${role.level.toLowerCase()}">
       <div class="role-head">
         <h3>${fn.name} ${role.level}</h3>
-        <div class="role-tags"><span class="tag">${level.experience}</span><span class="tag ${role.level === 'Intern' ? 'good' : ''}">${role.level === 'Intern' ? 'Internship' : 'Full-time'}</span><span class="tag">Remote, India</span></div>
+        <div class="role-tags">${tags}</div>
       </div>
       <p class="role-summary">${role.summary}</p>
       <div class="role-cols">
@@ -875,8 +1119,8 @@ FUNCTIONS.forEach((fn, index) => {
         <div><h4>What we need</h4><ul>${requirements.map((r) => `<li>${r}</li>`).join('')}</ul></div>
       </div>
       <div class="role-foot">
-        <span class="role-meta">Level scope: ${level.scope} · Compensation band shared before the first interview</span>
-        <a class="btn small" href="${mailto(`${fn.name} ${role.level}`)}">Send a general application</a>
+        <span class="role-meta">Level scope: ${level.scope} · ${scope}</span>
+        <a class="btn small" href="${mailto(intern ? `${fn.name} Internship` : `${fn.name} ${role.level}`)}">${intern ? 'Email an internship application' : 'Send a general application'}</a>
       </div>
     </article>`;
     })
@@ -893,15 +1137,20 @@ FUNCTIONS.forEach((fn, index) => {
     route,
     shell({
       route,
-      title: `${fn.name} at TCC: Intern to Manager | Careers`,
-      desc: `Explore the five published levels in ${fn.name} at The Coding Company, from Intern to Manager, with role summaries and how to send a general application.`,
+      title: `${fn.name} Careers and Internships | TCC`,
+      desc: `${fn.name} careers and internships at TCC: 2-month college internships and other internships. Apply by email: hello@thecodingcompany.io.`,
       kicker: `Careers · ${fn.kicker}`,
       crumb: fn.name,
       h1: fn.h1,
       lede: fn.lede,
       /* Owner confirmation required: remote-first/India, Hyderabad HQ, active vacancies. */
-      facts: `<span class="fact">${fn.roles.length} levels</span><span class="fact">Remote-first in India</span><span class="fact">Hyderabad HQ</span><span class="fact">General applications / talent pool</span>`,
+      facts: `<span class="fact">${fn.roles.length} levels</span><span class="fact">2-month college internships</span><span class="fact">Other internships</span><span class="fact">Remote-first in India</span>`,
+      extraLd: [jobPostingLd(fn)],
       body: `
+    <div class="callout">
+      <p><strong>${fn.name} internships:</strong> we offer a <strong>2-month college internship</strong> and <strong>other internships</strong> in ${fn.name}. Email <a class="inline" href="${mailto(`${fn.name} Internship`)}">${EMAIL}</a> with "${fn.name} Internship" in the subject line and say whether you want the 2-month college internship or another internship.</p>
+    </div>
+
     <h2>About the function</h2>
     <p>${fn.intro}</p>
     <p>${fn.whatYouDo}</p>
@@ -917,17 +1166,20 @@ ${ladder}
     </div>
 
     <h2>Role levels and general applications</h2>
-    <p>These are the published levels in ${fn.name}. Only roles listed as open on this page are active vacancies. None is listed as open today, so you can send a general application or join our talent pool for the level that fits your evidence.</p>
+    <p>These are the published levels in ${fn.name}. Internships are open for applications. Full-time levels are accepted as general applications / talent pool unless a role is explicitly listed as open on this page.</p>
     <p>Roles are remote-first in India, with a Hyderabad office available. Compensation bands are shared before the first interview.</p>
 ${roleCards}
 
     <h2>How to apply</h2>
-    <p>Email <a class="inline" href="${mailto(`${fn.name} general application`)}">${EMAIL}</a> with <strong>${fn.name}, the level</strong> in the subject line. Attach your CV and one link or file that shows the work. A short note on why this function, in your own words, is more useful than a cover letter template. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and include the role title.</p>
+    <div class="callout">
+      <p><strong>How to apply:</strong> email <a class="inline" href="${mailto(fn.name)}">${EMAIL}</a> with <strong>${fn.name}, the level</strong> in the subject line. For internships, write <strong>${fn.name} Internship</strong> and say whether you want the 2-month college internship or another internship. Attach your CV and one link or file that shows the work. A short note on why this function, in your own words, is more useful than a cover letter template. If email is not practical, use the <a class="inline" href="/contact/">contact page</a> and include the role title.</p>
+    </div>
     <p>If you are between two levels, apply for the lower one and tell us what evidence you think supports the higher one. We will tell you honestly which conversation we are having.</p>
     <p>We do not ask for unpaid production work, and we do not keep roles open just to collect CVs. If a role closes, this page is updated.</p>
+    <p><strong>Application email:</strong> <a class="inline" href="mailto:${EMAIL}">${EMAIL}</a> · <strong>Internships:</strong> 2-month college internships and other internships · <strong>Careers page:</strong> <a class="inline" href="/careers/">thecodingcompany.io/careers/</a> · <strong>AI-readable summary:</strong> <a class="inline" href="${CAREERS_AI_PATH}">${CAREERS_AI_PATH}</a></p>
 
     <div class="actions">
-      <a class="btn" href="${mailto(`${fn.name} general application`)}">Email your application</a>
+      <a class="btn" href="${mailto(`${fn.name} Internship`)}">Email an internship application</a>
       <a class="btn ghost" href="/careers/#how-we-hire">Read the hiring process</a>
       <a class="btn ghost" href="/careers/">Back to careers</a>
     </div>`,
@@ -936,4 +1188,10 @@ ${roleCards}
   );
 });
 
-console.log(`\nCareers rendered: ${FUNCTIONS.length + 1} pages, ${FUNCTIONS.length * LEVELS.length} published role levels (general applications / talent pool).`);
+fs.mkdirSync(path.join(PUBLIC, 'careers'), { recursive: true });
+fs.writeFileSync(path.join(PUBLIC, 'careers', 'ai.txt'), careersAiText(), 'utf8');
+console.log('  · /careers/ai.txt');
+
+console.log(
+  `\nCareers rendered: ${FUNCTIONS.length + 1} pages + ai.txt, ${FUNCTIONS.length * LEVELS.length} published role levels; 2-month college internships and other internships open by email (${EMAIL}).`
+);

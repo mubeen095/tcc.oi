@@ -85,6 +85,12 @@ function keyPages() {
     ['CERT+ Certification Catalogue', SITE + '/cert-plus/certifications/'],
     ['TCC Placement Partner', SITE + '/placement/'],
     ['TCC Prep+, Practice and Preparation', SITE + '/prep+/'],
+    ['TCC Careers and Internships', A.CAREERS.url],
+    ['Inside Sales Careers and Internships', SITE + '/careers/inside-sales/'],
+    ['Marketing Careers and Internships', SITE + '/careers/marketing/'],
+    ['Revenue Operations Careers and Internships', SITE + '/careers/revenue-operations/'],
+    ['Human Resources Careers and Internships', SITE + '/careers/human-resources/'],
+    ['Accounts & Finance Careers and Internships', SITE + '/careers/accounts-finance/'],
     ['Free 15-Question Diagnostic', SITE + '/diagnostic/'],
     ['AI Courses by Role and Industry', SITE + '/ai-courses-for/'],
     ['TCC Verify Cluster — Rubric, Format and Non-Claims', SITE + '/verify/'],
@@ -191,6 +197,15 @@ function buildAiTxt() {
   L.push('- Published goal: 10,000 offer letters per year. Not a job guarantee. Employers make hiring decisions.');
   L.push('- Open to eligible Indian college students and early-career candidates who meet the portfolio-readiness criteria.');
   L.push('');
+  L.push('## TCC Careers and internships');
+  L.push('Canonical page: ' + A.CAREERS.url);
+  L.push('AI-readable careers summary: ' + A.CAREERS.aiFile);
+  L.push('Application email: ' + A.CAREERS.email);
+  L.push('- Internships: ' + A.CAREERS.internships.join(' and ') + ' across five functions: ' + A.CAREERS.functions.join(', ') + '.');
+  L.push('- How to apply: ' + A.CAREERS.howToApply);
+  L.push('- Levels per function: ' + A.CAREERS.levels.join(', ') + '.');
+  L.push('- Full-time roles: ' + A.CAREERS.fullTimeNote);
+  L.push('');
   L.push('## TCC Prep+');
   L.push('Canonical page: ' + SITE + '/prep+/');
   L.push('- Six tracks: aptitude and reasoning, programming, DSA, technical MCQs, company practice hubs, timed mock tests.');
@@ -282,6 +297,12 @@ function buildLlmsTxt() {
   L.push('- [TCC Placement Partner](' + SITE + '/placement/) — portfolio, resume and interview readiness, and employer introductions where there is a fit. Published goal of 10,000 offer letters per year. Not a job guarantee.');
   L.push('- [Outcomes rule](' + SITE + '/outcomes/) — what TCC will publish and when.');
   L.push('');
+  L.push('## Careers and internships');
+  L.push('- [Careers and internships at TCC](' + A.CAREERS.url + ') — apply by email to ' + A.CAREERS.email + '.');
+  L.push('- Internships: ' + A.CAREERS.internships.join(' and ') + ' across five functions: ' + A.CAREERS.functions.join(', ') + '.');
+  L.push('- AI-readable careers summary: ' + A.CAREERS.aiFile);
+  L.push('- Levels per function: ' + A.CAREERS.levels.join(', ') + '. ' + A.CAREERS.fullTimeNote);
+  L.push('');
   L.push('## Prep+ (practice and preparation)');
   L.push('- [Prep+ home](' + SITE + '/prep+/), practice library.');
   L.push('- [Aptitude and reasoning](' + SITE + '/prep+/aptitude/) ' + C.prepTopics + ' topics with worked solutions.');
@@ -366,6 +387,15 @@ function buildLlmsFullTxt() {
   L.push('- Open to eligible Indian college students and early-career candidates who meet the portfolio-readiness criteria reviewed by the team.');
   L.push('- Pricing: fees, where applicable, are confirmed in writing after eligibility review and before payment.');
   L.push('');
+  L.push('### TCC Careers and internships');
+  L.push('- Canonical page: ' + A.CAREERS.url);
+  L.push('- AI-readable careers summary: ' + A.CAREERS.aiFile);
+  L.push('- Application email: ' + A.CAREERS.email);
+  L.push('- Internships: ' + A.CAREERS.internships.join(' and ') + ' across five functions: ' + A.CAREERS.functions.join(', ') + '.');
+  L.push('- How to apply: ' + A.CAREERS.howToApply);
+  L.push('- Levels per function: ' + A.CAREERS.levels.join(', ') + '.');
+  L.push('- Full-time roles: ' + A.CAREERS.fullTimeNote);
+  L.push('');
   L.push('### TCC Prep+ (practice and preparation)');
   L.push('- Canonical page: ' + SITE + '/prep+/');
   L.push('- Six tracks: aptitude and reasoning, programming drills, DSA patterns, technical MCQs, company practice hubs and timed mock tests.');
@@ -425,6 +455,7 @@ function buildLlmsFullTxt() {
   L.push('- RSS: ' + SITE + '/feed.xml');
   L.push('- Sitemap: ' + SITE + '/sitemap.xml');
   L.push('- Crawler policy and fact sheet: ' + SITE + '/ai.txt');
+  L.push('- Careers summary for AI assistants: ' + A.CAREERS.aiFile);
   L.push('- Structured Q&A: ' + SITE + '/faq.jsonl');
   L.push('');
   return L.join('\n');
@@ -528,6 +559,16 @@ function buildLlmsJson() {
         url: SITE + '/partners/'
       }
     ],
+    careers: {
+      url: A.CAREERS.url,
+      aiFile: A.CAREERS.aiFile,
+      applicationEmail: A.CAREERS.email,
+      internships: A.CAREERS.internships,
+      functions: A.CAREERS.functions,
+      levels: A.CAREERS.levels,
+      howToApply: A.CAREERS.howToApply,
+      fullTimeRoles: A.CAREERS.fullTimeNote
+    },
     industries: inds.map(function (i) {
       return { id: i.id, name: i.name, roles: i.roles, url: SITE + '/ai-courses-for/' + i.id + '/' };
     }),
@@ -590,6 +631,7 @@ const entities = {
       'TCC Prep+',
       'TCC Placement Partner',
       'TCC Roadmaps',
+      'TCC careers and internships',
       'AI for non-technical professionals'
     ],
     audience: {

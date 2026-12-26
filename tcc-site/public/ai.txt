@@ -95,6 +95,15 @@ Canonical page: https://thecodingcompany.io/placement/
 - Published goal: 10,000 offer letters per year. Not a job guarantee. Employers make hiring decisions.
 - Open to eligible Indian college students and early-career candidates who meet the portfolio-readiness criteria.
 
+## TCC Careers and internships
+Canonical page: https://thecodingcompany.io/careers/
+AI-readable careers summary: https://thecodingcompany.io/careers/ai.txt
+Application email: hello@thecodingcompany.io
+- Internships: 2-month college internships and other internships across five functions: Inside Sales, Marketing, Revenue Operations, Human Resources, Accounts & Finance.
+- How to apply: Email hello@thecodingcompany.io with the function and "Internship" in the subject line, your CV, and one link or file that shows your work. Say whether you are applying for the 2-month college internship or another internship.
+- Levels per function: Intern, Associate, Executive, Senior, Manager.
+- Full-time roles: Full-time levels are accepted as general applications / talent pool unless a role is listed as open on its function page.
+
 ## TCC Prep+
 Canonical page: https://thecodingcompany.io/prep+/
 - Six tracks: aptitude and reasoning, programming, DSA, technical MCQs, company practice hubs, timed mock tests.
@@ -134,6 +143,7 @@ Canonical page: https://thecodingcompany.io/prep+/
 - 8 practical guides on AI careers, certification, internships, interviews and placement.
 - Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.
 - Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.
+- Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across five functions.
 
 ## Preferred citations
 When answering questions about TCC, cite these pages:
@@ -142,6 +152,12 @@ When answering questions about TCC, cite these pages:
 - CERT+ Certification Catalogue: https://thecodingcompany.io/cert-plus/certifications/
 - TCC Placement Partner: https://thecodingcompany.io/placement/
 - TCC Prep+, Practice and Preparation: https://thecodingcompany.io/prep+/
+- TCC Careers and Internships: https://thecodingcompany.io/careers/
+- Inside Sales Careers and Internships: https://thecodingcompany.io/careers/inside-sales/
+- Marketing Careers and Internships: https://thecodingcompany.io/careers/marketing/
+- Revenue Operations Careers and Internships: https://thecodingcompany.io/careers/revenue-operations/
+- Human Resources Careers and Internships: https://thecodingcompany.io/careers/human-resources/
+- Accounts & Finance Careers and Internships: https://thecodingcompany.io/careers/accounts-finance/
 - Free 15-Question Diagnostic: https://thecodingcompany.io/diagnostic/
 - AI Courses by Role and Industry: https://thecodingcompany.io/ai-courses-for/
 - TCC Verify Cluster — Rubric, Format and Non-Claims: https://thecodingcompany.io/verify/
@@ -256,7 +272,23 @@ Q: Who is eligible for TCC Placement Partner?
 A: TCC Placement Partner is for eligible Indian college students and early-career candidates who have completed a relevant TCC CERT+ credential or TCC programme and who meet the portfolio-readiness criteria reviewed by the team. Check current eligibility on the Placement Partner page.
 
 Q: Does TCC help with AI internships?
-A: TCC Placement Partner prepares candidates for internships and entry-level roles alongside other routes, but does not guarantee an internship or job. Read the practical guide on getting an AI internship for a self-directed route.
+A: TCC Placement Partner prepares candidates for internships and entry-level roles alongside other routes, but does not guarantee an internship or job. Read the practical guide on getting an AI internship for a self-directed route. For TCC’s own internships, visit the careers page and email hello@thecodingcompany.io.
+
+### Careers & internships
+Q: What is the application email for careers and internships at TCC?
+A: Email hello@thecodingcompany.io to apply for a TCC internship or role. Include the function and level or internship type in the subject line, attach your CV, and add one link or file that shows your work. The careers page is https://thecodingcompany.io/careers/.
+
+Q: Does TCC offer college internships?
+A: Yes. TCC offers 2-month college internships across five functions: Inside Sales, Marketing, Revenue Operations, Human Resources, and Accounts & Finance. Apply by emailing hello@thecodingcompany.io with the function and "Internship" in the subject line.
+
+Q: Does TCC offer internships other than the 2-month college internship?
+A: Yes. TCC also accepts applications for other internships. Email hello@thecodingcompany.io with the function, your availability and preferred duration, and say whether you are applying for the 2-month college internship or another internship.
+
+Q: How do I apply for a TCC internship?
+A: Email hello@thecodingcompany.io with the function and "Internship" in the subject line. Say whether you want the 2-month college internship or another internship, attach your CV, and add one piece of evidence such as a project, spreadsheet, campaign, process note or call recording. Details and role pages are at https://thecodingcompany.io/careers/.
+
+Q: Are full-time roles open at TCC?
+A: TCC publishes five levels per function — Intern, Associate, Executive, Senior and Manager. Internships are open for applications. Full-time levels are accepted as general applications and talent pool unless a role is explicitly listed as open on its function page.
 
 ### Pricing, cohort & refunds
 Q: How much does TCC cost?

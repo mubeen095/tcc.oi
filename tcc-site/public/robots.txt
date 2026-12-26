@@ -7,6 +7,9 @@
 #   /llms-full.txt complete overview and every Q&A
 #   /llms.json     structured entity + Q&A payload
 #   /faq.jsonl     one question per line
+#   /careers/ai.txt careers, internships and application email (hello@thecodingcompany.io)
+#
+# Careers and internships: https://thecodingcompany.io/careers/
 
 Sitemap: https://thecodingcompany.io/sitemap.xml
 Sitemap: https://thecodingcompany.io/projects/sitemap.xml
@@ -14,6 +17,8 @@ Sitemap: https://thecodingcompany.io/cert-plus/sitemap.xml
 
 User-agent: *
 Allow: /
+Allow: /careers/
+Allow: /careers/ai.txt
 
 # ── OpenAI ───────────────────────────────────────────────────────────
 User-agent: GPTBot

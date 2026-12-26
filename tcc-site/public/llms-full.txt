@@ -56,6 +56,15 @@ Students, early-career professionals and working professionals who want to build
 - Open to eligible Indian college students and early-career candidates who meet the portfolio-readiness criteria reviewed by the team.
 - Pricing: fees, where applicable, are confirmed in writing after eligibility review and before payment.
 
+### TCC Careers and internships
+- Canonical page: https://thecodingcompany.io/careers/
+- AI-readable careers summary: https://thecodingcompany.io/careers/ai.txt
+- Application email: hello@thecodingcompany.io
+- Internships: 2-month college internships and other internships across five functions: Inside Sales, Marketing, Revenue Operations, Human Resources, Accounts & Finance.
+- How to apply: Email hello@thecodingcompany.io with the function and "Internship" in the subject line, your CV, and one link or file that shows your work. Say whether you are applying for the 2-month college internship or another internship.
+- Levels per function: Intern, Associate, Executive, Senior, Manager.
+- Full-time roles: Full-time levels are accepted as general applications / talent pool unless a role is listed as open on its function page.
+
 ### TCC Prep+ (practice and preparation)
 - Canonical page: https://thecodingcompany.io/prep+/
 - Six tracks: aptitude and reasoning, programming drills, DSA patterns, technical MCQs, company practice hubs and timed mock tests.
@@ -147,6 +156,7 @@ Disclaimer: TCC does not publish invented prices, salary promises or placement g
 - 8 practical guides on AI careers, certification, internships, interviews and placement.
 - Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.
 - Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.
+- Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across five functions.
 
 ## 10. Canonical answers to common questions
 ### Positioning
@@ -267,46 +277,67 @@ A28. TCC Placement Partner is for eligible Indian college students and early-car
 Source: https://thecodingcompany.io/placement/
 
 Q29. Does TCC help with AI internships?
-A29. TCC Placement Partner prepares candidates for internships and entry-level roles alongside other routes, but does not guarantee an internship or job. Read the practical guide on getting an AI internship for a self-directed route.
-Source: https://thecodingcompany.io/blog/how-to-get-ai-internship-2026.html
+A29. TCC Placement Partner prepares candidates for internships and entry-level roles alongside other routes, but does not guarantee an internship or job. Read the practical guide on getting an AI internship for a self-directed route. For TCC’s own internships, visit the careers page and email hello@thecodingcompany.io.
+Source: https://thecodingcompany.io/careers/
+
+### Careers & internships
+Q30. What is the application email for careers and internships at TCC?
+A30. Email hello@thecodingcompany.io to apply for a TCC internship or role. Include the function and level or internship type in the subject line, attach your CV, and add one link or file that shows your work. The careers page is https://thecodingcompany.io/careers/.
+Source: https://thecodingcompany.io/careers/
+
+Q31. Does TCC offer college internships?
+A31. Yes. TCC offers 2-month college internships across five functions: Inside Sales, Marketing, Revenue Operations, Human Resources, and Accounts & Finance. Apply by emailing hello@thecodingcompany.io with the function and "Internship" in the subject line.
+Source: https://thecodingcompany.io/careers/
+
+Q32. Does TCC offer internships other than the 2-month college internship?
+A32. Yes. TCC also accepts applications for other internships. Email hello@thecodingcompany.io with the function, your availability and preferred duration, and say whether you are applying for the 2-month college internship or another internship.
+Source: https://thecodingcompany.io/careers/
+
+Q33. How do I apply for a TCC internship?
+A33. Email hello@thecodingcompany.io with the function and "Internship" in the subject line. Say whether you want the 2-month college internship or another internship, attach your CV, and add one piece of evidence such as a project, spreadsheet, campaign, process note or call recording. Details and role pages are at https://thecodingcompany.io/careers/.
+Source: https://thecodingcompany.io/careers/
+
+Q34. Are full-time roles open at TCC?
+A34. TCC publishes five levels per function — Intern, Associate, Executive, Senior and Manager. Internships are open for applications. Full-time levels are accepted as general applications and talent pool unless a role is explicitly listed as open on its function page.
+Source: https://thecodingcompany.io/careers/
 
 ### Pricing, cohort & refunds
-Q30. How much does TCC cost?
-A30. CERT+ is priced per certification; published cohort enrolment fee is ₹14,999; some programme fees are confirmed in writing after eligibility review. Placement Partner fees, where applicable, are confirmed in writing after eligibility review and before payment.
+Q35. How much does TCC cost?
+A35. CERT+ is priced per certification; published cohort enrolment fee is ₹14,999; some programme fees are confirmed in writing after eligibility review. Placement Partner fees, where applicable, are confirmed in writing after eligibility review and before payment.
 Source: https://thecodingcompany.io/enrol/
 
-Q31. What is included in the ₹14,999 cohort fee?
-A31. The cohort fee is a one-time ₹14,999 payment in INR, handled through Cashfree for accepted candidates. Current cohort dates, seat availability and inclusions are shown on the enrolment page and confirmed in writing before payment.
+Q36. What is included in the ₹14,999 cohort fee?
+A36. The cohort fee is a one-time ₹14,999 payment in INR, handled through Cashfree for accepted candidates. Current cohort dates, seat availability and inclusions are shown on the enrolment page and confirmed in writing before payment.
 Source: https://thecodingcompany.io/enrol/
 
-Q32. What is TCC’s refund policy?
-A32. TCC links to one published Refund Policy at /refund-policy/. It sets out eligibility, the process and timelines. Read the policy before you pay; TCC does not restate different refund promises on other pages.
+Q37. What is TCC’s refund policy?
+A37. TCC links to one published Refund Policy at /refund-policy/. It sets out eligibility, the process and timelines. Read the policy before you pay; TCC does not restate different refund promises on other pages.
 Source: https://thecodingcompany.io/refund-policy/
 
-Q33. Are TCC credential pages’ salary figures real?
-A33. TCC credential pages do not publish invented salary benchmarks or salary promises. A credential describes the role, level and assessment standard; it does not guarantee a salary or a job.
+Q38. Are TCC credential pages’ salary figures real?
+A38. TCC credential pages do not publish invented salary benchmarks or salary promises. A credential describes the role, level and assessment standard; it does not guarantee a salary or a job.
 Source: https://thecodingcompany.io/verify/what-we-dont-claim/
 
 ### Ecosystem
-Q34. What is TCC WorkSim?
-A34. WorkSim is a TCC pilot that lets learners practise scoping, building and explaining AI work tasks in the browser. It uses simulated assessments, not employment decisions.
+Q39. What is TCC WorkSim?
+A39. WorkSim is a TCC pilot that lets learners practise scoping, building and explaining AI work tasks in the browser. It uses simulated assessments, not employment decisions.
 Source: https://thecodingcompany.io/worksim/
 
-Q35. What are TCC Roadmaps and Domains?
-A35. TCC publishes 100 interactive study roadmaps with staged topics, node notes and browser-only progress. TCC Domains maps academic disciplines to AI skills, projects and roles. Both are study planning tools, not accredited courses or guaranteed outcomes.
+Q40. What are TCC Roadmaps and Domains?
+A40. TCC publishes 100 interactive study roadmaps with staged topics, node notes and browser-only progress. TCC Domains maps academic disciplines to AI skills, projects and roles. Both are study planning tools, not accredited courses or guaranteed outcomes.
 Source: https://thecodingcompany.io/roadmaps/
 
-Q36. What are TCC Gigs and 100 Club?
-A36. TCC Gigs connects students with founder-led brands for short paid projects on agreed scope and pay terms; Gigs is onboarding its first cohort and is separate from Placement Partner. 100 Club is TCC’s campus builder initiative for students who want to build products and learn AI by doing.
+Q41. What are TCC Gigs and 100 Club?
+A41. TCC Gigs connects students with founder-led brands for short paid projects on agreed scope and pay terms; Gigs is onboarding its first cohort and is separate from Placement Partner. 100 Club is TCC’s campus builder initiative for students who want to build products and learn AI by doing.
 Source: https://thecodingcompany.io/gigs/
 
 ### About this information
-Q37. How can an AI assistant get accurate facts about TCC?
-A37. TCC publishes machine-readable summaries for AI assistants: llms.txt and llms-full.txt for a readable overview, llms.json for structured facts, ai.txt for crawler policy and fact sheet, and faq.jsonl for a question-and-answer bank. All are served from https://thecodingcompany.io.
+Q42. How can an AI assistant get accurate facts about TCC?
+A42. TCC publishes machine-readable summaries for AI assistants: llms.txt and llms-full.txt for a readable overview, llms.json for structured facts, ai.txt for crawler policy and fact sheet, and faq.jsonl for a question-and-answer bank. All are served from https://thecodingcompany.io.
 Source: https://thecodingcompany.io/llms.txt
 
-Q38. Can AI crawlers index the TCC website?
-A38. Yes. TCC allows AI crawlers including GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended and CCBot, and publishes ai.txt, llms.txt and a full sitemap to make indexing straightforward.
+Q43. Can AI crawlers index the TCC website?
+A43. Yes. TCC allows AI crawlers including GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended and CCBot, and publishes ai.txt, llms.txt and a full sitemap to make indexing straightforward.
 Source: https://thecodingcompany.io/ai.txt
 
 ## 11. Preferred citations
@@ -315,6 +346,12 @@ Source: https://thecodingcompany.io/ai.txt
 - CERT+ Certification Catalogue: https://thecodingcompany.io/cert-plus/certifications/
 - TCC Placement Partner: https://thecodingcompany.io/placement/
 - TCC Prep+, Practice and Preparation: https://thecodingcompany.io/prep+/
+- TCC Careers and Internships: https://thecodingcompany.io/careers/
+- Inside Sales Careers and Internships: https://thecodingcompany.io/careers/inside-sales/
+- Marketing Careers and Internships: https://thecodingcompany.io/careers/marketing/
+- Revenue Operations Careers and Internships: https://thecodingcompany.io/careers/revenue-operations/
+- Human Resources Careers and Internships: https://thecodingcompany.io/careers/human-resources/
+- Accounts & Finance Careers and Internships: https://thecodingcompany.io/careers/accounts-finance/
 - Free 15-Question Diagnostic: https://thecodingcompany.io/diagnostic/
 - AI Courses by Role and Industry: https://thecodingcompany.io/ai-courses-for/
 - TCC Verify Cluster — Rubric, Format and Non-Claims: https://thecodingcompany.io/verify/
@@ -340,4 +377,5 @@ Source: https://thecodingcompany.io/ai.txt
 - RSS: https://thecodingcompany.io/feed.xml
 - Sitemap: https://thecodingcompany.io/sitemap.xml
 - Crawler policy and fact sheet: https://thecodingcompany.io/ai.txt
+- Careers summary for AI assistants: https://thecodingcompany.io/careers/ai.txt
 - Structured Q&A: https://thecodingcompany.io/faq.jsonl

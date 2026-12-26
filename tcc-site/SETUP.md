@@ -239,8 +239,10 @@ const VALID_THROUGH = '2027-05-31T23:59:59+05:30';
 
 Update `DATE_POSTED` when the roles are genuinely refreshed, and move
 `VALID_THROUGH` forward only while the roles are still open. Applications go to
-`careers@thecodingcompany.io` with the role title prefilled, so the page keeps
-working before Postgres is provisioned.
+`hello@thecodingcompany.io` with the role title prefilled, so the page keeps
+working before Postgres is provisioned. Internships are open for 2-month
+college internships and other internships; the careers page also writes
+`/careers/ai.txt` as a plain-text summary for AI assistants.
 
 `scripts/inject-careers-links.js` adds a Careers link to the Company column of
 every existing footer. It is idempotent and runs after page generation in
