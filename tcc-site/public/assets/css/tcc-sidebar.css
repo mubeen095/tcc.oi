@@ -379,3 +379,244 @@ body.tcc-react-sidebar.sidebar-collapsed #root {
     left: 0;
   }
 }
+
+/* ---------------------------------------------------- mobile nav drawer */
+.tcc-site-mobile-header,
+.tcc-site-mobile-header *,
+.tcc-mobile-header,
+.tcc-mobile-header *,
+.mobile-header,
+.mobile-header * {
+  box-sizing: border-box;
+}
+
+.tcc-mobile-menu-btn,
+.tcc-mobile-nav-close,
+.tcc-mobile-nav-backdrop {
+  display: none;
+}
+
+@keyframes tcc-nav-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  .tcc-mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 1px solid rgba(207, 169, 53, 0.34);
+    border-radius: 999px;
+    background: rgba(207, 169, 53, 0.09);
+    color: #e7c766;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .tcc-mobile-menu-btn:hover,
+  .tcc-mobile-menu-btn:focus-visible {
+    background: rgba(207, 169, 53, 0.18);
+    border-color: rgba(207, 169, 53, 0.6);
+    color: #ffe9a6;
+  }
+  .tcc-mobile-menu-btn:focus-visible,
+  .tcc-mobile-nav-close:focus-visible {
+    outline: 2px solid #e7c766;
+    outline-offset: 2px;
+  }
+  .tcc-mobile-menu-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tcc-mobile-nav-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid rgba(207, 169, 53, 0.3);
+    border-radius: 999px;
+    background: rgba(207, 169, 53, 0.08);
+    color: #e7c766;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tcc-mobile-nav-close svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tcc-mobile-nav-backdrop:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1390;
+    background: rgba(0, 0, 0, 0.66);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    animation: tcc-nav-fade 0.2s ease both;
+  }
+
+  body.tcc-mobile-nav-open {
+    overflow: hidden !important;
+  }
+  body.tcc-mobile-nav-open .main-scroll {
+    overflow-y: hidden !important;
+  }
+
+  .sidebar,
+  .tcc-sidebar,
+  .tcc-site-sidebar {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(304px, 86vw) !important;
+    max-width: 86vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    padding: 24px 16px !important;
+    z-index: 1400 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    border-right: 1px solid rgba(207, 169, 53, 0.24) !important;
+    background: linear-gradient(180deg, #0b0805 0%, #060504 100%) !important;
+    box-shadow: 14px 0 44px rgba(0, 0, 0, 0.55) !important;
+    transform: translateX(-104%) !important;
+    visibility: hidden !important;
+    opacity: 1 !important;
+    transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.25s !important;
+  }
+  body.tcc-mobile-nav-open .sidebar,
+  body.tcc-mobile-nav-open .tcc-sidebar,
+  body.tcc-mobile-nav-open .tcc-site-sidebar {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0s !important;
+  }
+
+  /* A desktop-collapsed state must not hide labels in the mobile drawer. */
+  body.sidebar-collapsed .sidebar,
+  body.sidebar-collapsed .tcc-sidebar,
+  body.sidebar-collapsed .tcc-site-sidebar {
+    width: min(304px, 86vw) !important;
+    padding: 24px 16px !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-head {
+    justify-content: flex-start !important;
+    padding: 0 4px 0 8px !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-brand {
+    display: inline-flex !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-mark,
+  .tcc-sidebar-toggle,
+  .tcc-sidebar-mark {
+    display: none !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-link {
+    justify-content: flex-start !important;
+    padding: 12px 16px !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-label {
+    display: inline-block !important;
+    width: auto !important;
+    overflow: visible !important;
+    text-align: left !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-webinars {
+    justify-content: flex-start !important;
+    padding: 12px 16px !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-login {
+    width: auto !important;
+    height: auto !important;
+    min-height: 46px !important;
+    padding: 12px 20px !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+  }
+  body.sidebar-collapsed .tcc-sidebar-login .tcc-sidebar-label::first-letter {
+    font-size: inherit;
+  }
+
+  .tcc-sidebar-head {
+    flex-shrink: 0;
+  }
+  .tcc-sidebar-head .tcc-sidebar-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .tcc-sidebar-nav {
+    margin-top: 18px !important;
+  }
+  .tcc-sidebar-link,
+  .tcc-sidebar-webinars,
+  .tcc-sidebar-login {
+    min-height: 45px;
+  }
+
+  /* Mobile header touch targets stay at least 44px on every shell. */
+  .tcc-site-mobile-header .tcc-site-mobile-brand,
+  .tcc-mobile-header .tcc-mobile-brand,
+  .mobile-header .mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .tcc-site-mobile-header .tcc-site-mobile-login,
+  .tcc-mobile-header .tcc-mobile-login,
+  .mobile-header .mobile-login {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 430px) {
+  /* The Member Login link stays available inside the drawer, so the header
+     can trade the icon for the menu button on the narrowest screens. */
+  body.tcc-mobile-nav-ready .tcc-site-mobile-header .tcc-site-mobile-login,
+  body.tcc-mobile-nav-ready .tcc-mobile-header .tcc-mobile-login,
+  body.tcc-mobile-nav-ready .mobile-header .mobile-login {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .tcc-mobile-menu-btn,
+  .tcc-mobile-nav-close,
+  .tcc-mobile-nav-backdrop {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .tcc-sidebar,
+  .tcc-site-sidebar {
+    transition: none !important;
+  }
+  .tcc-mobile-nav-backdrop:not([hidden]) {
+    animation: none;
+  }
+}

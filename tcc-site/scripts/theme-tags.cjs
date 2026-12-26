@@ -33,7 +33,7 @@ const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
 const cssPages = '/assets/css/tcc-theme-pages.css';
 const cssDesign = '/assets/css/tcc-design-system.css?v=20261220a';
 const cssGold = '/assets/css/tcc-gold-theme.css?v=20261221h';
-const cssSidebar = '/assets/css/tcc-sidebar.css?v=20261226a';
+const cssSidebar = '/assets/css/tcc-sidebar.css?v=20261226c';
 
 const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="${cssMain}" />
@@ -44,7 +44,7 @@ const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode 
 const jsTheme = '/assets/js/tcc-theme.js';
 const jsDesign = '/assets/js/tcc-design-system.js?v=20261220a';
 const jsGold = '/assets/js/tcc-gold-theme.js?v=20261221h';
-const jsSidebar = '/assets/js/tcc-sidebar.js?v=20261226a';
+const jsSidebar = '/assets/js/tcc-sidebar.js?v=20261226c';
 
 const sidebarCssComment = '<!-- TCC unified sidebar -->';
 const sidebarJsComment = '<!-- TCC unified sidebar: active state, collapse and React rail -->';
