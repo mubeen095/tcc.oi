@@ -32,6 +32,7 @@
 const fs = require('fs');
 const path = require('path');
 const { withTheme } = require('./theme-tags.cjs');
+const { sidebarAside } = require('./tcc-sidebar.cjs');
 const P = require('../data/prep.js');
 const PAPERS = require('../data/prep-papers.js');
 const { buildPaper, companyPapers } = require('../data/prep-assemble.js');
@@ -132,16 +133,7 @@ function page({ url, title, description, keywords, graph, body, extraScript = ''
   <body>
     <a class="skip-link" href="#prep-main">Skip to content</a>
     <div class="app-shell baseline-root" id="app">
-      <aside class="sidebar">
-        <a href="/" class="brand-serif sidebar-brand">thecodingcompany</a>
-        <nav class="sidebar-nav" aria-label="Primary">
-${SIDEBAR_LINKS(activeNav)}
-        </nav>
-        <div class="sidebar-bottom">
-          <a href="/webinars/" class="sidebar-webinars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>Webinars</a>
-          <a href="/login/" class="btn-login">Member Login</a>
-        </div>
-      </aside>
+${sidebarAside({ rootClass: 'sidebar', route: url, indent: '      ' })}
 
       <main class="main-scroll" id="prep-main">
         <header class="mobile-header">
@@ -164,22 +156,7 @@ ${extraScript}
 `);
 }
 
-/* ── sidebar / footer / bottom nav (mirror the placement page exactly) ───── */
-const NAV_ITEMS = [
-  { href: '/', key: 'home', label: 'Home', icon: '<path d="M3 10.5 12 3l9 7.5M5 9.5V21h5v-6h4v6h5V9.5" stroke-linecap="round" stroke-linejoin="round"/>' },
-  { href: '/bootcamps', key: 'bootcamps', label: 'CERT+', icon: '<path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5-4.6-1.3-8-4.5-8-9.5V6l8-3.5z" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.5" stroke-linecap="round" stroke-linejoin="round"/>' },
-  { href: '/placement/', key: 'placement', label: 'Placement', icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke-linecap="round"/>' },
-  { href: '/projects/', key: 'projects', label: 'Projects', icon: '<path d="M8 21h8m-4-5v5M12 4a5 5 0 0 1 5 5c0 2.1-1.3 3.9-3 4.7V16H10v-2.3c-1.7-.8-3-2.6-3-4.7a5 5 0 0 1 5-5z" stroke-linecap="round" stroke-linejoin="round"/>' },
-  { href: '/domains', key: 'domains', label: 'Domains', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
-  { href: '/roadmaps/', key: 'roadmaps', label: 'Roadmaps', icon: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke-linecap="round" stroke-linejoin="round"/>' },
-];
-
-const SIDEBAR_LINKS = (active) =>
-  NAV_ITEMS.map(
-    (n) =>
-      `          <a href="${n.href}" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">${n.icon}</svg><span class="label">${n.label}</span></a>`
-  ).join('\n');
-
+/* ── sidebar / footer / bottom nav (canonical sidebar shared sitewide) ───── */
 const FOOTER = `          <footer class="footer">
             <div class="footer-brand">
               <img src="ASSET_PREFIXassets/img/tcc-logo.png" alt="The Coding Company" />

@@ -250,6 +250,8 @@ def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"CollectionPage","name":"TCC CERT+ catalogue","url":"https://thecodingcompany.io/cert-plus/certifications/","description":"262 role-based AI credentials across 32 industries, each in four levels.","isPartOf":{{"@type":"WebSite","name":"The Coding Company","url":"https://thecodingcompany.io/"}}}}
   </script>
+<!-- TCC unified sidebar -->
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261226a" />
 </head>
 <body class="certplus-shell catalog-page" data-theme="dark" id="main">
 {icon_sprite()}
@@ -343,6 +345,8 @@ def catalog_page(roles: list[dict], slugs: dict[str, str]) -> str:
 {FOOTER}
   <script src="/cert-plus/assets/tcc/shell.js"></script>
   <script src="/cert-plus/assets/tcc/catalog.js"></script>
+<!-- TCC unified sidebar: active state, collapse and React rail -->
+<script src="/assets/js/tcc-sidebar.js?v=20261226a"></script>
 </body>
 </html>
 '''
@@ -404,6 +408,8 @@ def role_page(role: dict, slug: str, siblings: list[tuple[dict, str]], seo_name:
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"ItemList","name":{json.dumps(seo_name + " CERT+ credentials")},"itemListElement":[{schema_levels}]}}
   </script>
+<!-- TCC unified sidebar -->
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261226a" />
 </head>
 <body class="certplus-shell role-page" data-theme="dark" id="main">
 {SHELL}
@@ -468,6 +474,8 @@ def role_page(role: dict, slug: str, siblings: list[tuple[dict, str]], seo_name:
 
 {FOOTER}
   <script src="/cert-plus/assets/tcc/shell.js"></script>
+<!-- TCC unified sidebar: active state, collapse and React rail -->
+<script src="/assets/js/tcc-sidebar.js?v=20261226a"></script>
 </body>
 </html>
 '''

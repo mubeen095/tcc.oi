@@ -21,6 +21,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import theme from './theme-tags.cjs';
+
+const { withSidebarAssets } = theme;
 
 const ROOT = path.resolve('public');
 const DRY = process.argv.includes('--dry-run');
@@ -126,6 +129,9 @@ for (const file of files) {
     report.goldJsAdded += 1;
     touched = true;
   }
+
+  const withSidebar = withSidebarAssets(next);
+  if (withSidebar !== next) { next = withSidebar; touched = true; }
 
   if (!touched) {
     report.skipped += 1;

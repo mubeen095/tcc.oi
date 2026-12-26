@@ -20,6 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const { withTheme } = require('./theme-tags.cjs');
+const { sidebarAside } = require('./tcc-sidebar.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -40,7 +41,6 @@ function slice(start, end) {
 }
 
 const STYLE_RAW = slice('<style>', '</style>');
-const SIDEBAR = slice('<aside class="sidebar">', '</aside>');
 const HEADER = slice('<header class="mobile-header">', '</header>');
 const FOOTER = slice('<footer class="footer">', '</footer>');
 const NAV = slice('<nav class="bottom-nav">', '</nav>');
@@ -230,10 +230,7 @@ function render(a) {
     })
     .join('\n');
 
-  const sidebar = SIDEBAR.replace('class="sidebar-link active"', 'class="sidebar-link"').replace(
-    '<a href="/blog/" class="sidebar-link"',
-    '<a href="/blog/" class="sidebar-link active"'
-  );
+  const sidebar = sidebarAside({ rootClass: 'sidebar', route: `/blog/${a.file}`, indent: '' });
 
   return withTheme(`<!doctype html>
 <html lang="en">

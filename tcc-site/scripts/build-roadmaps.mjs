@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import themeTags from "./theme-tags.cjs";
+import sidebar from "./tcc-sidebar.cjs";
 import { getGraph, fallbackGraph } from "./roadmap-graphs/index.mjs";
 import { renderGraphSection, renderGraphDrawer, GRAPH_STYLES, GRAPH_SCRIPT } from "./roadmap-graphs/lib.mjs";
 
 const { withTheme } = themeTags;
+const { sidebarAside } = sidebar;
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE = path.join(ROOT, "public");
@@ -568,14 +570,9 @@ async function main() {
 
   const home = fs.readFileSync(HOME, "utf8");
   const { styles, shell: rawShell } = extractHomeParts(home);
-  let shell = rawShell.replace(/<a href="\/roadmaps\/"[^>]*>[\s\S]*?<\/a>\s*/g, "");
-  shell = shell.replace(
-    '<a href="/" class="sidebar-link active"><span class="label">Home</span></a>',
-    '<a href="/" class="sidebar-link"><span class="label">Home</span></a>'
-  );
-  shell = shell.replace(
-    '<a href="/domains/" class="sidebar-link"><span class="label">Domains</span></a>',
-    '<a href="/domains/" class="sidebar-link"><span class="label">Domains</span></a>\n          <a href="/roadmaps/" class="sidebar-link active"><span class="label">Roadmaps</span></a>'
+  const shell = rawShell.replace(
+    /[ \t]*<aside\b[^>]*class=["'][^"']*\bsidebar\b[^"']*["'][\s\S]*?<\/aside>/,
+    sidebarAside({ rootClass: "sidebar", route: "/roadmaps/", indent: "      " })
   );
 
   const siteFooter = `          <!-- FOOTER -->
@@ -805,17 +802,6 @@ ${siteFooter}`;
 
   const script = `
       (function () {
-        // sidebar collapse / expand (matches the rest of the site)
-        function setCollapsed(c) {
-          document.body.classList.toggle('sidebar-collapsed', c);
-          try { localStorage.setItem('tcc-sidebar', c ? 'collapsed' : 'open'); } catch (e) {}
-        }
-        var mark = document.querySelector('.sidebar-mark');
-        var tog = document.querySelector('.sidebar-toggle');
-        if (mark) mark.addEventListener('click', function () { setCollapsed(false); });
-        if (tog) tog.addEventListener('click', function () { setCollapsed(true); });
-        setCollapsed(false);
-
         var topbar = document.getElementById('topbar');
         var scroller = document.querySelector('.main-scroll');
         function onScroll() {

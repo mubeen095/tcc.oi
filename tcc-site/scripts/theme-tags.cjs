@@ -33,6 +33,7 @@ const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
 const cssPages = '/assets/css/tcc-theme-pages.css';
 const cssDesign = '/assets/css/tcc-design-system.css?v=20261220a';
 const cssGold = '/assets/css/tcc-gold-theme.css?v=20261221h';
+const cssSidebar = '/assets/css/tcc-sidebar.css?v=20261226a';
 
 const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="${cssMain}" />
@@ -43,6 +44,53 @@ const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode 
 const jsTheme = '/assets/js/tcc-theme.js';
 const jsDesign = '/assets/js/tcc-design-system.js?v=20261220a';
 const jsGold = '/assets/js/tcc-gold-theme.js?v=20261221h';
+const jsSidebar = '/assets/js/tcc-sidebar.js?v=20261226a';
+
+const sidebarCssComment = '<!-- TCC unified sidebar -->';
+const sidebarJsComment = '<!-- TCC unified sidebar: active state, collapse and React rail -->';
+
+function hasSidebar(html) {
+  return (
+    /<aside\b[^>]*class=["'][^"']*(?:\bsidebar\b|\btcc-sidebar\b|\btcc-site-sidebar\b)[^"']*["']/i.test(html) ||
+    /\bid=["']root["']/i.test(html)
+  );
+}
+
+function stripSidebarAssets(html) {
+  return html
+    .replace(/[ \t]*<!--\s*TCC unified sidebar[^>]*-->\r?\n?/gi, '')
+    .replace(/[ \t]*<link\b[^>]*href=["']\/assets\/css\/tcc-sidebar\.css(?:\?[^"']*)?["'][^>]*>\r?\n?/gi, '')
+    .replace(/[ \t]*<script\b[^>]*src=["']\/assets\/js\/tcc-sidebar\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>\r?\n?/gi, '');
+}
+
+function insertBeforeClosingTag(html, closeTag, renderBlock) {
+  const lower = html.toLowerCase();
+  const at = lower.lastIndexOf(closeTag);
+  if (at === -1) return html;
+  const lineStart = html.lastIndexOf('\n', at) + 1;
+  const prefix = html.slice(lineStart, at);
+  if (/^[ \t]*$/.test(prefix)) {
+    return html.slice(0, lineStart) + renderBlock(prefix) + html.slice(lineStart);
+  }
+  return html.slice(0, at) + renderBlock('') + html.slice(at);
+}
+
+/**
+ * Put the unified sidebar stylesheet last in <head> and behaviour script last
+ * before </body> on every page that has a sidebar (static or React). No-op on
+ * pages without a sidebar. Idempotent.
+ */
+function withSidebarAssets(html) {
+  if (!hasSidebar(html)) return html;
+  let next = stripSidebarAssets(html);
+  next = insertBeforeClosingTag(next, '</head>', (pad) =>
+    `${pad}${sidebarCssComment}\n${pad}<link rel="stylesheet" href="${cssSidebar}" />\n`
+  );
+  next = insertBeforeClosingTag(next, '</body>', (pad) =>
+    `${pad}${sidebarJsComment}\n${pad}<script src="${jsSidebar}"></script>\n`
+  );
+  return next;
+}
 
 const jsTag = `<!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="${jsTheme}" defer></script>
@@ -128,7 +176,7 @@ function withTheme(html) {
     }
   }
 
-  return html;
+  return withSidebarAssets(html);
 }
 
 module.exports = {
@@ -144,5 +192,9 @@ module.exports = {
   jsDesign,
   jsGold,
   jsTag,
+  cssSidebar,
+  jsSidebar,
+  hasSidebar,
+  withSidebarAssets,
   withTheme,
 };

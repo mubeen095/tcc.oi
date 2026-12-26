@@ -153,8 +153,11 @@
     var nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(function(node) {
-      if (node.nodeType === 3 && node.textContent.trim() === 'thecodingcompany')
+      if (node.nodeType === 3 && node.textContent.trim() === 'thecodingcompany') {
+        // Keep the unified sidebar wordmark as Instrument Serif text.
+        if (node.parentElement && node.parentElement.closest('.tcc-sidebar-brand, #tcc-sidebar')) return;
         replaceLogo(node);
+      }
     });
   });
   logObserver.observe(document.documentElement, { childList: true, subtree: true });

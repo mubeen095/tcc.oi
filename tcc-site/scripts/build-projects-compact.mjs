@@ -21,6 +21,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const { withTheme } = require('./theme-tags.cjs');
+const { sidebarAside } = require('./tcc-sidebar.cjs');
 
 const ROOT = path.resolve('public/projects');
 const ASSETS = path.join(ROOT, 'assets');
@@ -255,12 +256,6 @@ function footer() {
 }
 
 function shell(content) {
-  const sideLinks = [
-    ['/', 'Home'], ['/cert-plus/', 'CERT+'], ['/prep+/companies/', 'Prep+'],
-    ['/projects/', 'Projects'], ['/domains/', 'Domains'], ['/roadmaps/', 'Roadmaps'],
-  ].map(([href, label]) =>
-    `<a href="${href}" class="sidebar-link${href === '/projects/' ? ' active' : ''}"><span class="label">${esc(label)}</span></a>`
-  ).join('');
   const bottomLinks = [
     ['/', 'Home'], ['/cert-plus/', 'CERT+'], ['/prep+/companies/', 'Prep+'],
     ['/projects/', 'Projects'], ['/roadmaps/', 'Roadmaps'],
@@ -270,15 +265,7 @@ function shell(content) {
 
   return `<a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="app-shell baseline-root" id="app">
-    <aside class="sidebar" aria-label="Primary navigation">
-      <div class="sidebar-head">
-        <a href="/" class="brand-serif sidebar-brand">thecodingcompany</a>
-        <button type="button" class="sidebar-mark" title="Expand sidebar" aria-label="Expand sidebar">T</button>
-        <button type="button" class="sidebar-toggle" title="Collapse sidebar" aria-label="Collapse sidebar"></button>
-      </div>
-      <nav class="sidebar-nav">${sideLinks}</nav>
-      <div class="sidebar-bottom"><a href="/webinars/" class="sidebar-webinars"><span>Webinars</span></a><a href="/login/" class="btn-login"><span class="btn-login-label">Member Login</span></a></div>
-    </aside>
+${sidebarAside({ rootClass: 'sidebar', route: '/projects/', indent: '    ' })}
     <main class="main-scroll" id="main-content" tabindex="-1">
       <header class="mobile-header">
         <a href="/" class="brand-serif mobile-brand">thecodingcompany</a>
@@ -296,19 +283,6 @@ function shell(content) {
     </main>
     <nav class="bottom-nav" aria-label="Mobile navigation"><div class="bottom-nav-inner">${bottomLinks}</div></nav>
   </div>
-  <script>
-    (function () {
-      function setCollapsed(c) {
-        document.body.classList.toggle('sidebar-collapsed', c);
-        try { localStorage.setItem('tcc-sidebar', c ? 'collapsed' : 'open'); } catch (e) {}
-      }
-      var mark = document.querySelector('.sidebar-mark');
-      var tog = document.querySelector('.sidebar-toggle');
-      if (mark) mark.addEventListener('click', function () { setCollapsed(false); });
-      if (tog) tog.addEventListener('click', function () { setCollapsed(true); });
-      try { setCollapsed(localStorage.getItem('tcc-sidebar') === 'collapsed'); } catch (e) { setCollapsed(false); }
-    })();
-  </script>
   <script src="/projects/assets/projects-compact.js" defer></script>`;
 }
 
@@ -368,9 +342,11 @@ ${shell(body)}
 </body>
 </html>`;
 
-  let html = withTheme(raw);
-  html = html.replace('</head>', `  <link rel="stylesheet" href="/projects/assets/projects-compact.css" />\n</head>`);
-  return html;
+  let html = raw.replace(
+    '</head>',
+    `  <link rel="stylesheet" href="/projects/assets/projects-compact.css" />\n</head>`
+  );
+  return withTheme(html);
 }
 
 const hero = `<section class="pj-hero">

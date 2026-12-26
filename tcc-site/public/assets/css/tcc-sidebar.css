@@ -1,0 +1,404 @@
+/* ==========================================================================
+   TCC unified site sidebar
+   Loaded last in <head> on every page with a navigation sidebar so it
+   normalises the visual language across the app shell (.sidebar), the CERT+
+   shell (.tcc-sidebar) and the shared content shell (.tcc-site-sidebar).
+
+   Anatomy (innermost classes are shared by every page family):
+     .tcc-sidebar-head / -brand / -toggle / -mark
+     .tcc-sidebar-nav / -link / -label
+     .tcc-sidebar-bottom / -webinars / -login
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/instrument-serif/InstrumentSerif-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Gilroy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/gilroy/Gilroy-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Gilroy';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/gilroy/Gilroy-Medium.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Gilroy';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/gilroy/Gilroy-SemiBold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Gilroy';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/gilroy/Gilroy-Bold.ttf') format('truetype');
+}
+
+:root {
+  --tcc-sidebar-width: 200px;
+  --tcc-sidebar-collapsed-width: 64px;
+}
+
+/* --------------------------------------------------------------- rail */
+.sidebar,
+.tcc-sidebar,
+.tcc-site-sidebar {
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  width: var(--tcc-sidebar-width);
+  padding: 24px 16px;
+  background: linear-gradient(180deg, #0a0805 0%, #060504 100%);
+  border-right: 1px solid rgba(207, 169, 53, 0.14);
+  color: #fffaef;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  transition: width 0.2s ease-in-out, padding 0.2s ease-in-out;
+}
+
+/* App-shell / React flex child */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100%;
+}
+
+/* Fixed rails (CERT+ and content-shell pages) */
+.tcc-sidebar,
+.tcc-site-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1200;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Client-rendered (React) shells keep their own DOM tree untouched; the shared
+   script mounts this canonical fixed rail on <body> and offsets #root. */
+.sidebar.tcc-sidebar-fixed,
+.tcc-sidebar-fixed {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1200;
+  align-self: auto;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.sidebar a,
+.tcc-sidebar a,
+.tcc-site-sidebar a {
+  text-decoration: none;
+}
+
+/* A legacy sidebar held aside while the canonical instance is mounted by JS. */
+[data-tcc-sidebar-legacy],
+#root aside.sidebar {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .sidebar,
+  .tcc-sidebar,
+  .tcc-site-sidebar {
+    display: flex;
+  }
+}
+
+/* ----------------------------------------------------------- head/brand */
+.tcc-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.tcc-sidebar-brand {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: 'Instrument Serif', Georgia, serif !important;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: #fffaef;
+  transition: text-shadow 0.3s ease;
+}
+.tcc-sidebar-brand:hover {
+  text-shadow: 0 0 20px rgba(207, 169, 53, 0.5);
+}
+
+.tcc-sidebar-toggle,
+.tcc-sidebar-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(207, 169, 53, 0.18);
+  background: rgba(207, 169, 53, 0.05);
+  color: rgba(255, 244, 214, 0.6);
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.tcc-sidebar-toggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.tcc-sidebar-toggle:hover,
+.tcc-sidebar-mark:hover {
+  color: #ffe9a6;
+  background: rgba(207, 169, 53, 0.12);
+  border-color: rgba(207, 169, 53, 0.4);
+}
+.tcc-sidebar-mark {
+  display: none;
+}
+
+/* Keyboard focus stays visible on every control in the rail. */
+.tcc-sidebar a:focus-visible,
+.tcc-sidebar button:focus-visible,
+.tcc-site-sidebar a:focus-visible,
+.tcc-site-sidebar button:focus-visible,
+.sidebar a:focus-visible,
+.sidebar button:focus-visible {
+  outline: 2px solid #e7c766;
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------- nav */
+.tcc-sidebar-nav {
+  margin-top: 25vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tcc-sidebar-link,
+.tcc-sidebar-webinars,
+.tcc-sidebar-login {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.tcc-sidebar-link {
+  box-sizing: border-box;
+  min-height: 45px;
+  padding: 12px 16px;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: rgba(255, 244, 214, 0.58);
+}
+.tcc-sidebar-link svg,
+.tcc-sidebar-webinars svg,
+.tcc-sidebar-login svg {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.tcc-sidebar-link:hover {
+  color: #ffe9a6;
+  background: rgba(207, 169, 53, 0.09);
+}
+.tcc-sidebar-link.active,
+.tcc-sidebar-link[aria-current='page'] {
+  color: #ffe9a6;
+  background: radial-gradient(circle at 20% 50%, rgba(207, 169, 53, 0.22), transparent 72%);
+  box-shadow: inset 0 0 0 1px rgba(207, 169, 53, 0.1);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.tcc-sidebar-link.active svg,
+.tcc-sidebar-link[aria-current='page'] svg {
+  filter: drop-shadow(0 0 8px rgba(227, 194, 92, 0.6));
+}
+.tcc-sidebar-label {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- bottom */
+.tcc-sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 28px;
+}
+
+.tcc-sidebar-webinars {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 4px;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 214, 0.55);
+}
+.tcc-sidebar-webinars svg {
+  flex-basis: 16px;
+  width: 16px;
+  height: 16px;
+}
+.tcc-sidebar-webinars:hover,
+.tcc-sidebar-webinars.active {
+  color: #ffe9a6;
+}
+
+.tcc-sidebar-login {
+  box-sizing: border-box;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid rgba(207, 169, 53, 0.2);
+  background: rgba(207, 169, 53, 0.07);
+  color: #e7c766;
+  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tcc-sidebar-login svg {
+  flex-basis: 16px;
+  width: 16px;
+  height: 16px;
+}
+.tcc-sidebar-login:hover,
+.tcc-sidebar-login.active {
+  background: rgba(207, 169, 53, 0.15);
+  border-color: rgba(207, 169, 53, 0.42);
+  color: #fff1c4;
+}
+
+/* ------------------------------------------------------------ collapsed */
+body.sidebar-collapsed .sidebar,
+body.sidebar-collapsed .tcc-sidebar,
+body.sidebar-collapsed .tcc-site-sidebar {
+  width: var(--tcc-sidebar-collapsed-width);
+  padding: 24px 8px;
+}
+body.sidebar-collapsed .tcc-sidebar-head {
+  justify-content: center;
+  padding: 0;
+}
+body.sidebar-collapsed .tcc-sidebar-brand,
+body.sidebar-collapsed .tcc-sidebar-toggle {
+  display: none;
+}
+body.sidebar-collapsed .tcc-sidebar-mark {
+  display: inline-flex;
+}
+body.sidebar-collapsed .tcc-sidebar-link {
+  justify-content: center;
+  gap: 0;
+  padding: 12px 0;
+}
+body.sidebar-collapsed .tcc-sidebar-label {
+  display: none;
+}
+body.sidebar-collapsed .tcc-sidebar-webinars {
+  justify-content: center;
+  gap: 0;
+  padding: 12px 0;
+}
+body.sidebar-collapsed .tcc-sidebar-login {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  margin: 0 auto;
+  gap: 0;
+  border-radius: 999px;
+}
+
+/* Layout offsets for fixed-rail shells. */
+body.tcc-has-shell.sidebar-collapsed {
+  padding-left: var(--tcc-sidebar-collapsed-width);
+}
+body.certplus-shell.sidebar-collapsed {
+  padding-left: var(--tcc-sidebar-collapsed-width);
+}
+body.sidebar-collapsed .topbar {
+  left: var(--tcc-sidebar-collapsed-width);
+}
+
+/* React (Domains/Webinars) keeps its own aside hidden and offsets #root from
+   the canonical fixed rail mounted on <body>. */
+body.tcc-react-sidebar #root {
+  padding-left: var(--tcc-sidebar-width);
+  transition: padding-left 0.2s ease-in-out;
+}
+body.tcc-react-sidebar.sidebar-collapsed #root {
+  padding-left: var(--tcc-sidebar-collapsed-width);
+}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width: 767px) {
+  .sidebar,
+  .tcc-sidebar,
+  .tcc-site-sidebar {
+    display: none !important;
+  }
+  body.tcc-has-shell.sidebar-collapsed,
+  body.certplus-shell.sidebar-collapsed {
+    padding-left: 0;
+  }
+  body.tcc-react-sidebar #root,
+  body.tcc-react-sidebar.sidebar-collapsed #root {
+    padding-left: 0;
+  }
+  body.sidebar-collapsed .topbar {
+    left: 0;
+  }
+}

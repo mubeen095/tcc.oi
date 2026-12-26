@@ -18,6 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const { withTheme } = require('./theme-tags.cjs');
+const { sidebarAside } = require('./tcc-sidebar.cjs');
 const { ARTICLES, CATEGORIES: BLOG_CATEGORIES } = require('./blog-meta.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -41,7 +42,6 @@ const STYLE = slice('<style>', '</style>')
      used on category pages. Drop them so their hub-relative URLs never 404. */
   .replace(/^\s*\.hero-bg \{[^\n]*\n/m, '')
   .replace(/^\s*\.news-visual \{[^\n]*\n/m, '');
-const SIDEBAR = fixRoutes(slice('<aside class="sidebar">', '</aside>'));
 const HEADER = fixRoutes(slice('<header class="mobile-header">', '</header>'));
 const NAV = fixRoutes(slice('<nav class="bottom-nav">', '</nav>'));
 /* Category pages live one directory deeper than the blog hub, so every
@@ -165,7 +165,7 @@ function render(c) {
     .map((o) => `                <a class="c-oth" href="/blog/category/${o.slug}">${o.name}</a>`)
     .join('\n');
 
-  const sidebar = SIDEBAR.replace('<a href="/blog/" class="sidebar-link"', '<a href="/blog/" class="sidebar-link active"');
+  const sidebar = sidebarAside({ rootClass: 'sidebar', route: `/blog/category/${c.slug}/`, indent: '' });
 
   return withTheme(`<!doctype html>
 <html lang="en">
