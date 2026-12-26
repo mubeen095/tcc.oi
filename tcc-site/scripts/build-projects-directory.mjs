@@ -15,6 +15,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { withTheme } = require('./theme-tags.cjs');
 const { sidebarAside } = require('./tcc-sidebar.cjs');
+const { stripEmojiText } = require('./emoji-utils.cjs');
 
 const ROOT = path.resolve('public/projects');
 const DATA = path.resolve('data/projects-directory');
@@ -51,9 +52,10 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-/* Generated copy never carries em dashes, en dashes or numeric ASCII ranges. */
+/* Generated copy never carries em dashes, en dashes, numeric ASCII ranges or
+   picture emoji. */
 function cleanDashes(value) {
-  let text = String(value ?? '')
+  let text = stripEmojiText(String(value ?? ''))
     .replace(/&mdash;|&#8212;|&#x2014;/gi, '\u2014')
     .replace(/&ndash;|&#8211;|&#x2013;/gi, '\u2013');
   text = text.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (match, year, month, day) => {
@@ -484,7 +486,11 @@ function page({ title, description, canonical, active = '/projects/', crumbs = [
     if (value && typeof value === 'object') {
       return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, jsonSafe(item)]));
     }
-    if (typeof value === 'string' && /^\s*\//.test(value)) return value.replace(/^\s*\/\s*/, '');
+    if (typeof value === 'string') {
+      /* Strip emoji and normalise relative captured values so they cannot be
+         read as a site path. */
+      return stripEmojiText(value).replace(/^\s*\/\s*/, '');
+    }
     return value;
   };
   const ld = [
@@ -880,8 +886,8 @@ function generateSearch() {
 
   const index = [
     ...projects.map((p) => [
-      slugFor('projects', p.slug), p.title, projectDescription(p).slice(0, 240), Number(p.stats?.stars || 0),
-      p.software?.programmingLanguage || '', (p.categories || []).filter((c) => validCategorySlugs.has(c)).slice(0, 8),
+      slugFor('projects', p.slug), cleanText(p.title), projectDescription(p).slice(0, 240), Number(p.stats?.stars || 0),
+      cleanText(p.software?.programmingLanguage || ''), (p.categories || []).filter((c) => validCategorySlugs.has(c)).slice(0, 8),
       (p.tags || []).filter((t) => validTagSlugs.has(t)).slice(0, 12), validRepoUrl(p.githubRepo) ? p.githubRepo : '', 'project',
     ]),
     ...awesome.map((a) => [
@@ -893,7 +899,7 @@ function generateSearch() {
 }
 
 function cdata(value) {
-  return `<![CDATA[${String(value || '').replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
+  return `<![CDATA[${stripEmojiText(String(value || '')).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
 }
 
 function feedItem(project) {

@@ -22,6 +22,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { withTheme } = require('./theme-tags.cjs');
 const { sidebarAside } = require('./tcc-sidebar.cjs');
+const { stripEmojiText } = require('./emoji-utils.cjs');
 
 const ROOT = path.resolve('public/projects');
 const ASSETS = path.join(ROOT, 'assets');
@@ -66,7 +67,7 @@ const ICONS = {
 };
 
 function esc(value) {
-  return String(value ?? '')
+  return stripEmojiText(String(value ?? ''))
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -100,7 +101,7 @@ function starLabel(stars) {
 /* Upstream README-style copy can carry emoji shortcodes and long editorial
    notes in brackets. Keep the factual summary, drop the decoration. */
 function cleanDescription(value) {
-  return String(value || '')
+  return stripEmojiText(String(value || ''))
     .replace(/:[a-z0-9_+-]+:/gi, ' ')
     .replace(/\s*\[(?:note|update|disclaimer)\b[^\]]*\]/gi, ' ')
     .replace(/\s*\((?:note|update|disclaimer)\b[^)]*\)/gi, ' ')

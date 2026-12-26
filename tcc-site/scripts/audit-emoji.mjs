@@ -11,6 +11,10 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { findEntityEmoji, findEscapedEmoji } = require('./emoji-utils.cjs');
 
 const ROOT = path.resolve(process.cwd());
 const SITE = path.join(ROOT, 'public');
@@ -67,6 +71,22 @@ for (const file of files) {
       const end = Math.min(text.length, m.index + 60);
       console.log(
         `${path.relative(ROOT, file)}:${text.slice(0, m.index).split('\n').length}`,
+        JSON.stringify(text.slice(start, end)),
+      );
+    }
+  }
+  const encoded = [];
+  if (/\.(html?|xml|svg|md|txt|php|css)$/i.test(file)) encoded.push(...findEntityEmoji(text));
+  if (/\.(html?|js|mjs|cjs|json|jsonl)$/i.test(file)) encoded.push(...findEscapedEmoji(text));
+  for (const item of encoded) {
+    found++;
+    add(byChar, item.ch);
+    if (ALL) {
+      const start = Math.max(0, item.index - 60);
+      const end = Math.min(text.length, item.index + item.raw.length + 60);
+      console.log(
+        `${path.relative(ROOT, file)}:${text.slice(0, item.index).split('\n').length}`,
+        `[${item.raw}]`,
         JSON.stringify(text.slice(start, end)),
       );
     }
