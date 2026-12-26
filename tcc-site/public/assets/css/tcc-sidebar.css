@@ -176,11 +176,6 @@
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.tcc-sidebar-toggle svg {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
 .tcc-sidebar-toggle:hover,
 .tcc-sidebar-mark:hover {
   color: #ffe9a6;
@@ -215,7 +210,6 @@
 .tcc-sidebar-login {
   display: flex;
   align-items: center;
-  gap: 12px;
   border-radius: 12px;
   text-decoration: none;
   transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
@@ -232,17 +226,6 @@
   line-height: 1.4;
   color: rgba(255, 244, 214, 0.58);
 }
-.tcc-sidebar-link svg,
-.tcc-sidebar-webinars svg,
-.tcc-sidebar-login svg {
-  display: block;
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
 .tcc-sidebar-link:hover {
   color: #ffe9a6;
   background: rgba(207, 169, 53, 0.09);
@@ -254,10 +237,6 @@
   box-shadow: inset 0 0 0 1px rgba(207, 169, 53, 0.1);
   -webkit-mask-image: none;
   mask-image: none;
-}
-.tcc-sidebar-link.active svg,
-.tcc-sidebar-link[aria-current='page'] svg {
-  filter: drop-shadow(0 0 8px rgba(227, 194, 92, 0.6));
 }
 .tcc-sidebar-label {
   display: inline-block;
@@ -276,18 +255,13 @@
 .tcc-sidebar-webinars {
   box-sizing: border-box;
   min-height: 44px;
-  padding: 12px 4px;
+  padding: 12px 16px;
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: rgba(255, 244, 214, 0.55);
-}
-.tcc-sidebar-webinars svg {
-  flex-basis: 16px;
-  width: 16px;
-  height: 16px;
 }
 .tcc-sidebar-webinars:hover,
 .tcc-sidebar-webinars.active {
@@ -308,11 +282,6 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-.tcc-sidebar-login svg {
-  flex-basis: 16px;
-  width: 16px;
-  height: 16px;
 }
 .tcc-sidebar-login:hover,
 .tcc-sidebar-login.active {
@@ -341,16 +310,25 @@ body.sidebar-collapsed .tcc-sidebar-mark {
 }
 body.sidebar-collapsed .tcc-sidebar-link {
   justify-content: center;
-  gap: 0;
   padding: 12px 0;
 }
 body.sidebar-collapsed .tcc-sidebar-label {
-  display: none;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 0;
+}
+body.sidebar-collapsed .tcc-sidebar-label::first-letter {
+  font-size: 14px;
 }
 body.sidebar-collapsed .tcc-sidebar-webinars {
   justify-content: center;
-  gap: 0;
   padding: 12px 0;
+}
+body.sidebar-collapsed .tcc-sidebar-login .tcc-sidebar-label::first-letter {
+  font-size: 13px;
 }
 body.sidebar-collapsed .tcc-sidebar-login {
   width: 40px;
@@ -358,7 +336,6 @@ body.sidebar-collapsed .tcc-sidebar-login {
   min-height: 40px;
   padding: 0;
   margin: 0 auto;
-  gap: 0;
   border-radius: 999px;
 }
 
