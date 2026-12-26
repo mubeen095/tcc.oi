@@ -217,6 +217,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://thecodingcompany.io/assessment/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://thecodingcompany.io/become-a-member/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>

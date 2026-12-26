@@ -103,6 +103,43 @@
     });
   }
 
+  /* Mirror the sidebar's active route onto every mobile quick-link bar,
+     name unlabelled bars and flag seven-item bars for responsive sizing. */
+  function markBottomNav() {
+    var navs = document.querySelectorAll(
+      'nav.bottom-nav, nav.tcc-site-bottom-nav, nav.tcc-bottom-nav'
+    );
+    if (!navs.length) return;
+    var currentPath = String(location.pathname || '/').replace(/\/index\.html$/, '/');
+    var currentKey = activeKeyFor(currentPath);
+    Array.prototype.forEach.call(navs, function (nav) {
+      if (!nav.getAttribute('aria-label')) nav.setAttribute('aria-label', 'Mobile');
+      var links = nav.querySelectorAll('a[href]');
+      nav.classList.toggle('tcc-bottom-nav-many', links.length >= 6);
+      Array.prototype.forEach.call(links, function (link) {
+        var href = link.getAttribute('href');
+        if (!href) return;
+        var path = href;
+        try {
+          path = new URL(href, location.origin).pathname;
+        } catch (e) {}
+        path = path.replace(/\/index\.html$/, '/');
+        var key = activeKeyFor(path) || path;
+        var on;
+        if (currentKey) {
+          on = key === currentKey;
+        } else {
+          on =
+            key === currentPath ||
+            (key.length > 1 && key.charAt(key.length - 1) === '/' && currentPath.indexOf(key) === 0);
+        }
+        link.classList.toggle('active', on);
+        if (on) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }
+
   /* Client-rendered (React) pages own #root. Keep their DOM tree untouched:
      mount one canonical fixed rail on <body>, hide the React-rendered aside,
      and offset #root via tcc-sidebar.css. */
@@ -262,6 +299,7 @@
     var aside = getPrimaryAside();
     if (!aside) return;
     lastMobileFocus = document.activeElement;
+    document.documentElement.classList.add('tcc-mobile-nav-open');
     document.body.classList.add('tcc-mobile-nav-open');
     ensureMobileBackdrop().hidden = false;
     syncMobileNavState();
@@ -274,6 +312,7 @@
 
   function closeMobileNav(restoreFocus) {
     if (!document.body || !document.body.classList.contains('tcc-mobile-nav-open')) return;
+    document.documentElement.classList.remove('tcc-mobile-nav-open');
     document.body.classList.remove('tcc-mobile-nav-open');
     syncMobileNavState();
     if (restoreFocus && lastMobileFocus && lastMobileFocus.focus) {
@@ -341,6 +380,7 @@
 
     updateCollapseUI(document.body.classList.contains('sidebar-collapsed'));
     ensureMobileControls();
+    markBottomNav();
   }
 
   function syncState() {
@@ -400,6 +440,11 @@
     if (!focusables.length) return;
     var first = focusables[0];
     var last = focusables[focusables.length - 1];
+    if (!aside.contains(document.activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+      return;
+    }
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -421,6 +466,7 @@
     mountAll();
     applyActive(document);
     ensureMobileControls();
+    markBottomNav();
   }
 
   window.addEventListener('popstate', onRouteChange);
@@ -462,12 +508,21 @@
   if (window.MutationObserver && document.body) {
     var scheduled = false;
     var scheduledMobile = false;
+    var scheduledBottomNav = false;
     function scheduleMobileControls() {
       if (scheduledMobile) return;
       scheduledMobile = true;
       setTimeout(function () {
         scheduledMobile = false;
         ensureMobileControls();
+      }, 0);
+    }
+    function scheduleBottomNav() {
+      if (scheduledBottomNav) return;
+      scheduledBottomNav = true;
+      setTimeout(function () {
+        scheduledBottomNav = false;
+        markBottomNav();
       }, 0);
     }
     var observer = new MutationObserver(function (mutations) {
@@ -482,6 +537,9 @@
           var isMobileChrome =
             (node.matches && node.matches(HEADER_SELECTOR + ', .tcc-site-mobile-actions, .tcc-mobile-actions, .mobile-actions')) ||
             (node.querySelector && node.querySelector(HEADER_SELECTOR + ', .tcc-site-mobile-actions, .tcc-mobile-actions, .mobile-actions'));
+          var isBottomNav =
+            (node.matches && node.matches('.bottom-nav, .tcc-site-bottom-nav, .tcc-bottom-nav, .bottom-link')) ||
+            (node.querySelector && node.querySelector('.bottom-nav, .tcc-site-bottom-nav, .tcc-bottom-nav, .bottom-link'));
           if (isSidebar) {
             if (!scheduled) {
               scheduled = true;
@@ -496,6 +554,7 @@
             scheduleMobileControls();
             break;
           }
+          if (isBottomNav) scheduleBottomNav();
         }
       }
     });

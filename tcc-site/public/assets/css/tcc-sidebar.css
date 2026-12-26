@@ -461,18 +461,29 @@ body.tcc-react-sidebar.sidebar-collapsed #root {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 1390;
+    z-index: 9990;
     background: rgba(0, 0, 0, 0.66);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
     animation: tcc-nav-fade 0.2s ease both;
   }
 
+  html.tcc-mobile-nav-open,
   body.tcc-mobile-nav-open {
     overflow: hidden !important;
+    overscroll-behavior: none;
   }
-  body.tcc-mobile-nav-open .main-scroll {
-    overflow-y: hidden !important;
+  body.tcc-mobile-nav-open .main-scroll,
+  body.tcc-mobile-nav-open main {
+    overflow: hidden !important;
+  }
+  /* Floating chat buttons sit above the rest of the page; keep them out of
+     the drawer's way while it is open. */
+  body.tcc-mobile-nav-open .whatsapp-float {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: none !important;
   }
 
   .sidebar,
@@ -490,7 +501,7 @@ body.tcc-react-sidebar.sidebar-collapsed #root {
     height: 100dvh !important;
     min-height: 0 !important;
     padding: 24px 16px !important;
-    z-index: 1400 !important;
+    z-index: 10000 !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     overscroll-behavior: contain;
@@ -599,6 +610,14 @@ body.tcc-react-sidebar.sidebar-collapsed #root {
   body.tcc-mobile-nav-ready .tcc-mobile-header .tcc-mobile-login,
   body.tcc-mobile-nav-ready .mobile-header .mobile-login {
     display: none !important;
+  }
+}
+
+/* Some app-shell pages render a seven-item quick bar; size its labels to the
+   viewport so long labels like "Roadmaps" never spill into neighbouring links. */
+@media (max-width: 400px) {
+  .bottom-nav.tcc-bottom-nav-many .bottom-link span {
+    font-size: clamp(8.8px, 2.8vw, 11px);
   }
 }
 

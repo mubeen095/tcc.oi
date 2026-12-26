@@ -896,7 +896,7 @@ const PREP_MOCK_TESTS = [
     name: 'Aptitude Full Paper',
     minutes: 30,
     sections: ['Quantitative Aptitude', 'Logical Reasoning', 'Data Interpretation'],
-    description: 'A 20-question timed paper across the three aptitude sections that appear in most company tests.',
+    description: 'A 40-question timed paper across the three aptitude sections that appear in most company tests.',
     questions: 'AUTO_APTITUDE'
   },
   {

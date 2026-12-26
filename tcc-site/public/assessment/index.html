@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
     <!-- tcc-theme:boot: dark-only, applied before first paint -->
     <script>
       (function () {
@@ -67,8 +68,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thecodingcompany.io/" },
-            { "@type": "ListItem", "position": 2, "name": "Prep+", "item": "https://thecodingcompany.io/prep+/" },
-            { "@type": "ListItem", "position": 3, "name": "Skill Assessment", "item": "https://thecodingcompany.io/assessment/" }
+            { "@type": "ListItem", "position": 2, "name": "Assessment", "item": "https://thecodingcompany.io/assessment/" }
           ]
         },
         {
@@ -133,10 +133,10 @@
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
     <link rel="stylesheet" href="/assets/css/tcc-site-shell.css" />
     <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
-    <link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261221h" />
+    <link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261227a" />
 
     <style>
-      .assessment-page {
+      :root {
         --as-bg: #070604;
         --as-surface: #0d0a06;
         --as-surface-2: #121008;
@@ -152,6 +152,8 @@
         --as-gold-bright: #F4D888;
         --as-gold-ink: #1a1203;
         --as-radius: 24px;
+      }
+      .assessment-page {
         position: relative;
         overflow-x: clip;
         color: var(--as-ink);
@@ -779,7 +781,7 @@
       .assess-cta-actions p {
         margin: 4px 0 0;
         font-size: 12.5px;
-        color: var(--as-ink-3);
+        color: var(--as-ink-2);
       }
 
       /* FAQ -------------------------------------------------------------- */
@@ -873,7 +875,7 @@
         line-height: 1.7;
         color: var(--as-ink-3);
       }
-      .assess-footer h3 {
+      .assess-footer h2 {
         margin: 0 0 8px;
         font-size: 11px;
         font-weight: 700;
@@ -884,7 +886,7 @@
       .assess-footer-col a {
         display: flex;
         align-items: center;
-        min-height: 40px;
+        min-height: 44px;
         font-size: 13.5px;
         color: var(--as-ink-2);
         text-decoration: none;
@@ -963,7 +965,6 @@
           gap: 2px;
           padding: 16px 0;
         }
-        .assess-strip a { min-height: 40px; }
         .assess-why-grid,
         .assess-papers-grid,
         .assess-highlights-grid,
@@ -988,7 +989,6 @@
         .assess-faq-item summary::after { right: 14px; }
         .assess-faq-item p { padding: 0 18px 18px; }
         .assess-footer-grid { grid-template-columns: 1fr; }
-        .assess-footer-col a { min-height: 44px; }
       }
       @media (max-width: 360px) {
         .assess-hero h1 { font-size: 36px; }
@@ -999,7 +999,7 @@
     <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
     <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
   <!-- TCC unified sidebar -->
-  <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261226c" />
+  <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
   </head>
 
   <body class="tcc-has-shell">
@@ -1334,20 +1334,20 @@
             <p class="assess-footer-about">The Coding Company builds honest practice and career evidence for students and early-career developers.</p>
           </div>
           <div class="assess-footer-col">
-            <h3>Assessments</h3>
+            <h2>Assessments</h2>
             <a href="/diagnostic/">Placement Diagnostic</a>
             <a href="/assessment/">Skill Assessment</a>
             <a href="/prep+/mock-tests/">Timed Mock Tests</a>
           </div>
           <div class="assess-footer-col">
-            <h3>Prep+</h3>
+            <h2>Prep+</h2>
             <a href="/prep+/">Prep+ Hub</a>
             <a href="/prep+/companies/">Company Papers</a>
             <a href="/prep+/aptitude/">Aptitude</a>
             <a href="/prep+/mcq/">Technical MCQs</a>
           </div>
           <div class="assess-footer-col">
-            <h3>Company</h3>
+            <h2>Company</h2>
             <a href="/contact/">Contact</a>
             <a href="/careers/">Careers</a>
             <a href="/privacy-policy/">Privacy Policy</a>
@@ -1355,7 +1355,7 @@
           </div>
         </div>
         <div class="assess-footer-legal">
-          <p>&copy; 2022 The Coding Company &middot; Hyderabad, Telangana, India</p>
+          <p>&copy; 2026 The Coding Company &middot; Hyderabad, Telangana, India</p>
           <p>The Coding Company is an independent education company. Not affiliated with, endorsed by or sponsored by any employer named on this site. Assessment results do not guarantee selection.</p>
         </div>
       </div>
@@ -1366,6 +1366,6 @@
     <script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
     <script src="/assets/js/tcc-gold-theme.js?v=20261221h" defer></script>
   <!-- TCC unified sidebar: active state, collapse and React rail -->
-  <script src="/assets/js/tcc-sidebar.js?v=20261226c"></script>
+  <script src="/assets/js/tcc-sidebar.js?v=20261227a"></script>
   </body>
 </html>
