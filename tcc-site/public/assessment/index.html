@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <!-- tcc-theme:boot: dark-only, applied before first paint -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.setAttribute('data-theme', 'dark');
+        root.style.colorScheme = 'dark';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (!meta) {
+          meta = document.createElement('meta');
+          meta.setAttribute('name', 'theme-color');
+          document.head.appendChild(meta);
+        }
+        meta.setAttribute('content', '#000000');
+      })();
+    </script>
+    <title>Skill Assessment | TCC Placement Diagnostic</title>
+    <meta name="description" content="Take TCC's 15-question, 15-minute placement diagnostic. Get a section-by-section score, worked explanations and a clear next step for Prep+ practice." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://thecodingcompany.io/assessment/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Skill Assessment | TCC Placement Diagnostic" />
+    <meta property="og:description" content="Take TCC's 15-question, 15-minute placement diagnostic. Get a section-by-section score, worked explanations and a clear next step for Prep+ practice." />
+    <meta property="og:url" content="https://thecodingcompany.io/assessment/" />
+    <meta property="og:site_name" content="The Coding Company" />
+    <meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skill Assessment | TCC Placement Diagnostic" />
+    <meta name="twitter:description" content="Take TCC's 15-question, 15-minute placement diagnostic. Get a section-by-section score, worked explanations and a clear next step for Prep+ practice." />
+    <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
+    <meta name="twitter:url" content="https://thecodingcompany.io/assessment/" />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/tcc-favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/tcc-apple-touch.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://thecodingcompany.io/assessment/",
+          "url": "https://thecodingcompany.io/assessment/",
+          "name": "Skill Assessment | TCC Placement Diagnostic",
+          "description": "Take TCC's 15-question, 15-minute placement diagnostic. Get a section-by-section score, worked explanations and a clear next step for Prep+ practice.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://thecodingcompany.io/#website"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "The Coding Company",
+            "url": "https://thecodingcompany.io/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thecodingcompany.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Prep+", "item": "https://thecodingcompany.io/prep+/" },
+            { "@type": "ListItem", "position": 3, "name": "Skill Assessment", "item": "https://thecodingcompany.io/assessment/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://thecodingcompany.io/assessment/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is this skill assessment about?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is a 15-question, 15-minute placement diagnostic covering quantitative aptitude, reasoning, technical fundamentals and data interpretation. You get an instant score, a section-by-section breakdown and the reasoning behind every answer you missed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does the assessment take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The placement diagnostic is timed at 15 minutes. The Prep+ timed papers vary: Reasoning Sprint and AI Fundamentals are 15 minutes, Technical Core is 20 minutes, and Aptitude Full is 30 minutes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the assessment paid?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No payment is needed to start the Prep+ placement diagnostic or timed papers. The diagnostic opens directly in your browser with no account, card or phone number. TCC CERT+ and Placement Partner are separate paid programmes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What does the diagnostic cover?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Four sections: Quantitative (4 questions), Reasoning (5 questions), Technical fundamentals (4 questions) and Data interpretation (2 questions)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this a real exam paper?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Every question is original TCC practice material, not an official employer paper or a leaked paper. The format follows publicly documented campus and fresher testing sections."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I retake the assessment?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. After the scored report you can retake the diagnostic. The timed papers can be refreshed or reopened to start again."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
+    <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
+    <link rel="stylesheet" href="/assets/css/tcc-site-shell.css" />
+    <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
+    <link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261221h" />
+
+    <style>
+      .assessment-page {
+        --as-bg: #070604;
+        --as-surface: #0d0a06;
+        --as-surface-2: #121008;
+        --as-surface-3: #19140b;
+        --as-ink: #fffaf0;
+        --as-ink-2: rgba(255, 247, 229, 0.76);
+        --as-ink-3: rgba(255, 245, 220, 0.56);
+        --as-line: rgba(207, 169, 53, 0.16);
+        --as-line-strong: rgba(207, 169, 53, 0.44);
+        --as-gold: #CFA935;
+        --as-gold-light: #E3C25C;
+        --as-gold-text: #E7C766;
+        --as-gold-bright: #F4D888;
+        --as-gold-ink: #1a1203;
+        --as-radius: 24px;
+        position: relative;
+        overflow-x: clip;
+        color: var(--as-ink);
+        font-family: 'Gilroy', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background:
+          radial-gradient(900px 500px at 85% -8%, rgba(207, 169, 53, 0.14), transparent 64%),
+          radial-gradient(700px 480px at -8% 18%, rgba(207, 169, 53, 0.07), transparent 62%),
+          var(--as-bg);
+      }
+      .assessment-page *,
+      .assessment-page *::before,
+      .assessment-page *::after { box-sizing: border-box; }
+      .assess-wrap {
+        width: min(1180px, calc(100% - 64px));
+        margin-inline: auto;
+      }
+      .assess-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        line-height: 1.4;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+      }
+      .assess-dot {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 auto;
+        border-radius: 999px;
+        background: var(--as-gold-light);
+        box-shadow: 0 0 0 4px rgba(227, 194, 92, 0.14);
+      }
+      .assess-h2 {
+        margin: 14px 0 0;
+        font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+        font-size: clamp(34px, 4.2vw, 54px);
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.03em;
+        color: var(--as-ink);
+      }
+      .assess-h2 em {
+        font-style: italic;
+        color: var(--as-gold-text);
+      }
+      .assess-sub {
+        margin: 16px 0 0;
+        max-width: 62ch;
+        font-size: 16.5px;
+        line-height: 1.7;
+        color: var(--as-ink-2);
+      }
+      .assess-section-head { max-width: 760px; margin-bottom: 38px; }
+      .assess-section {
+        position: relative;
+        padding: 86px 0;
+        border-top: 1px solid var(--as-line);
+      }
+      .assess-section-alt {
+        background: linear-gradient(180deg, rgba(207, 169, 53, 0.035), rgba(207, 169, 53, 0));
+      }
+
+      /* Hero ------------------------------------------------------------- */
+      .assess-hero {
+        position: relative;
+        padding: 70px 0 74px;
+        overflow: hidden;
+      }
+      .assess-hero-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.55;
+        background-image:
+          linear-gradient(rgba(207, 169, 53, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(207, 169, 53, 0.055) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: linear-gradient(180deg, #000 0%, transparent 86%);
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 86%);
+      }
+      .assess-hero-inner {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 58px;
+        align-items: center;
+      }
+      .assess-hero h1 {
+        margin: 20px 0 0;
+        font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+        font-size: clamp(46px, 6.2vw, 76px);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        color: var(--as-ink);
+      }
+      .assess-hero h1 em {
+        display: block;
+        margin-top: 6px;
+        font-style: italic;
+        color: var(--as-gold-text);
+      }
+      .assess-lede {
+        margin: 24px 0 0;
+        max-width: 58ch;
+        font-size: 18px;
+        line-height: 1.68;
+        color: var(--as-ink-2);
+      }
+      .assess-hero-facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin: 32px 0 0;
+        padding: 0;
+        list-style: none;
+        overflow: hidden;
+        border: 1px solid var(--as-line);
+        border-radius: 18px;
+        background: var(--as-line);
+      }
+      .assess-hero-facts li {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        padding: 16px 16px 15px;
+        background: rgba(13, 10, 6, 0.92);
+      }
+      .assess-hero-facts strong {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--as-gold-text);
+      }
+      .assess-hero-facts span {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--as-ink-3);
+      }
+      .assess-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .assess-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 0 26px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .assess-btn:hover { transform: translateY(-2px); }
+      .assess-btn-primary {
+        background: var(--as-gold);
+        color: var(--as-gold-ink);
+        box-shadow: 0 10px 28px rgba(207, 169, 53, 0.28);
+      }
+      .assess-btn-primary:hover {
+        background: var(--as-gold-light);
+        box-shadow: 0 12px 34px rgba(207, 169, 53, 0.36);
+      }
+      .assess-btn-ghost {
+        border-color: var(--as-line-strong);
+        background: rgba(255, 250, 240, 0.035);
+        color: var(--as-ink);
+      }
+      .assess-btn-ghost:hover {
+        border-color: var(--as-gold-light);
+        background: rgba(207, 169, 53, 0.1);
+      }
+      .assess-fineprint {
+        margin: 18px 0 0;
+        max-width: 58ch;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--as-ink-3);
+      }
+
+      .assess-preview {
+        position: relative;
+        padding: 28px;
+        border: 1px solid rgba(207, 169, 53, 0.28);
+        border-radius: 28px;
+        background:
+          linear-gradient(145deg, rgba(227, 194, 92, 0.1), transparent 42%),
+          linear-gradient(180deg, #151109, #0b0804);
+        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 250, 240, 0.06);
+      }
+      .assess-preview::before {
+        content: "";
+        position: absolute;
+        inset: 12px;
+        pointer-events: none;
+        border: 1px solid rgba(207, 169, 53, 0.08);
+        border-radius: 20px;
+      }
+      .assess-preview > * { position: relative; }
+      .assess-preview-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .assess-preview-kicker {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+      }
+      .assess-preview h2 {
+        margin: 8px 0 0;
+        max-width: 15ch;
+        font-family: 'Newsreader', 'Instrument Serif', Georgia, serif;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        color: var(--as-ink);
+      }
+      .assess-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        min-height: 30px;
+        padding: 5px 12px;
+        border: 1px solid rgba(227, 194, 92, 0.4);
+        border-radius: 999px;
+        background: rgba(207, 169, 53, 0.12);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+      }
+      .assess-ring-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 26px;
+        padding: 20px;
+        border: 1px solid var(--as-line);
+        border-radius: 18px;
+        background: rgba(7, 6, 4, 0.5);
+      }
+      .assess-ring {
+        display: grid;
+        place-items: center;
+        width: 96px;
+        height: 96px;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: conic-gradient(var(--as-gold-bright) 0deg, var(--as-gold) 265deg, rgba(255, 250, 240, 0.1) 265deg 360deg);
+      }
+      .assess-ring > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: #0d0a06;
+      }
+      .assess-ring strong {
+        font-size: 28px;
+        line-height: 1;
+        font-weight: 700;
+        color: var(--as-ink);
+      }
+      .assess-ring span {
+        margin-top: 4px;
+        font-size: 9px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--as-ink-3);
+      }
+      .assess-ring-copy strong {
+        display: block;
+        font-size: 15px;
+        color: var(--as-ink);
+      }
+      .assess-ring-copy p {
+        margin: 6px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--as-ink-3);
+      }
+      .assess-preview-list {
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--as-line);
+      }
+      .assess-preview-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 46px;
+        padding: 10px 2px;
+        border-bottom: 1px solid var(--as-line);
+        font-size: 14px;
+        color: var(--as-ink-2);
+      }
+      .assess-preview-list b {
+        flex: 0 0 auto;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+      }
+      .assess-preview-foot {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--as-ink-3);
+      }
+
+      /* Slim callout ----------------------------------------------------- */
+      .assess-strip {
+        border-top: 1px solid var(--as-line);
+        border-bottom: 1px solid var(--as-line);
+        background: linear-gradient(90deg, rgba(207, 169, 53, 0.12), rgba(207, 169, 53, 0.03));
+      }
+      .assess-strip-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        min-height: 72px;
+        padding: 14px 0;
+      }
+      .assess-strip p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--as-ink-2);
+      }
+      .assess-strip strong { color: var(--as-ink); }
+      .assess-strip a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 4px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .assess-strip a:hover { color: var(--as-gold-bright); }
+
+      /* Card grids ------------------------------------------------------- */
+      .assess-why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .assess-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 26px;
+        border: 1px solid var(--as-line);
+        border-radius: 20px;
+        background: linear-gradient(180deg, rgba(255, 250, 240, 0.028), rgba(255, 250, 240, 0.012));
+        transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      }
+      .assess-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(207, 169, 53, 0.34);
+        background: linear-gradient(180deg, rgba(207, 169, 53, 0.075), rgba(255, 250, 240, 0.012));
+      }
+      .assess-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(227, 194, 92, 0.28);
+        border-radius: 14px;
+        background: rgba(207, 169, 53, 0.11);
+        color: var(--as-gold-text);
+      }
+      .assess-icon svg { width: 22px; height: 22px; }
+      .assess-card h3,
+      .assess-highlight h3,
+      .assess-step h3,
+      .assess-paper h3 {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        color: var(--as-ink);
+      }
+      .assess-card p,
+      .assess-highlight p,
+      .assess-step p,
+      .assess-paper p {
+        margin: 10px 0 0;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: var(--as-ink-2);
+      }
+
+      /* Paper cards ------------------------------------------------------ */
+      .assess-papers-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .assess-paper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 26px;
+        overflow: hidden;
+        border: 1px solid var(--as-line);
+        border-radius: 22px;
+        background: linear-gradient(180deg, #110d07, #0b0804);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      .assess-paper:hover {
+        transform: translateY(-3px);
+        border-color: rgba(207, 169, 53, 0.4);
+        box-shadow: 0 20px 46px rgba(0, 0, 0, 0.28);
+      }
+      .assess-paper::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 26px;
+        right: 26px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(227, 194, 92, 0.7), transparent);
+        opacity: 0.55;
+      }
+      .assess-paper-featured {
+        border-color: rgba(207, 169, 53, 0.42);
+        background:
+          radial-gradient(420px 180px at 100% 0%, rgba(227, 194, 92, 0.16), transparent 70%),
+          linear-gradient(180deg, #171208, #0c0904);
+      }
+      .assess-paper-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .assess-paper-badges span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 4px 10px;
+        border: 1px solid rgba(207, 169, 53, 0.24);
+        border-radius: 999px;
+        background: rgba(207, 169, 53, 0.075);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+      }
+      .assess-paper h3 { font-size: 22px; }
+      .assess-paper p { flex: 1 1 auto; }
+      .assess-text-link {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 8px;
+        min-height: 44px;
+        margin-top: 22px;
+        padding: 0;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+        text-decoration: none;
+      }
+      .assess-text-link span { transition: transform 0.18s ease; }
+      .assess-text-link:hover { color: var(--as-gold-bright); }
+      .assess-text-link:hover span { transform: translateX(4px); }
+
+      /* Highlights ------------------------------------------------------- */
+      .assess-highlights-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--as-line);
+        border-radius: 24px;
+        background: var(--as-line);
+      }
+      .assess-highlight {
+        position: relative;
+        min-width: 0;
+        padding: 28px 26px 30px;
+        background: #0d0a06;
+      }
+      .assess-highlight::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 26px;
+        width: 30px;
+        height: 2px;
+        background: var(--as-gold);
+      }
+      .assess-highlight .assess-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+      }
+      .assess-highlight .assess-icon svg { width: 19px; height: 19px; }
+
+      /* How it works ----------------------------------------------------- */
+      .assess-steps {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .assess-step {
+        position: relative;
+        min-width: 0;
+        padding: 26px 24px 28px;
+        border: 1px solid var(--as-line);
+        border-radius: 20px;
+        background: rgba(13, 10, 6, 0.8);
+      }
+      .assess-step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(227, 194, 92, 0.38);
+        border-radius: 50%;
+        background: rgba(207, 169, 53, 0.13);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--as-gold-text);
+      }
+      .assess-step h3 { font-size: 18px; }
+      .assess-step p { font-size: 14px; }
+
+      /* CTA -------------------------------------------------------------- */
+      .assess-cta {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+        gap: 42px;
+        align-items: center;
+        padding: 46px;
+        overflow: hidden;
+        border: 1px solid rgba(207, 169, 53, 0.32);
+        border-radius: 28px;
+        background:
+          radial-gradient(520px 260px at 92% 0%, rgba(227, 194, 92, 0.2), transparent 70%),
+          linear-gradient(135deg, #19140b, #0b0804);
+      }
+      .assess-cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.5;
+        background-image:
+          linear-gradient(rgba(207, 169, 53, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(207, 169, 53, 0.055) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(90deg, transparent, #000);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+      }
+      .assess-cta > * { position: relative; }
+      .assess-cta p {
+        margin: 16px 0 0;
+        max-width: 56ch;
+        font-size: 16px;
+        line-height: 1.68;
+        color: var(--as-ink-2);
+      }
+      .assess-cta-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .assess-cta-actions .assess-btn { width: 100%; }
+      .assess-cta-actions p {
+        margin: 4px 0 0;
+        font-size: 12.5px;
+        color: var(--as-ink-3);
+      }
+
+      /* FAQ -------------------------------------------------------------- */
+      .assess-faq {
+        display: grid;
+        gap: 12px;
+        max-width: 900px;
+      }
+      .assess-faq-item {
+        border: 1px solid var(--as-line);
+        border-radius: 16px;
+        background: rgba(13, 10, 6, 0.78);
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+      .assess-faq-item[open] {
+        border-color: rgba(207, 169, 53, 0.34);
+        background: rgba(18, 14, 8, 0.95);
+      }
+      .assess-faq-item summary {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 60px;
+        padding: 16px 58px 16px 22px;
+        list-style: none;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--as-ink);
+      }
+      .assess-faq-item summary::-webkit-details-marker { display: none; }
+      .assess-faq-item summary::after {
+        content: "+";
+        position: absolute;
+        top: 50%;
+        right: 20px;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid rgba(207, 169, 53, 0.3);
+        border-radius: 50%;
+        font-size: 18px;
+        line-height: 1;
+        color: var(--as-gold-text);
+        transform: translateY(-50%);
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+      .assess-faq-item[open] summary::after {
+        content: "−";
+        background: rgba(207, 169, 53, 0.14);
+      }
+      .assess-faq-item p {
+        margin: 0;
+        padding: 0 22px 20px;
+        max-width: 76ch;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--as-ink-2);
+      }
+
+      /* Footer ----------------------------------------------------------- */
+      .assess-footer {
+        border-top: 1px solid var(--as-line);
+        background: #050403;
+        color: var(--as-ink-3);
+      }
+      .assess-footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.7fr));
+        gap: 36px;
+        padding: 52px 0 40px;
+      }
+      .assess-footer-brand {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--as-ink);
+        text-decoration: none;
+      }
+      .assess-footer-brand:hover { color: var(--as-gold-text); }
+      .assess-footer-about {
+        margin: 10px 0 0;
+        max-width: 34ch;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: var(--as-ink-3);
+      }
+      .assess-footer h3 {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--as-gold-text);
+      }
+      .assess-footer-col a {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        font-size: 13.5px;
+        color: var(--as-ink-2);
+        text-decoration: none;
+        transition: color 0.18s ease;
+      }
+      .assess-footer-col a:hover { color: var(--as-gold-text); }
+      .assess-footer-legal {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 20px 0 26px;
+        border-top: 1px solid var(--as-line);
+      }
+      .assess-footer-legal p {
+        margin: 0;
+        max-width: 76ch;
+        font-size: 12px;
+        line-height: 1.65;
+        color: var(--as-ink-3);
+      }
+      .assess-footer-legal p:last-child { text-align: right; }
+
+      /* Motion ----------------------------------------------------------- */
+      @keyframes assess-rise {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .assess-rise { animation: assess-rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+      .assess-rise-2 { animation-delay: 0.08s; }
+      .assess-rise-3 { animation-delay: 0.16s; }
+      .assess-rise-4 { animation-delay: 0.24s; }
+      @media (prefers-reduced-motion: reduce) {
+        .assessment-page *,
+        .assessment-page *::before,
+        .assessment-page *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Responsive ------------------------------------------------------- */
+      @media (max-width: 1180px) {
+        .assess-hero { padding: 52px 0 58px; }
+        .assess-hero-inner { grid-template-columns: 1fr; gap: 38px; }
+        .assess-hero-copy { max-width: 760px; }
+        .assess-preview { width: 100%; max-width: 660px; }
+        .assess-why-grid,
+        .assess-papers-grid,
+        .assess-highlights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .assess-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .assess-cta { grid-template-columns: 1fr; gap: 30px; }
+        .assess-cta-actions { max-width: 360px; }
+        .assess-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .assess-section { padding: 70px 0; }
+      }
+      @media (max-width: 860px) {
+        .assess-why-grid,
+        .assess-papers-grid,
+        .assess-highlights-grid,
+        .assess-steps { grid-template-columns: 1fr; }
+        .assess-cta { padding: 34px; }
+      }
+      @media (max-width: 767px) {
+        .assess-wrap { width: min(100% - 40px, 680px); }
+        .assess-hero { padding: 38px 0 46px; }
+        .assess-hero h1 { font-size: clamp(40px, 11vw, 58px); }
+        .assess-lede { font-size: 16.5px; }
+        .assess-hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .assess-section { padding: 58px 0; }
+        .assess-section-head { margin-bottom: 28px; }
+        .assess-strip-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 2px;
+          padding: 16px 0;
+        }
+        .assess-strip a { min-height: 40px; }
+        .assess-why-grid,
+        .assess-papers-grid,
+        .assess-highlights-grid,
+        .assess-steps { grid-template-columns: 1fr; }
+        .assess-highlights-grid { gap: 1px; }
+        .assess-cta { padding: 28px 22px; border-radius: 22px; }
+        .assess-footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 40px 0 30px; }
+        .assess-footer-legal { flex-direction: column; gap: 8px; }
+        .assess-footer-legal p:last-child { text-align: left; }
+      }
+      @media (max-width: 520px) {
+        .assess-wrap { width: calc(100% - 32px); }
+        .assess-hero-facts strong { font-size: 20px; }
+        .assess-actions .assess-btn { width: 100%; }
+        .assess-preview { padding: 22px; border-radius: 22px; }
+        .assess-preview::before { inset: 8px; border-radius: 16px; }
+        .assess-preview h2 { font-size: 26px; }
+        .assess-ring-row { align-items: flex-start; flex-direction: column; gap: 14px; padding: 18px; }
+        .assess-card, .assess-paper { padding: 22px; }
+        .assess-paper h3 { font-size: 20px; }
+        .assess-faq-item summary { padding-left: 18px; padding-right: 52px; font-size: 15px; }
+        .assess-faq-item summary::after { right: 14px; }
+        .assess-faq-item p { padding: 0 18px 18px; }
+        .assess-footer-grid { grid-template-columns: 1fr; }
+        .assess-footer-col a { min-height: 44px; }
+      }
+      @media (max-width: 360px) {
+        .assess-hero h1 { font-size: 36px; }
+        .assess-btn { padding-inline: 18px; font-size: 14px; }
+        .assess-preview { padding: 18px; }
+      }
+    </style>
+    <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
+    <link rel="alternate" type="application/json" title="TCC structured facts (llms.json)" href="/llms.json" />
+  <!-- TCC unified sidebar -->
+  <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261226a" />
+  </head>
+
+  <body class="tcc-has-shell">
+    <a class="tcc-site-skip" href="#main">Skip to content</a>
+
+    <aside class="tcc-site-sidebar" id="tcc-sidebar" aria-label="The Coding Company">
+      <div class="tcc-sidebar-head">
+        <a href="/" class="tcc-sidebar-brand">thecodingcompany</a>
+        <button type="button" class="tcc-sidebar-toggle" title="Collapse sidebar" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="tcc-sidebar">&lsaquo;</button>
+        <button type="button" class="tcc-sidebar-mark" title="Expand sidebar" aria-label="Expand sidebar" aria-expanded="false" aria-controls="tcc-sidebar">T</button>
+      </div>
+      <nav class="tcc-sidebar-nav" aria-label="Primary">
+        <a href="/" class="tcc-sidebar-link" data-nav="home"><span class="tcc-sidebar-label">Home</span></a>
+        <a href="/cert-plus/" class="tcc-sidebar-link" data-nav="cert-plus"><span class="tcc-sidebar-label">CERT+</span></a>
+        <a href="/prep+/companies/" class="tcc-sidebar-link" data-nav="prep"><span class="tcc-sidebar-label">Prep+</span></a>
+        <a href="/placement/" class="tcc-sidebar-link" data-nav="placement"><span class="tcc-sidebar-label">Placement</span></a>
+        <a href="/projects/" class="tcc-sidebar-link" data-nav="projects"><span class="tcc-sidebar-label">Projects</span></a>
+        <a href="/domains/" class="tcc-sidebar-link" data-nav="domains"><span class="tcc-sidebar-label">Domains</span></a>
+        <a href="/roadmaps/" class="tcc-sidebar-link" data-nav="roadmaps"><span class="tcc-sidebar-label">Roadmaps</span></a>
+        <a href="/blog/" class="tcc-sidebar-link" data-nav="blog"><span class="tcc-sidebar-label">Blog</span></a>
+        <a href="/assessment/" class="tcc-sidebar-link active" data-nav="assessment" aria-current="page"><span class="tcc-sidebar-label">Assessment</span></a>
+      </nav>
+      <div class="tcc-sidebar-bottom">
+        <a href="/webinars/" class="tcc-sidebar-webinars" data-nav="webinars"><span class="tcc-sidebar-label">Webinars</span></a>
+        <a href="/login/" class="tcc-sidebar-login" data-nav="login"><span class="tcc-sidebar-label">Member Login</span></a>
+      </div>
+    </aside>
+
+    <header class="tcc-site-mobile-header">
+      <a href="/" class="tcc-site-mobile-brand">thecodingcompany</a>
+      <div class="tcc-site-mobile-actions">
+        <a href="/login/" class="tcc-site-mobile-login" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a href="/become-a-member/" class="tcc-site-mobile-cta">Become a member</a>
+      </div>
+    </header>
+
+    <nav class="tcc-site-bottom-nav" aria-label="Mobile">
+      <div class="tcc-site-bottom-inner">
+        <a href="/" class="tcc-site-bottom-link"><span>Home</span></a>
+        <a href="/cert-plus/" class="tcc-site-bottom-link"><span>CERT+</span></a>
+        <a href="/prep+/companies/" class="tcc-site-bottom-link"><span>Prep+</span></a>
+        <a href="/projects/" class="tcc-site-bottom-link"><span>Projects</span></a>
+        <a href="/roadmaps/" class="tcc-site-bottom-link"><span>Roadmaps</span></a>
+      </div>
+    </nav>
+
+    <main id="main" class="assessment-page" tabindex="-1">
+      <section class="assess-hero" aria-labelledby="assessment-title">
+        <div class="assess-hero-grid" aria-hidden="true"></div>
+        <div class="assess-wrap assess-hero-inner">
+          <div class="assess-hero-copy assess-rise">
+            <p class="assess-eyebrow"><span class="assess-dot" aria-hidden="true"></span> TCC Skill Assessment · Prep+</p>
+            <h1 id="assessment-title">Skills that set you apart. <em>Measured honestly.</em></h1>
+            <p class="assess-lede">Take a 15-question, 15-minute placement diagnostic for your prep track. See your strengths, the sections costing you marks, and the next thing to practise &mdash; before anyone contacts you.</p>
+
+            <ul class="assess-hero-facts" aria-label="Placement diagnostic at a glance">
+              <li><strong>15</strong><span>questions</span></li>
+              <li><strong>15 min</strong><span>hard timer</span></li>
+              <li><strong>4</strong><span>sections</span></li>
+              <li><strong>Instant</strong><span>scored report</span></li>
+            </ul>
+
+            <div class="assess-actions">
+              <a class="assess-btn assess-btn-primary" href="/diagnostic/">Start Assessment <span aria-hidden="true">&rarr;</span></a>
+              <a class="assess-btn assess-btn-ghost" href="/prep+/mock-tests/">Browse timed papers</a>
+            </div>
+            <p class="assess-fineprint">No account, no card, no phone number. Answers are scored on submit and not stored unless you ask for the report by email.</p>
+          </div>
+
+          <aside class="assess-preview assess-rise assess-rise-2" aria-label="What the placement diagnostic includes">
+            <div class="assess-preview-head">
+              <div>
+                <span class="assess-preview-kicker">Placement diagnostic</span>
+                <h2>Your baseline, section by section.</h2>
+              </div>
+              <span class="assess-badge">15 min</span>
+            </div>
+            <div class="assess-ring-row">
+              <div class="assess-ring" aria-hidden="true">
+                <div><strong>15</strong><span>questions</span></div>
+              </div>
+              <div class="assess-ring-copy">
+                <strong>Scored on submit</strong>
+                <p>See the score, the section split and the reasoning behind every answer you missed.</p>
+              </div>
+            </div>
+            <ul class="assess-preview-list" aria-label="Diagnostic sections">
+              <li><span>Quantitative</span><b>4 questions</b></li>
+              <li><span>Reasoning</span><b>5 questions</b></li>
+              <li><span>Technical fundamentals</span><b>4 questions</b></li>
+              <li><span>Data interpretation</span><b>2 questions</b></li>
+            </ul>
+            <div class="assess-preview-foot"><span class="assess-dot" aria-hidden="true"></span> Original TCC questions &middot; No sales call</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="assess-strip" aria-label="Assessment snapshot">
+        <div class="assess-wrap assess-strip-inner">
+          <p><strong>Fifteen minutes</strong> is enough to find out what to study next.</p>
+          <a href="/diagnostic/">Take the diagnostic <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </section>
+
+      <section class="assess-section" id="why" aria-labelledby="why-title">
+        <div class="assess-wrap">
+          <div class="assess-section-head">
+            <p class="assess-eyebrow">Why it matters</p>
+            <h2 class="assess-h2" id="why-title">Why take the <em>skill assessment?</em></h2>
+            <p class="assess-sub">A score alone is not useful. The point is to know which section to fix first, then practise with intent instead of guessing.</p>
+          </div>
+
+          <div class="assess-why-grid">
+            <article class="assess-card">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="m12 12 5-5"/></svg></span>
+              <h3>Identify your strengths</h3>
+              <p>See which sections are already solid and which ones need another pass.</p>
+            </article>
+            <article class="assess-card">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/><path d="M3 21h18"/></svg></span>
+              <h3>Spot improvement areas</h3>
+              <p>Get a section-by-section breakdown instead of one vague total.</p>
+            </article>
+            <article class="assess-card">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+              <h3>Build exam confidence</h3>
+              <p>Sit a timed paper in the format you will meet in campus and fresher rounds.</p>
+            </article>
+            <article class="assess-card">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 5.5v16M9 7.5h6m-6 3h4"/></svg></span>
+              <h3>Read the reasoning</h3>
+              <p>Diagnostic answers include the working behind them, not just the correct option.</p>
+            </article>
+            <article class="assess-card">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+              <h3>Spend time where it counts</h3>
+              <p>Use your result to choose the next topic, paper or company set, not guess.</p>
+            </article>
+            <article class="assess-card">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5l2.2-4.5 3.2 9L16.5 12H20"/><path d="M3 4h18v16H3z"/></svg></span>
+              <h3>Know what comes next</h3>
+              <p>Move from the diagnostic into a Prep+ track, a timed paper or a company practice edition.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="assess-section assess-section-alt" id="papers" aria-labelledby="papers-title">
+        <div class="assess-wrap">
+          <div class="assess-section-head">
+            <p class="assess-eyebrow">Our assessment papers</p>
+            <h2 class="assess-h2" id="papers-title">Choose your <em>starting point.</em></h2>
+            <p class="assess-sub">Start with the 15-minute diagnostic, or go straight to a timed paper. Every paper is original TCC material and scored in your browser.</p>
+          </div>
+
+          <div class="assess-papers-grid">
+            <article class="assess-paper assess-paper-featured">
+              <div class="assess-paper-badges"><span>15 min</span><span>15 questions</span><span>4 sections</span></div>
+              <h3>Placement Diagnostic</h3>
+              <p>Quantitative aptitude, reasoning, technical fundamentals and data interpretation in one quick baseline.</p>
+              <a class="assess-text-link" href="/diagnostic/">Start Assessment <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="assess-paper">
+              <div class="assess-paper-badges"><span>30 min</span><span>40 questions</span><span>3 sections</span></div>
+              <h3>Aptitude Full Paper</h3>
+              <p>Quantitative aptitude, logical reasoning and data interpretation in one timed paper.</p>
+              <a class="assess-text-link" href="/prep+/mock-tests/aptitude-full/">Start paper <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="assess-paper">
+              <div class="assess-paper-badges"><span>15 min</span><span>10 questions</span><span>1 section</span></div>
+              <h3>Reasoning Sprint</h3>
+              <p>A short, high-intensity reasoning set to build pattern-recognition speed.</p>
+              <a class="assess-text-link" href="/prep+/mock-tests/reasoning-sprint/">Start paper <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="assess-paper">
+              <div class="assess-paper-badges"><span>20 min</span><span>27 questions</span><span>4 sections</span></div>
+              <h3>Technical Core Paper</h3>
+              <p>Concept questions across DBMS, operating systems, OOP and networking fundamentals.</p>
+              <a class="assess-text-link" href="/prep+/mock-tests/technical-core/">Start paper <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="assess-paper">
+              <div class="assess-paper-badges"><span>15 min</span><span>6 questions</span><span>1 section</span></div>
+              <h3>AI Fundamentals Paper</h3>
+              <p>A focused paper on machine-learning fundamentals for AI and data roles.</p>
+              <a class="assess-text-link" href="/prep+/mock-tests/ai-fundamentals/">Start paper <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="assess-paper">
+              <div class="assess-paper-badges"><span>4 papers</span><span>6&ndash;40 questions</span><span>Instant score</span></div>
+              <h3>All Timed Papers</h3>
+              <p>Compare every Prep+ timed paper, or open the full mock-test index and pick the one that fits your prep.</p>
+              <a class="assess-text-link" href="/prep+/mock-tests/">Browse all papers <span aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="assess-section" id="highlights" aria-labelledby="highlights-title">
+        <div class="assess-wrap">
+          <div class="assess-section-head">
+            <p class="assess-eyebrow">Built to be useful</p>
+            <h2 class="assess-h2" id="highlights-title">Highlights of the <em>assessment.</em></h2>
+            <p class="assess-sub">Designed to be quick, honest and actionable. Here is what makes it worth your fifteen minutes.</p>
+          </div>
+
+          <div class="assess-highlights-grid">
+            <article class="assess-highlight">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 8.5-11H12z"/></svg></span>
+              <h3>Quick &amp; focused</h3>
+              <p>Only 15 questions, completed in 15 minutes.</p>
+            </article>
+            <article class="assess-highlight">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/><path d="M3 21h18"/></svg></span>
+              <h3>Section-level feedback</h3>
+              <p>See your score and breakdown across four sections.</p>
+            </article>
+            <article class="assess-highlight">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h6m-6 3h4"/></svg></span>
+              <h3>Answers explained</h3>
+              <p>Read the reasoning for the questions you missed after submitting.</p>
+            </article>
+            <article class="assess-highlight">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+              <h3>Four timed papers</h3>
+              <p>Practise aptitude, reasoning, technical core and AI fundamentals.</p>
+            </article>
+            <article class="assess-highlight">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 7 3v5c0 4.5-3 7.5-7 10-4-2.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg></span>
+              <h3>Original TCC questions</h3>
+              <p>Written by TCC for practice, not copied from leaked papers.</p>
+            </article>
+            <article class="assess-highlight">
+              <span class="assess-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+              <h3>A clear next step</h3>
+              <p>Use your result to choose a Prep+ track, paper or company set.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="assess-section assess-section-alt" id="how" aria-labelledby="how-title">
+        <div class="assess-wrap">
+          <div class="assess-section-head">
+            <p class="assess-eyebrow">How to get started</p>
+            <h2 class="assess-h2" id="how-title">Four steps. <em>No guesswork.</em></h2>
+            <p class="assess-sub">Onboarding takes a couple of minutes. Take the paper, read the result and move straight into the practice that fits.</p>
+          </div>
+
+          <div class="assess-steps">
+            <article class="assess-step">
+              <span class="assess-step-num">01</span>
+              <h3>Choose your starting point</h3>
+              <p>Take the diagnostic for a quick baseline, or open a timed paper for deeper practice.</p>
+            </article>
+            <article class="assess-step">
+              <span class="assess-step-num">02</span>
+              <h3>Take your assessment</h3>
+              <p>Answer 15 questions in 15 minutes for the diagnostic. Each timed paper runs to its own clock.</p>
+            </article>
+            <article class="assess-step">
+              <span class="assess-step-num">03</span>
+              <h3>Review your score</h3>
+              <p>See your section-by-section result and the reasoning behind every missed answer.</p>
+            </article>
+            <article class="assess-step">
+              <span class="assess-step-num">04</span>
+              <h3>Pick your next step</h3>
+              <p>Follow the Prep+ topic or company paper that closes the gap your score just revealed.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="assess-section" id="start" aria-labelledby="cta-title">
+        <div class="assess-wrap">
+          <div class="assess-cta">
+            <div>
+              <p class="assess-eyebrow">Don't wait to find out</p>
+              <h2 class="assess-h2" id="cta-title">Take the assessment. <em>Get your baseline.</em></h2>
+              <p>Fifteen questions in fifteen minutes, scored instantly. Then use your section breakdown to choose the right Prep+ track or timed paper.</p>
+            </div>
+            <div class="assess-cta-actions">
+              <a class="assess-btn assess-btn-primary" href="/diagnostic/">Take the Test Now <span aria-hidden="true">&rarr;</span></a>
+              <a class="assess-btn assess-btn-ghost" href="/prep+/">Explore Prep+</a>
+              <p>No account, no card, no phone number.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="assess-section" id="faq" aria-labelledby="faq-title">
+        <div class="assess-wrap">
+          <div class="assess-section-head">
+            <p class="assess-eyebrow">FAQ</p>
+            <h2 class="assess-h2" id="faq-title">Frequently asked <em>questions.</em></h2>
+          </div>
+
+          <div class="assess-faq">
+            <details class="assess-faq-item" open>
+              <summary>What is this skill assessment about?</summary>
+              <p>It is a 15-question, 15-minute placement diagnostic covering quantitative aptitude, reasoning, technical fundamentals and data interpretation. You get an instant score, a section-by-section breakdown and the reasoning behind every answer you missed.</p>
+            </details>
+            <details class="assess-faq-item">
+              <summary>How long does the assessment take?</summary>
+              <p>The placement diagnostic is timed at 15 minutes. The Prep+ timed papers vary: Reasoning Sprint and AI Fundamentals are 15 minutes, Technical Core is 20 minutes, and Aptitude Full is 30 minutes.</p>
+            </details>
+            <details class="assess-faq-item">
+              <summary>Is the assessment paid?</summary>
+              <p>No payment is needed to start the Prep+ placement diagnostic or timed papers. The diagnostic opens directly in your browser with no account, card or phone number. TCC CERT+ and Placement Partner are separate paid programmes.</p>
+            </details>
+            <details class="assess-faq-item">
+              <summary>What does the diagnostic cover?</summary>
+              <p>Four sections: Quantitative (4 questions), Reasoning (5 questions), Technical fundamentals (4 questions) and Data interpretation (2 questions).</p>
+            </details>
+            <details class="assess-faq-item">
+              <summary>Is this a real exam paper?</summary>
+              <p>No. Every question is original TCC practice material, not an official employer paper or a leaked paper. The format follows publicly documented campus and fresher testing sections.</p>
+            </details>
+            <details class="assess-faq-item">
+              <summary>Can I retake the assessment?</summary>
+              <p>Yes. After the scored report you can retake the diagnostic. The timed papers can be refreshed or reopened to start again.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="assess-footer">
+      <div class="assess-wrap">
+        <div class="assess-footer-grid">
+          <div>
+            <a class="assess-footer-brand" href="/">thecodingcompany</a>
+            <p class="assess-footer-about">The Coding Company builds honest practice and career evidence for students and early-career developers.</p>
+          </div>
+          <div class="assess-footer-col">
+            <h3>Assessments</h3>
+            <a href="/diagnostic/">Placement Diagnostic</a>
+            <a href="/assessment/">Skill Assessment</a>
+            <a href="/prep+/mock-tests/">Timed Mock Tests</a>
+          </div>
+          <div class="assess-footer-col">
+            <h3>Prep+</h3>
+            <a href="/prep+/">Prep+ Hub</a>
+            <a href="/prep+/companies/">Company Papers</a>
+            <a href="/prep+/aptitude/">Aptitude</a>
+            <a href="/prep+/mcq/">Technical MCQs</a>
+          </div>
+          <div class="assess-footer-col">
+            <h3>Company</h3>
+            <a href="/contact/">Contact</a>
+            <a href="/careers/">Careers</a>
+            <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/terms-of-service/">Terms of use</a>
+          </div>
+        </div>
+        <div class="assess-footer-legal">
+          <p>&copy; 2022 The Coding Company &middot; Hyderabad, Telangana, India</p>
+          <p>The Coding Company is an independent education company. Not affiliated with, endorsed by or sponsored by any employer named on this site. Assessment results do not guarantee selection.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/tcc-theme.js" defer></script>
+    <script src="/assets/js/tcc-site-shell.js"></script>
+    <script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
+    <script src="/assets/js/tcc-gold-theme.js?v=20261221h" defer></script>
+  <!-- TCC unified sidebar: active state, collapse and React rail -->
+  <script src="/assets/js/tcc-sidebar.js?v=20261226a"></script>
+  </body>
+</html>

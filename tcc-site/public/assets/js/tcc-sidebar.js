@@ -21,6 +21,7 @@
     { key: 'domains', href: '/domains/', label: 'Domains' },
     { key: 'roadmaps', href: '/roadmaps/', label: 'Roadmaps' },
     { key: 'blog', href: '/blog/', label: 'Blog' },
+    { key: 'assessment', href: '/assessment/', label: 'Assessment' },
   ];
   var BOTTOM = [
     { key: 'webinars', href: '/webinars/', label: 'Webinars', cls: 'tcc-sidebar-webinars' },
@@ -35,6 +36,7 @@
     ['domains', function (p) { return p === '/domains' || p.indexOf('/domains/') === 0; }],
     ['roadmaps', function (p) { return p === '/roadmaps' || p.indexOf('/roadmaps/') === 0; }],
     ['blog', function (p) { return p === '/blog' || p.indexOf('/blog/') === 0; }],
+    ['assessment', function (p) { return p === '/assessment' || p.indexOf('/assessment/') === 0; }],
     ['webinars', function (p) { return p === '/webinars' || p.indexOf('/webinars/') === 0; }],
     ['login', function (p) { return p === '/login' || p.indexOf('/login/') === 0; }],
   ];
