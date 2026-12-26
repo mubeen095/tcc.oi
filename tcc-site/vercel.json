@@ -1,6 +1,6 @@
 {
   "outputDirectory": "public",
-  "buildCommand": "npm run build:seo",
+  "buildCommand": "npm test",
   "redirects": [
     {
       "source": "/(.*)",
