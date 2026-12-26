@@ -405,6 +405,218 @@ const PREP_CSS = `
         .qa-opts { grid-template-columns: 1fr; }
         .tile-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
       }
+
+      /* ── ASSESSMENTS ── */
+      .prep-assess-section {
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid rgba(255,255,255,0.06);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        background:
+          radial-gradient(ellipse 55% 70% at 88% 8%, rgba(207,169,53,0.12), transparent 70%),
+          linear-gradient(180deg, rgba(207,169,53,0.05), rgba(0,0,0,0) 65%);
+      }
+      .prep-assess-head { max-width: 780px; margin-bottom: 30px; }
+      .prep-assess-head .section-sub { max-width: 48em; }
+      .prep-assess-feature {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+        padding: clamp(24px, 4vw, 44px);
+        border: 1px solid rgba(207,169,53,0.28);
+        border-radius: 24px;
+        background:
+          radial-gradient(circle at 88% 12%, rgba(207,169,53,0.16), transparent 46%),
+          linear-gradient(150deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018));
+        box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      }
+      .prep-assess-flag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding: 6px 12px;
+        border: 1px solid rgba(227,194,92,0.3);
+        border-radius: 999px;
+        background: rgba(227,194,92,0.1);
+        color: #E7C766;
+        font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .prep-assess-copy h3 {
+        color: #fff;
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: clamp(26px, 3.2vw, 38px);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        max-width: 16em;
+      }
+      .prep-assess-copy > h3 + p {
+        margin-top: 14px;
+        max-width: 46em;
+        color: rgba(255,255,255,0.66);
+        font-size: 15.5px;
+        line-height: 1.68;
+      }
+      .prep-assess-facts {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .prep-assess-facts li {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding: 13px 14px;
+        border: 1px solid rgba(255,255,255,0.09);
+        border-radius: 14px;
+        background: rgba(255,255,255,0.03);
+      }
+      .prep-assess-facts strong {
+        font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+        font-size: clamp(18px, 2vw, 24px);
+        font-weight: 700;
+        line-height: 1.1;
+        color: #fff;
+      }
+      .prep-assess-facts span {
+        color: rgba(255,255,255,0.55);
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .prep-assess-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+      .prep-assess-note {
+        margin-top: 16px;
+        color: rgba(255,255,255,0.6);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .prep-assess-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 26px 22px;
+        border: 1px solid rgba(207,169,53,0.22);
+        border-radius: 22px;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(207,169,53,0.12), transparent 58%),
+          rgba(0,0,0,0.22);
+      }
+      .prep-assess-ring {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 154px;
+        height: 154px;
+        border-radius: 50%;
+        background: conic-gradient(#F0D78C 0deg, #CFA935 250deg, rgba(255,255,255,0.1) 250deg 360deg);
+        box-shadow: 0 0 34px rgba(207,169,53,0.2);
+      }
+      .prep-assess-ring::before {
+        content: "";
+        position: absolute;
+        inset: 10px;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 25%, #19150b, #070707 70%);
+      }
+      .prep-assess-ring-in { position: relative; text-align: center; }
+      .prep-assess-ring-in strong {
+        display: block;
+        color: #fff;
+        font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+        font-size: 44px;
+        line-height: 1;
+      }
+      .prep-assess-ring-in span {
+        display: block;
+        margin-top: 5px;
+        color: #E7C766;
+        font-size: 10.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .prep-assess-sections {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        width: 100%;
+      }
+      .prep-assess-sections li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 12px;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 10px;
+        background: rgba(255,255,255,0.035);
+        color: rgba(255,255,255,0.7);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .prep-assess-sections b {
+        color: #E7C766;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .prep-assess-sub { margin-top: 38px; }
+      .prep-assess-sub h3 {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .prep-assess-sub p {
+        max-width: 46em;
+        margin-top: 6px;
+        color: rgba(255,255,255,0.62);
+        font-size: 14.5px;
+        line-height: 1.6;
+      }
+      .prep-assess-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .prep-assess-disclaimer {
+        margin-top: 16px;
+        color: rgba(255,255,255,0.55);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      @media (min-width: 560px) {
+        .prep-assess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (min-width: 1400px) {
+        .prep-assess-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+      @media (max-width: 1199px) {
+        .prep-assess-feature { grid-template-columns: 1fr; }
+        .prep-assess-panel { width: 100%; max-width: 420px; margin-inline: auto; }
+      }
+      @media (max-width: 519px) {
+        .prep-assess-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 480px) {
+        .prep-assess-actions .btn { width: 100%; }
+        .prep-assess-panel { padding: 22px 18px; }
+      }
 `;
 
 /* Asset prefix substitution in the footer logo. */
@@ -597,6 +809,78 @@ ${stats
 ${cards}
               </div>
               <p class="section-sub reveal" style="margin-top:18px;font-size:13px">Company names and marks belong to their respective owners. TCC is independent and not affiliated with, endorsed by or sponsored by any employer named on Prep+.</p>
+            </div>
+          </section>
+
+          <section class="section prep-assess-section" id="assessments" aria-labelledby="prep-assess-title">
+            <div class="container">
+              <div class="prep-assess-head reveal">
+                <div class="eyebrow" style="margin-bottom:16px">Skill assessments</div>
+                <h2 class="section-title" id="prep-assess-title">Assessments</h2>
+                <p class="section-sub">Start with a 15-question, 15-minute placement diagnostic. Get a section-by-section score and the reasoning behind every answer you missed.</p>
+              </div>
+
+              <div class="prep-assess-feature reveal">
+                <div class="prep-assess-copy">
+                  <span class="prep-assess-flag">Placement diagnostic</span>
+                  <h3>Find out where you stand before you practise.</h3>
+                  <p>Fifteen questions across quantitative aptitude, reasoning, technical fundamentals and data interpretation, scored the moment you submit.</p>
+                  <ul class="prep-assess-facts" aria-label="Diagnostic at a glance">
+                    <li><strong>15</strong><span>Questions</span></li>
+                    <li><strong>15 min</strong><span>Hard timer</span></li>
+                    <li><strong>Instant</strong><span>Scored report</span></li>
+                    <li><strong>4</strong><span>Sections</span></li>
+                  </ul>
+                  <div class="prep-assess-actions">
+                    <a class="btn btn-primary" href="/diagnostic/">Start Assessment</a>
+                    <a class="btn btn-ghost" href="/prep+/mock-tests/">Browse timed mock tests</a>
+                  </div>
+                  <p class="prep-assess-note">No account, no card, no phone number. Answers are not stored unless you ask for the report by email.</p>
+                </div>
+                <div class="prep-assess-panel">
+                  <div class="prep-assess-ring" aria-hidden="true">
+                    <div class="prep-assess-ring-in"><strong>15</strong><span>questions</span></div>
+                  </div>
+                  <ul class="prep-assess-sections" aria-label="Diagnostic sections">
+                    <li><span>Quantitative</span><b>4 questions</b></li>
+                    <li><span>Reasoning</span><b>5 questions</b></li>
+                    <li><span>Technical fundamentals</span><b>4 questions</b></li>
+                    <li><span>Data interpretation</span><b>2 questions</b></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="prep-assess-sub reveal">
+                <h3>Timed assessments</h3>
+                <p>Original TCC papers with a score and topic breakdown, so you can revise what cost you marks.</p>
+              </div>
+              <div class="prep-assess-grid">
+                <a class="prep-card card reveal" href="/prep+/mock-tests/aptitude-full/">
+                  <span class="pc-eyebrow">30 minutes · 40 questions</span>
+                  <span class="pc-title">Aptitude Full Paper</span>
+                  <span class="pc-desc">Quantitative aptitude, logical reasoning and data interpretation in one timed paper.</span>
+                  <span class="pc-meta">Start test &rarr;</span>
+                </a>
+                <a class="prep-card card reveal" href="/prep+/mock-tests/reasoning-sprint/">
+                  <span class="pc-eyebrow">15 minutes · 10 questions</span>
+                  <span class="pc-title">Reasoning Sprint</span>
+                  <span class="pc-desc">A short, high-intensity reasoning set to build pattern-recognition speed.</span>
+                  <span class="pc-meta">Start test &rarr;</span>
+                </a>
+                <a class="prep-card card reveal" href="/prep+/mock-tests/technical-core/">
+                  <span class="pc-eyebrow">20 minutes · 27 questions</span>
+                  <span class="pc-title">Technical Core Paper</span>
+                  <span class="pc-desc">Concept questions across DBMS, operating systems, OOP, machine learning and networking fundamentals.</span>
+                  <span class="pc-meta">Start test &rarr;</span>
+                </a>
+                <a class="prep-card card reveal" href="/prep+/mock-tests/ai-fundamentals/">
+                  <span class="pc-eyebrow">15 minutes · 6 questions</span>
+                  <span class="pc-title">AI Fundamentals Paper</span>
+                  <span class="pc-desc">A focused paper on machine-learning fundamentals for AI and data roles.</span>
+                  <span class="pc-meta">Start test &rarr;</span>
+                </a>
+              </div>
+              <p class="prep-assess-disclaimer">Every assessment is original TCC practice material, not a real exam paper or leaked paper.</p>
             </div>
           </section>
 
