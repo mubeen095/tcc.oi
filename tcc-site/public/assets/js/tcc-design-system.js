@@ -24,9 +24,21 @@
 
   var MAX_STOPS = 10;
   var MIN_STOPS = 3;
+  var EXISTING_MOTION_SELECTOR = '.reveal, [data-aos], .assess-reveal-pending, .tcc-pj-reveal-pending, [data-tcc-no-motion]';
+  var motionObserver = null;
+  var mutationObserver = null;
+  var refreshTimer = null;
+  var suppressMutation = false;
+  var pendingMotion = [];
 
   function reduced() {
     return !!mq.matches || root.classList.contains('force-reduced');
+  }
+
+  function pageExcludesMotion() {
+    if (root.hasAttribute('data-tcc-no-motion') || doc.body.hasAttribute('data-tcc-no-motion')) return true;
+    if (doc.body.classList.contains('tcc-ds-no-journey')) return false;
+    return !!doc.querySelector('.assessment-page, .pj-content, [data-tcc-no-motion]');
   }
 
   function clamp(n, min, max) {
@@ -323,33 +335,42 @@
 
   /* ---------------------------------------------------------------- reveal */
 
+  function ownsMotion(el) {
+    if (!el || el === root || el === doc.body) return false;
+    if (el.classList && (el.classList.contains('tcc-ds-reveal-pending') || el.classList.contains('tcc-ds-reveal-in'))) return true;
+    if (el.closest && el.closest(EXISTING_MOTION_SELECTOR)) return true;
+    if (el.matches && el.matches(EXISTING_MOTION_SELECTOR)) return true;
+    return false;
+  }
+
+  function alreadyRevealed(el) {
+    return !!(el && el.classList && el.classList.contains('tcc-ds-reveal-in'));
+  }
+
+  function markReveal(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove('tcc-ds-reveal-pending');
+    el.classList.add('tcc-ds-reveal-in');
+    if (motionObserver) motionObserver.unobserve(el);
+  }
+
+  function revealAll() {
+    pendingMotion.forEach(function (el) { markReveal(el); });
+    pendingMotion = [];
+  }
+
   function setupReveal(items, scroller) {
-    if (reduced() || !('IntersectionObserver' in window)) return null;
+    if (pageExcludesMotion() || reduced() || !('IntersectionObserver' in window)) return null;
 
     var vh = window.innerHeight || root.clientHeight;
     var rootTop = scroller ? scroller.getBoundingClientRect().top : 0;
-    var pending = [];
 
-    items.forEach(function (item, index) {
-      // Never hide the first (hero) section or anything already on screen.
-      if (index === 0) return;
-      var r = item.el.getBoundingClientRect();
-      var inView = r.top < rootTop + vh * 0.92 && r.bottom > rootTop;
-      if (inView) return;
-      item.el.classList.add('tcc-ds-reveal-pending');
-      pending.push(item.el);
-    });
-
-    if (!pending.length) return null;
-
-    var io = new IntersectionObserver(
+    motionObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting && entry.intersectionRatio < 0.04) return;
-          var el = entry.target;
-          el.classList.remove('tcc-ds-reveal-pending');
-          el.classList.add('tcc-ds-reveal-in');
-          io.unobserve(el);
+          markReveal(entry.target);
+          pendingMotion = pendingMotion.filter(function (el) { return el !== entry.target; });
         });
       },
       {
@@ -359,51 +380,52 @@
       }
     );
 
-    pending.forEach(function (el) {
-      io.observe(el);
+    items.forEach(function (item, index) {
+      if (index === 0) return;
+      var el = item.el;
+      if (!el || alreadyRevealed(el) || ownsMotion(el)) return;
+      var r = el.getBoundingClientRect();
+      var inView = r.top < rootTop + vh * 0.92 && r.bottom > rootTop;
+      if (inView) return;
+      el.classList.add('tcc-ds-reveal-pending');
+      pendingMotion.push(el);
+      motionObserver.observe(el);
     });
 
-    return {
-      revealAll: function () {
-        pending.forEach(function (el) {
-          el.classList.remove('tcc-ds-reveal-pending');
-          el.classList.add('tcc-ds-reveal-in');
-          io.unobserve(el);
-        });
-        pending = [];
-      },
-      destroy: function () {
-        io.disconnect();
-        pending.forEach(function (el) {
-          el.classList.remove('tcc-ds-reveal-pending', 'tcc-ds-reveal-in');
-        });
-        pending = [];
-      }
-    };
+    return motionObserver;
   }
 
   /* ---------------------------------------------------------------- init */
 
   var journey = null;
-  var reveal = null;
 
-  function init() {
-    if (root.hasAttribute('data-tcc-no-journey') || doc.body.hasAttribute('data-tcc-no-journey')) return;
-    if (doc.body.classList.contains('tcc-ds-no-journey')) return;
-
-    var scroller = findScroller();
-    var items = collectSections(scroller);
-    if (items.length < MIN_STOPS) return;
-
+  function hasMeaningfulMotion(items) {
+    if (!items || items.length < MIN_STOPS) return false;
     var vh = window.innerHeight || root.clientHeight;
+    var scroller = findScroller();
     var scrollHeight = scroller
       ? scroller.scrollHeight
       : Math.max(doc.body.scrollHeight, root.scrollHeight);
-    if (scrollHeight < vh * 1.75) return;
+    return scrollHeight >= vh * 1.25;
+  }
 
+  function initMotion() {
+    if (pageExcludesMotion()) return;
+    var scroller = findScroller();
+    var items = collectSections(scroller);
+    if (!hasMeaningfulMotion(items)) return;
     root.classList.add('tcc-ds-ready');
-    journey = createJourney(items, scroller);
-    reveal = setupReveal(items, scroller);
+    if (!(root.hasAttribute('data-tcc-no-journey') || doc.body.hasAttribute('data-tcc-no-journey') || doc.body.classList.contains('tcc-ds-no-journey'))) {
+      journey = createJourney(items, scroller);
+    }
+    setupReveal(items, scroller);
+  }
+
+  function init() {
+    if (root.hasAttribute('data-tcc-no-journey') || doc.body.hasAttribute('data-tcc-no-journey')) return;
+
+    initMotion();
+    bindMotionListeners();
 
     if (mq.addEventListener) {
       mq.addEventListener('change', onMotionChange);
@@ -412,20 +434,78 @@
     }
   }
 
+  function bindMotionListeners() {
+    doc.addEventListener('focusin', function (event) {
+      if (reduced()) return;
+      var target = event && event.target;
+      if (!target || !target.closest) return;
+      var pending = target.closest('.tcc-ds-reveal-pending');
+      if (pending) markReveal(pending);
+    });
+
+    if (!('MutationObserver' in window) || mutationObserver) return;
+    mutationObserver = new MutationObserver(function (mutations) {
+      if (suppressMutation || reduced() || pageExcludesMotion()) return;
+      var needsRefresh = false;
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (!m || (m.type !== 'childList' && m.type !== 'attributes')) continue;
+        var target = m.target;
+        if (target && target.closest && target.closest('.tcc-journey')) continue;
+        if (m.type === 'childList') {
+          if ((m.addedNodes && m.addedNodes.length) || (m.removedNodes && m.removedNodes.length)) {
+            needsRefresh = true;
+            break;
+          }
+        } else if (m.type === 'attributes') {
+          var el = m.target;
+          if (el && el.nodeType === 1 && (el.matches('section,[data-journey-step],[data-journey-label]') || (el.querySelector && el.querySelector('section,[data-journey-step]')))) {
+            needsRefresh = true;
+            break;
+          }
+        }
+      }
+      if (!needsRefresh) return;
+      if (refreshTimer) window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(function () {
+        refreshTimer = null;
+        refresh();
+      }, 120);
+    });
+    mutationObserver.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-journey-step', 'data-journey-label', 'hidden'] });
+  }
+
   function onMotionChange() {
-    if (reduced() && reveal) reveal.revealAll();
+    if (reduced()) {
+      revealAll();
+      if (journey) { journey.destroy(); journey = null; }
+      return;
+    }
+    refresh();
   }
 
   function refresh() {
-    if (journey) journey.destroy();
-    if (reveal) reveal.destroy();
-    journey = null;
-    reveal = null;
-    var scroller = findScroller();
-    var items = collectSections(scroller);
-    if (items.length < MIN_STOPS) return;
-    journey = createJourney(items, scroller);
-    reveal = setupReveal(items, scroller);
+    suppressMutation = true;
+    try {
+      if (journey) { journey.destroy(); journey = null; }
+      if (motionObserver) { motionObserver.disconnect(); motionObserver = null; }
+      pendingMotion = [];
+      // Keep existing revealed state; only (re)observe sections not yet revealed.
+      var scroller = findScroller();
+      var items = collectSections(scroller);
+      if (pageExcludesMotion() || !hasMeaningfulMotion(items)) {
+        return;
+      }
+      if (!reduced()) {
+        root.classList.add('tcc-ds-ready');
+        if (!(root.hasAttribute('data-tcc-no-journey') || doc.body.hasAttribute('data-tcc-no-journey') || doc.body.classList.contains('tcc-ds-no-journey'))) {
+          journey = createJourney(items, scroller);
+        }
+        setupReveal(items, scroller);
+      }
+    } finally {
+      suppressMutation = false;
+    }
   }
 
   window.tccDesignSystem = {

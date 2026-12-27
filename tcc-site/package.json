@@ -4,6 +4,11 @@
   "version": "1.0.0",
   "scripts": {
     "db:setup": "node scripts/schema.js",
+    "db:setup:lms": "node scripts/schema-lms.js",
+    "lms:sync": "node scripts/lms-sync.mjs",
+    "lms:sync:dry": "node scripts/lms-sync.mjs --dry-run",
+    "lms:evidence:cleanup": "node scripts/lms-evidence-cleanup.mjs",
+
     "build:certs": "node scripts/build-certs.js",
     "build:industries": "node scripts/build-industry-pages.js",
     "build:prep": "node scripts/build-prep-pages.js",

@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────
    scripts/build-verify-pages.mjs
 
-   Generates the /verify/ evidence cluster, /partners/ and /enrol/.
+   Generates the /outcomes/ evidence cluster, /partners/ and /enrol/.
 
    These pages exist to make every claim on the site checkable. They are
    generated rather than hand-written so the shell, the breadcrumb, the
@@ -31,7 +31,7 @@ const NAV = [
   ['/cert-plus/', 'CERT+'],
   ['/prep+/companies/', 'Prep+'],
   ['/placement/', 'Placements'],
-  ['/verify/', 'Verify'],
+  ['/outcomes/', 'Outcomes'],
   ['/contact/', 'Contact'],
 ];
 
@@ -41,7 +41,7 @@ function breadcrumb(route) {
   let acc = '';
   parts.forEach((p, i) => {
     acc += `/${p}`;
-    const name = p === 'verify' ? 'Verify' : p.charAt(0).toUpperCase() + p.slice(1).replace(/-/g, ' ');
+    const name = p === 'verify' ? 'Outcomes' : p.charAt(0).toUpperCase() + p.slice(1).replace(/-/g, ' ');
     items.push({
       '@type': 'ListItem',
       position: i + 2,
@@ -137,10 +137,10 @@ ${pager || ''}
       <div>
         <h3>Evidence</h3>
         <a href="/diagnostic/">Diagnostic</a>
-        <a href="/verify/">Verify</a>
-        <a href="/verify/rubric/">Marking rubric</a>
-        <a href="/verify/stats/">Published stats</a>
-        <a href="/verify/what-we-dont-claim/">What we don't claim</a>
+        <a href="/outcomes/">Verify</a>
+        <a href="/cert-plus/certifications/">Marking rubric</a>
+        <a href="/outcomes/">Published stats</a>
+        <a href="/outcomes/">What we don't claim</a>
       </div>
       <div>
         <h3>Company</h3>
@@ -172,6 +172,8 @@ function pager(prev, next) {
 }
 
 function write(route, html) {
+  /* The /verify/ cluster has been retired; keep generating /partners/ and /enrol/. */
+  if (route !== '/partners/' && route !== '/enrol/' && route !== '/enrol/paid/') return;
   const dir = path.join(PUBLIC, route.replace(/^\//, '').replace(/\/$/, ''));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
@@ -179,23 +181,23 @@ function write(route, html) {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/, the hub
+   /outcomes/, the hub
    ═════════════════════════════════════════════════════════════════════════ */
 
 const claims = [
-  ['Our assessments are scored against a published rubric.', 'Rubric, weights and pass rule', '/verify/rubric/', 'Open'],
+  ['Our assessments are scored against a published rubric.', 'Rubric, weights and pass rule', '/cert-plus/certifications/', 'Open'],
   ['You can sit a real paper before you pay us anything.', '15-question diagnostic', '/diagnostic/', 'Open'],
-  ['We show answers at different quality levels.', 'Graded sample answers', '/verify/samples/', 'Open'],
-  ['We publish the rule before the numbers.', 'Published stats', '/verify/stats/', 'Method'],
-  ['We publish what we do not claim.', "What we don't claim", '/verify/what-we-dont-claim/', 'Open'],
-  ['We explain who writes the papers.', 'Who writes the papers', '/verify/team/', 'Policy'],
+  ['We show answers at different quality levels.', 'Graded sample answers', '/cert-plus/certifications/', 'Open'],
+  ['We publish the rule before the numbers.', 'Published stats', '/outcomes/', 'Method'],
+  ['We publish what we do not claim.', "What we don't claim", '/outcomes/', 'Open'],
+  ['We explain who writes the papers.', 'Who writes the papers', '/cert-plus/about-us/', 'Policy'],
   ['We state the scope of every partner mark.', 'Partner scope', '/partners/', 'Open'],
 ];
 
 write(
-  '/verify/',
+  '/outcomes/',
   shell({
-    route: '/verify/',
+    route: '/outcomes/',
     title: 'Verify Every Claim We Make | The Coding Company',
     desc: 'Every claim TCC makes sits beside the evidence or page that supports it. Review our rubric, assessment format, worked samples, stats rules and non-claims.',
     eyebrow: 'Verification',
@@ -224,20 +226,20 @@ ${claims
 
     <div class="actions">
       <a class="btn" href="/diagnostic/">Take the diagnostic</a>
-      <a class="btn ghost" href="/verify/rubric/">Read the marking rubric</a>
+      <a class="btn ghost" href="/cert-plus/certifications/">Read the marking rubric</a>
     </div>`,
-    pager: pager(null, ['The assessment format', '/verify/exam/']),
+    pager: pager(null, ['The assessment format', '/assessment/']),
   })
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/exam/
+   /assessment/
    ═════════════════════════════════════════════════════════════════════════ */
 
 write(
-  '/verify/exam/',
+  '/assessment/',
   shell({
-    route: '/verify/exam/',
+    route: '/assessment/',
     title: 'CERT+ Assessment Format & Rules | TCC Verify',
     desc: 'See how CERT+ assessments run by level: duration, format, marking, AI-tool rules, retakes and what invalidates a result. Published before you enrol.',
     eyebrow: 'Verification · Assessment',
@@ -264,7 +266,7 @@ write(
     <ul>
       <li><strong>No negative marking.</strong> An unanswered question scores zero, never less. Guessing is rational and we do not punish it.</li>
       <li><strong>Objective items are machine-scored.</strong> One correct option, no partial credit, no manual override.</li>
-      <li><strong>Artifacts are scored against the published rubric</strong> on <a class="inline" href="/verify/rubric/">the marking page</a>, by a reviewer who never sees your name.</li>
+      <li><strong>Artifacts are scored against the published rubric</strong> on <a class="inline" href="/cert-plus/certifications/">the marking page</a>, by a reviewer who never sees your name.</li>
       <li><strong>Pass is 60 of 100 overall, with no criterion below 40% of its weight.</strong> A strong artifact cannot carry a collapse in judgement.</li>
       <li><strong>Results within five working days</strong> where a person marks your work; immediately where the assessment is entirely objective.</li>
       <li><strong>One retake within 30 days, included.</strong> The higher score stands, and both attempts are visible to you.</li>
@@ -290,18 +292,18 @@ write(
     <h2>What we change, and what we never change</h2>
     <p>Question content is refreshed between cohorts. That is normal and healthy, questions leak, and a leaked paper measures memory instead of ability.</p>
     <p>What does not change mid-cohort: the question count, the time limit, the rubric, the pass mark, or the marking criteria. If any of those must change, it applies to the next cohort and it is announced here with a date.</p>`,
-    pager: pager(['Verification hub', '/verify/'], ['How we mark things', '/verify/rubric/']),
+    pager: pager(['Verification hub', '/outcomes/'], ['How we mark things', '/cert-plus/certifications/']),
   })
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/rubric/
+   /cert-plus/certifications/
    ═════════════════════════════════════════════════════════════════════════ */
 
 write(
-  '/verify/rubric/',
+  '/cert-plus/certifications/',
   shell({
-    route: '/verify/rubric/',
+    route: '/cert-plus/certifications/',
     title: 'How We Mark Assessments | TCC Verify',
     desc: 'Read the TCC diagnostic and CERT+ marking rubric: weights, pass rules, performance bands and review checks used to keep marking consistent.',
     eyebrow: 'Verification · Marking',
@@ -385,20 +387,20 @@ write(
 
     <div class="actions">
       <a class="btn" href="/diagnostic/">Sit the diagnostic</a>
-      <a class="btn ghost" href="/verify/samples/">See the rubric applied</a>
+      <a class="btn ghost" href="/cert-plus/certifications/">See the rubric applied</a>
     </div>`,
-    pager: pager(['The assessment format', '/verify/exam/'], ['Graded examples', '/verify/samples/']),
+    pager: pager(['The assessment format', '/assessment/'], ['Graded examples', '/cert-plus/certifications/']),
   })
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/samples/
+   /cert-plus/certifications/
    ═════════════════════════════════════════════════════════════════════════ */
 
 write(
-  '/verify/samples/',
+  '/cert-plus/certifications/',
   shell({
-    route: '/verify/samples/',
+    route: '/cert-plus/certifications/',
     title: 'Graded CERT+ Sample Answers | TCC Verify',
     desc: 'See the same Practitioner-level task marked at Distinction, Developing and Not yet levels, with reviewer notes explaining every score.',
     eyebrow: 'Verification · Samples',
@@ -460,18 +462,18 @@ write(
     <h2>What this is meant to show</h2>
     <p>Exemplar B is the one to read twice. It is fluent, plausible and wrong in three specific ways, and it still passes. A provider that only shows you distinction-level work is showing you its best day, not its standard.</p>
     <p><strong>A pass means employable with support, not finished.</strong></p>`,
-    pager: pager(['How we mark things', '/verify/rubric/'], ['Published stats', '/verify/stats/']),
+    pager: pager(['How we mark things', '/cert-plus/certifications/'], ['Published stats', '/outcomes/']),
   })
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/stats/
+   /outcomes/
    ═════════════════════════════════════════════════════════════════════════ */
 
 write(
-  '/verify/stats/',
+  '/outcomes/',
   shell({
-    route: '/verify/stats/',
+    route: '/outcomes/',
     title: 'Outcome Numbers We Publish — and When | TCC Verify',
     desc: 'TCC has trained 12,386+ students across 13 cohorts and publishes no placement percentage until outcomes meet its reporting standard. Read the definitions, triggers and rules.',
     eyebrow: 'Verification · Numbers',
@@ -515,18 +517,18 @@ write(
     <h2>Corrections</h2>
     <p>If a published figure turns out to be wrong, it is corrected here with the old value, the new value and the date, rather than quietly edited. A correction history is more useful to you than a clean page.</p>
     <p>Write to <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a> if you believe a number here is wrong. You will get a reply from a person, and if you are right, the correction goes on this page.</p>`,
-    pager: pager(['Graded examples', '/verify/samples/'], ['Who writes the papers', '/verify/team/']),
+    pager: pager(['Graded examples', '/cert-plus/certifications/'], ['Who writes the papers', '/cert-plus/about-us/']),
   })
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/team/
+   /cert-plus/about-us/
    ═════════════════════════════════════════════════════════════════════════ */
 
 write(
-  '/verify/team/',
+  '/cert-plus/about-us/',
   shell({
-    route: '/verify/team/',
+    route: '/cert-plus/about-us/',
     title: 'Who Writes the Papers | TCC Verify',
     desc: 'How TCC drafts, checks and reviews assessment questions, and the rules we follow before publishing names, photos or instructor credentials.',
     eyebrow: 'Verification · People',
@@ -558,12 +560,12 @@ write(
 
     <h2>Corrections and complaints</h2>
     <p>If something you were taught was wrong, write to <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a>. Corrections are logged, and where a taught error affected an assessment, affected candidates are re-marked at no cost.</p>`,
-    pager: pager(['Published stats', '/verify/stats/'], ["What we don't claim", '/verify/what-we-dont-claim/']),
+    pager: pager(['Published stats', '/outcomes/'], ["What we don't claim", '/outcomes/']),
   })
 );
 
 /* ══════════════════════════════════════════════════════════════════════════
-   /verify/what-we-dont-claim/
+   /outcomes/
    ═════════════════════════════════════════════════════════════════════════ */
 
 const nonClaims = [
@@ -580,9 +582,9 @@ const nonClaims = [
 ];
 
 write(
-  '/verify/what-we-dont-claim/',
+  '/outcomes/',
   shell({
-    route: '/verify/what-we-dont-claim/',
+    route: '/outcomes/',
     title: 'What TCC Does Not Claim | TCC Verify',
     desc: 'TCC does not guarantee jobs, government recognition, salaries or unverified partnerships. Read the claims we refuse to make and why.',
     eyebrow: 'Verification · Non-claims',
@@ -609,9 +611,9 @@ ${nonClaims
 
     <div class="actions">
       <a class="btn" href="/diagnostic/">Test the claim, don't read it</a>
-      <a class="btn ghost" href="/verify/">Back to the evidence index</a>
+      <a class="btn ghost" href="/outcomes/">Back to the evidence index</a>
     </div>`,
-    pager: pager(['Who writes the papers', '/verify/team/'], null),
+    pager: pager(['Who writes the papers', '/cert-plus/about-us/'], null),
   })
 );
 
@@ -669,7 +671,7 @@ write(
     <p>Because "official partner" is a phrase with no defined meaning across the industry. Two companies can both say it and mean completely different things: a signed commercial agreement, a licence to use a logo, or a reseller arrangement. The only way for you to know which one you are looking at is for the provider to say so in writing.</p>
     <p>If you need documentation for any mark here, ask. We would rather answer the question than have you guess.</p>
     <p>Questions about a partner scope? Email <a class="inline" href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a>.</p>`,
-    pager: pager(['Verification hub', '/verify/'], null),
+    pager: pager(['Verification hub', '/outcomes/'], null),
   })
 );
 
@@ -709,7 +711,7 @@ write(
     </div>
 
     <h2>What this programme is not.</h2>
-    <p>It is not a job guarantee, and it is not a government-recognised qualification. If either of those is what you need, this is not the right programme. <a class="inline" href="/verify/what-we-dont-claim/">Read the full list of what we do not claim.</a></p>
+    <p>It is not a job guarantee, and it is not a government-recognised qualification. If either of those is what you need, this is not the right programme. <a class="inline" href="/outcomes/">Read the full list of what we do not claim.</a></p>
 
     <h2>The fee.</h2>
     <div class="card">

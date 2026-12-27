@@ -690,7 +690,7 @@ function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', b
 <link rel="stylesheet" href="/assets/css/tcc-careers.css">
 <link rel="stylesheet" href="/assets/css/tcc-site-shell.css">
 <!-- TCC design system: tokens, journey rail, reveal and card motion -->
-<link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261220a" />
+<link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
 <link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261227a" />
 ${ld}
@@ -749,10 +749,10 @@ ${pager}
       <div>
         <h3>Evidence</h3>
         <a href="/diagnostic/">Diagnostic</a>
-        <a href="/verify/">Verify</a>
-        <a href="/verify/rubric/">Marking rubric</a>
-        <a href="/verify/stats/">Published stats</a>
-        <a href="/verify/what-we-dont-claim/">What we don't claim</a>
+        <a href="/outcomes/">Verify</a>
+        <a href="/cert-plus/certifications/">Marking rubric</a>
+        <a href="/outcomes/">Published stats</a>
+        <a href="/outcomes/">What we don't claim</a>
       </div>
       <div>
         <h3>Company</h3>
@@ -771,7 +771,7 @@ ${pager}
 </footer>
   <script src="/assets/js/tcc-site-shell.js"></script>
 <!-- TCC design system: connected-dot rail, reveal and card motion -->
-<script src="/assets/js/tcc-design-system.js?v=20261220a" defer></script>
+<script src="/assets/js/tcc-design-system.js?v=20261227b" defer></script>
 <!-- TCC gold theme: live counter, course filters and gold constellation motion -->
 <script src="/assets/js/tcc-gold-theme.js?v=20261221h" defer></script>
 </body>
@@ -1082,9 +1082,9 @@ ${CAREERS_FAQ.map((item) => `    <p><strong>${esc(item.q)}</strong><br>${esc(ite
     <div class="actions">
       <a class="btn" href="${mailto('Internship - 2-month college internship or other internship')}">Email an internship application</a>
       <a class="btn ghost" href="/careers/inside-sales/#intern">See an internship role</a>
-      <a class="btn ghost" href="/verify/">See how we verify claims</a>
+      <a class="btn ghost" href="/outcomes/">See how we verify claims</a>
     </div>`,
-    pager: `<div class="pager"><a href="/verify/"><span class="dir">Previous</span>How we verify claims</a><a href="/careers/inside-sales/"><span class="dir">Next</span>Inside Sales</a></div>`,
+    pager: `<div class="pager"><a href="/outcomes/"><span class="dir">Previous</span>How we verify claims</a><a href="/careers/inside-sales/"><span class="dir">Next</span>Inside Sales</a></div>`,
   })
 );
 

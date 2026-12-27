@@ -93,10 +93,10 @@ function keyPages() {
     ['Accounts & Finance Careers and Internships', SITE + '/careers/accounts-finance/'],
     ['Free 15-Question Diagnostic', SITE + '/diagnostic/'],
     ['AI Courses by Role and Industry', SITE + '/ai-courses-for/'],
-    ['TCC Verify Cluster — Rubric, Format and Non-Claims', SITE + '/verify/'],
-    ['What TCC Does Not Claim', SITE + '/verify/what-we-dont-claim/'],
-    ['Assessment Rubric and Pass Rule', SITE + '/verify/rubric/'],
-    ['Published Stats Rule', SITE + '/verify/stats/'],
+    ['TCC Outcomes & Reporting Standard', SITE + '/outcomes/'],
+    ['Outcomes & Claim Boundaries', SITE + '/outcomes/'],
+    ['TCC CERT+ Certifications', SITE + '/cert-plus/certifications/'],
+    
     ['Outcome Publication Rule', SITE + '/outcomes/'],
     ['Partner Marks and Scope', SITE + '/partners/'],
     ['Cohort Enrolment', SITE + '/enrol/'],
@@ -188,7 +188,7 @@ function buildAiTxt() {
   inds.forEach(function (i) {
     L.push('  - ' + i.name + ': ' + i.roles + ' roles ' + SITE + '/ai-courses-for/' + i.id + '/');
   });
-  L.push('- Assessment: 100 marks — applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight. Published at ' + SITE + '/verify/rubric/.');
+  L.push('- Assessment: 100 marks — applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight. Published at ' + SITE + '/cert-plus/certifications/.');
   L.push('- TCC CERT+ is an industry credential issued by The Coding Company, not a government-recognised qualification.');
   L.push('- Credential pages do not publish salary benchmarks or salary promises.');
   L.push('');
@@ -220,9 +220,9 @@ function buildAiTxt() {
   L.push('- Prep+ complements CERT+ and Placement Partner; it does not replace them.');
   L.push('');
   L.push('## Verification and non-claims');
-  L.push('- Verify hub: ' + SITE + '/verify/');
-  L.push('- What we do not claim: ' + SITE + '/verify/what-we-dont-claim/');
-  L.push('- Published stats rule: ' + SITE + '/verify/stats/');
+  L.push('- Verify hub: ' + SITE + '/outcomes/');
+  L.push('- What we do not claim: ' + SITE + '/outcomes/');
+  L.push('- Published stats rule: ' + SITE + '/outcomes/');
   L.push('- Outcomes rule: ' + SITE + '/outcomes/');
   L.push('- Partner marks and scope: ' + SITE + '/partners/');
   L.push('');
@@ -374,7 +374,7 @@ function buildLlmsFullTxt() {
   L.push('- 70+ role-based certifications across 262 validated job roles, 32 industries and four levels.');
   L.push('- Levels: Foundation (no prior AI or coding needed) → Practitioner (applied role workflows) → Strategist (designing and leading AI adoption) → Executive (AI strategy, governance, investment decisions).');
   L.push('- Coverage: ' + inds.length + ' industries.');
-  L.push('- Assessment: 100 marks — applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight. Rubric: ' + SITE + '/verify/rubric/.');
+  L.push('- Assessment: 100 marks — applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight. Rubric: ' + SITE + '/cert-plus/certifications/.');
   L.push('- Credential pages describe the role, level and assessment standard; no salary benchmarks or salary promises are published.');
   L.push('- Credentials are verifiable, shareable and valid for 3 years.');
   L.push('- TCC CERT+ is an industry credential issued by The Coding Company, not a government-recognised qualification.');
@@ -409,8 +409,8 @@ function buildLlmsFullTxt() {
   L.push('');
   L.push('### Diagnostic, verification and outcomes');
   L.push('- Free diagnostic: ' + SITE + '/diagnostic/ — ' + C.diagnosticQuestions + ' questions in ' + C.diagnosticMinutes + ' minutes, with instant score, explanations and a readiness band.');
-  L.push('- Verify hub: ' + SITE + '/verify/ — rubric, assessment format, graded sample answers, stats rule, who writes the papers, and what TCC does not claim.');
-  L.push('- What TCC does not claim: ' + SITE + '/verify/what-we-dont-claim/');
+  L.push('- Verify hub: ' + SITE + '/outcomes/ — rubric, assessment format, graded sample answers, stats rule, who writes the papers, and what TCC does not claim.');
+  L.push('- What TCC does not claim: ' + SITE + '/outcomes/');
   L.push('- Outcomes rule: ' + SITE + '/outcomes/ — 12,386+ students trained across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.');
   L.push('- Partner marks and scope: ' + SITE + '/partners/');
   L.push('- Cohort enrolment: ' + SITE + '/enrol/ — for accepted candidates; ' + C.cohortFee + ' one-time fee via Cashfree. Refund terms: ' + SITE + '/refund-policy/.');
@@ -547,7 +547,7 @@ function buildLlmsJson() {
       {
         name: 'TCC Verify',
         type: 'assessment standards and non-claims',
-        url: SITE + '/verify/'
+        url: SITE + '/outcomes/'
       },
       {
         name: 'TCC Outcomes',

@@ -1,0 +1,44 @@
+<?php
+// Moodle configuration template for TCC Learn (learn.thecodingcompany.io).
+// Replace placeholder secrets with values from .env / server secret manager.
+// Keep this file out of public git; it is mounted read-only into the containers.
+
+unset($CFG);
+global $CFG;
+$CFG = new stdClass();
+
+$CFG->dbtype    = 'mariadb';
+$CFG->dblibrary = 'native';
+$CFG->dbhost    = 'db';
+$CFG->dbname    = 'moodle';
+$CFG->dbuser    = 'moodle';
+$CFG->dbpass    = 'REPLACE_WITH_MOODLE_DB_PASSWORD';
+$CFG->prefix    = 'mdl_';
+$CFG->dboptions = [
+    'dbpersist' => 0,
+    'dbport'    => 3306,
+    'dbsocket'  => '',
+    'dbcollation' => 'utf8mb4_unicode_ci',
+];
+
+$CFG->wwwroot   = 'https://learn.thecodingcompany.io';
+$CFG->dataroot  = '/var/www/moodledata';
+$CFG->admin     = 'admin';
+$CFG->directorypermissions = 02777;
+
+// Force HTTPS everywhere and secure cookies.
+$CFG->forcessl = 1;
+$CFG->cookiesecure = 1;
+$CFG->cookiesamesite = 'Lax';
+
+// Keep course/evidence uploads private; never serve moodledata directly.
+$CFG->preventexecpath = true;
+$CFG->debug = 0;
+$CFG->debugdisplay = 0;
+
+// OIDC SSO via Moodle core auth_oidc (configure in UI after install).
+// $CFG->auth_oidc_clientid = '';
+// $CFG->auth_oidc_clientsecret = '';
+// $CFG->auth_oidc_issuer = 'https://thecodingcompany.io';
+
+require_once(__DIR__ . '/lib/setup.php');

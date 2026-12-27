@@ -583,8 +583,12 @@ async function main() {
                 <p class="rm-footer-note">Placement practice, certifications, and career support for students and switchers.</p>
               </div>
               <div class="rm-footer-links">
-                <a href="/worksim/">WorkSim</a>
+                <a href="/cert-plus/">CERT+</a>
                 <a href="/prep+/">Prep+</a>
+                <a href="/placement/">Placement</a>
+                <a href="/projects/">Projects</a>
+                <a href="/roadmaps/">Roadmaps</a>
+                <a href="/blog/">Blog</a>
               </div>
             </div>
             <p class="rm-footer-legal">The Coding Company &middot; Hyderabad, Telangana, India &middot; <a href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a></p>

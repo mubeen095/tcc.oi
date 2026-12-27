@@ -586,7 +586,7 @@ const ARTICLES = [
     about: ['AI certification', 'Career development', 'Professional development', 'TCC CERT+'],
     mentions: [
       { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
-      { name: 'TCC assessment rubric', url: `${SITE}/verify/rubric/`, type: 'WebPage' },
+      { name: 'TCC assessment rubric', url: `${SITE}/cert-plus/certifications/`, type: 'WebPage' },
       { name: 'AI courses by industry', url: `${SITE}/ai-courses-for/` },
     ],
     body: [
@@ -657,7 +657,7 @@ const ARTICLES = [
         html: `<p>TCC CERT+ applies the same four-tier ladder across its role-based certifications, covering 262 validated job roles across 32 industries. That consistency helps a manager compare a Practitioner-level credential in one function with the same level in another, while keeping the role itself specific.</p>`,
       },
       {
-        html: `<p>The ladder is not a promise of promotion. It makes the scope of your capability legible. Assessment follows a published rubric — 100 marks, pass 60 overall with no criterion below 40% of its weight — and credentials are verifiable and valid for three years. Those rules matter because they keep the level meaningful. You can read the <a href="/verify/rubric/">assessment rubric</a> before choosing.</p>`,
+        html: `<p>The ladder is not a promise of promotion. It makes the scope of your capability legible. Assessment follows a published rubric — 100 marks, pass 60 overall with no criterion below 40% of its weight — and credentials are verifiable and valid for three years. Those rules matter because they keep the level meaningful. You can read the <a href="/cert-plus/certifications/">assessment rubric</a> before choosing.</p>`,
       },
       { h2: 'Three mistakes that make levels meaningless', id: 'mistakes' },
       {
@@ -1650,7 +1650,7 @@ const ARTICLES = [
     keywords: ['AI in interviews', 'using AI in interview', 'AI tools interview policy', 'disclose AI use interview', 'technical interview AI', 'AI assisted coding interview'],
     about: ['Job interviews', 'AI tools', 'Hiring', 'Employment'],
     mentions: [
-      { name: 'TCC assessment rubric', url: `${SITE}/verify/rubric/`, type: 'CreativeWork' },
+      { name: 'TCC assessment rubric', url: `${SITE}/cert-plus/certifications/`, type: 'CreativeWork' },
       { name: 'TCC placement diagnostic', url: `${SITE}/diagnostic/`, type: 'Service' },
       { name: 'TCC CERT+ role-based AI certifications', url: `${SITE}/cert-plus/`, type: 'EducationalOccupationalCredential' },
     ],
@@ -1704,7 +1704,7 @@ const ARTICLES = [
       primary: 'Sit the diagnostic',
       primaryHref: '/diagnostic/',
       secondary: 'Read the marking rubric',
-      secondaryHref: '/verify/rubric/',
+      secondaryHref: '/cert-plus/certifications/',
     },
     related: [
       { tag: 'Placement', title: 'What the TCS NQT Actually Tests', desc: 'Section structure, the four places marks disappear, and a three-week plan that respects the clock.', href: '/blog/tcs-nqt-what-it-tests.html' },

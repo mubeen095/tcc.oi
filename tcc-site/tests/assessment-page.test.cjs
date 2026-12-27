@@ -73,3 +73,15 @@ test('aptitude full paper copy matches its 40 questions', () => {
   assert.doesNotMatch(paper, /20-question timed paper/);
   assert.match(fs.readFileSync(path.join(ROOT, 'data', 'prep.js'), 'utf8'), /A 40-question timed paper/);
 });
+
+test('assessment scroll motion is progressive and reduced-motion safe', () => {
+  assert.match(assessment, /prefers-reduced-motion:\s*reduce/);
+  assert.match(assessment, /IntersectionObserver/);
+  assert.match(assessment, /assess-reveal-pending/);
+  assert.match(assessment, /@property --assess-ring-deg/);
+  assert.match(assessment, /requestAnimationFrame\(updateParallax\)/);
+  assert.match(assessment, /addEventListener\('focusin'/);
+  assert.match(assessment, /prefers-reduced-motion:\s*no-preference/);
+  assert.match(assessment, /@media print\s*\{/);
+  assert.match(assessment, /\.assessment-page \.assess-reveal-pending\s*\{[^}]*opacity:\s*1\s*!important/s);
+});

@@ -40,13 +40,13 @@ const SKIP_DIRS = new Set([
 ]);
 const SKIP_FILES = new Set(['contact-sheet.html']);
 
-const CSS_HREF = '/assets/css/tcc-design-system.css?v=20261220a';
-const JS_SRC = '/assets/js/tcc-design-system.js?v=20261220a';
+const CSS_HREF = theme.cssDesign;
+const JS_SRC = theme.jsDesign;
 const CSS_MARKER = '<!-- TCC design system: tokens, journey rail, reveal and card motion -->';
 const JS_MARKER = '<!-- TCC design system: connected-dot rail, reveal and card motion -->';
 
-const GOLD_CSS_HREF = '/assets/css/tcc-gold-theme.css?v=20261227a';
-const GOLD_JS_SRC = '/assets/js/tcc-gold-theme.js?v=20261221h';
+const GOLD_CSS_HREF = theme.cssGold;
+const GOLD_JS_SRC = theme.jsGold;
 const GOLD_CSS_MARKER = '<!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->';
 const GOLD_JS_MARKER = '<!-- TCC gold theme: live counter, course filters and gold constellation motion -->';
 
@@ -80,6 +80,11 @@ for (const file of files) {
   let next = html;
   let touched = false;
 
+  if (next.includes('/assets/css/tcc-design-system.css')) {
+    const updated = next.replace(/\/assets\/css\/tcc-design-system\.css(?:\?v=[^"'\s>]*)?/g, CSS_HREF);
+    if (updated !== next) { next = updated; touched = true; }
+  }
+
   if (!next.includes('/assets/css/tcc-design-system.css')) {
     const indent = /\n([ \t]*)<\/head>/i.exec(next);
     const pad = indent ? indent[1] : '';
@@ -88,6 +93,11 @@ for (const file of files) {
     next = next.slice(0, at) + block + next.slice(at);
     report.cssAdded += 1;
     touched = true;
+  }
+
+  if (next.includes('/assets/js/tcc-design-system.js')) {
+    const updated = next.replace(/\/assets\/js\/tcc-design-system\.js(?:\?v=[^"'\s>]*)?/g, JS_SRC);
+    if (updated !== next) { next = updated; touched = true; }
   }
 
   if (!next.includes('/assets/js/tcc-design-system.js')) {

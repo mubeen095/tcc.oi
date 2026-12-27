@@ -400,7 +400,7 @@ function footer() {
       </div>
       <div class="footer-col">
         <h3>Company</h3>
-        <a href="/careers/">Careers</a><a href="/verify/">Verify our claims</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of use</a>
+        <a href="/careers/">Careers</a><a href="/outcomes/">Verify our claims</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of use</a>
       </div>
     </div>
     <div class="footer-bottom"><p>&copy; 2022 The Coding Company. All rights reserved.</p><a href="/projects/about/">About this directory</a></div>

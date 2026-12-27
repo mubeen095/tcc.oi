@@ -929,7 +929,7 @@ const PAGE_BY_SLUG = new Map(PAGES.map(p => [p.slug, p]));
 
 /* ------------------------------------------------------------------ chrome */
 
-function head(title, description, canonical) {
+function head(title, description, canonical, image = 'https://thecodingcompany.io/tcc-og.png') {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -938,11 +938,21 @@ function head(title, description, canonical) {
   <meta name="color-scheme" content="dark" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="${canonical}" />
+  <meta property="og:site_name" content="The Coding Company" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${esc(image)}" />
+  <meta property="og:image:alt" content="The Coding Company (TCC)" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(image)}" />
+  <meta name="twitter:url" content="${canonical}" />
   <link rel="icon" type="image/x-icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1044,7 +1054,7 @@ function levelsSection(cream = false) {
           <small>${esc(label)}</small><h3>${esc(name)}</h3><p>${esc(text)}</p>
         </div>`).join('')}
       </div>
-      <p class="cp-sub" style="margin-top:22px;text-align:center"><a class="cp-card-link" href="/verify/exam/">See the assessment format by level ${ARROW}</a></p>
+      <p class="cp-sub" style="margin-top:22px;text-align:center"><a class="cp-card-link" href="/assessment/">See the assessment format by level ${ARROW}</a></p>
     </div>
   </section>`;
 }
@@ -1062,7 +1072,7 @@ function assessmentSection(cream = true) {
         <div class="cp-benefit"><span class="cp-benefit-icon">${CHECK}</span><div><h3>Role artifact · 45%</h3><p>You produce a documented workflow or decision that a colleague or reviewer could inspect.</p></div></div>
         <div class="cp-benefit"><span class="cp-benefit-icon">${CHECK}</span><div><h3>Judgement and trade-offs · 25%</h3><p>You explain the choices you made, what you rejected and how you checked the result.</p></div></div>
       </div>
-      <p class="cp-sub" style="margin-top:22px">Pass mark: 60/100 overall with no criterion below 40% of its weight. AI-tool rules depend on level; read the <a href="/verify/rubric/">marking rubric</a> and the <a href="/verify/exam/">assessment format</a> before you sit the paper.</p>
+      <p class="cp-sub" style="margin-top:22px">Pass mark: 60/100 overall with no criterion below 40% of its weight. AI-tool rules depend on level; read the <a href="/cert-plus/certifications/">marking rubric</a> and the <a href="/assessment/">assessment format</a> before you sit the paper.</p>
     </div>
   </section>`;
 }
@@ -1265,7 +1275,7 @@ function buildDetail(page) {
               <li>Valid for 3 years</li>
             </ul>
             <div class="cp-actions">
-              <a class="btn btn-primary" href="/verify/rubric/">Check the assessment standard</a>
+              <a class="btn btn-primary" href="/cert-plus/certifications/">Check the assessment standard</a>
               <a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a>
             </div>
             <p style="font-size:13px;line-height:1.65;color:var(--cp-muted);margin:14px 0 0">TCC CERT+ is an industry credential, not a government licence or job guarantee.</p>
@@ -1318,7 +1328,7 @@ function buildDetail(page) {
             <div class="cp-format" style="margin-top:18px">
               <span class="cp-format-tag">What you receive</span>
               <p style="font-size:14px;line-height:1.7;color:var(--cp-muted);margin:8px 0 14px">A TCC CERT+ credential at ${esc(page.level)} level, designed to be shareable and verifiable, with a three-year validity. Renewal terms are confirmed separately.</p>
-              <a class="cp-card-link" href="/verify/rubric/">Read the marking rubric ${ARROW}</a>
+              <a class="cp-card-link" href="/cert-plus/certifications/">Read the marking rubric ${ARROW}</a>
             </div>
           </div>
         </div>
@@ -1355,8 +1365,8 @@ function buildDetail(page) {
           <p><strong>Marking weights:</strong> applied knowledge 30%, role artifact 45%, judgement and trade-offs 25%.</p>
           <p><strong>Level formats:</strong> Foundation is a 40-minute closed-book paper. Practitioner is a 60-minute assessment with a role artifact built in the exam window. Strategist is a 75-minute written case response with a recorded defence. Executive is a 45-minute decision memo reviewed by a panel.</p>
           <div class="cp-actions">
-            <a class="btn btn-primary" href="/verify/exam/">See assessment format by level</a>
-            <a class="btn btn-primary-outline" href="/verify/rubric/">Read the marking rubric</a>
+            <a class="btn btn-primary" href="/assessment/">See assessment format by level</a>
+            <a class="btn btn-primary-outline" href="/cert-plus/certifications/">Read the marking rubric</a>
           </div>
         </div>
       </div>

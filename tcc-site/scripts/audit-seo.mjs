@@ -25,6 +25,7 @@ const PRIVATE_PREFIXES = [
   '/enrol/paid',
   '/worksim/studio',
   '/404.html',
+  '/images/tcc/contact-sheet.html',
 ];
 
 function walk(dir, acc = []) {

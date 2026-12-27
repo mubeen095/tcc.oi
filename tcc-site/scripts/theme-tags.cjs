@@ -31,7 +31,7 @@ const twitterCard = '<meta name="twitter:card" content="summary_large_image" />'
 
 const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
 const cssPages = '/assets/css/tcc-theme-pages.css';
-const cssDesign = '/assets/css/tcc-design-system.css?v=20261220a';
+const cssDesign = '/assets/css/tcc-design-system.css?v=20261227b';
 const cssGold = '/assets/css/tcc-gold-theme.css?v=20261227a';
 const cssSidebar = '/assets/css/tcc-sidebar.css?v=20261227a';
 
@@ -42,7 +42,7 @@ const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode 
     <link rel="stylesheet" href="${cssGold}" />`;
 
 const jsTheme = '/assets/js/tcc-theme.js';
-const jsDesign = '/assets/js/tcc-design-system.js?v=20261220a';
+const jsDesign = '/assets/js/tcc-design-system.js?v=20261227b';
 const jsGold = '/assets/js/tcc-gold-theme.js?v=20261221h';
 const jsSidebar = '/assets/js/tcc-sidebar.js?v=20261227a';
 
@@ -104,6 +104,11 @@ const jsTag = `<!-- TCC theme: toggle, persistence and cross-tab sync -->
  * Idempotent: pieces already present are left untouched.
  */
 function withTheme(html) {
+  // Keep existing design-system tags on the current cache version.
+  html = html
+    .replace(/\/assets\/css\/tcc-design-system\.css(?:\?v=[^"'\s>]*)?/g, cssDesign)
+    .replace(/\/assets\/js\/tcc-design-system\.js(?:\?v=[^"'\s>]*)?/g, jsDesign);
+
   if (!html.includes(BOOT_MARKER)) {
     const vp = /<meta[^>]*name=["']viewport["'][^>]*>/i.exec(html);
     if (vp) {

@@ -51,7 +51,6 @@ const REDIRECTS = new Map([
   ['/projects', '/projects/'],
   ['/roadmaps', '/roadmaps/'],
   ['/outcomes', '/outcomes/'],
-  ['/verify', '/verify/'],
   ['/partners', '/partners/'],
   ['/diagnostic', '/diagnostic/'],
   ['/blog', '/blog/'],
@@ -65,6 +64,7 @@ const REDIRECTS = new Map([
   ['/privacy-policy', '/privacy-policy/'],
   ['/terms-of-service', '/terms-of-service/'],
   ['/login', '/login/'],
+  ['/verify', '/verify/'],
   ['/ai-courses-for', '/ai-courses-for/'],
   ['/vybeclub', '/100-club/'],
   ['/vybing', '/100-club/app/'],
@@ -308,6 +308,16 @@ async function serveMockApi(req, res, url) {
     const pack = worksim.pack(id);
     if (!pack) return worksimJson(req, res, 404, { error: 'Unknown shift' });
     return worksimJson(req, res, 200, pack);
+  }
+
+  /* Local-dev certificate registry / LMS integration scaffold.
+     Production uses the Neon-backed Vercel functions in api/certificates and api/lms. */
+  if (route.startsWith('certificates/') || route.startsWith('lms/')) {
+    const ctx = { securityHeaders: SECURITY_HEADERS, mockBody, mockCurrentMember, members: MOCK.members };
+    if (route === 'lms/health' || route === 'certificates/verify' || route === 'certificates/admin') {
+      return require('./lib/cert-registry-local.cjs').handle(req, res, url, ctx);
+    }
+    return require('./lib/lms-local.cjs').handle(req, res, url, ctx);
   }
 
   if (route === 'admin' && method === 'GET') {

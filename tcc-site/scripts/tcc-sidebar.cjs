@@ -18,11 +18,7 @@ const PRIMARY = [
   { key: 'home', href: '/', label: 'Home' },
   { key: 'cert-plus', href: '/cert-plus/', label: 'CERT+' },
   { key: 'prep', href: '/prep+/companies/', label: 'Prep+' },
-  { key: 'placement', href: '/placement/', label: 'Placement' },
-  { key: 'projects', href: '/projects/', label: 'Projects' },
   { key: 'domains', href: '/domains/', label: 'Domains' },
-  { key: 'roadmaps', href: '/roadmaps/', label: 'Roadmaps' },
-  { key: 'blog', href: '/blog/', label: 'Blog' },
   { key: 'assessment', href: '/assessment/', label: 'Assessment' },
 ];
 

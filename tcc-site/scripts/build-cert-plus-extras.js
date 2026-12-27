@@ -75,7 +75,7 @@ function coursesIndex() {
       lede: 'Twelve applied courses across the CERT+ domains. Each one ends with a capstone, a review log and a clear path into certification.',
       actions: C.actions(
         C.btn('Browse certifications', '/cert-plus/certifications/'),
-        C.btn('See the assessment standard', '/verify/rubric/', 'outline')
+        C.btn('See the assessment standard', '/cert-plus/certifications/', 'outline')
       ),
       art: C.sealArt('CRS', 'Practitioner', ['<strong>12</strong> short courses', '<strong>4</strong> levels', 'Capstone-led'])
     }) +
@@ -107,7 +107,7 @@ function coursesIndex() {
       title: 'Learn the workflow. <em>Prove the capability.</em>',
       text: 'Use a course to build the skill, then sit the assessment that turns it into a verifiable credential.',
       primary: ['Browse certifications', '/cert-plus/certifications/'],
-      secondary: ['See the assessment standard', '/verify/rubric/']
+      secondary: ['See the assessment standard', '/cert-plus/certifications/']
     });
 
   return C.shell({
@@ -171,7 +171,7 @@ function coursePage(course) {
       ], 3)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Next step</span><h2 class="cp-h2">Turn the course into a <em>credential.</em></h2><p class="cp-sub" style="margin-bottom:20px">The course prepares you for the ' + C.esc(course.title) + ' certification at ' + C.esc(course.level) + ' level. Read what is assessed before you sit it.</p><div class="cp-actions"><a class="btn btn-primary" href="' + certHref + '">View the certification</a><a class="btn btn-primary-outline" href="/verify/exam/">See assessment format</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">Next step</span><h2 class="cp-h2">Turn the course into a <em>credential.</em></h2><p class="cp-sub" style="margin-bottom:20px">The course prepares you for the ' + C.esc(course.title) + ' certification at ' + C.esc(course.level) + ' level. Read what is assessed before you sit it.</p><div class="cp-actions"><a class="btn btn-primary" href="' + certHref + '">View the certification</a><a class="btn btn-primary-outline" href="/assessment/">See assessment format</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">What you work through</span><ul class="x-list x-list--tight"><li>Five guided modules</li><li>One applied workflow from your role</li><li>Capstone template and review notes</li><li>Assessment blueprint overview</li><li>Link to the published marking rubric</li></ul></div></div>',
       { cream: true }
     ) +
@@ -270,7 +270,7 @@ function rolePage(r) {
       C.cards([
         { kicker: 'Foundation', icon: 'book', title: 'AI Foundation', text: 'Concepts, prompting, safe use and one repeatable workflow. The baseline for every role.', href: '/cert-plus/certifications/essentials/ai-foundation/', link: 'Start the foundation' },
         { kicker: 'Diagnostic', icon: 'chart', title: 'Placement diagnostic', text: 'Fifteen questions in fifteen minutes with a scored report and worked explanations.', href: '/diagnostic/', link: 'Take the diagnostic' },
-        { kicker: 'Standard', icon: 'badge', title: 'How assessments are marked', text: 'Read the rubric, pass rule and review checks used for TCC CERT+ assessments.', href: '/verify/rubric/', link: 'Read the rubric' }
+        { kicker: 'Standard', icon: 'badge', title: 'How assessments are marked', text: 'Read the rubric, pass rule and review checks used for TCC CERT+ assessments.', href: '/cert-plus/certifications/', link: 'Read the rubric' }
       ], 3),
       { cream: true }
     ) +
@@ -310,7 +310,7 @@ const GUIDES = [
       ['AI Finance credential', '/cert-plus/certifications/business/ai-finance/'],
       ['AI CFO credential', '/cert-plus/certifications/executive/ai-cfo/'],
       ['AI Foundation credential', '/cert-plus/certifications/essentials/ai-foundation/'],
-      ['Marking rubric', '/verify/rubric/']
+      ['Marking rubric', '/cert-plus/certifications/']
     ]
   },
   {
@@ -329,7 +329,7 @@ const GUIDES = [
       ['AI Marketing credential', '/cert-plus/certifications/business/ai-marketing/'],
       ['AI Creative Director credential', '/cert-plus/certifications/design-creative/ai-creative-director/'],
       ['AI Design credential', '/cert-plus/certifications/design-creative/ai-design/'],
-      ['How assessments are marked', '/verify/exam/']
+      ['How assessments are marked', '/assessment/']
     ]
   },
   {
@@ -346,8 +346,8 @@ const GUIDES = [
     ],
     links: [
       ['Role-based AI certifications', '/cert-plus/blogs/role-based-ai-certifications/'],
-      ['Graded sample answers', '/verify/samples/'],
-      ['Marking rubric', '/verify/rubric/'],
+      ['Graded sample answers', '/cert-plus/certifications/'],
+      ['Marking rubric', '/cert-plus/certifications/'],
       ['Explore certifications', '/cert-plus/certifications/']
     ]
   },
@@ -365,8 +365,8 @@ const GUIDES = [
     ],
     links: [
       ['All certifications', '/cert-plus/certifications/'],
-      ['Assessment format by level', '/verify/exam/'],
-      ['How assessments are marked', '/verify/rubric/'],
+      ['Assessment format by level', '/assessment/'],
+      ['How assessments are marked', '/cert-plus/certifications/'],
       ['Take the diagnostic', '/diagnostic/']
     ]
   },
@@ -383,8 +383,8 @@ const GUIDES = [
       ['Use a small test before committing', 'Sit a free diagnostic or sample assessment. Read the refund policy and check what support is included in writing. If the provider cannot answer basic questions about assessment, avoid paying.']
     ],
     links: [
-      ['Verify our claims', '/verify/'],
-      ['What we do not claim', '/verify/what-we-dont-claim/'],
+      ['Verify our claims', '/outcomes/'],
+      ['What we do not claim', '/outcomes/'],
       ['Refund Policy', '/refund-policy/'],
       ['Explore CERT+ credentials', '/cert-plus/certifications/']
     ]
@@ -404,8 +404,8 @@ const GUIDES = [
     links: [
       ['Browse the catalogue', '/cert-plus/certifications/'],
       ['AI courses by industry', '/ai-courses-for/'],
-      ['How assessments are marked', '/verify/rubric/'],
-      ['Assessment format', '/verify/exam/']
+      ['How assessments are marked', '/cert-plus/certifications/'],
+      ['Assessment format', '/assessment/']
     ]
   }
 ];
@@ -419,7 +419,7 @@ function guidesIndex() {
       lede: 'Six short guides on choosing a credential, building evidence and applying AI in specific functions. Each guide links to relevant role tracks and the assessment standard.',
       actions: C.actions(
         C.btn('Browse certifications', '/cert-plus/certifications/'),
-        C.btn('Read the rubric', '/verify/rubric/', 'outline')
+        C.btn('Read the rubric', '/cert-plus/certifications/', 'outline')
       )
     }) +
     C.section(
@@ -429,7 +429,7 @@ function guidesIndex() {
       }), 3)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">More from TCC</span><h2 class="cp-h2">Longer guides on the <em>TCC Blog.</em></h2><p class="cp-sub" style="margin-bottom:20px">The main TCC blog covers AI careers, internships, interviews and placement with practical, role-first writing.</p><div class="cp-actions"><a class="btn btn-primary" href="/blog/">Open the TCC Blog</a><a class="btn btn-primary-outline" href="/verify/">Verify our claims</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">More from TCC</span><h2 class="cp-h2">Longer guides on the <em>TCC Blog.</em></h2><p class="cp-sub" style="margin-bottom:20px">The main TCC blog covers AI careers, internships, interviews and placement with practical, role-first writing.</p><div class="cp-actions"><a class="btn btn-primary" href="/blog/">Open the TCC Blog</a><a class="btn btn-primary-outline" href="/outcomes/">Verify our claims</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">Independent learning</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0">TCC CERT+ is an industry credential from The Coding Company. It is not a government licence or regulated qualification, and it does not guarantee employment.</p></div></div>',
       { cream: true }
     ) +
@@ -586,8 +586,8 @@ function standardsPage() {
       title: 'How CERT+ maintains its <em>standard.</em>',
       lede: 'CERT+ publishes how assessments are designed, marked and reviewed, and who is accountable for them. We do not publish advisory-body titles or member names unless the people and mandates are verified and approved for publication.',
       actions: C.actions(
-        C.btn('Read the marking rubric', '/verify/rubric/'),
-        C.btn('Who writes the papers', '/verify/team/', 'outline')
+        C.btn('Read the marking rubric', '/cert-plus/certifications/'),
+        C.btn('Who writes the papers', '/cert-plus/about-us/', 'outline')
       ),
       art: C.sealArt('STD', 'Strategist', ['<strong>Published</strong> rubric', 'Documented review', 'Public non-claims'])
     }) +
@@ -601,7 +601,7 @@ function standardsPage() {
       ], 4)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Accountability</span><h2 class="cp-h2">No claims without a <em>link.</em></h2><p class="cp-sub" style="margin-bottom:20px">If a statement about assessment or outcomes cannot be traced to something you can read, treat it as marketing rather than fact.</p><ul class="x-list"><li><a href="/verify/rubric/">Marking rubric and pass rule</a></li><li><a href="/verify/exam/">Assessment format by level</a></li><li><a href="/verify/samples/">Graded sample answers</a></li><li><a href="/verify/team/">Who writes the papers</a></li><li><a href="/verify/what-we-dont-claim/">What we do not claim</a></li></ul></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">Accountability</span><h2 class="cp-h2">No claims without a <em>link.</em></h2><p class="cp-sub" style="margin-bottom:20px">If a statement about assessment or outcomes cannot be traced to something you can read, treat it as marketing rather than fact.</p><ul class="x-list"><li><a href="/cert-plus/certifications/">Marking rubric and pass rule</a></li><li><a href="/assessment/">Assessment format by level</a></li><li><a href="/cert-plus/certifications/">Graded sample answers</a></li><li><a href="/cert-plus/about-us/">Who writes the papers</a></li><li><a href="/outcomes/">What we do not claim</a></li></ul></div>' +
       '<div class="x-panel x-panel--dark"><span class="x-kicker">Known gaps</span><p class="x-quote">“We do not publish advisory boards, founder biographies or outcome percentages until the underlying facts are verified and approved.”</p><p class="x-quote-by">TCC CERT+ · publication rule</p></div></div>',
       { cream: true }
     ) +
@@ -609,8 +609,8 @@ function standardsPage() {
       label: 'Inspect the standard',
       title: 'Read the rule before you <em>enrol.</em>',
       text: 'The rubric, assessment format and non-claims are published so you can judge the credential for yourself.',
-      primary: ['Read the rubric', '/verify/rubric/'],
-      secondary: ['See assessment format', '/verify/exam/']
+      primary: ['Read the rubric', '/cert-plus/certifications/'],
+      secondary: ['See assessment format', '/assessment/']
     });
   return C.shell({
     title: 'CERT+ Standards & Assessment Review | TCC CERT+',
@@ -630,7 +630,7 @@ function aboutPage() {
       lede: 'The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps AI capability to real job roles, levels and a published assessment standard.',
       actions: C.actions(
         C.btn('Explore certifications', '/cert-plus/certifications/'),
-        C.btn('Verify our claims', '/verify/', 'outline')
+        C.btn('Verify our claims', '/outcomes/', 'outline')
       ),
       art: C.sealArt('TCC', 'Executive', ['<strong>70+</strong> credentials', '262 job roles', '32 industries'])
     }) +
@@ -649,7 +649,7 @@ function aboutPage() {
       { cream: true }
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">How the standard is maintained</span><h2 class="cp-h2">Assessment design, marking and <em>public claims.</em></h2><p class="cp-sub" style="margin-bottom:20px">CERT+ publishes how assessments are designed, marked and reviewed, and who is accountable for them. We do not publish advisory-body titles or member names unless the people and mandates are verified and approved.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/board-member/">Read the standards page</a><a class="btn btn-primary-outline" href="/verify/team/">Who writes the papers</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">How the standard is maintained</span><h2 class="cp-h2">Assessment design, marking and <em>public claims.</em></h2><p class="cp-sub" style="margin-bottom:20px">CERT+ publishes how assessments are designed, marked and reviewed, and who is accountable for them. We do not publish advisory-body titles or member names unless the people and mandates are verified and approved.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/board-member/">Read the standards page</a><a class="btn btn-primary-outline" href="/cert-plus/about-us/">Who writes the papers</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">Contact</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0 0 12px">Questions about a credential, an assessment or a team programme? A person reads every message and replies within two working days, Monday to Saturday.</p><ul class="x-list x-list--tight"><li><a href="mailto:hello@thecodingcompany.io">hello@thecodingcompany.io</a></li><li><a href="/contact/">Contact page</a></li><li><a href="/partners/">Partner scope</a></li></ul></div></div>'
     ) +
     C.ctaBand({
@@ -706,7 +706,7 @@ function businessHome() {
       C.cards([
         { icon: 'chart', title: 'AI readiness self-check', text: 'Ten questions across five dimensions, scored in the browser. A discussion starter, not a certification.', href: '/cert-plus/ai-score/', link: 'Open the self-check' },
         { icon: 'scale', title: 'ROI planning model', text: 'A conservative calculator for time value and payback. Adjust the inputs; the output is an estimate, not a forecast.', href: '/cert-plus/roi/', link: 'Use the calculator' },
-        { icon: 'shield', title: 'Verify our claims', text: 'Rubric, assessment format, graded samples, stats rules and non-claims, all in one place.', href: '/verify/', link: 'Read the evidence' }
+        { icon: 'shield', title: 'Verify our claims', text: 'Rubric, assessment format, graded samples, stats rules and non-claims, all in one place.', href: '/outcomes/', link: 'Read the evidence' }
       ], 3),
       { cream: true }
     ) +
@@ -715,7 +715,7 @@ function businessHome() {
       title: 'Make AI capability <em>visible.</em>',
       text: 'Tell us the role family and the outcome you need. We will confirm scope and next steps in writing.',
       primary: ['Talk to our team', '/contact/'],
-      secondary: ['See the assessment standard', '/verify/rubric/']
+      secondary: ['See the assessment standard', '/cert-plus/certifications/']
     });
   return C.shell({
     title: 'CERT+ for Business | Role-Based AI Capability | TCC',
@@ -954,8 +954,8 @@ function qualityPage() {
       title: 'Quality assurance in <em>CERT+ assessment.</em>',
       lede: 'How assessment items are designed, marked and reviewed so a credential means the same thing wherever it is earned. TCC does not claim ISO 17024 or any external accreditation.',
       actions: C.actions(
-        C.btn('Read the marking rubric', '/verify/rubric/'),
-        C.btn('See assessment format', '/verify/exam/', 'outline')
+        C.btn('Read the marking rubric', '/cert-plus/certifications/'),
+        C.btn('See assessment format', '/assessment/', 'outline')
       ),
       art: C.sealArt('QA', 'Strategist', ['<strong>Published</strong> rubric', 'Blind marking', 'Review checks'])
     }) +
@@ -968,16 +968,16 @@ function qualityPage() {
       ], 3)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Read the rules</span><h2 class="cp-h2">The standard is <em>inspectable.</em></h2><ul class="x-list"><li><a href="/verify/rubric/">Marking rubric, weights and pass rule</a></li><li><a href="/verify/exam/">Assessment format by level and retake rules</a></li><li><a href="/verify/samples/">Graded sample answers at three quality levels</a></li><li><a href="/verify/team/">Who writes the papers</a></li><li><a href="/verify/what-we-dont-claim/">What we do not claim</a></li></ul></div>' +
-      '<div class="x-panel"><span class="x-kicker">Boundary</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0 0 12px">TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence or regulated professional qualification. We do not claim accreditation we do not hold.</p><div class="cp-actions"><a class="btn btn-primary" href="/verify/">Verify our claims</a></div></div></div>',
+      '<div class="x-split"><div><span class="cp-eyebrow">Read the rules</span><h2 class="cp-h2">The standard is <em>inspectable.</em></h2><ul class="x-list"><li><a href="/cert-plus/certifications/">Marking rubric, weights and pass rule</a></li><li><a href="/assessment/">Assessment format by level and retake rules</a></li><li><a href="/cert-plus/certifications/">Graded sample answers at three quality levels</a></li><li><a href="/cert-plus/about-us/">Who writes the papers</a></li><li><a href="/outcomes/">What we do not claim</a></li></ul></div>' +
+      '<div class="x-panel"><span class="x-kicker">Boundary</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0 0 12px">TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence or regulated professional qualification. We do not claim accreditation we do not hold.</p><div class="cp-actions"><a class="btn btn-primary" href="/outcomes/">Verify our claims</a></div></div></div>',
       { cream: true }
     ) +
     C.ctaBand({
       label: 'Read before you enrol',
       title: 'Judge the standard for <em>yourself.</em>',
       text: 'The rubric and assessment format are published before you pay.',
-      primary: ['Read the rubric', '/verify/rubric/'],
-      secondary: ['See assessment format', '/verify/exam/']
+      primary: ['Read the rubric', '/cert-plus/certifications/'],
+      secondary: ['See assessment format', '/assessment/']
     });
   return C.shell({
     title: 'Assessment Quality Assurance | CERT+ | TCC',
@@ -997,7 +997,7 @@ function labsPage() {
       lede: 'CERT+ Labs are applied practice activities designed to build role-relevant evidence. They are learning practice, not separately accredited qualifications.',
       actions: C.actions(
         C.btn('Browse certifications', '/cert-plus/certifications/'),
-        C.btn('Read the rubric', '/verify/rubric/', 'outline')
+        C.btn('Read the rubric', '/cert-plus/certifications/', 'outline')
       ),
       art: C.sealArt('LAB', 'Practitioner', ['<strong>4</strong> lab types', 'Applied practice', 'Not a separate qualification'])
     }) +
@@ -1012,7 +1012,7 @@ function labsPage() {
     ) +
     C.callout('CERT+ Labs are learning practice. Completing a lab does not award a credential and does not create a separately accredited qualification. To earn a TCC CERT+ credential, sit the relevant certification assessment.')
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">How labs fit</span><h2 class="cp-h2">Practice, then <em>assessment.</em></h2><p class="cp-sub" style="margin-bottom:20px">Use labs to build a role artifact you can inspect, explain and improve. The credential assessment asks you to show judgement and trade-offs, not just output.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/categories/">Browse the catalogue</a><a class="btn btn-primary-outline" href="/verify/samples/">See graded samples</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">How labs fit</span><h2 class="cp-h2">Practice, then <em>assessment.</em></h2><p class="cp-sub" style="margin-bottom:20px">Use labs to build a role artifact you can inspect, explain and improve. The credential assessment asks you to show judgement and trade-offs, not just output.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/categories/">Browse the catalogue</a><a class="btn btn-primary-outline" href="/cert-plus/certifications/">See graded samples</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">Boundary</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0">TCC CERT+ Labs are not a separately accredited qualification. TCC is an independent education company and does not guarantee employment.</p></div></div>',
       { cream: true }
     ) +
@@ -1047,14 +1047,14 @@ function tokenPage() {
       title: 'What a CERT+ credential record is <em>designed to show.</em>',
       lede: 'A TCC CERT+ credential is designed to be shareable and verifiable. This page explains the record structure. The sample below is illustrative and is not an issued credential.',
       actions: C.actions(
-        C.btn('Verify our claims', '/verify/'),
+        C.btn('Verify our claims', '/outcomes/'),
         C.btn('Credential validity', '/cert-plus/recertification/', 'outline')
       ),
       art: C.sealArt('VR', 'Practitioner', ['<strong>Role</strong> named', 'Level named', '3-year validity'])
     }) +
     C.section(
       '<div class="x-split"><div><span class="cp-eyebrow">What the record shows</span><h2 class="cp-h2">A credential is more than <em>a badge image.</em></h2><ul class="x-list"><li>The holder and the credential title.</li><li>The role, level and assessment standard.</li><li>Issue date and three-year validity period.</li><li>A record identifier designed for verification.</li><li>A status field that reflects the current record.</li></ul>' +
-      '<div class="cp-actions"><a class="btn btn-primary" href="/verify/rubric/">Read the marking rubric</a></div></div>' +
+      '<div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/certifications/">Read the marking rubric</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">Sample — not an issued credential</span>' + card + C.note('This record is a layout illustration. It does not represent a real person, result or verification lookup.') + '</div></div>'
     ) +
     C.section(
@@ -1070,8 +1070,8 @@ function tokenPage() {
       label: 'Read before you share',
       title: 'What we claim, and <em>what we do not.</em>',
       text: 'Inspect the rubric, assessment format and non-claims behind every TCC CERT+ credential.',
-      primary: ['Verify our claims', '/verify/'],
-      secondary: ['Read what we do not claim', '/verify/what-we-dont-claim/']
+      primary: ['Verify our claims', '/outcomes/'],
+      secondary: ['Read what we do not claim', '/outcomes/']
     });
   return C.shell({
     title: 'Verifiable Credential Record | TCC CERT+',
@@ -1105,7 +1105,7 @@ function recertPage() {
       ], 3)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Need to contact us?</span><h2 class="cp-h2">Use the <em>request form.</em></h2><p class="cp-sub" style="margin-bottom:20px">For a credential record question, a lapsed credential or a name change, send the details through the request form. We aim to respond within five working days.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/recertification-request-form/">Open the request form</a><a class="btn btn-primary-outline" href="/verify/what-we-dont-claim/">What we do not claim</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">Need to contact us?</span><h2 class="cp-h2">Use the <em>request form.</em></h2><p class="cp-sub" style="margin-bottom:20px">For a credential record question, a lapsed credential or a name change, send the details through the request form. We aim to respond within five working days.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/recertification-request-form/">Open the request form</a><a class="btn btn-primary-outline" href="/outcomes/">What we do not claim</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">Boundary</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0">TCC CERT+ is an industry credential, not a government licence or regulated qualification. Renewal does not guarantee a job or promotion.</p></div></div>',
       { cream: true }
     ) +
@@ -1133,8 +1133,8 @@ function reattemptPage() {
       title: 'Retake and re-attempt <em>policy.</em>',
       lede: 'The published CERT+ assessment rules include one retake within 30 days. The higher score stands and both attempts remain visible to the candidate.',
       actions: C.actions(
-        C.btn('Read assessment format', '/verify/exam/'),
-        C.btn('Read the marking rubric', '/verify/rubric/', 'outline')
+        C.btn('Read assessment format', '/assessment/'),
+        C.btn('Read the marking rubric', '/cert-plus/certifications/', 'outline')
       )
     }) +
     C.section(
@@ -1147,7 +1147,7 @@ function reattemptPage() {
       ], 4)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Before you book</span><h2 class="cp-h2">Check the <em>format.</em></h2><p class="cp-sub" style="margin-bottom:20px">Duration, format, AI-tool rules and marking differ by level. Read the published assessment format before booking a retake.</p><div class="cp-actions"><a class="btn btn-primary" href="/verify/exam/">Assessment format by level</a><a class="btn btn-primary-outline" href="/contact/">Talk to the team</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">Before you book</span><h2 class="cp-h2">Check the <em>format.</em></h2><p class="cp-sub" style="margin-bottom:20px">Duration, format, AI-tool rules and marking differ by level. Read the published assessment format before booking a retake.</p><div class="cp-actions"><a class="btn btn-primary" href="/assessment/">Assessment format by level</a><a class="btn btn-primary-outline" href="/contact/">Talk to the team</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">Fee and scheduling</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0">Any retake fee and scheduling terms are confirmed in writing before you book. We do not publish an unconfirmed fee here.</p></div></div>',
       { cream: true }
     ) +
@@ -1155,8 +1155,8 @@ function reattemptPage() {
       label: 'Read the rules',
       title: 'Know the standard <em>before you sit it.</em>',
       text: 'The rubric, pass mark and invalidation rules are published in full.',
-      primary: ['See assessment format', '/verify/exam/'],
-      secondary: ['Read the rubric', '/verify/rubric/']
+      primary: ['See assessment format', '/assessment/'],
+      secondary: ['Read the rubric', '/cert-plus/certifications/']
     });
   return C.shell({
     title: 'Retake & Re-attempt Policy | TCC CERT+',
@@ -1191,7 +1191,7 @@ function recertFormPage() {
       '</form></div>' +
       '<div><div class="x-panel"><span class="x-kicker">Before you start</span><h3 style="font-size:18px;margin:0 0 12px">Useful details</h3><ul class="x-list x-list--tight"><li>Your credential ID if you have it.</li><li>The email you used when you enrolled.</li><li>The certification title and approximate assessment date.</li><li>A clear description of what you need.</li></ul></div>' +
       '<div class="x-panel" style="margin-top:18px"><span class="x-kicker">What happens next</span><ul class="x-list x-list--tight"><li>We locate the record and confirm the holder.</li><li>We explain the requirement or correction that applies.</li><li>Any fee or renewal requirement is confirmed in writing before processing.</li></ul></div>' +
-      '<div class="x-panel" style="margin-top:18px"><span class="x-kicker">Related</span><ul class="x-list x-list--tight"><li><a href="/cert-plus/recertification/">Credential validity and renewal</a></li><li><a href="/cert-plus/re-attempt/">Retake policy</a></li><li><a href="/verify/what-we-dont-claim/">What we do not claim</a></li></ul></div></div></div>'
+      '<div class="x-panel" style="margin-top:18px"><span class="x-kicker">Related</span><ul class="x-list x-list--tight"><li><a href="/cert-plus/recertification/">Credential validity and renewal</a></li><li><a href="/cert-plus/re-attempt/">Retake policy</a></li><li><a href="/outcomes/">What we do not claim</a></li></ul></div></div></div>'
     ) +
     C.section(
       C.headBlock('FAQ', 'Questions about <em>requests.</em>') +
@@ -1240,7 +1240,7 @@ function insightsPage() {
       }), 3)
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">More from TCC</span><h2 class="cp-h2">Career guides and <em>placement context.</em></h2><p class="cp-sub" style="margin-bottom:20px">The TCC Blog covers AI internships, placement programmes, interviews and role transitions. The Verify pages publish the rules behind our assessment claims.</p><div class="cp-actions"><a class="btn btn-primary" href="/blog/">Open the TCC Blog</a><a class="btn btn-primary-outline" href="/verify/">Verify our claims</a></div></div>' +
+      '<div class="x-split"><div><span class="cp-eyebrow">More from TCC</span><h2 class="cp-h2">Career guides and <em>placement context.</em></h2><p class="cp-sub" style="margin-bottom:20px">The TCC Blog covers AI internships, placement programmes, interviews and role transitions. The Verify pages publish the rules behind our assessment claims.</p><div class="cp-actions"><a class="btn btn-primary" href="/blog/">Open the TCC Blog</a><a class="btn btn-primary-outline" href="/outcomes/">Verify our claims</a></div></div>' +
       '<div class="x-panel"><span class="x-kicker">No invented news</span><p style="font-size:15px;line-height:1.75;color:var(--cp-muted);margin:0">We do not publish launch announcements, community milestones or enterprise case studies unless the facts and permissions are verified. When there is something real to report, it will appear here and on the TCC Blog.</p></div></div>',
       { cream: true }
     ) +
@@ -1287,7 +1287,7 @@ function hubPage() {
     ['Placement Partner overview', '/placement/', 'How structured placement support works for eligible learners.'],
     ['Projects', '/projects/', 'Curated public repositories you can use to build portfolio work.'],
     ['WorkSim (pilot)', '/worksim/', 'Practise scoping, building and explaining AI work tasks in the browser.'],
-    ['Verify our claims', '/verify/', 'The rubric, assessment format, graded samples and non-claims behind CERT+.']
+    ['Verify our claims', '/outcomes/', 'The rubric, assessment format, graded samples and non-claims behind CERT+.']
   ];
   const industryCards = industries.map(function (ind) {
     const dir = path.join(PUBLIC, 'ai-courses-for', ind.id);
@@ -1324,7 +1324,7 @@ function hubPage() {
       C.cards([
         { icon: 'target', title: 'Search by job title', text: 'Type the role you have or want. We map common titles to the closest validated role.', href: '/cert-plus/certifications/', link: 'Search the catalogue' },
         { icon: 'layers', title: 'Choose your level', text: 'Foundation for practical AI literacy; Practitioner for applied role workflows; Strategist for initiative design and adoption; Executive for strategy and governance.' },
-        { icon: 'shield', title: 'Check the standard', text: 'Read what is assessed, how marks are earned and what invalidates a result before you enrol.', href: '/verify/rubric/', link: 'Read the rubric' }
+        { icon: 'shield', title: 'Check the standard', text: 'Read what is assessed, how marks are earned and what invalidates a result before you enrol.', href: '/cert-plus/certifications/', link: 'Read the rubric' }
       ], 3) +
       C.callout('Not sure which level fits? <a href="/diagnostic/">Take the 15-minute diagnostic</a>.')
     ) +
@@ -1345,7 +1345,7 @@ function hubPage() {
     C.section(
       C.headBlock('Proof', 'Proof you can check. <em>Not claims you have to trust.</em>', 'CERT+ is built around a published assessment standard. You can inspect the rubric, assessment format and graded examples before you pay.') +
       C.cards([
-        { icon: 'badge', title: 'A credential designed to resolve', text: 'Every credential maps to a role, a level and a verification design. Employers can check the claim rather than read a badge image.', href: '/verify/', link: 'See how verification works' },
+        { icon: 'badge', title: 'A credential designed to resolve', text: 'Every credential maps to a role, a level and a verification design. Employers can check the claim rather than read a badge image.', href: '/outcomes/', link: 'See how verification works' },
         { icon: 'chart', title: 'A diagnostic, not a guess', text: 'The 15-minute diagnostic gives a baseline and points to a relevant pathway.', href: '/diagnostic/', link: 'Take the diagnostic' },
         { icon: 'flow', title: 'Practice that mirrors the round', text: 'Prep+ adds original company-style practice, aptitude, coding, DSA and technical drills.', href: '/prep+/', link: 'Open Prep+' },
         { icon: 'users', title: 'Support through the offer', text: 'Placement Partner adds portfolio, resume and interview support for eligible learners. Outcomes are counted in the open.', href: '/placement/', link: 'Explore Placement Partner' }
@@ -1358,7 +1358,7 @@ function hubPage() {
       '<div class="cp-actions" style="margin-top:22px"><a class="btn btn-primary-outline" href="/cert-plus/blogs/">Read all CERT+ guides</a><a class="btn btn-primary-outline" href="/cert-plus/courses/">Explore short courses</a></div>'
     ) +
     C.section(
-      '<div class="x-split"><div><span class="cp-eyebrow">Business and partners</span><h2 class="cp-h2">Bring CERT+ to your team or <em>classroom.</em></h2><p class="cp-sub" style="margin-bottom:20px">Use CERT+ to structure AI upskilling across a workforce, or discuss adding role-based credentials to your training programmes. Commercial scope is confirmed in writing; no partnership, accreditation or endorsement is implied by this page.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/business-home/">Explore CERT+ for business</a><a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a></div></div><div class="x-panel"><span class="x-kicker">CERT+ at a glance</span><ul class="x-list x-list--tight"><li>70+ role-based certifications</li><li>262 validated job roles across 32 industries</li><li>Four levels: Foundation, Practitioner, Strategist, Executive</li><li><a href="/cert-plus/certifications/">Browse the catalogue</a></li><li><a href="/verify/rubric/">Read the marking rubric</a></li></ul></div></div>',
+      '<div class="x-split"><div><span class="cp-eyebrow">Business and partners</span><h2 class="cp-h2">Bring CERT+ to your team or <em>classroom.</em></h2><p class="cp-sub" style="margin-bottom:20px">Use CERT+ to structure AI upskilling across a workforce, or discuss adding role-based credentials to your training programmes. Commercial scope is confirmed in writing; no partnership, accreditation or endorsement is implied by this page.</p><div class="cp-actions"><a class="btn btn-primary" href="/cert-plus/business-home/">Explore CERT+ for business</a><a class="btn btn-primary-outline" href="/contact/">Talk to the CERT+ team</a></div></div><div class="x-panel"><span class="x-kicker">CERT+ at a glance</span><ul class="x-list x-list--tight"><li>70+ role-based certifications</li><li>262 validated job roles across 32 industries</li><li>Four levels: Foundation, Practitioner, Strategist, Executive</li><li><a href="/cert-plus/certifications/">Browse the catalogue</a></li><li><a href="/cert-plus/certifications/">Read the marking rubric</a></li></ul></div></div>',
       { cream: true }
     ) +
     C.ctaBand({
@@ -1432,19 +1432,19 @@ const REDIRECTS = {
   'business-advisory-board': ['/cert-plus/about-us/', 'Business advisory board'],
   'partner-advisory-board': ['/cert-plus/about-us/', 'Partner advisory board'],
   'partner-home': ['/partners/', 'Partner home'],
-  'vendor-microsoft': ['/verify/what-we-dont-claim/', 'Vendor certification mapping'],
+  'vendor-microsoft': ['/outcomes/', 'Vendor certification mapping'],
   'mobile-app': ['/cert-plus/', 'CERT+ mobile app'],
   'integrations': ['/cert-plus/business-home/', 'CERT+ integrations'],
   'role-based-solution': ['/cert-plus/', 'Role-based solution'],
-  'certification-process': ['/verify/exam/', 'Certification process'],
-  'compliance-and-polices': ['/verify/what-we-dont-claim/', 'Compliance and policies'],
+  'certification-process': ['/assessment/', 'Certification process'],
+  'compliance-and-polices': ['/outcomes/', 'Compliance and policies'],
   'data-security-privacy': ['/privacy-policy/', 'Data security and privacy'],
   'gdpr-compliance': ['/privacy-policy/', 'Data protection'],
   'privacy-policy': ['/privacy-policy/', 'CERT+ privacy policy'],
   'terms': ['/terms-of-service/', 'CERT+ terms'],
   'terms-and-conditions': ['/terms-of-service/', 'CERT+ terms and conditions'],
   'trademarks': ['/terms-of-service/', 'Trademarks'],
-  'testimonials': ['/verify/stats/', 'CERT+ testimonials'],
+  'testimonials': ['/outcomes/', 'CERT+ testimonials'],
   'contact-us': ['/contact/', 'Contact CERT+'],
   'our-team': ['/cert-plus/about-us/', 'Our team'],
   'careers': ['/careers/', 'Careers at TCC'],
@@ -1454,7 +1454,7 @@ const REDIRECTS = {
   'press-release': ['/blog/', 'TCC press releases'],
   'news': ['/blog/', 'CERT+ news'],
   'publications': ['/blog/', 'TCC publications'],
-  'case-studies': ['/verify/stats/', 'CERT+ case studies']
+  'case-studies': ['/outcomes/', 'CERT+ case studies']
 };
 
 const REDIRECT_CHILDREN = {
@@ -1468,7 +1468,7 @@ const REDIRECT_CHILDREN = {
   },
   'case-studies': {
     sub: ['case-study-campus', 'case-study-career', 'case-study-enterprise'],
-    target: '/verify/stats/'
+    target: '/outcomes/'
   },
   'news': {
     sub: ['campus-program', 'cert-plus-launch', 'community-milestone', 'enterprise-rollout', 'new-tracks', 'partner-ecosystem'],

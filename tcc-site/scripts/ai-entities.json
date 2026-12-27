@@ -114,7 +114,7 @@
     },
     {
       "q": "How can I check TCC’s claims?",
-      "a": "TCC publishes a Verify cluster at /verify/ with the marking rubric, assessment format, graded sample answers, published stats rules, who writes the papers, and the list of what TCC does not claim. Partner scopes are published on /partners/."
+      "a": "TCC publishes a Verify cluster at /outcomes/ with the marking rubric, assessment format, graded sample answers, published stats rules, who writes the papers, and the list of what TCC does not claim. Partner scopes are published on /partners/."
     },
     {
       "q": "Can I use AI tools during a TCC assessment?",
@@ -134,7 +134,7 @@
     },
     {
       "q": "Has TCC published placement outcomes?",
-      "a": "TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /verify/stats/."
+      "a": "TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /outcomes/."
     },
     {
       "q": "What does the 10,000 offer-letters goal mean?",

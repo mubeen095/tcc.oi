@@ -239,7 +239,7 @@ ${LEVEL_COPY.map(([name, text]) => `        <div class="level"><strong>${name}</
       </div>
 
       <h2>How assessment works</h2>
-      <p class="sub">Each credential ends in an assessment at the level shown. Pass requires 60/100 overall with no criterion below 40% of its weight. Read the published <a href="/verify/rubric/" style="color:#7fb4ff">assessment rubric</a> and <a href="/verify/exam/" style="color:#7fb4ff">assessment format</a> on the Verify pages.</p>
+      <p class="sub">Each credential ends in an assessment at the level shown. Pass requires 60/100 overall with no criterion below 40% of its weight. Read the published <a href="/cert-plus/certifications/" style="color:#7fb4ff">assessment rubric</a> and <a href="/assessment/" style="color:#7fb4ff">assessment format</a> on the Verify pages.</p>
 
       <h2>Related guides</h2>
       <div class="links">

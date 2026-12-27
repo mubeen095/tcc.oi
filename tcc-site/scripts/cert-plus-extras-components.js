@@ -134,7 +134,7 @@ function footer() {
     '          <a href="/roadmaps/">Roadmaps</a>\n' +
     '          <a href="/projects/">Projects</a>\n' +
     '          <a href="/ai-courses-for/">AI Courses by Industry</a>\n' +
-    '          <a href="/verify/">Verify Our Claims</a>\n' +
+    '          <a href="/outcomes/">Verify Our Claims</a>\n' +
     '        </div>\n' +
     '        <div class="footer-col">\n' +
     '          <h4>Company</h4>\n' +
@@ -151,9 +151,9 @@ function footer() {
     '          <a href="/privacy-policy/">Privacy Policy</a>\n' +
     '          <a href="/terms-of-service/">Terms of Service</a>\n' +
     '          <a href="/refund-policy/">Refund Policy</a>\n' +
-    '          <a href="/verify/what-we-dont-claim/">What We Do Not Claim</a>\n' +
-    '          <a href="/verify/rubric/">Marking Rubric</a>\n' +
-    '          <a href="/verify/exam/">Assessment Format</a>\n' +
+    '          <a href="/outcomes/">What We Do Not Claim</a>\n' +
+    '          <a href="/cert-plus/certifications/">Marking Rubric</a>\n' +
+    '          <a href="/assessment/">Assessment Format</a>\n' +
     '          <a href="/cert-plus/token/">Credential Record</a>\n' +
     '        </div>\n' +
     '      </div>\n' +

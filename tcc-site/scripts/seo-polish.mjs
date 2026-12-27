@@ -19,6 +19,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
 const SITE = 'https://thecodingcompany.io';
 const DEFAULT_IMAGE = `${SITE}/tcc-og.png`;
+const DEFAULT_IMAGE_ALT = 'The Coding Company (TCC)';
+const SITE_NAME = 'The Coding Company';
 
 const PRIVATE_PREFIXES = [
   '/admin',
@@ -44,6 +46,8 @@ function walk(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.')) continue;
     const full = path.join(dir, entry.name);
+    const rel = full.split(path.sep).join('/');
+    if (rel.includes('/public/projects/projects/')) continue; // huge generated snapshot
     if (entry.isDirectory()) walk(full, acc);
     else if (entry.name.endsWith('.html')) acc.push(full);
   }
@@ -80,6 +84,17 @@ function setMeta(html, attr, key, value) {
   return re.test(html) ? html.replace(re, tag) : insertHead(html, tag);
 }
 
+function getMeta(html, attr, key) {
+  const re = new RegExp(`<meta\\b[^>]*\\b${attr}=["']${key}["'][^>]*\\bcontent=["']([^"']*)["'][^>]*>|<meta\\b[^>]*\\bcontent=["']([^"']*)["'][^>]*\\b${attr}=["']${key}["'][^>]*>`, 'i');
+  const m = html.match(re);
+  return m ? (m[1] ?? m[2] ?? '') : '';
+}
+
+function getTitle(html) {
+  const m = html.match(/<title>([\s\S]*?)<\/title>/i);
+  return m ? decodeEntities(m[1]).trim() : '';
+}
+
 function existingRobots(html) {
   const tag = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*>/i);
   if (!tag) return null;
@@ -102,6 +117,29 @@ function ensureRobots(html, url) {
   }
 
   return insertHead(html, `<meta name="robots" content="${isPrivate ? PRIVATE_ROBOTS : INDEXABLE_ROBOTS}" />`);
+}
+
+function ensureSocialMeta(html, canonical) {
+  const title = getMeta(html, 'property', 'og:title') || getTitle(html);
+  const desc = getMeta(html, 'name', 'description') || getMeta(html, 'property', 'og:description');
+  const image = getMeta(html, 'property', 'og:image') || DEFAULT_IMAGE;
+  const type = getMeta(html, 'property', 'og:type') || 'website';
+
+  html = setMeta(html, 'property', 'og:site_name', SITE_NAME);
+  if (title) html = setMeta(html, 'property', 'og:title', title);
+  if (desc) html = setMeta(html, 'property', 'og:description', desc);
+  html = setMeta(html, 'property', 'og:type', type);
+  html = setMeta(html, 'property', 'og:url', canonical);
+  html = setMeta(html, 'property', 'og:image', image.startsWith('http') ? image : absoluteUrl(image, canonical));
+  html = setMeta(html, 'property', 'og:image:alt', getMeta(html, 'property', 'og:image:alt') || DEFAULT_IMAGE_ALT);
+  html = setMeta(html, 'property', 'og:locale', getMeta(html, 'property', 'og:locale') || 'en_IN');
+
+  html = setMeta(html, 'name', 'twitter:card', getMeta(html, 'name', 'twitter:card') || 'summary_large_image');
+  if (title) html = setMeta(html, 'name', 'twitter:title', getMeta(html, 'name', 'twitter:title') || title);
+  if (desc) html = setMeta(html, 'name', 'twitter:description', getMeta(html, 'name', 'twitter:description') || desc);
+  html = setMeta(html, 'name', 'twitter:image', getMeta(html, 'name', 'twitter:image') || (image.startsWith('http') ? image : absoluteUrl(image, canonical)));
+  html = setMeta(html, 'name', 'twitter:url', canonical);
+  return html;
 }
 
 function absoluteUrl(value, canonical) {

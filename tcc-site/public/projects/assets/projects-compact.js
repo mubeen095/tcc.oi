@@ -5,6 +5,85 @@
 (function () {
   'use strict';
 
+  function bootProjectMotion() {
+    if (window.__tccProjectMotion) return window.__tccProjectMotion;
+    var doc = document;
+    var root = doc.documentElement;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    var io = null;
+    var mo = null;
+    var timer = null;
+    var observed = [];
+    function reduced() { return !!mq.matches || root.classList.contains('force-reduced'); }
+    function shouldSkip(el) {
+      if (!el || el.nodeType !== 1) return true;
+      if (el.classList.contains('tcc-pj-reveal-pending') || el.classList.contains('tcc-pj-reveal-in')) return true;
+      if (el.closest('[data-tcc-no-motion]')) return true;
+      return false;
+    }
+    function reveal(el) {
+      if (!el || !el.classList) return;
+      el.classList.remove('tcc-pj-reveal-pending');
+      el.classList.add('tcc-pj-reveal-in');
+      if (io) io.unobserve(el);
+    }
+    function collect() {
+      return Array.prototype.slice.call(doc.querySelectorAll('.pj-hero .pj-container, .pj-hero, .pj-section, #pj-grid > .pj-card, .pj-card, .pj-metric, .pj-empty, .pj-footer-cta, .pj-toolbar, .pj-category-card'));
+    }
+    function observe() {
+      if (reduced() || !('IntersectionObserver' in window)) {
+        observed.forEach(function (el) { el.classList.remove('tcc-pj-reveal-pending'); el.classList.add('tcc-pj-reveal-in'); });
+        observed = [];
+        return;
+      }
+      if (!io) {
+        io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting || entry.intersectionRatio > 0.04) reveal(entry.target);
+          });
+        }, { threshold: [0, 0.04], rootMargin: '0px 0px -6% 0px' });
+      }
+      var vh = window.innerHeight || root.clientHeight || 800;
+      collect().forEach(function (el, index) {
+        if (shouldSkip(el)) return;
+        var r = el.getBoundingClientRect();
+        if (index === 0 || (r.top < vh * 0.92 && r.bottom > 0)) return;
+        el.classList.add('tcc-pj-reveal-pending');
+        observed.push(el);
+        io.observe(el);
+      });
+    }
+    function refresh() {
+      if (io) { io.disconnect(); io = null; }
+      observed = [];
+      observe();
+    }
+    function schedule() {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () { timer = null; refresh(); }, 80);
+    }
+    observe();
+    doc.addEventListener('focusin', function (event) {
+      var t = event && event.target;
+      var pending = t && t.closest ? t.closest('.tcc-pj-reveal-pending') : null;
+      if (pending) reveal(pending);
+    });
+    if ('MutationObserver' in window) {
+      mo = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var m = mutations[i];
+          if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length)) { schedule(); return; }
+        }
+      });
+      mo.observe(doc.body, { childList: true, subtree: true });
+    }
+    if (mq.addEventListener) mq.addEventListener('change', function () { refresh(); });
+    else if (mq.addListener) mq.addListener(function () { refresh(); });
+    window.__tccProjectMotion = { refresh: refresh, reduced: reduced };
+    return window.__tccProjectMotion;
+  }
+  bootProjectMotion();
+
   var grid = document.getElementById('pj-grid');
   if (!grid) return;
 
@@ -144,6 +223,7 @@
     if (empty) empty.hidden = visible !== 0;
     syncTiles();
     if (writeUrl !== false) syncUrl();
+    if (window.__tccProjectMotion && window.__tccProjectMotion.refresh) window.__tccProjectMotion.refresh();
   }
 
   function setCategory(value, scroll) {

@@ -266,14 +266,17 @@ summary:focus-visible,
  * ------------------------------------------------------------------------*/
 .tcc-ds-reveal-pending {
   opacity: 0;
-  transform: translateY(12px);
+  translate: 0 18px;
+  scale: 0.985;
 }
 .tcc-ds-reveal-in {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
+  scale: 1;
   transition:
     opacity var(--tcc-ds-dur-slow) var(--tcc-ds-ease),
-    transform var(--tcc-ds-dur-slow) var(--tcc-ds-ease);
+    translate var(--tcc-ds-dur-slow) var(--tcc-ds-ease),
+    scale var(--tcc-ds-dur-slow) var(--tcc-ds-ease);
 }
 
 /* --------------------------------------------------------------------------
@@ -334,6 +337,17 @@ body:not(.certplus-shell):not(.cp-page):not(.tcc-cert-surface) ::selection {
   animation-timing-function: var(--tcc-ds-ease);
 }
 
+@media print {
+  .tcc-ds-reveal-pending,
+  .tcc-ds-reveal-in {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    scale: 1 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 /* --------------------------------------------------------------------------
  * 7. Reduced motion parity — mirrors the Figma reduced-motion board.
  * ------------------------------------------------------------------------*/
@@ -353,8 +367,9 @@ body:not(.certplus-shell):not(.cp-page):not(.tcc-cert-surface) ::selection {
     animation-duration: 0ms !important;
   }
   .tcc-ds-reveal-pending {
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    scale: 1 !important;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {

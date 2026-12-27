@@ -175,8 +175,8 @@ const FOOTER = `          <footer class="footer">
                 <a href="/placement/">Placement Program</a><a href="/ai-courses-for/">AI Courses by Role</a><a href="/cert-plus/">CERT+ Catalog</a><a href="/webinars/">Webinars</a><a href="/projects/">Projects</a>
               <a href="/worksim/">WorkSim (pilot)</a></div>
               <div class="footer-col">
-                <h3>Guides</h3>
-                <a href="/blog/how-to-get-ai-internship-2026.html">Get an AI Internship</a><a href="/blog/ai-placement-programs.html">AI Placement Programs</a><a href="/blog/role-based-ai-certifications-vs-generic.html">Role-Based Certifications</a><a href="/blog/">All Guides</a>
+                <h3>Resources</h3>
+                <a href="/roadmaps/">Roadmaps</a><a href="/blog/">Blog &amp; guides</a><a href="/blog/how-to-get-ai-internship-2026.html">Get an AI Internship</a><a href="/blog/ai-placement-programs.html">AI Placement Programs</a><a href="/blog/role-based-ai-certifications-vs-generic.html">Role-Based Certifications</a>
               </div>
               <div class="footer-col">
                 <h3>Company</h3>

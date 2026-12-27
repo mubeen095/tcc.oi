@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>TCC LMS Operations | The Coding Company</title>
+  <link rel="canonical" href="https://thecodingcompany.io/admin/lms/" />
+  <meta property="og:url" content="https://thecodingcompany.io/admin/lms/" />
+  <meta name="twitter:url" content="https://thecodingcompany.io/admin/lms/" />
+  <meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />
+  <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root { --bg:#000; --surface:#0e0e0e; --line:rgba(255,255,255,.12); --ink:#fff; --muted:rgba(255,255,255,.62); --gold:#CFA935; --gold-soft:#E3C25C; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 'Gilroy','Inter',system-ui,sans-serif; }
+    a { color:var(--gold-soft); }
+    .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 80px; }
+    header { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+    h1 { margin:0; font-size:26px; letter-spacing:-.02em; }
+    h2 { font-size:17px; margin:0 0 12px; }
+    .eyebrow { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:6px; }
+    .muted { color:var(--muted); font-size:13px; }
+    .pill { display:inline-block; padding:3px 10px; border-radius:999px; border:1px solid var(--line); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .pill.ok { color:var(--ok); border-color:rgba(74,222,128,.35); }
+    .pill.warn { color:var(--warn); border-color:rgba(251,191,36,.35); }
+    .pill.bad { color:var(--bad); border-color:rgba(248,113,113,.35); }
+    nav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    nav button { background:var(--surface); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:8px 16px; font:inherit; font-weight:600; cursor:pointer; }
+    nav button[aria-selected="true"] { background:var(--gold); border-color:var(--gold); color:#000; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
+    .scroll { overflow-x:auto; }
+    form { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; align-items:end; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    input, select, textarea { width:100%; background:#000; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; }
+    button.action { background:var(--gold); color:#000; border:0; border-radius:10px; padding:10px 16px; font:inherit; font-weight:700; cursor:pointer; }
+    button.small { background:transparent; color:var(--gold-soft); border:1px solid var(--line); border-radius:8px; padding:5px 10px; font-size:12px; cursor:pointer; }
+    .msg { padding:10px 14px; border-radius:10px; border:1px solid var(--line); margin:12px 0; font-size:13px; }
+    .msg.err { color:var(--bad); border-color:rgba(248,113,113,.35); }
+    .msg.ok { color:var(--ok); border-color:rgba(74,222,128,.35); }
+    [hidden] { display:none !important; }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body data-tcc-no-motion>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">The Coding Company · Internal Operations</div>
+        <h1>LMS, Proctoring &amp; Certification</h1>
+        <div class="muted">Session-protected admin console. All actions are logged to <code>tcc_audit_logs</code>.</div>
+      </div>
+      <a href="/admin/">← Back to TCC Admin</a>
+    </header>
+
+    <div id="message" class="msg" hidden></div>
+
+    <nav role="tablist" aria-label="Operations sections">
+      <button role="tab" data-tab="health" aria-selected="true">Health</button>
+      <button role="tab" data-tab="proctoring" aria-selected="false">Proctoring queue</button>
+      <button role="tab" data-tab="certificates" aria-selected="false">Certificates</button>
+      <button role="tab" data-tab="eligibility" aria-selected="false">Eligibility</button>
+    </nav>
+
+    <section id="panel-health" role="tabpanel">
+      <div class="card">
+        <h2>Integration health</h2>
+        <div id="health-body" class="muted">Loading…</div>
+        <button class="action" type="button" id="refresh-health" style="margin-top:14px">Refresh</button>
+      </div>
+    </section>
+
+    <section id="panel-proctoring" role="tabpanel" hidden>
+      <div class="card">
+        <h2>Proctoring review queue</h2>
+        <div class="muted">Human review required for every flagged event. Evidence is private and short-TTL.</div>
+        <div class="scroll" style="margin-top:12px">
+          <table><thead><tr><th>Event</th><th>Attempt</th><th>Type / severity</th><th>Evidence</th><th>Status</th><th>Decision</th></tr></thead>
+          <tbody id="queue-body"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Recent decisions</h2>
+        <div class="scroll"><table><thead><tr><th>Event</th><th>Decision</th><th>Notes</th><th>At</th></tr></thead>
+          <tbody id="reviews-body"><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="panel-certificates" role="tabpanel" hidden>
+      <div class="card">
+        <h2>Issue certificate</h2>
+        <form id="issue-form">
+          <div><label for="recipient_name">Recipient name</label><input id="recipient_name" name="recipient_name" required></div>
+          <div><label for="recipient_email">Recipient email</label><input id="recipient_email" name="recipient_email" type="email"></div>
+          <div><label for="course_title">Course title</label><input id="course_title" name="course_title" required></div>
+          <div><label for="certificate_title">Certificate title</label><input id="certificate_title" name="certificate_title"></div>
+          <div><label for="final_score">Final score</label><input id="final_score" name="final_score" type="number" step="0.01"></div>
+          <div><button class="action" type="submit">Issue certificate</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Registry</h2>
+        <div class="scroll"><table><thead><tr><th>Public ID</th><th>Recipient</th><th>Course</th><th>Status</th><th>Issued</th><th>Action</th></tr></thead>
+          <tbody id="certs-body"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="panel-eligibility" role="tabpanel" hidden>
+      <div class="card">
+        <h2>Automated eligibility check</h2>
+        <div class="muted">Requires a completed enrolment, a passed exam attempt, and an approved integrity status. No certificate is issued until all gates pass.</div>
+        <form id="elig-form" style="margin-top:14px">
+          <div><label for="el-member">TCC member ID</label><input id="el-member" name="member_id" type="number" required></div>
+          <div><label for="el-course">Course slug</label><input id="el-course" name="course_slug" required></div>
+          <div><button class="action" type="submit">Check &amp; issue</button></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    const msg = document.getElementById('message');
+    function notice(text, kind) {
+      msg.textContent = text;
+      msg.className = 'msg ' + (kind || '');
+      msg.hidden = false;
+    }
+    async function api(path, method, body) {
+      const res = await fetch('/api' + path, {
+        method: method || 'GET',
+        credentials: 'same-origin',
+        headers: body ? { 'Content-Type': 'application/json' } : {},
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      return data;
+    }
+    function pill(status) {
+      const s = String(status || 'unknown');
+      const cls = /^(active|issued|approved|ok|reviewed|cleared)$/i.test(s) ? 'ok'
+        : /^(revoked|rejected|failed|error)$/i.test(s) ? 'bad' : 'warn';
+      return '<span class="pill ' + cls + '">' + esc(s) + '</span>';
+    }
+
+    async function loadHealth() {
+      try {
+        const d = await api('/lms/health');
+        document.getElementById('health-body').innerHTML =
+          '<div style="margin-bottom:10px">Service: ' + pill(d.service ? 'ok' : 'pending') + '</div>' +
+          '<div class="grid">' + Object.entries(d.components || {}).map(([k, v]) =>
+            '<div class="card" style="margin:0"><strong>' + esc(k) + '</strong><div>' + pill(v) + '</div></div>').join('') + '</div>' +
+          (d.notes && d.notes.length ? '<ul class="muted" style="margin:14px 0 0;padding-left:18px">' + d.notes.map((n) => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '');
+      } catch (e) { notice(e.message, 'err'); }
+    }
+
+    async function loadProctoring() {
+      try {
+        const d = await api('/lms/proctoring');
+        const rows = d.queue || [];
+        document.getElementById('queue-body').innerHTML = rows.length ? rows.map((e) =>
+          '<tr><td>#' + esc(e.id) + '</td><td>' + esc(e.attempt_id || '-') + '</td>' +
+          '<td>' + esc(e.event_type) + ' <span class="muted">(' + esc(e.severity) + ')</span></td>' +
+          '<td>' + (e.evidence_ref ? '<button class="small" type="button" data-evidence="' + esc(e.evidence_ref) + '">View</button>' : '-') + '</td>' +
+          '<td>' + pill(e.review_status) + '</td>' +
+          '<td><button class="small" type="button" data-decision="approved" data-event="' + esc(e.id) + '">Clear</button> ' +
+          '<button class="small" type="button" data-decision="rejected" data-event="' + esc(e.id) + '">Reject</button></td></tr>'
+        ).join('') : '<tr><td colspan="6" class="muted">No proctoring events recorded.</td></tr>';
+        document.getElementById('reviews-body').innerHTML = (d.reviews || []).length ? d.reviews.map((r) =>
+          '<tr><td>#' + esc(r.event_id) + '</td><td>' + pill(r.decision) + '</td><td>' + esc(r.notes || '-') + '</td><td>' + esc(r.created_at) + '</td></tr>'
+        ).join('') : '<tr><td colspan="4" class="muted">No reviews yet.</td></tr>';
+      } catch (e) { notice(e.message, 'err'); }
+    }
+
+    async function loadCerts() {
+      try {
+        const d = await api('/certificates/admin');
+        const rows = d.certificates || [];
+        document.getElementById('certs-body').innerHTML = rows.length ? rows.map((c) =>
+          '<tr><td><code>' + esc(c.certificate_id || c.public_id) + '</code></td><td>' + esc(c.recipient_name) + '</td>' +
+          '<td>' + esc(c.course_title) + '</td><td>' + pill(c.status) + '</td><td>' + esc(c.issue_date || c.issued_at || '-') + '</td>' +
+          '<td>' + (c.status === 'active' ? '<button class="small" type="button" data-revoke="' + esc(c.certificate_id || c.public_id) + '">Revoke</button>' : '-') + '</td></tr>'
+        ).join('') : '<tr><td colspan="6" class="muted">No certificates issued yet.</td></tr>';
+      } catch (e) { notice(e.message, 'err'); }
+    }
+
+    document.getElementById('refresh-health').addEventListener('click', loadHealth);
+
+    document.querySelectorAll('[role="tab"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        document.querySelectorAll('[role="tabpanel"]').forEach((p) => { p.hidden = p.id !== 'panel-' + btn.dataset.tab; });
+        if (btn.dataset.tab === 'proctoring') loadProctoring();
+        if (btn.dataset.tab === 'certificates') loadCerts();
+        if (btn.dataset.tab === 'health') loadHealth();
+      });
+    });
+
+    document.addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('button[data-decision],button[data-revoke],button[data-evidence]');
+      if (!btn) return;
+      try {
+        if (btn.dataset.decision) {
+          const d = await api('/lms/proctoring', 'POST', { action: 'review_event', event_id: Number(btn.dataset.event), decision: btn.dataset.decision });
+          notice('Event #' + btn.dataset.event + ' marked ' + d.review_status, 'ok');
+          await loadProctoring();
+        } else if (btn.dataset.revoke) {
+          await api('/certificates/admin', 'POST', { action: 'revoke_certificate', certificate_id: btn.dataset.revoke });
+          notice('Certificate ' + btn.dataset.revoke + ' revoked', 'ok');
+          await loadCerts();
+        } else if (btn.dataset.evidence) {
+          const d = await api('/lms/evidence?evidence_ref=' + encodeURIComponent(btn.dataset.evidence));
+          notice('Private evidence URL generated (expires in ' + d.expires_seconds + 's). Open via server audit only.', 'ok');
+        }
+      } catch (e) { notice(e.message, 'err'); }
+    });
+
+    document.getElementById('issue-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const body = Object.fromEntries(new FormData(ev.target).entries());
+      if (!body.final_score) delete body.final_score;
+      try {
+        const d = await api('/certificates/admin', 'POST', { action: 'issue_certificate', ...body });
+        const pid = d.certificate.certificate_id || d.certificate.public_id;
+        notice('Issued ' + pid + (d.idempotent ? ' (existing active certificate)' : ''), 'ok');
+        ev.target.reset();
+        await loadCerts();
+      } catch (e) { notice(e.message, 'err'); }
+    });
+
+    document.getElementById('elig-form').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const body = Object.fromEntries(new FormData(ev.target).entries());
+      body.member_id = Number(body.member_id);
+      try {
+        const d = await api('/certificates/eligibility', 'POST', body);
+        notice('Eligibility passed. Issued ' + d.certificate.certificate_id, 'ok');
+      } catch (e) { notice(e.message, 'err'); }
+    });
+
+    loadHealth();
+  })();
+  </script>
+</body>
+</html>

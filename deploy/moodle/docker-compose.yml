@@ -1,0 +1,87 @@
+# TCC Moodle deployment — learn.thecodingcompany.io
+# 1. cp .env.example .env and fill in strong unique secrets + MOODLE_TARBALL_URL.
+# 2. docker compose build
+# 3. docker compose up -d
+# 4. Follow README.md for the one-time config.php / install_database.php step.
+# Do NOT commit .env. Moodle runs on its own VPS/Docker host (not Vercel).
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${MOODLE_DB_NAME:?set MOODLE_DB_NAME}
+      MARIADB_USER: ${MOODLE_DB_USER:?set MOODLE_DB_USER}
+      MARIADB_PASSWORD: ${MOODLE_DB_PASSWORD:?set MOODLE_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MOODLE_DB_ROOT_PASSWORD:?set MOODLE_DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --max-allowed-packet=64M
+      --innodb-file-per-table=1
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [moodle_internal]
+
+  moodle:
+    build:
+      context: .
+      args:
+        MOODLE_TARBALL_URL: ${MOODLE_TARBALL_URL:?set MOODLE_TARBALL_URL}
+    image: tcc-moodle:${MOODLE_APP_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PHP_MEMORY_LIMIT: 512M
+    volumes:
+      - moodle_data:/var/www/moodledata
+      - ./config.php:/var/www/html/config.php:ro
+    networks: [moodle_internal, edge]
+
+  cron:
+    image: tcc-moodle:${MOODLE_APP_TAG:-latest}
+    user: "www-data:www-data"
+    restart: unless-stopped
+    depends_on: [moodle]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          php /var/www/html/cron.php >/dev/null 2>&1
+          sleep 60
+        done
+    volumes:
+      - moodle_data:/var/www/moodledata
+      - ./config.php:/var/www/html/config.php:ro
+    networks: [moodle_internal]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [moodle]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+
+volumes:
+  db_data:
+  moodle_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  moodle_internal:
+    internal: true
+  edge:

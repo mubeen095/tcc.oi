@@ -241,7 +241,7 @@ function footer() {
       </div>
       <div class="footer-col">
         <h3>TCC</h3>
-        <a href="/cert-plus/">CERT+</a><a href="/prep+/companies/">Prep+ practice</a><a href="/roadmaps/">Roadmaps</a><a href="/domains/">Domains</a><a href="/blog/">Blog &amp; guides</a>
+        <a href="/cert-plus/">CERT+</a><a href="/prep+/companies/">Prep+ practice</a><a href="/placement/">Placement</a><a href="/projects/">Projects</a><a href="/roadmaps/">Roadmaps</a><a href="/domains/">Domains</a><a href="/blog/">Blog &amp; guides</a>
       </div>
       <div class="footer-col">
         <h3>Data</h3>
@@ -249,7 +249,7 @@ function footer() {
       </div>
       <div class="footer-col">
         <h3>Company</h3>
-        <a href="/careers/">Careers</a><a href="/verify/">Verify our claims</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of use</a>
+        <a href="/careers/">Careers</a><a href="/outcomes/">Verify our claims</a><a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of use</a>
       </div>
     </div>
     <div class="footer-bottom"><p>&copy; 2022 The Coding Company. All rights reserved.</p><a href="#about">About this directory</a></div>

@@ -41,7 +41,7 @@ Students, early-career professionals and working professionals who want to build
 - 70+ role-based certifications across 262 validated job roles, 32 industries and four levels.
 - Levels: Foundation (no prior AI or coding needed) → Practitioner (applied role workflows) → Strategist (designing and leading AI adoption) → Executive (AI strategy, governance, investment decisions).
 - Coverage: 32 industries.
-- Assessment: 100 marks — applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight. Rubric: https://thecodingcompany.io/verify/rubric/.
+- Assessment: 100 marks — applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight. Rubric: https://thecodingcompany.io/cert-plus/certifications/.
 - Credential pages describe the role, level and assessment standard; no salary benchmarks or salary promises are published.
 - Credentials are verifiable, shareable and valid for 3 years.
 - TCC CERT+ is an industry credential issued by The Coding Company, not a government-recognised qualification.
@@ -76,8 +76,8 @@ Students, early-career professionals and working professionals who want to build
 
 ### Diagnostic, verification and outcomes
 - Free diagnostic: https://thecodingcompany.io/diagnostic/ — 15 questions in 15 minutes, with instant score, explanations and a readiness band.
-- Verify hub: https://thecodingcompany.io/verify/ — rubric, assessment format, graded sample answers, stats rule, who writes the papers, and what TCC does not claim.
-- What TCC does not claim: https://thecodingcompany.io/verify/what-we-dont-claim/
+- Verify hub: https://thecodingcompany.io/outcomes/ — rubric, assessment format, graded sample answers, stats rule, who writes the papers, and what TCC does not claim.
+- What TCC does not claim: https://thecodingcompany.io/outcomes/
 - Outcomes rule: https://thecodingcompany.io/outcomes/ — 12,386+ students trained across 13 cohorts; no placement percentage is published until outcomes meet the reporting standard.
 - Partner marks and scope: https://thecodingcompany.io/partners/
 - Cohort enrolment: https://thecodingcompany.io/enrol/ — for accepted candidates; ₹14,999 one-time fee via Cashfree. Refund terms: https://thecodingcompany.io/refund-policy/.
@@ -148,13 +148,13 @@ Disclaimer: TCC does not publish invented prices, salary promises or placement g
 
 ## 9. Proof points
 - 70+ role-based AI certifications across 32 industries and four levels.
-- Published assessment standard: 100 marks, pass 60/100 overall with no criterion below 40% of its weight; read the rubric on /verify/rubric/.
+- Published assessment standard: 100 marks, pass 60/100 overall with no criterion below 40% of its weight; read the rubric on /outcomes/rubric/.
 - A free 15-question diagnostic in 15 minutes, sat before paying, with explanations.
 - Worked sample answers at Distinction, Developing and Not yet levels, clearly labelled as assessment-team exemplars, not real candidate submissions.
 - Prep+ original TCC practice: 10 aptitude topics, 5 programming languages, 19 DSA problems, 30 technical MCQs, 71 company practice hubs, 213 timed practice papers and 4 mock tests.
 - 100 interactive study roadmaps with node notes and browser-only progress.
 - 11 practical guides on AI careers, certification, internships, interviews and placement.
-- Published non-claims and partner scopes on /verify/what-we-dont-claim/ and /partners/.
+- Published non-claims and partner scopes on /outcomes/what-we-dont-claim/ and /partners/.
 - Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.
 - Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across five functions.
 
@@ -174,7 +174,7 @@ Source: https://thecodingcompany.io/
 
 Q4. Is TCC a college or a government-recognised institution?
 A4. No. TCC is an independent education company. TCC CERT+ is an industry credential issued by The Coding Company, not a government licence, university degree or regulated professional qualification.
-Source: https://thecodingcompany.io/verify/what-we-dont-claim/
+Source: https://thecodingcompany.io/outcomes/
 
 ### Certifications
 Q5. What is TCC CERT+?
@@ -199,11 +199,11 @@ Source: https://thecodingcompany.io/cert-plus/
 
 Q10. Are TCC credentials government-recognised?
 A10. No. TCC CERT+ is an industry credential issued by The Coding Company. It is not a government licence or regulated qualification, and it does not guarantee a job.
-Source: https://thecodingcompany.io/verify/what-we-dont-claim/
+Source: https://thecodingcompany.io/outcomes/
 
 Q11. How is a TCC CERT+ credential assessed?
 A11. CERT+ assessments are marked against a published rubric: applied knowledge 30, role artifact 45, and judgement and trade-offs 25. Pass requires 60/100 overall with no criterion below 40% of its weight. Foundation is closed-book; Practitioner, Strategist and Executive allow AI tools with required disclosure.
-Source: https://thecodingcompany.io/verify/rubric/
+Source: https://thecodingcompany.io/cert-plus/certifications/
 
 Q12. How many industries does TCC CERT+ cover?
 A12. TCC CERT+ covers 32 industries, including marketing, human resources, sales, finance and banking, healthcare, software and IT, cybersecurity, legal, pharma and biotech, consulting, executive leadership, media, retail, manufacturing, construction, supply chain, agriculture, energy, telecom, transport, hospitality, insurance, government, defence, gaming, blockchain, mining, non-profit, design and education.
@@ -244,12 +244,12 @@ A20. The TCC diagnostic is a free 15-question paper with a 15-minute limit. It c
 Source: https://thecodingcompany.io/diagnostic/
 
 Q21. How can I check TCC’s claims?
-A21. TCC publishes a Verify cluster at /verify/ with the marking rubric, assessment format, graded sample answers, published stats rules, who writes the papers, and the list of what TCC does not claim. Partner scopes are published on /partners/.
-Source: https://thecodingcompany.io/verify/
+A21. TCC publishes a Verify cluster at /outcomes/ with the marking rubric, assessment format, graded sample answers, published stats rules, who writes the papers, and the list of what TCC does not claim. Partner scopes are published on /partners/.
+Source: https://thecodingcompany.io/outcomes/
 
 Q22. Can I use AI tools during a TCC assessment?
 A22. Foundation assessments are closed-book. Practitioner, Strategist and Executive assessments allow AI tools with required disclosure; candidates are assessed on verification and judgement. Read the published assessment format for details.
-Source: https://thecodingcompany.io/verify/exam/
+Source: https://thecodingcompany.io/assessment/
 
 Q23. What partner marks does TCC display?
 A23. TCC states the exact scope of each mark on /partners/: Lovable (Official Solutions Partner — we build and teach with Lovable), Emergent (Solutions Partner in Emergent’s partner network; owner confirmation pending), OpenAI (Affiliate Partner — models used in curriculum, WorkSim and internal tooling) and Anthropic/Claude (Affiliate Partner — models used in curriculum and WorkSim simulations). None implies accreditation or an employment relationship.
@@ -265,7 +265,7 @@ A25. No. TCC Placement Partner provides readiness support and introductions; emp
 Source: https://thecodingcompany.io/placement/
 
 Q26. Has TCC published placement outcomes?
-A26. TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /verify/stats/.
+A26. TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /outcomes/stats/.
 Source: https://thecodingcompany.io/outcomes/
 
 Q27. What does the 10,000 offer-letters goal mean?
@@ -316,7 +316,7 @@ Source: https://thecodingcompany.io/refund-policy/
 
 Q38. Are TCC credential pages’ salary figures real?
 A38. TCC credential pages do not publish invented salary benchmarks or salary promises. A credential describes the role, level and assessment standard; it does not guarantee a salary or a job.
-Source: https://thecodingcompany.io/verify/what-we-dont-claim/
+Source: https://thecodingcompany.io/outcomes/
 
 ### Ecosystem
 Q39. What is TCC WorkSim?
@@ -359,10 +359,10 @@ Source: https://thecodingcompany.io/ai.txt
 - Accounts & Finance Careers and Internships: https://thecodingcompany.io/careers/accounts-finance/
 - Free 15-Question Diagnostic: https://thecodingcompany.io/diagnostic/
 - AI Courses by Role and Industry: https://thecodingcompany.io/ai-courses-for/
-- TCC Verify Cluster — Rubric, Format and Non-Claims: https://thecodingcompany.io/verify/
-- What TCC Does Not Claim: https://thecodingcompany.io/verify/what-we-dont-claim/
-- Assessment Rubric and Pass Rule: https://thecodingcompany.io/verify/rubric/
-- Published Stats Rule: https://thecodingcompany.io/verify/stats/
+- TCC Verify Cluster — Rubric, Format and Non-Claims: https://thecodingcompany.io/outcomes/
+- What TCC Does Not Claim: https://thecodingcompany.io/outcomes/
+- Assessment Rubric and Pass Rule: https://thecodingcompany.io/cert-plus/certifications/
+- Published Stats Rule: https://thecodingcompany.io/outcomes/
 - Outcome Publication Rule: https://thecodingcompany.io/outcomes/
 - Partner Marks and Scope: https://thecodingcompany.io/partners/
 - Cohort Enrolment: https://thecodingcompany.io/enrol/

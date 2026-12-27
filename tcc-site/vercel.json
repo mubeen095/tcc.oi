@@ -24,6 +24,11 @@
       "permanent": true
     },
     {
+      "source": "/verify",
+      "destination": "/verify/",
+      "permanent": true
+    },
+    {
       "source": "/terms-of-service",
       "destination": "/terms-of-service/",
       "permanent": true
@@ -81,11 +86,6 @@
     {
       "source": "/partners",
       "destination": "/partners/",
-      "permanent": true
-    },
-    {
-      "source": "/verify",
-      "destination": "/verify/",
       "permanent": true
     },
     {
