@@ -213,8 +213,10 @@
           notice('Event #' + btn.dataset.event + ' marked ' + d.review_status, 'ok');
           await loadProctoring();
         } else if (btn.dataset.revoke) {
-          await api('/certificates/admin', 'POST', { action: 'revoke_certificate', certificate_id: btn.dataset.revoke });
-          notice('Certificate ' + btn.dataset.revoke + ' revoked', 'ok');
+          const rev = await api('/certificates/admin', 'POST', { action: 'revoke_certificate', certificate_id: btn.dataset.revoke });
+          const chainNote = rev.chain_status === 'anchored' ? ' · on-chain revocation confirmed'
+            : rev.chain_status === 'pending' ? ' · on-chain revocation queued' : '';
+          notice('Certificate ' + btn.dataset.revoke + ' revoked' + chainNote, 'ok');
           await loadCerts();
         } else if (btn.dataset.evidence) {
           const d = await api('/lms/evidence?evidence_ref=' + encodeURIComponent(btn.dataset.evidence));
@@ -230,7 +232,9 @@
       try {
         const d = await api('/certificates/admin', 'POST', { action: 'issue_certificate', ...body });
         const pid = d.certificate.certificate_id || d.certificate.public_id;
-        notice('Issued ' + pid + (d.idempotent ? ' (existing active certificate)' : ''), 'ok');
+        const chainNote = d.chain_status === 'anchored' ? ' · on-chain anchor confirmed'
+          : d.chain_status === 'pending' ? ' · on-chain anchor queued' : '';
+        notice('Issued ' + pid + (d.idempotent ? ' (existing active certificate)' : '') + chainNote, 'ok');
         ev.target.reset();
         await loadCerts();
       } catch (e) { notice(e.message, 'err'); }

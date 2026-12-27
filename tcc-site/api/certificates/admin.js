@@ -2,6 +2,13 @@ const {
   sql, json, readJson, requireAdmin, safeText, publicId,
   verificationHash, audit, normalizeStatus, ISSUER,
 } = require('../_lms');
+const { queueAndAnchor, queueAndRevoke } = require('../_chain-store');
+
+function chainStatus(result) {
+  if (!result || result.reason === 'chain disabled' || result.skipped) return 'disabled';
+  if (result.ok && !result.queued) return 'anchored';
+  return 'pending';
+}
 
 async function listCertificates() {
   const { rows } = await sql`
@@ -56,7 +63,7 @@ async function issueCertificate(body, admin) {
 
   // Idempotency: same actor + recipient + course + title + issue date returns existing active record.
   const existing = await sql`
-    SELECT public_id, recipient_name, course_title, certificate_title, issuer_name, issue_date, expiry_date, status, final_score
+    SELECT id, public_id, recipient_name, course_title, certificate_title, issuer_name, issue_date, expiry_date, status, final_score
     FROM tcc_certificates
     WHERE LOWER(recipient_email) IS NOT DISTINCT FROM ${recipientEmail}
       AND recipient_name = ${recipientName}
@@ -68,7 +75,8 @@ async function issueCertificate(body, admin) {
     LIMIT 1
   `;
   if (existing.rows[0]) {
-    return { status: 200, body: { ok: true, certificate: existing.rows[0], idempotent: true } };
+    const chain = await queueAndAnchor(existing.rows[0], { inline: false });
+    return { status: 200, body: { ok: true, certificate: existing.rows[0], idempotent: true, chain_status: chainStatus(chain) } };
   }
 
   for (let i = 0; i < 5; i += 1) {
@@ -86,7 +94,7 @@ async function issueCertificate(body, admin) {
           ${issueDate}::date, ${expiryDate ? expiryDate : null}::date, ${finalScore}, 'active', ${hash}, ${safeText(body.pdf_url, 500) || null},
           ${JSON.stringify(body.metadata || {})}::jsonb, ${admin.id}
         )
-        RETURNING public_id, recipient_name, recipient_email, course_title, certificate_title, issuer_name, issue_date, expiry_date, status, final_score, created_at
+        RETURNING id, public_id, recipient_name, recipient_email, course_title, certificate_title, issuer_name, issue_date, expiry_date, status, final_score, created_at
       `;
       const cert = rows[0];
       await sql`
@@ -95,7 +103,8 @@ async function issueCertificate(body, admin) {
         FROM tcc_certificates WHERE public_id = ${cert.public_id}
       `;
       await audit({ actorMemberId: admin.id, actorRole: admin.role, action: 'certificate.issue', targetType: 'certificate', targetId: cert.public_id, details: { course_title: courseTitle, recipient_name: recipientName } });
-      return { status: 201, body: { ok: true, certificate: cert } };
+      const chain = await queueAndAnchor(cert, { inline: process.env.CHAIN_ANCHOR_INLINE !== '0' });
+      return { status: 201, body: { ok: true, certificate: cert, chain_status: chainStatus(chain) } };
     } catch (e) {
       // retry on public_id collision
       if (i === 4) throw e;
@@ -112,7 +121,10 @@ async function revokeCertificate(body, admin) {
   const found = await sql`SELECT id, public_id, status FROM tcc_certificates WHERE public_id = ${certId} LIMIT 1`;
   const row = found.rows[0];
   if (!row) return { status: 404, body: { error: 'Certificate not found' } };
-  if (row.status === 'revoked') return { status: 200, body: { ok: true, certificate_id: row.public_id, status: 'revoked', idempotent: true } };
+  if (row.status === 'revoked') {
+    await queueAndRevoke(row.public_id, { inline: false });
+    return { status: 200, body: { ok: true, certificate_id: row.public_id, status: 'revoked', idempotent: true } };
+  }
 
   const updated = await sql`
     UPDATE tcc_certificates SET status = 'revoked', updated_at = NOW() WHERE public_id = ${certId}
@@ -123,7 +135,8 @@ async function revokeCertificate(body, admin) {
     VALUES (${row.id}, ${row.status}, 'revoked', ${reason}, ${admin.id})
   `;
   await audit({ actorMemberId: admin.id, actorRole: admin.role, action: 'certificate.revoke', targetType: 'certificate', targetId: certId, details: { reason, old_status: row.status } });
-  return { status: 200, body: { ok: true, certificate: updated.rows[0] } };
+  const chain = await queueAndRevoke(certId, { inline: process.env.CHAIN_ANCHOR_INLINE !== '0' });
+  return { status: 200, body: { ok: true, certificate: updated.rows[0], chain_status: chainStatus(chain) } };
 }
 
 module.exports = async function handler(req, res) {

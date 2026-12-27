@@ -72,7 +72,7 @@ async function handle(req, res, url, ctx) {
     if (!row) return json(res, 404, { ok: false, valid: false, status: 'not_found', certificate_id: id });
     const cert = publicCertificate(row);
     audit(member, 'certificate.verify.public', id, { result: cert.status });
-    return json(res, 200, { ok: true, ...cert });
+    return json(res, 200, { ok: true, ...cert, blockchain: { enabled: false, anchored: false } });
   }
 
   if (route === 'certificates/admin') {

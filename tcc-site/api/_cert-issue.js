@@ -1,6 +1,13 @@
 const {
   sql, safeText, publicId, verificationHash, audit, ISSUER, publicCertificate,
 } = require('./_lms');
+const { queueAndAnchor } = require('./_chain-store');
+
+function chainStatus(result) {
+  if (!result || result.reason === 'chain disabled') return 'disabled';
+  if (result.ok && !result.queued) return 'anchored';
+  return 'pending';
+}
 
 /**
  * Issue a TCC certificate from verified eligibility data.
@@ -37,7 +44,8 @@ async function issueCertificateRecord(input, actor) {
     LIMIT 1
   `;
   if (existing.rows[0]) {
-    return { status: 200, body: { ok: true, certificate: publicCertificate(existing.rows[0]), idempotent: true } };
+    const chain = await queueAndAnchor(existing.rows[0], { inline: false });
+    return { status: 200, body: { ok: true, certificate: publicCertificate(existing.rows[0]), idempotent: true, chain_status: chainStatus(chain) } };
   }
 
   const issuerName = safeText(input.issuer_name, 120) || ISSUER;
@@ -74,7 +82,15 @@ async function issueCertificateRecord(input, actor) {
         targetId: row.public_id,
         details: { course_title: courseTitle, member_id: input.member_id || null, exam_attempt_id: input.exam_attempt_id || null },
       });
-      return { status: 201, body: { ok: true, certificate: publicCertificate({ ...row, public_id: row.public_id }) } };
+      const chain = await queueAndAnchor(row, { inline: process.env.CHAIN_ANCHOR_INLINE !== '0' });
+      return {
+        status: 201,
+        body: {
+          ok: true,
+          certificate: publicCertificate(row),
+          chain_status: chainStatus(chain),
+        },
+      };
     } catch (e) {
       if (i === 4) throw e;
     }

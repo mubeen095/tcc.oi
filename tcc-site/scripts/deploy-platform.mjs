@@ -104,6 +104,13 @@ try {
     R2_BUCKET: env.R2_BUCKET,
     MOODLE_BASE_URL: env.MOODLE_BASE_URL || '',
     MOODLE_WS_TOKEN: env.MOODLE_WS_TOKEN || '',
+    CHAIN_ENABLED: env.CHAIN_ENABLED || '',
+    CHAIN_ID: env.CHAIN_ID || '',
+    CHAIN_NAME: env.CHAIN_NAME || '',
+    CHAIN_RPC_URL: env.CHAIN_RPC_URL || '',
+    CHAIN_EXPLORER_URL: env.CHAIN_EXPLORER_URL || '',
+    CERT_REGISTRY_ADDRESS: env.CERT_REGISTRY_ADDRESS || '',
+    CERT_ISSUER_PRIVATE_KEY: env.CERT_ISSUER_PRIVATE_KEY || '',
   };
   for (const [key, value] of Object.entries(serverVars)) {
     if (!value) continue;

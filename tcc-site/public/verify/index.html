@@ -57,6 +57,15 @@
     dl { display:grid; grid-template-columns: minmax(140px,220px) 1fr; gap:10px 18px; margin:0; }
     dt { color:rgba(255,255,255,.58); font-size:13px; }
     dd { margin:0; color:#fff; font-size:15px; line-height:1.6; }
+    .chain-proof { margin-top:20px; padding:16px 18px; border-radius:14px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03); }
+    .chain-proof.ok { border-color:rgba(34,197,94,.3); background:rgba(34,197,94,.05); }
+    .chain-proof.bad { border-color:rgba(239,68,68,.3); background:rgba(239,68,68,.05); }
+    .chain-proof.warn { border-color:rgba(245,158,11,.3); background:rgba(245,158,11,.05); }
+    .chain-head { display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; font-size:13px; }
+    .chain-head span { color:rgba(255,255,255,.6); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+    .chain-note { margin:8px 0 14px; color:rgba(255,255,255,.65); font-size:12.5px; line-height:1.6; }
+    .chain-proof dt, .chain-proof dd { font-size:12.5px; }
+    .chain-proof a { color:#e8c06a; text-decoration:underline; text-underline-offset:3px; }
     .links { margin-top:28px; display:flex; gap:18px; flex-wrap:wrap; }
     .links a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
     @media (max-width:640px){ dl{grid-template-columns:1fr;} }
@@ -114,6 +123,34 @@
         if (!value) return '';
         return '<dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd>';
       }
+      function shortHash(h) {
+        var s = String(h || '');
+        return s.length > 24 ? s.slice(0, 12) + '…' + s.slice(-8) : s;
+      }
+      function extLink(text, url) {
+        if (!/^https?:\/\//i.test(String(url || ''))) return esc(text);
+        return '<a href="' + esc(url) + '" rel="noopener noreferrer" target="_blank">' + esc(text) + '</a>';
+      }
+      function chainProof(bc) {
+        if (!bc || !bc.enabled) return '';
+        if (!bc.anchored) {
+          return '<div class="chain-proof warn"><div class="chain-head"><strong>Blockchain anchor pending</strong><span>' + esc(bc.chain || 'Base') + '</span></div>' +
+            '<p class="chain-note">This credential is recorded in the TCC registry; the on-chain proof has not confirmed yet.</p></div>';
+        }
+        var state = bc.proof_state || 'pending';
+        var label = state === 'verified' ? 'On-chain proof verified' : state === 'revoked' ? 'Revoked on-chain' : 'On-chain record mismatch';
+        var cls = state === 'verified' ? 'ok' : state === 'revoked' ? 'bad' : 'warn';
+        var contractUrl = bc.explorer && bc.contract ? String(bc.explorer).replace(/\/+$/, '') + '/address/' + bc.contract : '';
+        var rows = row('Network', bc.chain) +
+          row('Contract', extLink(shortHash(bc.contract), contractUrl)) +
+          row('Block', bc.block_number ? '#' + bc.block_number : '') +
+          row('Anchor tx', extLink(shortHash(bc.anchor_tx), bc.explorer_url)) +
+          (bc.revoke_tx ? row('Revoke tx', extLink(shortHash(bc.revoke_tx), bc.revoke_explorer_url)) : '');
+        return '<div class="chain-proof ' + cls + '">' +
+          '<div class="chain-head"><strong>' + label + '</strong><span>' + esc(bc.chain || 'Base') + '</span></div>' +
+          '<p class="chain-note">Record hash ' + (bc.matched ? 'matches' : 'does not match') + ' the on-chain anchor. No personal details are stored on-chain.</p>' +
+          '<dl>' + rows + '</dl></div>';
+      }
       async function verify() {
         var id = (input.value || '').trim();
         if (!id) { out.className = 'result show'; out.innerHTML = '<div class="badge warn">Certificate ID required</div><p class="muted">Enter the certificate ID to verify.</p>'; return; }
@@ -142,7 +179,8 @@
               row('Issue date', data.issued_at) +
               row('Expiry date', data.expires_at) +
               row('Status', status) +
-              '</dl>';
+              '</dl>' +
+              chainProof(data.blockchain);
             if (!valid) html += '<p class="muted">This credential record exists but is not currently valid.</p>';
           }
           out.innerHTML = html;

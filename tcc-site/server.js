@@ -64,6 +64,7 @@ const REDIRECTS = new Map([
   ['/privacy-policy', '/privacy-policy/'],
   ['/terms-of-service', '/terms-of-service/'],
   ['/login', '/login/'],
+  ['/resume', '/resume/'],
   ['/verify', '/verify/'],
   ['/ai-courses-for', '/ai-courses-for/'],
   ['/vybeclub', '/100-club/'],
@@ -310,6 +311,32 @@ async function serveMockApi(req, res, url) {
     return worksimJson(req, res, 200, pack);
   }
 
+  /* Member LMS launch: requires TCC session, then redirects to Moodle (or a
+     coming-soon page until the VPS is connected). */
+  if (route === 'lms/launch' && (method === 'GET' || method === 'POST')) {
+    const member = mockCurrentMember(req);
+    if (!member) {
+      res.writeHead(302, { Location: '/login/?next=%2Fapi%2Flms%2Flaunch', 'Cache-Control': 'no-store', ...SECURITY_HEADERS });
+      return res.end();
+    }
+    const base = String(process.env.MOODLE_BASE_URL || process.env.TCC_LMS_URL || '').replace(/\/+$/, '');
+    const dest = base
+      ? (process.env.MOODLE_OIDC_ISSUER ? `${base}/auth/oidc/` : `${base}/login/index.php`)
+      : '/lms/?status=coming-soon';
+    res.writeHead(302, { Location: dest, 'Cache-Control': 'no-store', ...SECURITY_HEADERS });
+    return res.end();
+  }
+
+  /* Local-dev Resume -> Portfolio API (in-memory, no seeded portfolios).
+     Production uses the Neon-backed functions in api/resume and api/portfolio. */
+  if (route.startsWith('resume/') || route === 'portfolio') {
+    return require('./lib/resume-local.cjs').handle(req, res, url, {
+      securityHeaders: SECURITY_HEADERS,
+      members: MOCK.members,
+      mockCurrentMember,
+    });
+  }
+
   /* Local-dev certificate registry / LMS integration scaffold.
      Production uses the Neon-backed Vercel functions in api/certificates and api/lms. */
   if (route.startsWith('certificates/') || route.startsWith('lms/')) {
@@ -422,6 +449,13 @@ const server = http.createServer((req, res) => {
     res.writeHead(400, SECURITY_HEADERS);
     res.end('Bad request');
     return;
+  }
+
+  /* Published portfolio pages are rendered by the shared portfolio renderer.
+     Production maps /portfolio/:slug to api/portfolio.js via vercel.json. */
+  if (url === '/portfolio' || url.startsWith('/portfolio/')) {
+    const slug = url.replace(/^\/portfolio\/?/, '').replace(/\/+$/, '');
+    return require('./lib/resume-local.cjs').servePortfolio(req, res, slug, { members: MOCK.members });
   }
 
   const resolved = path.resolve(PUBLIC, `.${url.endsWith('/') ? url + 'index.html' : url}`);

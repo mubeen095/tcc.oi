@@ -5,10 +5,12 @@
   "scripts": {
     "db:setup": "node scripts/schema.js",
     "db:setup:lms": "node scripts/schema-lms.js",
+    "db:setup:resume": "node scripts/schema-resume.js",
     "lms:sync": "node scripts/lms-sync.mjs",
     "lms:sync:dry": "node scripts/lms-sync.mjs --dry-run",
     "lms:evidence:cleanup": "node scripts/lms-evidence-cleanup.mjs",
-
+    "chain:deploy": "node scripts/chain-deploy.mjs",
+    "chain:anchor": "node scripts/blockchain-anchor.mjs",
     "build:certs": "node scripts/build-certs.js",
     "build:industries": "node scripts/build-industry-pages.js",
     "build:prep": "node scripts/build-prep-pages.js",
@@ -48,6 +50,12 @@
     "build:cert-plus": "node scripts/build-cert-plus-pages.js && node scripts/build-home-courses.mjs"
   },
   "dependencies": {
-    "@vercel/postgres": "^0.10.0"
+    "@vercel/postgres": "^0.10.0",
+    "mammoth": "^1.13.1",
+    "pdf-parse": "^2.4.5",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "solc": "^0.8.26"
   }
 }

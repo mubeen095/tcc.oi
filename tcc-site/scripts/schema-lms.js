@@ -256,6 +256,31 @@ async function main() {
   `;
 
   await sql`
+    CREATE TABLE IF NOT EXISTS tcc_blockchain_anchors (
+      id BIGSERIAL PRIMARY KEY,
+      certificate_id BIGINT NOT NULL REFERENCES tcc_certificates(id) ON DELETE CASCADE,
+      chain_id INT NOT NULL,
+      chain_name TEXT NOT NULL DEFAULT 'base',
+      contract_address TEXT NOT NULL,
+      cert_key TEXT NOT NULL,
+      record_hash TEXT NOT NULL,
+      anchor_status TEXT NOT NULL DEFAULT 'pending',
+      anchor_tx_hash TEXT,
+      anchor_block_number BIGINT,
+      anchored_at TIMESTAMPTZ,
+      revoke_status TEXT NOT NULL DEFAULT 'not_required',
+      revoke_tx_hash TEXT,
+      revoke_block_number BIGINT,
+      revoked_at TIMESTAMPTZ,
+      attempts INT NOT NULL DEFAULT 0,
+      last_error TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (certificate_id, chain_id)
+    )
+  `;
+
+  await sql`
     CREATE TABLE IF NOT EXISTS tcc_api_idempotency_keys (
       key TEXT PRIMARY KEY,
       scope TEXT NOT NULL,
@@ -285,6 +310,7 @@ async function main() {
   await sql`CREATE INDEX IF NOT EXISTS tcc_evidence_attempt_idx ON tcc_evidence_objects (attempt_id, created_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS tcc_sync_runs_started_idx ON tcc_lms_sync_runs (started_at DESC)`;
   await sql`CREATE INDEX IF NOT EXISTS tcc_deliveries_cert_idx ON tcc_certificate_deliveries (certificate_id)`;
+  await sql`CREATE INDEX IF NOT EXISTS tcc_chain_anchor_status_idx ON tcc_blockchain_anchors (anchor_status, revoke_status, updated_at DESC)`;
 
   console.log('Done. Additive TCC LMS/cert tables are ready.');
 }

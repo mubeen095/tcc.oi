@@ -185,7 +185,7 @@
             return;
           }
           var m = data.member;
-          var adminCta = m.role === 'admin' ? '<a class="btn btn-ghost" href="/admin/">Admin Panel</a>' : '';
+          var adminCta = m.role === 'admin' ? '<a class="btn btn-ghost" href="/admin/">Admin Panel</a><a class="btn btn-ghost" href="/admin/lms/">LMS Ops</a>' : '';
           view.innerHTML =
             '<div class="dash">' +
               '<div class="eyebrow">Member Dashboard</div>' +
@@ -197,8 +197,10 @@
                 '<div class="card"><h3>Member ID</h3><div class="val">#' + esc(m.id) + '</div></div>' +
                 '<div class="card"><h3>Status</h3><div class="val" style="color:#4DDF8D">Active</div></div>' +
               '</div>' +
+              '<div class="card" style="margin-top:16px"><h3>Learning portal (LMS)</h3><div class="val" style="margin-bottom:14px">Access your courses, exams, and certificates in the TCC learning portal. Use the same TCC member account.</div><div class="actions" style="margin-top:0"><a class="btn btn-primary" id="lmsLaunch" href="/api/lms/launch">Continue to LMS</a><a class="btn btn-ghost" href="/verify/">Verify a certificate</a></div><p class="sub" id="lmsNote" style="margin-top:12px;font-size:12px">LMS hosting will be connected when the VPS is provisioned. Once connected, this button will take you to the live learning portal (SSO can be enabled after Moodle OIDC is configured).</p></div>' +
+              '<div class="card" style="margin-top:16px"><h3>Resume &amp; portfolio</h3><div class="val" style="margin-bottom:14px">Turn your resume into a hosted portfolio page with your projects, experience, skills and verified TCC certificates.</div><div class="actions" style="margin-top:0"><a class="btn btn-primary" href="/resume/">Build your portfolio</a></div></div>' +
               '<div class="actions">' +
-                '<a class="btn btn-primary" href="/100-club/">Visit 100 Club</a>' +
+                '<a class="btn btn-ghost" href="/100-club/">Visit 100 Club</a>' +
                 '<a class="btn btn-ghost" href="/cert-plus/">CERT+</a>' + adminCta +
                 '<button class="btn btn-ghost danger" id="logoutBtn">Sign Out</button>' +
               '</div>' +

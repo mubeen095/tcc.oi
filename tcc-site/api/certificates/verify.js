@@ -1,4 +1,5 @@
 const { sql, json, readJson, hashIp, safeText, publicCertificate, audit } = require('../_lms');
+const { blockchainView } = require('../_chain-store');
 
 async function lookup(publicId) {
   const { rows } = await sql`
@@ -55,7 +56,9 @@ async function handler(req, res) {
       details: { result: cert.status },
       ipHash: hashIp(req),
     });
-    return json(res, 200, { ok: true, ...cert });
+    let blockchain = { enabled: false, anchored: false };
+    try { blockchain = await blockchainView(row, { live: true }); } catch { /* chain outage never breaks verification */ }
+    return json(res, 200, { ok: true, ...cert, blockchain });
   } catch (e) {
     return json(res, 503, { ok: false, error: 'Verification service unavailable' });
   }

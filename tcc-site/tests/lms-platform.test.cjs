@@ -81,6 +81,18 @@ test('private R2 presigner uses SigV4 and never embeds the secret key', () => {
   assert.doesNotMatch(signed.url, /super-secret-key-do-not-leak/);
   assert.equal(signed.expiresSeconds, 120);
   assert.throws(() => presignR2({ key: '../escape', env }), /Invalid object key/);
+  const minioEnv = {
+    R2_ENDPOINT: 'http://minio:9000',
+    R2_REGION: 'us-east-1',
+    R2_ACCESS_KEY_ID: 'access-key-id',
+    R2_SECRET_ACCESS_KEY: 'super-secret-key-do-not-leak',
+    R2_BUCKET: 'tcc-private-evidence',
+  };
+  assert.equal(r2Configured(minioEnv), true);
+  const minio = presignR2({ method: 'PUT', key: 'evidence/ev-2/snapshot.jpg', contentType: 'image/jpeg', env: minioEnv });
+  assert.match(minio.url, /^http:\/\/minio:9000\/tcc-private-evidence\/evidence\/ev-2\/snapshot\.jpg\?/);
+  assert.match(minio.url, /X-Amz-Credential=access-key-id(?:%2F|\/)[0-9]{8}(?:%2F|\/)us-east-1(?:%2F|\/)s3(?:%2F|\/)aws4_request/);
+  assert.doesNotMatch(minio.url, /super-secret-key-do-not-leak/);
 });
 
 test('Moodle sync handler requires signed service auth and rejects unknown actions', async () => {

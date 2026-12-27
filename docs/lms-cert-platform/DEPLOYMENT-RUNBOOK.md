@@ -80,6 +80,7 @@ Timestamp tolerance: 5 minutes. Direct `x-tcc-service-token` equality also accep
 2. Issue (`/api/certificates/admin` or eligibility): non-sequential `TCC-CERT-XXXX-XXXX-XXXX` ID, idempotent per recipient/course/title/date, status history + audit log.
 3. Public `/verify/` (`/api/certificates/verify`): looks up only safe public fields (`recipient_name`, `certification_title`, `course_name`, `issuer_name`, `issued_at`, `expires_at`, `status`, `valid`); never exposes email, score, hash, or internal IDs. Revoked certificates report `valid: false`.
 4. Verification events are logged with hashed IP (no raw PII).
+5. Optional Base L2 on-chain anchoring: see `docs/lms-cert-platform/BLOCKCHAIN.md`. When `CHAIN_ENABLED=1`, `/api/certificates/verify` adds a `blockchain` object with `pending | verified | mismatch | revoked` proof state and explorer links; `npm run chain:deploy` deploys the contract and `npm run chain:anchor` retries queued anchors/revocations.
 
 ## 7. Evidence privacy
 - Browser/Moodle proctor events → `/api/lms/sync` (`record_proctor_event`).

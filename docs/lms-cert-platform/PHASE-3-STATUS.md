@@ -44,8 +44,16 @@ Never drops/alters `members`, `sessions`, `submissions`, `otp_challenges`.
 ### Motion/test unblocking (pre-existing failures resolved)
 Shared DS CSS/JS, Projects CSS/JS, and Assessment progressive motion layers now pass `tests/site-motion.test.cjs` and `tests/assessment-page.test.cjs` with reduced-motion, print, keyboard-focus, and no double-animation guarantees.
 
+### Base L2 on-chain certificate anchoring (new)
+- `contracts/TccCertificateRegistry.sol` — owner-only, non-upgradeable hash registry (`anchor`, `revoke`, `verify`); no PII on-chain.
+- `lib/cert-hash.cjs` — canonical record hash shared by issuance, anchoring, and verification.
+- `api/_chain.js` (`viem`) + `api/_chain-store.js` — server-side anchoring/revocation adapter and retry queue; disabled cleanly without env vars; chain outages never break issuance or verification.
+- `tcc_blockchain_anchors` additive table in `scripts/schema-lms.js`; hooks in `api/_cert-issue.js`, `api/certificates/admin.js`, `api/certificates/verify.js`; on-chain proof card in `public/verify/index.html` and status notices in `/admin/lms/`.
+- `scripts/chain-deploy.mjs` (`npm run chain:deploy`), `scripts/blockchain-anchor.mjs` (`npm run chain:anchor`), env template in `.env.deploy.example`, docs in `BLOCKCHAIN.md`.
+- `tests/blockchain.test.cjs` — Solidity compile + ABI parity, hash tamper detection, config/key safety, queue lifecycle, mismatch/revocation states, schema safety.
+
 ## Validation results
-- `npm test`: **44/44 pass**.
+- `npm test`: **50/50 pass**.
 - `node scripts/build-sitemap.mjs` + `node scripts/audit-seo.mjs`: **0 problems** (764 pages, 695 sitemap URLs).
 - `npm run verify:brand`: OK.
 - `npm run preflight`: **9 ok · 3 warnings · 1 problem** — the sole remaining problem is the local absence of `POSTGRES_URL` (expected until Neon env is supplied); homepage cohort line and viewport `viewport-fit=cover` are fixed.

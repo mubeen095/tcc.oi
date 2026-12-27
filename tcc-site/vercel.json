@@ -236,6 +236,22 @@
   ],
   "rewrites": [
     {
+      "source": "/resume/",
+      "destination": "/resume/index.html"
+    },
+    {
+      "source": "/resume",
+      "destination": "/resume/index.html"
+    },
+    {
+      "source": "/portfolio/:slug/",
+      "destination": "/api/portfolio?slug=:slug"
+    },
+    {
+      "source": "/portfolio/:slug",
+      "destination": "/api/portfolio?slug=:slug"
+    },
+    {
       "source": "/become-a-member/",
       "destination": "/become-a-member/index.html"
     },

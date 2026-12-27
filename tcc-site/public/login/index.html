@@ -279,7 +279,10 @@
           if (!r.ok) throw new Error(r.data.error || 'Request failed');
           status.className = 'status ok';
           status.textContent = mode === 'signin' ? 'Welcome back.' : 'Account created. Welcome.';
-          setTimeout(function () { window.location.href = '/member'; }, 700);
+          var params = new URLSearchParams(window.location.search);
+          var next = params.get('next') || '';
+          var dest = (next.charAt(0) === '/' && next.charAt(1) !== '/') ? next : '/member/';
+          setTimeout(function () { window.location.href = dest; }, 700);
         }).catch(function (err) {
           status.className = 'status err';
           status.textContent = err.message;
