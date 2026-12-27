@@ -28,6 +28,8 @@ const EXCLUDE_PREFIXES = [
   '/admin',
   '/member',
   '/login',
+  '/resume',
+  '/lms',
   '/100-club/app',
   '/projects',
   '/enrol/paid',

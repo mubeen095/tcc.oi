@@ -7,7 +7,12 @@ function extractSlug(req) {
   const url = String(req.url || '');
   const pathOnly = url.split('?')[0];
   const m = /^\/api\/portfolio\/([^/]+)\/?$/.exec(pathOnly);
-  return m ? decodeURIComponent(m[1]) : '';
+  if (!m) return '';
+  try {
+    return decodeURIComponent(m[1]);
+  } catch (_) {
+    return '';
+  }
 }
 
 function scriptHash(html) {
@@ -20,7 +25,7 @@ function sendHtml(req, res, status, html, { noindex = false } = {}) {
   const hash = scriptHash(html);
   const csp = [
     "default-src 'none'",
-    "style-src 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
     `script-src ${hash ? `'sha256-${hash}'` : "'none'"}`,
     "img-src 'self' data:",
     "font-src 'self'",

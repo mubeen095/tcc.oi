@@ -26,8 +26,11 @@
     <meta name="theme-color" content="#000000" />
     <meta property="og:title" content="Resume to Portfolio Builder | The Coding Company" />
     <meta property="og:description" content="Turn your resume into a live portfolio with original TCC layouts and verified certificates." />
+    <meta property="og:url" content="https://thecodingcompany.io/resume/" />
     <meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://thecodingcompany.io/resume/" />
+    <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,8 +40,9 @@
     <link rel="stylesheet" href="/assets/css/tcc-site-shell.css" />
     <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
     <link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261227a" />
-    <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
     <link rel="stylesheet" href="/assets/css/tcc-resume.css?v=20261228a" />
+  <!-- TCC unified sidebar -->
+  <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
   </head>
   <body class="tcc-has-shell">
     <a class="tcc-site-skip" href="#rsApp">Skip to content</a>
@@ -55,6 +59,7 @@
         <a href="/prep+/companies/" class="tcc-sidebar-link" data-nav="prep"><span class="tcc-sidebar-label">Prep+</span></a>
         <a href="/domains/" class="tcc-sidebar-link" data-nav="domains"><span class="tcc-sidebar-label">Domains</span></a>
         <a href="/assessment/" class="tcc-sidebar-link" data-nav="assessment"><span class="tcc-sidebar-label">Assessment</span></a>
+        <a href="/resume/" class="tcc-sidebar-link active" data-nav="resume" aria-current="page"><span class="tcc-sidebar-label">Resume</span></a>
       </nav>
       <div class="tcc-sidebar-bottom">
         <a href="/webinars/" class="tcc-sidebar-webinars" data-nav="webinars"><span class="tcc-sidebar-label">Webinars</span></a>
@@ -88,7 +93,8 @@
     <script src="/assets/js/tcc-site-shell.js"></script>
     <script src="/assets/js/tcc-design-system.js?v=20261227b" defer></script>
     <script src="/assets/js/tcc-gold-theme.js?v=20261221h" defer></script>
-    <script src="/assets/js/tcc-sidebar.js?v=20261227a"></script>
     <script src="/assets/js/tcc-resume-builder.js?v=20261228a" defer></script>
+  <!-- TCC unified sidebar: active state, collapse and React rail -->
+  <script src="/assets/js/tcc-sidebar.js?v=20261228a"></script>
   </body>
 </html>

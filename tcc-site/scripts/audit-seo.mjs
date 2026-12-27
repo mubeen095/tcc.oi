@@ -21,6 +21,8 @@ const PRIVATE_PREFIXES = [
   '/admin',
   '/member',
   '/login',
+  '/resume',
+  '/lms',
   '/100-club/app',
   '/enrol/paid',
   '/worksim/studio',

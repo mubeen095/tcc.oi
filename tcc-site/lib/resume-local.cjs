@@ -216,7 +216,7 @@ function sendHtml(req, res, status, html, { noindex = false } = {}) {
   const hash = scriptHash(html);
   const csp = [
     "default-src 'none'",
-    "style-src 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
     `script-src ${hash ? `'sha256-${hash}'` : "'none'"}`,
     "img-src 'self' data:",
     "font-src 'self'",

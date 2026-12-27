@@ -532,6 +532,13 @@ test('routing, page markup and integration links are present', () => {
   assert.ok(page.includes('/assets/css/tcc-resume.css'));
   assert.ok(page.includes('id="rsApp"'));
   assert.ok(!page.includes('Portcraft'));
+  assert.ok(page.includes('class="tcc-sidebar-link active" data-nav="resume"'));
+
+  const sidebar = require(path.join(ROOT, 'scripts/tcc-sidebar.cjs'));
+  assert.deepStrictEqual(sidebar.PRIMARY.at(-1), { key: 'resume', href: '/resume/', label: 'Resume' });
+  assert.equal(sidebar.activeKeyFor('/resume/'), 'resume');
+  const sidebarJs = fs.readFileSync(path.join(ROOT, 'public/assets/js/tcc-sidebar.js'), 'utf8');
+  assert.ok(sidebarJs.includes("{ key: 'resume', href: '/resume/', label: 'Resume' }"));
 
   const member = fs.readFileSync(path.join(ROOT, 'public/member/index.html'), 'utf8');
   assert.ok(member.includes('href="/resume/"'));

@@ -42,6 +42,9 @@ public page at `/portfolio/<slug>/` instantly.
   only (no executable scripts) and `noindex` when requested.
 - **Privacy controls** — hide email, hide phone, hide certificates, search
   engines `noindex`, and built-with badge toggle.
+- **Navigation** — the shared TCC sidebar includes a Resume item linking to
+  `/resume/`, with active state on the builder route; generated React shells
+  mount the same item via `tcc-sidebar.js`.
 
 ## Data model (additive only)
 
@@ -100,7 +103,7 @@ resets when the server restarts and no portfolios are seeded.
   are rejected.
 - Renderer escapes every field, allows only `http(s)` URLs and `mailto:`/`tel:`
   generated from validated values, and emits no executable scripts. A strict
-  CSP is sent on public pages: `default-src 'none'`, `style-src 'unsafe-inline'`,
+  CSP is sent on public pages: `default-src 'none'`, `style-src 'self' 'unsafe-inline'`,
   `script-src 'sha256-<jsonld-hash>'`, `img-src 'self' data:`, `font-src 'self'`,
   `base-uri 'none'`, `form-action 'none'`, `frame-ancestors 'none'`.
 - Publish validation requires a name plus at least one content section.

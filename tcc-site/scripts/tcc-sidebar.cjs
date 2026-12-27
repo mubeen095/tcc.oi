@@ -20,6 +20,7 @@ const PRIMARY = [
   { key: 'prep', href: '/prep+/companies/', label: 'Prep+' },
   { key: 'domains', href: '/domains/', label: 'Domains' },
   { key: 'assessment', href: '/assessment/', label: 'Assessment' },
+  { key: 'resume', href: '/resume/', label: 'Resume' },
 ];
 
 const BOTTOM = [
@@ -37,6 +38,7 @@ const ROUTES = [
   ['roadmaps', (p) => p === '/roadmaps' || p.startsWith('/roadmaps/')],
   ['blog', (p) => p === '/blog' || p.startsWith('/blog/')],
   ['assessment', (p) => p === '/assessment' || p.startsWith('/assessment/')],
+  ['resume', (p) => p === '/resume' || p.startsWith('/resume/')],
   ['webinars', (p) => p === '/webinars' || p.startsWith('/webinars/')],
   ['login', (p) => p === '/login' || p.startsWith('/login/')],
 ];

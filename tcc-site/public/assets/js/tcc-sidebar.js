@@ -19,12 +19,9 @@
     { key: 'home', href: '/', label: 'Home' },
     { key: 'cert-plus', href: '/cert-plus/', label: 'CERT+' },
     { key: 'prep', href: '/prep+/companies/', label: 'Prep+' },
-    { key: 'placement', href: '/placement/', label: 'Placement' },
-    { key: 'projects', href: '/projects/', label: 'Projects' },
     { key: 'domains', href: '/domains/', label: 'Domains' },
-    { key: 'roadmaps', href: '/roadmaps/', label: 'Roadmaps' },
-    { key: 'blog', href: '/blog/', label: 'Blog' },
     { key: 'assessment', href: '/assessment/', label: 'Assessment' },
+    { key: 'resume', href: '/resume/', label: 'Resume' },
   ];
   var BOTTOM = [
     { key: 'webinars', href: '/webinars/', label: 'Webinars', cls: 'tcc-sidebar-webinars' },
@@ -40,6 +37,7 @@
     ['roadmaps', function (p) { return p === '/roadmaps' || p.indexOf('/roadmaps/') === 0; }],
     ['blog', function (p) { return p === '/blog' || p.indexOf('/blog/') === 0; }],
     ['assessment', function (p) { return p === '/assessment' || p.indexOf('/assessment/') === 0; }],
+    ['resume', function (p) { return p === '/resume' || p.indexOf('/resume/') === 0; }],
     ['webinars', function (p) { return p === '/webinars' || p.indexOf('/webinars/') === 0; }],
     ['login', function (p) { return p === '/login' || p.indexOf('/login/') === 0; }],
   ];

@@ -73,6 +73,7 @@
     dirty: false,
     saving: false,
     saveTimer: null,
+    editVersion: 0,
     previewTimer: null,
     previewSeq: 0,
     importBusy: false,
@@ -555,7 +556,7 @@
 
   function runPreview() {
     var seq = ++state.previewSeq;
-    var payload = { data: state.data, config: state.config };
+    var payload = { data: cleanDataForSave(), config: state.config };
     return jsonPost('/api/resume/preview', 'POST', payload).then(function (res) {
       if (seq !== state.previewSeq) return;
       state.lastPreviewHtml = res.html || '';
@@ -592,6 +593,7 @@
   }
 
   function markDirty() {
+    state.editVersion++;
     state.dirty = true;
     setSaveState();
     if (state.saveTimer) clearTimeout(state.saveTimer);
@@ -602,19 +604,24 @@
     if (state.saving) return Promise.resolve();
     if (state.saveTimer) { clearTimeout(state.saveTimer); state.saveTimer = null; }
     state.saving = true;
+    var version = state.editVersion;
     setSaveState();
     var payload = { data: cleanDataForSave(), config: state.config };
     return jsonPost('/api/resume/profile', 'PUT', payload).then(function (res) {
       state.saving = false;
-      state.dirty = false;
-      if (res.draft) {
-        state.data = res.draft.data ? hydrateData(res.draft.data) : state.data;
-        state.config = res.draft.config || state.config;
+      var stillCurrent = version === state.editVersion;
+      if (stillCurrent) {
+        state.dirty = false;
+        if (res.draft) {
+          state.data = res.draft.data ? hydrateData(res.draft.data) : state.data;
+          state.config = res.draft.config || state.config;
+        }
       }
-      if (res.check) state.check = res.check;
+      if (stillCurrent && res.check) state.check = res.check;
       if (Array.isArray(res.certificates)) state.certificates = res.certificates;
       setSaveState();
       if (!silent) setNote('Draft saved.', 'ok');
+      if (!stillCurrent) saveSoon();
     }).catch(function (err) {
       state.saving = false;
       state.dirty = true;
@@ -656,6 +663,7 @@
       state.importBusy = false;
       if (res.data) {
         state.data = hydrateData(res.data);
+        state.editVersion++;
         state.dirty = true;
         state.tab = 'content';
         setNote('Resume imported from ' + (res.meta && res.meta.filename ? res.meta.filename : 'your file') + '. Review each field below before publishing.', 'ok');
@@ -755,6 +763,7 @@
     var cfg = el.getAttribute('data-config');
     if (cfg) {
       state.config[cfg] = el.value;
+      state.editVersion++;
       state.dirty = true;
       setSaveState();
       schedulePreview();
@@ -765,6 +774,7 @@
     if (setting) {
       state.config.settings = state.config.settings || {};
       state.config.settings[setting] = el.checked;
+      state.editVersion++;
       state.dirty = true;
       setSaveState();
       schedulePreview();
@@ -821,6 +831,7 @@
     }
     if (action === 'template') {
       state.config.templateId = btn.getAttribute('data-id');
+      state.editVersion++;
       state.dirty = true;
       setSaveState();
       renderTab();
@@ -830,6 +841,7 @@
     }
     if (action === 'palette') {
       state.config.colorPalette = btn.getAttribute('data-id');
+      state.editVersion++;
       state.dirty = true;
       setSaveState();
       renderTab();
@@ -842,6 +854,7 @@
       if (!NEW_ITEM[listName]) return;
       if (!Array.isArray(state.data[listName])) state.data[listName] = [];
       state.data[listName].push(NEW_ITEM[listName]());
+      state.editVersion++;
       state.dirty = true;
       setSaveState();
       renderTab();
@@ -854,6 +867,7 @@
       var idx = Number(btn.getAttribute('data-index'));
       if (!Array.isArray(state.data[ln]) || !Number.isInteger(idx)) return;
       state.data[ln].splice(idx, 1);
+      state.editVersion++;
       state.dirty = true;
       setSaveState();
       renderTab();

@@ -44,7 +44,7 @@ const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode 
 const jsTheme = '/assets/js/tcc-theme.js';
 const jsDesign = '/assets/js/tcc-design-system.js?v=20261227b';
 const jsGold = '/assets/js/tcc-gold-theme.js?v=20261221h';
-const jsSidebar = '/assets/js/tcc-sidebar.js?v=20261227a';
+const jsSidebar = '/assets/js/tcc-sidebar.js?v=20261228a';
 
 const sidebarCssComment = '<!-- TCC unified sidebar -->';
 const sidebarJsComment = '<!-- TCC unified sidebar: active state, collapse and React rail -->';
