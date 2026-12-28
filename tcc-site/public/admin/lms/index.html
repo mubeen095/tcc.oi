@@ -46,6 +46,20 @@
     [hidden] { display:none !important; }
     @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
   </style>
+
+/* ── TCC: disable all scroll/reveal animations globally ── */
+html { scroll-behavior: auto !important; }
+.tcc-ds-reveal-pending, .tcc-pj-reveal-pending, .assess-reveal-pending,
+.tcc-ds-reveal-in, .tcc-pj-reveal-in, .assess-reveal-in,
+.reveal-pending, .reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  visibility: visible !important;
+  transition: none !important;
+  animation: none !important;
+}
+
 </head>
 <body data-tcc-no-motion>
   <div class="wrap">
