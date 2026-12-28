@@ -92,6 +92,52 @@ function withSidebarAssets(html) {
   return next;
 }
 
+/**
+ * Disable scroll/reveal animations globally and keep all reveal-targeted
+ * content visible. Emitted as a real <style> element (never raw text in <head>,
+ * which browsers render as visible page text).
+ */
+const motionOverrideId = 'tcc-no-motion-override';
+const motionOverrideCss = `/* TCC: disable scroll/reveal animations globally and keep content visible */
+html { scroll-behavior: auto !important; }
+.tcc-ds-reveal-pending, .tcc-ds-reveal-in,
+.tcc-pj-reveal-pending, .tcc-pj-reveal-in,
+.assess-reveal-pending, .assess-reveal-in,
+.reveal-pending, .reveal-in, .reveal,
+[data-aos] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  transition: none !important;
+  animation: none !important;
+}`;
+
+/**
+ * Remove leaked raw CSS text and/or any previous motion-override <style> block.
+ */
+function stripMotionOverride(html) {
+  let next = html.replace(
+    /[ \t]*<style[^>]*id=["']tcc-no-motion-override["'][^>]*>[\s\S]*?<\/style>[ \t]*\r?\n?/gi,
+    ''
+  );
+  next = next.replace(
+    /[ \t]*\/\*\s*──\s*TCC:\s*disable all scroll\/reveal animations globally\s*──\s*\*\/[\s\S]*?\.reveal-pending,\s*\.reveal-in\s*\{[\s\S]*?\}\s*(?:\r?\n)?/g,
+    ''
+  );
+  return next;
+}
+
+function withMotionOverride(html) {
+  let next = stripMotionOverride(html);
+  if (next.toLowerCase().indexOf('</head>') === -1) return next;
+  next = insertBeforeClosingTag(next, '</head>', (pad) =>
+    `${pad}<style id="${motionOverrideId}">\n${motionOverrideCss}\n${pad}</style>\n`
+  );
+  return next;
+}
+
 const jsTag = `<!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="${jsTheme}" defer></script>
     <!-- TCC design system: connected-dot rail, reveal and card motion -->
@@ -181,7 +227,7 @@ function withTheme(html) {
     }
   }
 
-  return withSidebarAssets(html);
+  return withMotionOverride(withSidebarAssets(html));
 }
 
 module.exports = {
@@ -201,5 +247,8 @@ module.exports = {
   jsSidebar,
   hasSidebar,
   withSidebarAssets,
+  withMotionOverride,
+  motionOverrideId,
+  motionOverrideCss,
   withTheme,
 };

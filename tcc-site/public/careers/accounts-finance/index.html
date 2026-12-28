@@ -143,19 +143,23 @@
 <!-- TCC unified sidebar -->
 <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
 
-/* ── TCC: disable all scroll/reveal animations globally ── */
+<style id="tcc-no-motion-override">
+/* TCC: disable scroll/reveal animations globally and keep content visible */
 html { scroll-behavior: auto !important; }
-.tcc-ds-reveal-pending, .tcc-pj-reveal-pending, .assess-reveal-pending,
-.tcc-ds-reveal-in, .tcc-pj-reveal-in, .assess-reveal-in,
-.reveal-pending, .reveal-in {
+.tcc-ds-reveal-pending, .tcc-ds-reveal-in,
+.tcc-pj-reveal-pending, .tcc-pj-reveal-in,
+.assess-reveal-pending, .assess-reveal-in,
+.reveal-pending, .reveal-in, .reveal,
+[data-aos] {
   opacity: 1 !important;
+  visibility: visible !important;
   transform: none !important;
   translate: none !important;
-  visibility: visible !important;
+  scale: 1 !important;
   transition: none !important;
   animation: none !important;
 }
-
+</style>
 </head>
 <body class="tcc-has-shell">
 <a class="tcc-site-skip" href="#main">Skip to content</a>
