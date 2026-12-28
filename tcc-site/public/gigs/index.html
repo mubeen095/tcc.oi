@@ -74,7 +74,7 @@
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html { background: #000000; }
-      body { background: #000000; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow: hidden; }
+      body { background: #000000; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow-y: auto; }
       button, input, select, textarea { font-family: inherit; }
       a { color: inherit; text-decoration: none; }
       h1, h2 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
@@ -86,7 +86,7 @@
       .loader.hide { opacity: 0; pointer-events: none; }
       .loader-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: italic; font-size: 22px; color: rgba(255,255,255,0.5); }
 
-      .app-shell { height: 100vh; height: 100dvh; overflow: hidden; display: flex; background: #000000; }
+      .app-shell { min-height: 100dvh; overflow: visible; display: flex; background: #000000; }
 
       .sidebar { display: none; width: 200px; min-height: 100%; padding: 24px 16px; flex-direction: column; flex-shrink: 0; border-right: 1px solid rgba(255,255,255,0.05); background: #000000; overflow-y: auto; overflow-x: hidden; }
       @media (min-width: 768px) { .sidebar { display: flex; } }
