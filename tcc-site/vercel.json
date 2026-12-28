@@ -1,6 +1,6 @@
 {
   "outputDirectory": "public",
-  "buildCommand": "npm test",
+  "buildCommand": "npm run build:projects && npm test",
   "redirects": [
     {
       "source": "/(.*)",

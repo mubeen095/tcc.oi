@@ -28,7 +28,7 @@
       if (io) io.unobserve(el);
     }
     function collect() {
-      return Array.prototype.slice.call(doc.querySelectorAll('.pj-hero .pj-container, .pj-hero, .pj-section, #pj-grid > .pj-card, .pj-card, .pj-metric, .pj-empty, .pj-footer-cta, .pj-toolbar, .pj-category-card'));
+      return Array.prototype.slice.call(doc.querySelectorAll('.pj-hero .pj-container, .pj-hero, .pj-section, .pj-grid > .pj-card, .pj-list > .pj-card, .pj-card, .pj-metric, .pj-empty, .pj-footer-cta, .pj-related, .pj-toolbar, .pj-category-card'));
     }
     function observe() {
       if (reduced() || !('IntersectionObserver' in window)) {
@@ -77,7 +77,7 @@
       });
       mo.observe(doc.body, { childList: true, subtree: true });
     }
-    if (mq.addEventListener) mq.addEventListener('change', function () { refresh(); });
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (reduced()) refresh(); else refresh(); });
     else if (mq.addListener) mq.addListener(function () { refresh(); });
     window.__tccProjectMotion = { refresh: refresh, reduced: reduced };
     return window.__tccProjectMotion;
@@ -223,7 +223,6 @@
     if (empty) empty.hidden = visible !== 0;
     syncTiles();
     if (writeUrl !== false) syncUrl();
-    if (window.__tccProjectMotion && window.__tccProjectMotion.refresh) window.__tccProjectMotion.refresh();
   }
 
   function setCategory(value, scroll) {
