@@ -158,6 +158,20 @@ footer.site .legal-line{color:var(--muted2);line-height:1.8;border-top:1px solid
 <link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261227a" />
 <!-- TCC unified sidebar -->
 <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+
+/* ── TCC: disable all scroll/reveal animations globally ── */
+html { scroll-behavior: auto !important; }
+.tcc-ds-reveal-pending, .tcc-pj-reveal-pending, .assess-reveal-pending,
+.tcc-ds-reveal-in, .tcc-pj-reveal-in, .assess-reveal-in,
+.reveal-pending, .reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  visibility: visible !important;
+  transition: none !important;
+  animation: none !important;
+}
+
 </head>
 <body class="tcc-has-shell">
   <a class="tcc-site-skip" href="#main-content">Skip to content</a>

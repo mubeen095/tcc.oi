@@ -64,7 +64,21 @@
     <meta name="twitter:url" content="https://thecodingcompany.io/enrol/paid/" />
       <meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />
       <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
-  </head>
+  
+/* ── TCC: disable all scroll/reveal animations globally ── */
+html { scroll-behavior: auto !important; }
+.tcc-ds-reveal-pending, .tcc-pj-reveal-pending, .assess-reveal-pending,
+.tcc-ds-reveal-in, .tcc-pj-reveal-in, .assess-reveal-in,
+.reveal-pending, .reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  visibility: visible !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+</head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 

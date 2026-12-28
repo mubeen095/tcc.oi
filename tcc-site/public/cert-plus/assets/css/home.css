@@ -29,7 +29,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{scroll-behavior: auto-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body{
   margin:0;padding-top:var(--header-h);
   font-family:'Gilroy',system-ui,-apple-system,'Segoe UI',sans-serif;

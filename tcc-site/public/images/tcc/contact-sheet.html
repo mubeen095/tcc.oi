@@ -63,7 +63,21 @@
       <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
       <meta name="description" content="Internal TCC contact sheet for surreal AI imagery batch 01. Not an indexable landing page." />
   <meta name="robots" content="noindex, nofollow" />
-  </head>
+  
+/* ── TCC: disable all scroll/reveal animations globally ── */
+html { scroll-behavior: auto !important; }
+.tcc-ds-reveal-pending, .tcc-pj-reveal-pending, .assess-reveal-pending,
+.tcc-ds-reveal-in, .tcc-pj-reveal-in, .assess-reveal-in,
+.reveal-pending, .reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  visibility: visible !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+</head>
 <body>
 <header>
   <div class="kicker">The Coding Company · Surreal AI Visual Engine</div>

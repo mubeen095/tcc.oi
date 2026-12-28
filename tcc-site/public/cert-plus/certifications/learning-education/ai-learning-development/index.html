@@ -28,6 +28,20 @@
   <link rel="stylesheet" href="/cert-plus/assets/css/cert-plus.css" />
   <link rel="stylesheet" href="/cert-plus/assets/css/certifications.css" />
   <link rel="stylesheet" href="/cert-plus/assets/css/dark.css" />
+
+/* ── TCC: disable all scroll/reveal animations globally ── */
+html { scroll-behavior: auto !important; }
+.tcc-ds-reveal-pending, .tcc-pj-reveal-pending, .assess-reveal-pending,
+.tcc-ds-reveal-in, .tcc-pj-reveal-in, .assess-reveal-in,
+.reveal-pending, .reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  visibility: visible !important;
+  transition: none !important;
+  animation: none !important;
+}
+
 </head>
 <body class="cp-page">
   <header class="site-header">

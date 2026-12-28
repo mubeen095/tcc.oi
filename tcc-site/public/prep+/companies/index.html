@@ -523,7 +523,7 @@
     </script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+      html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: auto }
       body { background: #000000; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow-y: auto; }
       img { display: block; max-width: 100%; }
       a { color: inherit; text-decoration: none; }
@@ -1244,6 +1244,20 @@
 <link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261227a" />
 <!-- TCC unified sidebar -->
 <link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+
+/* ── TCC: disable all scroll/reveal animations globally ── */
+html { scroll-behavior: auto !important; }
+.tcc-ds-reveal-pending, .tcc-pj-reveal-pending, .assess-reveal-pending,
+.tcc-ds-reveal-in, .tcc-pj-reveal-in, .assess-reveal-in,
+.reveal-pending, .reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  visibility: visible !important;
+  transition: none !important;
+  animation: none !important;
+}
+
 </head>
   <body>
     <a class="skip-link" href="#prep-main">Skip to content</a>
