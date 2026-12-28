@@ -238,7 +238,7 @@ body.certplus-shell .ai-certification-build .section-title {
   list-style: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  scroll-behavior: smooth;
+  scroll-behavior: auto
 }
 .ai-certification-build .ai-architect-tab::-webkit-scrollbar { display: none; }
 .ai-certification-build .ai-architect-tab li {
