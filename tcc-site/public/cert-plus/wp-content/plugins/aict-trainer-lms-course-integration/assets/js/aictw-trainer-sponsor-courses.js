@@ -85,7 +85,7 @@
 
         var $message = $description.find('#' + messageId);
         if (!$message.length) {
-            $message = $('<div id="' + messageId + '" style="color:#cfa935;font-size:13px;margin-top:5px;line-height:14px;"></div>');
+            $message = $('<div id="' + messageId + '" style="color:#0064FF;font-size:13px;margin-top:5px;line-height:14px;"></div>');
             $description.append($message);
         }
 
@@ -476,7 +476,7 @@
 
 //         if (!jQuery('#' + messageId).length) {
 //             jQuery(certSelector).after(
-//                 `<div id="${messageId}" style="color:#cfa935;font-size:13px;margin-top:5px;line-height:14px;"></div>`
+//                 `<div id="${messageId}" style="color:#0064FF;font-size:13px;margin-top:5px;line-height:14px;"></div>`
 //             );
 //         }
 //         jQuery('#' + messageId).html(msg);

@@ -108,7 +108,7 @@ const ROUND_CSS = `
       .round-chip .rn-state { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
 
       .code-editor { width: 100%; min-height: 300px; background: #0b0d12; color: #e8e8e8; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13.5px; line-height: 1.6; resize: vertical; tab-size: 2; }
-      .code-editor:focus { outline: 2px solid rgba(231, 199, 102,0.6); outline-offset: 1px; }
+      .code-editor:focus { outline: 2px solid rgba(48, 150, 255,0.6); outline-offset: 1px; }
       .code-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
       .lang-select { background: #0b0d12; color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 11px 14px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12.5px; min-height: 44px; }
       .code-out { margin-top: 14px; padding: 16px 18px; border-radius: 12px; background: #0b0d12; border: 1px solid rgba(255,255,255,0.12); font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12.5px; color: rgba(255,255,255,0.82); white-space: pre-wrap; word-break: break-word; min-height: 48px; }
@@ -127,7 +127,7 @@ const ROUND_CSS = `
       .result-hero, #cpu { scroll-margin-top: 92px; }
 
       /* ── local resume and score status ── */
-      .cpu-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(231, 199, 102,0.34); background: rgba(60,120,255,0.10); color: rgba(255,255,255,0.84); font-size: 13.5px; line-height: 1.55; }
+      .cpu-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(48, 150, 255,0.34); background: rgba(60,120,255,0.10); color: rgba(255,255,255,0.84); font-size: 13.5px; line-height: 1.55; }
       .cpu-resume[hidden] { display: none; }
       .cpu-resume button { flex-shrink: 0; background: none; border: 1px solid rgba(255,255,255,0.22); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; cursor: pointer; }
       .cpu-resume button:hover { border-color: rgba(255,255,255,0.45); }
@@ -146,7 +146,7 @@ const ROUND_CSS = `
       html[data-theme="light"] .cpu-save.ok { color: #0f7a44; }
       html[data-theme="light"] .cpu-save.bad { color: #b42318; }
       html[data-theme="light"] .band-strong { background: rgba(15,122,68,0.10); border-color: rgba(15,122,68,0.45); color: #0f7a44; }
-      html[data-theme="light"] .band-competitive { background: rgba(207, 169, 53,0.10); border-color: rgba(207, 169, 53,0.45); color: #E7C766; }
+      html[data-theme="light"] .band-competitive { background: rgba(0, 100, 255,0.10); border-color: rgba(0, 100, 255,0.45); color: #7FB4FF; }
       html[data-theme="light"] .band-borderline { background: rgba(150,90,0,0.10); border-color: rgba(150,90,0,0.45); color: #8a5300; }
       html[data-theme="light"] .band-work { background: rgba(180,35,24,0.10); border-color: rgba(180,35,24,0.45); color: #b42318; }
 
@@ -154,14 +154,14 @@ const ROUND_CSS = `
       .result-score { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(46px, 8vw, 74px); line-height: 1; color: #fff; }
       .result-band { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border-radius: 999px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
       .band-strong { background: rgba(63,220,140,0.12); border: 1px solid rgba(63,220,140,0.5); color: #8fe8b6; }
-      .band-competitive { background: rgba(231, 199, 102,0.12); border: 1px solid rgba(231, 199, 102,0.5); color: #E7C766; }
+      .band-competitive { background: rgba(48, 150, 255,0.12); border: 1px solid rgba(48, 150, 255,0.5); color: #7FB4FF; }
       .band-borderline { background: rgba(255,196,96,0.12); border: 1px solid rgba(255,196,96,0.5); color: #ffd28a; }
       .band-work { background: rgba(255,120,120,0.12); border: 1px solid rgba(255,120,120,0.5); color: #ff9a9a; }
       .improve-list { display: grid; gap: 10px; margin-top: 18px; }
       .improve-item { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; background: rgba(255,255,255,0.03); }
       .improve-item .ii-t { font-weight: 700; color: #fff; font-size: 14.5px; }
       .improve-item .ii-s { color: rgba(255,255,255,0.62); font-size: 13.5px; flex: 1 1 220px; }
-      .improve-item a { color: #E7C766; font-size: 13px; }
+      .improve-item a { color: #7FB4FF; font-size: 13px; }
 
       @media (max-width: 767px) {
         .round-chip, .improve-item { padding: 16px; }
@@ -190,7 +190,7 @@ const ROUND_CSS = `
       .rc-save[aria-pressed="true"] { color: #05070c; background: #fff; border-color: #fff; }
       .rc-save:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
       html[data-theme="light"] .rc-save { color: rgba(10,10,10,0.7); border-color: rgba(10,10,10,0.2); background: #fff; }
-      html[data-theme="light"] .rc-save[aria-pressed="true"] { color: #fff; background: #CFA935; border-color: #CFA935; }
+      html[data-theme="light"] .rc-save[aria-pressed="true"] { color: #fff; background: #0064FF; border-color: #0064FF; }
 
       .starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
       .starter-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); text-decoration: none; color: inherit; transition: transform 0.28s cubic-bezier(0.2,0.9,0.3,1), border-color 0.28s ease; }

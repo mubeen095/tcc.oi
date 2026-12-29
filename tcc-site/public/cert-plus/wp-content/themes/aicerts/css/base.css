@@ -291,8 +291,8 @@
 }
 
 :root {
-  --primary-color: #CFA935;
-  --secondary-color: #CFA935;
+  --primary-color: #0064FF;
+  --secondary-color: #0064FF;
   --light-gray-color: #F3F4F6;
   --light-gray-color1: #e4e4e4;
   --black-color: #1C1F30;
@@ -301,10 +301,10 @@
   --grey-color-90: #F3F3F3;
   --white-color: #ffffff;
   --darkgrey-color: #171A24;
-  --hover-color: #BA982F;
+  --hover-color: #0057DE;
   --pure-black: #000000;
   --light-primary: #FDF9F0;
-  --gradiant-gold:linear-gradient(270deg, #CFA935 0%, #FAF59E 48.9%, #CFA935 99.8%);
+  --gradiant-gold:linear-gradient(270deg, #0064FF 0%, #FAF59E 48.9%, #0064FF 99.8%);
 
 }
 

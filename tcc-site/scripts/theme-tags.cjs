@@ -32,7 +32,7 @@ const twitterCard = '<meta name="twitter:card" content="summary_large_image" />'
 const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
 const cssPages = '/assets/css/tcc-theme-pages.css';
 const cssDesign = '/assets/css/tcc-design-system.css?v=20261227b';
-const cssGold = '/assets/css/tcc-gold-theme.css?v=20261227a';
+const cssGold = '/assets/css/tcc-gold-theme.css?v=20261229a';
 const cssSidebar = '/assets/css/tcc-sidebar.css?v=20261227a';
 
 const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->

@@ -8,8 +8,8 @@
     </radialGradient>
     <radialGradient id="aur1" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#F6D77F" stop-opacity=".62"/>
-      <stop offset=".45" stop-color="#CFA935" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#CFA935" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#0064FF" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#0064FF" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="aur2" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#B47B1E" stop-opacity=".5"/>
@@ -17,7 +17,7 @@
       <stop offset="1" stop-color="#7A4E0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="silk" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#CFA935" stop-opacity="0"/>
+      <stop offset="0" stop-color="#0064FF" stop-opacity="0"/>
       <stop offset=".22" stop-color="#E9C86B" stop-opacity=".55"/>
       <stop offset=".5" stop-color="#FFF0BE" stop-opacity=".85"/>
       <stop offset=".78" stop-color="#C9992B" stop-opacity=".5"/>
@@ -49,7 +49,7 @@
       <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#CFA935" stroke-opacity=".07" stroke-width="1"/>
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#0064FF" stroke-opacity=".07" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="1600" height="1000" fill="url(#base)"/>
@@ -70,16 +70,16 @@
     <path d="M1130 20 C 1200 190, 1420 230, 1640 190" stroke="url(#silk)" stroke-width="3" opacity=".5"/>
   </g>
   <!-- large orbital rings behind the constellation -->
-  <g fill="none" stroke="#E3C25C">
+  <g fill="none" stroke="#3096FF">
     <circle cx="1100" cy="420" r="340" stroke-opacity=".16" stroke-width="1.4"/>
     <circle cx="1100" cy="420" r="344" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="2 18" stroke-linecap="round"/>
     <circle cx="1100" cy="420" r="470" stroke-opacity=".1" stroke-width="1.2"/>
     <circle cx="1100" cy="420" r="620" stroke-opacity=".07" stroke-width="1.2"/>
-    <path d="M 760 420 A 340 340 0 0 1 1100 80" stroke="#F4D888" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M 1570 420 A 470 470 0 0 0 1440 100" stroke="#CFA935" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 760 420 A 340 340 0 0 1 1100 80" stroke="#7FB4FF" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 1570 420 A 470 470 0 0 0 1440 100" stroke="#0064FF" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
   </g>
   <!-- isolated light bokeh -->
-  <g fill="#F4D888">
+  <g fill="#7FB4FF">
     <circle cx="1260" cy="210" r="4" opacity=".9" filter="url(#glow)"/>
     <circle cx="1430" cy="540" r="5" opacity=".75" filter="url(#glow)"/>
     <circle cx="910" cy="170" r="3" opacity=".8" filter="url(#glow)"/>

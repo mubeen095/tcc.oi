@@ -508,7 +508,7 @@ h2 {font-size: 33px;line-height: 1.3;}
 .resp-tabs-container {padding-top: 0;}
 .table-row.heading {display: none;}
 .row-item.subheading {font-size: 20px;}
-.row-item h6 {font-size: 14px;flex: 0 0 100%;color: #CFA935;}
+.row-item h6 {font-size: 14px;flex: 0 0 100%;color: #0064FF;}
 .row-item {flex-wrap: wrap;flex: 0 0 100%;}
 .table-row {flex-wrap: wrap;}
 .section_heading h2 {font-size: 30px;}
@@ -963,7 +963,7 @@ Aicerts global impact Design
 Aicerts Pathway Page Design
 ===============================================*/
 .pathway-banner{padding: 80px 0;}
-.border-gold { height: 50%; border-block: 1px solid #CFA935; top: 50%; transform: translate(-50%, -50%); }
+.border-gold { height: 50%; border-block: 1px solid #0064FF; top: 50%; transform: translate(-50%, -50%); }
 .dark-cta-section{text-align: center;}
 .step-number{top: 0;}
 .discovery-section .card .gold-tag{max-width: calc(100% - 80px);}
@@ -1879,11 +1879,11 @@ Aicerts Pathway Page Design
 #programTabsContent .border-end { border-right: 0 !important; }
 #programTabsContent .col-md-4 { border-top: 1px solid #dee2e6; padding-top: 20px; }
 #programTabsContent .col-md-4:first-child { padding-top: 0; border-top: 0; }
-.border-gold { height: calc(100% - 40px); width: 1px; margin: 0; left: 50%; top: 20px; border: 0; border-left: 1px solid #CFA935; transform: translate(-50%, 0); padding: 0; }
+.border-gold { height: calc(100% - 40px); width: 1px; margin: 0; left: 50%; top: 20px; border: 0; border-left: 1px solid #0064FF; transform: translate(-50%, 0); padding: 0; }
 .enterprise-section .card{padding: 20px;}
 .enterprise-section .owl-carousel::before, .enterprise-section .owl-carousel::after{display: none;}
 .stats-box .col-12:nth-child(2n){border-right: 0;}
-.stats-box .col-12:nth-child(-n+2){border-bottom: 1px solid rgba(207, 169, 53, 0.5);}
+.stats-box .col-12:nth-child(-n+2){border-bottom: 1px solid rgba(0, 100, 255, 0.5);}
 .stats-box .gy-3{--bs-gutter-y: 0;}
 .whiteLogo-tag img{max-width: 100px;}
 .whiteLogo-tag{font-size: 22px;}
@@ -2139,7 +2139,7 @@ max-width: 1320px;
 .trusted-partners-section .owl-nav{display: flex; justify-content: center; gap: 16px;align-items: center; margin-block-start: 16px;}
 .trusted-partners-section .owl-carousel .owl-nav button{position: unset;}
 /* .scrollbar{width: auto;} */
-.stats-box .col-12{border-bottom: 1px solid rgba(207, 169, 53, 0.5); border-right: 0;}
+.stats-box .col-12{border-bottom: 1px solid rgba(0, 100, 255, 0.5); border-right: 0;}
 .stats-box .col-12:last-child{border-bottom: 0;}
 .b2b-ai-trans-banner .video-banner-cnt .goals-list{grid-template-columns: 1fr;}
 }
@@ -2527,7 +2527,7 @@ max-width: 1320px;
 Aicerts global impact Design
 ===============================================*/
 .hero-content .row .col-12 .hero-content-grid{border-right:0;}
-.hero-content .row .col-12{border-right:0;border-bottom:1px solid rgba(207,169,53,0.30);}
+.hero-content .row .col-12{border-right:0;border-bottom:1px solid rgba(0, 100, 255,0.30);}
 .hero-content .row .col-12:last-child{border-bottom:0;}
 .dark-square-card {padding: 35px 20px !important;}
 .gold-icon-large { width: 99px; height: 90px; font-size: 40px;}
@@ -2579,7 +2579,7 @@ Aicerts global impact Design
 .roadmap-v3-wrapper .filter-box{margin-inline-end: 0;}
 /*.roadmap-v3-wrapper .rCertiCard a {font-weight: 500;font-size: 12px;}*/
 .roadmap-v3-wrapper .filter-box-form{display: none;}
-.rCertiWrapper .toggleBtn{color: #CFA935;}
+.rCertiWrapper .toggleBtn{color: #0064FF;}
 .roadmap-v3-wrapper .certification-box-row .certification-card .right-para label {min-width: 75px;}
 /* .h2_blog_resource.h4_blog_resource .collapse:not(.show){display: block;} */
 .h2_blog_resource.h4_blog_resource .accordion-button.collapsed:after{top: 28px;}

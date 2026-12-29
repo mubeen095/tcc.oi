@@ -7,19 +7,19 @@
  * own stylesheet, so existing layouts and shells stay untouched.
  *
  * Tokens mirror design/figma-system/tokens.json and the Figma plugin:
- *   TCC blue #CFA935 for core actions · CERT+ gold #CFA935 for credentials
+ *   TCC blue #0064FF for core actions · CERT+ gold #0064FF for credentials
  *   Newsreader (display serif) + Gilroy (sans), Inter fallback
  *   fast 150ms · base 300ms · slow 500ms · spring 620ms
  * ==========================================================================*/
 
 :root {
   /* Brand accents */
-  --tcc-ds-blue: #CFA935;
-  --tcc-ds-blue-bright: #E3C25C;
-  --tcc-ds-blue-text: #F4D888;
-  --tcc-ds-gold: #CFA935;
-  --tcc-ds-gold-light: #E3C25C;
-  --tcc-ds-gold-text: #E7C766;
+  --tcc-ds-blue: #0064FF;
+  --tcc-ds-blue-bright: #3096FF;
+  --tcc-ds-blue-text: #7FB4FF;
+  --tcc-ds-gold: #0064FF;
+  --tcc-ds-gold-light: #3096FF;
+  --tcc-ds-gold-text: #7FB4FF;
   --tcc-ds-gold-tint: #16130A;
 
   /* Surfaces and ink (dark baseline; light overrides below) */
@@ -33,7 +33,7 @@
   --tcc-ds-ink-4: rgba(255, 255, 255, 0.38);
   --tcc-ds-line: rgba(255, 255, 255, 0.12);
   --tcc-ds-line-soft: rgba(255, 255, 255, 0.08);
-  --tcc-ds-focus: #E3C25C;
+  --tcc-ds-focus: #3096FF;
 
   /* Typography */
   --tcc-ds-font-serif: 'Newsreader', 'Instrument Serif', Georgia, 'Times New Roman', serif;
@@ -72,7 +72,7 @@ html[data-theme="light"] {
   --tcc-ds-ink-4: #7a7a7a;
   --tcc-ds-line: rgba(0, 0, 0, 0.12);
   --tcc-ds-line-soft: rgba(0, 0, 0, 0.08);
-  --tcc-ds-focus: #CFA935;
+  --tcc-ds-focus: #0064FF;
   --tcc-ds-rail-dot: rgba(0, 0, 0, 0.38);
   --tcc-ds-rail-line: rgba(0, 0, 0, 0.14);
   --tcc-ds-rail-label-bg: rgba(255, 255, 255, 0.96);
@@ -83,7 +83,7 @@ html[data-theme="light"] {
 body.certplus-shell,
 body.cp-page,
 body.tcc-cert-surface {
-  --tcc-ds-focus: #E3C25C;
+  --tcc-ds-focus: #3096FF;
 }
 
 /* --------------------------------------------------------------------------
@@ -217,12 +217,12 @@ summary:focus-visible,
   background: var(--tcc-ds-gold);
   box-shadow:
     inset 0 0 0 1px var(--tcc-ds-gold),
-    0 0 0 5px rgba(207, 169, 53, 0.16);
+    0 0 0 5px rgba(0, 100, 255, 0.16);
 }
 .tcc-journey-dot[data-cert="true"].is-active .tcc-journey-mark {
   box-shadow:
     inset 0 0 0 1px var(--tcc-ds-gold),
-    0 0 0 5px rgba(207, 169, 53, 0.22);
+    0 0 0 5px rgba(0, 100, 255, 0.22);
 }
 .tcc-journey-label {
   position: absolute;

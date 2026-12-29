@@ -43,11 +43,11 @@
 </g>
 <defs>
 <linearGradient id="paint0_linear_22007_36558" x1="11.819" y1="22.6533" x2="11.819" y2="-0.323009" gradientUnits="userSpaceOnUse">
-<stop stop-color="#CFA935"/>
+<stop stop-color="#0064FF"/>
 <stop offset="1" stop-color="#FFE185"/>
 </linearGradient>
 <linearGradient id="paint1_linear_22007_36558" x1="4.82201" y1="22.1411" x2="4.82201" y2="0.376235" gradientUnits="userSpaceOnUse">
-<stop stop-color="#CFA935"/>
+<stop stop-color="#0064FF"/>
 <stop offset="0.506667" stop-color="#9B7D21"/>
 <stop offset="1" stop-color="#68520F"/>
 </linearGradient>

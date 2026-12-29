@@ -153,9 +153,9 @@
     var cards = templates.map(function (t) {
       var p = null;
       for (var i = 0; i < palettes.length; i++) if (palettes[i].id === t.palette) p = palettes[i];
-      var accent = p ? p.accent : '#CFA935';
-      var accent2 = p ? p.accent2 || p.accent : '#F4D888';
-      var bg = p ? p.bg : '#070604';
+      var accent = p ? p.accent : '#0064FF';
+      var accent2 = p ? p.accent2 || p.accent : '#7FB4FF';
+      var bg = p ? p.bg : '#060606';
       return '<div class="rs-tpl-card" style="--mini-accent:' + esc(accent) + ';--mini-accent2:' + esc(accent2) + ';--mini-bg:' + esc(bg) + '">' +
         '<span class="rs-mini" aria-hidden="true"><span class="rs-mini-nav"></span><span class="rs-mini-title"></span><span class="rs-mini-line"></span><span class="rs-mini-line is-short"></span><span class="rs-mini-blocks"><i></i><i></i><i></i></span></span>' +
         '<span class="rs-tpl-meta"><strong>' + esc(t.name) + '</strong><span>' + esc(t.category) + '</span></span>' +
@@ -435,7 +435,7 @@
     var paletteMap = {};
     (meta.palettes || []).forEach(function (p) { paletteMap[p.id] = p; });
     var templates = (meta.templates || []).map(function (t) {
-      var p = paletteMap[t.palette] || { accent: '#CFA935', accent2: '#F4D888', bg: '#070604' };
+      var p = paletteMap[t.palette] || { accent: '#0064FF', accent2: '#7FB4FF', bg: '#060606' };
       return '<button type="button" class="rs-tpl-card' + (state.config.templateId === t.id ? ' is-selected' : '') + '" data-action="template" data-id="' + esc(t.id) + '" aria-pressed="' + (state.config.templateId === t.id ? 'true' : 'false') + '" style="--mini-accent:' + esc(p.accent) + ';--mini-accent2:' + esc(p.accent2 || p.accent) + ';--mini-bg:' + esc(p.bg) + '">' +
         '<span class="rs-mini" aria-hidden="true"><span class="rs-mini-nav"></span><span class="rs-mini-title"></span><span class="rs-mini-line"></span><span class="rs-mini-line is-short"></span><span class="rs-mini-blocks"><i></i><i></i><i></i></span></span>' +
         '<span class="rs-tpl-meta"><strong>' + esc(t.name) + '</strong><span>' + esc(t.category) + '</span></span>' +
@@ -576,7 +576,7 @@
       if (seq !== state.previewSeq) return;
       var frame = document.getElementById('rsPreview');
       if (frame && !state.lastPreviewHtml) {
-        frame.srcdoc = '<!doctype html><html><body style="margin:0;background:#070604;color:#fffaf0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center"><p>Preview could not load. Save your draft and try again.</p></body></html>';
+        frame.srcdoc = '<!doctype html><html><body style="margin:0;background:#060606;color:#fffaf0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;text-align:center"><p>Preview could not load. Save your draft and try again.</p></body></html>';
       }
     });
   }

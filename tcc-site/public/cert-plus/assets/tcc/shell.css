@@ -16,11 +16,11 @@
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2') format('woff2'); }
 
 :root {
-  --cp-accent: #CFA935;
-  --cp-accent-strong: #E3C25C;
-  --cp-accent-deep: #CFA935;
-  --cp-accent-bright: #BA982F;
-  --cp-accent-soft: rgba(207,169,53, .14);
+  --cp-accent: #0064FF;
+  --cp-accent-strong: #3096FF;
+  --cp-accent-deep: #0064FF;
+  --cp-accent-bright: #0057DE;
+  --cp-accent-soft: rgba(0, 100, 255, .14);
   --cp-gold: var(--cp-accent);
   --cp-gold-strong: var(--cp-accent-strong);
   --cp-black: #050505;
@@ -40,7 +40,7 @@ body.certplus-shell .skip-link {
   padding: 10px 16px;
   border-radius: 8px;
   background: var(--cp-accent);
-  color: #111;
+  color: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
@@ -146,8 +146,8 @@ body.certplus-shell .tcc-mobile-brand {
   font-family: 'Instrument Serif', Georgia, serif !important;
 }
 
-.tcc-mobile-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 12px; font-weight: 600; background: var(--cp-accent-deep); color: #111; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; text-decoration: none; }
-.tcc-mobile-cta:hover { background: var(--cp-accent-bright); color: #111; }
+.tcc-mobile-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 12px; font-weight: 600; background: var(--cp-accent-deep); color: #FFFFFF; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; text-decoration: none; }
+.tcc-mobile-cta:hover { background: var(--cp-accent-bright); color: #FFFFFF; }
 @media (max-width: 767px) {
   .tcc-mobile-header {
     display: flex;
@@ -274,8 +274,8 @@ body.certplus-shell .aim-banner { padding-top: 0 !important; }
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  border: 1px solid rgba(207,169,53,.45);
-  background: rgba(207,169,53,.10);
+  border: 1px solid rgba(0, 100, 255,.45);
+  background: rgba(0, 100, 255,.10);
   color: var(--cp-accent);
   font-size: 16px;
   font-weight: 700;
@@ -287,7 +287,7 @@ body.certplus-shell .aim-banner { padding-top: 0 !important; }
 
 .tcc-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 1120px; margin: 0 auto; }
 .tcc-proof-card { position: relative; padding: 30px; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); overflow: hidden; transition: border-color .25s, transform .25s; }
-.tcc-proof-card:hover { border-color: rgba(207,169,53,.45); transform: translateY(-2px); }
+.tcc-proof-card:hover { border-color: rgba(0, 100, 255,.45); transform: translateY(-2px); }
 .tcc-proof-card .tcc-proof-num { display: block; color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .18em; margin-bottom: 16px; }
 .tcc-proof-card h3 { color: #fff; font-size: 22px; font-weight: 700; margin: 0 0 10px; }
 .tcc-proof-card p { color: var(--cp-muted); font-size: 14.5px; line-height: 1.65; margin: 0 0 18px; }
@@ -303,7 +303,7 @@ body.certplus-shell .aim-banner { padding-top: 0 !important; }
   height: 92px;
   margin: 0 auto;
   border-radius: 50%;
-  border: 1px solid rgba(207,169,53,.4);
+  border: 1px solid rgba(0, 100, 255,.4);
   background: rgba(244,236,220,.025);
   color: #F4ECDC;
   transition: background-color .25s ease, border-color .25s ease, color .25s ease;
@@ -328,7 +328,7 @@ body.certplus-shell .learning-ecosystem-section .ecosystem-circle:focus-visible 
   border-color: #0b0b0b;
   color: var(--cp-accent);
 }
-body.certplus-shell .learning-ecosystem-section .ecosystem-circle:focus-visible span { color: #111; }
+body.certplus-shell .learning-ecosystem-section .ecosystem-circle:focus-visible span { color: #FFFFFF; }
 @media (hover: hover) {
   body.certplus-shell .learning-ecosystem-section .ecosystem-circle:hover { background: var(--cp-accent); }
   body.certplus-shell .learning-ecosystem-section .ecosystem-circle:hover .tcc-eco-mark {
@@ -336,7 +336,7 @@ body.certplus-shell .learning-ecosystem-section .ecosystem-circle:focus-visible 
     border-color: #0b0b0b;
     color: var(--cp-accent);
   }
-  body.certplus-shell .learning-ecosystem-section .ecosystem-circle:hover span { color: #111; }
+  body.certplus-shell .learning-ecosystem-section .ecosystem-circle:hover span { color: #FFFFFF; }
 }
 
 /* --------------------------------------------------- page-level polish */
@@ -399,8 +399,8 @@ body.certplus-shell .home_page_banner .home_page_banner_content > p { max-width:
 body.certplus-shell .home_page_banner .typing-text { min-height: 150px; }
 body.certplus-shell .home_page_banner_stats { flex-wrap: wrap; gap: 14px 34px; }
 body.certplus-shell .home_page_banner_stats .hero_stat strong { color: var(--cp-accent); }
-body.certplus-shell .home_page_banner_buttons .btn-primary { background: var(--cp-accent); border-color: var(--cp-accent); color: #111; }
-body.certplus-shell .home_page_banner_buttons .btn-primary:hover { background: var(--cp-accent-strong); border-color: var(--cp-accent-strong); color: #111; }
+body.certplus-shell .home_page_banner_buttons .btn-primary { background: var(--cp-accent); border-color: var(--cp-accent); color: #FFFFFF; }
+body.certplus-shell .home_page_banner_buttons .btn-primary:hover { background: var(--cp-accent-strong); border-color: var(--cp-accent-strong); color: #FFFFFF; }
 body.certplus-shell .home_page_banner_buttons .btn-primary-outline { border-color: rgba(255,255,255,.45); color: #fff; }
 body.certplus-shell .home_page_banner_buttons .btn-primary-outline:hover { border-color: var(--cp-accent); color: var(--cp-accent); }
 
@@ -426,7 +426,7 @@ body.certplus-shell .home_page_banner_buttons .btn-primary-outline:hover { borde
 .tcc-home-roles-eyebrow { margin: 0 0 12px; color: var(--cp-accent); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .tcc-home-roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; max-width: 1180px; margin: 34px auto 0; }
 .tcc-home-role-card { display: flex; flex-direction: column; min-height: 196px; padding: 20px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); text-decoration: none; transition: border-color .22s, transform .22s, background .22s; }
-.tcc-home-role-card:hover { border-color: rgba(207,169,53,.48); background: linear-gradient(160deg, rgba(207,169,53,.14), rgba(255,255,255,.014)); transform: translateY(-2px); }
+.tcc-home-role-card:hover { border-color: rgba(0, 100, 255,.48); background: linear-gradient(160deg, rgba(0, 100, 255,.14), rgba(255,255,255,.014)); transform: translateY(-2px); }
 .tcc-home-role-industry { color: var(--cp-accent); font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .tcc-home-role-card strong { margin: 10px 0 8px; color: #fff; font-size: 21px; line-height: 1.15; letter-spacing: -.03em; }
 .tcc-home-role-levels { margin-top: auto; color: rgba(255,255,255,.44); font-size: 11px; line-height: 1.5; }
@@ -434,8 +434,8 @@ body.certplus-shell .home_page_banner_buttons .btn-primary-outline:hover { borde
 .tcc-home-role-card em span { transition: transform .18s; }
 .tcc-home-role-card:hover em span { transform: translateX(3px); }
 .tcc-home-roles-more { margin-top: 28px; text-align: center; }
-.tcc-home-roles-more .btn-primary { background: var(--cp-accent-deep); border-color: var(--cp-accent-deep); color: #111; }
-.tcc-home-roles-more .btn-primary:hover { background: var(--cp-accent-bright); border-color: var(--cp-accent-bright); color: #111; }
+.tcc-home-roles-more .btn-primary { background: var(--cp-accent-deep); border-color: var(--cp-accent-deep); color: #FFFFFF; }
+.tcc-home-roles-more .btn-primary:hover { background: var(--cp-accent-bright); border-color: var(--cp-accent-bright); color: #FFFFFF; }
 @media (max-width: 767px) {
   .tcc-home-roles-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
   .tcc-home-role-card { min-height: 176px; padding: 16px; }

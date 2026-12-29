@@ -24,7 +24,7 @@ const H = 640;
 
 const CREAM = '#FCF8EF';
 const CREAM_DEEP = '#F6ECD6';
-const GOLD = '#CFA935';
+const GOLD = '#0064FF';
 const GOLD_MID = '#C39A4A';
 const GOLD_DEEP = '#A67C2E';
 const GOLD_LINE = '#D6B46C';
