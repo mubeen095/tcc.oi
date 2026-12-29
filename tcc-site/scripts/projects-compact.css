@@ -48,9 +48,9 @@
   padding: 14px;
   border: 1px solid var(--tcc-line);
   border-radius: 13px;
-  background: var(--tcc-surface);
-  color: var(--tcc-ink);
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  background: #FFFFFF;
+  color: #000000;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   text-align: left;
   transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
 }
@@ -73,7 +73,7 @@
   border: 1px solid var(--tcc-line);
   border-radius: 10px;
   background: var(--tcc-surface-3);
-  color: #8AA4FF;
+  color: #FFFFFF;
 }
 .content-wrap .pj-tile-icon .pj-icon { width: 18px; height: 18px; }
 .content-wrap .pj-tile.is-active .pj-tile-icon {
@@ -133,7 +133,7 @@
   transition: color .18s ease, transform .18s ease;
 }
 .content-wrap .pj-project-card:hover .pj-card-ext {
-  color: #8AA4FF;
+  color: #FFFFFF;
   transform: translate(1px, -1px);
 }
 .content-wrap .pj-card[hidden],
@@ -147,7 +147,7 @@
 }
 .content-wrap .pj-about-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; }
 .content-wrap .pj-about-num {
-  color: #8AA4FF;
+  color: #FFFFFF;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   letter-spacing: .12em;
@@ -162,7 +162,7 @@
   font-size: 12px;
   line-height: 1.7;
 }
-.content-wrap .pj-about-note a { color: #8AA4FF; }
+.content-wrap .pj-about-note a { color: #FFFFFF; }
 
 .content-wrap .pj-nojs-note {
   margin: 0 0 14px;

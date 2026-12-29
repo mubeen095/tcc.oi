@@ -14,30 +14,30 @@
 
 :root {
   /* Brand accents */
-  --tcc-ds-blue: #5B7CFA;
-  --tcc-ds-blue-bright: #7C96FF;
-  --tcc-ds-blue-text: #8AA4FF;
-  --tcc-ds-gold: #5B7CFA;
-  --tcc-ds-gold-light: #7C96FF;
-  --tcc-ds-gold-text: #8AA4FF;
-  --tcc-ds-gold-tint: #151926;
+  --tcc-ds-blue: #FFFFFF;
+  --tcc-ds-blue-bright: #FFFFFF;
+  --tcc-ds-blue-text: #FFFFFF;
+  --tcc-ds-gold: #FFFFFF;
+  --tcc-ds-gold-light: #FFFFFF;
+  --tcc-ds-gold-text: #FFFFFF;
+  --tcc-ds-gold-tint: rgba(255, 255, 255, 0.06);
 
   /* Surfaces and ink (dark baseline; light overrides below) */
-  --tcc-ds-canvas: #000000;
-  --tcc-ds-surface: #12151D;
-  --tcc-ds-surface-2: #101010;
-  --tcc-ds-surface-3: #161616;
-  --tcc-ds-ink: #ffffff;
-  --tcc-ds-ink-2: rgba(255, 255, 255, 0.72);
-  --tcc-ds-ink-3: rgba(255, 255, 255, 0.55);
-  --tcc-ds-ink-4: rgba(255, 255, 255, 0.38);
+  --tcc-ds-canvas: #050505;
+  --tcc-ds-surface: #0B0B0B;
+  --tcc-ds-surface-2: #111111;
+  --tcc-ds-surface-3: #1A1A1A;
+  --tcc-ds-ink: #FFFFFF;
+  --tcc-ds-ink-2: #A5A5AC;
+  --tcc-ds-ink-3: rgba(255, 255, 255, 0.56);
+  --tcc-ds-ink-4: rgba(255, 255, 255, 0.4);
   --tcc-ds-line: rgba(255, 255, 255, 0.12);
   --tcc-ds-line-soft: rgba(255, 255, 255, 0.08);
-  --tcc-ds-focus: #7C96FF;
+  --tcc-ds-focus: #FFFFFF;
 
   /* Typography */
-  --tcc-ds-font-serif: 'Newsreader', 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --tcc-ds-font-sans: 'Gilroy', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tcc-ds-font-serif: Instrument Serif, Georgia, serif;
+  --tcc-ds-font-sans: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Shape */
   --tcc-ds-radius-sm: 10px;
@@ -57,33 +57,33 @@
   /* Journey rail */
   --tcc-ds-rail-dot: rgba(255, 255, 255, 0.38);
   --tcc-ds-rail-line: rgba(255, 255, 255, 0.12);
-  --tcc-ds-rail-label-bg: rgba(10, 10, 10, 0.94);
+  --tcc-ds-rail-label-bg: rgba(5, 5, 5, 0.94);
   --tcc-ds-rail-label-ink: #ffffff;
 }
 
 html[data-theme="light"] {
-  --tcc-ds-canvas: #f7f7f5;
-  --tcc-ds-surface: #ffffff;
-  --tcc-ds-surface-2: #f0efec;
-  --tcc-ds-surface-3: #e8e6e1;
-  --tcc-ds-ink: #12151D;
-  --tcc-ds-ink-2: #3d3d3d;
-  --tcc-ds-ink-3: #5f5f5f;
-  --tcc-ds-ink-4: #7a7a7a;
-  --tcc-ds-line: rgba(0, 0, 0, 0.12);
-  --tcc-ds-line-soft: rgba(0, 0, 0, 0.08);
-  --tcc-ds-focus: #5B7CFA;
-  --tcc-ds-rail-dot: rgba(0, 0, 0, 0.38);
-  --tcc-ds-rail-line: rgba(0, 0, 0, 0.14);
+  --tcc-ds-canvas: #050505;
+  --tcc-ds-surface: #0B0B0B;
+  --tcc-ds-surface-2: #111111;
+  --tcc-ds-surface-3: #1A1A1A;
+  --tcc-ds-ink: #FFFFFF;
+  --tcc-ds-ink-2: #A5A5AC;
+  --tcc-ds-ink-3: rgba(255, 255, 255, 0.56);
+  --tcc-ds-ink-4: rgba(255, 255, 255, 0.4);
+  --tcc-ds-line: rgba(255, 255, 255, 0.12);
+  --tcc-ds-line-soft: rgba(255, 255, 255, 0.08);
+  --tcc-ds-focus: #FFFFFF;
+  --tcc-ds-rail-dot: rgba(255, 255, 255, 0.62);
+  --tcc-ds-rail-line: rgba(255, 255, 255, 0.22);
   --tcc-ds-rail-label-bg: rgba(255, 255, 255, 0.96);
-  --tcc-ds-rail-label-ink: #12151D;
+  --tcc-ds-rail-label-ink: #FFFFFF;
 }
 
 /* CERT+ credential surfaces use the gold accent for focus and progress. */
 body.certplus-shell,
 body.cp-page,
 body.tcc-cert-surface {
-  --tcc-ds-focus: #7C96FF;
+  --tcc-ds-focus: #FFFFFF;
 }
 
 /* --------------------------------------------------------------------------
@@ -104,12 +104,12 @@ summary:focus-visible,
  * 2. Typography helpers (mirror the Figma text styles).
  * ------------------------------------------------------------------------*/
 .tcc-ds-serif {
-  font-family: var(--tcc-ds-font-serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.02em;
 }
 .tcc-ds-eyebrow {
-  font-family: var(--tcc-ds-font-sans);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -134,7 +134,7 @@ summary:focus-visible,
   display: none;
   padding: 10px 4px;
   transform: translateY(-50%);
-  font-family: var(--tcc-ds-font-sans);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   opacity: 0;
   transition: opacity var(--tcc-ds-dur-base) var(--tcc-ds-ease);
 }
@@ -217,12 +217,12 @@ summary:focus-visible,
   background: var(--tcc-ds-gold);
   box-shadow:
     inset 0 0 0 1px var(--tcc-ds-gold),
-    0 0 0 5px rgba(91, 124, 250, 0.16);
+    0 0 0 5px rgba(255, 255, 255, 0.048);
 }
 .tcc-journey-dot[data-cert="true"].is-active .tcc-journey-mark {
   box-shadow:
     inset 0 0 0 1px var(--tcc-ds-gold),
-    0 0 0 5px rgba(91, 124, 250, 0.22);
+    0 0 0 5px rgba(255, 255, 255, 0.066);
 }
 .tcc-journey-label {
   position: absolute;
@@ -316,7 +316,7 @@ body.certplus-shell ::selection,
 body.cp-page ::selection,
 body.tcc-cert-surface ::selection {
   background: var(--tcc-ds-gold);
-  color: #050505;
+  color: #FFFFFF;
 }
 body:not(.certplus-shell):not(.cp-page):not(.tcc-cert-surface) ::selection {
   background: var(--tcc-ds-blue);

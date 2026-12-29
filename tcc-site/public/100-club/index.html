@@ -16,7 +16,7 @@
           meta.setAttribute('name', 'theme-color');
           document.head.appendChild(meta);
         }
-        meta.setAttribute('content', '#000000');
+        meta.setAttribute('content', '#050505');
       })();
     </script>
     <title>100 Club | Campus E-Cell Toolkit & Builder Playbook | TCC</title>
@@ -30,7 +30,7 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/tcc-favicon-96.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/tcc-apple-touch.png" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050505" />
     <meta name="msapplication-TileColor" content="#000000" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <link rel="manifest" href="/manifest.json" />
@@ -73,25 +73,26 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/index-bfd4cdcf.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/index-bfd4cdcf.css?v=20261229e" />
     <style>
       :root {
         --ink: #ffffff;
-        --ink-muted: rgba(255,255,255,0.62);
-        --ink-soft: rgba(255,255,255,0.4);
-        --paper: #000000;
-        --paper-warm: #12151D;
-        --rule: rgba(255,255,255,0.1);
-        --brand: #7C96FF;
-        --brand-dark: #5B7CFA;
-        --green: #22C55E;
+        --ink-muted: rgba(255, 255, 255, 0.62);
+        --ink-soft: rgba(255, 255, 255, 0.12);
+        --paper: #050505;
+        --paper-warm: #FFFFFF;
+        --rule: rgba(255, 255, 255, 0.1);
+        --brand: #FFFFFF;
+        --brand-dark: #FFFFFF;
+        --green: rgb(34, 197, 94);
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: 'Gilroy', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: #000000;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #050505;
         color: #ffffff;
         -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
@@ -100,39 +101,39 @@
       img, video { display: block; }
       button, input, select, textarea { font-family: inherit; }
 
-      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-      .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+      .mono { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-variant-numeric: tabular-nums; }
+      .serif-i { font-family: Instrument Serif, Georgia, serif; font-style: italic; }
 
-      .loader { position: fixed; inset: 0; background: #000000; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.7s ease, visibility 0.7s ease; }
+      .loader { position: fixed; inset: 0; background: #050505; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.7s ease, visibility 0.7s ease; }
       .loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-      .loader-text { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: clamp(28px, 5vw, 56px); color: #fff; letter-spacing: -0.02em; text-align: center; line-height: 1.2; }
+      .loader-text { font-family: Instrument Serif, Georgia, serif; font-style: italic; font-size: clamp(28px, 5vw, 56px); color: #fff; letter-spacing: -0.02em; text-align: center; line-height: 1.2; }
 
-      .app-shell { display: flex; min-height: 100vh; background: #000000; }
-      .sidebar { width: 240px; flex-shrink: 0; background: #0B0D12; color: #fff; display: none; flex-direction: column; justify-content: space-between; padding: 28px 22px; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06); }
+      .app-shell { display: flex; min-height: 100vh; background: #050505; }
+      .sidebar { width: 240px; flex-shrink: 0; background: #050505; color: #fff; display: none; flex-direction: column; justify-content: space-between; padding: 28px 22px; position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid rgba(255, 255, 255, 0.06); }
       @media (min-width: 980px) { .sidebar { display: flex; } }
 
-      .brand-serif { font-family: 'Newsreader', Georgia, serif; font-style: italic; letter-spacing: -0.02em; }
+      .brand-serif { font-family: Instrument Serif, Georgia, serif; font-style: italic; letter-spacing: -0.02em; }
       .sidebar-brand { font-size: 26px; color: #fff; margin-bottom: 28px; display: block; }
       .sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
-      .sidebar-link { display: flex; align-items: center; padding: 12px 14px; border-radius: 10px; color: rgba(255,255,255,0.52); font-size: 13px; font-weight: 500; transition: all 0.2s; }
-      .sidebar-link:hover { color: #fff; background: rgba(255,255,255,0.06); }
-      .sidebar-link.active { color: #fff; background: rgba(255,255,255,0.1); }
+      .sidebar-link { display: flex; align-items: center; padding: 12px 14px; border-radius: 10px; color: rgba(255, 255, 255, 0.52); font-size: 13px; font-weight: 500; transition: all 0.2s; }
+      .sidebar-link:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+      .sidebar-link.active { color: #fff; background: rgba(255, 255, 255, 0.1); }
       .sidebar-bottom { margin-top: 28px; display: flex; flex-direction: column; gap: 18px; }
-      .sidebar-webinars { font-size: 13px; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+      .sidebar-webinars { font-size: 13px; color: rgba(255, 255, 255, 0.55); transition: color 0.2s; }
       .sidebar-webinars:hover { color: #fff; }
-      .btn-login { display: inline-flex; align-items: center; justify-content: center; background: #7C96FF; color: #fff; font-size: 13px; font-weight: 600; padding: 12px 18px; border-radius: 999px; transition: background 0.2s; }
-      .btn-login:hover { background: #5B7CFA; }
+      .btn-login { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #000000; font-size: 13px; font-weight: 600; padding: 12px 18px; border-radius: 999px; transition: background 0.2s; }
+      .btn-login:hover { background: #EAEAEA; color: #000000; }
 
-      .main-scroll { flex: 1; min-width: 0; background: #000000; }
+      .main-scroll { flex: 1; min-width: 0; background: #050505; }
 
-      .mobile-header { position: fixed; top: 0; left: 0; right: 0; height: 52px; background: #0B0D12; color: #fff; z-index: 120; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .mobile-header { position: fixed; top: 0; left: 0; right: 0; height: 52px; background: #050505; color: #fff; z-index: 120; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
       @media (min-width: 980px) { .mobile-header { display: none; } }
       .mobile-brand { font-size: 19px; line-height: 1.1; min-width: 0; color: #fff; }
       .mobile-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-      .mobile-login { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; border-radius: 999px; background: rgba(91, 124, 250,0.07); border: 1px solid rgba(91, 124, 250,0.2); color: #8AA4FF; font-size: 13px; }
+      .mobile-login { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; flex: 0 0 44px; border-radius: 999px; background: rgba(255, 255, 255, 0.046); border: 1px solid rgba(255, 255, 255, 0.23); color: #FFFFFF; font-size: 13px; }
       .mobile-login svg { width: 20px; height: 20px; display: block; }
-      .mobile-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 12px; font-weight: 600; background: #7C96FF; color: #FFFFFF; border: 0; border-radius: 999px; padding: 10px 14px; white-space: nowrap; transition: background 0.2s; cursor: pointer; }
-      .mobile-cta:hover { background: rgb(91, 124, 250); }
+      .mobile-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 12px; font-weight: 600; background: #FFFFFF; color: #000000; border: 0; border-radius: 999px; padding: 10px 14px; white-space: nowrap; transition: background 0.2s; cursor: pointer; }
+      .mobile-cta:hover { background: #EAEAEA; color: #000000; }
       @media (max-width: 430px) {
         .mobile-header { padding: 0 12px; gap: 8px; }
         .mobile-brand { font-size: 16px; }
@@ -152,33 +153,33 @@
       @media (min-width: 768px) { .hero { padding: 120px 48px 72px; } }
       .hero-bg { position: absolute; inset: 0; z-index: 0; }
       .hero-bg video { width: 100%; height: 100%; object-fit: cover; filter: saturate(0) brightness(0.55) contrast(1.1); }
-      .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.20) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.92) 100%); }
+      .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 5, 5, 0.2) 0%, rgba(5, 5, 5, 0.15) 35%, rgba(5, 5, 5, 0.92) 100%); }
       .hero-inner { position: relative; z-index: 2; max-width: 1040px; width: 100%; margin: 0 auto; }
-      .hero-pill { display: inline-flex; align-items: center; gap: 10px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 22px; }
+      .hero-pill { display: inline-flex; align-items: center; gap: 10px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); margin-bottom: 22px; }
       .hero-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 6px rgba(34,197,94,0.15); animation: pulse 1.8s infinite; }
       @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.35); } 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
-      .hero-h1 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: clamp(40px, 7.5vw, 96px); line-height: 0.96; color: #fff; max-width: 980px; }
-      .hero-h1 .serif-i { font-weight: 500; }
-      .hero-sub { margin-top: 28px; max-width: 640px; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.7; color: rgba(255,255,255,0.72); }
+      .hero-h1 { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; letter-spacing: -0.04em; font-size: clamp(40px, 7.5vw, 96px); line-height: 0.96; color: #fff; max-width: 980px; }
+      .hero-h1 .serif-i { font-weight: 400; }
+      .hero-sub { margin-top: 28px; max-width: 640px; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.7; color: rgba(255, 255, 255, 0.72); }
       .hero-ctas { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; margin-top: 36px; }
       @media (min-width: 640px) { .hero-ctas { flex-direction: row; } }
-      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #ffffff; color: #000000; padding: 16px 30px; border-radius: 999px; font-size: 14px; font-weight: 700; border: 1px solid #ffffff; transition: all 0.25s; cursor: pointer; min-height: 52px; white-space: nowrap; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
-      .btn:hover { background: #e5e5e5; border-color: #e5e5e5; transform: translateY(-2px); }
-      .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.28); }
-      .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.55); }
-      .btn-primary { background: #7C96FF; color: #fff; border-color: #7C96FF; }
-      .btn-primary:hover { background: #5B7CFA; border-color: #5B7CFA; }
-      .hero-stats { display: flex; flex-wrap: wrap; gap: 28px 40px; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); max-width: 720px; }
-      .hero-stat .v { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 28px; font-weight: 400; color: #fff; letter-spacing: -0.02em; }
-      .hero-stat .l { margin-top: 6px; font-size: 12px; color: rgba(255,255,255,0.55); font-family: 'Gilroy', 'Inter', system-ui, sans-serif; letter-spacing: 0.04em; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #FFFFFF; color: #000000; padding: 16px 30px; border-radius: 999px; font-size: 14px; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.12); transition: all 0.25s; cursor: pointer; min-height: 52px; white-space: nowrap; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
+      .btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+      .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); }
+      .btn-primary { background: #FFFFFF; color: #000000; border-color: rgba(255, 255, 255, 0.28); }
+      .btn-primary:hover { background: #EAEAEA; border-color: rgba(255, 255, 255, 0.28); color: #000000; }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 28px 40px; margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); max-width: 720px; }
+      .hero-stat .v { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 28px; font-weight: 400; color: #fff; letter-spacing: -0.02em; }
+      .hero-stat .l { margin-top: 6px; font-size: 12px; color: rgba(255, 255, 255, 0.55); font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: 0.04em; }
 
-      .section { padding: 88px 24px; background: #000000; }
+      .section { padding: 88px 24px; background: #050505; }
       @media (min-width: 768px) { .section { padding: 110px 48px; } }
       .container { max-width: 1200px; margin: 0 auto; width: 100%; }
-      .side-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 18px; display: block; }
-      .section-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(32px, 5vw, 64px); font-weight: 800; line-height: 1.0; letter-spacing: -0.04em; color: #fff; }
-      .section-title .serif-i { font-weight: 500; }
-      .section-sub { margin-top: 18px; font-size: 17px; line-height: 1.75; color: rgba(255,255,255,0.62); max-width: 640px; }
+      .side-label { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); margin-bottom: 18px; display: block; }
+      .section-title { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: clamp(32px, 5vw, 64px); font-weight: 800; line-height: 1.0; letter-spacing: -0.04em; color: #fff; }
+      .section-title .serif-i { font-weight: 400; }
+      .section-sub { margin-top: 18px; font-size: 17px; line-height: 1.75; color: rgba(255, 255, 255, 0.62); max-width: 640px; }
       .section-head-row { display: flex; flex-direction: column; gap: 18px; margin-bottom: 40px; }
       @media (min-width: 900px) { .section-head-row { flex-direction: row; justify-content: space-between; align-items: flex-end; } }
 
@@ -187,12 +188,12 @@
       .col-media { min-width: 0; display: flex; justify-content: center; }
       .col-text { min-width: 0; }
 
-      .vs-card { border-radius: 20px; padding: 28px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); display: flex; gap: 16px; align-items: flex-start; }
-      .vs-ico { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; }
-      .vs-npc .vs-ico { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35); }
-      .vs-found { background: #ffffff; color: #000000; border-color: #ffffff; transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
-      .vs-found .vs-ico { background: #E9FBEF; color: #16A34A; }
-      .badge-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #fff; }
+      .vs-card { border-radius: 20px; padding: 28px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); display: flex; gap: 16px; align-items: flex-start; }
+      .vs-ico { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; }
+      .vs-npc .vs-ico { background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.35); }
+      .vs-found { background: #FFFFFF; color: #000000; border-color: rgba(255, 255, 255, 0.12); transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+      .vs-found .vs-ico { background: #E9FBEF; color: rgb(22, 163, 74); }
+      .badge-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #fff; }
 
       .grid-4 { display: grid; grid-template-columns: 1fr; gap: 18px; }
       @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -201,59 +202,59 @@
       @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (min-width: 1100px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-      .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; transition: all 0.35s ease; min-width: 0; }
-      .card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+      .card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; transition: all 0.35s ease; min-width: 0; }
+      .card:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.2); transform: translateY(-4px); }
       .card-pad { padding: 28px; display: flex; flex-direction: column; min-height: 100%; }
-      .card-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,0.35); font-weight: 700; }
+      .card-num { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: rgba(255, 255, 255, 0.35); font-weight: 700; }
       .card-title { margin-top: 28px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #fff; margin-bottom: 10px; }
-      .card-desc { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.6); }
-      .card-tag { display:inline-flex; margin-top:18px; align-self:flex-start; font-family:'Gilroy','Inter',system-ui,sans-serif; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#8AA4FF; background:rgba(91, 124, 250,0.12); border:1px solid rgba(91, 124, 250,0.22); padding:7px 10px; border-radius:999px; }
+      .card-desc { font-size: 14px; line-height: 1.75; color: rgba(255, 255, 255, 0.6); }
+      .card-tag { display:inline-flex; margin-top:18px; align-self:flex-start; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#FFFFFF; background:rgba(255, 255, 255, 0.078); border:1px solid rgba(255, 255, 255, 0.253); padding:7px 10px; border-radius:999px; }
 
       .tier-card { border-radius: 20px; padding: 32px; }
-      .tier-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13px; }
+      .tier-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; }
       .tier-list li { display: flex; align-items: flex-start; gap: 10px; }
       .tier-list .mark { flex-shrink: 0; font-weight: 700; }
       .tier-dim { opacity: 0.45; }
-      .tier-pro { color: #000000; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
-      .tier-pro .tier-list .mark { color: #8AA4FF; }
+      .tier-pro { color: #000000; background: #FFFFFF; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+      .tier-pro .tier-list .mark { color: #FFFFFF; }
 
-      .placement-btn { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 16px 34px; font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.85); cursor: pointer; transition: all 0.2s; min-height: 58px; }
-      .placement-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+      .placement-btn { display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 16px 34px; font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.85); cursor: pointer; transition: all 0.2s; min-height: 58px; }
+      .placement-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
       .placement-btn.hot { background: #E5352B; border-color: #E5352B; color: #fff; }
 
-      .rank-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); transition: all 0.3s; }
-      .rank-row:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.18); }
-      .rank-lvl { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 26px; color: #fff; min-width: 76px; }
-      .rank-name { font-weight: 700; font-size: 15px; color: rgba(255,255,255,0.9); }
-      .rank-badge { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
-      .rank-dim .rank-lvl { color: rgba(255,255,255,0.25); }
-      .rank-dim .rank-name { color: rgba(255,255,255,0.35); }
+      .rank-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 20px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); transition: all 0.3s; }
+      .rank-row:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); }
+      .rank-lvl { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 26px; color: #fff; min-width: 76px; }
+      .rank-name { font-weight: 700; font-size: 15px; color: rgba(255, 255, 255, 0.9); }
+      .rank-badge { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.35); }
+      .rank-dim .rank-lvl { color: rgba(255, 255, 255, 0.25); }
+      .rank-dim .rank-name { color: rgba(255, 255, 255, 0.35); }
 
-      .roster-btn { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 18px 6px; color: rgba(255,255,255,0.55); font-size: 17px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+      .roster-btn { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding: 18px 6px; color: rgba(255, 255, 255, 0.55); font-size: 17px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
       .roster-btn:hover { color: #fff; padding-left: 12px; }
       .roster-btn.active { color: #fff; }
-      .roster-btn .idx { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; color: rgba(255,255,255,0.3); font-weight: 700; }
-      .roster-detail { border-radius: 20px; padding: 32px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); }
+      .roster-btn .idx { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; color: rgba(255, 255, 255, 0.3); font-weight: 700; }
+      .roster-detail { border-radius: 20px; padding: 32px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); }
       .roster-detail h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; }
-      .roster-desc { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.7; margin-bottom: 26px; }
+      .roster-desc { color: rgba(255, 255, 255, 0.6); font-size: 15px; line-height: 1.7; margin-bottom: 26px; }
       .roster-stats { display: flex; flex-wrap: wrap; gap: 10px; }
-      .roster-stat { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 8px 16px; color: rgba(255,255,255,0.7); }
+      .roster-stat { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 8px 16px; color: rgba(255, 255, 255, 0.7); }
 
-      .step-card { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); transition: all 0.4s; }
-      .step-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); transform: translateY(-4px); }
-      .step-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: italic; font-size: 34px; color: rgba(255,255,255,0.25); font-weight: 700; }
-      .step-card:hover .step-num { color: rgba(255,255,255,0.8); }
+      .step-card { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 20px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.4s; }
+      .step-card:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.18); transform: translateY(-4px); }
+      .step-num { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-style: italic; font-size: 34px; color: rgba(255, 255, 255, 0.25); font-weight: 700; }
+      .step-card:hover .step-num { color: rgba(255, 255, 255, 0.8); }
       .step-title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-      .step-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(255,255,255,0.4); font-weight: 700; }
+      .step-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.4); font-weight: 700; }
 
       .final { position: relative; text-align: center; padding: 120px 24px; overflow: hidden; }
-      .final-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.05; pointer-events: none; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.05em; font-size: clamp(80px, 16vw, 240px); white-space: nowrap; user-select: none; }
-      .final-h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -0.03em; font-size: clamp(38px, 6vw, 72px); line-height: 1.05; position: relative; z-index: 2; }
-      .final-note { margin: 22px auto 0; max-width: 480px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.55); line-height: 1.8; position: relative; z-index: 2; }
-      .final-warn { margin-top: 40px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255,255,255,0.3); position: relative; z-index: 2; }
+      .final-watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.05; pointer-events: none; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; letter-spacing: -0.05em; font-size: clamp(80px, 16vw, 240px); white-space: nowrap; user-select: none; }
+      .final-h2 { font-family: Instrument Serif, Georgia, serif; font-weight: 400; letter-spacing: -0.03em; font-size: clamp(38px, 6vw, 72px); line-height: 1.05; position: relative; z-index: 2; }
+      .final-note { margin: 22px auto 0; max-width: 480px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.55); line-height: 1.8; position: relative; z-index: 2; }
+      .final-warn { margin-top: 40px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(255, 255, 255, 0.3); position: relative; z-index: 2; }
 
-      .divider { height: 1px; background: rgba(255,255,255,0.06); border: 0; }
-      .text-blue { color: #8AA4FF; }
+      .divider { height: 1px; background: rgba(255, 255, 255, 0.06); border: 0; }
+      .text-blue { color: #FFFFFF; }
 
       /* ── TCC mobile polish (generated) ── */
       @media (max-width: 767px) {
@@ -320,7 +321,7 @@
           .mobile-header { padding-top: env(safe-area-inset-top, 0px); height: auto; min-height: 52px; }
         }
       }
-      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #5B7CFA; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: rgba(255, 255, 255, 0.06); color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 </style>
       <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -349,7 +350,7 @@
     }
     </script>
 <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
-    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
+    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261229d" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
     <noscript><style id="reveal-noscript">.reveal{opacity:1!important;transform:none!important}</style></noscript>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
@@ -360,9 +361,9 @@
     <!-- TCC design system: tokens, journey rail, reveal and card motion -->
   <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229d" />
 <!-- TCC unified sidebar -->
-<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261229d" />
 
 <style id="tcc-no-motion-override">
 /* TCC: disable scroll/reveal animations globally and keep content visible */
@@ -449,15 +450,15 @@ html { scroll-behavior: auto !important; }
                 <div class="col-text reveal">
                   <div class="vs-card vs-npc" style="margin-bottom:16px">
                     <div class="vs-ico">&#10005;</div>
-                    <div style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.85)"><strong>What stalls a chapter:</strong> one group photo, one ideation workshop, one guest speaker, no shipped work.</div>
+                    <div style="font-size:15px;font-weight:600;color:rgba(255, 255, 255, 0.85)"><strong>What stalls a chapter:</strong> one group photo, one ideation workshop, one guest speaker, no shipped work.</div>
                   </div>
                   <div class="vs-card vs-found">
                     <div class="vs-ico">&#10003;</div>
-                    <div style="font-size:15px;font-weight:700;color:#000000"><strong>What 100 Club changes:</strong> gives builders a playbook, real tools where available, sprint rhythms and a demo stage for working projects.</div>
+                    <div style="font-size:15px;font-weight:700;color:#FFFFFF"><strong>What 100 Club changes:</strong> gives builders a playbook, real tools where available, sprint rhythms and a demo stage for working projects.</div>
                   </div>
                 </div>
                 <div class="col-text reveal">
-                  <p style="font-size:17px;font-weight:600;line-height:1.7;color:rgba(255,255,255,0.9)">An E-Cell without builders is an event club. 100 Club is for chapters that want members to build.</p>
+                  <p style="font-size:17px;font-weight:600;line-height:1.7;color:rgba(255, 255, 255, 0.9)">An E-Cell without builders is an event club. 100 Club is for chapters that want members to build.</p>
                 </div>
               </div>
             </div>
@@ -480,7 +481,7 @@ html { scroll-behavior: auto !important; }
                 <div class="card card-pad reveal"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="card-num">03</span></div><div class="card-title">Launch Stack</div><p class="card-desc">Design, docs, decks and distribution tools for presenting work professionally. Perks where available.</p><span class="card-tag">Perks where available</span></div>
                 <div class="card card-pad reveal"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="card-num">04</span></div><div class="card-title">The Playbook</div><p class="card-desc">Sprint formats, demo-day structure and founder/operator sessions.</p><span class="card-tag">Chapter kit</span></div>
               </div>
-              <p class="section-sub reveal" style="margin-top:28px;font-size:13px;max-width:860px;color:rgba(255,255,255,0.45)">Perks depend on partner terms, eligibility and availability. Confirmed offers are shared after chapter verification. We do not claim a cash value for the toolkit. <a href="/partners/" style="color:#8AA4FF;text-decoration:underline;text-underline-offset:3px">Read partner scope</a>.</p>
+              <p class="section-sub reveal" style="margin-top:28px;font-size:13px;max-width:860px;color:rgba(255, 255, 255, 0.45)">Perks depend on partner terms, eligibility and availability. Confirmed offers are shared after chapter verification. We do not claim a cash value for the toolkit. <a href="/partners/" style="color:#FFFFFF;text-decoration:underline;text-underline-offset:3px">Read partner scope</a>.</p>
             </div>
           </section>
 
@@ -500,7 +501,7 @@ html { scroll-behavior: auto !important; }
                     <span class="badge-pill">Official Route &mdash; Chapter Kit</span>
                   </div>
                   <h3 style="font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-top:22px">Chapter Kit</h3>
-                  <p class="card-desc serif-i" style="font-size:16px;color:rgba(255,255,255,0.6);margin-top:6px">For recognised E-Cells and campus chapters.</p>
+                  <p class="card-desc serif-i" style="font-size:16px;color:rgba(255, 255, 255, 0.6);margin-top:6px">For recognised E-Cells and campus chapters.</p>
                   <ul class="tier-list">
                     <li><span class="mark">&#10003;</span>Chapter toolkit and launch playbook</li>
                     <li><span class="mark">&#10003;</span>Partner stack access where available</li>
@@ -511,10 +512,10 @@ html { scroll-behavior: auto !important; }
                 </div>
                 <div class="card tier-card tier-pro reveal" style="grid-column:1">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
-                    <span class="badge-pill" style="background:#5B7CFA;border-color:#5B7CFA;color:#fff">Builder Route &mdash; Builder Pass</span>
+                    <span class="badge-pill" style="background:#FFFFFF;border-color:rgba(255, 255, 255, 0.28);color:#000000">Builder Route &mdash; Builder Pass</span>
                   </div>
-                  <h3 style="font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-top:22px;color:#000000">Builder Pass</h3>
-                  <p class="serif-i" style="font-size:16px;color:#000000;opacity:0.65;margin-top:6px">For individual students building through a chapter.</p>
+                  <h3 style="font-size:26px;font-weight:800;letter-spacing:-0.03em;margin-top:22px;color:#FFFFFF">Builder Pass</h3>
+                  <p class="serif-i" style="font-size:16px;color:#FFFFFF;opacity:0.65;margin-top:6px">For individual students building through a chapter.</p>
                   <ul class="tier-list">
                     <li><span class="mark">&#10003;</span>Join through your campus chapter</li>
                     <li><span class="mark">&#10003;</span>Build sprints and demo days</li>

@@ -39,8 +39,8 @@ body.legacy-certplus .team-card,
 body.legacy-certplus .testimonial-card,
 body.legacy-certplus .contact-info,
 body.legacy-certplus .form-card {
-  background: #0c0c0c !important;
-  border-color: rgba(255, 255, 255, .1) !important;
+  background: #050505 !important;
+  border-color: rgba(255, 255, 255, 0.140) !important;
   color: #fff !important;
   box-shadow: none !important;
 }
@@ -62,13 +62,13 @@ body.legacy-certplus .step-content p,
 body.legacy-certplus .step-feature-points li,
 body.legacy-certplus .accordion-body,
 body.legacy-certplus .accordion-body p {
-  color: rgba(255, 255, 255, .68) !important;
+  color: rgba(255, 255, 255, 0.68) !important;
 }
 body.legacy-certplus .primary_color,
 body.legacy-certplus h1 .primary_color,
 body.legacy-certplus h2 .primary_color,
 body.legacy-certplus h3 .primary_color {
-  color: #5B7CFA !important;
+  color: #FFFFFF !important;
 }
 body.legacy-certplus strong,
 body.legacy-certplus b {
@@ -78,7 +78,7 @@ body.legacy-certplus a {
   transition: color .2s;
 }
 body.legacy-certplus a:hover {
-  color: #7C96FF;
+  color: #FFFFFF;
 }
 
 /* buttons */
@@ -90,9 +90,9 @@ body.legacy-certplus .ai-architect-tab li.active,
 body.legacy-certplus .nav-pills .nav-link.active,
 body.legacy-certplus .s-count,
 body.legacy-certplus .step-count-card .s-count {
-  background: #5B7CFA !important;
-  border-color: #5B7CFA !important;
-  color: #111 !important;
+  background: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.280) !important;
+  color: #000000 !important;
 }
 body.legacy-certplus .btn-primary:hover,
 body.legacy-certplus .certification-btn:hover,
@@ -100,21 +100,21 @@ body.legacy-certplus .gform_button:hover,
 body.legacy-certplus .hero_btn_primary:hover,
 body.legacy-certplus .ai-architect-tab li.active:hover,
 body.legacy-certplus .nav-pills .nav-link.active:hover {
-  background: #4A6AE6 !important;
-  border-color: #4A6AE6 !important;
-  color: #111 !important;
+  background: #EAEAEA !important;
+  border-color: rgba(255, 255, 255, 0.280) !important;
+  color: #000000 !important;
 }
 body.legacy-certplus .btn-primary-outline,
 body.legacy-certplus .btn-outline,
 body.legacy-certplus .btn-outline-primary {
-  border-color: rgba(91, 124, 250, .55) !important;
-  color: #5B7CFA !important;
+  border-color: rgba(255, 255, 255, 0.400) !important;
+  color: #FFFFFF !important;
   background: transparent !important;
 }
 body.legacy-certplus .btn-primary-outline:hover,
 body.legacy-certplus .btn-outline:hover,
 body.legacy-certplus .btn-outline-primary:hover {
-  background: rgba(91, 124, 250, .12) !important;
+  background: rgba(255, 255, 255, 0.078) !important;
   color: #fff !important;
 }
 
@@ -127,21 +127,21 @@ body.legacy-certplus .step-count-card .dashed-border img {
 body.legacy-certplus input,
 body.legacy-certplus select,
 body.legacy-certplus textarea {
-  background: #0c0c0c !important;
-  border: 1px solid rgba(255, 255, 255, .16) !important;
+  background: #050505 !important;
+  border: 1px solid rgba(255, 255, 255, 0.160) !important;
   color: #fff !important;
 }
 body.legacy-certplus input::placeholder,
 body.legacy-certplus textarea::placeholder {
-  color: rgba(255, 255, 255, .38) !important;
+  color: rgba(255, 255, 255, 0.56) !important;
 }
 body.legacy-certplus select option {
-  background: #0c0c0c;
+  background: #050505;
   color: #fff;
 }
 body.legacy-certplus .gform-field-label,
 body.legacy-certplus label {
-  color: rgba(255, 255, 255, .78) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
 }
 
 /* keep Bootstrap gutters from sliding under the fixed sidebar */
@@ -156,8 +156,8 @@ body.legacy-certplus table {
 }
 body.legacy-certplus td,
 body.legacy-certplus th {
-  border-color: rgba(255, 255, 255, .12) !important;
-  color: rgba(255, 255, 255, .72) !important;
+  border-color: rgba(255, 255, 255, 0.140) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
 }
 body.legacy-certplus th {
   color: #fff !important;
@@ -168,7 +168,7 @@ body.legacy-certplus .pre-footer,
 body.legacy-certplus .footer-cta,
 body.legacy-certplus .copyright {
   background: #050505 !important;
-  color: rgba(255, 255, 255, .55) !important;
+  color: rgba(255, 255, 255, 0.55) !important;
 }
 
 @media (max-width: 767px) {

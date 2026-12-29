@@ -16,11 +16,11 @@
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://thecodingcompany.io/diagnostic/" />
 <meta property="og:site_name" content="The Coding Company">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap">
 <!-- tcc-theme:boot: dark-only, applied before first paint -->
     <script>
       (function () {
@@ -33,31 +33,31 @@
           meta.setAttribute('name', 'theme-color');
           document.head.appendChild(meta);
         }
-        meta.setAttribute('content', '#000000');
+        meta.setAttribute('content', '#050505');
       })();
     </script>
-<link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a">
+<link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261229d">
 <style>
 :root{
-  --bg:var(--tcc-canvas,#000000);
-  --surface:var(--tcc-surface,#12151D);
-  --surface2:var(--tcc-surface-2,#101010);
+  --bg:var(--tcc-canvas,#050505);
+  --surface:var(--tcc-surface,#0B0B0B);
+  --surface2:var(--tcc-surface-2,#050505);
   --ink:var(--tcc-ink,#fff);
-  --ink2:var(--tcc-ink-2,rgba(255,255,255,.72));
-  --ink3:var(--tcc-ink-3,rgba(255,255,255,.55));
-  --line:var(--tcc-line,rgba(255,255,255,.12));
-  --lineStrong:var(--tcc-line-strong,rgba(255,255,255,.4));
-  --accent:#5B7CFA;
-  --good:#2e9e63;
-  --warn:#5B7CFA;
-  --bad:#c0453b;
+  --ink2:var(--tcc-ink-2,rgba(255, 255, 255, 0.72));
+  --ink3:var(--tcc-ink-3,rgba(255, 255, 255, 0.55));
+  --line:var(--tcc-line,rgba(255, 255, 255, 0.12));
+  --lineStrong:var(--tcc-line-strong,rgba(255, 255, 255, 0.35));
+  --accent:#FFFFFF;
+  --good:rgb(46, 158, 99);
+  --warn:#FBBF24;
+  --bad:#F87171;
 }
-html[data-theme="light"]{--good:#1d7a4a;--warn:#8a5a12;--bad:#a4352c}
+html[data-theme="light"]{--good:rgb(74, 222, 128);--warn:#FBBF24;--bad:#F87171}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
@@ -75,14 +75,14 @@ nav.top a{color:var(--ink3);text-decoration:none;font-size:13.5px;white-space:no
 nav.top a:hover,nav.top a[aria-current]{color:var(--ink)}
 
 main{padding:56px 0 96px}
-.eyebrow{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3)}
-h1{font-family: 'Newsreader', Georgia, serif;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.03;letter-spacing:-.025em;margin:14px 0 0}
+.eyebrow{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink3)}
+h1{font-family: Instrument Serif, Georgia, serif;font-weight:400;font-size:clamp(38px,6vw,60px);line-height:1.03;letter-spacing:-.025em;margin:14px 0 0}
 .lede{color:var(--ink2);font-size:17.5px;line-height:1.65;margin:18px 0 0;max-width:58ch}
-.mono{font-family:'Gilroy', 'Inter', system-ui, sans-serif}
+.mono{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif}
 
 /* ── intro ────────────────────────────────────────────── */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:36px 0 0}
-.fact{background:var(--surface);padding:18px 20px}
+.fact{background:#FFFFFF;padding:18px 20px; color: #000000;}
 .fact b{display:block;font-size:22px;letter-spacing:-.02em}
 .fact span{display:block;color:var(--ink3);font-size:12.5px;margin-top:2px}
 .btn{
@@ -99,28 +99,28 @@ h1{font-family: 'Newsreader', Georgia, serif;font-weight:400;font-size:clamp(38p
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .fineprint{color:var(--ink3);font-size:13px;margin-top:18px;line-height:1.6}
 .rule{height:1px;background:var(--line);margin:44px 0}
-h2{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:0 0 10px}
+h2{font-size:19px;font-weight:400;letter-spacing:-.01em;margin:0 0 10px}
 p{margin:0 0 14px;color:var(--ink2)}
 ul{margin:0 0 16px;padding-left:20px;color:var(--ink2)}
 li{margin-bottom:8px}
 .sectionlist{list-style:none;padding:0;margin:22px 0 0;border-top:1px solid var(--line)}
 .sectionlist li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);margin:0;font-size:14.5px}
-.sectionlist .n{color:var(--ink3);font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:12px}
+.sectionlist .n{color:var(--ink3);font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:12px}
 
 /* ── test ─────────────────────────────────────────────── */
 .examhead{position:sticky;top:60px;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 0}
 .examhead .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .examhead .pos{font-size:13.5px;color:var(--ink2)}
 .examhead .pos b{color:var(--ink)}
-.timer{display:inline-flex;align-items:center;gap:8px;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:14px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface)}
+.timer{display:inline-flex;align-items:center;gap:8px;font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:14px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#FFFFFF; color: #000000;}
 .timer.low{border-color:var(--bad);color:var(--bad)}
 .progress{height:3px;background:var(--line);margin-top:12px;border-radius:2px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s ease}
 
-.qcard{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px}
-.qsec{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
+.qcard{margin-top:30px;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px; color: #000000;}
+.qsec{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px}
 .qprompt{font-size:17.5px;line-height:1.55;letter-spacing:-.01em;margin:0 0 20px;color:var(--ink);white-space:pre-wrap}
-pre.code{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:13.5px;line-height:1.6;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 20px;color:var(--ink)}
+pre.code{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:13.5px;line-height:1.6;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:0 0 20px;color:var(--ink)}
 fieldset{border:0;margin:0;padding:0}
 legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .opt{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
@@ -134,7 +134,7 @@ legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0
 
 .navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:26px}
-.dots button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink3);font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:11px;cursor:pointer;padding:0}
+.dots button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink3);font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;cursor:pointer;padding:0}
 .dots button:hover{border-color:var(--lineStrong);color:var(--ink)}
 .dots button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dots button[aria-current="true"]{outline:2px solid var(--accent);outline-offset:2px}
@@ -151,14 +151,14 @@ legend.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0
 .ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
 .ring .val{position:relative;z-index:1;text-align:center;line-height:1}
 .ring .val b{display:block;font-size:38px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ring .val small{display:block;font-size:12px;color:var(--ink3);margin-top:4px;font-family:'Gilroy', 'Inter', system-ui, sans-serif}
-.verdict h2{font-family: 'Gilroy', 'Inter', system-ui, sans-serif;font-size:31px;font-weight:400;margin:0 0 6px;letter-spacing:-.02em}
+.ring .val small{display:block;font-size:12px;color:var(--ink3);margin-top:4px;font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif}
+.verdict h2{font-family: Instrument Serif, Georgia, serif;font-size:31px;font-weight:400;margin:0 0 6px;letter-spacing:-.02em}
 .verdict p{margin:0;max-width:40ch}
-.bandtag{display:inline-block;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-bottom:12px;color:var(--ink2)}
+.bandtag{display:inline-block;font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-bottom:12px;color:var(--ink2)}
 
 .bars{margin-top:34px;display:grid;gap:14px}
 .bar .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:7px}
-.bar .top span:last-child{color:var(--ink3);font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:12.5px}
+.bar .top span:last-child{color:var(--ink3);font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:12.5px}
 .bar .track{height:7px;border-radius:999px;background:var(--line);overflow:hidden}
 .bar .fill{height:100%;border-radius:999px;background:var(--ink);width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .bar.weak .fill{background:var(--bad)}
@@ -168,28 +168,28 @@ details.review{border-top:1px solid var(--line);padding:16px 0}
 details.review:last-of-type{border-bottom:1px solid var(--line)}
 details.review summary{cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:flex-start}
 details.review summary::-webkit-details-marker{display:none}
-details.review summary::before{content:"+";font-family:'Gilroy', 'Inter', system-ui, sans-serif;color:var(--ink3);flex:0 0 auto}
+details.review summary::before{content:"+";font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;color:var(--ink3);flex:0 0 auto}
 details.review[open] summary::before{content:"−"}
 details.review .body{padding:12px 0 2px 24px;font-size:14.5px;color:var(--ink2)}
-details.review .body .code{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:13px;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;color:var(--ink)}
+details.review .body .code{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:13px;white-space:pre-wrap;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;color:var(--ink)}
 details.review .ans{font-size:13.5px;margin:8px 0}
 details.review .ans b{color:var(--ink)}
 details.review .why{color:var(--ink2);font-size:14px}
 
-.capture{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.capture{margin-top:40px;background:#FFFFFF;border:1px solid var(--line);border-radius:18px;padding:26px; color: #000000;}
 .capture h2{margin-bottom:6px}
 .capture p{font-size:14.5px;margin:0 0 18px}
 .field{display:block;margin-bottom:12px}
 .field span{display:block;font-size:12.5px;color:var(--ink3);margin-bottom:6px}
 .field input{width:100%;min-height:48px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);font:inherit;font-size:15px}
-.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--tcc-accent-soft,rgba(91, 124, 250,.16))}
+.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--tcc-accent-soft,rgba(255, 255, 255, 0.048))}
 .status{font-size:13.5px;margin-top:12px;min-height:20px;color:var(--ink2)}
 .status.ok{color:var(--good)}
 .status.err{color:var(--bad)}
 
 .next{margin-top:44px}
 .next .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
-.next a{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .18s ease,transform .18s ease}
+.next a{display:block;text-decoration:none;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;padding:18px;transition:border-color .18s ease,transform .18s ease; color: #000000;}
 .next a:hover{border-color:var(--lineStrong);transform:translateY(-1px)}
 .next a b{display:block;font-size:15px;margin-bottom:4px}
 .next a span{font-size:13.5px;color:var(--ink3)}
@@ -284,9 +284,9 @@ footer.site a:hover{color:var(--ink)}
 <!-- TCC design system: tokens, journey rail, reveal and card motion -->
 <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229d" />
 <!-- TCC unified sidebar -->
-<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261229d" />
 
 <style id="tcc-no-motion-override">
 /* TCC: disable scroll/reveal animations globally and keep content visible */
@@ -396,7 +396,7 @@ html { scroll-behavior: auto !important; }
 
       <div class="qcard">
         <div class="qsec" id="q-section">Quantitative</div>
-        <h2 id="q-heading" class="qprompt" style="font-family:inherit;font-size:17.5px;line-height:1.55;letter-spacing:-.01em;margin:0 0 20px" tabindex="-1"></h2>
+        <h2 id="q-heading" class="qprompt" style="font-family:Instrument Serif, Georgia, serif;font-size:17.5px;line-height:1.55;letter-spacing:-.01em;margin:0 0 20px" tabindex="-1"></h2>
         <pre class="code" id="q-code" hidden></pre>
         <form id="q-form">
           <fieldset id="q-options">

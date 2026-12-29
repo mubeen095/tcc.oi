@@ -16,7 +16,7 @@
           meta.setAttribute('name', 'theme-color');
           document.head.appendChild(meta);
         }
-        meta.setAttribute('content', '#000000');
+        meta.setAttribute('content', '#050505');
       })();
     </script>
     <title>Apply for the Next TCC Cohort | Become a Member</title>
@@ -33,64 +33,60 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-<<<<<<< HEAD
-      html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
-=======
       html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: auto }
->>>>>>> 116ae4c5086220e15226925327e480ef8f1d5f32
-      body { background: #000000; color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow-y: auto; }
+      body { background: #050505; color: #fff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; line-height: 1.5; overflow-y: auto; }
       img { display: block; max-width: 100%; }
       a { color: inherit; text-decoration: none; }
       button, input, select, textarea { font-family: inherit; }
 
-      h1, h2 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
-      .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
-      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
+      h1, h2 { font-family: Instrument Serif, Georgia, serif; font-weight: 400; letter-spacing: -0.04em; }
+      .serif-i { font-family: Instrument Serif, Georgia, serif; font-style: italic; font-weight: 400; }
+      .mono { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
 
-      .app-shell { min-height: 100dvh; overflow: visible; display: flex; background: #000000; }
+      .app-shell { min-height: 100dvh; overflow: visible; display: flex; background: #050505; }
 
-      .sidebar { display: none; position: sticky; top: 0; width: 200px; min-height: 100%; padding: 24px 16px; flex-direction: column; flex-shrink: 0; border-right: 1px solid rgba(255,255,255,0.05); background: #000000; overflow-y: auto; overflow-x: hidden; }
+      .sidebar { display: none; position: sticky; top: 0; width: 200px; min-height: 100%; padding: 24px 16px; flex-direction: column; flex-shrink: 0; border-right: 1px solid rgba(255, 255, 255, 0.05); background: #050505; overflow-y: auto; overflow-x: hidden; }
       @media (min-width: 768px) { .sidebar { display: flex; } }
-      .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; font-size: 14px; color: rgba(255,255,255,0.58); transition: all 0.3s; position: relative; }
+      .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.58); transition: all 0.3s; position: relative; }
       .sidebar-link svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.5; }
-      .sidebar-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
-      .sidebar-link.active { color: #fff; background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12), transparent 70%); mask-image: linear-gradient(to right, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to right, black 40%, transparent 100%); }
+      .sidebar-link:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+      .sidebar-link.active { color: #fff; background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.12), transparent 70%); mask-image: linear-gradient(to right, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to right, black 40%, transparent 100%); }
       .sidebar-link .label { font-weight: 500; letter-spacing: 0.01em; }
       .sidebar-nav { margin-top: 25vh; }
       .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
-      .sidebar-webinars { display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: rgba(255,255,255,0.58); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.25em; transition: color 0.3s; }
+      .sidebar-webinars { display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: rgba(255, 255, 255, 0.58); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.25em; transition: color 0.3s; }
       .sidebar-webinars:hover { color: #fff; }
       .sidebar-webinars svg { width: 16px; height: 16px; stroke-width: 1.5; }
-      .btn-login { display: block; text-align: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 20px; font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.3s; }
-      .btn-login:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff; }
-      .brand-serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+      .btn-login { display: block; text-align: center; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px 20px; font-size: 13px; color: rgba(255, 255, 255, 0.8); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; transition: all 0.3s; }
+      .btn-login:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
+      .brand-serif { font-family: Instrument Serif, Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
       .sidebar-brand { font-size: 21px; padding: 0 8px; margin-bottom: 24px; transition: all 0.3s; }
       .sidebar-brand:hover { text-shadow: 0 0 16px rgba(255,255,255,0.4); }
 
       .main-scroll { flex: 1; height: auto; overflow-y: visible; overflow-x: hidden; position: relative; }
 
-      .mobile-header { display: flex; position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1201; height: 52px; padding: 0 16px; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+      .mobile-header { display: flex; position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1201; height: 52px; padding: 0 16px; align-items: center; justify-content: space-between; background: rgba(5, 5, 5, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
       @media (min-width: 768px) { .mobile-header { display: none; } }
       @media (max-width: 767px) { .main-scroll > .content-wrap { padding-top: 52px; } }
       .mobile-brand { font-size: 19px; }
       .mobile-actions { display: flex; align-items: center; gap: 10px; }
-      .mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); transition: all 0.3s; }
-      .mobile-login:hover { background: rgba(255,255,255,0.15); }
+      .mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.8); transition: all 0.3s; }
+      .mobile-login:hover { background: rgba(255, 255, 255, 0.15); }
       .mobile-login svg { width: 20px; height: 20px; stroke-width: 1.5; }
-      .mobile-cta { font-size: 12px; font-weight: 600; background: #7C96FF; color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; transition: background 0.2s; }
-      .mobile-cta:hover { background: rgb(91, 124, 250); }
+      .mobile-cta { font-size: 12px; font-weight: 600; background: #FFFFFF; color: #000000; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; transition: background 0.2s; }
+      .mobile-cta:hover { background: #EAEAEA; color: #000000; }
       @media (max-width: 360px) { .mobile-header { padding: 8px 12px; gap: 8px; } .mobile-brand { font-size: 17px; } .mobile-cta { font-size: 11px; padding: 8px 12px; } }
 
-      .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; height: 76px; background: #000000; align-items: stretch; }
+      .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; height: 76px; background: #050505; align-items: stretch; }
       @media (max-width: 767px) { .bottom-nav { display: flex; height: 52px; padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; } }
       @media (max-width: 767px) { .bottom-link svg { display: none; } }
       .bottom-nav-inner { display: flex; justify-content: space-around; align-items: stretch; width: 100%; height: 100%; }
-      .bottom-link { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; flex: 1; min-width: 0; color: #999; transition: all 0.2s; }
+      .bottom-link { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; flex: 1; min-width: 0; color: #A5A5AC; transition: all 0.2s; }
       .bottom-link svg { width: 26px; height: 26px; stroke-width: 1.5; transition: all 0.3s; }
-      .bottom-link:hover { color: rgba(255,255,255,0.7); }
+      .bottom-link:hover { color: rgba(255, 255, 255, 0.7); }
       .bottom-link.active { color: #fff; }
       .bottom-link span { font-size: 12px; font-weight: 400; line-height: 1; }
 
@@ -103,9 +99,9 @@
       .content-wrap { padding-bottom: 90px; }
       @media (min-width: 768px) { .content-wrap { padding-bottom: 0; } }
 
-      .btn-primary { display: inline-flex; align-items: center; justify-content: center; background: #5B7CFA; color: #fff; border: 0; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; border-radius: 38px; box-shadow: 0px 4px 8.8px 0px rgba(0,0,0,0.33); transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease; cursor: pointer; }
-      .btn-primary:hover { background: #5B7CFA; box-shadow: 0px 6px 14px 0px rgba(0,0,0,0.4); transform: translateY(-1px); }
-      .btn-white { display: inline-flex; align-items: center; justify-content: center; background: #fff; color: #000; border: 0; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; border-radius: 60px; box-shadow: 0px 4px 8.8px 0px rgba(0,0,0,0.33); transition: box-shadow 0.2s ease, transform 0.15s ease; cursor: pointer; }
+      .btn-primary { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #000000; border: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; border-radius: 38px; box-shadow: 0px 4px 8.8px 0px rgba(0,0,0,0.33); transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease; cursor: pointer; }
+      .btn-primary:hover { background: #EAEAEA; box-shadow: 0px 6px 14px 0px rgba(0,0,0,0.4); transform: translateY(-1px); color: #000000; }
+      .btn-white { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #000000; border: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; border-radius: 60px; box-shadow: 0px 4px 8.8px 0px rgba(0,0,0,0.33); transition: box-shadow 0.2s ease, transform 0.15s ease; cursor: pointer; }
       .btn-white:hover { box-shadow: 0px 6px 14px 0px rgba(0,0,0,0.4); transform: translateY(-1px); }
       .btn-white.pill-lg { font-size: 18px; padding: 20px 40px; }
       .btn-primary.pill-lg { font-size: 18px; padding: 20px 40px; border-radius: 60px; }
@@ -114,61 +110,61 @@
       .reveal.in { opacity: 1; transform: translateY(0); }
 
       /* --- Application layout --- */
-      .apply-hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; background: #000000; overflow: hidden; }
-      .apply-glow { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 68% 26% at 49% 12%, rgba(18,87,165,0.6) 0%, rgba(18,87,165,0.28) 55%, rgba(18,87,165,0) 82%); }
-      .apply-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 100%); }
+      .apply-hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; background: #050505; overflow: hidden; }
+      .apply-glow { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 68% 26% at 49% 12%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.18) 55%, rgba(255, 255, 255, 0.04) 82%); }
+      .apply-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, #050505 100%); }
       .apply-content { position: relative; z-index: 2; max-width: min(720px, 94%); margin: 0 auto; padding: 46px 0 60px; width: 100%; }
-      .apply-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 22px; }
+      .apply-eyebrow { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); margin-bottom: 22px; }
       .apply-h1 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-size: clamp(34px, 4.6vw, 58px); margin-bottom: 18px; }
-      .apply-sub { color: rgba(255,255,255,0.9); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(18px, 2vw, 24px); max-width: 24em; margin-bottom: 40px; }
+      .apply-sub { color: rgba(255, 255, 255, 0.9); font-weight: 500; letter-spacing: -0.02em; font-size: clamp(18px, 2vw, 24px); max-width: 24em; margin-bottom: 40px; }
       .apply-sub .serif-i { color: #fff; }
 
-      .apply-card { background: rgba(15,15,15,0.85); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 32px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+      .apply-card { background: rgba(5, 5, 5, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 32px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
       .apply-steps { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-      .apply-step { width: 32px; height: 32px; border-radius: 999px; background: #5B7CFA; display: flex; align-items: center; justify-content: center; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 13px; color: #fff; flex-shrink: 0; }
-      .apply-step-line { flex: 1; height: 0; border-top: 2px dashed #fff; opacity: 0.4; }
+      .apply-step { width: 32px; height: 32px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: center; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; font-size: 13px; color: #fff; flex-shrink: 0; }
+      .apply-step-line { flex: 1; height: 0; border-top: 2px dashed rgba(255, 255, 255, 0.12); opacity: 0.4; }
       @media (max-width: 560px) { .apply-steps { display: none; } }
 
       .field { margin-bottom: 18px; }
-      .field label { display: block; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 8px; }
-      .field input, .field select, .field textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 14px 16px; color: #fff; font-size: 15px; outline: none; transition: border-color 0.2s, background 0.2s; appearance: none; -webkit-appearance: none; }
+      .field label { display: block; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); margin-bottom: 8px; }
+      .field input, .field select, .field textarea { width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 14px 16px; color: #fff; font-size: 15px; outline: none; transition: border-color 0.2s, background 0.2s; appearance: none; -webkit-appearance: none; }
       .field select { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
-      .field select option { background: #111; color: #fff; }
+      .field select option { background: #050505; color: #fff; }
       .field textarea { resize: vertical; min-height: 84px; }
-      .field input:focus, .field select:focus, .field textarea:focus { border-color: #5B7CFA; background: rgba(49,150,255,0.08); }
-      .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,0.35); }
+      .field input:focus, .field select:focus, .field textarea:focus { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.052); }
+      .field input::placeholder, .field textarea::placeholder { color: rgba(255, 255, 255, 0.35); }
 
       .apply-submit { width: 100%; padding: 18px; font-size: 16px; margin-top: 6px; }
 
-      .apply-note { text-align: center; color: rgba(255,255,255,0.45); font-size: 13px; margin-top: 18px; }
+      .apply-note { text-align: center; color: rgba(255, 255, 255, 0.45); font-size: 13px; margin-top: 18px; }
       .apply-note a { text-decoration: underline; text-underline-offset: 3px; }
       .apply-note a:hover { color: #fff; }
 
       /* --- Evaluation state --- */
-      .eval-card { background: rgba(15,15,15,0.85); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 40px 32px; text-align: center; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: none; }
-      .eval-spinner { width: 46px; height: 46px; margin: 0 auto 22px; border-radius: 999px; border: 3px solid rgba(255,255,255,0.14); border-top-color: #5B7CFA; animation: spin 1s linear infinite; }
+      .eval-card { background: rgba(5, 5, 5, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 40px 32px; text-align: center; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: none; }
+      .eval-spinner { width: 46px; height: 46px; margin: 0 auto 22px; border-radius: 999px; border: 3px solid rgba(255, 255, 255, 0.14); border-top-color: rgba(255, 255, 255, 0.28); animation: spin 1s linear infinite; }
       @keyframes spin { to { transform: rotate(360deg); } }
       .eval-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-      .eval-status { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; text-transform: uppercase; min-height: 18px; }
+      .eval-status { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: rgba(255, 255, 255, 0.6); letter-spacing: 0.06em; text-transform: uppercase; min-height: 18px; }
 
       /* --- Verdicts --- */
-      .verdict { background: rgba(15,15,15,0.9); border-radius: 20px; padding: 44px 32px; text-align: center; border: 1px solid rgba(255,255,255,0.14); display: none; }
+      .verdict { background: rgba(5, 5, 5, 0.9); border-radius: 20px; padding: 44px 32px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.14); display: none; }
       .verdict.in { display: block; animation: fadeInUp 0.5s cubic-bezier(0.16,1,0.3,1) both; }
       @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-      .verdict-badge { width: 64px; height: 64px; border-radius: 999px; background: rgba(91, 124, 250,0.16); border: 1px solid rgba(91, 124, 250,0.5); display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; }
+      .verdict-badge { width: 64px; height: 64px; border-radius: 999px; background: rgba(255, 255, 255, 0.104); border: 1px solid rgba(255, 255, 255, 0.45); display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; }
       .verdict-badge svg { width: 28px; height: 28px; stroke: #fff; }
       .verdict-title { font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
-      .verdict-sub { color: rgba(255,255,255,0.72); font-size: 15px; max-width: 34em; margin: 0 auto 28px; }
-      .verdict-cta { display: inline-flex; align-items: center; justify-content: center; background: #fff; color: #000; font-weight: 600; font-size: 15px; padding: 16px 40px; border-radius: 60px; transition: all 0.2s; }
+      .verdict-sub { color: rgba(255, 255, 255, 0.72); font-size: 15px; max-width: 34em; margin: 0 auto 28px; }
+      .verdict-cta { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; color: #000000; font-weight: 600; font-size: 15px; padding: 16px 40px; border-radius: 60px; transition: all 0.2s; }
       .verdict-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255,255,255,0.18); }
-      .verdict-alt { display: block; margin-top: 16px; color: rgba(255,255,255,0.5); font-size: 13px; }
+      .verdict-alt { display: block; margin-top: 16px; color: rgba(255, 255, 255, 0.5); font-size: 13px; }
       .verdict-alt a { text-decoration: underline; text-underline-offset: 3px; }
       .verdict-alt a:hover { color: #fff; }
 
       .loading-hide { display: none !important; }
-      .loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1700; background: #000000; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
+      .loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1700; background: #050505; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s ease; }
       .loader.hide { opacity: 0; visibility: hidden; }
-      .loader-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; color: rgba(153,153,153,0.65); letter-spacing: -0.08px; font-size: 16px; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
+      .loader-text { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; color: rgba(165, 165, 172, 0.85); letter-spacing: -0.08px; font-size: 16px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
       @keyframes shimmer { 0% { background-position: -152px 0; } 100% { background-position: 152px 0; } }
 
       @media (prefers-reduced-motion: reduce) {
@@ -269,7 +265,7 @@
 
 
       /* ── skip link (accessibility) ── */
-      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #5B7CFA; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: rgba(255, 255, 255, 0.06); color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 </style>
       <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -298,7 +294,7 @@
     }
     </script>
 <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
-    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
+    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261229d" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
       <!-- tcc-ga4: G-PW4XP93899 · cookieless -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
@@ -322,9 +318,9 @@
     <!-- TCC design system: tokens, journey rail, reveal and card motion -->
   <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229d" />
 <!-- TCC unified sidebar -->
-<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261229d" />
 
 <style id="tcc-no-motion-override">
 /* TCC: disable scroll/reveal animations globally and keep content visible */

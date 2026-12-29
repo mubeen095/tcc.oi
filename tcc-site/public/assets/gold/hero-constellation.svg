@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
   <defs>
     <radialGradient id="base" cx="72%" cy="38%" r="85%">
-      <stop offset="0" stop-color="#261b08"/>
-      <stop offset=".34" stop-color="#120d05"/>
-      <stop offset=".72" stop-color="#080604"/>
-      <stop offset="1" stop-color="#030302"/>
+      <stop offset="0" stop-color="#1A1A1A"/>
+      <stop offset=".34" stop-color="#0B0B0B"/>
+      <stop offset=".72" stop-color="#050505"/>
+      <stop offset="1" stop-color="#050505"/>
     </radialGradient>
     <radialGradient id="aur1" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#8AA4FF" stop-opacity=".62"/>
-      <stop offset=".45" stop-color="#5B7CFA" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#5B7CFA" stop-opacity="0"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="aur2" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#5B7CFA" stop-opacity=".5"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".5"/>
       <stop offset=".6" stop-color="#7A4E0C" stop-opacity=".1"/>
       <stop offset="1" stop-color="#7A4E0C" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="silk" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5B7CFA" stop-opacity="0"/>
-      <stop offset=".22" stop-color="#8AA4FF" stop-opacity=".55"/>
-      <stop offset=".5" stop-color="#DCE5FF" stop-opacity=".85"/>
-      <stop offset=".78" stop-color="#7C96FF" stop-opacity=".5"/>
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".85"/>
+      <stop offset=".78" stop-color="#FFFFFF" stop-opacity=".5"/>
       <stop offset="1" stop-color="#8C6414" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="silk2" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#8C6414" stop-opacity="0"/>
-      <stop offset=".3" stop-color="#5B7CFA" stop-opacity=".55"/>
-      <stop offset=".55" stop-color="#8AA4FF" stop-opacity=".6"/>
+      <stop offset=".3" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".6"/>
       <stop offset=".8" stop-color="#8C6414" stop-opacity=".35"/>
       <stop offset="1" stop-color="#8C6414" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="vign" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#050403" stop-opacity=".94"/>
-      <stop offset=".38" stop-color="#080604" stop-opacity=".68"/>
-      <stop offset=".7" stop-color="#080604" stop-opacity=".2"/>
-      <stop offset="1" stop-color="#080604" stop-opacity=".05"/>
+      <stop offset="0" stop-color="#050505" stop-opacity=".94"/>
+      <stop offset=".38" stop-color="#050505" stop-opacity=".68"/>
+      <stop offset=".7" stop-color="#050505" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#050505" stop-opacity=".05"/>
     </linearGradient>
     <linearGradient id="vignB" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#030302" stop-opacity=".45"/>
-      <stop offset=".35" stop-color="#030302" stop-opacity="0"/>
-      <stop offset=".78" stop-color="#030302" stop-opacity=".2"/>
-      <stop offset="1" stop-color="#050403" stop-opacity=".95"/>
+      <stop offset="0" stop-color="#050505" stop-opacity=".45"/>
+      <stop offset=".35" stop-color="#050505" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#050505" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#050505" stop-opacity=".95"/>
     </linearGradient>
     <filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter>
     <filter id="b2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
@@ -49,7 +49,7 @@
       <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#5B7CFA" stroke-opacity=".07" stroke-width="1"/>
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#FFFFFF" stroke-opacity=".07" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="1600" height="1000" fill="url(#base)"/>
@@ -70,16 +70,16 @@
     <path d="M1130 20 C 1200 190, 1420 230, 1640 190" stroke="url(#silk)" stroke-width="3" opacity=".5"/>
   </g>
   <!-- large orbital rings behind the constellation -->
-  <g fill="none" stroke="#7C96FF">
+  <g fill="none" stroke="#FFFFFF">
     <circle cx="1100" cy="420" r="340" stroke-opacity=".16" stroke-width="1.4"/>
     <circle cx="1100" cy="420" r="344" stroke-opacity=".28" stroke-width="1.4" stroke-dasharray="2 18" stroke-linecap="round"/>
     <circle cx="1100" cy="420" r="470" stroke-opacity=".1" stroke-width="1.2"/>
     <circle cx="1100" cy="420" r="620" stroke-opacity=".07" stroke-width="1.2"/>
-    <path d="M 760 420 A 340 340 0 0 1 1100 80" stroke="#8AA4FF" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M 1570 420 A 470 470 0 0 0 1440 100" stroke="#5B7CFA" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 760 420 A 340 340 0 0 1 1100 80" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 1570 420 A 470 470 0 0 0 1440 100" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
   </g>
   <!-- isolated light bokeh -->
-  <g fill="#8AA4FF">
+  <g fill="#FFFFFF">
     <circle cx="1260" cy="210" r="4" opacity=".9" filter="url(#glow)"/>
     <circle cx="1430" cy="540" r="5" opacity=".75" filter="url(#glow)"/>
     <circle cx="910" cy="170" r="3" opacity=".8" filter="url(#glow)"/>

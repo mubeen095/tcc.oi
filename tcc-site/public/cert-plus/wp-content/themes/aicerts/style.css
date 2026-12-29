@@ -25,7 +25,7 @@ Version: 1.0
     text-decoration: none;
     padding: 10px 15px;
     display: block;
-    color: #333; /* Change text color */
+    color: #FFFFFF; /* Change text color */
 }
 
 /* Submenu styling */
@@ -37,8 +37,9 @@ Version: 1.0
     display: none;
     margin: 0;
     padding: 0;
-    background: #fff; /* Submenu background color */
-    border: 1px solid #ccc; /* Submenu border */
+    background: #0B0B0B; /* Submenu background color */
+    border: 1px solid rgba(255, 255, 255, 0.140); /* Submenu border */;
+  color: #FFFFFF;
 }
 
 .main-menu ul ul {

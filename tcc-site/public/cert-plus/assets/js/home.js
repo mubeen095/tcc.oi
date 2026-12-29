@@ -475,14 +475,14 @@
       var tilt = -0.32;
 
       var glow = ctx.createRadialGradient(cx, cy, radius * 0.45, cx, cy, radius * 1.35);
-      glow.addColorStop(0, 'rgba(91, 124, 250,.14)');
-      glow.addColorStop(1, 'rgba(91, 124, 250,0)');
+      glow.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+      glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.35, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(91, 124, 250,.18)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);

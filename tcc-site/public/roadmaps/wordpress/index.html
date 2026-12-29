@@ -16,7 +16,7 @@
           meta.setAttribute('name', 'theme-color');
           document.head.appendChild(meta);
         }
-        meta.setAttribute('content', '#000000');
+        meta.setAttribute('content', '#050505');
       })();
     </script>
     <title>WordPress Roadmap | TCC</title>
@@ -25,7 +25,7 @@
     <link rel="canonical" href="https://thecodingcompany.io/roadmaps/wordpress/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050505" />
     <meta property="og:title" content="WordPress Roadmap | TCC" />
     <meta property="og:description" content="A free WordPress study roadmap from TCC with staged topics, node notes and browser-based progress tracking. Plan your next skills step." />
     <meta property="og:type" content="article" />
@@ -40,8 +40,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/tcc-apple-touch.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -94,12 +94,8 @@
     <style>
       /* ── Base ── */
       * { margin: 0; padding: 0; box-sizing: border-box; }
-<<<<<<< HEAD
-      html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
-=======
       html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: auto }
->>>>>>> 116ae4c5086220e15226925327e480ef8f1d5f32
-      body { background: var(--tcc-canvas); color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; line-height: 1.5; overflow-y: auto; }
+      body { background: var(--tcc-canvas); color: #fff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; line-height: 1.5; overflow-y: auto; }
       img { display: block; max-width: 100%; }
       a { color: inherit; text-decoration: none; }
       button { font-family: inherit; cursor: pointer; }
@@ -107,9 +103,9 @@
       /* growthx fluid type baseline */
       .baseline-root { --baseline-font: calc((16px + (100vw - 360px) * 4 / 360) / 16); }
 
-      h1, h2, .font-extra { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
-      .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
-      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
+      h1, h2, .font-extra { font-family: Instrument Serif, Georgia, serif; font-weight: 400; letter-spacing: -0.04em; }
+      .serif-i { font-family: Instrument Serif, Georgia, serif; font-style: italic; font-weight: 400; }
+      .mono { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
 
       /* ════════════════ TCC NAV LAYOUT ════════════════ */
       .app-shell { min-height: 100dvh; overflow: visible; display: flex; background: var(--tcc-canvas); }
@@ -122,33 +118,33 @@
         padding: 24px 16px;
         flex-direction: column;
         flex-shrink: 0;
-        border-right: 1px solid rgba(255,255,255,0.05);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
         background: var(--tcc-canvas);
         overflow-y: auto; overflow-x: hidden;
       }
       @media (min-width: 768px) { .sidebar { display: flex; } }
-      .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; font-size: 14px; color: rgba(255,255,255,0.58); transition: all 0.3s; position: relative; }
+      .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.58); transition: all 0.3s; position: relative; }
       .sidebar-link svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.5; }
-      .sidebar-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
-      .sidebar-link.active { color: #fff; background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12), transparent 70%); mask-image: linear-gradient(to right, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to right, black 40%, transparent 100%); }
+      .sidebar-link:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+      .sidebar-link.active { color: #fff; background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.12), transparent 70%); mask-image: linear-gradient(to right, black 40%, transparent 100%); -webkit-mask-image: linear-gradient(to right, black 40%, transparent 100%); }
       .sidebar-link.active svg { filter: drop-shadow(0 0 8px rgba(255,255,255,0.6)); }
       .sidebar-link .label { font-weight: 500; letter-spacing: 0.01em; }
       .sidebar-nav { margin-top: 25vh; }
       .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
-      .sidebar-webinars { display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: rgba(255,255,255,0.58); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.25em; transition: color 0.3s; }
+      .sidebar-webinars { display: flex; align-items: center; gap: 12px; padding: 12px 4px; color: rgba(255, 255, 255, 0.58); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.25em; transition: color 0.3s; }
       .sidebar-webinars:hover { color: #fff; }
       .sidebar-webinars svg { width: 16px; height: 16px; stroke-width: 1.5; }
       .btn-login {
         display: flex; align-items: center; justify-content: center; gap: 8px;
-        background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 12px; padding: 12px 20px; font-size: 13px; color: rgba(255,255,255,0.8);
+        background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px; padding: 12px 20px; font-size: 13px; color: rgba(255, 255, 255, 0.8);
         font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
         transition: all 0.3s;
       }
-      .btn-login:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff; }
+      .btn-login:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #fff; }
       .btn-login-icon { display: none; width: 18px; height: 18px; flex-shrink: 0; }
       .btn-login-label { white-space: nowrap; }
-      .brand-serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+      .brand-serif { font-family: Instrument Serif, Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
       .sidebar-brand { font-size: 21px; padding: 0 8px; margin-bottom: 24px; transition: all 0.3s; }
       .sidebar-brand:hover { text-shadow: 0 0 16px rgba(255,255,255,0.4); }
 
@@ -156,16 +152,16 @@
       .main-scroll { flex: 1; height: auto; overflow-y: visible; overflow-x: hidden; position: relative; }
 
       /* Mobile top header (matches TCC header) */
-      .mobile-header { display: flex; position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1201; height: 52px; padding: 0 16px; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+      .mobile-header { display: flex; position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 1201; height: 52px; padding: 0 16px; align-items: center; justify-content: space-between; background: rgba(5, 5, 5, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
       @media (min-width: 768px) { .mobile-header { display: none; } }
       @media (max-width: 767px) { .main-scroll > .content-wrap { padding-top: 52px; } }
       .mobile-brand { font-size: 19px; }
       .mobile-actions { display: flex; align-items: center; gap: 10px; }
-      .mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); transition: all 0.3s; }
-      .mobile-login:hover { background: rgba(255,255,255,0.15); }
+      .mobile-login { width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.8); transition: all 0.3s; }
+      .mobile-login:hover { background: rgba(255, 255, 255, 0.15); }
       .mobile-login svg { width: 20px; height: 20px; stroke-width: 1.5; }
-      .mobile-cta { font-size: 12px; font-weight: 600; background: #7C96FF; color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; transition: background 0.2s; }
-      .mobile-cta:hover { background: rgb(91, 124, 250); }
+      .mobile-cta { font-size: 12px; font-weight: 600; background: #FFFFFF; color: #000000; border: 0; border-radius: 999px; padding: 9px 16px; white-space: nowrap; transition: background 0.2s; }
+      .mobile-cta:hover { background: #EAEAEA; color: #000000; }
       @media (max-width: 430px) {
         .mobile-header { padding: 0 12px; gap: 8px; }
         .mobile-brand { font-size: 16px; }
@@ -182,7 +178,7 @@
       .sidebar-mark, .sidebar-toggle { display: none; }
       .sidebar-toggle svg { width: 16px; height: 16px; }
       .sidebar-toggle svg path { opacity: 0.4; transition: opacity 0.2s; }
-      .sidebar-toggle:hover { color: #fff; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.16); }
+      .sidebar-toggle:hover { color: #fff; background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.16); }
       .sidebar-toggle:hover svg path { opacity: 1; }
 
       body.sidebar-collapsed .sidebar { width: 64px; padding: 24px 8px; }
@@ -203,9 +199,9 @@
       @media (max-width: 767px) { .bottom-nav { display: flex; height: 52px; padding-bottom: env(safe-area-inset-bottom, 0px); box-sizing: border-box; } }
       @media (max-width: 767px) { .bottom-link svg { display: none; } }
       .bottom-nav-inner { display: flex; justify-content: space-around; align-items: stretch; width: 100%; height: 100%; }
-      .bottom-link { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; flex: 1; min-width: 0; color: #999; transition: all 0.2s; }
+      .bottom-link { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; flex: 1; min-width: 0; color: #A5A5AC; transition: all 0.2s; }
       .bottom-link svg { width: 26px; height: 26px; stroke-width: 1.5; transition: all 0.3s; }
-      .bottom-link:hover { color: rgba(255,255,255,0.7); }
+      .bottom-link:hover { color: rgba(255, 255, 255, 0.7); }
       .bottom-link.active { color: #fff; }
       .bottom-link span { font-size: 12px; font-weight: 400; line-height: 1; }
 
@@ -221,19 +217,19 @@
       /* ── Buttons ── */
       .btn-primary {
         display: inline-flex; align-items: center; justify-content: center;
-        background: #5B7CFA; color: #fff; border: 0;
-        font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600;
+        background: #FFFFFF; color: #000000; border: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600;
         letter-spacing: -0.01em; white-space: nowrap;
         border-radius: 38px; box-shadow: 0px 4px 8.8px 0px rgba(0,0,0,0.33);
         transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
         cursor: pointer;
       }
-      .btn-primary:hover { background: #5B7CFA; box-shadow: 0px 6px 14px 0px rgba(0,0,0,0.4); transform: translateY(-1px); }
+      .btn-primary:hover { background: #EAEAEA; box-shadow: 0px 6px 14px 0px rgba(0,0,0,0.4); transform: translateY(-1px); color: #000000; }
       .btn-primary.pill-lg { font-size: 18px; padding: 20px 40px; border-radius: 60px; }
       .btn-white {
         display: inline-flex; align-items: center; justify-content: center;
-        background: #fff; color: #000; border: 0;
-        font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600;
+        background: #FFFFFF; color: #000000; border: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600;
         letter-spacing: -0.01em; white-space: nowrap;
         border-radius: 60px; box-shadow: 0px 4px 8.8px 0px rgba(0,0,0,0.33);
         transition: box-shadow 0.2s ease, transform 0.15s ease;
@@ -257,16 +253,16 @@
         .hero-media { background-image: url('/bootcamp-hero-poster.webp'); background-size: cover; background-position: center center; }
       }
       .hero-panel { position: static; transform: none; margin: 28px auto 0; width: auto; max-width: 1020px; padding-inline: clamp(16px, 4vw, 32px); text-align: center; }
-      .hero-h1 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(32px, 4.4vw, 56px); margin: 0 0 12px; text-shadow: 0 2px 26px rgba(0,0,0,0.6); text-wrap: balance; overflow-wrap: break-word; }
-      .hero-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.01em; color: rgba(255,255,255,0.82); text-shadow: 0 1px 14px rgba(0,0,0,0.7); font-size: clamp(13.5px, 1.35vw, 15.5px); line-height: 1.55; max-width: 66em; margin: 0 auto 14px; }
+      .hero-h1 { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(32px, 4.4vw, 56px); margin: 0 0 12px; text-shadow: 0 2px 26px rgba(0,0,0,0.6); text-wrap: balance; overflow-wrap: break-word; }
+      .hero-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.82); text-shadow: 0 1px 14px rgba(0,0,0,0.7); font-size: clamp(13.5px, 1.35vw, 15.5px); line-height: 1.55; max-width: 66em; margin: 0 auto 14px; }
       .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
       .hero-btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 28px; border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; }
-      .hero-btn-primary { background: #fff; color: #000; }
-      .hero-btn-primary:hover { background: #e6e6e6; transform: translateY(-1px); }
-      .hero-btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-      .hero-btn-ghost:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.45); }
-      .hero-roadmap-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 13px; color: rgba(255,255,255,0.62); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
-      .hero-roadmap-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
+      .hero-btn-primary { background: #FFFFFF; color: #000000; }
+      .hero-btn-primary:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
+      .hero-btn-ghost { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+      .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.35); }
+      .hero-roadmap-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 13px; color: rgba(255, 255, 255, 0.62); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
+      .hero-roadmap-link:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
       @media (max-width: 767px) { .hero-roadmap-link { margin-top: 12px; font-size: 12px; } }
       @media (max-width: 767px) {
         .hero-panel { margin: 20px auto 0; max-width: 1020px; }
@@ -294,7 +290,7 @@
         .hero-panel .hero-btn { padding: 11px 22px; font-size: 14px; }
         .hero-fade { height: 28%; }
       }
-      .hero-after { position: relative; background: #0B0D12; border-top: 1px solid rgba(255,255,255,0.06); }
+      .hero-after { position: relative; background: #050505; border-top: 1px solid rgba(255, 255, 255, 0.06); }
       .hero-after .hero-content { margin: 0 auto; max-width: min(1090px, 94%); }
 
       /* TCC Ecosystem — TCC-style interactive pillar grid */
@@ -303,74 +299,74 @@
       .eco-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
       .eco-head { margin-bottom: 56px; opacity: 0; transform: translateY(24px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
       .eco-head.in { opacity: 1; transform: none; }
-      .eco-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; color: #fff; line-height: 1.15; margin: 0 0 16px; text-align: left; }
-      .eco-sub { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.5); font-weight: 300; max-width: 42rem; margin: 0; }
+      .eco-title { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.03em; color: #fff; line-height: 1.15; margin: 0 0 16px; text-align: left; }
+      .eco-sub { font-size: 15px; line-height: 1.65; color: rgba(255, 255, 255, 0.5); font-weight: 300; max-width: 42rem; margin: 0; }
       @media (min-width: 768px) { .eco-sub { font-size: 16px; } }
-      .eco-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.08); overflow: hidden; }
-      .eco-card { position: relative; overflow: hidden; background: #070707; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; min-height: 170px; cursor: pointer; text-decoration: none; z-index: 1;
+      .eco-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.08); overflow: hidden; }
+      .eco-card { position: relative; overflow: hidden; background: #050505; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; min-height: 170px; cursor: pointer; text-decoration: none; z-index: 1;
         opacity: 0; transform: translateY(18px);
         transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, background-color 0.3s ease, filter 0.25s ease-out; }
       .eco-card.in { opacity: 1; transform: none; }
       @media (min-width: 768px) { .eco-card { padding: 32px; min-height: 210px; } }
-      .eco-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 25% 25%, rgba(255,255,255,0.045) 0%, transparent 65%); }
+      .eco-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 25% 25%, rgba(255, 255, 255, 0.045) 0%, transparent 65%); }
       .eco-grid.focused .eco-card { filter: blur(3px) brightness(0.35); }
-      .eco-grid.focused .eco-card.active { filter: blur(0) brightness(1); z-index: 10; background: #0d0d0d;
+      .eco-grid.focused .eco-card.active { filter: blur(0) brightness(1); z-index: 10; background: #050505;
         box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.35), 0 0 30px rgba(255,255,255,0.06), 0 0 60px rgba(255,255,255,0.03); }
       .ec-s5 { grid-column: span 5; } .ec-s6 { grid-column: span 6; } .ec-s7 { grid-column: span 7; } .ec-s12 { grid-column: span 12; }
       @media (min-width: 768px) { .md-3 { grid-column: span 3; } .md-4 { grid-column: span 4; } .md-6 { grid-column: span 6; } }
       .eco-icon { width: 40px; height: 40px; border-radius: 12px; position: relative; overflow: hidden; flex-shrink: 0;
         display: flex; align-items: center; justify-content: center;
-        background: linear-gradient(to bottom, #27272a 0%, #18181b 55%, #000 100%);
+        background: linear-gradient(to bottom, #1A1A1A 0%, #111111 55%, #050505 100%);
         border: 1px solid rgba(63,63,70,0.5); box-shadow: 0 4px 14px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
         transition: transform 0.3s ease; }
       @media (min-width: 768px) { .eco-icon { width: 48px; height: 48px; } }
-      .eco-icon::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.07) 50%, transparent 100%); transform: translateX(-100%); animation: eco-shimmer 3.4s ease-in-out infinite; }
+      .eco-icon::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.07) 50%, transparent 100%); transform: translateX(-100%); animation: eco-shimmer 3.4s ease-in-out infinite; }
       @keyframes eco-shimmer { 0% { transform: translateX(-100%); } 55%, 100% { transform: translateX(220%); } }
       .eco-icon svg { width: 20px; height: 20px; position: relative; z-index: 1; stroke: rgba(255,255,255,0.8); fill: none; transition: transform 0.3s ease; }
       @media (min-width: 768px) { .eco-icon svg { width: 22px; height: 22px; } }
       .eco-card:hover .eco-icon, .eco-card.active .eco-icon { transform: scale(1.12); }
       .eco-body { position: relative; z-index: 1; }
-      .eco-name { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; line-height: 1.375; color: rgba(255,255,255,0.88); margin: 0 0 6px; transition: color 0.25s; }
+      .eco-name { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; line-height: 1.375; color: rgba(255, 255, 255, 0.88); margin: 0 0 6px; transition: color 0.25s; }
       @media (min-width: 768px) { .eco-name { font-size: 20px; } }
-      .eco-desc { font-size: 12px; line-height: 1.625; font-weight: 300; letter-spacing: 0.02em; color: rgba(255,255,255,0.38); margin: 0; transition: color 0.25s; }
+      .eco-desc { font-size: 12px; line-height: 1.625; font-weight: 300; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.38); margin: 0; transition: color 0.25s; }
       @media (min-width: 768px) { .eco-desc { font-size: 13.5px; } }
-      .eco-card.active .eco-name { color: #fff; } .eco-card.active .eco-desc { color: rgba(255,255,255,0.65); }
+      .eco-card.active .eco-name { color: #fff; } .eco-card.active .eco-desc { color: rgba(255, 255, 255, 0.65); }
       .eco-hair-t, .eco-hair-b { position: absolute; left: 0; right: 0; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
-      .eco-hair-t { top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); }
-      .eco-hair-b { bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); }
+      .eco-hair-t { top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent); }
+      .eco-hair-b { bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent); }
       .eco-card.active .eco-hair-t, .eco-card.active .eco-hair-b { opacity: 1; }
       @media (max-width: 767px) { .eco-desc { font-size: 12.5px; } }
 
       /* Guides & resources */
       .guides-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 40px; }
-      .guide-card { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
-      .guide-card:hover { transform: translateY(-4px); border-color: rgba(91, 124, 250,0.45); background: rgba(255,255,255,0.055); }
-      .guide-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+      .guide-card { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; background: rgba(255, 255, 255, 0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
+      .guide-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.055); }
+      .guide-tag { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); }
       .guide-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
-      .guide-desc { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.5; }
+      .guide-desc { font-size: 14px; color: rgba(255, 255, 255, 0.62); line-height: 1.5; }
       /* ── PREP+ HOMEPAGE SECTION ── */
-      .prep-cta-sec { background: #0B0D12; border-top: 1px solid rgba(255,255,255,0.06); }
+      .prep-cta-sec { background: #050505; border-top: 1px solid rgba(255, 255, 255, 0.06); }
       .prep-cta-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 34px; }
       @media (min-width: 900px) { .prep-cta-grid { grid-template-columns: repeat(3, 1fr); } }
-      .prep-mini { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
-      .prep-mini:hover { transform: translateY(-4px); border-color: rgba(91, 124, 250,0.45); background: rgba(255,255,255,0.055); }
-      .prep-mini .pm-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+      .prep-mini { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; background: rgba(255, 255, 255, 0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
+      .prep-mini:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.055); }
+      .prep-mini .pm-tag { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.42); }
       .prep-mini .pm-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
-      .prep-mini .pm-desc { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.55; }
+      .prep-mini .pm-desc { font-size: 14px; color: rgba(255, 255, 255, 0.62); line-height: 1.55; }
       .prep-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-      .prep-cta-row .p-btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 999px; background: #fff; color: #000; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
-      .prep-cta-row .p-btn:hover { background: #e6e6e6; }
-      .prep-cta-row .p-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: #fff; font-weight: 600; font-size: 15px; }
-      .prep-cta-row .p-btn-ghost:hover { background: rgba(255,255,255,0.1); }
+      .prep-cta-row .p-btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 999px; background: #FFFFFF; color: #000000; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+      .prep-cta-row .p-btn:hover { background: rgba(255, 255, 255, 0.08); }
+      .prep-cta-row .p-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 15px 30px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; font-weight: 600; font-size: 15px; }
+      .prep-cta-row .p-btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
       .trust-bar { margin: 0 auto 56px; max-width: 1090px; }
-      .trust-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,0.7); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
-      .trust-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; overflow: hidden; background: transparent; }
+      .trust-label { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: rgba(255, 255, 255, 0.7); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+      .trust-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; overflow: hidden; background: transparent; }
       .trust-cell { display: flex; align-items: center; justify-content: center; height: 52px; background: transparent; }
       .trust-cell img { max-height: 26px; max-width: 80px; object-fit: contain; opacity: 0.9; filter: brightness(0) invert(1); }
       @media (max-width: 900px) { .trust-grid { display: none; } }
       /* ── Official partner logos ── */
       .partner-strip { overflow: hidden; }
-      .ps-sub { text-align: center; margin: 0 0 20px; color: #a4a9b3; font-size: 14.5px; line-height: 1.5; letter-spacing: -0.005em; }
+      .ps-sub { text-align: center; margin: 0 0 20px; color: #A5A5AC; font-size: 14.5px; line-height: 1.5; letter-spacing: -0.005em; }
       .partner-strip .ps-item { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
       .partner-strip .ps-box { height: 56px; display: flex; align-items: center; justify-content: center; }
       .partner-strip .ps-logo { display: block; max-width: 100%; height: 28px; width: auto; object-fit: contain; transition: transform .35s cubic-bezier(.16,1,.3,1), opacity .35s ease; }
@@ -394,35 +390,35 @@
       .ps-set { display: flex; align-items: center; gap: clamp(28px, 5vw, 72px); padding-inline: clamp(14px, 2.5vw, 36px); }
       .ps-row .ps-item { flex: 0 0 auto; width: auto; }
       @media (prefers-reduced-motion: reduce) { .ps-row { animation: none; } .ps-viewport { overflow-x: auto; } }
-      html[data-theme="light"] .trust-label { color: rgba(0,0,0,.6); }
-      html[data-theme="light"] .trust-grid { border-color: rgba(0,0,0,.14); }
+      html[data-theme="light"] .trust-label { color: rgba(255, 255, 255, 0.84); }
+      html[data-theme="light"] .trust-grid { border-color: rgba(255, 255, 255, 0.22); }
       html[data-theme="light"] .trust-cell img { filter: brightness(0); opacity: .8; }
       .logo-marquee-wrap { position: relative; display: none; overflow: hidden; margin-top: 24px; }
       @media (max-width: 900px) { .logo-marquee-wrap { display: block; } }
       .logo-marquee-wrap::before, .logo-marquee-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none; }
-      .logo-marquee-wrap::before { left: 0; background: linear-gradient(to right, rgba(0,0,0,0.8), transparent); }
-      .logo-marquee-wrap::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,0.8), transparent); }
+      .logo-marquee-wrap::before { left: 0; background: linear-gradient(to right, rgba(5, 5, 5, 0.8), transparent); }
+      .logo-marquee-wrap::after { right: 0; background: linear-gradient(to left, rgba(5, 5, 5, 0.8), transparent); }
       .logo-marquee { display: flex; width: max-content; animation: heroLogoMarquee 20s linear infinite; }
-      .logo-marquee-cell { display: flex; align-items: center; justify-content: center; min-width: 112px; height: 44px; border: 1px solid rgba(255,255,255,0.12); margin: 0 5px; border-radius: 10px; }
+      .logo-marquee-cell { display: flex; align-items: center; justify-content: center; min-width: 112px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.12); margin: 0 5px; border-radius: 10px; }
       .logo-marquee-cell img { max-height: 24px; max-width: 72px; object-fit: contain; opacity: 0.85; filter: brightness(0) invert(1); }
       @keyframes heroLogoMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
       /* ── Practice by company ── */
-      .rec-sec { background: #0B0D12; border-top: 1px solid rgba(255,255,255,0.06); padding: clamp(52px, 6vw, 84px) clamp(24px, 6vw, 80px) clamp(40px, 5vw, 64px); }
+      .rec-sec { background: #050505; border-top: 1px solid rgba(255, 255, 255, 0.06); padding: clamp(52px, 6vw, 84px) clamp(24px, 6vw, 80px) clamp(40px, 5vw, 64px); }
       .rec-inner { max-width: 1200px; margin: 0 auto; }
       .rec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-      .rec-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.58); margin: 0 0 10px; }
+      .rec-eyebrow { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.58); margin: 0 0 10px; }
       .rec-title { font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; font-size: clamp(26px, 3.2vw, 40px); margin: 0; }
-      .rec-sub { color: #a4a9b3; font-size: clamp(14.5px, 1.5vw, 17px); line-height: 1.55; max-width: 52ch; margin: 12px 0 0; }
-      .rec-all { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 3px; white-space: nowrap; transition: border-color 0.2s ease; }
-      .rec-all:hover { border-color: #fff; }
+      .rec-sub { color: #A5A5AC; font-size: clamp(14.5px, 1.5vw, 17px); line-height: 1.55; max-width: 52ch; margin: 12px 0 0; }
+      .rec-all { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.25); padding-bottom: 3px; white-space: nowrap; transition: border-color 0.2s ease; }
+      .rec-all:hover { border-color: rgba(255, 255, 255, 0.12); }
       .rec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 30px; }
-      .rec-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; background: rgba(255,255,255,0.025); text-decoration: none; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
-      .rec-card:hover { transform: translateY(-3px); border-color: rgba(91, 124, 250,0.45); background: rgba(255,255,255,0.05); }
-      .rec-logo { width: 56px; height: 56px; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .rec-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; background: rgba(255, 255, 255, 0.025); text-decoration: none; transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease; }
+      .rec-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.05); }
+      .rec-logo { width: 56px; height: 56px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #000000; }
       .rec-logo img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
       .rec-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #fff; line-height: 1.25; }
-      .rec-meta { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.58); line-height: 1.5; }
+      .rec-meta { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.58); line-height: 1.5; }
       @media (max-width: 1023px) { .rec-grid { grid-template-columns: repeat(2, 1fr); } }
       @media (max-width: 420px) {
         .rec-grid { gap: 10px; }
@@ -433,74 +429,74 @@
 
       /* ── Sections ── */
       section { position: relative; }
-      .sec { background: #0B0D12; }
+      .sec { background: #050505; }
       .sec-pad { padding: 70px clamp(24px, 6vw, 80px); }
       .sec-title { font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; font-size: clamp(24px, 2.8vw, 42px); margin-bottom: 18px; }
-      .sec-sub { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; color: #cacaca; font-size: clamp(16px, 1.6vw, 22px); max-width: 24em; letter-spacing: -0.01em; }
-      .sec-sub.muted { color: #a4a9b3; }
+      .sec-sub { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; color: #FFFFFF; font-size: clamp(16px, 1.6vw, 22px); max-width: 24em; letter-spacing: -0.01em; }
+      .sec-sub.muted { color: #A5A5AC; }
 
       /* growth loop */
       .loop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
-      .loop-card { border: 1px solid rgba(255,255,255,0.37); border-radius: 14px; padding: 16px 22px 30px; display: flex; flex-direction: column; }
+      .loop-card { border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 14px; padding: 16px 22px 30px; display: flex; flex-direction: column; }
       .loop-img { border-radius: 12px; object-fit: cover; width: 100%; aspect-ratio: 16/9; margin-bottom: 20px; }
-      .loop-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 16px; }
-      .loop-title { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 8px; }
-      .loop-desc { color: #83888f; font-size: 14px; line-height: 1.55; }
+      .loop-num { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 16px; }
+      .loop-title { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 8px; }
+      .loop-desc { color: #A5A5AC; font-size: 14px; line-height: 1.55; }
       @media (max-width: 900px) { .loop-grid { grid-template-columns: 1fr; } }
 
       /* ladder */
       .ladder-steps { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-      .ladder-step { width: 36px; height: 36px; border-radius: 999px; background: #5B7CFA; display: flex; align-items: center; justify-content: center; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; letter-spacing: -0.02em; font-size: 14px; color: #fff; flex-shrink: 0; }
-      .ladder-line { flex: 1; height: 0; border-top: 2px dashed #fff; opacity: 0.5; }
+      .ladder-step { width: 36px; height: 36px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: center; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; letter-spacing: -0.02em; font-size: 14px; color: #fff; flex-shrink: 0; }
+      .ladder-line { flex: 1; height: 0; border-top: 2px dashed rgba(255, 255, 255, 0.12); opacity: 0.5; }
       @media (max-width: 900px) { .ladder-steps { display: none; } }
       .ladder-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-      .ladder-card { background: #0B0D12; border: 1px solid rgba(255,255,255,0.37); border-radius: 14px; min-height: 240px; padding: 40px 18px 18px; display: flex; flex-direction: column; }
-      .ladder-card.level5 { background: #12151D; box-shadow: 0px 22px 50px 0px rgba(0,0,0,0.18); }
-      .ladder-level { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 1.6px; color: #8AA4FF; text-transform: uppercase; margin-bottom: 12px; }
-      .ladder-title { font-size: 22px; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 12px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; }
-      .ladder-title .serif-i { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; }
+      .ladder-card { background: #050505; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 14px; min-height: 240px; padding: 40px 18px 18px; display: flex; flex-direction: column; }
+      .ladder-card.level5 { background: #0B0B0B; box-shadow: 0px 22px 50px 0px rgba(0,0,0,0.18); }
+      .ladder-level { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 1.6px; color: #FFFFFF; text-transform: uppercase; margin-bottom: 12px; }
+      .ladder-title { font-size: 22px; line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 12px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; }
+      .ladder-title .serif-i { font-family: Instrument Serif, Georgia, serif; font-style: italic; font-weight: 400; }
       .ladder-title .strong { font-weight: 800; }
-      .ladder-desc { color: rgba(255,255,255,0.72); font-size: 13px; line-height: 1.6; margin-top: auto; }
+      .ladder-desc { color: rgba(255, 255, 255, 0.72); font-size: 13px; line-height: 1.6; margin-top: auto; }
       .ladder-desc b { color: #fff; font-weight: 600; }
       @media (max-width: 900px) { .ladder-grid { grid-template-columns: 1fr; gap: 14px; } }
-      .ladder-banner { margin-top: 36px; background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.37); border-radius: 10px; min-height: 120px; padding: 26px clamp(22px, 4vw, 60px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; }
-      .ladder-banner-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: clamp(18px, 2vw, 30px); letter-spacing: -0.02em; }
+      .ladder-banner { margin-top: 36px; background: rgba(255, 255, 255, 0.18); border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 10px; min-height: 120px; padding: 26px clamp(22px, 4vw, 60px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; }
+      .ladder-banner-text { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; font-size: clamp(18px, 2vw, 30px); letter-spacing: -0.02em; }
       .ladder-banner .btn-primary { font-size: 15px; padding: 16px 32px; }
 
       /* credits */
       .credits-sec { background: var(--tcc-canvas); overflow: hidden; }
       .credits-inner { position: relative; min-height: max(100vh, 1000px); display: flex; flex-direction: column; justify-content: flex-end; }
       .credits-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-      .credits-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 18%; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 75.6%); z-index: 1; }
-      .credits-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 60%; background: linear-gradient(to top, #000 52%, rgba(0,0,0,0.92) 78%, transparent 100%); z-index: 1; }
+      .credits-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 18%; background: linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0) 75.6%); z-index: 1; }
+      .credits-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 60%; background: linear-gradient(to top, #050505 52%, rgba(5, 5, 5, 0.92) 78%, transparent 100%); z-index: 1; }
       .credits-content { position: relative; z-index: 2; padding: 0 clamp(24px, 6vw, 80px) 90px; }
-      .credits-sub { color: rgba(202,202,202,1); }
+      .credits-sub { color: #FFFFFF; }
       .credits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
-      .credit-card { border-radius: 13px; padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(240,240,240,0.25); background: #0E0E0E; }
+      .credit-card { border-radius: 13px; padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(255, 255, 255, 0.25); background: #050505; }
       .credit-logo { height: 30px; max-width: 150px; object-fit: contain; margin-bottom: 8px; }
       .credit-label { color: #fff; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
       @media (max-width: 900px) { .credits-grid { grid-template-columns: 1fr 1fr; } }
       @media (max-width: 560px) { .credits-grid { grid-template-columns: 1fr; } }
 
       /* pricing */
-      .pricing-sec { background: #0B0D12; overflow: hidden; }
+      .pricing-sec { background: #050505; overflow: hidden; }
       .pricing-inner { position: relative; padding: clamp(50px, 7vw, 80px) clamp(24px, 6vw, 80px); background-image: url('/assets/growthx/pricing-bg-2026-07-d.jpg'); background-size: cover; background-position: center; }
-      .pricing-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 140px; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 95%); z-index: 0; }
-      .pricing-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 140px; background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 95%); z-index: 0; }
+      .pricing-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 140px; background: linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0) 95%); z-index: 0; }
+      .pricing-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 140px; background: linear-gradient(0deg, #050505 0%, rgba(5, 5, 5, 0) 95%); z-index: 0; }
       .pricing-content { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; text-align: center; }
-      .pricing-card { max-width: 780px; margin: 48px auto 0; background: #0B0D12; border: 1px solid rgba(255,255,255,0.37); border-radius: 30px; padding: 42px 44px; text-align: left; display: grid; grid-template-columns: 1fr 260px; gap: 36px; align-items: center; }
+      .pricing-card { max-width: 780px; margin: 48px auto 0; background: #050505; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 30px; padding: 42px 44px; text-align: left; display: grid; grid-template-columns: 1fr 260px; gap: 36px; align-items: center; }
       @media (max-width: 900px) { .pricing-card { grid-template-columns: 1fr; border-radius: 22px; padding: 24px; } }
-      .price-panel { background: rgba(217,217,217,0.09); border: 0.5px solid rgba(255,255,255,0.31); border-radius: 28px; overflow: hidden; padding: 8px; }
+      .price-panel { background: rgba(255, 255, 255, 0.023); border: 0.5px solid rgba(255, 255, 255, 0.31); border-radius: 28px; overflow: hidden; padding: 8px; }
       .price-cell { border-radius: 20px; padding: 22px; }
-      .price-cell.gold { background: linear-gradient(105deg, rgba(124, 150, 255,0.55) 0%, rgba(91, 124, 250,0.22) 55%, rgba(0,0,0,0) 100%); }
-      .price-cell.black { background: #0B0D12; border-radius: 20px; }
-      .price-tag { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #7C96FF; margin-bottom: 12px; }
-      .price-cell.black .price-tag { color: #8AA4FF; }
-      .price-digits { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 30px; line-height: 1; }
+      .price-cell.gold { background: linear-gradient(105deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.143) 55%, rgba(5, 5, 5, 0) 100%); }
+      .price-cell.black { background: #050505; border-radius: 20px; }
+      .price-tag { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; margin-bottom: 12px; }
+      .price-cell.black .price-tag { color: #FFFFFF; }
+      .price-digits { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-size: 30px; line-height: 1; }
       .price-cell.black .price-digits { font-size: 23px; }
-      .price-note { color: rgba(255,255,255,0.68); font-size: 12px; margin-top: 8px; }
+      .price-note { color: rgba(255, 255, 255, 0.68); font-size: 12px; margin-top: 8px; }
       .price-benefits { display: flex; flex-direction: column; gap: 13px; }
-      .price-benefit { display: flex; align-items: flex-start; gap: 12px; white-space: normal; overflow-wrap: break-word; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
+      .price-benefit { display: flex; align-items: flex-start; gap: 12px; white-space: normal; overflow-wrap: break-word; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
       .price-benefit svg { flex-shrink: 0; }
       .price-cta-wrap { margin-top: 36px; text-align: center; }
       .price-cta-wrap .btn-primary { font-size: 15px; min-width: 220px; padding: 16px 30px; }
@@ -515,25 +511,25 @@
       }
 
       /* not for everyone */
-      .nfe-sec { background: #0B0D12; overflow: hidden; }
+      .nfe-sec { background: #050505; overflow: hidden; }
       .nfe-inner { position: relative; height: clamp(520px, 62vw, 800px); display: flex; align-items: center; justify-content: center; text-align: center; }
       .nfe-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-      .nfe-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 22%; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 95.2%); z-index: 1; }
-      .nfe-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 34%; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.65) 45%, #000 100%); z-index: 1; }
+      .nfe-fade-top { position: absolute; top: 0; left: 0; right: 0; height: 22%; background: linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0) 95.2%); z-index: 1; }
+      .nfe-fade-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 34%; background: linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.65) 45%, #050505 100%); z-index: 1; }
       .nfe-content { position: relative; z-index: 2; padding: 20px; max-width: 900px; margin: 0 auto; }
       .nfe-title { font-size: clamp(32px, 4.4vw, 68px) !important; margin-bottom: 18px; }
-      .nfe-sub { color: #cacaca; font-size: clamp(15px, 1.7vw, 24px); max-width: 22em; margin: 0 auto 32px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+      .nfe-sub { color: #FFFFFF; font-size: clamp(15px, 1.7vw, 24px); max-width: 22em; margin: 0 auto 32px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; letter-spacing: -0.01em; }
       .nfe-content .btn-white { margin: 0 auto; }
 
       /* FAQ */
       .faq-sec { padding: 80px clamp(20px, 5vw, 60px) 50px; max-width: 1200px; margin: 0 auto; }
       .faq-title { text-align: center; margin-bottom: 60px; font-size: clamp(28px, 3.2vw, 48px); }
-      .faq-item { background: rgba(238,238,238,0.15); border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
-      .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: none; padding: 22px 24px; color: #fff; text-align: left; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
-      .faq-q .plus { flex-shrink: 0; width: 16px; height: 16px; transition: transform 0.15s ease; font-size: 18px; color: rgba(255,255,255,0.6); }
+      .faq-item { background: rgba(255, 255, 255, 0.15); border-radius: 10px; margin-bottom: 16px; overflow: hidden; }
+      .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: none; border: none; padding: 22px 24px; color: #fff; text-align: left; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 500; font-size: 16px; letter-spacing: -0.01em; }
+      .faq-q .plus { flex-shrink: 0; width: 16px; height: 16px; transition: transform 0.15s ease; font-size: 18px; color: rgba(255, 255, 255, 0.6); }
       .faq-item.open .faq-q .plus { transform: rotate(45deg); }
       .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.4,0,0.2,1); }
-      .faq-a-inner { padding: 0 24px 24px; color: rgba(255,255,255,0.72); font-size: 14px; line-height: 1.65; max-width: 68em; }
+      .faq-a-inner { padding: 0 24px 24px; color: rgba(255, 255, 255, 0.72); font-size: 14px; line-height: 1.65; max-width: 68em; }
 
       /* footer */
       .footer { background: var(--tcc-canvas); padding: 50px clamp(20px, 5vw, 60px) 30px; }
@@ -541,16 +537,16 @@
       .footer-brand img { height: 220px; margin: 0 auto 16px; }
       .footer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px; padding-bottom: 50px; }
       .footer-col h3 { font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; color: #fff; }
-      .footer-col a { display: block; color: #a9a9a9; font-size: 13px; line-height: 1.9; }
+      .footer-col a { display: block; color: #A5A5AC; font-size: 13px; line-height: 1.9; }
       .footer-col a:hover { color: #fff; }
-      .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-      .footer-bottom p, .footer-bottom a { color: #a9a9a9; font-size: 13px; }
+      .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 22px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+      .footer-bottom p, .footer-bottom a { color: #A5A5AC; font-size: 13px; }
       .footer-bottom a:hover { color: #fff; }
 
       /* loader */
       .loader { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 1700; background: var(--tcc-canvas); display: flex; align-items: center; justify-content: center; padding: 24px; transition: opacity 0.5s ease, visibility 0.5s ease; }
       .loader.hide { opacity: 0; visibility: hidden; }
-      .loader-text { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 600; color: rgba(153,153,153,0.65); letter-spacing: -0.08px; font-size: clamp(13px, 4vw, 16px); text-align: center; max-width: 100%; overflow-wrap: break-word; background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
+      .loader-text { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; color: rgba(165, 165, 172, 0.85); letter-spacing: -0.08px; font-size: clamp(13px, 4vw, 16px); text-align: center; max-width: 100%; overflow-wrap: break-word; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%); background-size: 152px 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 2.166s linear infinite; }
       @keyframes shimmer { 0% { background-position: -152px 0; } 100% { background-position: 152px 0; } }
 
       @media (prefers-reduced-motion: reduce) {
@@ -658,69 +654,69 @@
 
 
       /* ── skip link (accessibility) ── */
-      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #5B7CFA; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: rgba(255, 255, 255, 0.06); color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 
 
       /* ── Roadmap catalog ── */
-      .rm-hero { padding: 64px clamp(20px, 6vw, 80px) 34px; background: radial-gradient(ellipse at 20% 0%, rgba(91, 124, 250,0.14), transparent 55%), #000; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .rm-hero { padding: 64px clamp(20px, 6vw, 80px) 34px; background: radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.091), transparent 55%), #050505; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
       .rm-hero-inner { max-width: 1180px; margin: 0 auto; }
-      .rm-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+      .rm-eyebrow { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); margin-bottom: 12px; }
       .rm-hero-title { font-size: clamp(34px, 5.4vw, 68px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.02; margin-bottom: 16px; }
       .rm-hero-title .serif-i { font-weight: 400; }
-      .rm-hero-sub { max-width: 44em; color: #b7bcc5; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.55; }
+      .rm-hero-sub { max-width: 44em; color: #A5A5AC; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.55; }
       .rm-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 26px; }
-      .rm-hero-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #fff; color: #000; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; transition: background 0.2s ease, transform 0.2s ease; }
-      .rm-hero-btn:hover { background: #e6e6e6; transform: translateY(-1px); }
-      .rm-hero-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.68); border-bottom: 1px solid rgba(255,255,255,0.22); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
-      .rm-hero-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
-      .rm-attrib { margin-top: 22px; max-width: 52em; font-size: 11.5px; line-height: 1.6; color: rgba(255,255,255,0.38); }
-      .rm-attrib a { color: rgba(255,255,255,0.6); text-decoration: underline; text-underline-offset: 2px; }
+      .rm-hero-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #FFFFFF; color: #000000; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; transition: background 0.2s ease, transform 0.2s ease; }
+      .rm-hero-btn:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
+      .rm-hero-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255, 255, 255, 0.68); border-bottom: 1px solid rgba(255, 255, 255, 0.22); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
+      .rm-hero-link:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+      .rm-attrib { margin-top: 22px; max-width: 52em; font-size: 11.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.38); }
+      .rm-attrib a { color: rgba(255, 255, 255, 0.6); text-decoration: underline; text-underline-offset: 2px; }
       .rm-attrib a:hover { color: #fff; }
 
-      .rm-catalog { padding: 34px clamp(20px, 6vw, 80px) 56px; background: #0B0D12; }
-      .rm-toolbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: 1180px; margin: 0 auto 30px; padding: 12px 0; background: linear-gradient(180deg, #000 70%, rgba(0,0,0,0)); }
+      .rm-catalog { padding: 34px clamp(20px, 6vw, 80px) 56px; background: #050505; }
+      .rm-toolbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: 1180px; margin: 0 auto 30px; padding: 12px 0; background: linear-gradient(180deg, #050505 70%, rgba(5, 5, 5, 0)); }
       .rm-search { position: relative; flex: 1 1 240px; min-width: 200px; }
-      .rm-search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: rgba(255,255,255,0.4); pointer-events: none; }
-      .rm-search input { width: 100%; padding: 11px 14px 11px 36px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #fff; font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.2s ease, background 0.2s ease; }
-      .rm-search input::placeholder { color: rgba(255,255,255,0.38); }
-      .rm-search input:focus { border-color: rgba(91, 124, 250,0.8); background: rgba(255,255,255,0.06); }
+      .rm-search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: rgba(255, 255, 255, 0.4); pointer-events: none; }
+      .rm-search input { width: 100%; padding: 11px 14px 11px 36px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); color: #fff; font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.2s ease, background 0.2s ease; }
+      .rm-search input::placeholder { color: rgba(255, 255, 255, 0.38); }
+      .rm-search input:focus { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.06); }
       .rm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-      .rm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.62); font-family: inherit; font-size: 11.5px; font-weight: 600; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
-      .rm-chip span { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9.5px; color: rgba(255,255,255,0.38); }
-      .rm-chip:hover { color: #fff; border-color: rgba(255,255,255,0.32); }
-      .rm-chip.is-active { background: #fff; border-color: #fff; color: #000; }
-      .rm-chip.is-active span { color: rgba(0,0,0,0.5); }
-      .rm-result { margin-left: auto; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.06em; color: rgba(255,255,255,0.42); white-space: nowrap; }
-      .rm-empty { max-width: 1180px; margin: 0 auto 28px; padding: 26px; border: 1px dashed rgba(255,255,255,0.18); border-radius: 16px; text-align: center; color: rgba(255,255,255,0.6); }
+      .rm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.62); font-family: inherit; font-size: 11.5px; font-weight: 600; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+      .rm-chip span { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 9.5px; color: rgba(255, 255, 255, 0.38); }
+      .rm-chip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.32); }
+      .rm-chip.is-active { background: #FFFFFF; border-color: rgba(255, 255, 255, 0.12); color: #000000; }
+      .rm-chip.is-active span { color: rgba(255, 255, 255, 0.7); }
+      .rm-result { margin-left: auto; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.42); white-space: nowrap; }
+      .rm-empty { max-width: 1180px; margin: 0 auto 28px; padding: 26px; border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 16px; text-align: center; color: rgba(255, 255, 255, 0.6); }
       .rm-empty button { margin-top: 10px; border: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; font-family: inherit; font-size: 13px; }
 
       .rm-group { max-width: 1180px; margin: 0 auto 38px; }
-      .rm-group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .rm-group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
       .rm-group-title { font-size: clamp(18px, 2vw, 26px); font-weight: 800; letter-spacing: -0.03em; }
-      .rm-group-count { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; color: rgba(255,255,255,0.4); }
+      .rm-group-count { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; color: rgba(255, 255, 255, 0.4); }
       .rm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-      .rm-card { display: flex; flex-direction: column; gap: 10px; min-height: 138px; padding: 16px 16px 14px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
-      .rm-card:hover { border-color: rgba(91, 124, 250,0.55); background: linear-gradient(180deg, rgba(91, 124, 250,0.1), rgba(91, 124, 250,0.03)); transform: translateY(-2px); }
-      .rm-card:focus-visible { outline: 2px solid #5B7CFA; outline-offset: 2px; }
+      .rm-card { display: flex; flex-direction: column; gap: 10px; min-height: 138px; padding: 16px 16px 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)); transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
+      .rm-card:hover { border-color: rgba(255, 255, 255, 0.45); background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.04)); transform: translateY(-2px); }
+      .rm-card:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
       .rm-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
       .rm-card-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: #fff; }
-      .rm-card-arrow { flex-shrink: 0; font-size: 13px; color: rgba(255,255,255,0.4); transition: color 0.2s ease, transform 0.2s ease; }
-      .rm-card:hover .rm-card-arrow { color: #5B7CFA; transform: translate(2px, -2px); }
-      .rm-card-desc { font-size: 12px; line-height: 1.5; color: #8f949d; }
+      .rm-card-arrow { flex-shrink: 0; font-size: 13px; color: rgba(255, 255, 255, 0.4); transition: color 0.2s ease, transform 0.2s ease; }
+      .rm-card:hover .rm-card-arrow { color: #FFFFFF; transform: translate(2px, -2px); }
+      .rm-card-desc { font-size: 12px; line-height: 1.5; color: #A5A5AC; }
       .rm-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
-      .rm-card-tag { padding: 3px 8px; border: 1px solid rgba(255,255,255,0.13); border-radius: 999px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
-      .rm-card-domain { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9px; letter-spacing: 0.06em; color: rgba(255,255,255,0.28); }
-      .rm-source { max-width: 1180px; margin: 8px auto 0; font-size: 11.5px; color: rgba(255,255,255,0.38); }
-      .rm-source a { color: rgba(255,255,255,0.62); text-decoration: underline; text-underline-offset: 2px; }
+      .rm-card-tag { padding: 3px 8px; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 999px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.42); }
+      .rm-card-domain { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 9px; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.28); }
+      .rm-source { max-width: 1180px; margin: 8px auto 0; font-size: 11.5px; color: rgba(255, 255, 255, 0.38); }
+      .rm-source a { color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-underline-offset: 2px; }
 
-      .rm-footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 34px clamp(20px, 6vw, 80px) 40px; background: #0B0D12; }
+      .rm-footer { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 34px clamp(20px, 6vw, 80px) 40px; background: #050505; }
       .rm-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; max-width: 1180px; margin: 0 auto; }
       .rm-footer-brand { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
-      .rm-footer-note { margin-top: 8px; max-width: 28em; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.45); }
-      .rm-footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start; font-size: 12.5px; color: rgba(255,255,255,0.6); }
+      .rm-footer-note { margin-top: 8px; max-width: 28em; font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.45); }
+      .rm-footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-content: flex-start; font-size: 12.5px; color: rgba(255, 255, 255, 0.6); }
       .rm-footer-links a:hover { color: #fff; }
-      .rm-footer-legal { max-width: 1180px; margin: 26px auto 0; font-size: 11px; color: rgba(255,255,255,0.35); }
+      .rm-footer-legal { max-width: 1180px; margin: 26px auto 0; font-size: 11px; color: rgba(255, 255, 255, 0.35); }
       .rm-footer-legal a { color: inherit; text-decoration: underline; }
 
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -742,71 +738,71 @@
 
       /* ── Roadmap detail guide ── */
       .rd-wrap { width: 100%; max-width: 1180px; margin: 0 auto; }
-      .rd-hero { padding: 52px clamp(20px, 6vw, 80px) 36px; background: radial-gradient(ellipse at 15% 0%, rgba(91, 124, 250,0.15), transparent 55%), #000; border-bottom: 1px solid rgba(255,255,255,0.06); }
-      .rd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
-      .rd-crumbs a { color: rgba(255,255,255,0.64); transition: color 0.2s ease; }
+      .rd-hero { padding: 52px clamp(20px, 6vw, 80px) 36px; background: radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.098), transparent 55%), #050505; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+      .rd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.38); }
+      .rd-crumbs a { color: rgba(255, 255, 255, 0.64); transition: color 0.2s ease; }
       .rd-crumbs a:hover { color: #fff; }
-      .rd-crumbs .rd-sep { color: rgba(255,255,255,0.24); }
-      .rd-crumbs [aria-current="page"] { color: rgba(255,255,255,0.48); }
-      .rd-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 12px; }
+      .rd-crumbs .rd-sep { color: rgba(255, 255, 255, 0.24); }
+      .rd-crumbs [aria-current="page"] { color: rgba(255, 255, 255, 0.48); }
+      .rd-eyebrow { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); margin-bottom: 12px; }
       .rd-title { font-size: clamp(34px, 5.2vw, 64px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.03; margin-bottom: 16px; }
       .rd-title .serif-i { font-weight: 400; }
-      .rd-sub { max-width: 46em; color: #b7bcc5; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.55; }
+      .rd-sub { max-width: 46em; color: #A5A5AC; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.55; }
       .rd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 26px; }
-      .rd-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #fff; color: #000; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; transition: background 0.2s ease, transform 0.2s ease; }
-      .rd-btn:hover { background: #e6e6e6; transform: translateY(-1px); }
-      .rd-btn:focus-visible { outline: 2px solid #5B7CFA; outline-offset: 2px; }
-      .rd-back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.68); border-bottom: 1px solid rgba(255,255,255,0.22); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
-      .rd-back-link:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
-      .rd-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(255,255,255,0.58); }
-      .rd-meta span + span::before { content: "·"; margin-right: 18px; color: rgba(255,255,255,0.28); }
-      .rd-attrib { margin-top: 20px; max-width: 54em; font-size: 11.5px; line-height: 1.6; color: rgba(255,255,255,0.38); }
-      .rd-attrib a { color: rgba(255,255,255,0.62); text-decoration: underline; text-underline-offset: 2px; }
+      .rd-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: #FFFFFF; color: #000000; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; transition: background 0.2s ease, transform 0.2s ease; }
+      .rd-btn:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
+      .rd-btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+      .rd-back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(255, 255, 255, 0.68); border-bottom: 1px solid rgba(255, 255, 255, 0.22); padding-bottom: 2px; transition: color 0.2s ease, border-color 0.2s ease; }
+      .rd-back-link:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+      .rd-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.58); }
+      .rd-meta span + span::before { content: "·"; margin-right: 18px; color: rgba(255, 255, 255, 0.28); }
+      .rd-attrib { margin-top: 20px; max-width: 54em; font-size: 11.5px; line-height: 1.6; color: rgba(255, 255, 255, 0.38); }
+      .rd-attrib a { color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-underline-offset: 2px; }
       .rd-attrib a:hover { color: #fff; }
 
-      .rd-body { padding: 42px clamp(20px, 6vw, 80px) 56px; background: #0B0D12; }
+      .rd-body { padding: 42px clamp(20px, 6vw, 80px) 56px; background: #050505; }
       .rd-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; }
       .rd-h2 { font-size: clamp(20px, 2.2vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px; }
       .rd-main > .rd-h2:not(:first-child) { margin-top: 38px; }
       .rd-steps { list-style: none; display: grid; gap: 12px; }
-      .rd-steps li { display: flex; gap: 14px; padding: 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)); }
-      .rd-step-n { flex-shrink: 0; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; color: #5B7CFA; padding-top: 2px; }
+      .rd-steps li { display: flex; gap: 14px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012)); }
+      .rd-step-n { flex-shrink: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; color: #FFFFFF; padding-top: 2px; }
       .rd-steps h3 { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
-      .rd-steps p { font-size: 12.5px; line-height: 1.6; color: #8f949d; }
-      .rd-steps a { color: rgba(255,255,255,0.8); text-decoration: underline; text-underline-offset: 2px; }
+      .rd-steps p { font-size: 12.5px; line-height: 1.6; color: #A5A5AC; }
+      .rd-steps a { color: rgba(255, 255, 255, 0.8); text-decoration: underline; text-underline-offset: 2px; }
       .rd-steps a:hover { color: #fff; }
-      .rd-lede { max-width: 52em; margin: -4px 0 18px; font-size: 13px; line-height: 1.65; color: #8f949d; }
+      .rd-lede { max-width: 52em; margin: -4px 0 18px; font-size: 13px; line-height: 1.65; color: #A5A5AC; }
       .rd-path { list-style: none; display: grid; gap: 12px; counter-reset: none; }
-      .rd-phase { padding: 18px; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); }
+      .rd-phase { padding: 18px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)); }
       .rd-phase-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-      .rd-phase-num { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #5B7CFA; }
+      .rd-phase-num { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #FFFFFF; }
       .rd-phase-head h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.015em; }
       .rd-phase-steps { list-style: none; display: grid; gap: 6px; padding-left: 0; }
-      .rd-phase-steps li { position: relative; padding-left: 18px; font-size: 12.5px; line-height: 1.6; color: #a4a9b3; }
-      .rd-phase-steps li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: rgba(91, 124, 250,0.65); }
+      .rd-phase-steps li { position: relative; padding-left: 18px; font-size: 12.5px; line-height: 1.6; color: #A5A5AC; }
+      .rd-phase-steps li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); }
       .rd-focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-      .rd-focus article { padding: 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.012)); }
+      .rd-focus article { padding: 16px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012)); }
       .rd-focus h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
-      .rd-focus p { font-size: 12px; line-height: 1.6; color: #8f949d; }
-      .rd-official { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 38px; padding: 22px; border: 1px solid rgba(91, 124, 250,0.35); border-radius: 16px; background: rgba(91, 124, 250,0.07); }
+      .rd-focus p { font-size: 12px; line-height: 1.6; color: #A5A5AC; }
+      .rd-official { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 38px; padding: 22px; border: 1px solid rgba(255, 255, 255, 0.402); border-radius: 16px; background: rgba(255, 255, 255, 0.046); }
       .rd-official .rd-h2 { margin-bottom: 6px; }
-      .rd-official p { max-width: 40em; font-size: 12.5px; line-height: 1.6; color: #a4a9b3; }
+      .rd-official p { max-width: 40em; font-size: 12.5px; line-height: 1.6; color: #A5A5AC; }
 
       .rd-side { display: grid; gap: 14px; position: sticky; top: 18px; }
-      .rd-panel { padding: 18px; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; background: rgba(255,255,255,0.03); }
-      .rd-panel-label { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+      .rd-panel { padding: 18px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: rgba(255, 255, 255, 0.03); }
+      .rd-panel-label { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); margin-bottom: 8px; }
       .rd-panel-value { font-size: 14px; font-weight: 700; margin-bottom: 18px; }
-      .rd-side-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; color: rgba(255,255,255,0.7); transition: color 0.2s ease; }
+      .rd-side-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12.5px; color: rgba(255, 255, 255, 0.7); transition: color 0.2s ease; }
       .rd-side-link:hover { color: #fff; }
-      .rd-panel-cta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-radius: 14px; background: #fff; color: #000; font-size: 13px; font-weight: 700; transition: background 0.2s ease, transform 0.2s ease; }
-      .rd-panel-cta:hover { background: #e6e6e6; transform: translateY(-1px); }
+      .rd-panel-cta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-radius: 14px; background: #FFFFFF; color: #000000; font-size: 13px; font-weight: 700; transition: background 0.2s ease, transform 0.2s ease; }
+      .rd-panel-cta:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-1px); }
 
-      .rd-footer-cta { padding: 0 clamp(20px, 6vw, 80px) 60px; background: #0B0D12; }
-      .rd-footer-cta .rd-wrap { padding: 28px; border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012)); }
-      .rd-footer-cta h2 { font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
-      .rd-footer-cta p { max-width: 44em; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: #8f949d; }
+      .rd-footer-cta { padding: 0 clamp(20px, 6vw, 80px) 60px; background: #050505; }
+      .rd-footer-cta .rd-wrap { padding: 28px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)); }
+      .rd-footer-cta h2 { font-size: clamp(22px, 2.6vw, 32px); font-weight: 400; letter-spacing: -0.03em; margin-bottom: 8px; }
+      .rd-footer-cta p { max-width: 44em; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: #A5A5AC; }
       .rd-footer-cta a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
-      .rd-footer-cta a:hover { color: #5B7CFA; }
+      .rd-footer-cta a:hover { color: #FFFFFF; }
 
       @media (max-width: 900px) {
         .rd-layout { grid-template-columns: 1fr; gap: 28px; }
@@ -829,121 +825,121 @@
       }
 
       /* ── Interactive roadmap tree ── */
-      .rmg-band { padding: 46px clamp(16px, 5vw, 64px) 40px; background: #000000; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .rmg-band { padding: 46px clamp(16px, 5vw, 64px) 40px; background: #050505; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
       .rmg-wrap { max-width: 1180px; margin: 0 auto; }
       .rmg-head { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: end; margin-bottom: 22px; }
-      .rmg-eyebrow { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 12px; }
-      .rmg-heading { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: clamp(30px, 3.8vw, 46px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.04; margin-bottom: 12px; }
-      .rmg-sub { max-width: 46em; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.66); }
-      .rmg-progress { padding: 16px; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; background: rgba(255,255,255,0.02); }
+      .rmg-eyebrow { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.62); margin-bottom: 12px; }
+      .rmg-heading { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: clamp(30px, 3.8vw, 46px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.04; margin-bottom: 12px; }
+      .rmg-sub { max-width: 46em; font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.66); }
+      .rmg-progress { padding: 16px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px; background: rgba(255, 255, 255, 0.02); }
       .rmg-progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-      .rmg-progress-label { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
-      .rmg-progress-count { font-size: 12px; color: rgba(255,255,255,0.66); }
+      .rmg-progress-label { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.62); }
+      .rmg-progress-count { font-size: 12px; color: rgba(255, 255, 255, 0.66); }
       .rmg-progress-count strong { color: #fff; font-size: 14px; }
-      .rmg-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-      .rmg-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #5B7CFA, #7C96FF); transition: width 0.25s ease; }
+      .rmg-bar { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+      .rmg-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: rgba(255, 255, 255, 0.06); transition: width 0.25s ease; }
       .rmg-progress-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
-      .rmg-progress-foot span { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.62); }
-      .rmg-reset { border: 1px solid rgba(255,255,255,0.32); background: none; color: rgba(255,255,255,0.82); border-radius: 999px; min-height: 44px; padding: 0 16px; font-family:inherit !important; font-size: 12px; cursor: pointer; }
-      .rmg-reset:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
+      .rmg-progress-foot span { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; color: rgba(255, 255, 255, 0.62); }
+      .rmg-reset { border: 1px solid rgba(255, 255, 255, 0.32); background: none; color: rgba(255, 255, 255, 0.82); border-radius: 999px; min-height: 44px; padding: 0 16px; font-family:inherit !important; font-size: 12px; cursor: pointer; }
+      .rmg-reset:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
 
-      .rmg-panel { border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; background: #12151D; overflow: hidden; }
-      .rmg-toolbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #0d0d0d; }
+      .rmg-panel { border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 16px; background: #0B0B0B; overflow: hidden; }
+      .rmg-toolbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #050505; }
       .rmg-find { position: relative; flex: 0 1 240px; min-width: 150px; }
-      .rmg-find span[aria-hidden] { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: rgba(255,255,255,0.6); pointer-events: none; }
-      .rmg-find input { width: 100%; height: 44px; padding: 0 74px 0 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24); background: #111; color: #fff; font-family:inherit !important; font-size: 13px; outline: none; }
-      .rmg-find input::placeholder { color: rgba(255,255,255,0.6); }
-      .rmg-find input:focus { border-color: #7C96FF; box-shadow: 0 0 0 3px rgba(91, 124, 250,0.2); }
-      .rmg-find em { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; font-style: normal; color: rgba(255,255,255,0.62); }
+      .rmg-find span[aria-hidden] { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: rgba(255, 255, 255, 0.6); pointer-events: none; }
+      .rmg-find input { width: 100%; height: 44px; padding: 0 74px 0 34px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24); background: #050505; color: #fff; font-family:inherit !important; font-size: 13px; outline: none; }
+      .rmg-find input::placeholder { color: rgba(255, 255, 255, 0.6); }
+      .rmg-find input:focus { border-color: rgba(255, 255, 255, 0.28); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06); }
+      .rmg-find em { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; font-style: normal; color: rgba(255, 255, 255, 0.62); }
       .rmg-chips { display: flex; flex-wrap: nowrap; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
       .rmg-chips::-webkit-scrollbar { display: none; }
-      .rmg-chip { flex: 0 0 auto; white-space: nowrap; border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.8); border-radius: 999px; min-height: 44px; padding: 0 14px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
-      .rmg-chip:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
-      .rmg-chip.is-active, .rmg-chip[aria-current="true"] { background: #fff; border-color: #fff; color: #12151D; }
-      .rmg-legendbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #0b0b0b; }
-      .rmg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
+      .rmg-chip { flex: 0 0 auto; white-space: nowrap; border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.8); border-radius: 999px; min-height: 44px; padding: 0 14px; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
+      .rmg-chip:hover { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+      .rmg-chip.is-active, .rmg-chip[aria-current="true"] { background: #FFFFFF; border-color: rgba(255, 255, 255, 0.12); color: #000000; }
+      .rmg-legendbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 10px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #050505; }
+      .rmg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.62); }
       .rmg-legend span { display: inline-flex; align-items: center; gap: 6px; }
-      .rmg-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28); display: inline-block; flex: 0 0 auto; }
-      .rmg-swatch-topic { background: #fff; }
-      .rmg-swatch-sub { background: #101010; border-color: rgba(255,255,255,0.4); }
-      .rmg-swatch-done { background: #5B7CFA; border: 2px solid #8AA4FF; }
-      .rmg-swatch-learning { background: #1A1F30; border: 2px dashed #8AA4FF; }
-      .rmg-swatch-skip { background: #141414; border: 2px dotted rgba(255,255,255,0.55); }
-      .rmg-pan-hint { margin-left: auto; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.5); }
+      .rmg-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.28); display: inline-block; flex: 0 0 auto; }
+      .rmg-swatch-topic { background: #FFFFFF; color: #000000; }
+      .rmg-swatch-sub { background: #050505; border-color: rgba(255, 255, 255, 0.35); }
+      .rmg-swatch-done { background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.28); }
+      .rmg-swatch-learning { background: #111111; border: 2px dashed rgba(255, 255, 255, 0.28); }
+      .rmg-swatch-skip { background: #050505; border: 2px dotted rgba(255, 255, 255, 0.35); }
+      .rmg-pan-hint { margin-left: auto; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; color: rgba(255, 255, 255, 0.5); }
       .rmg-zoom { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; flex: 0 0 auto; }
-      .rmg-zoom button { min-width: 44px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.88); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 13px; line-height: 1; cursor: pointer; }
-      .rmg-zoom button:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+      .rmg-zoom button { min-width: 44px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.03); color: rgba(255, 255, 255, 0.88); font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 13px; line-height: 1; cursor: pointer; }
+      .rmg-zoom button:hover { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
 
-      .rmg-canvas { overflow: auto; max-height: min(74vh, 860px); padding: 16px 12px 10px; background: #070707; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.28) transparent; overscroll-behavior: contain; cursor: grab; }
+      .rmg-canvas { overflow: auto; max-height: min(74vh, 860px); padding: 16px 12px 10px; background: #050505; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.28) transparent; overscroll-behavior: contain; cursor: grab; }
       .rmg-canvas.is-dragging { cursor: grabbing; }
       .rmg-canvas.is-expanded { max-height: none; }
-      .rmg-svg { display: block; width: 100%; height: auto; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
-      .rmg-title-text { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 30px; fill: #fff; font-weight: 400; letter-spacing: -0.01em; }
-      .rmg-section-label { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 21px; fill: rgba(255,255,255,0.88); font-weight: 400; }
-      .rmg-section-outcome { fill: rgba(255,255,255,0.62); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+      .rmg-svg { display: block; width: 100%; height: auto; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; }
+      .rmg-title-text { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 30px; fill: #fff; font-weight: 400; letter-spacing: -0.01em; }
+      .rmg-section-label { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 21px; fill: rgba(255,255,255,0.88); font-weight: 400; }
+      .rmg-section-outcome { fill: rgba(255,255,255,0.62); font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; }
       .rmg-node { cursor: pointer; }
       .rmg-node:focus { outline: none; }
-      .rmg-node:focus rect { stroke: #7C96FF; stroke-width: 3; }
+      .rmg-node:focus rect { stroke: #FFFFFF; stroke-width: 3; }
       .rmg-topic rect { transition: fill 0.15s ease; }
-      .rmg-topic:hover rect { fill: #e8edf7; }
+      .rmg-topic:hover rect { fill: #FFFFFF; }
       .rmg-subtopic rect { transition: fill 0.15s ease, stroke 0.15s ease; }
-      .rmg-subtopic:hover rect { fill: #181C26; stroke: rgba(255,255,255,0.55); }
-      .rmg-topic text { fill: #12151D; }
+      .rmg-subtopic:hover rect { fill: #111111; stroke: rgba(255,255,255,0.55); }
+      .rmg-topic text { fill: #0B0B0B; }
       .rmg-subtopic text { fill: #e6e6e6; }
       .rmg-node text { pointer-events: none; }
-      .rmg-node.is-match rect { stroke: #7C96FF; stroke-width: 3.5; }
+      .rmg-node.is-match rect { stroke: #FFFFFF; stroke-width: 3.5; }
       .rmg-node.is-dim { opacity: 0.16; }
-      .rmg-node[data-status="done"] rect { fill: #5B7CFA; stroke: #8AA4FF; stroke-width: 3; stroke-dasharray: none; }
+      .rmg-node[data-status="done"] rect { fill: #FFFFFF; stroke: #FFFFFF; stroke-width: 3; stroke-dasharray: none; }
       .rmg-node[data-status="done"] text { fill: #fff; }
-      .rmg-node[data-status="learning"] rect { fill: #1A1F30; stroke: #8AA4FF; stroke-width: 2.5; stroke-dasharray: 6 4; }
-      .rmg-node[data-status="learning"] text { fill: #5B7CFA; }
-      .rmg-node[data-status="skip"] rect { fill: #141414; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-dasharray: 2 5; }
+      .rmg-node[data-status="learning"] rect { fill: #111111; stroke: #FFFFFF; stroke-width: 2.5; stroke-dasharray: 6 4; }
+      .rmg-node[data-status="learning"] text { fill: #FFFFFF; }
+      .rmg-node[data-status="skip"] rect { fill: #0B0B0B; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-dasharray: 2 5; }
       .rmg-node[data-status="skip"] text { fill: rgba(255,255,255,0.62); text-decoration: line-through; }
 
       .rmg-canvas-mobile { display: none; max-height: none; padding: 14px 8px 8px; overscroll-behavior-x: contain; overscroll-behavior-y: auto; touch-action: pan-y; }
       .rmg-svg-mobile { width: 100%; height: auto; }
       .rmg-svg-mobile .rmg-title-text { font-size: 24px; }
       .rmg-svg-mobile .rmg-section-label { font-size: 18px; }
-      .rmg-phase-count { fill: rgba(255,255,255,0.62); font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; }
+      .rmg-phase-count { fill: rgba(255,255,255,0.62); font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; }
 
-      .rmg-note { margin-top: 12px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; line-height: 1.6; color: rgba(255,255,255,0.62); }
+      .rmg-note { margin-top: 12px; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; line-height: 1.6; color: rgba(255, 255, 255, 0.62); }
 
 
       .rmg-drawer[hidden] { display: none; }
       .rmg-drawer-block[hidden], .rmg-drawer-status[hidden] { display: none; }
       .rmg-drawer { position: fixed; inset: 0; z-index: 120; }
-      .rmg-drawer-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(3px); }
-      .rmg-drawer-panel { position: absolute; top: 0; right: 0; height: 100%; width: min(600px, 100%); display: flex; flex-direction: column; background: #000000; border-left: 1px solid rgba(255,255,255,0.12); box-shadow: -24px 0 60px rgba(0,0,0,0.55); overflow-y: auto; }
-      .rmg-drawer-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #000000; }
-      .rmg-drawer-kicker { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C96FF; margin-bottom: 8px; }
-      .rmg-drawer-title { font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: clamp(24px, 3.4vw, 32px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
-      .rmg-drawer-phase { margin-top: 8px; font-size: 12.5px; color: rgba(255,255,255,0.62); }
-      .rmg-drawer-close { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
-      .rmg-drawer-close:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.7); }
+      .rmg-drawer-backdrop { position: absolute; inset: 0; background: rgba(5, 5, 5, 0.62); backdrop-filter: blur(3px); }
+      .rmg-drawer-panel { position: absolute; top: 0; right: 0; height: 100%; width: min(600px, 100%); display: flex; flex-direction: column; background: #050505; border-left: 1px solid rgba(255, 255, 255, 0.12); box-shadow: -24px 0 60px rgba(0,0,0,0.55); overflow-y: auto; }
+      .rmg-drawer-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: #050505; }
+      .rmg-drawer-kicker { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFFFF; margin-bottom: 8px; }
+      .rmg-drawer-title { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: clamp(24px, 3.4vw, 32px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
+      .rmg-drawer-phase { margin-top: 8px; font-size: 12.5px; color: rgba(255, 255, 255, 0.62); }
+      .rmg-drawer-close { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+      .rmg-drawer-close:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); }
       .rmg-drawer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-      .rmg-drawer-copy { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); font-family:inherit !important; font-size: 12px; cursor: pointer; }
-      .rmg-drawer-copy:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.7); }
+      .rmg-drawer-copy { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); background: none; color: rgba(255, 255, 255, 0.82); font-family:inherit !important; font-size: 12px; cursor: pointer; }
+      .rmg-drawer-copy:hover { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
       .rmg-drawer-body { padding: 22px 24px 34px; display: grid; gap: 22px; }
-      .rmg-drawer-status { font-family:'Gilroy', 'Inter', system-ui, sans-serif !important; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #8AA4FF; }
-      .rmg-drawer-summary { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.78); }
-      .rmg-drawer-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.74); }
+      .rmg-drawer-status { font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #FFFFFF; }
+      .rmg-drawer-summary { font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, 0.78); }
+      .rmg-drawer-text { margin: 0; font-size: 13.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.74); }
       .rmg-status { display: flex; flex-wrap: wrap; gap: 8px; }
-      .rmg-status button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); color: #fff; font-family:inherit !important; font-size: 13px; font-weight: 500; }
-      .rmg-status button:hover { border-color: rgba(255,255,255,0.7); }
-      .rmg-status button.is-active[data-status="learning"] { background: #1A1F30; border: 2px dashed #8AA4FF; color: #E8EDFF; }
-      .rmg-status button.is-active[data-status="done"] { background: #5B7CFA; border: 3px solid #8AA4FF; color: #fff; }
-      .rmg-status button.is-active[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.72); }
-      .rmg-status kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-family:'Gilroy', 'Inter', system-ui, sans-serif !important; font-size: 10px; opacity: 0.75; }
-      .rmg-drawer-block h3 { font-size: 11px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px; }
+      .rmg-status button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.03); color: #fff; font-family:inherit !important; font-size: 13px; font-weight: 500; }
+      .rmg-status button:hover { border-color: rgba(255, 255, 255, 0.35); }
+      .rmg-status button.is-active[data-status="learning"] { background: #111111; border: 2px dashed rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+      .rmg-status button.is-active[data-status="done"] { background: #FFFFFF; border: 3px solid rgba(255, 255, 255, 0.28); color: #000000; }
+      .rmg-status button.is-active[data-status="skip"] { background: #050505; border: 2px dotted rgba(255, 255, 255, 0.35); color: rgba(255, 255, 255, 0.72); }
+      .rmg-status kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; font-size: 10px; opacity: 0.75; }
+      .rmg-drawer-block h3 { font-size: 11px; font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.62); margin-bottom: 10px; }
       .rmg-drawer-block ul { list-style: none; display: grid; gap: 8px; }
-      .rmg-drawer-block li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.74); }
-      .rmg-drawer-block li::before { content: ""; position: absolute; left: 2px; top: 0.58em; width: 7px; height: 7px; border-radius: 2px; background: #7C96FF; }
+      .rmg-drawer-block li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.74); }
+      .rmg-drawer-block li::before { content: ""; position: absolute; left: 2px; top: 0.58em; width: 7px; height: 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); }
       .rmg-drawer-links { display: grid; gap: 8px; }
-      .rmg-drawer-links a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.02); font-size: 13px; color: rgba(255,255,255,0.88); }
-      .rmg-drawer-links a:hover { border-color: rgba(91, 124, 250,0.7); background: rgba(91, 124, 250,0.06); color: #fff; }
-      .rmg-drawer-nav { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
-      .rmg-drawer-nav button { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.3); background: none; color: rgba(255,255,255,0.82); border-radius: 999px; font-family:inherit !important; font-size: 13px; cursor: pointer; }
-      .rmg-drawer-nav button:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
+      .rmg-drawer-links a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.02); font-size: 13px; color: rgba(255, 255, 255, 0.88); }
+      .rmg-drawer-links a:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.04); color: #fff; }
+      .rmg-drawer-nav { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; }
+      .rmg-drawer-nav button { min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.3); background: none; color: rgba(255, 255, 255, 0.82); border-radius: 999px; font-family:inherit !important; font-size: 13px; cursor: pointer; }
+      .rmg-drawer-nav button:hover { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
       .rmg-drawer-nav button[disabled] { opacity: 0.4; cursor: not-allowed; }
 
       @media (max-width: 900px) {
@@ -968,7 +964,7 @@
       }
 </style>
   <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
-    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
+    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261229d" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
       <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
     <link rel="alternate" type="text/plain" title="TCC full reference for AI assistants (llms-full.txt)" href="/llms-full.txt" />
@@ -995,9 +991,9 @@
     <!-- TCC design system: tokens, journey rail, reveal and card motion -->
   <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229d" />
 <!-- TCC unified sidebar -->
-<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261229d" />
 
 <style id="tcc-no-motion-override">
 /* TCC: disable scroll/reveal animations globally and keep content visible */
@@ -1155,63 +1151,63 @@ html { scroll-behavior: auto !important; }
         <text x="-534" y="1984" class="rmg-section-label" font-size="21">05. Career</text>
 
       </g>
-<path d="M0,70 L0,2378" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M0,174 C26.5,174 26.5,174 53,174" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,174 C327,174 249,147 293,147" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,174 C327,174 249,201 293,201" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,314 C-26.5,314 -26.5,314 -53,314" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,314 C-327,314 -249,287 -293,287" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,314 C-327,314 -249,341 -293,341" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,454 C26.5,454 26.5,454 53,454" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,454 C327,454 249,427 293,427" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,454 C327,454 249,481 293,481" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,642 C26.5,642 26.5,642 53,642" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,642 C327,642 249,615 293,615" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,642 C327,642 249,669 293,669" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,782 C-26.5,782 -26.5,782 -53,782" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,782 C-327,782 -249,755 -293,755" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,782 C-327,782 -249,809 -293,809" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,922 C26.5,922 26.5,922 53,922" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,922 C327,922 249,895 293,895" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,922 C327,922 249,949 293,949" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1110 C26.5,1110 26.5,1110 53,1110" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1110 C327,1110 249,1083 293,1083" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1110 C327,1110 249,1137 293,1137" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1250 C-26.5,1250 -26.5,1250 -53,1250" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,1250 C-327,1250 -249,1223 -293,1223" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,1250 C-327,1250 -249,1277 -293,1277" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1390 C26.5,1390 26.5,1390 53,1390" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1390 C327,1390 249,1363 293,1363" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1390 C327,1390 249,1417 293,1417" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1578 C26.5,1578 26.5,1578 53,1578" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1578 C327,1578 249,1551 293,1551" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1578 C327,1578 249,1605 293,1605" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1718 C-26.5,1718 -26.5,1718 -53,1718" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,1718 C-327,1718 -249,1691 -293,1691" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,1718 C-327,1718 -249,1745 -293,1745" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,1858 C26.5,1858 26.5,1858 53,1858" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,1858 C327,1858 249,1831 293,1831" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,1858 C327,1858 249,1885 293,1885" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,2046 C26.5,2046 26.5,2046 53,2046" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,2046 C327,2046 249,2019 293,2019" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,2046 C327,2046 249,2073 293,2073" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,2186 C-26.5,2186 -26.5,2186 -53,2186" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M-283,2186 C-327,2186 -249,2159 -293,2159" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M-283,2186 C-327,2186 -249,2213 -293,2213" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M0,2326 C26.5,2326 26.5,2326 53,2326" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M283,2326 C327,2326 249,2299 293,2299" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M283,2326 C327,2326 249,2353 293,2353" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,70 L0,2378" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M0,174 C26.5,174 26.5,174 53,174" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,174 C327,174 249,147 293,147" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,174 C327,174 249,201 293,201" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,314 C-26.5,314 -26.5,314 -53,314" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,314 C-327,314 -249,287 -293,287" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,314 C-327,314 -249,341 -293,341" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,454 C26.5,454 26.5,454 53,454" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,454 C327,454 249,427 293,427" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,454 C327,454 249,481 293,481" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,642 C26.5,642 26.5,642 53,642" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,642 C327,642 249,615 293,615" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,642 C327,642 249,669 293,669" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,782 C-26.5,782 -26.5,782 -53,782" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,782 C-327,782 -249,755 -293,755" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,782 C-327,782 -249,809 -293,809" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,922 C26.5,922 26.5,922 53,922" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,922 C327,922 249,895 293,895" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,922 C327,922 249,949 293,949" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1110 C26.5,1110 26.5,1110 53,1110" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1110 C327,1110 249,1083 293,1083" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1110 C327,1110 249,1137 293,1137" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1250 C-26.5,1250 -26.5,1250 -53,1250" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,1250 C-327,1250 -249,1223 -293,1223" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,1250 C-327,1250 -249,1277 -293,1277" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1390 C26.5,1390 26.5,1390 53,1390" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1390 C327,1390 249,1363 293,1363" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1390 C327,1390 249,1417 293,1417" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1578 C26.5,1578 26.5,1578 53,1578" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1578 C327,1578 249,1551 293,1551" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1578 C327,1578 249,1605 293,1605" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1718 C-26.5,1718 -26.5,1718 -53,1718" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,1718 C-327,1718 -249,1691 -293,1691" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,1718 C-327,1718 -249,1745 -293,1745" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,1858 C26.5,1858 26.5,1858 53,1858" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,1858 C327,1858 249,1831 293,1831" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,1858 C327,1858 249,1885 293,1885" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,2046 C26.5,2046 26.5,2046 53,2046" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,2046 C327,2046 249,2019 293,2019" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,2046 C327,2046 249,2073 293,2073" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,2186 C-26.5,2186 -26.5,2186 -53,2186" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M-283,2186 C-327,2186 -249,2159 -293,2159" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M-283,2186 C-327,2186 -249,2213 -293,2213" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M0,2326 C26.5,2326 26.5,2326 53,2326" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M283,2326 C327,2326 249,2299 293,2299" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M283,2326 C327,2326 249,2353 293,2353" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
 <g class="rmg-title"><text x="0" y="0" text-anchor="middle" font-size="30" class="rmg-title-text">WordPress</text></g>
 <g class="rmg-node rmg-topic" data-node-id="dashboard" data-node-type="topic" data-title="Dashboard" tabindex="0" role="button" aria-label="Dashboard. Open topic details">
           <rect x="53" y="151" width="230" height="46" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
           <text x="168" y="174" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="174">Dashboard</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="dashboard-posts" data-node-type="subtopic" data-title="Posts" tabindex="0" role="button" aria-label="Posts. Open topic details">
-          <rect x="293" y="127" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="127" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="147" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="147">Posts</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="dashboard-pages" data-node-type="subtopic" data-title="Pages" tabindex="0" role="button" aria-label="Pages. Open topic details">
-          <rect x="293" y="181" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="181" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="201" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="201">Pages</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="themes" data-node-type="topic" data-title="Themes" tabindex="0" role="button" aria-label="Themes. Open topic details">
@@ -1219,11 +1215,11 @@ html { scroll-behavior: auto !important; }
           <text x="-168" y="314" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="314">Themes</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="themes-templates" data-node-type="subtopic" data-title="Templates" tabindex="0" role="button" aria-label="Templates. Open topic details">
-          <rect x="-503" y="267" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="267" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="287" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="287">Templates</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="themes-child-themes" data-node-type="subtopic" data-title="Child themes" tabindex="0" role="button" aria-label="Child themes. Open topic details">
-          <rect x="-503" y="321" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="321" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="341" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="341">Child themes</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="plugins" data-node-type="topic" data-title="Plugins" tabindex="0" role="button" aria-label="Plugins. Open topic details">
@@ -1231,11 +1227,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="454" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="454">Plugins</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="plugins-install" data-node-type="subtopic" data-title="Install" tabindex="0" role="button" aria-label="Install. Open topic details">
-          <rect x="293" y="407" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="407" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="427" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="427">Install</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="plugins-configure" data-node-type="subtopic" data-title="Configure" tabindex="0" role="button" aria-label="Configure. Open topic details">
-          <rect x="293" y="461" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="461" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="481" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="481">Configure</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="custom-post-types" data-node-type="topic" data-title="Custom post types" tabindex="0" role="button" aria-label="Custom post types. Open topic details">
@@ -1243,11 +1239,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="642" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="642">Custom post types</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="custom-post-types-fields" data-node-type="subtopic" data-title="Fields" tabindex="0" role="button" aria-label="Fields. Open topic details">
-          <rect x="293" y="595" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="595" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="615" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="615">Fields</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="custom-post-types-taxonomies" data-node-type="subtopic" data-title="Taxonomies" tabindex="0" role="button" aria-label="Taxonomies. Open topic details">
-          <rect x="293" y="649" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="649" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="669" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="669">Taxonomies</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="hooks" data-node-type="topic" data-title="Hooks" tabindex="0" role="button" aria-label="Hooks. Open topic details">
@@ -1255,11 +1251,11 @@ html { scroll-behavior: auto !important; }
           <text x="-168" y="782" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="782">Hooks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="hooks-actions" data-node-type="subtopic" data-title="Actions" tabindex="0" role="button" aria-label="Actions. Open topic details">
-          <rect x="-503" y="735" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="735" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="755" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="755">Actions</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="hooks-filters" data-node-type="subtopic" data-title="Filters" tabindex="0" role="button" aria-label="Filters. Open topic details">
-          <rect x="-503" y="789" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="789" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="809" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="809">Filters</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="gutenberg" data-node-type="topic" data-title="Gutenberg" tabindex="0" role="button" aria-label="Gutenberg. Open topic details">
@@ -1267,11 +1263,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="922" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="922">Gutenberg</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="gutenberg-blocks" data-node-type="subtopic" data-title="Blocks" tabindex="0" role="button" aria-label="Blocks. Open topic details">
-          <rect x="293" y="875" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="875" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="895" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="895">Blocks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="gutenberg-patterns" data-node-type="subtopic" data-title="Patterns" tabindex="0" role="button" aria-label="Patterns. Open topic details">
-          <rect x="293" y="929" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="929" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="949" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="949">Patterns</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="security" data-node-type="topic" data-title="Security" tabindex="0" role="button" aria-label="Security. Open topic details">
@@ -1279,11 +1275,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="1110" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1110">Security</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="security-hardening" data-node-type="subtopic" data-title="Hardening" tabindex="0" role="button" aria-label="Hardening. Open topic details">
-          <rect x="293" y="1063" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1063" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1083" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1083">Hardening</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="security-backups" data-node-type="subtopic" data-title="Backups" tabindex="0" role="button" aria-label="Backups. Open topic details">
-          <rect x="293" y="1117" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1117" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1137" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1137">Backups</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="performance" data-node-type="topic" data-title="Performance" tabindex="0" role="button" aria-label="Performance. Open topic details">
@@ -1291,11 +1287,11 @@ html { scroll-behavior: auto !important; }
           <text x="-168" y="1250" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="1250">Performance</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="performance-caching" data-node-type="subtopic" data-title="Caching" tabindex="0" role="button" aria-label="Caching. Open topic details">
-          <rect x="-503" y="1203" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="1203" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="1223" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1223">Caching</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="performance-images" data-node-type="subtopic" data-title="Images" tabindex="0" role="button" aria-label="Images. Open topic details">
-          <rect x="-503" y="1257" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="1257" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="1277" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1277">Images</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="seo" data-node-type="topic" data-title="SEO" tabindex="0" role="button" aria-label="SEO. Open topic details">
@@ -1303,11 +1299,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="1390" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1390">SEO</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="seo-permalinks" data-node-type="subtopic" data-title="Permalinks" tabindex="0" role="button" aria-label="Permalinks. Open topic details">
-          <rect x="293" y="1343" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1343" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1363" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1363">Permalinks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="seo-schema" data-node-type="subtopic" data-title="Schema" tabindex="0" role="button" aria-label="Schema. Open topic details">
-          <rect x="293" y="1397" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1397" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1417" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1417">Schema</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="headless-wordpress" data-node-type="topic" data-title="Headless WordPress" tabindex="0" role="button" aria-label="Headless WordPress. Open topic details">
@@ -1315,11 +1311,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="1578" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1578">Headless WordPress</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="headless-wordpress-rest" data-node-type="subtopic" data-title="REST" tabindex="0" role="button" aria-label="REST. Open topic details">
-          <rect x="293" y="1531" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1531" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1551" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1551">REST</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="headless-wordpress-graphql" data-node-type="subtopic" data-title="GraphQL" tabindex="0" role="button" aria-label="GraphQL. Open topic details">
-          <rect x="293" y="1585" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1585" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1605" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1605">GraphQL</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="woocommerce" data-node-type="topic" data-title="WooCommerce" tabindex="0" role="button" aria-label="WooCommerce. Open topic details">
@@ -1327,11 +1323,11 @@ html { scroll-behavior: auto !important; }
           <text x="-168" y="1718" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="1718">WooCommerce</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="woocommerce-products" data-node-type="subtopic" data-title="Products" tabindex="0" role="button" aria-label="Products. Open topic details">
-          <rect x="-503" y="1671" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="1671" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="1691" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1691">Products</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="woocommerce-checkout" data-node-type="subtopic" data-title="Checkout" tabindex="0" role="button" aria-label="Checkout. Open topic details">
-          <rect x="-503" y="1725" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="1725" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="1745" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="1745">Checkout</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="multisite" data-node-type="topic" data-title="Multisite" tabindex="0" role="button" aria-label="Multisite. Open topic details">
@@ -1339,11 +1335,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="1858" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="1858">Multisite</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="multisite-networks" data-node-type="subtopic" data-title="Networks" tabindex="0" role="button" aria-label="Networks. Open topic details">
-          <rect x="293" y="1811" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1811" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1831" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1831">Networks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="multisite-roles" data-node-type="subtopic" data-title="Roles" tabindex="0" role="button" aria-label="Roles. Open topic details">
-          <rect x="293" y="1865" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1865" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="1885" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="1885">Roles</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="interviews" data-node-type="topic" data-title="Interviews" tabindex="0" role="button" aria-label="Interviews. Open topic details">
@@ -1351,11 +1347,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="2046" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="2046">Interviews</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="interviews-hooks" data-node-type="subtopic" data-title="Hooks" tabindex="0" role="button" aria-label="Hooks. Open topic details">
-          <rect x="293" y="1999" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="1999" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="2019" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2019">Hooks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="interviews-security" data-node-type="subtopic" data-title="Security" tabindex="0" role="button" aria-label="Security. Open topic details">
-          <rect x="293" y="2053" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="2053" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="2073" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2073">Security</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="portfolio" data-node-type="topic" data-title="Portfolio" tabindex="0" role="button" aria-label="Portfolio. Open topic details">
@@ -1363,11 +1359,11 @@ html { scroll-behavior: auto !important; }
           <text x="-168" y="2186" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="-168" y="2186">Portfolio</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="portfolio-site" data-node-type="subtopic" data-title="Site" tabindex="0" role="button" aria-label="Site. Open topic details">
-          <rect x="-503" y="2139" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="2139" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="2159" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="2159">Site</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="portfolio-case-study" data-node-type="subtopic" data-title="Case study" tabindex="0" role="button" aria-label="Case study. Open topic details">
-          <rect x="-503" y="2193" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="-503" y="2193" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="-398" y="2213" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="-398" y="2213">Case study</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="client-work" data-node-type="topic" data-title="Client work" tabindex="0" role="button" aria-label="Client work. Open topic details">
@@ -1375,11 +1371,11 @@ html { scroll-behavior: auto !important; }
           <text x="168" y="2326" text-anchor="middle" dominant-baseline="middle" class="" font-size="17"><tspan x="168" y="2326">Client work</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="client-work-scoping" data-node-type="subtopic" data-title="Scoping" tabindex="0" role="button" aria-label="Scoping. Open topic details">
-          <rect x="293" y="2279" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="2279" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="2299" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2299">Scoping</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="client-work-maintenance" data-node-type="subtopic" data-title="Maintenance" tabindex="0" role="button" aria-label="Maintenance. Open topic details">
-          <rect x="293" y="2333" width="210" height="40" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="293" y="2333" width="210" height="40" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="398" y="2353" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="398" y="2353">Maintenance</tspan></text>
         </g>
 </svg>
@@ -1418,63 +1414,63 @@ html { scroll-behavior: auto !important; }
 
         <text x="300" y="3108" text-anchor="end" class="rmg-phase-count" data-phase-count="5" font-size="15">0/9</text>
       </g>
-<path d="M26,66 L26,3800" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M26,185 L44,185" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,214 C176,226 48,245 60,257" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,214 C176,226 48,311 60,323" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,401 L44,401" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,430 C176,442 48,461 60,473" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,430 C176,442 48,527 60,539" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,617 L44,617" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,646 C176,658 48,677 60,689" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,646 C176,658 48,743 60,755" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,935 L44,935" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,964 C176,976 48,995 60,1007" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,964 C176,976 48,1061 60,1073" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,1151 L44,1151" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,1180 C176,1192 48,1211 60,1223" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,1180 C176,1192 48,1277 60,1289" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,1367 L44,1367" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,1396 C176,1408 48,1427 60,1439" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,1396 C176,1408 48,1493 60,1505" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,1685 L44,1685" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,1714 C176,1726 48,1745 60,1757" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,1714 C176,1726 48,1811 60,1823" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,1901 L44,1901" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,1930 C176,1942 48,1961 60,1973" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,1930 C176,1942 48,2027 60,2039" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,2117 L44,2117" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,2146 C176,2158 48,2177 60,2189" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,2146 C176,2158 48,2243 60,2255" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,2435 L44,2435" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,2464 C176,2476 48,2495 60,2507" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,2464 C176,2476 48,2561 60,2573" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,2651 L44,2651" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,2680 C176,2692 48,2711 60,2723" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,2680 C176,2692 48,2777 60,2789" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,2867 L44,2867" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,2896 C176,2908 48,2927 60,2939" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,2896 C176,2908 48,2993 60,3005" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,3185 L44,3185" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,3214 C176,3226 48,3245 60,3257" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,3214 C176,3226 48,3311 60,3323" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,3401 L44,3401" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,3430 C176,3442 48,3461 60,3473" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,3430 C176,3442 48,3527 60,3539" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M26,3617 L44,3617" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round"></path>
-<path d="M176,3646 C176,3658 48,3677 60,3689" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
-<path d="M176,3646 C176,3658 48,3743 60,3755" fill="none" stroke="rgba(91, 124, 250,.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,66 L26,3800" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M26,185 L44,185" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,214 C176,226 48,245 60,257" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,214 C176,226 48,311 60,323" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,401 L44,401" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,430 C176,442 48,461 60,473" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,430 C176,442 48,527 60,539" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,617 L44,617" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,646 C176,658 48,677 60,689" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,646 C176,658 48,743 60,755" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,935 L44,935" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,964 C176,976 48,995 60,1007" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,964 C176,976 48,1061 60,1073" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1151 L44,1151" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1180 C176,1192 48,1211 60,1223" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1180 C176,1192 48,1277 60,1289" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1367 L44,1367" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1396 C176,1408 48,1427 60,1439" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1396 C176,1408 48,1493 60,1505" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1685 L44,1685" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1714 C176,1726 48,1745 60,1757" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1714 C176,1726 48,1811 60,1823" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,1901 L44,1901" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,1930 C176,1942 48,1961 60,1973" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,1930 C176,1942 48,2027 60,2039" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2117 L44,2117" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2146 C176,2158 48,2177 60,2189" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2146 C176,2158 48,2243 60,2255" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2435 L44,2435" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2464 C176,2476 48,2495 60,2507" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2464 C176,2476 48,2561 60,2573" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2651 L44,2651" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2680 C176,2692 48,2711 60,2723" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2680 C176,2692 48,2777 60,2789" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,2867 L44,2867" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,2896 C176,2908 48,2927 60,2939" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,2896 C176,2908 48,2993 60,3005" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3185 L44,3185" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3214 C176,3226 48,3245 60,3257" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3214 C176,3226 48,3311 60,3323" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3401 L44,3401" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3430 C176,3442 48,3461 60,3473" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3430 C176,3442 48,3527 60,3539" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M26,3617 L44,3617" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round"></path>
+<path d="M176,3646 C176,3658 48,3677 60,3689" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
+<path d="M176,3646 C176,3658 48,3743 60,3755" fill="none" stroke="rgba(255, 255, 255, 0.85)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.8 8"></path>
 <g class="rmg-title"><text x="26" y="0" text-anchor="start" dominant-baseline="middle" class="rmg-title-text" font-size="24"><tspan x="26" y="0">WordPress</tspan></text></g>
 <g class="rmg-node rmg-topic" data-node-id="dashboard" data-node-type="topic" data-title="Dashboard" tabindex="0" role="button" aria-label="Dashboard. Open topic details">
           <rect x="44" y="156" width="264" height="58" rx="8" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"></rect>
           <text x="176" y="185" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="185">Dashboard</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="dashboard-posts" data-node-type="subtopic" data-title="Posts" tabindex="0" role="button" aria-label="Posts. Open topic details">
-          <rect x="60" y="230" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="230" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="257" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="257">Posts</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="dashboard-pages" data-node-type="subtopic" data-title="Pages" tabindex="0" role="button" aria-label="Pages. Open topic details">
-          <rect x="60" y="296" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="296" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="323" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="323">Pages</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="themes" data-node-type="topic" data-title="Themes" tabindex="0" role="button" aria-label="Themes. Open topic details">
@@ -1482,11 +1478,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="401" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="401">Themes</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="themes-templates" data-node-type="subtopic" data-title="Templates" tabindex="0" role="button" aria-label="Templates. Open topic details">
-          <rect x="60" y="446" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="446" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="473" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="473">Templates</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="themes-child-themes" data-node-type="subtopic" data-title="Child themes" tabindex="0" role="button" aria-label="Child themes. Open topic details">
-          <rect x="60" y="512" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="512" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="539" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="539">Child themes</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="plugins" data-node-type="topic" data-title="Plugins" tabindex="0" role="button" aria-label="Plugins. Open topic details">
@@ -1494,11 +1490,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="617" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="617">Plugins</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="plugins-install" data-node-type="subtopic" data-title="Install" tabindex="0" role="button" aria-label="Install. Open topic details">
-          <rect x="60" y="662" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="662" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="689" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="689">Install</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="plugins-configure" data-node-type="subtopic" data-title="Configure" tabindex="0" role="button" aria-label="Configure. Open topic details">
-          <rect x="60" y="728" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="728" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="755" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="755">Configure</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="custom-post-types" data-node-type="topic" data-title="Custom post types" tabindex="0" role="button" aria-label="Custom post types. Open topic details">
@@ -1506,11 +1502,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="935" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="935">Custom post types</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="custom-post-types-fields" data-node-type="subtopic" data-title="Fields" tabindex="0" role="button" aria-label="Fields. Open topic details">
-          <rect x="60" y="980" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="980" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1007" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1007">Fields</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="custom-post-types-taxonomies" data-node-type="subtopic" data-title="Taxonomies" tabindex="0" role="button" aria-label="Taxonomies. Open topic details">
-          <rect x="60" y="1046" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1046" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1073" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1073">Taxonomies</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="hooks" data-node-type="topic" data-title="Hooks" tabindex="0" role="button" aria-label="Hooks. Open topic details">
@@ -1518,11 +1514,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="1151" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1151">Hooks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="hooks-actions" data-node-type="subtopic" data-title="Actions" tabindex="0" role="button" aria-label="Actions. Open topic details">
-          <rect x="60" y="1196" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1196" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1223" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1223">Actions</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="hooks-filters" data-node-type="subtopic" data-title="Filters" tabindex="0" role="button" aria-label="Filters. Open topic details">
-          <rect x="60" y="1262" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1262" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1289" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1289">Filters</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="gutenberg" data-node-type="topic" data-title="Gutenberg" tabindex="0" role="button" aria-label="Gutenberg. Open topic details">
@@ -1530,11 +1526,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="1367" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1367">Gutenberg</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="gutenberg-blocks" data-node-type="subtopic" data-title="Blocks" tabindex="0" role="button" aria-label="Blocks. Open topic details">
-          <rect x="60" y="1412" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1412" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1439" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1439">Blocks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="gutenberg-patterns" data-node-type="subtopic" data-title="Patterns" tabindex="0" role="button" aria-label="Patterns. Open topic details">
-          <rect x="60" y="1478" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1478" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1505" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1505">Patterns</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="security" data-node-type="topic" data-title="Security" tabindex="0" role="button" aria-label="Security. Open topic details">
@@ -1542,11 +1538,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="1685" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1685">Security</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="security-hardening" data-node-type="subtopic" data-title="Hardening" tabindex="0" role="button" aria-label="Hardening. Open topic details">
-          <rect x="60" y="1730" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1730" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1757" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1757">Hardening</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="security-backups" data-node-type="subtopic" data-title="Backups" tabindex="0" role="button" aria-label="Backups. Open topic details">
-          <rect x="60" y="1796" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1796" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1823" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1823">Backups</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="performance" data-node-type="topic" data-title="Performance" tabindex="0" role="button" aria-label="Performance. Open topic details">
@@ -1554,11 +1550,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="1901" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="1901">Performance</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="performance-caching" data-node-type="subtopic" data-title="Caching" tabindex="0" role="button" aria-label="Caching. Open topic details">
-          <rect x="60" y="1946" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="1946" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="1973" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="1973">Caching</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="performance-images" data-node-type="subtopic" data-title="Images" tabindex="0" role="button" aria-label="Images. Open topic details">
-          <rect x="60" y="2012" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2012" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2039" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2039">Images</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="seo" data-node-type="topic" data-title="SEO" tabindex="0" role="button" aria-label="SEO. Open topic details">
@@ -1566,11 +1562,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="2117" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2117">SEO</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="seo-permalinks" data-node-type="subtopic" data-title="Permalinks" tabindex="0" role="button" aria-label="Permalinks. Open topic details">
-          <rect x="60" y="2162" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2162" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2189" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2189">Permalinks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="seo-schema" data-node-type="subtopic" data-title="Schema" tabindex="0" role="button" aria-label="Schema. Open topic details">
-          <rect x="60" y="2228" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2228" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2255" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2255">Schema</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="headless-wordpress" data-node-type="topic" data-title="Headless WordPress" tabindex="0" role="button" aria-label="Headless WordPress. Open topic details">
@@ -1578,11 +1574,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="2435" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2435">Headless WordPress</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="headless-wordpress-rest" data-node-type="subtopic" data-title="REST" tabindex="0" role="button" aria-label="REST. Open topic details">
-          <rect x="60" y="2480" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2480" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2507" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2507">REST</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="headless-wordpress-graphql" data-node-type="subtopic" data-title="GraphQL" tabindex="0" role="button" aria-label="GraphQL. Open topic details">
-          <rect x="60" y="2546" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2546" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2573" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2573">GraphQL</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="woocommerce" data-node-type="topic" data-title="WooCommerce" tabindex="0" role="button" aria-label="WooCommerce. Open topic details">
@@ -1590,11 +1586,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="2651" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2651">WooCommerce</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="woocommerce-products" data-node-type="subtopic" data-title="Products" tabindex="0" role="button" aria-label="Products. Open topic details">
-          <rect x="60" y="2696" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2696" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2723" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2723">Products</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="woocommerce-checkout" data-node-type="subtopic" data-title="Checkout" tabindex="0" role="button" aria-label="Checkout. Open topic details">
-          <rect x="60" y="2762" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2762" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2789" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2789">Checkout</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="multisite" data-node-type="topic" data-title="Multisite" tabindex="0" role="button" aria-label="Multisite. Open topic details">
@@ -1602,11 +1598,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="2867" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="2867">Multisite</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="multisite-networks" data-node-type="subtopic" data-title="Networks" tabindex="0" role="button" aria-label="Networks. Open topic details">
-          <rect x="60" y="2912" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2912" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="2939" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="2939">Networks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="multisite-roles" data-node-type="subtopic" data-title="Roles" tabindex="0" role="button" aria-label="Roles. Open topic details">
-          <rect x="60" y="2978" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="2978" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="3005" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3005">Roles</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="interviews" data-node-type="topic" data-title="Interviews" tabindex="0" role="button" aria-label="Interviews. Open topic details">
@@ -1614,11 +1610,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="3185" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3185">Interviews</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="interviews-hooks" data-node-type="subtopic" data-title="Hooks" tabindex="0" role="button" aria-label="Hooks. Open topic details">
-          <rect x="60" y="3230" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="3230" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="3257" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3257">Hooks</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="interviews-security" data-node-type="subtopic" data-title="Security" tabindex="0" role="button" aria-label="Security. Open topic details">
-          <rect x="60" y="3296" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="3296" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="3323" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3323">Security</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="portfolio" data-node-type="topic" data-title="Portfolio" tabindex="0" role="button" aria-label="Portfolio. Open topic details">
@@ -1626,11 +1622,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="3401" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3401">Portfolio</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="portfolio-site" data-node-type="subtopic" data-title="Site" tabindex="0" role="button" aria-label="Site. Open topic details">
-          <rect x="60" y="3446" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="3446" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="3473" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3473">Site</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="portfolio-case-study" data-node-type="subtopic" data-title="Case study" tabindex="0" role="button" aria-label="Case study. Open topic details">
-          <rect x="60" y="3512" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="3512" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="3539" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3539">Case study</tspan></text>
         </g>
 <g class="rmg-node rmg-topic" data-node-id="client-work" data-node-type="topic" data-title="Client work" tabindex="0" role="button" aria-label="Client work. Open topic details">
@@ -1638,11 +1634,11 @@ html { scroll-behavior: auto !important; }
           <text x="176" y="3617" text-anchor="middle" dominant-baseline="middle" class="" font-size="16.5"><tspan x="176" y="3617">Client work</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="client-work-scoping" data-node-type="subtopic" data-title="Scoping" tabindex="0" role="button" aria-label="Scoping. Open topic details">
-          <rect x="60" y="3662" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="3662" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="3689" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3689">Scoping</tspan></text>
         </g>
 <g class="rmg-node rmg-subtopic" data-node-id="client-work-maintenance" data-node-type="subtopic" data-title="Maintenance" tabindex="0" role="button" aria-label="Maintenance. Open topic details">
-          <rect x="60" y="3728" width="248" height="54" rx="8" fill="#101010" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
+          <rect x="60" y="3728" width="248" height="54" rx="8" fill="#0B0B0B" stroke="rgba(255,255,255,.4)" stroke-width="1.4"></rect>
           <text x="184" y="3755" text-anchor="middle" dominant-baseline="middle" class="" font-size="14.5"><tspan x="184" y="3755">Maintenance</tspan></text>
         </g>
 </svg>

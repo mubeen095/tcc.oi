@@ -7,17 +7,17 @@
  * ==========================================================================*/
 
 :root {
-  --nl-bg: var(--tcc-canvas, #000000);
-  --nl-surface: var(--tcc-surface, #12151D);
-  --nl-surface-2: var(--tcc-surface-2, #101010);
+  --nl-bg: var(--tcc-canvas, #050505);
+  --nl-surface: var(--tcc-surface, #0B0B0B);
+  --nl-surface-2: var(--tcc-surface-2, #050505);
   --nl-ink: var(--tcc-ink, #ffffff);
   --nl-ink-2: var(--tcc-ink-2, rgba(255, 255, 255, 0.72));
   --nl-ink-3: var(--tcc-ink-3, rgba(255, 255, 255, 0.55));
   --nl-line: var(--tcc-line, rgba(255, 255, 255, 0.12));
-  --nl-line-strong: var(--tcc-line-strong, rgba(255, 255, 255, 0.4));
-  --nl-gold: #8AA4FF;
-  --nl-gold-soft: rgba(124, 150, 255, 0.14);
-  --nl-gold-line: rgba(124, 150, 255, 0.36);
+  --nl-line-strong: var(--tcc-line-strong, rgba(255, 255, 255, 0.35));
+  --nl-gold: #FFFFFF;
+  --nl-gold-soft: rgba(255, 255, 255, 0.12);
+  --nl-gold-line: rgba(255, 255, 255, 0.414);
 }
 
 *,
@@ -28,10 +28,10 @@ html { scroll-behavior: auto }
 
 body.tcc-has-shell {
   background:
-    radial-gradient(70% 520px at 18% -80px, rgba(91, 124, 250, 0.14), transparent 70%),
+    radial-gradient(70% 520px at 18% -80px, rgba(255, 255, 255, 0.091), transparent 70%),
     var(--nl-bg);
   color: var(--nl-ink);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
@@ -58,14 +58,14 @@ body.tcc-has-shell {
 .nl-hero { padding: 26px 0 34px; }
 .nl-hero.compact { padding-bottom: 22px; }
 .nl-eyebrow {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--nl-gold);
 }
 .nl-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Instrument Serif, Georgia, serif;
   font-weight: 400;
   font-size: clamp(38px, 6vw, 66px);
   line-height: 1.04;
@@ -83,7 +83,7 @@ body.tcc-has-shell {
 }
 .nl-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; list-style: none; padding: 0; }
 .nl-fact {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -96,7 +96,7 @@ body.tcc-has-shell {
 /* ── cards / sections ─────────────────────────────────────────────── */
 .nl-section { margin-top: 44px; }
 .nl-h2 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Instrument Serif, Georgia, serif;
   font-weight: 400;
   font-size: clamp(27px, 3.4vw, 38px);
   line-height: 1.14;
@@ -106,7 +106,7 @@ body.tcc-has-shell {
 .nl-h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.012em; margin: 0 0 8px; color: var(--nl-ink); }
 .nl-p { color: var(--nl-ink-2); margin: 0 0 16px; }
 .nl-p strong { color: var(--nl-ink); font-weight: 600; }
-.nl-link { color: var(--nl-gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(124, 150, 255, 0.4); }
+.nl-link { color: var(--nl-gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.78); }
 .nl-link:hover { text-decoration-color: var(--nl-gold); }
 
 .nl-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
@@ -124,7 +124,7 @@ body.tcc-has-shell {
 a.nl-card:hover { border-color: var(--nl-gold-line); transform: translateY(-2px); }
 a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px; }
 .nl-card-kicker {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -140,14 +140,14 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   align-items: center;
   border: 1px solid var(--nl-gold-line);
   background:
-    radial-gradient(80% 120% at 100% 0%, rgba(124, 150, 255, 0.14), transparent 60%),
+    radial-gradient(80% 120% at 100% 0%, rgba(255, 255, 255, 0.091), transparent 60%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
   border-radius: 22px;
   padding: 28px;
 }
 @media (min-width: 800px) { .nl-feature { grid-template-columns: 1.25fr 0.75fr; padding: 34px; } }
 .nl-issue-no {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -155,7 +155,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   margin-bottom: 12px;
 }
 .nl-feature-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Instrument Serif, Georgia, serif;
   font-size: clamp(28px, 3.6vw, 42px);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -176,7 +176,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
 .nl-subscribe {
   border: 1px solid var(--nl-gold-line);
   background:
-    radial-gradient(70% 130% at 0% 0%, rgba(124, 150, 255, 0.13), transparent 58%),
+    radial-gradient(70% 130% at 0% 0%, rgba(255, 255, 255, 0.085), transparent 58%),
     var(--nl-surface);
   border-radius: 22px;
   padding: 30px;
@@ -188,7 +188,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
 .nl-form { margin-top: 22px; max-width: 620px; }
 .nl-label {
   display: block;
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -220,8 +220,8 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   padding: 0 26px;
   border-radius: 999px;
   border: 1px solid transparent;
-  background: var(--nl-gold);
-  color: #151108;
+  background: #FFFFFF;
+  color: #000000;
   font: inherit;
   font-weight: 700;
   font-size: 14.5px;
@@ -230,14 +230,14 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   white-space: nowrap;
   transition: transform 0.16s ease, background 0.16s ease, opacity 0.16s ease;
 }
-.nl-btn:hover { background: #8AA4FF; transform: translateY(-1px); }
+.nl-btn:hover { background: #EAEAEA; transform: translateY(-1px); color: #000000; }
 .nl-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 .nl-btn.ghost { background: transparent; color: var(--nl-ink); border-color: var(--nl-line-strong); }
 .nl-btn.ghost:hover { background: rgba(255, 255, 255, 0.07); }
 .nl-btn:focus-visible, .nl-input:focus-visible, .nl-link:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px; }
 .nl-note { min-height: 22px; margin: 12px 0 0; font-size: 13.5px; color: var(--nl-ink-3); }
-.nl-note[data-state="ok"] { color: #8fe3b0; }
-.nl-note[data-state="err"] { color: #ff9b9b; }
+.nl-note[data-state="ok"] { color: rgb(143, 227, 176); }
+.nl-note[data-state="err"] { color: rgb(255, 155, 155); }
 .nl-small { font-size: 12.5px; color: var(--nl-ink-3); margin-top: 12px; line-height: 1.65; }
 .nl-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .nl-back { margin-top: 30px; font-size: 14px; }
@@ -249,7 +249,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   flex-wrap: wrap;
   gap: 10px 18px;
   align-items: center;
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -260,7 +260,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
 
 .nl-story { margin-top: 38px; scroll-margin-top: 80px; }
 .nl-story-kicker {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10.5px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -268,7 +268,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   margin-bottom: 8px;
 }
 .nl-story h2 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: Instrument Serif, Georgia, serif;
   font-weight: 400;
   font-size: clamp(26px, 3.2vw, 36px);
   line-height: 1.16;
@@ -289,7 +289,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   margin: 22px 0;
 }
 .nl-callout .nl-callout-label {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -306,9 +306,9 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   padding: 20px 22px;
   background: rgba(255, 255, 255, 0.025);
 }
-.nl-compare .after { border-color: var(--nl-gold-line); background: rgba(124, 150, 255, 0.06); }
+.nl-compare .after { border-color: var(--nl-gold-line); background: rgba(255, 255, 255, 0.04); }
 .nl-compare .tagline {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -328,7 +328,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   background: rgba(255, 255, 255, 0.025);
 }
 .nl-step .num {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--nl-gold);
@@ -355,7 +355,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   margin-bottom: 28px;
 }
 .nl-footer h3 {
-  font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;

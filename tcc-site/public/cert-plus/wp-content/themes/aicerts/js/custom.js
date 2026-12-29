@@ -2126,7 +2126,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (started) {
 
             ctx.strokeStyle =
-                "rgba(91, 124, 250,0.82)";
+                "rgba(255, 255, 255, 0.82)";
 
             ctx.lineWidth = 0.75;
 
@@ -2321,7 +2321,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         ctx.strokeStyle =
-            "rgba(91, 124, 250,0.55)";
+            "rgba(255, 255, 255, 0.55)";
 
         ctx.lineWidth = 1;
 

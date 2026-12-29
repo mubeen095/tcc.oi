@@ -11,7 +11,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050505" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/tcc-favicon-32.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/tcc-favicon-96.png" />
@@ -25,41 +25,44 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://thecodingcompany.io/100-club/app/" />
     <meta name="twitter:image" content="https://thecodingcompany.io/tcc-og.png" />
-    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261229d" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
     <style>
       *, *::before, *::after { box-sizing: border-box; }
-      html, body { margin: 0; padding: 0; background: #05070c; color: #f4f6fb; }
-      body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.65; }
+      html, body { margin: 0; padding: 0; background: #050505; color: #FFFFFF; }
+      body { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; }
       a { color: inherit; }
       .wrap { width: min(1080px, 92vw); margin: 0 auto; }
-      header.club-head { border-bottom: 1px solid rgba(255,255,255,.08); padding: 18px 0; }
+      header.club-head { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 18px 0; }
       header.club-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
       .club-brand { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; font-size: 1.05rem; }
       .club-nav { display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: .92rem; }
-      .club-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; color: rgba(244,246,251,.72); text-decoration: none; }
+      .club-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; color: rgba(255, 255, 255, 0.72); text-decoration: none; }
       .club-nav a:hover { color: #fff; }
       main { padding: 56px 0 72px; }
-      .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; color: #7fd7e8; margin: 0 0 12px; }
-      h1 { font-family: Newsreader, Georgia, serif; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 18px; font-weight: 500; letter-spacing: -.02em; }
-      h2 { font-family: Newsreader, Georgia, serif; font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.15; margin: 0 0 12px; font-weight: 500; }
-      p { margin: 0 0 16px; color: rgba(244,246,251,.78); }
+      .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; color: #FFFFFF; margin: 0 0 12px; }
+      h1 { font-family: Instrument Serif, Georgia, serif; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 18px; font-weight: 400; letter-spacing: -.02em; }
+      h2 { font-family: Instrument Serif, Georgia, serif; font-size: clamp(1.6rem, 3.5vw, 2.2rem); line-height: 1.15; margin: 0 0 12px; font-weight: 400; }
+      p { margin: 0 0 16px; color: rgba(255, 255, 255, 0.78); }
       .lede { font-size: 1.12rem; max-width: 68ch; }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 24px 0 8px; }
-      .card { border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 20px; background: rgba(255,255,255,.03); }
+      .card { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 20px; background: rgba(255, 255, 255, 0.03); }
       .card h3 { margin: 0 0 8px; font-size: 1rem; }
       .card p { margin: 0; font-size: .95rem; }
       section { margin-top: 44px; }
       .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0 8px; }
       .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; }
-      .btn-primary { background: #7C96FF; color: #12151D; }
-      .btn-ghost { border: 1px solid rgba(255,255,255,.28); color: #f4f6fb; }
-      .fine { font-size: .84rem; color: rgba(244,246,251,.55); }
+      .btn-primary { background: #FFFFFF; color: #000000; }
+      .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+      .fine { font-size: .84rem; color: rgba(255, 255, 255, 0.55); }
       .skip-link { position: absolute; left: -9999px; top: 0; }
-      .skip-link:focus { position: fixed; left: 8px; top: 8px; z-index: 1000; background: #fff; color: #000; padding: 10px 16px; border-radius: 8px; }
-      footer.club-foot { border-top: 1px solid rgba(255,255,255,.08); padding: 24px 0 40px; font-size: .86rem; color: rgba(244,246,251,.55); }
+      .skip-link:focus { position: fixed; left: 8px; top: 8px; z-index: 1000; background: #FFFFFF; color: #000000; padding: 10px 16px; border-radius: 8px; }
+      footer.club-foot { border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 24px 0 40px; font-size: .86rem; color: rgba(255, 255, 255, 0.55); }
       footer.club-foot .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
-      footer.club-foot a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(244,246,251,.7); text-decoration: none; margin-right: 12px; }
+      footer.club-foot a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255, 255, 255, 0.7); text-decoration: none; margin-right: 12px; }
       @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
     </style>
     <!-- Google tag (gtag.js) -->
@@ -84,7 +87,7 @@
     <!-- TCC design system: tokens, journey rail, reveal and card motion -->
   <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229d" />
 
 <style id="tcc-no-motion-override">
 /* TCC: disable scroll/reveal animations globally and keep content visible */

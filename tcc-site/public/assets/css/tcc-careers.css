@@ -6,23 +6,23 @@
  * ==========================================================================*/
 
 :root{
-  --c-bg:var(--tcc-canvas,#000000);
-  --c-surface:var(--tcc-surface,#12151D);
-  --c-surface2:var(--tcc-surface-2,#101010);
+  --c-bg:var(--tcc-canvas,#050505);
+  --c-surface:var(--tcc-surface,#0B0B0B);
+  --c-surface2:var(--tcc-surface-2,#050505);
   --c-ink:var(--tcc-ink,#fff);
-  --c-ink2:var(--tcc-ink-2,rgba(255,255,255,.72));
-  --c-ink3:var(--tcc-ink-3,rgba(255,255,255,.55));
-  --c-line:var(--tcc-line,rgba(255,255,255,.12));
-  --c-line-strong:var(--tcc-line-strong,rgba(255,255,255,.4));
-  --c-accent:#5B7CFA;
-  --c-good:#2e9e63;
+  --c-ink2:var(--tcc-ink-2,rgba(255, 255, 255, 0.72));
+  --c-ink3:var(--tcc-ink-3,rgba(255, 255, 255, 0.55));
+  --c-line:var(--tcc-line,rgba(255, 255, 255, 0.12));
+  --c-line-strong:var(--tcc-line-strong,rgba(255, 255, 255, 0.35));
+  --c-accent:#FFFFFF;
+  --c-good:rgb(46, 158, 99);
 }
-html[data-theme="light"]{--c-good:#1d7a4a}
+html[data-theme="light"]{--c-good:rgb(74, 222, 128)}
 
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--c-bg);color:var(--c-ink);
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
 }
 img{max-width:100%;display:block}
@@ -32,7 +32,7 @@ a{color:inherit}
 .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
 .wrap.narrow{max-width:820px}
 
-.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:99999;background:var(--c-accent);color:#fff;padding:.75rem 1.5rem;border-radius:.5rem;text-decoration:none;font-weight:500;font-size:.875rem}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:99999;background:#FFFFFF;color:#000000;padding:.75rem 1.5rem;border-radius:.5rem;text-decoration:none;font-weight:500;font-size:.875rem}
 .skip-link:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;overflow:visible;outline:2px solid var(--c-ink);outline-offset:2px}
 
 /* ── shell ─────────────────────────────────────────────── */
@@ -60,19 +60,19 @@ main{padding:0 0 84px}
 .crumbs a:hover{color:var(--c-ink)}
 .crumbs .sep{opacity:.4}
 .crumbs .cur{color:var(--c-ink2)}
-.eyebrow{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--c-ink3)}
+.eyebrow{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--c-ink3)}
 h1.display{
-  font-family: 'Newsreader', Georgia, serif;font-weight:400;
+  font-family: Instrument Serif, Georgia, serif;font-weight:400;
   font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-.028em;
   margin:14px 0 0;max-width:17ch;
 }
 h1.display .accent{font-style:italic}
 .lede{color:var(--c-ink2);font-size:17.5px;line-height:1.68;margin:18px 0 0;max-width:64ch}
 .hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.fact{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-ink2);border:1px solid var(--c-line);border-radius:999px;padding:8px 13px}
+.fact{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-ink2);border:1px solid var(--c-line);border-radius:999px;padding:8px 13px}
 
 /* ── type ──────────────────────────────────────────────── */
-h2{font-size:19px;font-weight:700;letter-spacing:-.012em;margin:44px 0 10px;scroll-margin-top:80px}
+h2{font-size:19px;font-weight:400;letter-spacing:-.012em;margin:44px 0 10px;scroll-margin-top:80px}
 h3{font-size:15.5px;font-weight:650;margin:0 0 6px}
 p{margin:0 0 14px;color:var(--c-ink2)}
 ul,ol{margin:0 0 16px;padding-left:20px;color:var(--c-ink2)}
@@ -87,39 +87,40 @@ hr.rule{height:1px;background:var(--c-line);border:0;margin:40px 0}
 @media (min-width:720px){.fn-grid{grid-template-columns:repeat(2,1fr)}}
 .fn{
   display:flex;flex-direction:column;gap:10px;text-decoration:none;
-  background:var(--c-surface);border:1px solid var(--c-line);border-radius:18px;
+  background:var(--c-surface, #0B0B0B);border:1px solid var(--c-line);border-radius:18px;
   padding:24px;min-height:100%;transition:border-color .18s ease,transform .18s ease;
+  color: var(--c-ink, #FFFFFF);
 }
 .fn:hover{border-color:var(--c-line-strong);transform:translateY(-2px)}
 .fn:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
-.fn-kicker{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink3)}
-.fn-title{font-family: 'Gilroy', 'Inter', system-ui, sans-serif;font-size:clamp(24px,3.2vw,30px);line-height:1.1;color:var(--c-ink)}
+.fn-kicker{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink3)}
+.fn-title{font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:clamp(24px,3.2vw,30px);line-height:1.1;color:var(--c-ink)}
 .fn-desc{font-size:14.5px;color:var(--c-ink2);line-height:1.65;margin:0}
 .fn-levels{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .chip{font-size:11.5px;color:var(--c-ink2);border:1px solid var(--c-line);border-radius:999px;padding:6px 10px}
-.fn-go{font-size:13px;font-weight:600;color:#8AA4FF;margin-top:4px}
-html[data-theme="light"] .fn-go{color:#8AA4FF}
+.fn-go{font-size:13px;font-weight:600;color:#FFFFFF;margin-top:4px}
+html[data-theme="light"] .fn-go{color:#FFFFFF}
 
 /* ── all-roles directory ───────────────────────────────── */
 .role-index{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
 @media (min-width:720px){.role-index{grid-template-columns:repeat(2,1fr)}}
-.ri-col{background:var(--c-surface);border:1px solid var(--c-line);border-radius:16px;padding:18px 20px}
+.ri-col{background:var(--c-surface, #0B0B0B);border:1px solid var(--c-line);border-radius:16px;padding:18px 20px; color: var(--c-ink, #FFFFFF);}
 .ri-col h3{font-size:14px;margin:0 0 6px;color:var(--c-ink)}
 .ri-col ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .ri-col a{display:flex;align-items:center;min-height:44px;font-size:14px;color:var(--c-ink2);text-decoration:none}
 .ri-col a:hover{color:var(--c-ink);text-decoration:underline;text-underline-offset:3px}
 
 /* ── role cards ────────────────────────────────────────── */
-.role{background:var(--c-surface);border:1px solid var(--c-line);border-radius:18px;padding:26px;margin-top:16px;scroll-margin-top:82px}
+.role{background:var(--c-surface, #0B0B0B);border:1px solid var(--c-line);border-radius:18px;padding:26px;margin-top:16px;scroll-margin-top:82px; color: var(--c-ink, #FFFFFF);}
 .role-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
 .role h3{font-size:20px;letter-spacing:-.015em;margin:0}
 .role-tags{display:flex;flex-wrap:wrap;gap:7px}
-.tag{display:inline-flex;align-items:center;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--c-line);border-radius:999px;padding:5px 10px;color:var(--c-ink2);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--c-line);border-radius:999px;padding:5px 10px;color:var(--c-ink2);white-space:nowrap}
 .tag.good{border-color:color-mix(in srgb,var(--c-good) 55%,transparent);color:var(--c-good)}
 .role-summary{margin:14px 0 4px;font-size:15.5px;color:var(--c-ink2)}
 .role-cols{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
 @media (min-width:760px){.role-cols{grid-template-columns:1fr 1fr;gap:28px}}
-.role-cols h4{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink3);margin:0 0 8px;font-weight:500}
+.role-cols h4{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink3);margin:0 0 8px;font-weight:500}
 .role-cols ul{margin:0;padding-left:18px}
 .role-cols li{font-size:14px;line-height:1.6;color:var(--c-ink2)}
 .role-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--c-line)}
@@ -140,15 +141,15 @@ html[data-theme="light"] .fn-go{color:#8AA4FF}
 .tablewrap{overflow-x:auto;margin:20px 0;border:1px solid var(--c-line);border-radius:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
 th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--c-line);vertical-align:top}
-th{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-ink3);font-weight:500;background:var(--c-surface)}
+th{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;font-weight:500;background:#111111}
 td{color:var(--c-ink2)}
 tr:last-child td{border-bottom:0}
 td b{color:var(--c-ink);font-weight:600}
 
 /* ── process ───────────────────────────────────────────── */
 .steps{counter-reset:step;display:grid;gap:12px;margin-top:22px}
-.step{position:relative;background:var(--c-surface);border:1px solid var(--c-line);border-radius:16px;padding:20px 22px 20px 64px}
-.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:20px;top:20px;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:11px;color:var(--c-ink3)}
+.step{position:relative;background:var(--c-surface, #0B0B0B);border:1px solid var(--c-line);border-radius:16px;padding:20px 22px 20px 64px; color: var(--c-ink, #FFFFFF);}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:20px;top:20px;font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:11px;color:var(--c-ink3)}
 .step b{display:block;color:var(--c-ink);margin-bottom:3px;font-size:15px}
 .step p{margin:0;font-size:14.5px}
 
@@ -160,19 +161,19 @@ td b{color:var(--c-ink);font-weight:600}
 .pager{display:flex;justify-content:space-between;gap:14px;margin-top:44px;padding-top:22px;border-top:1px solid var(--c-line);flex-wrap:wrap}
 .pager a{font-size:14px;color:var(--c-ink2);text-decoration:none;min-height:44px;display:inline-flex;flex-direction:column;justify-content:center}
 .pager a:hover{color:var(--c-ink)}
-.pager .dir{display:block;font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-ink3);margin-bottom:3px}
+.pager .dir{display:block;font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--c-ink3);margin-bottom:3px}
 
 /* ── footer ────────────────────────────────────────────── */
 footer.site{border-top:1px solid var(--c-line);padding:32px 0 44px;color:var(--c-ink3);font-size:13px}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:22px;margin-bottom:26px}
-footer.site h3{font-family:'Gilroy', 'Inter', system-ui, sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--c-ink3);margin:0 0 9px}
+footer.site h3{font-family:Inter, -apple-system, BlinkMacSystemFont, sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--c-ink3);margin:0 0 9px}
 footer.site a{display:flex;align-items:center;min-height:44px;color:var(--c-ink3);text-decoration:none}
 footer.site a:hover{color:var(--c-ink)}
 footer.site .legal{border-top:1px solid var(--c-line);padding-top:18px;line-height:1.8}
 
 @media (max-width:640px){
   .c-hero{padding:40px 0 26px}
-  .role{padding:22px 20px}
+  .role{padding:22px 20px; background: var(--c-surface, #0B0B0B); color: var(--c-ink, #FFFFFF); }
   .role-foot{align-items:flex-start;flex-direction:column}
   .role-foot .btn{width:100%}
   h2{margin-top:36px}

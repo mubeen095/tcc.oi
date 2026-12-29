@@ -18,60 +18,60 @@
           meta.setAttribute('name', 'theme-color');
           document.head.appendChild(meta);
         }
-        meta.setAttribute('content', '#000000');
+        meta.setAttribute('content', '#050505');
       })();
     </script>
     <title>Admin | The Coding Company</title>
     <meta name="robots" content="noindex" />
     <meta name="description" content="TCC admin panel for reviewing membership requests and managing member accounts." />
     <link rel="canonical" href="https://thecodingcompany.io/admin/" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050505" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { background: #000000; }
-      body { color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; line-height: 1.5; }
+      html, body { background: #050505; }
+      body { color: #fff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; }
       button, a { font-family: inherit; }
       a { color: inherit; text-decoration: none; }
-      .serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.02em; }
-      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
+      .serif { font-family: Instrument Serif, Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+      .mono { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
 
       header { padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; }
-      .brand { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 23px; color: rgba(255,255,255,0.9); }
-      .eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+      .brand { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 23px; color: rgba(255, 255, 255, 0.9); }
+      .eyebrow { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
 
       .wrap { max-width: 1080px; margin: 32px auto 80px; padding: 0 22px; }
       .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
-      .head h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 800; letter-spacing: -0.04em; }
+      .head h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 400; letter-spacing: -0.04em; }
       .tabs { display: flex; gap: 10px; }
-      .tab { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); border-radius: 999px; padding: 9px 18px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.25s; }
-      .tab.active { background: #fff; color: #000000; border-color: #fff; }
+      .tab { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.7); border-radius: 999px; padding: 9px 18px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.25s; }
+      .tab.active { background: #FFFFFF; color: #000000; border-color: rgba(255, 255, 255, 0.12); }
 
       .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 26px; }
-      .stat { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 18px; }
-      .stat .v { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 30px; }
-      .stat .l { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+      .stat { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; padding: 18px; }
+      .stat .v { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 30px; }
+      .stat .l { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); margin-top: 4px; }
 
-      .row { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+      .row { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
       .row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-      .row-type { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8AA4FF; font-weight: 700; }
-      .row-time { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; color: rgba(255,255,255,0.3); }
-      .row-email { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); margin-top: 6px; }
-      .row-payload { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 6px; word-break: break-word; white-space: pre-wrap; }
-      .empty { text-align: center; color: rgba(255,255,255,0.35); font-size: 14px; padding: 60px 0; }
+      .row-type { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #FFFFFF; font-weight: 700; }
+      .row-time { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; color: rgba(255, 255, 255, 0.3); }
+      .row-email { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.85); margin-top: 6px; }
+      .row-payload { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: rgba(255, 255, 255, 0.55); margin-top: 6px; word-break: break-word; white-space: pre-wrap; }
+      .empty { text-align: center; color: rgba(255, 255, 255, 0.35); font-size: 14px; padding: 60px 0; }
 
       .req-box { max-width: 440px; margin: 120px auto; text-align: center; }
-      .req-box h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
-      .req-box p { color: rgba(255,255,255,0.55); margin: 12px 0 24px; font-size: 14px; }
+      .req-box h1 { font-size: 26px; font-weight: 400; letter-spacing: -0.03em; }
+      .req-box p { color: rgba(255, 255, 255, 0.55); margin: 12px 0 24px; font-size: 14px; }
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 13px 26px; font-size: 13px; font-weight: 700; border: 0; cursor: pointer; transition: all 0.25s; }
-      .btn-primary { background: #5B7CFA; color: #fff; }
-      .btn-primary:hover { background: #5B7CFA; }
+      .btn-primary { background: #FFFFFF; color: #000000; }
+      .btn-primary:hover { background: #EAEAEA; color: #000000; }
 
       /* ── skip link (accessibility) ── */
-      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #5B7CFA; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: rgba(255, 255, 255, 0.06); color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 </style>
       <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -100,7 +100,7 @@
     }
     </script>
 <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
-    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
+    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261229d" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
       <!-- tcc-ga4: G-PW4XP93899 · cookieless -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
@@ -123,9 +123,9 @@
 <!-- TCC design system: tokens, journey rail, reveal and card motion -->
 <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229d" />
 <!-- TCC unified sidebar -->
-<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261229d" />
 
 <style id="tcc-no-motion-override">
 /* TCC: disable scroll/reveal animations globally and keep content visible */

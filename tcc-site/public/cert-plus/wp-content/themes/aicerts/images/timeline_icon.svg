@@ -22,11 +22,11 @@
 </radialGradient>
 <linearGradient id="paint1_linear_16698_9958" x1="42.4262" y1="63.9362" x2="42.4262" y2="20.8616" gradientUnits="userSpaceOnUse">
 <stop stop-color="#7F630E"/>
-<stop offset="1" stop-color="#5B7CFA"/>
+<stop offset="1" stop-color="#FFFFFF"/>
 </linearGradient>
 <linearGradient id="paint2_linear_16698_9958" x1="42.3795" y1="35.5898" x2="42.3795" y2="49.3238" gradientUnits="userSpaceOnUse">
 <stop stop-color="#856811"/>
-<stop offset="1" stop-color="#5B7CFA"/>
+<stop offset="1" stop-color="#FFFFFF"/>
 </linearGradient>
 </defs>
 </svg>

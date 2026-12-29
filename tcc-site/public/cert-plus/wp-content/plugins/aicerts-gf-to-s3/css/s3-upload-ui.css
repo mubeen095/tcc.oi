@@ -3,13 +3,14 @@
     padding: 12px;
     border: 1px solid #D1D5DB;
     border-radius: 6px;
-    background: #fff;
+    background: #FFFFFF;
     font-size: 14px;
+  color: #000000;
 }
 
 #s3-upload::file-selector-button {
-    background: #5B7CFA;
-    color: #fff;
+    background: #FFFFFF;
+    color: #000000;
     border: none;
     padding: 10px 16px;
     border-radius: 4px;

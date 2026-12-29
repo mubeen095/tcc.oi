@@ -51,9 +51,9 @@ h2.inner-hd {font-size: 32px;}
 Aicerts global impact Design
 ===============================================*/
 .page-globel-impect section{padding:128px 0;}
-.page-globel-impect .globalImpectBanner{padding:144px 0;position:relative;margin-top:80px;color:#FFF;background:linear-gradient(116deg,#0C0F1D 0%,#11152C 100%);}
-.globalImpectBanner h1{font-size:72px;font-weight:700;line-height:1;letter-spacing:-1.44px;margin:0 0 32px;}
-.section-head h2{color:#14181F;font-size:48px;font-weight:700;line-height:1;letter-spacing:-0.96px;margin:0 0 19px;}
+.page-globel-impect .globalImpectBanner{padding:144px 0;position:relative;margin-top:80px;color:#FFF;background:linear-gradient(116deg,#050505 0%,#0B0B0B 100%);}
+.globalImpectBanner h1{font-size:72px;font-weight:400;line-height:1;letter-spacing:-1.44px;margin:0 0 32px;}
+.section-head h2{color:#FFFFFF;font-size:48px;font-weight:400;line-height:1;letter-spacing:-0.96px;margin:0 0 19px;}
 /*===============================================
 Aicerts global impact Design
 ===============================================*/
@@ -117,7 +117,7 @@ section.score-banner{background-position: center;}
 .h2_get_certified .h2_aicerts_banner_wrap { padding: 50px 30px; }
 
 .accr-bannerimg .video-banner-cnt p{font-size:20px!important;color:#fff;font-weight:600;line-height:24px;width:70%}
-.accr-bannerimg .video-banner-cnt h1{font-size:66px;color:#fff;font-weight:700;line-height:82px!important}
+.accr-bannerimg .video-banner-cnt h1{font-size:66px;color:#fff;font-weight:400;line-height:82px!important}
 .accr-paragraph{padding-bottom:0px;}
 .mt-80px {margin-top:60px!important}
 
@@ -172,7 +172,7 @@ h2.inner-hd {font-size: 30px;}
 .navbar-light .navbar-nav .nav-link.active {border-top: none;border-left: 5px solid var(--primary-color);}
 .navbar-light .navbar-nav .nav-link {padding: 10px;}
 .topright-btn {margin:30px 20px;position: relative;z-index: 999;text-align: right;}
-.dropdown-menu {box-shadow: none;border: 1px solid rgba(0, 0, 0, .1);border-radius: 6px;}
+.dropdown-menu {box-shadow: none;border: 1px solid rgba(255, 255, 255, 0.18);border-radius: 6px;}
 .dropdown-menu li .dropdown-item {font-size: 14px;}
 /*.cmn-section {padding: 60px 0;}*/
 .dropend .dropdown-menu {max-height: 165px;}
@@ -190,7 +190,7 @@ h2.inner-hd {font-size: 30px;}
 .cta-cnt-area h3 {font-size: 32px;}
 .cta-cnt-area h3 {margin-top: 100px;}
 .topright-btn a {margin-left: 7px;}
-.navbar-collapse {background: #0B0D12;margin: 0 -.75rem;padding: 0 15px;}
+.navbar-collapse {background: #050505;margin: 0 -.75rem;padding: 0 15px;}
 .job-listing-section .nav-tabs .nav-link {margin-bottom: 15px;font-size: 16px;}
 .career-tabs .btn-outline:after {right: 17px;}
 .career-tabs .accordion-header img {width: 24px;}
@@ -248,7 +248,7 @@ h2.inner-hd {font-size: 30px;}
 
 /* Accreditations */
 
-.accr-bannerimg .video-banner-cnt h1 { font-size: 72px; color: white; font-weight: 700; line-height: 82px !important; } 
+.accr-bannerimg .video-banner-cnt h1 { font-size: 72px; color: white; font-weight: 400; line-height: 82px !important; } 
 .accr-bannerimg .video-banner-cnt p { font-size: 20px !important; color: white; font-weight: 600; line-height: 24px; width: 60%; } 
 .responsive { display: flex; align-items: center; margin-top: 100px0; } 
 .pb-30px { padding-bottom: 40px; } 
@@ -508,7 +508,7 @@ h2 {font-size: 33px;line-height: 1.3;}
 .resp-tabs-container {padding-top: 0;}
 .table-row.heading {display: none;}
 .row-item.subheading {font-size: 20px;}
-.row-item h6 {font-size: 14px;flex: 0 0 100%;color: #5B7CFA;}
+.row-item h6 {font-size: 14px;flex: 0 0 100%;color: #FFFFFF;}
 .row-item {flex-wrap: wrap;flex: 0 0 100%;}
 .table-row {flex-wrap: wrap;}
 .section_heading h2 {font-size: 30px;}
@@ -548,7 +548,7 @@ display: none;}
 .completion_grid .main-container {overflow-x: scroll; padding-bottom: 20px;}
 
 .completion_grid .main-container::-webkit-scrollbar {height: 8px;}
-.completion_grid .main-container::-webkit-scrollbar-track {background: #2A2E36;}
+.completion_grid .main-container::-webkit-scrollbar-track {background: #1A1A1A;}
 .completion_grid .main-container::-webkit-scrollbar-thumb {background: var(--primary-color);}
 
 /* ======================================= Event Details ======================================= */
@@ -787,7 +787,7 @@ section.atp-banner::before, section.atp-banner .container{background-color: tran
 
 #tabModules .benefits_video {display:none;} 
 .modal-mobilevideo iframe {width: 100%; height: auto; aspect-ratio: 16 / 9;}
-.modal-mobilevideo .btn-close {background: #0B0D12;top: -8px;right: -5px;position: absolute;opacity: 1;border-radius: 50%;padding: 5px;background-size: 10px;color: #fff;height: 16px;width: 16px; line-height:16px; z-index: 999;}
+.modal-mobilevideo .btn-close {background: #050505;top: -8px;right: -5px;position: absolute;opacity: 1;border-radius: 50%;padding: 5px;background-size: 10px;color: #fff;height: 16px;width: 16px; line-height:16px; z-index: 999;}
 
 /* discount modal */
 .dmodal-img {display:none;}
@@ -848,7 +848,7 @@ section.rc-banner .video-banner-cnt h1, section.rc-banner .video-banner-cnt h2, 
 .Qcard h3 {font-size: 16px;}
 
 .rCertiCard { overflow: hidden; transition: height 0.5s ease; }
-.toggleBtn { margin: 15px auto 0px; padding: 0; cursor: pointer; background-color: transparent; color: #5B5A5F; font-weight: 600; border: none; border-radius: 5px; display: block; }
+.toggleBtn { margin: 15px auto 0px; padding: 0; cursor: pointer; background-color: transparent; color: rgb(91, 90, 95); font-weight: 600; border: none; border-radius: 5px; display: block; }
 .rCertiCard {height: 116px;}
 .rCertiCard.expanded {height: auto;}
 .round-pointstop {margin-left: 42px;margin-bottom: -46px;}
@@ -935,7 +935,7 @@ table.anab_table tr td a {font-size:0;}
 /* .ca-accordion-button:not(.collapsed) { background: var(--white-color); color: var(--pure-black); box-shadow: none; } */
 .ca-accordion-button:not(.collapsed)::after, .ca-accordion-button::after { background-image: url(../images/accordion-arr.svg); }   
 .ca-accordion-button:not(.collapsed)::after{transform: translateY(-50%) rotate(-180deg);} 
-.cfs25-banner .post_share_button{color: #000 !important;}
+.cfs25-banner .post_share_button{color: #FFFFFF !important;}
 .custom-audio-player .audio-content{text-align: left;}
 
 
@@ -963,7 +963,7 @@ Aicerts global impact Design
 Aicerts Pathway Page Design
 ===============================================*/
 .pathway-banner{padding: 80px 0;}
-.border-gold { height: 50%; border-block: 1px solid #5B7CFA; top: 50%; transform: translate(-50%, -50%); }
+.border-gold { height: 50%; border-block: 1px solid rgba(255, 255, 255, 0.28); top: 50%; transform: translate(-50%, -50%); }
 .dark-cta-section{text-align: center;}
 .step-number{top: 0;}
 .discovery-section .card .gold-tag{max-width: calc(100% - 80px);}
@@ -1080,7 +1080,7 @@ h3 {font-size: 24px; line-height: 30px;}
 .ftr-newsletter {margin-top: 0;}
 .ftr-newsletter {width: 100%;}
 .midd-banner {margin-top: 75px;}
-.header-section {background: #0B0D12;}
+.header-section {background: #050505;}
 .copyright .container {padding-top: 20px;}
 
 .job-listing-section .nav-tabs .nav-link {margin-bottom:15px; font-size:14px;}	
@@ -1389,16 +1389,16 @@ section.OurEventsNews{text-align: center;}
 /* ========================================= Accreditations Page =========================================================== */
 
 .mt-40px { margin-top: 40px !important; } 
-.accr-bannerimg .video-banner-cnt h1 { font-size: 24px; color: white; font-weight: 700; line-height: normal !important; width:100%;} 
+.accr-bannerimg .video-banner-cnt h1 { font-size: 24px; color: white; font-weight: 400; line-height: normal !important; width:100%;} 
 .accr-ansti-title {margin-top: 30px;} 
 .accr-second-section-image { padding-bottom: 0px !important; padding-top: 40px; margin-bottom: 0px; } 
 .accr-ansti-title-para { font-size: 28px; margin-top: 10px; } 
 .pt-0 { padding-top: 0px !important; } 
 .accr-commitment-title { padding-top: 40px; color: white; text-align: start; padding-bottom: 10px; font-size: 28px; font-weight: 700; line-height: 44px !important; } 
-.accr-matter-border-bottom { border-bottom: 1px solid #2A2E36; padding-bottom: 40px; } 
+.accr-matter-border-bottom { border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 40px; } 
 .viewall-btn { margin-top: 0px; } 
 .accr-paragraph { padding-bottom: 40px !important; } 
-.happy_to_help_wrap_accr { background: url(../images/Event_BG.jpg) no-repeat center center; background-size: cover; padding: 30px; padding-bottom:0; border-radius: 12px; border: 4px solid #7C96FF; position: relative; } .white_text_accr { color: white; font-size: 23px; font-weight: 700; } 
+.happy_to_help_wrap_accr { background: url(../images/Event_BG.jpg) no-repeat center center; background-size: cover; padding: 30px; padding-bottom:0; border-radius: 12px; border: 4px solid rgba(255, 255, 255, 0.28); position: relative; } .white_text_accr { color: white; font-size: 23px; font-weight: 700; } 
 .accr-bannerimg { padding-top: 30px; } 
 .accr-bannerimg .video-banner-cnt p {color: white;} 
 .pb-100px {padding-bottom:40px !important;}
@@ -1445,7 +1445,7 @@ button.underline-link[aria-expanded="true"] {margin-left: 10px;}
 
 .anab-header1 {margin-bottom: 20px;}
 .table.anab_table {box-shadow:none; margin-bottom: 30px;}
-.anab-header1 h2 {font-size: 24px; font-weight: 600;}
+.anab-header1 h2 {font-size: 24px; font-weight: 400;}
 table.anab_table tr th {font-size: 16px; padding: 15px; vertical-align: middle;}
 table.anab_table tr td {font-size: 14px; padding: 15px; font-weight: 400;}
 table.anab_table tr td img {max-width: 24px;}
@@ -1477,7 +1477,7 @@ table.anab_table.microsoft_table tr td a {display: block; font-size:14px;}
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(5, 5, 5, 0.6);
 }
 .Exam-Banner .overaly_image img{left: 0; right: 0; object-position: right;}
 .Exam-Banner .row{--bs-gutter-x: 0;}
@@ -1604,7 +1604,7 @@ h4 {font-size: 18px !important;}
 .top_img-text h1 {max-width: 100%;}
 
 .testimonials_card {margin-left: 0;}
-.teachere_img {border: 4px solid #000; width: 70px; height: 70px; left: -10px; top: -20px;}
+.teachere_img {border: 4px solid rgba(255, 255, 255, 0.14); width: 70px; height: 70px; left: -10px; top: -20px;}
 
 .listing-box {margin-bottom: 40px;}
 .blogv2-cnt-large {padding: 20px;}
@@ -1877,13 +1877,13 @@ Aicerts Pathway Page Design
 .explore-section .nav-pills { flex-wrap: nowrap; overflow-x: auto; }
 .explore-section .nav-pills .nav-link { padding-inline: 15px; font-size: 15px; word-wrap: normal; }
 #programTabsContent .border-end { border-right: 0 !important; }
-#programTabsContent .col-md-4 { border-top: 1px solid #dee2e6; padding-top: 20px; }
+#programTabsContent .col-md-4 { border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 20px; }
 #programTabsContent .col-md-4:first-child { padding-top: 0; border-top: 0; }
-.border-gold { height: calc(100% - 40px); width: 1px; margin: 0; left: 50%; top: 20px; border: 0; border-left: 1px solid #5B7CFA; transform: translate(-50%, 0); padding: 0; }
+.border-gold { height: calc(100% - 40px); width: 1px; margin: 0; left: 50%; top: 20px; border: 0; border-left: 1px solid rgba(255, 255, 255, 0.28); transform: translate(-50%, 0); padding: 0; }
 .enterprise-section .card{padding: 20px;}
 .enterprise-section .owl-carousel::before, .enterprise-section .owl-carousel::after{display: none;}
 .stats-box .col-12:nth-child(2n){border-right: 0;}
-.stats-box .col-12:nth-child(-n+2){border-bottom: 1px solid rgba(91, 124, 250, 0.5);}
+.stats-box .col-12:nth-child(-n+2){border-bottom: 1px solid rgba(255, 255, 255, 0.45);}
 .stats-box .gy-3{--bs-gutter-y: 0;}
 .whiteLogo-tag img{max-width: 100px;}
 .whiteLogo-tag{font-size: 22px;}
@@ -2139,13 +2139,13 @@ max-width: 1320px;
 .trusted-partners-section .owl-nav{display: flex; justify-content: center; gap: 16px;align-items: center; margin-block-start: 16px;}
 .trusted-partners-section .owl-carousel .owl-nav button{position: unset;}
 /* .scrollbar{width: auto;} */
-.stats-box .col-12{border-bottom: 1px solid rgba(91, 124, 250, 0.5); border-right: 0;}
+.stats-box .col-12{border-bottom: 1px solid rgba(255, 255, 255, 0.45); border-right: 0;}
 .stats-box .col-12:last-child{border-bottom: 0;}
 .b2b-ai-trans-banner .video-banner-cnt .goals-list{grid-template-columns: 1fr;}
 }
 
 .cert-catlist .container {margin-bottom:70px;}
-.cert-catlist .container h2.cmn-hd {text-align:left; border-bottom:solid 1px #333; padding-bottom:20px; margin-bottom:50px;}
+.cert-catlist .container h2.cmn-hd {text-align:left; border-bottom:solid 1px rgba(255, 255, 255, 0.12); padding-bottom:20px; margin-bottom:50px;}
 
 /* shorted code */
  
@@ -2527,7 +2527,7 @@ max-width: 1320px;
 Aicerts global impact Design
 ===============================================*/
 .hero-content .row .col-12 .hero-content-grid{border-right:0;}
-.hero-content .row .col-12{border-right:0;border-bottom:1px solid rgba(91, 124, 250,0.30);}
+.hero-content .row .col-12{border-right:0;border-bottom:1px solid rgba(255, 255, 255, 0.345);}
 .hero-content .row .col-12:last-child{border-bottom:0;}
 .dark-square-card {padding: 35px 20px !important;}
 .gold-icon-large { width: 99px; height: 90px; font-size: 40px;}
@@ -2579,7 +2579,7 @@ Aicerts global impact Design
 .roadmap-v3-wrapper .filter-box{margin-inline-end: 0;}
 /*.roadmap-v3-wrapper .rCertiCard a {font-weight: 500;font-size: 12px;}*/
 .roadmap-v3-wrapper .filter-box-form{display: none;}
-.rCertiWrapper .toggleBtn{color: #5B7CFA;}
+.rCertiWrapper .toggleBtn{color: #FFFFFF;}
 .roadmap-v3-wrapper .certification-box-row .certification-card .right-para label {min-width: 75px;}
 /* .h2_blog_resource.h4_blog_resource .collapse:not(.show){display: block;} */
 .h2_blog_resource.h4_blog_resource .accordion-button.collapsed:after{top: 28px;}

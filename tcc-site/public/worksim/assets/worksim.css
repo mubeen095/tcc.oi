@@ -5,22 +5,22 @@
    ========================================================================== */
 
 :root {
-  --canvas: #f7f7f5;
-  --surface: #ffffff;
-  --surface-2: #fbfbfa;
-  --ink: #12151D;
-  --muted: #4f4f4f;
-  --muted-2: #6b6b6b;
-  --line: rgba(0, 0, 0, 0.14);
-  --line-soft: rgba(0, 0, 0, 0.07);
-  --accent: #5B7CFA;
-  --accent-ink: #ffffff;
-  --good: #0f7b4f;
-  --warn: #5B7CFA;
-  --bad: #b42318;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --mono: 'Gilroy', 'Inter', system-ui, sans-serif;
+  --canvas: #050505;
+  --surface: #0B0B0B;
+  --surface-2: #111111;
+  --ink: #FFFFFF;
+  --muted: #A5A5AC;
+  --muted-2: #A5A5AC;
+  --line: rgba(255, 255, 255, 0.22);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --accent: #FFFFFF;
+  --accent-ink: #000000;
+  --good: rgb(74, 222, 128);
+  --warn: #FBBF24;
+  --bad: #F87171;
+  --serif: Instrument Serif, Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   --r-sm: 10px;
   --r-md: 14px;
   --r-lg: 20px;
@@ -29,19 +29,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas: #0b0b0c;
-    --surface: #141416;
-    --surface-2: #18181b;
-    --ink: #f4f4f2;
-    --muted: #b9b9b4;
-    --muted-2: #8e8e88;
+    --canvas: #050505;
+    --surface: #0B0B0B;
+    --surface-2: #111111;
+    --ink: #FFFFFF;
+    --muted: #A5A5AC;
+    --muted-2: #A5A5AC;
     --line: rgba(255, 255, 255, 0.15);
     --line-soft: rgba(255, 255, 255, 0.08);
-    --accent: #6f9dff;
-    --accent-ink: #08122b;
-    --good: #4ad19a;
-    --warn: #7C96FF;
-    --bad: #ff7a6e;
+    --accent: #FFFFFF;
+    --accent-ink: #000000;
+    --good: rgb(74, 209, 154);
+    --warn: #FBBF24;
+    --bad: #F87171;
     --shadow: 0 1px 2px rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.35);
   }
 }
@@ -54,7 +54,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -85,10 +85,11 @@ a { color: inherit; text-decoration: none; }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
 
 .brand-mark {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-size: 26px;
   line-height: 1;
   letter-spacing: 0.01em;
+  font-weight: 400;
 }
 
 .brand-div {
@@ -157,7 +158,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .display {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-weight: 400;
   font-size: clamp(34px, 5.4vw, 58px);
   line-height: 1.03;
@@ -240,7 +241,7 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
 }
 
-.pill.accent { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: #8AA4FF; }
+.pill.accent { border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: #FFFFFF; }
 
 .card-role {
   font-family: var(--mono);
@@ -252,10 +253,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 .card-title {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-size: 26px;
   line-height: 1.12;
   margin: 0;
+  font-weight: 400;
 }
 
 .card-desc {
@@ -277,10 +279,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 .card-shift {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-size: 19px;
   line-height: 1.16;
   margin: 0;
+  font-weight: 400;
 }
 
 /* ---------- featured shift ---------- */
@@ -299,7 +302,7 @@ a { color: inherit; text-decoration: none; }
 .featured-main .eyebrow { margin-bottom: 12px; }
 
 .featured-title {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-weight: 400;
   font-size: clamp(28px, 3.6vw, 40px);
   line-height: 1.08;
@@ -328,10 +331,11 @@ a { color: inherit; text-decoration: none; }
 .stat { display: flex; align-items: baseline; gap: 12px; }
 
 .stat-num {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-size: 30px;
   line-height: 1;
   min-width: 48px;
+  font-weight: 400;
 }
 
 .stat-label {
@@ -372,7 +376,7 @@ a { color: inherit; text-decoration: none; }
 
 .search,
 .filter-select {
-  font-family: var(--sans);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   color: var(--ink);
   background-color: var(--surface);
@@ -440,7 +444,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -458,9 +462,9 @@ a { color: inherit; text-decoration: none; }
 .btn.primary:hover { opacity: .88; }
 
 .btn.accent {
-  background: var(--accent);
+  background: #FFFFFF;
   border-color: var(--accent);
-  color: var(--accent-ink);
+  color: #000000;
 }
 .btn.accent:hover { opacity: .9; }
 
@@ -482,10 +486,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 .runner-title {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-size: 28px;
   line-height: 1.1;
   margin: 0;
+  font-weight: 400;
 }
 
 .runner-count {
@@ -518,7 +523,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 10.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8AA4FF;
+  color: #FFFFFF;
   margin: 0 0 16px;
 }
 
@@ -542,7 +547,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 15px;
   line-height: 1.45;
   cursor: pointer;
@@ -637,9 +642,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 .ring-score {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-size: 52px;
   line-height: 1;
+  font-weight: 400;
 }
 
 .ring-of {
@@ -666,10 +672,11 @@ a { color: inherit; text-decoration: none; }
 .band-low  { color: var(--bad); }
 
 .result-title {
-  font-family: var(--serif);
+  font-family: Instrument Serif, Georgia, serif;
   font-size: clamp(30px, 4vw, 44px);
   line-height: 1.06;
   margin: 0 0 10px;
+  font-weight: 400;
 }
 
 .result-sub { margin: 0; color: var(--muted); font-size: 15px; max-width: 48ch; }

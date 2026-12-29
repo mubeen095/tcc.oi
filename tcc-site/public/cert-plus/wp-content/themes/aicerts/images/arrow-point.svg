@@ -43,19 +43,19 @@
 </g>
 <defs>
 <linearGradient id="paint0_linear_22007_36558" x1="11.819" y1="22.6533" x2="11.819" y2="-0.323009" gradientUnits="userSpaceOnUse">
-<stop stop-color="#5B7CFA"/>
-<stop offset="1" stop-color="#DCE5FF"/>
+<stop stop-color="#FFFFFF"/>
+<stop offset="1" stop-color="#FFFFFF"/>
 </linearGradient>
 <linearGradient id="paint1_linear_22007_36558" x1="4.82201" y1="22.1411" x2="4.82201" y2="0.376235" gradientUnits="userSpaceOnUse">
-<stop stop-color="#5B7CFA"/>
-<stop offset="0.506667" stop-color="#5B7CFA"/>
+<stop stop-color="#FFFFFF"/>
+<stop offset="0.506667" stop-color="#FFFFFF"/>
 <stop offset="1" stop-color="#68520F"/>
 </linearGradient>
 <linearGradient id="paint2_linear_22007_36558" x1="11.819" y1="2.28594" x2="11.819" y2="14.5693" gradientUnits="userSpaceOnUse">
 <stop/>
-<stop offset="0.22" stop-color="#030303"/>
-<stop offset="0.39" stop-color="#0D0D0D"/>
-<stop offset="0.55" stop-color="#1E1E1E"/>
+<stop offset="0.22" stop-color="#050505"/>
+<stop offset="0.39" stop-color="#0B0B0B"/>
+<stop offset="0.55" stop-color="#111111"/>
 <stop offset="0.71" stop-color="#363636"/>
 <stop offset="0.85" stop-color="#555555"/>
 <stop offset="0.99" stop-color="#7A7A7A"/>
@@ -63,9 +63,9 @@
 </linearGradient>
 <linearGradient id="paint3_linear_22007_36558" x1="4.82201" y1="2.34225" x2="4.82201" y2="14.6256" gradientUnits="userSpaceOnUse">
 <stop/>
-<stop offset="0.22" stop-color="#030303"/>
-<stop offset="0.39" stop-color="#0D0D0D"/>
-<stop offset="0.55" stop-color="#1E1E1E"/>
+<stop offset="0.22" stop-color="#050505"/>
+<stop offset="0.39" stop-color="#0B0B0B"/>
+<stop offset="0.55" stop-color="#111111"/>
 <stop offset="0.71" stop-color="#363636"/>
 <stop offset="0.85" stop-color="#555555"/>
 <stop offset="0.99" stop-color="#7A7A7A"/>

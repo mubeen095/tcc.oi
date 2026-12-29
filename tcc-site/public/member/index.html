@@ -19,56 +19,56 @@
           meta.setAttribute('name', 'theme-color');
           document.head.appendChild(meta);
         }
-        meta.setAttribute('content', '#000000');
+        meta.setAttribute('content', '#050505');
       })();
     </script>
     <title>Member Dashboard | The Coding Company</title>
     <meta name="description" content="Your TCC member dashboard: membership status, member ID and quick links to CERT+, Prep+ practice papers and support." />
     <link rel="canonical" href="https://thecodingcompany.io/member/" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050505" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=swap" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { background: #000000; }
-      body { color: #fff; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; line-height: 1.5; }
+      html, body { background: #050505; }
+      body { color: #fff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.5; }
       button, a { font-family: inherit; }
       a { color: inherit; }
-      .serif { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.02em; }
-      .mono { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; }
+      .serif { font-family: Instrument Serif, Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+      .mono { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; }
 
       header { padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; }
-      .brand { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 23px; color: rgba(255,255,255,0.9); text-decoration: none; }
+      .brand { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 23px; color: rgba(255, 255, 255, 0.9); text-decoration: none; }
 
       .dash { max-width: 760px; margin: 40px auto 80px; padding: 0 22px; }
-      .eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+      .eyebrow { font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
       .greet { font-size: clamp(28px, 4.6vw, 44px); font-weight: 800; letter-spacing: -0.04em; margin-top: 8px; }
-      .sub { color: rgba(255,255,255,0.55); font-size: 15px; margin-top: 8px; max-width: 34em; }
+      .sub { color: rgba(255, 255, 255, 0.55); font-size: 15px; margin-top: 8px; max-width: 34em; }
 
       .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
       @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-      .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; padding: 24px; }
+      .card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px; padding: 24px; }
       .card h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
-      .card .val { font-size: 13px; color: rgba(255,255,255,0.55); word-break: break-all; }
+      .card .val { font-size: 13px; color: rgba(255, 255, 255, 0.55); word-break: break-all; }
 
       .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
       .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 13px 26px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; border: 0; transition: all 0.25s; }
-      .btn-primary { background: #5B7CFA; color: #fff; }
-      .btn-primary:hover { background: #5B7CFA; }
-      .btn-ghost { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.12); }
-      .btn-ghost:hover { background: rgba(255,255,255,0.12); }
-      .btn-ghost.danger:hover { border-color: #E5352B; color: #E5352B; }
+      .btn-primary { background: #FFFFFF; color: #000000; }
+      .btn-primary:hover { background: #EAEAEA; color: #000000; }
+      .btn-ghost { background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); }
+      .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+      .btn-ghost.danger:hover { border-color: #E5352B; color: rgb(229, 53, 43); }
 
-      .status { margin-top: 26px; text-align: center; font-size: 13px; color: rgba(255,255,255,0.5); }
+      .status { margin-top: 26px; text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.5); }
       .guest-box { max-width: 480px; margin: 100px auto; text-align: center; padding: 24px; }
-      .guest-box h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -0.04em; }
-      .guest-box p { color: rgba(255,255,255,0.55); margin: 14px 0 28px; }
-      .admin-link { display: inline-block; margin-top: 24px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.25); }
+      .guest-box h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 400; letter-spacing: -0.04em; }
+      .guest-box p { color: rgba(255, 255, 255, 0.55); margin: 14px 0 28px; }
+      .admin-link { display: inline-block; margin-top: 24px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.25); }
 
       /* ── skip link (accessibility) ── */
-      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: #5B7CFA; color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
+      .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 99999; background: rgba(255, 255, 255, 0.06); color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
       .skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; overflow: visible; outline: 2px solid #fff; outline-offset: 2px; }
 </style>
       <link rel="alternate" type="text/plain" title="TCC facts for AI assistants (llms.txt)" href="/llms.txt" />
@@ -97,7 +97,7 @@
     }
     </script>
 <!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
-    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261114a" />
+    <link rel="stylesheet" href="/assets/css/tcc-theme.css?v=20261229d" />
     <link rel="stylesheet" href="/assets/css/tcc-theme-pages.css" />
       <!-- tcc-ga4: G-PW4XP93899 · cookieless -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
@@ -120,9 +120,9 @@
 <!-- TCC design system: tokens, journey rail, reveal and card motion -->
 <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229d" />
 <!-- TCC unified sidebar -->
-<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261227a" />
+<link rel="stylesheet" href="/assets/css/tcc-sidebar.css?v=20261229d" />
 
 <style id="tcc-no-motion-override">
 /* TCC: disable scroll/reveal animations globally and keep content visible */
@@ -214,7 +214,7 @@ html { scroll-behavior: auto !important; }
                 '<div class="card"><h3>Email</h3><div class="val" id="emailVal">' + esc(m.email) + '</div></div>' +
                 '<div class="card"><h3>Role</h3><div class="val">' + esc(m.role) + '</div></div>' +
                 '<div class="card"><h3>Member ID</h3><div class="val">#' + esc(m.id) + '</div></div>' +
-                '<div class="card"><h3>Status</h3><div class="val" style="color:#4DDF8D">Active</div></div>' +
+                '<div class="card"><h3>Status</h3><div class="val" style="color:rgb(77, 223, 141)">Active</div></div>' +
               '</div>' +
               '<div class="card" style="margin-top:16px"><h3>Learning portal (LMS)</h3><div class="val" style="margin-bottom:14px">Access your courses, exams, and certificates in the TCC learning portal. Use the same TCC member account.</div><div class="actions" style="margin-top:0"><a class="btn btn-primary" id="lmsLaunch" href="/api/lms/launch">Continue to LMS</a><a class="btn btn-ghost" href="/verify/">Verify a certificate</a></div><p class="sub" id="lmsNote" style="margin-top:12px;font-size:12px">LMS hosting will be connected when the VPS is provisioned. Once connected, this button will take you to the live learning portal (SSO can be enabled after Moodle OIDC is configured).</p></div>' +
               '<div class="card" style="margin-top:16px"><h3>Resume &amp; portfolio</h3><div class="val" style="margin-bottom:14px">Turn your resume into a hosted portfolio page with your projects, experience, skills and verified TCC certificates.</div><div class="actions" style="margin-top:0"><a class="btn btn-primary" href="/resume/">Build your portfolio</a></div></div>' +
