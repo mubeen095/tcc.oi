@@ -475,14 +475,14 @@
       var tilt = -0.32;
 
       var glow = ctx.createRadialGradient(cx, cy, radius * 0.45, cx, cy, radius * 1.35);
-      glow.addColorStop(0, 'rgba(0, 100, 255,.14)');
-      glow.addColorStop(1, 'rgba(0, 100, 255,0)');
+      glow.addColorStop(0, 'rgba(91, 124, 250,.14)');
+      glow.addColorStop(1, 'rgba(91, 124, 250,0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.35, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(0, 100, 255,.18)';
+      ctx.strokeStyle = 'rgba(91, 124, 250,.18)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -500,7 +500,7 @@
         var alpha = 0.14 + scale * 0.6;
         var rad = 1.2 + scale * 2.4;
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(0, 100, 255,' + alpha.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(91, 124, 250,' + alpha.toFixed(3) + ')';
         ctx.arc(px, py, rad, 0, Math.PI * 2);
         ctx.fill();
         if (scale > 0.86) {

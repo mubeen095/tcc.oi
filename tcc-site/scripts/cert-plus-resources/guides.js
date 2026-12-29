@@ -54,7 +54,7 @@ plates.push({
     /* Right: role-based credential on paper */
     const rx = 654, ry = 322, rw = 490, rh = 296;
     const right = `
-  ${cropMarks(rx, ry, rw, rh, 'rgba(244,236,220,0.32)', 9, 5)}
+  ${cropMarks(rx, ry, rw, rh, 'rgba(220, 229, 255, 0.32)', 9, 5)}
   ${paper(rx, ry, rw, rh, C)}
   <rect x="${rx}" y="${ry}" width="${rw}" height="6" fill="${C.accent}"/>
   ${sans(rx + 28, ry + 38, 'TCC CERT+', { size: 13, fill: C.paperInk, weight: 700, ls: 1.6 })}
@@ -230,7 +230,7 @@ plates.push({
   ${tag('03', base, false, false, true)}`).join('');
 
     const sheet = `
-  ${cropMarks(sx, sy, sw, sh, 'rgba(244,236,220,0.3)', 9, 5)}
+  ${cropMarks(sx, sy, sw, sh, 'rgba(220, 229, 255, 0.3)', 9, 5)}
   ${paper(sx, sy, sw, sh, C)}
   <path d="M${sx} ${sy + 36} V${sy} H${sx + sw} V${sy + 36} Z" fill="${C.paperChrome}"/>
   ${rule(sx, sy + 36, sx + sw, sy + 36, C.paperRule)}
@@ -377,7 +377,7 @@ plates.push({
 
     /* 02 Disclosed — printed on paper */
     const p2 = `
-  ${cropMarks(xs[1], top, w, h, 'rgba(244,236,220,0.28)', 8, 4)}
+  ${cropMarks(xs[1], top, w, h, 'rgba(220, 229, 255, 0.28)', 8, 4)}
   ${paper(xs[1], top, w, h, C)}
   <rect x="${xs[1]}" y="${top}" width="${w}" height="4" fill="${C.paperAccent}"/>
   ${micro(xs[1] + 26, top + 42, 'POLICY 02', C, { fill: C.paperAccent, size: 12, ls: 1.6 })}
@@ -393,13 +393,13 @@ plates.push({
     /* 03 Expected — full accent, terminal prompt */
     const p3 = `
   <rect x="${xs[2]}" y="${top}" width="${w}" height="${h}" fill="${C.accent}"/>
-  ${micro(xs[2] + 26, top + 42, 'POLICY 03', C, { fill: 'rgba(25,21,16,0.62)', size: 12, ls: 1.6 })}
+  ${micro(xs[2] + 26, top + 42, 'POLICY 03', C, { fill: 'rgba(18, 21, 31, 0.62)', size: 12, ls: 1.6 })}
   <rect x="${xs[2] + w - 74}" y="${top + 28}" width="40" height="27" rx="3" fill="none" stroke="${C.paperInk}" stroke-width="2"/>
   <path d="M${xs[2] + w - 62} ${top + 37} l6 5 l-6 5 M${xs[2] + w - 52} ${top + 49} h8" fill="none" stroke="${C.paperInk}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   ${serif(xs[2] + 26, top + 112, 'Expected', { size: 52, fill: C.paperInk })}
   ${sans(xs[2] + 26, top + 144, 'AI is part of the task.', { size: 18, fill: C.paperInk, weight: 700 })}
-  ${sans(xs[2] + 26, top + 174, 'You are scored on finding the', { size: 15.6, fill: 'rgba(25,21,16,0.78)' })}
-  ${sans(xs[2] + 26, top + 196, 'error in the model output.', { size: 15.6, fill: 'rgba(25,21,16,0.78)' })}`;
+  ${sans(xs[2] + 26, top + 174, 'You are scored on finding the', { size: 15.6, fill: 'rgba(18, 21, 31, 0.78)' })}
+  ${sans(xs[2] + 26, top + 196, 'error in the model output.', { size: 15.6, fill: 'rgba(18, 21, 31, 0.78)' })}`;
 
     /* Sequence panel */
     const py = 530, ph = 110, lineY = 598;

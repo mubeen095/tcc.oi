@@ -692,7 +692,7 @@ function shell({ route, title, desc, h1, kicker, lede, facts = '', crumb = '', b
 <!-- TCC design system: tokens, journey rail, reveal and card motion -->
 <link rel="stylesheet" href="/assets/css/tcc-design-system.css?v=20261227b" />
 <!-- TCC gold theme: complete-site golden palette, course covers, hero motion and live counter -->
-<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229a" />
+<link rel="stylesheet" href="/assets/css/tcc-gold-theme.css?v=20261229b" />
 ${ld}
 </head>
 <body class="tcc-has-shell">

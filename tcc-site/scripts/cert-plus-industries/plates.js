@@ -24,10 +24,10 @@ const H = 640;
 
 const CREAM = '#FCF8EF';
 const CREAM_DEEP = '#F6ECD6';
-const GOLD = '#0064FF';
-const GOLD_MID = '#C39A4A';
-const GOLD_DEEP = '#A67C2E';
-const GOLD_LINE = '#D6B46C';
+const GOLD = '#5B7CFA';
+const GOLD_MID = '#7C96FF';
+const GOLD_DEEP = '#4A6AE6';
+const GOLD_LINE = '#7C96FF';
 const INK = '#2A2113';
 const MUTED = '#6F6047';
 
@@ -43,18 +43,18 @@ function txt(x, y, t, o = {}) {
 function waves() {
   return `
   <g>
-    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520 V 640 H 0 Z" fill="#F0D9A4" fill-opacity="0.5"/>
-    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566 V 640 H 0 Z" fill="#E7C77F" fill-opacity="0.5"/>
-    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596 V 640 H 0 Z" fill="#D8B160" fill-opacity="0.42"/>
-    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520" fill="none" stroke="#C79E4A" stroke-width="2" stroke-opacity="0.55"/>
-    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566" fill="none" stroke="#B98E3A" stroke-width="1.8" stroke-opacity="0.4"/>
-    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596" fill="none" stroke="#B98E3A" stroke-width="1.6" stroke-opacity="0.32"/>
+    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520 V 640 H 0 Z" fill="#DCE5FF" fill-opacity="0.5"/>
+    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566 V 640 H 0 Z" fill="#8AA4FF" fill-opacity="0.5"/>
+    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596 V 640 H 0 Z" fill="#8AA4FF" fill-opacity="0.42"/>
+    <path d="M 0 528 C 170 548, 300 500, 470 524 C 650 550, 780 610, 980 588 C 1090 576, 1150 548, 1200 520" fill="none" stroke="#5B7CFA" stroke-width="2" stroke-opacity="0.55"/>
+    <path d="M 0 562 C 190 590, 360 540, 540 566 C 740 594, 860 636, 1060 606 C 1130 596, 1170 582, 1200 566" fill="none" stroke="#5B7CFA" stroke-width="1.8" stroke-opacity="0.4"/>
+    <path d="M 0 600 C 220 622, 420 584, 640 604 C 860 624, 1020 636, 1200 596" fill="none" stroke="#5B7CFA" stroke-width="1.6" stroke-opacity="0.32"/>
   </g>`;
 }
 
 function traces() {
   return `
-  <g fill="none" stroke="#C9A255" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42">
+  <g fill="none" stroke="#7C96FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.42">
     <path d="M -10 150 H 200 L 262 212 H 420"/>
     <path d="M -10 196 H 150 L 196 242 H 300"/>
     <path d="M -10 452 H 118 L 178 392 H 320"/>
@@ -62,7 +62,7 @@ function traces() {
     <path d="M 318 118 H 440 L 492 170"/>
     <path d="M 60 654 V 596 L 128 528"/>
   </g>
-  <g fill="#CFA94F" fill-opacity="0.7">
+  <g fill="#5B7CFA" fill-opacity="0.7">
     <circle cx="420" cy="212" r="5"/>
     <circle cx="300" cy="242" r="5"/>
     <circle cx="320" cy="392" r="5"/>
@@ -71,7 +71,7 @@ function traces() {
     <circle cx="150" cy="140" r="3.5"/>
     <circle cx="420" cy="414" r="3.5"/>
   </g>
-  <g fill="none" stroke="#D3B06A" stroke-width="2" stroke-opacity="0.5">
+  <g fill="none" stroke="#8AA4FF" stroke-width="2" stroke-opacity="0.5">
     <rect x="238" y="92" width="16" height="16" rx="3"/>
     <rect x="410" y="576" width="16" height="16" rx="3"/>
   </g>`;
@@ -80,24 +80,24 @@ function traces() {
 function ringSystem(cx, cy) {
   return `
   <g transform="translate(${cx} ${cy})">
-    <circle r="246" fill="none" stroke="#D4B26B" stroke-width="1.2" stroke-opacity="0.32" stroke-dasharray="2 10"/>
-    <circle r="220" fill="none" stroke="#C9A255" stroke-width="1.5" stroke-opacity="0.34"/>
-    <path d="M -220 0 A 220 220 0 0 1 -71 -208" fill="none" stroke="#C79E4A" stroke-width="4" stroke-opacity="0.55" stroke-linecap="round"/>
-    <path d="M 128 -179 A 220 220 0 0 1 219 21" fill="none" stroke="#C79E4A" stroke-width="4" stroke-opacity="0.45" stroke-linecap="round"/>
-    <path d="M 211 60 A 220 220 0 0 1 60 211" fill="none" stroke="#D6B46C" stroke-width="3" stroke-opacity="0.5" stroke-linecap="round"/>
-    <circle r="178" fill="none" stroke="#D4B26B" stroke-width="1.3" stroke-opacity="0.4"/>
-    <path d="M 0 -178 A 178 178 0 0 1 160 -78" fill="none" stroke="#D9B968" stroke-width="2.4" stroke-opacity="0.55"/>
-    <circle r="142" fill="none" stroke="#C9A255" stroke-width="1.6" stroke-opacity="0.32"/>
-    <circle r="142" fill="none" stroke="#EAD3A0" stroke-width="12" stroke-opacity="0.32" stroke-dasharray="88 804" stroke-linecap="round" transform="rotate(-58)"/>
-    <circle r="142" fill="none" stroke="#EAD3A0" stroke-width="12" stroke-opacity="0.24" stroke-dasharray="54 838" stroke-linecap="round" transform="rotate(118)"/>
-    <g fill="#C9A255" fill-opacity="0.62">
+    <circle r="246" fill="none" stroke="#7C96FF" stroke-width="1.2" stroke-opacity="0.32" stroke-dasharray="2 10"/>
+    <circle r="220" fill="none" stroke="#7C96FF" stroke-width="1.5" stroke-opacity="0.34"/>
+    <path d="M -220 0 A 220 220 0 0 1 -71 -208" fill="none" stroke="#5B7CFA" stroke-width="4" stroke-opacity="0.55" stroke-linecap="round"/>
+    <path d="M 128 -179 A 220 220 0 0 1 219 21" fill="none" stroke="#5B7CFA" stroke-width="4" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M 211 60 A 220 220 0 0 1 60 211" fill="none" stroke="#7C96FF" stroke-width="3" stroke-opacity="0.5" stroke-linecap="round"/>
+    <circle r="178" fill="none" stroke="#7C96FF" stroke-width="1.3" stroke-opacity="0.4"/>
+    <path d="M 0 -178 A 178 178 0 0 1 160 -78" fill="none" stroke="#8AA4FF" stroke-width="2.4" stroke-opacity="0.55"/>
+    <circle r="142" fill="none" stroke="#7C96FF" stroke-width="1.6" stroke-opacity="0.32"/>
+    <circle r="142" fill="none" stroke="#DCE5FF" stroke-width="12" stroke-opacity="0.32" stroke-dasharray="88 804" stroke-linecap="round" transform="rotate(-58)"/>
+    <circle r="142" fill="none" stroke="#DCE5FF" stroke-width="12" stroke-opacity="0.24" stroke-dasharray="54 838" stroke-linecap="round" transform="rotate(118)"/>
+    <g fill="#7C96FF" fill-opacity="0.62">
       <circle cx="220" cy="0" r="5"/>
       <circle cx="0" cy="-220" r="4"/>
       <circle cx="-155" cy="155" r="3.5"/>
       <circle cx="-169" cy="-142" r="3.5"/>
       <circle cx="160" cy="110" r="4"/>
     </g>
-    <g fill="none" stroke="#C79E4A" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.6">
+    <g fill="none" stroke="#5B7CFA" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.6">
       <path d="M -128 -196 v 12 M -134 -190 h 12"/>
       <path d="M 190 -116 v 10 M 185 -111 h 10"/>
       <path d="M -206 76 v 10 M -211 81 h 10"/>
@@ -119,12 +119,12 @@ function frame(spec) {
       <stop offset="1" stop-color="#F8EFD9"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.82" cy="0.47" r="0.56">
-      <stop offset="0" stop-color="#F4D994" stop-opacity="0.36"/>
-      <stop offset="0.55" stop-color="#F4D994" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#F4D994" stop-opacity="0"/>
+      <stop offset="0" stop-color="#DCE5FF" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#DCE5FF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#DCE5FF" stop-opacity="0"/>
     </radialGradient>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.5" fill="#C7A151"/>
+      <circle cx="3" cy="3" r="1.5" fill="#7C96FF"/>
     </pattern>
     <linearGradient id="dotFade" x1="0" y1="0" x2="1" y2="0.8">
       <stop offset="0" stop-color="#ffffff"/>
@@ -168,137 +168,137 @@ function emblem(inner, extra = '') {
 /* 01 — Software & IT: code brackets and slash */
 function softwareArt() {
   return emblem(`
-    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#7C96FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M -88 -82 H -122 V -122"/>
       <path d="M 88 82 H 122 V 122"/>
       <path d="M 0 -98 V -130"/>
       <path d="M -132 34 H -158"/>
     </g>
-    <g fill="#CFA94F">
+    <g fill="#5B7CFA">
       <circle cx="-122" cy="-122" r="6"/>
       <circle cx="122" cy="122" r="6"/>
       <circle cx="0" cy="-130" r="5.5"/>
       <circle cx="-158" cy="34" r="5"/>
     </g>
-    <polyline points="-42,-58 -96,0 -42,58" fill="none" stroke="#B58B3C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="42,-58 96,0 42,58" fill="none" stroke="#B58B3C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="20" y1="-74" x2="-20" y2="74" stroke="#C79E4A" stroke-width="13" stroke-linecap="round"/>
-    <circle cx="-96" cy="0" r="9" fill="#D6B166" stroke="#A67C2E" stroke-width="4.5"/>
-    <circle cx="96" cy="0" r="9" fill="#D6B166" stroke="#A67C2E" stroke-width="4.5"/>
-    <rect x="-58" y="-82" width="20" height="7" rx="3.5" fill="#D6B166"/>
-    <rect x="38" y="75" width="20" height="7" rx="3.5" fill="#D6B166"/>
+    <polyline points="-42,-58 -96,0 -42,58" fill="none" stroke="#5B7CFA" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="42,-58 96,0 42,58" fill="none" stroke="#5B7CFA" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="20" y1="-74" x2="-20" y2="74" stroke="#5B7CFA" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="-96" cy="0" r="9" fill="#7C96FF" stroke="#4A6AE6" stroke-width="4.5"/>
+    <circle cx="96" cy="0" r="9" fill="#7C96FF" stroke="#4A6AE6" stroke-width="4.5"/>
+    <rect x="-58" y="-82" width="20" height="7" rx="3.5" fill="#7C96FF"/>
+    <rect x="38" y="75" width="20" height="7" rx="3.5" fill="#7C96FF"/>
   `);
 }
 
 /* 02 — AI, Data & Emerging Tech: rising columns and nodes */
 function dataArt() {
   const bars = [
-    [-92, 26, 32, 56, '#F7EAC9', '#B58B3C'],
-    [-48, -2, 32, 84, '#F1DDAE', '#B58B3C'],
-    [-4, -32, 32, 114, '#E6C57F', '#A67C2E'],
-    [40, -68, 32, 150, '#D6B166', '#A67C2E']
+    [-92, 26, 32, 56, '#DCE5FF', '#5B7CFA'],
+    [-48, -2, 32, 84, '#DCE5FF', '#5B7CFA'],
+    [-4, -32, 32, 114, '#8AA4FF', '#4A6AE6'],
+    [40, -68, 32, 150, '#7C96FF', '#4A6AE6']
   ];
   const barSvg = bars.map(([x, y, w, h, fill, stroke]) =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="10"/>`
   ).join('');
   const nodes = bars.map(([x, y, w]) =>
-    `<circle cx="${x + w / 2}" cy="${y}" r="8" fill="#FDFAF3" stroke="#A67C2E" stroke-width="5"/>`
+    `<circle cx="${x + w / 2}" cy="${y}" r="8" fill="#FDFAF3" stroke="#4A6AE6" stroke-width="5"/>`
   ).join('');
   return emblem(`
-    <line x1="-104" y1="86" x2="104" y2="86" stroke="#B58B3C" stroke-width="5" stroke-linecap="round" stroke-opacity="0.6"/>
+    <line x1="-104" y1="86" x2="104" y2="86" stroke="#5B7CFA" stroke-width="5" stroke-linecap="round" stroke-opacity="0.6"/>
     ${barSvg}
     ${nodes}
-    <path d="M -76 26 L -32 -2 L 12 -32 L 56 -68" fill="none" stroke="#C79E4A" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 9" stroke-opacity="0.75"/>
-    <g fill="none" stroke="#D2B06B" stroke-width="4" stroke-linecap="round">
+    <path d="M -76 26 L -32 -2 L 12 -32 L 56 -68" fill="none" stroke="#5B7CFA" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 9" stroke-opacity="0.75"/>
+    <g fill="none" stroke="#7C96FF" stroke-width="4" stroke-linecap="round">
       <path d="M 88 -88 H 122 V -124"/>
       <path d="M -88 -92 H -120"/>
     </g>
-    <circle cx="122" cy="-124" r="6" fill="#CFA94F"/>
-    <circle cx="-120" cy="-92" r="5.5" fill="#CFA94F"/>
+    <circle cx="122" cy="-124" r="6" fill="#5B7CFA"/>
+    <circle cx="-120" cy="-92" r="5.5" fill="#5B7CFA"/>
   `);
 }
 
 /* 03 — Cybersecurity: shield and keyhole */
 function securityArt() {
   return emblem(`
-    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#7C96FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M 92 -34 H 130 V -76"/>
       <path d="M -92 34 H -128 V 74"/>
       <path d="M 0 -104 V -138"/>
     </g>
-    <g fill="#CFA94F">
+    <g fill="#5B7CFA">
       <circle cx="130" cy="-76" r="6"/>
       <circle cx="-128" cy="74" r="6"/>
       <circle cx="0" cy="-138" r="5.5"/>
     </g>
-    <path d="M 0 -94 L 80 -64 V -10 C 80 44, 48 84, 0 101 C -48 84, -80 44, -80 -10 V -64 Z" fill="#F7EAC9" stroke="#B58B3C" stroke-width="12" stroke-linejoin="round"/>
-    <path d="M 0 -72 L 61 -49 V -9 C 61 33, 36 65, 0 80 C -36 65, -61 33, -61 -9 V -49 Z" fill="none" stroke="#D9B968" stroke-width="3" stroke-dasharray="5 7"/>
-    <circle cx="0" cy="-20" r="19" fill="#A67C2E"/>
-    <path d="M -9 -8 H 9 L 13 40 H -13 Z" fill="#A67C2E"/>
-    <circle cx="0" cy="-20" r="7" fill="#F7EAC9"/>
-    <rect x="-3.5" y="-14" width="7" height="26" rx="3.5" fill="#F7EAC9"/>
+    <path d="M 0 -94 L 80 -64 V -10 C 80 44, 48 84, 0 101 C -48 84, -80 44, -80 -10 V -64 Z" fill="#DCE5FF" stroke="#5B7CFA" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M 0 -72 L 61 -49 V -9 C 61 33, 36 65, 0 80 C -36 65, -61 33, -61 -9 V -49 Z" fill="none" stroke="#8AA4FF" stroke-width="3" stroke-dasharray="5 7"/>
+    <circle cx="0" cy="-20" r="19" fill="#4A6AE6"/>
+    <path d="M -9 -8 H 9 L 13 40 H -13 Z" fill="#4A6AE6"/>
+    <circle cx="0" cy="-20" r="7" fill="#DCE5FF"/>
+    <rect x="-3.5" y="-14" width="7" height="26" rx="3.5" fill="#DCE5FF"/>
   `);
 }
 
 /* 04 — Healthcare: heart outline and ECG trace */
 function healthcareArt() {
   return emblem(`
-    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round">
+    <g fill="none" stroke="#7C96FF" stroke-width="4.5" stroke-linecap="round">
       <path d="M 70 -88 H 102 V -120"/>
       <path d="M -102 34 H -134 V 66"/>
     </g>
-    <g fill="#CFA94F">
+    <g fill="#5B7CFA">
       <circle cx="102" cy="-120" r="6"/>
       <circle cx="-134" cy="66" r="6"/>
     </g>
-    <path d="M 0 86 C -42 55, -98 15, -98 -34 C -98 -72, -67 -98, -37 -98 C -17 -98, -4 -86, 0 -71 C 4 -86, 17 -98, 37 -98 C 67 -98, 98 -72, 98 -34 C 98 15, 42 55, 0 86 Z" fill="#F7EAC9" stroke="#B58B3C" stroke-width="12" stroke-linejoin="round"/>
-    <path d="M -62 2 H -34 L -18 -38 L 0 44 L 18 -22 L 30 2 H 62" fill="none" stroke="#A67C2E" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="-62" cy="2" r="6.5" fill="#D6B166" stroke="#A67C2E" stroke-width="4"/>
-    <circle cx="62" cy="2" r="6.5" fill="#D6B166" stroke="#A67C2E" stroke-width="4"/>
+    <path d="M 0 86 C -42 55, -98 15, -98 -34 C -98 -72, -67 -98, -37 -98 C -17 -98, -4 -86, 0 -71 C 4 -86, 17 -98, 37 -98 C 67 -98, 98 -72, 98 -34 C 98 15, 42 55, 0 86 Z" fill="#DCE5FF" stroke="#5B7CFA" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M -62 2 H -34 L -18 -38 L 0 44 L 18 -22 L 30 2 H 62" fill="none" stroke="#4A6AE6" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-62" cy="2" r="6.5" fill="#7C96FF" stroke="#4A6AE6" stroke-width="4"/>
+    <circle cx="62" cy="2" r="6.5" fill="#7C96FF" stroke="#4A6AE6" stroke-width="4"/>
   `);
 }
 
 /* 05 — Finance & Banking: rupee coin and coin stack */
 function financeArt() {
   return emblem(`
-    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#7C96FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M -96 -74 H -128 V -108"/>
       <path d="M 64 -86 H 96 V -118"/>
     </g>
-    <g fill="#CFA94F">
+    <g fill="#5B7CFA">
       <circle cx="-128" cy="-108" r="6"/>
       <circle cx="96" cy="-118" r="6"/>
     </g>
-    <ellipse cx="80" cy="86" rx="34" ry="11" fill="#D6B166" stroke="#A67C2E" stroke-width="8"/>
-    <ellipse cx="80" cy="72" rx="34" ry="11" fill="#E6C57F" stroke="#A67C2E" stroke-width="8"/>
-    <ellipse cx="80" cy="58" rx="34" ry="11" fill="#F3E0B4" stroke="#A67C2E" stroke-width="8"/>
-    <ellipse cx="80" cy="58" rx="21" ry="6" fill="none" stroke="#C79E4A" stroke-width="3"/>
-    <circle cx="-12" cy="-10" r="66" fill="#F6E9CC" stroke="#B58B3C" stroke-width="12"/>
-    <circle cx="-12" cy="-10" r="52" fill="none" stroke="#D9B968" stroke-width="3"/>
-    <text x="-12" y="17" class="t" font-size="78" font-weight="700" fill="#A67C2E" text-anchor="middle">₹</text>
+    <ellipse cx="80" cy="86" rx="34" ry="11" fill="#7C96FF" stroke="#4A6AE6" stroke-width="8"/>
+    <ellipse cx="80" cy="72" rx="34" ry="11" fill="#8AA4FF" stroke="#4A6AE6" stroke-width="8"/>
+    <ellipse cx="80" cy="58" rx="34" ry="11" fill="#DCE5FF" stroke="#4A6AE6" stroke-width="8"/>
+    <ellipse cx="80" cy="58" rx="21" ry="6" fill="none" stroke="#5B7CFA" stroke-width="3"/>
+    <circle cx="-12" cy="-10" r="66" fill="#F6E9CC" stroke="#5B7CFA" stroke-width="12"/>
+    <circle cx="-12" cy="-10" r="52" fill="none" stroke="#8AA4FF" stroke-width="3"/>
+    <text x="-12" y="17" class="t" font-size="78" font-weight="700" fill="#4A6AE6" text-anchor="middle">₹</text>
   `);
 }
 
 /* 06 — Marketing & PR: megaphone and sound arcs */
 function marketingArt() {
   return emblem(`
-    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#7C96FF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M -96 -78 H -128 V -112"/>
       <path d="M 40 -98 H 70 V -128"/>
     </g>
-    <g fill="#CFA94F">
+    <g fill="#5B7CFA">
       <circle cx="-128" cy="-112" r="6"/>
       <circle cx="70" cy="-128" r="6"/>
     </g>
-    <path d="M -76 26 L -58 76 H -30 L -44 34 Z" fill="#E6C57F" stroke="#A67C2E" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M -90 -30 L 32 -72 V 72 L -90 30 Z" fill="#F7EAC9" stroke="#B58B3C" stroke-width="12" stroke-linejoin="round"/>
-    <rect x="-108" y="-20" width="22" height="40" rx="8" fill="#D6B166" stroke="#A67C2E" stroke-width="8"/>
-    <ellipse cx="34" cy="0" rx="21" ry="74" fill="#E9CE92" stroke="#A67C2E" stroke-width="11"/>
-    <ellipse cx="37" cy="0" rx="9" ry="54" fill="#FDFAF3" stroke="#C79E4A" stroke-width="3"/>
-    <path d="M 76 -38 Q 98 0 76 38" fill="none" stroke="#C79E4A" stroke-width="9" stroke-linecap="round"/>
-    <path d="M 96 -60 Q 126 0 96 60" fill="none" stroke="#D6B166" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="122" cy="0" r="5" fill="#CFA94F"/>
-    <path d="M -66 -14 L 18 -48" stroke="#E0BE79" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M -76 26 L -58 76 H -30 L -44 34 Z" fill="#8AA4FF" stroke="#4A6AE6" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M -90 -30 L 32 -72 V 72 L -90 30 Z" fill="#DCE5FF" stroke="#5B7CFA" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="-108" y="-20" width="22" height="40" rx="8" fill="#7C96FF" stroke="#4A6AE6" stroke-width="8"/>
+    <ellipse cx="34" cy="0" rx="21" ry="74" fill="#8AA4FF" stroke="#4A6AE6" stroke-width="11"/>
+    <ellipse cx="37" cy="0" rx="9" ry="54" fill="#FDFAF3" stroke="#5B7CFA" stroke-width="3"/>
+    <path d="M 76 -38 Q 98 0 76 38" fill="none" stroke="#5B7CFA" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 96 -60 Q 126 0 96 60" fill="none" stroke="#7C96FF" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="122" cy="0" r="5" fill="#5B7CFA"/>
+    <path d="M -66 -14 L 18 -48" stroke="#8AA4FF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
   `);
 }
 
@@ -306,16 +306,16 @@ function marketingArt() {
 function executiveArt() {
   return emblem(`
     <g transform="scale(0.94)">
-      <rect x="-74" y="62" width="148" height="28" rx="9" fill="#E6C57F" stroke="#B58B3C" stroke-width="11"/>
-      <rect x="-56" y="40" width="112" height="24" rx="8" fill="#F3E0B4" stroke="#B58B3C" stroke-width="11"/>
-      <path d="M -46 40 C -42 8, -31 -22, -26 -52 H 26 C 31 -22, 42 8, 46 40 Z" fill="#F7EAC9" stroke="#B58B3C" stroke-width="11" stroke-linejoin="round"/>
-      <path d="M -24 -6 H 24 M -20 -30 H 20" fill="none" stroke="#D0AC61" stroke-width="5" stroke-linecap="round"/>
-      <rect x="-48" y="-70" width="96" height="20" rx="9" fill="#D6B166" stroke="#A67C2E" stroke-width="11"/>
-      <path d="M -42 -70 C -46 -88, -26 -100, 0 -102 C 26 -100, 46 -88, 42 -70 Z" fill="#D6B166" stroke="#A67C2E" stroke-width="11" stroke-linejoin="round"/>
-      <rect x="-25" y="-120" width="50" height="17" rx="5" fill="#E9CE92" stroke="#A67C2E" stroke-width="9"/>
-      <rect x="-9" y="-136" width="18" height="48" rx="5" fill="#E9CE92" stroke="#A67C2E" stroke-width="9"/>
+      <rect x="-74" y="62" width="148" height="28" rx="9" fill="#8AA4FF" stroke="#5B7CFA" stroke-width="11"/>
+      <rect x="-56" y="40" width="112" height="24" rx="8" fill="#DCE5FF" stroke="#5B7CFA" stroke-width="11"/>
+      <path d="M -46 40 C -42 8, -31 -22, -26 -52 H 26 C 31 -22, 42 8, 46 40 Z" fill="#DCE5FF" stroke="#5B7CFA" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M -24 -6 H 24 M -20 -30 H 20" fill="none" stroke="#7C96FF" stroke-width="5" stroke-linecap="round"/>
+      <rect x="-48" y="-70" width="96" height="20" rx="9" fill="#7C96FF" stroke="#4A6AE6" stroke-width="11"/>
+      <path d="M -42 -70 C -46 -88, -26 -100, 0 -102 C 26 -100, 46 -88, 42 -70 Z" fill="#7C96FF" stroke="#4A6AE6" stroke-width="11" stroke-linejoin="round"/>
+      <rect x="-25" y="-120" width="50" height="17" rx="5" fill="#8AA4FF" stroke="#4A6AE6" stroke-width="9"/>
+      <rect x="-9" y="-136" width="18" height="48" rx="5" fill="#8AA4FF" stroke="#4A6AE6" stroke-width="9"/>
     </g>
-    <g fill="#CFA94F">
+    <g fill="#5B7CFA">
       <circle cx="116" cy="-84" r="5.5"/>
       <circle cx="130" cy="4" r="4.5"/>
       <circle cx="-122" cy="-88" r="4.5"/>
@@ -326,17 +326,17 @@ function executiveArt() {
 /* 08 — Foundation: ascending steps and a checked badge */
 function foundationArt() {
   return emblem(`
-    <rect x="-96" y="48" width="42" height="40" rx="8" fill="#F7EAC9" stroke="#B58B3C" stroke-width="10"/>
-    <rect x="-48" y="16" width="42" height="72" rx="8" fill="#F1DDAE" stroke="#B58B3C" stroke-width="10"/>
-    <rect x="0" y="-16" width="42" height="104" rx="8" fill="#E6C57F" stroke="#A67C2E" stroke-width="10"/>
-    <rect x="48" y="-52" width="42" height="140" rx="8" fill="#D6B166" stroke="#A67C2E" stroke-width="10"/>
-    <circle cx="88" cy="-76" r="25" fill="#FDFAF3" stroke="#B58B3C" stroke-width="10"/>
-    <path d="M 76 -76 l 9 9 l 15 -19" fill="none" stroke="#A67C2E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-    <g fill="none" stroke="#D2B06B" stroke-width="4.5" stroke-linecap="round">
+    <rect x="-96" y="48" width="42" height="40" rx="8" fill="#DCE5FF" stroke="#5B7CFA" stroke-width="10"/>
+    <rect x="-48" y="16" width="42" height="72" rx="8" fill="#DCE5FF" stroke="#5B7CFA" stroke-width="10"/>
+    <rect x="0" y="-16" width="42" height="104" rx="8" fill="#8AA4FF" stroke="#4A6AE6" stroke-width="10"/>
+    <rect x="48" y="-52" width="42" height="140" rx="8" fill="#7C96FF" stroke="#4A6AE6" stroke-width="10"/>
+    <circle cx="88" cy="-76" r="25" fill="#FDFAF3" stroke="#5B7CFA" stroke-width="10"/>
+    <path d="M 76 -76 l 9 9 l 15 -19" fill="none" stroke="#4A6AE6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke="#7C96FF" stroke-width="4.5" stroke-linecap="round">
       <path d="M -74 -86 H -108 V -118"/>
     </g>
-    <circle cx="-108" cy="-118" r="6" fill="#CFA94F"/>
-    <circle cx="-106" cy="6" r="4.5" fill="#CFA94F"/>
+    <circle cx="-108" cy="-118" r="6" fill="#5B7CFA"/>
+    <circle cx="-106" cy="6" r="4.5" fill="#5B7CFA"/>
   `);
 }
 

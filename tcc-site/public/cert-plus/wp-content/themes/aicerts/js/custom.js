@@ -2126,7 +2126,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (started) {
 
             ctx.strokeStyle =
-                "rgba(0, 100, 255,0.82)";
+                "rgba(91, 124, 250,0.82)";
 
             ctx.lineWidth = 0.75;
 
@@ -2249,7 +2249,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         ctx.strokeStyle =
-            `rgba(0, 100, 255,${opacity})`;
+            `rgba(91, 124, 250,${opacity})`;
 
         ctx.lineWidth =
             0.55;
@@ -2284,7 +2284,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         ctx.fillStyle =
-            `rgba(0, 100, 255,${0.06 * depth})`;
+            `rgba(91, 124, 250,${0.06 * depth})`;
 
         ctx.fill();
 
@@ -2300,7 +2300,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         ctx.fillStyle =
-            `rgba(0, 100, 255,${0.35 + depth * 0.65})`;
+            `rgba(91, 124, 250,${0.35 + depth * 0.65})`;
 
         ctx.fill();
 
@@ -2321,7 +2321,7 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         ctx.strokeStyle =
-            "rgba(0, 100, 255,0.55)";
+            "rgba(91, 124, 250,0.55)";
 
         ctx.lineWidth = 1;
 

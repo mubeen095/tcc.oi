@@ -154,33 +154,33 @@ const COLOR_PROPS = new Set([
 
 const DARK_BG = new Set([
   '#000', '#000000', '#070707', '#070505', '#060707',
-  '#0a0a0a', '#0b0b0b', '#0d0d0d', '#0e0e0e', '#101010', '#141414', '#171717',
-  '#1a1a1a', '#0b0d12', '#05070c', '#0E0E0E', '#1A1A1C', '#1e1e1e',
+  '#12151D', '#0b0b0b', '#0d0d0d', '#0e0e0e', '#101010', '#141414', '#181C26',
+  '#F2F4F8', '#0b0d12', '#05070c', '#0E0E0E', '#1A1A1C', '#1e1e1e',
 ]);
 
 const SUBTLE_BG = new Set([
-  '#101010', '#141414', '#171717', '#1a1a1a', '#0b0b0b', '#0d0d0d',
+  '#101010', '#141414', '#181C26', '#F2F4F8', '#0b0b0b', '#0d0d0d',
   '#0e0e0e', '#0E0E0E', '#1e1e1e',
 ]);
 
 const FG_MAP = {
-  '#7fb4ff': '#0057DE',
-  '#4d8dff': '#0057DE',
-  '#9cc4ff': '#0057DE',
-  '#3096ff': '#0057DE',
-  '#2f7bff': '#0057DE',
-  '#9dc0ff': '#0057DE',
+  '#8AA4FF': '#4A6AE6',
+  '#4d8dff': '#4A6AE6',
+  '#9cc4ff': '#4A6AE6',
+  '#7C96FF': '#4A6AE6',
+  '#7C96FF': '#4A6AE6',
+  '#9dc0ff': '#4A6AE6',
   '#8fc0ff': '#0a3f9e',
-  '#dce9ff': '#0a2a5e',
-  '#0f2f66': '#0a2a5e',
+  '#E8EDFF': '#1A1F30',
+  '#0f2f66': '#1A1F30',
   '#6fe0a4': '#0b6b40',
   '#9ff0c4': '#0b6b40',
   '#8fe8b6': '#0b6b40',
   '#ff9a9a': '#b42318',
   '#f87171': '#b42318',
   '#fca5a5': '#b42318',
-  '#ffd28a': '#8a5a00',
-  '#f5c26b': '#8a5a00',
+  '#C7D6FF': '#8a5a00',
+  '#8AA4FF': '#8a5a00',
   '#a9a9a9': '#5f5f5f',
   '#999': '#5f5f5f',
   '#a4a9b3': '#5b6068',
@@ -251,8 +251,8 @@ function transformToken(token, kind, selector) {
     }
     // Blue-tinted text tokens
     if (rgba.b > 200 && rgba.r < 160 && rgba.g > 90) {
-      if (kind === 'fg' || kind === 'stroke') return `rgba(0,87,222,${round(clamp(rgba.a * 1.15, 0.3, 1))})`;
-      if (kind === 'bg') return `rgba(0,87,222,${round(clamp(rgba.a, 0.03, 0.2))})`;
+      if (kind === 'fg' || kind === 'stroke') return `rgba(74, 106, 230,${round(clamp(rgba.a * 1.15, 0.3, 1))})`;
+      if (kind === 'bg') return `rgba(74, 106, 230,${round(clamp(rgba.a, 0.03, 0.2))})`;
       return null;
     }
     // Green / red / amber tints

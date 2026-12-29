@@ -10,7 +10,7 @@ jQuery(document).ready(function($) {
     //         datasets: [{
     //             data: [250, 200, 150, 100, 50],
     //             backgroundColor: ['#b1b1b1', '#b1b1b1', '#b1b1b1', '#b1b1b1', '#b1b1b1'],
-    //             hoverBackgroundColor: ['#0064FF', '#0064FF', '#0064FF', '#0064FF', '#0064FF'],
+    //             hoverBackgroundColor: ['#5B7CFA', '#5B7CFA', '#5B7CFA', '#5B7CFA', '#5B7CFA'],
     //             borderColor: 'none',
     //             borderWidth: 0,
     //             borderRadius: 7,
@@ -227,7 +227,7 @@ jQuery(document).ready(function($) {
                     datasets: [{
                         data: [data.certifications, data.experience, data.skills, data.contributions, data.feedback],
                         backgroundColor: ["#b1b1b1", "#b1b1b1", "#b1b1b1", "#b1b1b1", "#b1b1b1"],
-                        hoverBackgroundColor: ['#0064FF', '#0064FF', '#0064FF', '#0064FF', '#0064FF'],
+                        hoverBackgroundColor: ['#5B7CFA', '#5B7CFA', '#5B7CFA', '#5B7CFA', '#5B7CFA'],
                         borderRadius: 7,
                         barThickness: window.innerWidth <= 768 ? 35 : 50,
                     }]

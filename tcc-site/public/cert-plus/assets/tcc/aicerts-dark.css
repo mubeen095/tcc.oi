@@ -2,9 +2,9 @@
    Layout, type, spacing and motion stay AICerts; surfaces and text become TCC black/gold. */
 
 :root {
-  --primary-color: #0064FF;
-  --secondary-color: #0064FF;
-  --hover-color: #0057DE;
+  --primary-color: #5B7CFA;
+  --secondary-color: #5B7CFA;
+  --hover-color: #4A6AE6;
   --light-primary: #171204;
   --light-gray-color: #101010;
   --light-gray-color1: #1b1b1b;
@@ -69,22 +69,22 @@ section .ai-header p {
 p, .section-description, .common-cnt p {
   color: rgba(255, 255, 255, .68);
 }
-a { color: #0064FF; }
+a { color: #5B7CFA; }
 a:hover { color: #fff; }
-::selection { background: #0064FF; color: #111; }
+::selection { background: #5B7CFA; color: #111; }
 
 /* ---------------------------------------------------------------- hero */
-.home_page_banner { background: #000; }
+.home_page_banner { background: #0B0D12; }
 .home_page_banner .home_page_banner_overlay {
   background: linear-gradient(90deg, rgba(0, 0, 0, .94) 22%, rgba(0, 0, 0, .18) 69.02%);
 }
 .home_page_banner .home_page_banner_content h1,
 .home_page_banner .home_page_banner_content h2,
 .home_page_banner .home_page_banner_content > p { color: #fff; }
-.home_page_banner .hero_btn_primary { background: #0064FF; border-color: #0064FF; color: #111; }
-.home_page_banner .hero_btn_primary:hover { background: #0057DE; border-color: #0057DE; color: #111; }
-.home_page_banner .hero_btn_secondary { border-color: rgba(0, 100, 255,.45); color: #fff; }
-.home_page_banner .hero_btn_secondary:hover { background: #0064FF; color: #111; }
+.home_page_banner .hero_btn_primary { background: #5B7CFA; border-color: #5B7CFA; color: #111; }
+.home_page_banner .hero_btn_primary:hover { background: #4A6AE6; border-color: #4A6AE6; color: #111; }
+.home_page_banner .hero_btn_secondary { border-color: rgba(91, 124, 250,.45); color: #fff; }
+.home_page_banner .hero_btn_secondary:hover { background: #5B7CFA; color: #111; }
 
 /* ------------------------------------------------------ inner banners */
 .banner-video-section,
@@ -139,7 +139,7 @@ a:hover { color: #fff; }
 }
 .partners-honeycomb-section .partners-head p { color: rgba(255, 255, 255, .68); }
 .partners-honeycomb-section .cs-hexin {
-  background: linear-gradient(160deg, #171717, #0a0a0a);
+  background: linear-gradient(160deg, #181C26, #12151D);
 }
 .partners-honeycomb-section .cs-logo {
   filter: brightness(0) invert(1);
@@ -150,10 +150,10 @@ a:hover { color: #fff; }
   opacity: 1;
 }
 .partners-honeycomb-section .cs-hex {
-  background: linear-gradient(160deg, #F3D677, #C9A227 55%, #8A6D14);
+  background: linear-gradient(160deg, #8AA4FF, #7C96FF 55%, #8A6D14);
 }
 .partners-honeycomb-section .owl-dots .owl-dot { background-color: rgba(255, 255, 255, .24); }
-.partners-honeycomb-section .owl-dots .owl-dot.active { background-color: #0064FF; }
+.partners-honeycomb-section .owl-dots .owl-dot.active { background-color: #5B7CFA; }
 
 /* --------------------------------------------------------- journey */
 .certification-journey-section {
@@ -169,11 +169,11 @@ a:hover { color: #fff; }
   color: rgba(255, 255, 255, .68);
 }
 .certification-journey-section .certification-btn {
-  background: #0064FF;
+  background: #5B7CFA;
   color: #111;
 }
 .certification-journey-section .certification-btn:hover {
-  background: #0057DE;
+  background: #4A6AE6;
   color: #111;
 }
 .certification-journey-section .certification-journey-video {
@@ -189,13 +189,13 @@ a:hover { color: #fff; }
 }
 .assess-certify-section .assess-card-icon {
   border-color: rgba(255, 255, 255, .2);
-  color: #0064FF;
+  color: #5B7CFA;
   background: rgba(255, 255, 255, .02);
 }
 .assess-certify-section .assess-card h3 { color: #fff; }
 .assess-certify-section .assess-card p { color: rgba(255, 255, 255, .66); }
-.assess-certify-section .assess-card:hover { border-color: rgba(0, 100, 255,.45); }
-.assess-certify-section .assess-card:hover h3 { color: #0064FF; }
+.assess-certify-section .assess-card:hover { border-color: rgba(91, 124, 250,.45); }
+.assess-certify-section .assess-card:hover h3 { color: #5B7CFA; }
 
 /* ------------------------------------------------------ certifications
    Dark CERT+ catalogue deck: AICerts-style tabs, stacked industry cards,
@@ -210,7 +210,7 @@ a:hover { color: #fff; }
 }
 .ai-certification-build .ai-header { max-width: 1020px; margin-inline: auto; }
 body.certplus-shell .ai-certification-build .section-title {
-  color: #F4ECDC !important;
+  color: #E8EDFF !important;
   font-size: clamp(32px, 3.4vw, 48px);
   line-height: 1.08 !important;
   letter-spacing: -.02em;
@@ -246,7 +246,7 @@ body.certplus-shell .ai-certification-build .section-title {
   padding: 14.5px 14px;
   background: #12100B;
   color: rgba(255, 255, 255, .62);
-  border: 1px solid rgba(244, 236, 220, .1);
+  border: 1px solid rgba(220, 229, 255, .1);
   border-bottom: 0;
   border-radius: 20px 20px 0 0;
   font-size: 14px;
@@ -262,25 +262,25 @@ body.certplus-shell .ai-certification-build .section-title {
   color: rgba(255, 255, 255, .86);
 }
 .ai-certification-build .ai-architect-tab li:focus-visible {
-  outline: 2px solid #0064FF;
+  outline: 2px solid #5B7CFA;
   outline-offset: -3px;
 }
 .ai-certification-build .ai-architect-tab li.active {
-  background: #0064FF;
-  color: #1B1407;
-  border-color: rgba(0, 100, 255, .45);
+  background: #5B7CFA;
+  color: #FFFFFF;
+  border-color: rgba(91, 124, 250, .45);
   font-weight: 700;
 }
 
 /* Card stack: solid dark cards, gold active edge and deep shadow. */
 .ai-architect-card-wrapper .ai-architect-card {
   background: #16120C;
-  border: 1px solid rgba(244, 236, 220, .14);
+  border: 1px solid rgba(220, 229, 255, .14);
   border-radius: 0 10px 10px 0;
   transition: transform .65s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease, border-color .45s ease;
 }
 .ai-architect-card-wrapper .ai-architect-card.active {
-  border-color: #0064FF;
+  border-color: #5B7CFA;
   box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
 }
 .ai-certification-build .ai-essentials-content { z-index: 2; }
@@ -299,8 +299,8 @@ body.certplus-shell .ai-certification-build .section-title {
   margin-bottom: 20px;
 }
 .ai-certification-build .ai-essentials-count {
-  background: #0064FF;
-  color: #1B1407;
+  background: #5B7CFA;
+  color: #FFFFFF;
   border-radius: 99px;
   margin-bottom: 18px;
   padding: 6px 16px;
@@ -317,9 +317,9 @@ body.certplus-shell .ai-certification-build .section-title {
   gap: 12px;
   padding: 16px 24px;
   margin-bottom: 24px;
-  border: 1px solid rgba(244, 236, 220, .14);
+  border: 1px solid rgba(220, 229, 255, .14);
   border-radius: 22px;
-  background: rgba(15, 12, 8, .86);
+  background: rgba(11, 12, 19, .86);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
 }
 .ai-certification-build .certificate-card {
@@ -344,7 +344,7 @@ body.certplus-shell .ai-certification-build .section-title {
 .ai-certification-build .certificate-more {
   width: 100px;
   height: 100px;
-  border: 1px dashed #0064FF;
+  border: 1px dashed #5B7CFA;
   border-radius: 10px;
   background: rgba(255, 255, 255, .03);
   flex-direction: column;
@@ -353,7 +353,7 @@ body.certplus-shell .ai-certification-build .section-title {
   align-items: center;
 }
 .ai-certification-build .certificate-more strong {
-  color: #0064FF;
+  color: #5B7CFA;
   font-size: 28px;
   line-height: 24px;
   font-weight: 700;
@@ -375,10 +375,10 @@ body.certplus-shell .ai-certification-build .section-title {
   gap: 8px;
   min-width: 475px;
   padding: 12px 24px;
-  border: 1px solid #B98F2C !important;
+  border: 1px solid #5B7CFA !important;
   border-radius: 10px;
-  background: linear-gradient(180deg, #D8B54C 0%, #0064FF 100%) !important;
-  color: #1B1407 !important;
+  background: linear-gradient(180deg, #7C96FF 0%, #5B7CFA 100%) !important;
+  color: #FFFFFF !important;
   box-shadow: 0 2px 0 rgba(0, 0, 0, .22);
   font-size: 16px;
   line-height: 1;
@@ -389,13 +389,13 @@ body.certplus-shell .ai-certification-build .section-title {
   transition: background-color .25s ease, border-color .25s ease, transform .25s ease;
 }
 .ai-certification-build .ai-essentials-btn:hover {
-  background: linear-gradient(180deg, #E0BE59 0%, #C69D2B 100%) !important;
-  border-color: #A67C2E !important;
-  color: #1B1407 !important;
+  background: linear-gradient(180deg, #8AA4FF 0%, #4A6AE6 100%) !important;
+  border-color: #4A6AE6 !important;
+  color: #FFFFFF !important;
   transform: translateY(-1px);
 }
 .ai-certification-build .ai-essentials-btn:focus-visible {
-  outline: 2px solid #F4ECDC;
+  outline: 2px solid #E8EDFF;
   outline-offset: 3px;
 }
 .ai-certification-build .ai-essentials-arrow {
@@ -415,7 +415,7 @@ body.certplus-shell .ai-certification-build .section-title {
   text-shadow: none;
 }
 .ai-certification-build .ai-architect-card:not(.active) .ai-essentials-side-text {
-  color: rgba(244, 236, 220, .62);
+  color: rgba(220, 229, 255, .62);
 }
 
 /* Prev / next round controls */
@@ -442,12 +442,12 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .ai-certification-build .next-prev-btn-wrapper > span:hover,
 .ai-certification-build .next-prev-btn-wrapper > button:hover {
-  background: #0064FF;
-  border-color: #0064FF;
+  background: #5B7CFA;
+  border-color: #5B7CFA;
   transform: translateY(-1px);
 }
 .ai-certification-build .next-prev-btn-wrapper > button:focus-visible {
-  outline: 2px solid #0064FF;
+  outline: 2px solid #5B7CFA;
   outline-offset: 3px;
 }
 .ai-certification-build .next-prev-btn-wrapper img {
@@ -606,7 +606,7 @@ body.certplus-shell .ai-certification-build .section-title {
 /* -------------------------------------------------------------- results */
 .ai-certification-results-section { background: #050505 !important; }
 .ai-certification-results-section-wrapper {
-  background: radial-gradient(50% 50% at 50% 94%, rgba(0, 100, 255, .24) 0%, #050505 72%);
+  background: radial-gradient(50% 50% at 50% 94%, rgba(91, 124, 250, .24) 0%, #050505 72%);
 }
 .ai-certification-results-section .results-stats {
   border-color: rgba(255, 255, 255, .14);
@@ -614,7 +614,7 @@ body.certplus-shell .ai-certification-build .section-title {
 .ai-certification-results-section .result-stat strong,
 .ai-certification-results-section .result-stat span { color: #fff; }
 .ai-certification-results-section .active strong,
-.ai-certification-results-section .active span { color: #0064FF; }
+.ai-certification-results-section .active span { color: #5B7CFA; }
 
 /* ---------------------------------------------------------- enterprise */
 .enterprise-use-section { background: #070707; }
@@ -631,12 +631,12 @@ body.certplus-shell .ai-certification-build .section-title {
   box-shadow: 0 14px 30px rgba(0, 0, 0, .55);
 }
 .enterprise-use-section .h2_blog_resource_tabs .nav-link {
-  background: #121212;
+  background: #1A1E29;
   color: rgba(255, 255, 255, .62) !important;
 }
 .enterprise-use-section .h2_blog_resource_tabs .nav-link.active,
 .enterprise-use-section .h2_blog_resource_tabs .nav-link:hover {
-  background: #0064FF;
+  background: #5B7CFA;
   color: #111 !important;
 }
 .enterprise-use-section .h2_blog_resource_tabs .nav-link img {
@@ -657,20 +657,20 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .events_card.white-gold-border {
   background: linear-gradient(135deg, rgba(18, 18, 18, .98), rgba(10, 10, 10, .94));
-  border-color: rgba(0, 100, 255,.45);
+  border-color: rgba(91, 124, 250,.45);
 }
 .events_card.white-gold-border:before {
-  background: linear-gradient(90deg, rgba(0, 100, 255, .22), rgba(0, 0, 0, .12));
+  background: linear-gradient(90deg, rgba(91, 124, 250, .22), rgba(0, 0, 0, .12));
 }
-.events_card:hover { box-shadow: 0 0 0 1px #0064FF, 0 18px 40px rgba(0, 0, 0, .55); }
+.events_card:hover { box-shadow: 0 0 0 1px #5B7CFA, 0 18px 40px rgba(0, 0, 0, .55); }
 .event_info h4,
-.event_info h4 span { color: #0064FF; }
+.event_info h4 span { color: #5B7CFA; }
 .event_info p,
 .events_card p { color: rgba(255, 255, 255, .66); }
 
 /* -------------------------------------------------------- testimonials */
 .customer-testimonials-section {
-  background: linear-gradient(180deg, rgba(0, 100, 255, .08) 0%, rgba(5, 5, 5, 0) 72%) !important;
+  background: linear-gradient(180deg, rgba(91, 124, 250, .08) 0%, rgba(5, 5, 5, 0) 72%) !important;
 }
 .customer-testimonials-section .testimonial-card {
   background: #0b0b0b;
@@ -678,10 +678,10 @@ body.certplus-shell .ai-certification-build .section-title {
   box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
 }
 .customer-testimonials-section .testimonial-text { color: rgba(255, 255, 255, .72); }
-.customer-testimonials-section .testimonial-author-info strong { color: #0064FF; }
+.customer-testimonials-section .testimonial-author-info strong { color: #5B7CFA; }
 .customer-testimonials-section .testimonial-author-info span { color: rgba(255, 255, 255, .5); }
 .customer-testimonials-section .owl-dots .owl-dot span { background: rgba(255, 255, 255, .22); }
-.customer-testimonials-section .owl-dots .owl-dot.active span { background: #0064FF; }
+.customer-testimonials-section .owl-dots .owl-dot.active span { background: #5B7CFA; }
 .customer-testimonials-section .h2_blog_resource_tabs.bg-white,
 .h2_blog_resource_tabs.bg-white {
   background: #0b0b0b !important;
@@ -689,13 +689,13 @@ body.certplus-shell .ai-certification-build .section-title {
   box-shadow: 0 14px 30px rgba(0, 0, 0, .55);
 }
 .h2_blog_resource_tabs.bg-white .nav-link {
-  background: #121212;
+  background: #1A1E29;
   color: rgba(255, 255, 255, .66) !important;
   border-color: transparent !important;
 }
 .h2_blog_resource_tabs.bg-white .nav-link.active,
 .h2_blog_resource_tabs.bg-white .nav-link:hover {
-  background: #0064FF;
+  background: #5B7CFA;
   color: #111 !important;
 }
 .h2_blog_resource_tabs.bg-white .nav-link img {
@@ -709,15 +709,15 @@ body.certplus-shell .ai-certification-build .section-title {
 /* outline buttons keep their gold border but need light text */
 .btn-primary-outline,
 .btn.btn-primary-outline {
-  color: #0064FF !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  color: #5B7CFA !important;
+  border-color: rgba(91, 124, 250,.45) !important;
   background: transparent;
 }
 .btn-primary-outline:hover,
 .btn.btn-primary-outline:hover {
   color: #111 !important;
-  background: #0064FF !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  background: #5B7CFA !important;
+  border-color: rgba(91, 124, 250,.45) !important;
 }
 
 /* ----------------------------------------------------------- ecosystem */
@@ -730,7 +730,7 @@ body.certplus-shell .ai-certification-build .section-title {
   background: rgba(255, 255, 255, .02);
 }
 .learning-ecosystem-section .ecosystem-circle:hover {
-  background: #0064FF;
+  background: #5B7CFA;
 }
 .learning-ecosystem-section .ecosystem-circle span { color: #fff; }
 
@@ -744,13 +744,13 @@ body.certplus-shell .ai-certification-build .section-title {
 .training-partner-section .training-partner-content h3 { color: #fff; }
 .training-partner-section .training-partner-content p { color: rgba(255, 255, 255, .62); }
 .training-partner-section .training-partner-content .btn {
-  color: #0064FF;
-  border-color: rgba(0, 100, 255,.45);
+  color: #5B7CFA;
+  border-color: rgba(91, 124, 250,.45);
   background: transparent;
 }
 .training-partner-section .training-partner-content .btn:hover {
   color: #111;
-  background: #0064FF;
+  background: #5B7CFA;
 }
 .training-partner-section .training-partner-cta {
   box-shadow: 0 25px 50px rgba(0, 0, 0, .5);
@@ -789,10 +789,10 @@ body.certplus-shell .ai-certification-build .section-title {
 .RealCard .RCText h3::before,
 .RealCard .RCInfo strong,
 .WWS .primary_color {
-  color: #0064FF !important;
+  color: #5B7CFA !important;
 }
 .RealCard:hover {
-  border-color: rgba(0, 100, 255,.45) !important;
+  border-color: rgba(91, 124, 250,.45) !important;
   box-shadow: 0 16px 36px rgba(0, 0, 0, .5);
 }
 .JourneyCard,
@@ -800,12 +800,12 @@ body.certplus-shell .ai-certification-build .section-title {
 .YearText {
   color: rgba(255, 255, 255, .76) !important;
 }
-.YearText { color: #0064FF !important; }
+.YearText { color: #5B7CFA !important; }
 .Jround,
 .AchiverIcon {
   background: #0b0b0b !important;
-  border-color: rgba(0, 100, 255,.45) !important;
-  color: #0064FF !important;
+  border-color: rgba(91, 124, 250,.45) !important;
+  color: #5B7CFA !important;
 }
 .JourneyCard { border-color: rgba(255, 255, 255, .14) !important; }
 .JourneyInfo h4, .JourneyInfo h3, .JourneyCard h3 { color: #fff !important; }
@@ -818,7 +818,7 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .WhyJoin-card .iconbox {
   background: #050505 !important;
-  border: 1px solid rgba(0, 100, 255, .4) !important;
+  border: 1px solid rgba(91, 124, 250, .4) !important;
 }
 .WhyJoin-card p,
 .WhyJoin-card li { color: rgba(255, 255, 255, .72) !important; }
@@ -829,8 +829,8 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .nav-link.btn.active,
 .nav-link.btn:hover {
-  background: #0064FF !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  background: #5B7CFA !important;
+  border-color: rgba(91, 124, 250,.45) !important;
   color: #fff !important;
 }
 
@@ -850,7 +850,7 @@ body.certplus-shell .ai-certification-build .section-title {
 .dropdown-select .list .option:hover,
 .dropdown-select .list .option.selected {
   background: #1b1b1b !important;
-  color: #0064FF !important;
+  color: #5B7CFA !important;
 }
 .dropdown-select .dd-searchbox {
   background: #0b0b0b !important;
@@ -868,7 +868,7 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .contactt_details b,
 .contactt_details strong { color: #fff !important; }
-.contactt_details a { color: #0064FF !important; }
+.contactt_details a { color: #5B7CFA !important; }
 .gform-theme,
 .gform_wrapper { color: rgba(255, 255, 255, .76); }
 .gform-field-label,
@@ -895,8 +895,8 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .gform_button,
 .gform_button.button {
-  background: #0064FF !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  background: #5B7CFA !important;
+  border-color: rgba(91, 124, 250,.45) !important;
   color: #fff !important;
 }
 .gform_button img { filter: brightness(0); }
@@ -914,8 +914,8 @@ body.certplus-shell .ai-certification-build .section-title {
 .mission-value-box h4 { color: #fff !important; }
 .mission-value-box .corevalue-desc,
 .mission-value-box p { color: rgba(255, 255, 255, .66) !important; }
-.mission-value-box .corevalue-hd a:hover { color: #0064FF !important; }
-.mission-value-box:hover { border-color: rgba(0, 100, 255, .5) !important; }
+.mission-value-box .corevalue-hd a:hover { color: #5B7CFA !important; }
+.mission-value-box:hover { border-color: rgba(91, 124, 250, .5) !important; }
 .articlespage .page-numbers {
   background: #101010 !important;
   border-color: rgba(255, 255, 255, .14) !important;
@@ -923,8 +923,8 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .articlespage .page-numbers.current,
 .articlespage .page-numbers:hover {
-  background: #0064FF !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  background: #5B7CFA !important;
+  border-color: rgba(91, 124, 250,.45) !important;
   color: #fff !important;
 }
 
@@ -948,20 +948,20 @@ body.certplus-shell .ai-certification-build .section-title {
 }
 .h2_popular_certifications .nav-link.active,
 .h2_popular_certifications .nav-link:hover {
-  background: #0064FF !important;
+  background: #5B7CFA !important;
   color: #fff !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  border-color: rgba(91, 124, 250,.45) !important;
 }
 .h2_popular_certifications .tab-content,
 .h2_popular_certifications .tab-pane {
   background: #050505 !important;
 }
 .badge_box {
-  background: linear-gradient(160deg, #121212, #0a0a0a) !important;
+  background: linear-gradient(160deg, #1A1E29, #12151D) !important;
   border: 1px solid rgba(255, 255, 255, .1) !important;
 }
 .badge_box img { background: transparent; }
-.badge_box:hover { border-color: rgba(0, 100, 255,.45) !important; }
+.badge_box:hover { border-color: rgba(91, 124, 250,.45) !important; }
 
 /* ---------------------------------------------------------------- footer */
 .footer-section {
@@ -973,7 +973,7 @@ body.certplus-shell .ai-certification-build .section-title {
   color: #fff;
 }
 .footer-section p, .footer-section li, .footer-section a { color: rgba(255, 255, 255, .62); }
-.footer-section a:hover { color: #0064FF; }
+.footer-section a:hover { color: #5B7CFA; }
 .footer-section .footer-logo,
 .footer-section .copyright { color: rgba(255, 255, 255, .45); }
 .footer-section .ftr-social a img { filter: none !important; }
@@ -1004,8 +1004,8 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
 /* ===== certification catalogue ===== */
 .explore-certification-section {
   background:
-    radial-gradient(1100px 520px at 82% -5%, rgba(0, 100, 255, .13), transparent 62%),
-    radial-gradient(900px 480px at 8% 30%, rgba(0, 100, 255, .06), transparent 58%),
+    radial-gradient(1100px 520px at 82% -5%, rgba(91, 124, 250, .13), transparent 62%),
+    radial-gradient(900px 480px at 8% 30%, rgba(91, 124, 250, .06), transparent 58%),
     #050505 !important;
 }
 .explore-certification-section .certificate-grid .certificate-box {
@@ -1017,8 +1017,8 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
 .explore-certification-section .certificate-grid .certificate-box .icon-box img { filter: none; }
 .explore-certification-section .certificate-grid .certificate-box:hover,
 .explore-certification-section .certificate-grid .certificate-box.active {
-  background: #0064FF !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  background: #5B7CFA !important;
+  border-color: rgba(91, 124, 250,.45) !important;
 }
 .explore-certification-section .certificate-grid .certificate-box:hover .certification-label,
 .explore-certification-section .certificate-grid .certificate-box.active .certification-label { color: #111 !important; }
@@ -1063,10 +1063,10 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
 .explore-certification-section .checkbox-multiselect-option:hover,
 .explore-certification-section .checkbox-multiselect-option:has(input:checked) {
   color: #fff !important;
-  background: rgba(0, 100, 255, .14) !important;
+  background: rgba(91, 124, 250, .14) !important;
 }
 .explore-certification-section .reset-certificate-filters { color: rgba(255, 255, 255, .7) !important; }
-.explore-certification-section .reset-certificate-filters:hover { color: #0064FF !important; }
+.explore-certification-section .reset-certificate-filters:hover { color: #5B7CFA !important; }
 .explore-certification-section .new-certificate-pagination .page-numbers {
   background: #101010 !important;
   border-color: rgba(255, 255, 255, .14) !important;
@@ -1074,8 +1074,8 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
 }
 .explore-certification-section .new-certificate-pagination .page-numbers.current,
 .explore-certification-section .new-certificate-pagination .page-numbers:hover {
-  background: #0064FF !important;
-  border-color: rgba(0, 100, 255,.45) !important;
+  background: #5B7CFA !important;
+  border-color: rgba(91, 124, 250,.45) !important;
   color: #fff !important;
 }
 .explore-certification-section .filter-chip { background: #101010 !important; border-color: rgba(255, 255, 255, .14) !important; color: #fff !important; }
@@ -1101,7 +1101,7 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
   background: #0d0d0d !important;
   color: #fff !important;
 }
-.h2_faq .accordion-button:not(.collapsed) { color: #0064FF !important; background: #111 !important; }
+.h2_faq .accordion-button:not(.collapsed) { color: #5B7CFA !important; background: #111 !important; }
 .h2_faq .accordion-body {
   background: #0b0b0b !important;
   color: rgba(255, 255, 255, .68) !important;
@@ -1122,7 +1122,7 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
 }
 .indextabs ul li a:hover,
 .indextabs ul li a.active {
-  background: #0064FF !important;
+  background: #5B7CFA !important;
   color: #fff !important;
 }
 .is-sticky,
@@ -1149,7 +1149,7 @@ body.light-theme { background: #050505 !important; color: rgba(255, 255, 255, .7
 .viewpostbtn {
   background: #101010 !important;
   border-color: rgba(255, 255, 255, .12) !important;
-  color: #0064FF !important;
+  color: #5B7CFA !important;
 }
 
 /* ===== advisory board + partner cards ===== */

@@ -73,7 +73,7 @@
   border: 1px solid var(--tcc-line);
   border-radius: 10px;
   background: var(--tcc-surface-3);
-  color: #7fb4ff;
+  color: #8AA4FF;
 }
 .content-wrap .pj-tile-icon .pj-icon { width: 18px; height: 18px; }
 .content-wrap .pj-tile.is-active .pj-tile-icon {
@@ -133,7 +133,7 @@
   transition: color .18s ease, transform .18s ease;
 }
 .content-wrap .pj-project-card:hover .pj-card-ext {
-  color: #7fb4ff;
+  color: #8AA4FF;
   transform: translate(1px, -1px);
 }
 .content-wrap .pj-card[hidden],
@@ -147,7 +147,7 @@
 }
 .content-wrap .pj-about-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; }
 .content-wrap .pj-about-num {
-  color: #7fb4ff;
+  color: #8AA4FF;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   letter-spacing: .12em;
@@ -162,7 +162,7 @@
   font-size: 12px;
   line-height: 1.7;
 }
-.content-wrap .pj-about-note a { color: #7fb4ff; }
+.content-wrap .pj-about-note a { color: #8AA4FF; }
 
 .content-wrap .pj-nojs-note {
   margin: 0 0 14px;

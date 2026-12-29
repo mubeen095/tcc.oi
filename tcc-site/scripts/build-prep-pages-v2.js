@@ -108,14 +108,14 @@ const ROUND_CSS = `
       .round-chip .rn-state { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
 
       .code-editor { width: 100%; min-height: 300px; background: #0b0d12; color: #e8e8e8; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 13.5px; line-height: 1.6; resize: vertical; tab-size: 2; }
-      .code-editor:focus { outline: 2px solid rgba(48, 150, 255,0.6); outline-offset: 1px; }
+      .code-editor:focus { outline: 2px solid rgba(124, 150, 255,0.6); outline-offset: 1px; }
       .code-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
       .lang-select { background: #0b0d12; color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 11px 14px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12.5px; min-height: 44px; }
       .code-out { margin-top: 14px; padding: 16px 18px; border-radius: 12px; background: #0b0d12; border: 1px solid rgba(255,255,255,0.12); font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12.5px; color: rgba(255,255,255,0.82); white-space: pre-wrap; word-break: break-word; min-height: 48px; }
       .code-out.ok { border-color: rgba(63,220,140,0.5); }
       .code-out.bad { border-color: rgba(255,120,120,0.5); }
 
-      .cpu-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: #0a0a0a; position: sticky; top: 0; z-index: 40; }
+      .cpu-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: #12151D; position: sticky; top: 0; z-index: 40; }
       /* The bar is sticky, so it must be opaque or the gate heading bleeds
          through it. Light mode needs a matching solid tint. */
       html[data-theme="light"] .cpu-bar.cpu-bar { background: #f3f3f1; }
@@ -127,7 +127,7 @@ const ROUND_CSS = `
       .result-hero, #cpu { scroll-margin-top: 92px; }
 
       /* ── local resume and score status ── */
-      .cpu-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(48, 150, 255,0.34); background: rgba(60,120,255,0.10); color: rgba(255,255,255,0.84); font-size: 13.5px; line-height: 1.55; }
+      .cpu-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 12px; border: 1px solid rgba(124, 150, 255,0.34); background: rgba(60,120,255,0.10); color: rgba(255,255,255,0.84); font-size: 13.5px; line-height: 1.55; }
       .cpu-resume[hidden] { display: none; }
       .cpu-resume button { flex-shrink: 0; background: none; border: 1px solid rgba(255,255,255,0.22); color: #fff; border-radius: 999px; padding: 8px 14px; font-size: 12.5px; cursor: pointer; }
       .cpu-resume button:hover { border-color: rgba(255,255,255,0.45); }
@@ -146,22 +146,22 @@ const ROUND_CSS = `
       html[data-theme="light"] .cpu-save.ok { color: #0f7a44; }
       html[data-theme="light"] .cpu-save.bad { color: #b42318; }
       html[data-theme="light"] .band-strong { background: rgba(15,122,68,0.10); border-color: rgba(15,122,68,0.45); color: #0f7a44; }
-      html[data-theme="light"] .band-competitive { background: rgba(0, 100, 255,0.10); border-color: rgba(0, 100, 255,0.45); color: #7FB4FF; }
-      html[data-theme="light"] .band-borderline { background: rgba(150,90,0,0.10); border-color: rgba(150,90,0,0.45); color: #8a5300; }
+      html[data-theme="light"] .band-competitive { background: rgba(91, 124, 250,0.10); border-color: rgba(91, 124, 250,0.45); color: #8AA4FF; }
+      html[data-theme="light"] .band-borderline { background: rgba(91, 124, 250,0.10); border-color: rgba(91, 124, 250,0.45); color: #2A3142; }
       html[data-theme="light"] .band-work { background: rgba(180,35,24,0.10); border-color: rgba(180,35,24,0.45); color: #b42318; }
 
       .result-hero { margin-top: 26px; padding: 34px 30px; border-radius: 20px; }
       .result-score { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: clamp(46px, 8vw, 74px); line-height: 1; color: #fff; }
       .result-band { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 9px 18px; border-radius: 999px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
       .band-strong { background: rgba(63,220,140,0.12); border: 1px solid rgba(63,220,140,0.5); color: #8fe8b6; }
-      .band-competitive { background: rgba(48, 150, 255,0.12); border: 1px solid rgba(48, 150, 255,0.5); color: #7FB4FF; }
-      .band-borderline { background: rgba(255,196,96,0.12); border: 1px solid rgba(255,196,96,0.5); color: #ffd28a; }
+      .band-competitive { background: rgba(124, 150, 255,0.12); border: 1px solid rgba(124, 150, 255,0.5); color: #8AA4FF; }
+      .band-borderline { background: rgba(124, 150, 255,0.12); border: 1px solid rgba(124, 150, 255,0.5); color: #C7D6FF; }
       .band-work { background: rgba(255,120,120,0.12); border: 1px solid rgba(255,120,120,0.5); color: #ff9a9a; }
       .improve-list { display: grid; gap: 10px; margin-top: 18px; }
       .improve-item { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; background: rgba(255,255,255,0.03); }
       .improve-item .ii-t { font-weight: 700; color: #fff; font-size: 14.5px; }
       .improve-item .ii-s { color: rgba(255,255,255,0.62); font-size: 13.5px; flex: 1 1 220px; }
-      .improve-item a { color: #7FB4FF; font-size: 13px; }
+      .improve-item a { color: #8AA4FF; font-size: 13px; }
 
       @media (max-width: 767px) {
         .round-chip, .improve-item { padding: 16px; }
@@ -181,7 +181,7 @@ const ROUND_CSS = `
       .company-search { flex: 1 1 260px; min-width: 220px; min-height: 44px; padding: 11px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: #fff; font: 13px 'Gilroy', 'Inter', system-ui, sans-serif; }
       .company-search::placeholder { color: rgba(255,255,255,0.46); }
       .company-search:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
-      html[data-theme="light"] .company-search { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
+      html[data-theme="light"] .company-search { color: #12151D; background: #fff; border-color: rgba(10,10,10,0.18); }
       html[data-theme="light"] .company-search::placeholder { color: rgba(10,10,10,0.5); }
 
       .roster-item { display: flex; flex-direction: column; align-items: center; gap: 8px; width: var(--logo-tile); }
@@ -190,7 +190,7 @@ const ROUND_CSS = `
       .rc-save[aria-pressed="true"] { color: #05070c; background: #fff; border-color: #fff; }
       .rc-save:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
       html[data-theme="light"] .rc-save { color: rgba(10,10,10,0.7); border-color: rgba(10,10,10,0.2); background: #fff; }
-      html[data-theme="light"] .rc-save[aria-pressed="true"] { color: #fff; background: #0064FF; border-color: #0064FF; }
+      html[data-theme="light"] .rc-save[aria-pressed="true"] { color: #fff; background: #5B7CFA; border-color: #5B7CFA; }
 
       .starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px; }
       .starter-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; background: rgba(255,255,255,0.03); text-decoration: none; color: inherit; transition: transform 0.28s cubic-bezier(0.2,0.9,0.3,1), border-color 0.28s ease; }
@@ -198,7 +198,7 @@ const ROUND_CSS = `
       .starter-card:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
       .starter-card .sc-sector { font: 10px 'Gilroy', 'Inter', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
       .starter-card .sc-name { font-size: 17px; font-weight: 700; color: #fff; }
-      html[data-theme="light"] .starter-card .sc-name { color: #0a0a0a; }
+      html[data-theme="light"] .starter-card .sc-name { color: #12151D; }
 
       .compare-panel { margin-top: 26px; padding: 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; background: rgba(255,255,255,0.025); }
       .compare-panel[hidden] { display: none; }
@@ -206,7 +206,7 @@ const ROUND_CSS = `
       .compare-head h3 { margin: 0; font-size: 19px; }
       .clear-saved { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: none; color: #fff; cursor: pointer; }
       .clear-saved:focus-visible { outline: 2px solid rgba(140,185,255,0.85); outline-offset: 3px; }
-      html[data-theme="light"] .clear-saved { color: #0a0a0a; border-color: rgba(10,10,10,0.24); }
+      html[data-theme="light"] .clear-saved { color: #12151D; border-color: rgba(10,10,10,0.24); }
       .compare-scroll { overflow-x: auto; margin-top: 16px; }
       .compare-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13.5px; }
       .compare-table th, .compare-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); vertical-align: top; }
@@ -219,7 +219,7 @@ const ROUND_CSS = `
       .fact-card .fk { font: 10.5px 'Gilroy', 'Inter', system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
       .fact-card .fv { margin-top: 8px; font-size: 16px; font-weight: 700; color: #fff; }
       .fact-card .fn { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.58); }
-      html[data-theme="light"] .fact-card .fv { color: #0a0a0a; }
+      html[data-theme="light"] .fact-card .fv { color: #12151D; }
       html[data-theme="light"] .fact-card .fn { color: rgba(10,10,10,0.64); }
       .status-pill { display: inline-flex; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); font: 10px 'Gilroy', 'Inter', system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.66); }
       html[data-theme="light"] .status-pill { color: rgba(10,10,10,0.66); border-color: rgba(10,10,10,0.2); }
@@ -237,7 +237,7 @@ const ROUND_CSS = `
       .eligibility-result[hidden] { display: none; }
       html[data-theme="light"] .eligibility-check p { color: rgba(10,10,10,0.66); }
       html[data-theme="light"] .eligibility-form label { color: rgba(10,10,10,0.68); }
-      html[data-theme="light"] .eligibility-form input, html[data-theme="light"] .eligibility-form select { color: #0a0a0a; background: #fff; border-color: rgba(10,10,10,0.18); }
+      html[data-theme="light"] .eligibility-form input, html[data-theme="light"] .eligibility-form select { color: #12151D; background: #fff; border-color: rgba(10,10,10,0.18); }
 `;
 
 /* ── companies hub: one page gutter and steady rhythm from header to footer ── */

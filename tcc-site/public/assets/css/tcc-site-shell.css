@@ -7,17 +7,17 @@
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/instrument-serif/InstrumentSerif-Italic.woff2') format('woff2'); }
 :root {
   --tcc-shell-rail: 200px;
-  --tcc-shell-blue: #7FB4FF;
-  --tcc-shell-blue-strong: #7FB4FF;
-  --tcc-shell-deep: #0064FF;
-  --tcc-shell-bright: #3096FF;
+  --tcc-shell-blue: #8AA4FF;
+  --tcc-shell-blue-strong: #8AA4FF;
+  --tcc-shell-deep: #5B7CFA;
+  --tcc-shell-bright: #7C96FF;
   --tcc-shell-line: rgba(255, 255, 255, .08);
 }
 
 body.tcc-has-shell {
   margin: 0;
   padding-left: var(--tcc-shell-rail);
-  background: #000;
+  background: #0B0D12;
   color: #fff;
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
 }
@@ -52,7 +52,7 @@ body.tcc-has-shell .tcc-site-skip:focus { top: 12px; }
   display: flex;
   flex-direction: column;
   padding: 24px 16px;
-  background: #000;
+  background: #0B0D12;
   border-right: 1px solid var(--tcc-shell-line);
   overflow-y: auto;
   overflow-x: hidden;
@@ -107,7 +107,7 @@ body.tcc-has-shell .tcc-site-skip:focus { top: 12px; }
   height: 56px;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   box-sizing: content-box;
-  background: #000;
+  background: #0B0D12;
   border-top: 1px solid rgba(255,255,255,.08);
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
 }

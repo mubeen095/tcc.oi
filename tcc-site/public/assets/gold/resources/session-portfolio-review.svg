@@ -8,27 +8,27 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="750" fill="#141310"/>
-  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#F4ECDC" stroke-opacity="0.055" stroke-width="1"/>
+  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#E8EDFF" stroke-opacity="0.055" stroke-width="1"/>
 
-  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
+  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
   <text x="184.98000000000002" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#A9B9C3">LIVE SESSION 03</text>
-  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.72)">TCC / LIVE SESSIONS</text>
-  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
+  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.72)">TCC / LIVE SESSIONS</text>
+  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
   <text x="1144" y="272" text-anchor="end" class="s" font-size="232" fill="#A9B9C3" fill-opacity="0.085">03</text>
   <text x="56" y="122" class="t" font-size="16" font-weight="700" letter-spacing="2.1" fill="#A9B9C3">LIVE SESSION · PROJECT-FIRST PORTFOLIO</text>
-  <text x="56" y="202" class="s" font-size="86" fill="#F4ECDC">A portfolio that</text><text x="56" y="278" class="s" font-size="86" fill="#F4ECDC">survives <tspan font-style="italic">review.</tspan></text>
+  <text x="56" y="202" class="s" font-size="86" fill="#E8EDFF">A portfolio that</text><text x="56" y="278" class="s" font-size="86" fill="#E8EDFF">survives <tspan font-style="italic">review.</tspan></text>
 
 
 
-  <line x1="42" y1="308" x2="51" y2="308" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="56" y1="294" x2="56" y2="303" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="711" y1="308" x2="720" y2="308" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="706" y1="294" x2="706" y2="303" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="42" y1="642" x2="51" y2="642" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="56" y1="647" x2="56" y2="656" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="711" y1="642" x2="720" y2="642" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="706" y1="647" x2="706" y2="656" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <line x1="42" y1="308" x2="51" y2="308" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="56" y1="294" x2="56" y2="303" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="711" y1="308" x2="720" y2="308" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="706" y1="294" x2="706" y2="303" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="42" y1="642" x2="51" y2="642" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="56" y1="647" x2="56" y2="656" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="711" y1="642" x2="720" y2="642" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="706" y1="647" x2="706" y2="656" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
   <rect x="63" y="316" width="650" height="334" fill="#000000" fill-opacity="0.32"/><rect x="56" y="308" width="650" height="334" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <path d="M56 342 V308 H706 V342 Z" fill="#d9d0bc"/>
-  <line x1="56" y1="342" x2="706" y2="342" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <line x1="56" y1="342" x2="706" y2="342" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="80" y="330.5" class="t" font-size="11" font-weight="700" letter-spacing="1.6" fill="#191510">PROJECT CASE / 01</text>
-  <text x="682" y="330.5" class="t" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="rgba(25,21,16,0.64)" text-anchor="end">SPECIMEN · PORTFOLIO</text>
+  <text x="682" y="330.5" class="t" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="rgba(18, 21, 31, 0.64)" text-anchor="end">SPECIMEN · PORTFOLIO</text>
   <text x="80" y="384" class="s" font-size="31" letter-spacing="0" fill="#191510">Filings Risk Reader</text>
-  <text x="80" y="402" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">Live URL · public repo · 150-word write-up</text>
-  <line x1="80" y1="414" x2="682" y2="414" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <text x="80" y="402" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">Live URL · public repo · 150-word write-up</text>
+  <line x1="80" y1="414" x2="682" y2="414" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
 
   <text x="80" y="432" class="t" font-size="10.3" font-weight="700" letter-spacing="1.4" fill="#505354">01 / PROBLEM</text>
   <rect x="80" y="444" width="520" height="6.5" fill="#191510" fill-opacity="0.140"/><rect x="80" y="458" width="380" height="6.5" fill="#191510" fill-opacity="0.140"/>
@@ -47,20 +47,20 @@
 
 
   <text x="756" y="424" class="m" font-size="15" font-weight="400" letter-spacing="0" fill="#A9B9C3">01</text>
-  <text x="790" y="424" class="s" font-size="28.5" font-style="italic" letter-spacing="0" fill="#F4ECDC">What was the problem?</text>
-  <text x="790" y="452" class="t" font-size="14.6" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Start with the brief, not the stack.</text>
+  <text x="790" y="424" class="s" font-size="28.5" font-style="italic" letter-spacing="0" fill="#E8EDFF">What was the problem?</text>
+  <text x="790" y="452" class="t" font-size="14.6" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Start with the brief, not the stack.</text>
   <line x1="746" y1="415" x2="730" y2="415" stroke="#A9B9C3" stroke-width="1.2"/><line x1="730" y1="415" x2="730" y2="449" stroke="#A9B9C3" stroke-width="1.2"/><line x1="730" y1="449" x2="716" y2="449" stroke="#A9B9C3" stroke-width="1.2"/><path d="M712 449 L706.00 449.00 L716.81 445.41 L716.81 452.59 Z" fill="#A9B9C3"/>
-  <line x1="756" y1="466" x2="1144" y2="466" stroke="rgba(244,236,220,0.15)" stroke-width="1"/>
+  <line x1="756" y1="466" x2="1144" y2="466" stroke="rgba(220, 229, 255, 0.15)" stroke-width="1"/>
   <text x="756" y="512" class="m" font-size="15" font-weight="400" letter-spacing="0" fill="#A9B9C3">02</text>
-  <text x="790" y="512" class="s" font-size="28.5" font-style="italic" letter-spacing="0" fill="#F4ECDC">Why this way?</text>
-  <text x="790" y="540" class="t" font-size="14.6" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Show the reasoning behind each choice.</text>
+  <text x="790" y="512" class="s" font-size="28.5" font-style="italic" letter-spacing="0" fill="#E8EDFF">Why this way?</text>
+  <text x="790" y="540" class="t" font-size="14.6" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Show the reasoning behind each choice.</text>
   <line x1="746" y1="503" x2="730" y2="503" stroke="#A9B9C3" stroke-width="1.2"/><line x1="730" y1="503" x2="730" y2="511" stroke="#A9B9C3" stroke-width="1.2"/><line x1="730" y1="511" x2="716" y2="511" stroke="#A9B9C3" stroke-width="1.2"/><path d="M712 511 L706.00 511.00 L716.81 507.41 L716.81 514.59 Z" fill="#A9B9C3"/>
-  <line x1="756" y1="554" x2="1144" y2="554" stroke="rgba(244,236,220,0.15)" stroke-width="1"/>
+  <line x1="756" y1="554" x2="1144" y2="554" stroke="rgba(220, 229, 255, 0.15)" stroke-width="1"/>
   <text x="756" y="600" class="m" font-size="15" font-weight="400" letter-spacing="0" fill="#A9B9C3">03</text>
-  <text x="790" y="600" class="s" font-size="28.5" font-style="italic" letter-spacing="0" fill="#F4ECDC">What did you trade off?</text>
-  <text x="790" y="628" class="t" font-size="14.6" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Name what you left out, and why.</text>
+  <text x="790" y="600" class="s" font-size="28.5" font-style="italic" letter-spacing="0" fill="#E8EDFF">What did you trade off?</text>
+  <text x="790" y="628" class="t" font-size="14.6" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Name what you left out, and why.</text>
   <line x1="746" y1="591" x2="730" y2="591" stroke="#A9B9C3" stroke-width="1.2"/><line x1="730" y1="591" x2="730" y2="573" stroke="#A9B9C3" stroke-width="1.2"/><line x1="730" y1="573" x2="716" y2="573" stroke="#A9B9C3" stroke-width="1.2"/><path d="M712 573 L706.00 573.00 L716.81 569.41 L716.81 576.59 Z" fill="#A9B9C3"/>
 
-  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.72)">PROJECT-FIRST · SHOW THE REASONING, NOT JUST THE OUTPUT</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(244,236,220,0.72)" text-anchor="end">THE CODING COMPANY</text>
+  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.72)">PROJECT-FIRST · SHOW THE REASONING, NOT JUST THE OUTPUT</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(220, 229, 255, 0.72)" text-anchor="end">THE CODING COMPANY</text>
 </svg>

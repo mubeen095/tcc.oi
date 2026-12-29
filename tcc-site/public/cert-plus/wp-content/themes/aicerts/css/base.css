@@ -291,8 +291,8 @@
 }
 
 :root {
-  --primary-color: #0064FF;
-  --secondary-color: #0064FF;
+  --primary-color: #5B7CFA;
+  --secondary-color: #5B7CFA;
   --light-gray-color: #F3F4F6;
   --light-gray-color1: #e4e4e4;
   --black-color: #1C1F30;
@@ -301,10 +301,10 @@
   --grey-color-90: #F3F3F3;
   --white-color: #ffffff;
   --darkgrey-color: #171A24;
-  --hover-color: #0057DE;
+  --hover-color: #4A6AE6;
   --pure-black: #000000;
   --light-primary: #FDF9F0;
-  --gradiant-gold:linear-gradient(270deg, #0064FF 0%, #FAF59E 48.9%, #0064FF 99.8%);
+  --gradiant-gold:linear-gradient(270deg, #5B7CFA 0%, #DCE5FF 48.9%, #5B7CFA 99.8%);
 
 }
 
@@ -379,7 +379,7 @@ height: auto;
   background-color: var(--white-color);
 }
 
-.primary_color_dark{color: #B48F2E;}
+.primary_color_dark{color: #7C96FF;}
 
 p { margin-bottom: 20px; font-size: 18px; line-height:26px; }
 
@@ -438,7 +438,7 @@ select {background-image: url(../images/accordion-arr.svg); background-position:
 .fw-medium {font-weight: 500!important}
 .fw-semibold {font-weight: 600!important}
 .Platinum-Color{background: #E5E4E2;}
-.Gold-Color{background: #ebd9a4;}
+.Gold-Color{background: #DCE5FF;}
 .Silver-Color{background: #C0C0C0;}
 
 .font14 { font-size: 14px; }

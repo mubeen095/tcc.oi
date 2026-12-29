@@ -2,7 +2,7 @@
 // Renders a roadmap.sh-style tree diagram from TCC-authored outline data.
 // All layout is computed at build time; the browser only handles interaction.
 
-// TCC design tokens (dark shell, white type, #0057DE accent).
+// TCC design tokens (dark shell, white type, #4A6AE6 accent).
 export const PALETTE = {
   canvas: "#070707",
   sectionFill: "rgba(255,255,255,.02)",
@@ -10,14 +10,14 @@ export const PALETTE = {
   topic: "#ffffff",
   topicHover: "#e8edf7",
   subtopic: "#101010",
-  subtopicHover: "#171717",
+  subtopicHover: "#181C26",
   subtopicStroke: "rgba(255,255,255,.4)",
   button: "#ffffff",
-  buttonHover: "#0057DE",
-  buttonInk: "#0a0a0a",
+  buttonHover: "#4A6AE6",
+  buttonInk: "#12151D",
   edge: "rgba(47,123,255,.85)",
-  accent: "#0057DE",
-  focus: "#2f7bff",
+  accent: "#4A6AE6",
+  focus: "#7C96FF",
   ink: "#ffffff",
 };
 
@@ -750,32 +750,32 @@ export const GRAPH_STYLES = `
       .rmg-progress-count { font-size: 12px; color: rgba(255,255,255,0.66); }
       .rmg-progress-count strong { color: #fff; font-size: 14px; }
       .rmg-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-      .rmg-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #0057DE, #2f7bff); transition: width 0.25s ease; }
+      .rmg-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #4A6AE6, #7C96FF); transition: width 0.25s ease; }
       .rmg-progress-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
       .rmg-progress-foot span { font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.62); }
       .rmg-reset { border: 1px solid rgba(255,255,255,0.32); background: none; color: rgba(255,255,255,0.82); border-radius: 999px; min-height: 44px; padding: 0 16px; font-family:inherit !important; font-size: 12px; cursor: pointer; }
       .rmg-reset:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
 
-      .rmg-panel { border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; background: #0a0a0a; overflow: hidden; }
+      .rmg-panel { border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; background: #12151D; overflow: hidden; }
       .rmg-toolbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #0d0d0d; }
       .rmg-find { position: relative; flex: 0 1 240px; min-width: 150px; }
       .rmg-find span[aria-hidden] { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: rgba(255,255,255,0.6); pointer-events: none; }
       .rmg-find input { width: 100%; height: 44px; padding: 0 74px 0 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24); background: #111; color: #fff; font-family:inherit !important; font-size: 13px; outline: none; }
       .rmg-find input::placeholder { color: rgba(255,255,255,0.6); }
-      .rmg-find input:focus { border-color: #2f7bff; box-shadow: 0 0 0 3px rgba(47,123,255,0.2); }
+      .rmg-find input:focus { border-color: #7C96FF; box-shadow: 0 0 0 3px rgba(47,123,255,0.2); }
       .rmg-find em { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; font-style: normal; color: rgba(255,255,255,0.62); }
       .rmg-chips { display: flex; flex-wrap: nowrap; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
       .rmg-chips::-webkit-scrollbar { display: none; }
       .rmg-chip { flex: 0 0 auto; white-space: nowrap; border: 1px solid rgba(255,255,255,0.26); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.8); border-radius: 999px; min-height: 44px; padding: 0 14px; font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
       .rmg-chip:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
-      .rmg-chip.is-active, .rmg-chip[aria-current="true"] { background: #fff; border-color: #fff; color: #0a0a0a; }
+      .rmg-chip.is-active, .rmg-chip[aria-current="true"] { background: #fff; border-color: #fff; color: #12151D; }
       .rmg-legendbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #0b0b0b; }
       .rmg-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.62); }
       .rmg-legend span { display: inline-flex; align-items: center; gap: 6px; }
       .rmg-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.28); display: inline-block; flex: 0 0 auto; }
       .rmg-swatch-topic { background: #fff; }
       .rmg-swatch-sub { background: #101010; border-color: rgba(255,255,255,0.4); }
-      .rmg-swatch-done { background: #0057DE; border: 2px solid #8fc0ff; }
+      .rmg-swatch-done { background: #4A6AE6; border: 2px solid #8fc0ff; }
       .rmg-swatch-learning { background: #0f2f66; border: 2px dashed #8fc0ff; }
       .rmg-swatch-skip { background: #141414; border: 2px dotted rgba(255,255,255,0.55); }
       .rmg-pan-hint { margin-left: auto; font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; color: rgba(255,255,255,0.5); }
@@ -792,20 +792,20 @@ export const GRAPH_STYLES = `
       .rmg-section-outcome { fill: rgba(255,255,255,0.62); font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; }
       .rmg-node { cursor: pointer; }
       .rmg-node:focus { outline: none; }
-      .rmg-node:focus rect { stroke: #2f7bff; stroke-width: 3; }
+      .rmg-node:focus rect { stroke: #7C96FF; stroke-width: 3; }
       .rmg-topic rect { transition: fill 0.15s ease; }
       .rmg-topic:hover rect { fill: #e8edf7; }
       .rmg-subtopic rect { transition: fill 0.15s ease, stroke 0.15s ease; }
-      .rmg-subtopic:hover rect { fill: #171717; stroke: rgba(255,255,255,0.55); }
-      .rmg-topic text { fill: #0a0a0a; }
+      .rmg-subtopic:hover rect { fill: #181C26; stroke: rgba(255,255,255,0.55); }
+      .rmg-topic text { fill: #12151D; }
       .rmg-subtopic text { fill: #e6e6e6; }
       .rmg-node text { pointer-events: none; }
-      .rmg-node.is-match rect { stroke: #2f7bff; stroke-width: 3.5; }
+      .rmg-node.is-match rect { stroke: #7C96FF; stroke-width: 3.5; }
       .rmg-node.is-dim { opacity: 0.16; }
-      .rmg-node[data-status="done"] rect { fill: #0057DE; stroke: #8fc0ff; stroke-width: 3; stroke-dasharray: none; }
+      .rmg-node[data-status="done"] rect { fill: #4A6AE6; stroke: #8fc0ff; stroke-width: 3; stroke-dasharray: none; }
       .rmg-node[data-status="done"] text { fill: #fff; }
       .rmg-node[data-status="learning"] rect { fill: #0f2f66; stroke: #8fc0ff; stroke-width: 2.5; stroke-dasharray: 6 4; }
-      .rmg-node[data-status="learning"] text { fill: #0064FF; }
+      .rmg-node[data-status="learning"] text { fill: #5B7CFA; }
       .rmg-node[data-status="skip"] rect { fill: #141414; stroke: rgba(255,255,255,0.4); stroke-width: 2; stroke-dasharray: 2 5; }
       .rmg-node[data-status="skip"] text { fill: rgba(255,255,255,0.62); text-decoration: line-through; }
 
@@ -824,7 +824,7 @@ export const GRAPH_STYLES = `
       .rmg-drawer-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(3px); }
       .rmg-drawer-panel { position: absolute; top: 0; right: 0; height: 100%; width: min(600px, 100%); display: flex; flex-direction: column; background: #000000; border-left: 1px solid rgba(255,255,255,0.12); box-shadow: -24px 0 60px rgba(0,0,0,0.55); overflow-y: auto; }
       .rmg-drawer-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); background: #000000; }
-      .rmg-drawer-kicker { font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #2f7bff; margin-bottom: 8px; }
+      .rmg-drawer-kicker { font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #7C96FF; margin-bottom: 8px; }
       .rmg-drawer-title { font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; font-size: clamp(24px, 3.4vw, 32px); font-weight: 400; letter-spacing: -0.01em; line-height: 1.1; }
       .rmg-drawer-phase { margin-top: 8px; font-size: 12.5px; color: rgba(255,255,255,0.62); }
       .rmg-drawer-close { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: none; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
@@ -839,14 +839,14 @@ export const GRAPH_STYLES = `
       .rmg-status { display: flex; flex-wrap: wrap; gap: 8px; }
       .rmg-status button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.03); color: #fff; font-family:inherit !important; font-size: 13px; font-weight: 500; }
       .rmg-status button:hover { border-color: rgba(255,255,255,0.7); }
-      .rmg-status button.is-active[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #dce9ff; }
-      .rmg-status button.is-active[data-status="done"] { background: #0057DE; border: 3px solid #8fc0ff; color: #fff; }
+      .rmg-status button.is-active[data-status="learning"] { background: #0f2f66; border: 2px dashed #8fc0ff; color: #E8EDFF; }
+      .rmg-status button.is-active[data-status="done"] { background: #4A6AE6; border: 3px solid #8fc0ff; color: #fff; }
       .rmg-status button.is-active[data-status="skip"] { background: #141414; border: 2px dotted rgba(255,255,255,0.55); color: rgba(255,255,255,0.72); }
       .rmg-status kbd { border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; font-family:'Gilroy', 'Inter', system-ui, sans-serif !important; font-size: 10px; opacity: 0.75; }
       .rmg-drawer-block h3 { font-size: 11px; font-family:\'Inter\', system-ui, -apple-system, \'Segoe UI\', sans-serif !important; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px; }
       .rmg-drawer-block ul { list-style: none; display: grid; gap: 8px; }
       .rmg-drawer-block li { position: relative; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.74); }
-      .rmg-drawer-block li::before { content: ""; position: absolute; left: 2px; top: 0.58em; width: 7px; height: 7px; border-radius: 2px; background: #2f7bff; }
+      .rmg-drawer-block li::before { content: ""; position: absolute; left: 2px; top: 0.58em; width: 7px; height: 7px; border-radius: 2px; background: #7C96FF; }
       .rmg-drawer-links { display: grid; gap: 8px; }
       .rmg-drawer-links a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.02); font-size: 13px; color: rgba(255,255,255,0.88); }
       .rmg-drawer-links a:hover { border-color: rgba(47,123,255,0.7); background: rgba(47,123,255,0.06); color: #fff; }

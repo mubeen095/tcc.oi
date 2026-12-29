@@ -7,28 +7,28 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="675" fill="#15110b"/>
-  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
-  <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#D6A35A">BUSINESS</text>
-  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">PM-101  ·  PRACTITIONER</text>
-  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
+  <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#7C96FF">BUSINESS</text>
+  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">PM-101  ·  PRACTITIONER</text>
+  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#D6A35A">ROLE TRACK / PRODUCT MANAGER</text>
-  <text x="56" y="242" class="s" font-size="104" fill="#F4ECDC">AI Product</text><text x="56" y="336" class="s" font-size="104" fill="#F4ECDC"><tspan font-style="italic">Manager</tspan></text>
-  <text x="56" y="386" class="t" font-size="29" fill="rgba(244,236,220,0.7)">Discovery, roadmaps and delivery</text><text x="56" y="424" class="t" font-size="29" fill="rgba(244,236,220,0.7)">for AI-powered products.</text>
+  <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#7C96FF">ROLE TRACK / PRODUCT MANAGER</text>
+  <text x="56" y="242" class="s" font-size="104" fill="#E8EDFF">AI Product</text><text x="56" y="336" class="s" font-size="104" fill="#E8EDFF"><tspan font-style="italic">Manager</tspan></text>
+  <text x="56" y="386" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">Discovery, roadmaps and delivery</text><text x="56" y="424" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">for AI-powered products.</text>
 
-  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">LEVEL 02 / 04</text>
-  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#D6A35A" fill-opacity="0.4" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#D6A35A" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">LEVEL 02 / 04</text>
+  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#7C96FF" fill-opacity="0.4" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#7C96FF" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
 
-  <rect x="590" y="100" width="554" height="492" fill="#211b12" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <rect x="590" y="100" width="554" height="2" fill="#D6A35A"/>
-  <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#D6A35A">ROADMAP</text>
-  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(244,236,220,0.47)">5 MILESTONES</text>
-  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <line x1="630" y1="206" x2="630" y2="423" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="624" y="199" width="12" height="12" fill="#211b12" stroke="#D6A35A" stroke-width="1.5"/><text x="664" y="216" class="t" font-size="25.5" fill="#F4ECDC">Applied Prompting &amp; Context</text><text x="664" y="245" class="t" font-size="25.5" fill="#F4ECDC">Engineering</text><text x="1118" y="216" text-anchor="end" class="m" font-size="15" fill="rgba(244,236,220,0.47)">01</text><rect x="624" y="275" width="12" height="12" fill="#211b12" stroke="#D6A35A" stroke-width="1.5"/><text x="664" y="292" class="t" font-size="25.5" fill="#F4ECDC">AI Workflow Design</text><text x="1118" y="292" text-anchor="end" class="m" font-size="15" fill="rgba(244,236,220,0.47)">02</text><rect x="624" y="322" width="12" height="12" fill="#211b12" stroke="#D6A35A" stroke-width="1.5"/><text x="664" y="339" class="t" font-size="25.5" fill="#F4ECDC">Tooling, Retrieval &amp; Automation</text><text x="1118" y="339" text-anchor="end" class="m" font-size="15" fill="rgba(244,236,220,0.47)">03</text><rect x="624" y="369" width="12" height="12" fill="#211b12" stroke="#D6A35A" stroke-width="1.5"/><text x="664" y="386" class="t" font-size="25.5" fill="#F4ECDC">AI Quality, Accuracy &amp; Risk Control</text><text x="1118" y="386" text-anchor="end" class="m" font-size="15" fill="rgba(244,236,220,0.47)">04</text><rect x="624" y="416" width="12" height="12" fill="#D6A35A" stroke="#D6A35A" stroke-width="1.5"/><text x="664" y="433" class="t" font-size="25.5" fill="#F4ECDC">Capstone: AI-powered project in</text><text x="664" y="462" class="t" font-size="25.5" fill="#F4ECDC">your domain</text><text x="1118" y="433" text-anchor="end" class="m" font-size="15" fill="rgba(244,236,220,0.47)">05</text>
+  <rect x="590" y="100" width="554" height="492" fill="#211b12" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <rect x="590" y="100" width="554" height="2" fill="#7C96FF"/>
+  <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#7C96FF">ROADMAP</text>
+  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(220, 229, 255, 0.47)">5 MILESTONES</text>
+  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <line x1="630" y1="206" x2="630" y2="423" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="624" y="199" width="12" height="12" fill="#211b12" stroke="#7C96FF" stroke-width="1.5"/><text x="664" y="216" class="t" font-size="25.5" fill="#E8EDFF">Applied Prompting &amp; Context</text><text x="664" y="245" class="t" font-size="25.5" fill="#E8EDFF">Engineering</text><text x="1118" y="216" text-anchor="end" class="m" font-size="15" fill="rgba(220, 229, 255, 0.47)">01</text><rect x="624" y="275" width="12" height="12" fill="#211b12" stroke="#7C96FF" stroke-width="1.5"/><text x="664" y="292" class="t" font-size="25.5" fill="#E8EDFF">AI Workflow Design</text><text x="1118" y="292" text-anchor="end" class="m" font-size="15" fill="rgba(220, 229, 255, 0.47)">02</text><rect x="624" y="322" width="12" height="12" fill="#211b12" stroke="#7C96FF" stroke-width="1.5"/><text x="664" y="339" class="t" font-size="25.5" fill="#E8EDFF">Tooling, Retrieval &amp; Automation</text><text x="1118" y="339" text-anchor="end" class="m" font-size="15" fill="rgba(220, 229, 255, 0.47)">03</text><rect x="624" y="369" width="12" height="12" fill="#211b12" stroke="#7C96FF" stroke-width="1.5"/><text x="664" y="386" class="t" font-size="25.5" fill="#E8EDFF">AI Quality, Accuracy &amp; Risk Control</text><text x="1118" y="386" text-anchor="end" class="m" font-size="15" fill="rgba(220, 229, 255, 0.47)">04</text><rect x="624" y="416" width="12" height="12" fill="#7C96FF" stroke="#7C96FF" stroke-width="1.5"/><text x="664" y="433" class="t" font-size="25.5" fill="#E8EDFF">Capstone: AI-powered project in</text><text x="664" y="462" class="t" font-size="25.5" fill="#E8EDFF">your domain</text><text x="1118" y="433" text-anchor="end" class="m" font-size="15" fill="rgba(220, 229, 255, 0.47)">05</text>
 
-  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">5 MODULES  ·  30 TO 40 HOURS</text>
-  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
+  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">5 MODULES  ·  30 TO 40 HOURS</text>
+  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
 </svg>

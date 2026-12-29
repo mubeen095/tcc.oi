@@ -8,67 +8,67 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="750" fill="#141310"/>
-  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#F4ECDC" stroke-opacity="0.055" stroke-width="1"/>
+  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#E8EDFF" stroke-opacity="0.055" stroke-width="1"/>
 
-  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
+  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
   <text x="184.98000000000002" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#A9B9C3">LIVE SESSION 01</text>
-  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.72)">TCC / LIVE SESSIONS</text>
-  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
+  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.72)">TCC / LIVE SESSIONS</text>
+  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
   <text x="1144" y="272" text-anchor="end" class="s" font-size="232" fill="#A9B9C3" fill-opacity="0.085">01</text>
   <text x="56" y="122" class="t" font-size="16" font-weight="700" letter-spacing="2.1" fill="#A9B9C3">LIVE SESSION · CAREER ROADMAP</text>
-  <text x="56" y="202" class="s" font-size="86" fill="#F4ECDC">Move into AI</text><text x="56" y="278" class="s" font-size="86" fill="#F4ECDC">without <tspan font-style="italic">starting over.</tspan></text>
+  <text x="56" y="202" class="s" font-size="86" fill="#E8EDFF">Move into AI</text><text x="56" y="278" class="s" font-size="86" fill="#E8EDFF">without <tspan font-style="italic">starting over.</tspan></text>
 
 
 
-  <rect x="56" y="322" width="292" height="296" fill="#1e1d19" stroke="rgba(244,236,220,0.15)" stroke-width="1"/>
-  <text x="80" y="358" class="t" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.5)">CURRENT ROLE</text>
-  <text x="324" y="358" class="t" font-size="10" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.28)" text-anchor="end">TODAY</text>
-  <text x="80" y="410" class="s" font-size="38" letter-spacing="0" fill="#F4ECDC">Marketing</text>
-  <text x="80" y="448" class="s" font-size="38" letter-spacing="0" fill="#F4ECDC">Manager</text>
-  <line x1="80" y1="472" x2="324" y2="472" stroke="rgba(244,236,220,0.15)" stroke-width="1"/>
+  <rect x="56" y="322" width="292" height="296" fill="#1e1d19" stroke="rgba(220, 229, 255, 0.15)" stroke-width="1"/>
+  <text x="80" y="358" class="t" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.5)">CURRENT ROLE</text>
+  <text x="324" y="358" class="t" font-size="10" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.28)" text-anchor="end">TODAY</text>
+  <text x="80" y="410" class="s" font-size="38" letter-spacing="0" fill="#E8EDFF">Marketing</text>
+  <text x="80" y="448" class="s" font-size="38" letter-spacing="0" fill="#E8EDFF">Manager</text>
+  <line x1="80" y1="472" x2="324" y2="472" stroke="rgba(220, 229, 255, 0.15)" stroke-width="1"/>
 
-  <rect x="80" y="505" width="7" height="7" fill="none" stroke="rgba(244,236,220,0.28)" stroke-width="1.2"/>
-  <text x="102" y="513" class="t" font-size="17" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Domain knowledge</text>
-  <rect x="80" y="541" width="7" height="7" fill="none" stroke="rgba(244,236,220,0.28)" stroke-width="1.2"/>
-  <text x="102" y="549" class="t" font-size="17" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Daily workflows</text>
-  <rect x="80" y="577" width="7" height="7" fill="none" stroke="rgba(244,236,220,0.28)" stroke-width="1.2"/>
-  <text x="102" y="585" class="t" font-size="17" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Judgement</text>
+  <rect x="80" y="505" width="7" height="7" fill="none" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1.2"/>
+  <text x="102" y="513" class="t" font-size="17" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Domain knowledge</text>
+  <rect x="80" y="541" width="7" height="7" fill="none" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1.2"/>
+  <text x="102" y="549" class="t" font-size="17" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Daily workflows</text>
+  <rect x="80" y="577" width="7" height="7" fill="none" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1.2"/>
+  <text x="102" y="585" class="t" font-size="17" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Judgement</text>
 
-  <line x1="840" y1="322" x2="848" y2="322" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="852" y1="310" x2="852" y2="318" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="1148" y1="322" x2="1156" y2="322" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="1144" y1="310" x2="1144" y2="318" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="840" y1="618" x2="848" y2="618" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="852" y1="622" x2="852" y2="630" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="1148" y1="618" x2="1156" y2="618" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><line x1="1144" y1="622" x2="1144" y2="630" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <line x1="840" y1="322" x2="848" y2="322" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="852" y1="310" x2="852" y2="318" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="1148" y1="322" x2="1156" y2="322" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="1144" y1="310" x2="1144" y2="318" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="840" y1="618" x2="848" y2="618" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="852" y1="622" x2="852" y2="630" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="1148" y1="618" x2="1156" y2="618" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><line x1="1144" y1="622" x2="1144" y2="630" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
   <rect x="859" y="330" width="292" height="296" fill="#000000" fill-opacity="0.32"/><rect x="852" y="322" width="292" height="296" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <rect x="852" y="322" width="292" height="6" fill="#A9B9C3"/>
   <text x="876" y="360" class="t" font-size="11.5" font-weight="700" letter-spacing="1.6" fill="#505354">TARGET ROLE</text>
-  <text x="1120" y="360" class="t" font-size="10" font-weight="700" letter-spacing="1.4" fill="rgba(25,21,16,0.42)" text-anchor="end">AI TRACK</text>
+  <text x="1120" y="360" class="t" font-size="10" font-weight="700" letter-spacing="1.4" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">AI TRACK</text>
   <text x="876" y="410" class="s" font-size="36" letter-spacing="0" fill="#191510">AI Marketing</text>
   <text x="876" y="446" class="s" font-size="36" letter-spacing="0" fill="#191510">Manager</text>
-  <rect x="876" y="462" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="893" y="462" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="910" y="462" width="11" height="11" fill="none" stroke="rgba(25,21,16,0.64)" stroke-width="1.1"/><rect x="927" y="462" width="11" height="11" fill="none" stroke="rgba(25,21,16,0.64)" stroke-width="1.1"/>
-  <text x="956" y="472" class="t" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="rgba(25,21,16,0.64)">LEVEL 02 / 04</text>
-  <line x1="876" y1="486" x2="1120" y2="486" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <rect x="876" y="462" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="893" y="462" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="910" y="462" width="11" height="11" fill="none" stroke="rgba(18, 21, 31, 0.64)" stroke-width="1.1"/><rect x="927" y="462" width="11" height="11" fill="none" stroke="rgba(18, 21, 31, 0.64)" stroke-width="1.1"/>
+  <text x="956" y="472" class="t" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="rgba(18, 21, 31, 0.64)">LEVEL 02 / 04</text>
+  <line x1="876" y1="486" x2="1120" y2="486" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
 
   <text x="876" y="514" class="t" font-size="13.8" font-weight="700" letter-spacing="0" fill="#191510">Role track</text>
-  <text x="876" y="530" class="t" font-size="11.4" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">The AI version of your job</text>
+  <text x="876" y="530" class="t" font-size="11.4" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">The AI version of your job</text>
   <text x="876" y="550" class="t" font-size="13.8" font-weight="700" letter-spacing="0" fill="#191510">The right level</text>
-  <text x="876" y="566" class="t" font-size="11.4" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">Start where your experience fits</text>
+  <text x="876" y="566" class="t" font-size="11.4" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">Start where your experience fits</text>
   <text x="876" y="586" class="t" font-size="13.8" font-weight="700" letter-spacing="0" fill="#191510">Proof to show</text>
-  <text x="876" y="602" class="t" font-size="11.4" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">Projects, artefact, WorkSim record</text>
-  <text x="600" y="334" class="t" font-size="11.5" font-weight="700" letter-spacing="1.7" fill="rgba(244,236,220,0.5)" text-anchor="middle">WHAT TRANSFERS</text>
+  <text x="876" y="602" class="t" font-size="11.4" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">Projects, artefact, WorkSim record</text>
+  <text x="600" y="334" class="t" font-size="11.5" font-weight="700" letter-spacing="1.7" fill="rgba(220, 229, 255, 0.5)" text-anchor="middle">WHAT TRANSFERS</text>
 
   <path d="M352 392 C 502 364, 696 420, 838 392" fill="none" stroke="#A9B9C3" stroke-opacity="0.78" stroke-width="1.5"/>
   <circle cx="352" cy="392" r="3.8" fill="#A9B9C3"/>
   <path d="M846 392 L853.50 392.00 L839.99 396.49 L839.99 387.51 Z" fill="#A9B9C3"/>
-  <rect x="524.1" y="377" width="151.8" height="30" fill="#141310" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="600" y="396.5" class="t" font-size="12.5" font-weight="700" letter-spacing="1" fill="#F4ECDC" text-anchor="middle">Keep your context</text>
+  <rect x="524.1" y="377" width="151.8" height="30" fill="#141310" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="600" y="396.5" class="t" font-size="12.5" font-weight="700" letter-spacing="1" fill="#E8EDFF" text-anchor="middle">Keep your context</text>
   <path d="M352 470 C 502 442, 696 498, 838 470" fill="none" stroke="#A9B9C3" stroke-opacity="0.78" stroke-width="1.5"/>
   <circle cx="352" cy="470" r="3.8" fill="#A9B9C3"/>
   <path d="M846 470 L853.50 470.00 L839.99 474.49 L839.99 465.51 Z" fill="#A9B9C3"/>
-  <rect x="527.8" y="455" width="144.4" height="30" fill="#141310" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="600" y="474.5" class="t" font-size="12.5" font-weight="700" letter-spacing="1" fill="#F4ECDC" text-anchor="middle">Map AI workflows</text>
+  <rect x="527.8" y="455" width="144.4" height="30" fill="#141310" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="600" y="474.5" class="t" font-size="12.5" font-weight="700" letter-spacing="1" fill="#E8EDFF" text-anchor="middle">Map AI workflows</text>
   <path d="M352 548 C 502 520, 696 576, 838 548" fill="none" stroke="#A9B9C3" stroke-opacity="0.78" stroke-width="1.5"/>
   <circle cx="352" cy="548" r="3.8" fill="#A9B9C3"/>
   <path d="M846 548 L853.50 548.00 L839.99 552.49 L839.99 543.51 Z" fill="#A9B9C3"/>
-  <rect x="527.8" y="533" width="144.4" height="30" fill="#141310" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="600" y="552.5" class="t" font-size="12.5" font-weight="700" letter-spacing="1" fill="#F4ECDC" text-anchor="middle">Add new practice</text>
+  <rect x="527.8" y="533" width="144.4" height="30" fill="#141310" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="600" y="552.5" class="t" font-size="12.5" font-weight="700" letter-spacing="1" fill="#E8EDFF" text-anchor="middle">Add new practice</text>
 
-  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.72)">ROLE MAPPING · TRANSFERABLE SKILLS · NEXT STEPS</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(244,236,220,0.72)" text-anchor="end">THE CODING COMPANY</text>
+  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.72)">ROLE MAPPING · TRANSFERABLE SKILLS · NEXT STEPS</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(220, 229, 255, 0.72)" text-anchor="end">THE CODING COMPANY</text>
 </svg>

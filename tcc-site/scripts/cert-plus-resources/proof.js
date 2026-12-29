@@ -188,7 +188,7 @@ plates.push({
     const deliverables = ['SCOPE', 'BUILD', 'EXPLAIN'];
 
     const brief = `
-  ${cropMarks(lx, ly, lw, lh, 'rgba(244,236,220,0.3)', 9, 5)}
+  ${cropMarks(lx, ly, lw, lh, 'rgba(220, 229, 255, 0.3)', 9, 5)}
   ${paper(lx, ly, lw, lh, C)}
   <path d="M${lx} ${ly + 34} V${ly} H${lx + lw} V${ly + 34} Z" fill="${C.paperChrome}"/>
   ${rule(lx, ly + 34, lx + lw, ly + 34, C.paperRule)}

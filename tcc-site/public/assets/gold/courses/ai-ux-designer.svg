@@ -7,28 +7,28 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="675" fill="#15110d"/>
-  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
-  <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#DD9F87">DESIGN &amp; CREATIVE</text>
-  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">UX-101  ·  PRACTITIONER</text>
-  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
+  <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#9BA8C4">DESIGN &amp; CREATIVE</text>
+  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">UX-101  ·  PRACTITIONER</text>
+  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#DD9F87">ROLE TRACK / UX / UI DESIGNER</text>
-  <text x="56" y="242" class="s" font-size="104" fill="#F4ECDC">AI UX</text><text x="56" y="336" class="s" font-size="104" fill="#F4ECDC"><tspan font-style="italic">Designer</tspan></text>
-  <text x="56" y="386" class="t" font-size="29" fill="rgba(244,236,220,0.7)">Research, prototype and test</text><text x="56" y="424" class="t" font-size="29" fill="rgba(244,236,220,0.7)">experiences with AI.</text>
+  <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#9BA8C4">ROLE TRACK / UX / UI DESIGNER</text>
+  <text x="56" y="242" class="s" font-size="104" fill="#E8EDFF">AI UX</text><text x="56" y="336" class="s" font-size="104" fill="#E8EDFF"><tspan font-style="italic">Designer</tspan></text>
+  <text x="56" y="386" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">Research, prototype and test</text><text x="56" y="424" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">experiences with AI.</text>
 
-  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">LEVEL 02 / 04</text>
-  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#DD9F87" fill-opacity="0.4" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#DD9F87" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">LEVEL 02 / 04</text>
+  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#9BA8C4" fill-opacity="0.4" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#9BA8C4" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
 
-  <rect x="590" y="100" width="554" height="492" fill="#211b15" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <rect x="590" y="100" width="554" height="2" fill="#DD9F87"/>
-  <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#DD9F87">STUDIO CURRICULUM</text>
-  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(244,236,220,0.47)">LEVEL 02 / 04</text>
-  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="616" y="208" class="s" font-size="40" font-style="italic" fill="#F4ECDC">Research, prototype and test</text><text x="616" y="250" class="s" font-size="40" font-style="italic" fill="#DD9F87">experiences with AI.</text><rect x="616" y="274" width="60" height="5" fill="#DD9F87"/><text x="616" y="306" class="t" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.47)">CURRICULUM / 5 MODULES</text><text x="616" y="336" class="m" font-size="15" fill="#DD9F87">01</text><text x="656" y="336" class="t" font-size="21" fill="rgba(244,236,220,0.7)">Applied Prompting &amp; Context Engineering</text><text x="616" y="369" class="m" font-size="15" fill="#DD9F87">02</text><text x="656" y="369" class="t" font-size="21" fill="rgba(244,236,220,0.7)">AI Workflow Design</text><text x="616" y="402" class="m" font-size="15" fill="#DD9F87">03</text><text x="656" y="402" class="t" font-size="21" fill="rgba(244,236,220,0.7)">Tooling, Retrieval &amp; Automation</text><text x="616" y="435" class="m" font-size="15" fill="#DD9F87">04</text><text x="656" y="435" class="t" font-size="21" fill="rgba(244,236,220,0.7)">AI Quality, Accuracy &amp; Risk Control</text><text x="616" y="468" class="m" font-size="15" fill="#DD9F87">05</text><text x="656" y="468" class="t" font-size="21" fill="rgba(244,236,220,0.7)">Capstone: AI-powered project in your domain</text>
+  <rect x="590" y="100" width="554" height="492" fill="#211b15" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <rect x="590" y="100" width="554" height="2" fill="#9BA8C4"/>
+  <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#9BA8C4">STUDIO CURRICULUM</text>
+  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(220, 229, 255, 0.47)">LEVEL 02 / 04</text>
+  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="616" y="208" class="s" font-size="40" font-style="italic" fill="#E8EDFF">Research, prototype and test</text><text x="616" y="250" class="s" font-size="40" font-style="italic" fill="#9BA8C4">experiences with AI.</text><rect x="616" y="274" width="60" height="5" fill="#9BA8C4"/><text x="616" y="306" class="t" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.47)">CURRICULUM / 5 MODULES</text><text x="616" y="336" class="m" font-size="15" fill="#9BA8C4">01</text><text x="656" y="336" class="t" font-size="21" fill="rgba(220, 229, 255, 0.7)">Applied Prompting &amp; Context Engineering</text><text x="616" y="369" class="m" font-size="15" fill="#9BA8C4">02</text><text x="656" y="369" class="t" font-size="21" fill="rgba(220, 229, 255, 0.7)">AI Workflow Design</text><text x="616" y="402" class="m" font-size="15" fill="#9BA8C4">03</text><text x="656" y="402" class="t" font-size="21" fill="rgba(220, 229, 255, 0.7)">Tooling, Retrieval &amp; Automation</text><text x="616" y="435" class="m" font-size="15" fill="#9BA8C4">04</text><text x="656" y="435" class="t" font-size="21" fill="rgba(220, 229, 255, 0.7)">AI Quality, Accuracy &amp; Risk Control</text><text x="616" y="468" class="m" font-size="15" fill="#9BA8C4">05</text><text x="656" y="468" class="t" font-size="21" fill="rgba(220, 229, 255, 0.7)">Capstone: AI-powered project in your domain</text>
 
-  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">5 MODULES  ·  30 TO 40 HOURS</text>
-  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
+  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">5 MODULES  ·  30 TO 40 HOURS</text>
+  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
 </svg>

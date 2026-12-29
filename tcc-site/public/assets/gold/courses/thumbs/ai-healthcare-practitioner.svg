@@ -6,7 +6,7 @@
   </style>
   <rect width="160" height="160" fill="#13120e"/>
   <rect width="160" height="4" fill="#ACB99E"/>
-  <text x="20" y="30" class="t" font-size="11" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.47)">CERT+</text>
-  <text x="80" y="102" text-anchor="middle" class="s" font-size="76" fill="#F4ECDC">HP</text>
-  <rect x="58" y="132" width="8" height="8" fill="#ACB99E" fill-opacity="1" stroke="none" stroke-width="1"/><rect x="72" y="132" width="8" height="8" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="86" y="132" width="8" height="8" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="100" y="132" width="8" height="8" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="20" y="30" class="t" font-size="11" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.47)">CERT+</text>
+  <text x="80" y="102" text-anchor="middle" class="s" font-size="76" fill="#E8EDFF">HP</text>
+  <rect x="58" y="132" width="8" height="8" fill="#ACB99E" fill-opacity="1" stroke="none" stroke-width="1"/><rect x="72" y="132" width="8" height="8" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="86" y="132" width="8" height="8" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="100" y="132" width="8" height="8" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 </svg>

@@ -8,72 +8,72 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="750" fill="#16120c"/>
-  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#F4ECDC" stroke-opacity="0.055" stroke-width="1"/>
+  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#E8EDFF" stroke-opacity="0.055" stroke-width="1"/>
 
-  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
-  <text x="184.98000000000002" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#D6B166">GUIDE 02</text>
-  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.72)">TCC / CAREER GUIDES</text>
-  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="1144" y="272" text-anchor="end" class="s" font-size="232" fill="#D6B166" fill-opacity="0.085">02</text>
-  <text x="56" y="122" class="t" font-size="16" font-weight="700" letter-spacing="2.1" fill="#D6B166">A PRACTICAL ROUTE FOR STUDENTS AND CAREER SWITCHERS</text>
-  <text x="56" y="202" class="s" font-size="86" fill="#F4ECDC">Pick one role.</text><text x="56" y="278" class="s" font-size="86" fill="#F4ECDC">Ship <tspan font-style="italic">three things.</tspan></text>
+  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
+  <text x="184.98000000000002" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#7C96FF">GUIDE 02</text>
+  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.72)">TCC / CAREER GUIDES</text>
+  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="1144" y="272" text-anchor="end" class="s" font-size="232" fill="#7C96FF" fill-opacity="0.085">02</text>
+  <text x="56" y="122" class="t" font-size="16" font-weight="700" letter-spacing="2.1" fill="#7C96FF">A PRACTICAL ROUTE FOR STUDENTS AND CAREER SWITCHERS</text>
+  <text x="56" y="202" class="s" font-size="86" fill="#E8EDFF">Pick one role.</text><text x="56" y="278" class="s" font-size="86" fill="#E8EDFF">Ship <tspan font-style="italic">three things.</tspan></text>
 
 
 
-  <line x1="178" y1="350" x2="1000" y2="350" stroke="rgba(244,236,220,0.32)" stroke-width="1.4"/>
-  <path d="M314 350 L321.00 350.00 L308.39 354.19 L308.39 345.81 Z" fill="#D6B166"/><path d="M588 350 L595.00 350.00 L582.39 354.19 L582.39 345.81 Z" fill="#D6B166"/><path d="M862 350 L869.00 350.00 L856.39 354.19 L856.39 345.81 Z" fill="#D6B166"/>
+  <line x1="178" y1="350" x2="1000" y2="350" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1.4"/>
+  <path d="M314 350 L321.00 350.00 L308.39 354.19 L308.39 345.81 Z" fill="#7C96FF"/><path d="M588 350 L595.00 350.00 L582.39 354.19 L582.39 345.81 Z" fill="#7C96FF"/><path d="M862 350 L869.00 350.00 L856.39 354.19 L856.39 345.81 Z" fill="#7C96FF"/>
 
-    <circle cx="178" cy="350" r="19" fill="#D6B166" stroke="#16120c" stroke-width="3"/>
+    <circle cx="178" cy="350" r="19" fill="#7C96FF" stroke="#16120c" stroke-width="3"/>
     <text x="178" y="355.5" class="t" font-size="14.5" font-weight="700" letter-spacing="0" fill="#12100c" text-anchor="middle">01</text>
-    <text x="178" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#F4ECDC" text-anchor="middle">PICK ONE ROLE</text>
+    <text x="178" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#E8EDFF" text-anchor="middle">PICK ONE ROLE</text>
 
-    <circle cx="452" cy="350" r="19" fill="#D6B166" stroke="#16120c" stroke-width="3"/>
+    <circle cx="452" cy="350" r="19" fill="#7C96FF" stroke="#16120c" stroke-width="3"/>
     <text x="452" y="355.5" class="t" font-size="14.5" font-weight="700" letter-spacing="0" fill="#12100c" text-anchor="middle">02</text>
-    <text x="452" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#F4ECDC" text-anchor="middle">SHIP THREE</text>
+    <text x="452" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#E8EDFF" text-anchor="middle">SHIP THREE</text>
 
-    <circle cx="726" cy="350" r="19" fill="#D6B166" stroke="#16120c" stroke-width="3"/>
+    <circle cx="726" cy="350" r="19" fill="#7C96FF" stroke="#16120c" stroke-width="3"/>
     <text x="726" y="355.5" class="t" font-size="14.5" font-weight="700" letter-spacing="0" fill="#12100c" text-anchor="middle">03</text>
-    <text x="726" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#F4ECDC" text-anchor="middle">MAKE YES EASY</text>
+    <text x="726" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#E8EDFF" text-anchor="middle">MAKE YES EASY</text>
 
-    <circle cx="1000" cy="350" r="19" fill="#D6B166" stroke="#16120c" stroke-width="3"/>
+    <circle cx="1000" cy="350" r="19" fill="#7C96FF" stroke="#16120c" stroke-width="3"/>
     <text x="1000" y="355.5" class="t" font-size="14.5" font-weight="700" letter-spacing="0" fill="#12100c" text-anchor="middle">04</text>
-    <text x="1000" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#F4ECDC" text-anchor="middle">GO WARM</text>
+    <text x="1000" y="404" class="t" font-size="17" font-weight="700" letter-spacing="1.2" fill="#E8EDFF" text-anchor="middle">GO WARM</text>
 
 
   <rect x="63" y="428" width="244" height="162" fill="#000000" fill-opacity="0.32"/><rect x="56" y="420" width="244" height="162" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <text x="72" y="444" class="t" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#615031">TARGET ROLE</text>
   <text x="72" y="478" class="s" font-size="27" letter-spacing="0" fill="#191510">AI-assisted</text>
-  <rect x="70" y="488" width="202" height="29" fill="#e7d5b0"/>
+  <rect x="70" y="488" width="202" height="29" fill="#DCE5FF"/>
   <text x="72" y="510" class="s" font-size="27" letter-spacing="0" fill="#191510">Financial Analyst</text>
-  <text x="72" y="556" class="s" font-size="19" font-style="italic" letter-spacing="0" fill="rgba(25,21,16,0.64)">"AI internship"</text>
-  <line x1="71" y1="550" x2="192" y2="550" stroke="rgba(25,21,16,0.64)" stroke-width="1.2"/>
-  <text x="284" y="556" class="t" font-size="10" font-weight="700" letter-spacing="1.2" fill="rgba(25,21,16,0.42)" text-anchor="end">TOO BROAD</text>
+  <text x="72" y="556" class="s" font-size="19" font-style="italic" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">"AI internship"</text>
+  <line x1="71" y1="550" x2="192" y2="550" stroke="rgba(18, 21, 31, 0.64)" stroke-width="1.2"/>
+  <text x="284" y="556" class="t" font-size="10" font-weight="700" letter-spacing="1.2" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">TOO BROAD</text>
 
   <rect x="330" y="424" width="244" height="44" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
-  <rect x="341" y="435" width="22" height="22" fill="#e7d5b0"/>
+  <rect x="341" y="435" width="22" height="22" fill="#DCE5FF"/>
   <path d="M348.1 446 l2.652 2.652 l4.992000000000001 -5.6160000000000005" fill="none" stroke="#615031" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="372" y="443" class="t" font-size="12.8" font-weight="700" letter-spacing="0" fill="#191510">Filings risk reader</text>
-  <text x="372" y="457" class="m" font-size="8.4" font-weight="400" letter-spacing="0.5" fill="rgba(25,21,16,0.64)">LIVE URL · PUBLIC REPO</text>
-  <text x="563" y="450" class="m" font-size="9.5" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.42)" text-anchor="end">01</text>
+  <text x="372" y="457" class="m" font-size="8.4" font-weight="400" letter-spacing="0.5" fill="rgba(18, 21, 31, 0.64)">LIVE URL · PUBLIC REPO</text>
+  <text x="563" y="450" class="m" font-size="9.5" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">01</text>
   <rect x="330" y="478" width="244" height="44" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
-  <rect x="341" y="489" width="22" height="22" fill="#e7d5b0"/>
+  <rect x="341" y="489" width="22" height="22" fill="#DCE5FF"/>
   <path d="M348.1 500 l2.652 2.652 l4.992000000000001 -5.6160000000000005" fill="none" stroke="#615031" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="372" y="497" class="t" font-size="12.8" font-weight="700" letter-spacing="0" fill="#191510">Document retrieval tool</text>
-  <text x="372" y="511" class="m" font-size="8.4" font-weight="400" letter-spacing="0.5" fill="rgba(25,21,16,0.64)">LIVE URL · PUBLIC REPO</text>
-  <text x="563" y="504" class="m" font-size="9.5" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.42)" text-anchor="end">02</text>
+  <text x="372" y="511" class="m" font-size="8.4" font-weight="400" letter-spacing="0.5" fill="rgba(18, 21, 31, 0.64)">LIVE URL · PUBLIC REPO</text>
+  <text x="563" y="504" class="m" font-size="9.5" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">02</text>
   <rect x="330" y="532" width="244" height="44" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
-  <rect x="341" y="543" width="22" height="22" fill="#e7d5b0"/>
+  <rect x="341" y="543" width="22" height="22" fill="#DCE5FF"/>
   <path d="M348.1 554 l2.652 2.652 l4.992000000000001 -5.6160000000000005" fill="none" stroke="#615031" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="372" y="551" class="t" font-size="12.8" font-weight="700" letter-spacing="0" fill="#191510">Deploy checklist</text>
-  <text x="372" y="565" class="m" font-size="8.4" font-weight="400" letter-spacing="0.5" fill="rgba(25,21,16,0.64)">LIVE URL · PUBLIC REPO</text>
-  <text x="563" y="558" class="m" font-size="9.5" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.42)" text-anchor="end">03</text>
+  <text x="372" y="565" class="m" font-size="8.4" font-weight="400" letter-spacing="0.5" fill="rgba(18, 21, 31, 0.64)">LIVE URL · PUBLIC REPO</text>
+  <text x="563" y="558" class="m" font-size="9.5" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">03</text>
 
   <rect x="611" y="428" width="244" height="162" fill="#000000" fill-opacity="0.32"/><rect x="604" y="420" width="244" height="162" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <rect x="604" y="420" width="244" height="30" fill="#d9d0bc"/>
-  <line x1="604" y1="450" x2="848" y2="450" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
-  <text x="620" y="439" class="t" font-size="9.8" font-weight="700" letter-spacing="1.3" fill="rgba(25,21,16,0.64)">APPLICATION</text>
+  <line x1="604" y1="450" x2="848" y2="450" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
+  <text x="620" y="439" class="t" font-size="9.8" font-weight="700" letter-spacing="1.3" fill="rgba(18, 21, 31, 0.64)">APPLICATION</text>
   <text x="620" y="474" class="t" font-size="12.8" font-weight="700" letter-spacing="0" fill="#191510">Subject: Analyst internship</text>
-  <line x1="620" y1="484" x2="832" y2="484" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <line x1="620" y1="484" x2="832" y2="484" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="620" y="507" class="t" font-size="13.2" font-weight="400" letter-spacing="0" fill="#191510">Role: Data Analyst Intern.</text>
   <text x="620" y="528" class="t" font-size="13.2" font-weight="400" letter-spacing="0" fill="#191510">Built: Filings Risk Reader</text>
   <line x1="620" y1="532" x2="796" y2="532" stroke="#615031" stroke-width="1.5"/>
@@ -81,13 +81,13 @@
   <text x="832" y="439" class="t" font-size="9.2" font-weight="700" letter-spacing="1" fill="#615031" text-anchor="end">SHORT · FACTUAL</text>
 
   <rect x="885" y="428" width="244" height="162" fill="#000000" fill-opacity="0.32"/><rect x="878" y="420" width="244" height="162" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
-  <text x="894" y="442" class="t" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="rgba(25,21,16,0.64)">10 WARM CONVERSATIONS</text>
+  <text x="894" y="442" class="t" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="rgba(18, 21, 31, 0.64)">10 WARM CONVERSATIONS</text>
   <circle cx="901" cy="479" r="3.9" fill="#615031"/><circle cx="914.7" cy="479" r="3.9" fill="#615031"/><circle cx="928.4" cy="479" r="3.9" fill="#615031"/><circle cx="942.1" cy="479" r="3.9" fill="#615031"/><circle cx="955.8" cy="479" r="3.9" fill="#615031"/><circle cx="969.5" cy="479" r="3.9" fill="#615031"/><circle cx="983.2" cy="479" r="3.9" fill="#615031"/><circle cx="996.9" cy="479" r="3.9" fill="#615031"/><circle cx="1010.6" cy="479" r="3.9" fill="#615031"/><circle cx="1024.3" cy="479" r="3.9" fill="#615031"/>
-  <line x1="894" y1="496" x2="1106" y2="496" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
-  <text x="894" y="518" class="t" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="rgba(25,21,16,0.42)">100 COLD APPLICATIONS</text>
+  <line x1="894" y1="496" x2="1106" y2="496" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
+  <text x="894" y="518" class="t" font-size="9.8" font-weight="700" letter-spacing="1.2" fill="rgba(18, 21, 31, 0.42)">100 COLD APPLICATIONS</text>
   <circle cx="900.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="910.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="921.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="931.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="942.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="952.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="963.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="973.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="984.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="994.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1005.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1015.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1026.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1036.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1047.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1057.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1068.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1078.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1089.0" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1099.5" cy="530" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="900.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="910.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="921.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="931.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="942.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="952.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="963.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="973.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="984.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="994.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1005.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1015.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1026.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1036.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1047.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1057.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1068.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1078.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1089.0" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1099.5" cy="541" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="900.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="910.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="921.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="931.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="942.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="952.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="963.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="973.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="984.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="994.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1005.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1015.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1026.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1036.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1047.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1057.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1068.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1078.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1089.0" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1099.5" cy="552" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="900.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="910.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="921.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="931.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="942.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="952.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="963.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="973.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="984.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="994.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1005.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1015.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1026.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1036.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1047.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1057.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1068.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1078.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1089.0" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1099.5" cy="563" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="900.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="910.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="921.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="931.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="942.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="952.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="963.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="973.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="984.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="994.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1005.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1015.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1026.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1036.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1047.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1057.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1068.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1078.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1089.0" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/><circle cx="1099.5" cy="574" r="2.15" fill="#191510" fill-opacity="0.26"/>
-  <text x="178" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">A role that exists at companies</text><text x="178" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">you can actually name.</text><text x="452" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">Live URL, public repo, 150-word</text><text x="452" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">write-up for each.</text><text x="726" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">One line each: the role, the</text><text x="726" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">proof, and why this company.</text><text x="1000" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">Warm conversations are worth</text><text x="1000" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">more than cold applications.</text>
+  <text x="178" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">A role that exists at companies</text><text x="178" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">you can actually name.</text><text x="452" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">Live URL, public repo, 150-word</text><text x="452" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">write-up for each.</text><text x="726" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">One line each: the role, the</text><text x="726" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">proof, and why this company.</text><text x="1000" y="608" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">Warm conversations are worth</text><text x="1000" y="630" class="t" font-size="15" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">more than cold applications.</text>
 
-  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.72)">LIVE URL · PUBLIC REPOSITORY · SHORT WRITE-UP</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(244,236,220,0.72)" text-anchor="end">THE CODING COMPANY</text>
+  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.72)">LIVE URL · PUBLIC REPOSITORY · SHORT WRITE-UP</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(220, 229, 255, 0.72)" text-anchor="end">THE CODING COMPANY</text>
 </svg>

@@ -10,9 +10,9 @@
 (function () {
   var LEVEL_COLORS = {
     Foundation: '#c9c9c9',
-    Practitioner: '#3096FF',
+    Practitioner: '#7C96FF',
     Strategist: '#9b86ff',
-    Executive: '#e8b84b'
+    Executive: '#8AA4FF'
   };
 
   /* Two letters where a role has two words ("Financial Analyst" → FA),

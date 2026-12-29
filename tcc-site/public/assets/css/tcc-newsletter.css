@@ -8,16 +8,16 @@
 
 :root {
   --nl-bg: var(--tcc-canvas, #000000);
-  --nl-surface: var(--tcc-surface, #0a0a0a);
+  --nl-surface: var(--tcc-surface, #12151D);
   --nl-surface-2: var(--tcc-surface-2, #101010);
   --nl-ink: var(--tcc-ink, #ffffff);
   --nl-ink-2: var(--tcc-ink-2, rgba(255, 255, 255, 0.72));
   --nl-ink-3: var(--tcc-ink-3, rgba(255, 255, 255, 0.55));
   --nl-line: var(--tcc-line, rgba(255, 255, 255, 0.12));
   --nl-line-strong: var(--tcc-line-strong, rgba(255, 255, 255, 0.4));
-  --nl-gold: #7FB4FF;
-  --nl-gold-soft: rgba(48, 150, 255, 0.14);
-  --nl-gold-line: rgba(48, 150, 255, 0.36);
+  --nl-gold: #8AA4FF;
+  --nl-gold-soft: rgba(124, 150, 255, 0.14);
+  --nl-gold-line: rgba(124, 150, 255, 0.36);
 }
 
 *,
@@ -28,7 +28,7 @@ html { scroll-behavior: auto }
 
 body.tcc-has-shell {
   background:
-    radial-gradient(70% 520px at 18% -80px, rgba(0, 100, 255, 0.14), transparent 70%),
+    radial-gradient(70% 520px at 18% -80px, rgba(91, 124, 250, 0.14), transparent 70%),
     var(--nl-bg);
   color: var(--nl-ink);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -106,7 +106,7 @@ body.tcc-has-shell {
 .nl-h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.012em; margin: 0 0 8px; color: var(--nl-ink); }
 .nl-p { color: var(--nl-ink-2); margin: 0 0 16px; }
 .nl-p strong { color: var(--nl-ink); font-weight: 600; }
-.nl-link { color: var(--nl-gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(48, 150, 255, 0.4); }
+.nl-link { color: var(--nl-gold); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(124, 150, 255, 0.4); }
 .nl-link:hover { text-decoration-color: var(--nl-gold); }
 
 .nl-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
@@ -140,7 +140,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   align-items: center;
   border: 1px solid var(--nl-gold-line);
   background:
-    radial-gradient(80% 120% at 100% 0%, rgba(48, 150, 255, 0.14), transparent 60%),
+    radial-gradient(80% 120% at 100% 0%, rgba(124, 150, 255, 0.14), transparent 60%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
   border-radius: 22px;
   padding: 28px;
@@ -176,7 +176,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
 .nl-subscribe {
   border: 1px solid var(--nl-gold-line);
   background:
-    radial-gradient(70% 130% at 0% 0%, rgba(48, 150, 255, 0.13), transparent 58%),
+    radial-gradient(70% 130% at 0% 0%, rgba(124, 150, 255, 0.13), transparent 58%),
     var(--nl-surface);
   border-radius: 22px;
   padding: 30px;
@@ -230,7 +230,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   white-space: nowrap;
   transition: transform 0.16s ease, background 0.16s ease, opacity 0.16s ease;
 }
-.nl-btn:hover { background: #f2d985; transform: translateY(-1px); }
+.nl-btn:hover { background: #8AA4FF; transform: translateY(-1px); }
 .nl-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 .nl-btn.ghost { background: transparent; color: var(--nl-ink); border-color: var(--nl-line-strong); }
 .nl-btn.ghost:hover { background: rgba(255, 255, 255, 0.07); }
@@ -306,7 +306,7 @@ a.nl-card:focus-visible { outline: 2px solid var(--nl-gold); outline-offset: 3px
   padding: 20px 22px;
   background: rgba(255, 255, 255, 0.025);
 }
-.nl-compare .after { border-color: var(--nl-gold-line); background: rgba(48, 150, 255, 0.06); }
+.nl-compare .after { border-color: var(--nl-gold-line); background: rgba(124, 150, 255, 0.06); }
 .nl-compare .tagline {
   font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
   font-size: 10px;

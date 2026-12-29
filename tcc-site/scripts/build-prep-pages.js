@@ -234,12 +234,12 @@ const PREP_CSS = `
       /* ═══ TCC PREP+ ═══ */
       .skip-link { position: absolute; left: -999px; top: 0; z-index: 2000; background: #fff; color: #000; padding: 10px 16px; border-radius: 0 0 10px 0; font-weight: 600; }
       .skip-link:focus { left: 0; }
-      .prep-hero { position: relative; padding: 128px 24px 56px; overflow: hidden; background: radial-gradient(120% 120% at 50% 0%, rgba(0, 100, 255,0.14) 0%, rgba(0,0,0,0) 62%); }
+      .prep-hero { position: relative; padding: 128px 24px 56px; overflow: hidden; background: radial-gradient(120% 120% at 50% 0%, rgba(91, 124, 250,0.14) 0%, rgba(0,0,0,0) 62%); }
       @media (min-width: 768px) { .prep-hero { padding: 150px 40px 72px; } }
       .prep-hero-in { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; }
       .prep-hero .grid-bg { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(80% 70% at 50% 0%, #000 0%, transparent 75%); -webkit-mask-image: radial-gradient(80% 70% at 50% 0%, #000 0%, transparent 75%); }
       .prep-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 9px 20px; margin-bottom: 26px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
-      .prep-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: #3096FF; animation: pulse 1.6s ease-in-out infinite; }
+      .prep-pill .dot { width: 8px; height: 8px; border-radius: 999px; background: #7C96FF; animation: pulse 1.6s ease-in-out infinite; }
       .prep-h1 { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; font-size: clamp(36px, 5.6vw, 72px); color: #fff; max-width: 20em; }
       .prep-h1 .accent { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
       .prep-sub { margin-top: 22px; color: rgba(255,255,255,0.58); font-size: clamp(16px, 1.7vw, 19px); max-width: 60em; line-height: 1.65; }
@@ -257,18 +257,18 @@ const PREP_CSS = `
       .prep-card .pc-eyebrow { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
       .prep-card .pc-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
       .prep-card .pc-desc { color: rgba(255,255,255,0.56); font-size: 14.5px; line-height: 1.65; }
-      .prep-card .pc-meta { margin-top: auto; padding-top: 10px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #7FB4FF; }
-      a.prep-card:hover { border-color: rgba(48, 150, 255,0.5); background: rgba(255,255,255,0.06); }
+      .prep-card .pc-meta { margin-top: auto; padding-top: 10px; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #8AA4FF; }
+      a.prep-card:hover { border-color: rgba(124, 150, 255,0.5); background: rgba(255,255,255,0.06); }
 
       .prep-list { display: grid; gap: 14px; margin-top: 36px; }
       .prep-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; padding: 22px 26px; }
       .prep-row .pr-name { font-weight: 700; font-size: 17px; color: #fff; letter-spacing: -0.01em; }
       .prep-row .pr-note { color: rgba(255,255,255,0.56); font-size: 14.5px; line-height: 1.6; flex: 1 1 320px; }
-      .prep-row .pr-link { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; color: #7FB4FF; white-space: nowrap; }
-      .prep-row:hover { border-color: rgba(48, 150, 255,0.45); }
+      .prep-row .pr-link { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; letter-spacing: 0.08em; color: #8AA4FF; white-space: nowrap; }
+      .prep-row:hover { border-color: rgba(124, 150, 255,0.45); }
 
       .tag { display: inline-block; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); color: rgba(255,255,255,0.66); }
-      .tag.high { border-color: rgba(0, 100, 255,0.5); color: #7FB4FF; }
+      .tag.high { border-color: rgba(91, 124, 250,0.5); color: #8AA4FF; }
       .tag.med { border-color: rgba(255,255,255,0.2); }
       .tag.easy { border-color: rgba(63,220,140,0.45); color: #6fe0a4; }
       .tag.hard { border-color: rgba(255,120,120,0.45); color: #ff9a9a; }
@@ -282,7 +282,7 @@ const PREP_CSS = `
       .qa-opts li { color: rgba(255,255,255,0.68); font-size: 15px; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; }
       .qa-opts li.correct { border-color: rgba(63,220,140,0.5); color: #9ff0c4; background: rgba(63,220,140,0.06); }
       .qa-opts li .ol { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; color: rgba(255,255,255,0.4); margin-right: 8px; }
-      .qa-explain { margin-top: 16px; margin-left: 30px; padding: 16px 18px; border-left: 2px solid rgba(0, 100, 255,0.5); background: rgba(0, 100, 255,0.06); border-radius: 0 12px 12px 0; color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.7; }
+      .qa-explain { margin-top: 16px; margin-left: 30px; padding: 16px 18px; border-left: 2px solid rgba(91, 124, 250,0.5); background: rgba(91, 124, 250,0.06); border-radius: 0 12px 12px 0; color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.7; }
       .qa-explain strong { color: #fff; }
       .qa-answer { margin-top: 16px; margin-left: 30px; color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.7; }
       .qa-answer .lbl { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); display: block; margin-bottom: 6px; }
@@ -290,17 +290,17 @@ const PREP_CSS = `
       .qa-hint .lbl { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); display: block; margin-bottom: 6px; }
       .concept-list { margin-top: 24px; display: grid; gap: 10px; max-width: 900px; list-style: none; }
       .concept-list li { padding-left: 26px; position: relative; color: rgba(255,255,255,0.62); font-size: 15.5px; line-height: 1.6; }
-      .concept-list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; border-radius: 999px; background: #7FB4FF; }
+      .concept-list li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; border-radius: 999px; background: #8AA4FF; }
 
       .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 34px; }
       .tile { padding: 22px 20px; text-align: center; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; background: rgba(255,255,255,0.03); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; color: #fff; transition: all 0.3s; }
-      .tile:hover { border-color: rgba(48, 150, 255,0.5); background: rgba(255,255,255,0.06); }
+      .tile:hover { border-color: rgba(124, 150, 255,0.5); background: rgba(255,255,255,0.06); }
       .tile .t-sector { display: block; font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.42); margin-top: 6px; font-weight: 400; }
 
       /* ── company logo-card grid ── */
       .logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-top: 34px; }
       .logo-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1px solid rgba(255,255,255,0.09); border-radius: 18px; background: rgba(255,255,255,0.03); transition: transform 0.25s, border-color 0.25s, background 0.25s; }
-      .logo-card:hover { transform: translateY(-4px); border-color: rgba(48, 150, 255,0.45); background: rgba(255,255,255,0.055); }
+      .logo-card:hover { transform: translateY(-4px); border-color: rgba(124, 150, 255,0.45); background: rgba(255,255,255,0.055); }
       .logo-tile { display: flex; align-items: center; justify-content: center; height: 74px; border-radius: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
       .logo-word { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: 0.02em; font-size: 22px; line-height: 1; }
       .logo-tile img { max-height: 42px; max-width: 82%; object-fit: contain; }
@@ -313,7 +313,7 @@ const PREP_CSS = `
       /* ── year papers ── */
       .year-row { display: grid; gap: 12px; margin-top: 26px; }
       .year-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px 20px; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; background: rgba(255,255,255,0.03); transition: border-color 0.2s, background 0.2s; }
-      .year-card:hover { border-color: rgba(48, 150, 255,0.45); background: rgba(255,255,255,0.055); }
+      .year-card:hover { border-color: rgba(124, 150, 255,0.45); background: rgba(255,255,255,0.055); }
       .year-card .yc-y { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 30px; line-height: 1; color: #fff; min-width: 92px; }
       .year-card .yc-info { flex: 1 1 240px; }
       .year-card .yc-info .t { font-size: 15px; color: #fff; font-weight: 600; }
@@ -329,18 +329,18 @@ const PREP_CSS = `
       .ref-item .rb { font-size: 15px; font-weight: 700; color: #fff; }
       .ref-item .rw { font-size: 13.5px; color: rgba(255,255,255,0.66); margin-top: 4px; }
       .ref-item .rn { font-size: 12.5px; color: rgba(255,255,255,0.5); margin-top: 6px; }
-      .ref-item a { color: #7FB4FF; font-size: 13.5px; }
+      .ref-item a { color: #8AA4FF; font-size: 13.5px; }
       .sec-collapse { margin-top: 18px; }
 
       .rounds { list-style: none; display: grid; gap: 10px; margin-top: 22px; max-width: 900px; }
       .rounds li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.72); font-size: 15px; }
-      .rounds li .rn { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: #7FB4FF; flex-shrink: 0; }
+      .rounds li .rn { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 12px; color: #8AA4FF; flex-shrink: 0; }
       .fact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 30px; }
       .fact { padding: 20px 22px; }
       .fact .fk { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
       .fact .fv { color: rgba(255,255,255,0.78); font-size: 15px; line-height: 1.6; }
 
-      .cta-band { margin-top: 56px; padding: 40px 32px; border: 1px solid rgba(0, 100, 255,0.3); border-radius: 22px; background: linear-gradient(180deg, rgba(0, 100, 255,0.1), rgba(0,0,0,0)); text-align: center; }
+      .cta-band { margin-top: 56px; padding: 40px 32px; border: 1px solid rgba(91, 124, 250,0.3); border-radius: 22px; background: linear-gradient(180deg, rgba(91, 124, 250,0.1), rgba(0,0,0,0)); text-align: center; }
       .cta-band h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -0.02em; color: #fff; }
       .cta-band p { color: rgba(255,255,255,0.58); margin-top: 12px; font-size: 16px; }
       .cta-band .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 26px; }
@@ -348,13 +348,13 @@ const PREP_CSS = `
       /* ── mock test player ── */
       .mt-wrap { max-width: 960px; }
       .mt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: rgba(255,255,255,0.04); margin-top: 30px; position: sticky; top: 0; z-index: 40; backdrop-filter: blur(12px); }
-      .mt-timer { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 20px; color: #7FB4FF; letter-spacing: 0.06em; }
+      .mt-timer { font-family: 'Gilroy', 'Inter', system-ui, sans-serif; font-size: 20px; color: #8AA4FF; letter-spacing: 0.06em; }
       .mt-progress { font-size: 14px; color: rgba(255,255,255,0.6); }
       .mt-q { padding: 26px 28px; margin-top: 18px; }
       .mt-opts { list-style: none; display: grid; gap: 10px; margin-top: 18px; }
       .mt-opt { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; transition: all 0.2s; min-height: 48px; }
-      .mt-opt:hover { border-color: rgba(48, 150, 255,0.5); background: rgba(255,255,255,0.04); }
-      .mt-opt input { accent-color: #3096FF; width: 18px; height: 18px; }
+      .mt-opt:hover { border-color: rgba(124, 150, 255,0.5); background: rgba(255,255,255,0.04); }
+      .mt-opt input { accent-color: #7C96FF; width: 18px; height: 18px; }
       .mt-opt .ok { color: rgba(255,255,255,0.82); }
       .mt-opt.correct { border-color: rgba(63,220,140,0.6); background: rgba(63,220,140,0.08); }
       .mt-opt.wrong { border-color: rgba(255,120,120,0.6); background: rgba(255,120,120,0.07); }
@@ -372,8 +372,8 @@ const PREP_CSS = `
 
       .nav-siblings { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
       .nav-siblings a { font-size: 13.5px; padding: 10px 16px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; color: rgba(255,255,255,0.68); }
-      .nav-siblings a:hover { border-color: rgba(48, 150, 255,0.6); color: #fff; }
-      .nav-siblings a.on { border-color: rgba(48, 150, 255,0.6); color: #fff; background: rgba(0, 100, 255,0.1); }
+      .nav-siblings a:hover { border-color: rgba(124, 150, 255,0.6); color: #fff; }
+      .nav-siblings a.on { border-color: rgba(124, 150, 255,0.6); color: #fff; background: rgba(91, 124, 250,0.1); }
 
       .disclaimer { margin-top: 34px; padding: 18px 22px; border: 1px dashed rgba(255,255,255,0.14); border-radius: 14px; color: rgba(255,255,255,0.5); font-size: 13.5px; line-height: 1.7; max-width: 900px; }
 
@@ -413,8 +413,8 @@ const PREP_CSS = `
         border-top: 1px solid rgba(255,255,255,0.06);
         border-bottom: 1px solid rgba(255,255,255,0.06);
         background:
-          radial-gradient(ellipse 55% 70% at 88% 8%, rgba(0, 100, 255,0.12), transparent 70%),
-          linear-gradient(180deg, rgba(0, 100, 255,0.05), rgba(0,0,0,0) 65%);
+          radial-gradient(ellipse 55% 70% at 88% 8%, rgba(91, 124, 250,0.12), transparent 70%),
+          linear-gradient(180deg, rgba(91, 124, 250,0.05), rgba(0,0,0,0) 65%);
       }
       .prep-assess-head { max-width: 780px; margin-bottom: 30px; }
       .prep-assess-head .section-sub { max-width: 48em; }
@@ -424,10 +424,10 @@ const PREP_CSS = `
         gap: clamp(24px, 4vw, 56px);
         align-items: center;
         padding: clamp(24px, 4vw, 44px);
-        border: 1px solid rgba(0, 100, 255,0.28);
+        border: 1px solid rgba(91, 124, 250,0.28);
         border-radius: 24px;
         background:
-          radial-gradient(circle at 88% 12%, rgba(0, 100, 255,0.16), transparent 46%),
+          radial-gradient(circle at 88% 12%, rgba(91, 124, 250,0.16), transparent 46%),
           linear-gradient(150deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018));
         box-shadow: 0 24px 60px rgba(0,0,0,0.28);
       }
@@ -437,10 +437,10 @@ const PREP_CSS = `
         gap: 8px;
         margin-bottom: 16px;
         padding: 6px 12px;
-        border: 1px solid rgba(0, 100, 255,0.3);
+        border: 1px solid rgba(91, 124, 250,0.3);
         border-radius: 999px;
-        background: rgba(0, 100, 255,0.1);
-        color: #7FB4FF;
+        background: rgba(91, 124, 250,0.1);
+        color: #8AA4FF;
         font-family: 'Gilroy', 'Inter', system-ui, sans-serif;
         font-size: 11px;
         font-weight: 600;
@@ -510,10 +510,10 @@ const PREP_CSS = `
         align-items: center;
         gap: 20px;
         padding: 26px 22px;
-        border: 1px solid rgba(0, 100, 255,0.22);
+        border: 1px solid rgba(91, 124, 250,0.22);
         border-radius: 22px;
         background:
-          radial-gradient(circle at 50% 0%, rgba(0, 100, 255,0.12), transparent 58%),
+          radial-gradient(circle at 50% 0%, rgba(91, 124, 250,0.12), transparent 58%),
           rgba(0,0,0,0.22);
       }
       .prep-assess-ring {
@@ -523,8 +523,8 @@ const PREP_CSS = `
         width: 154px;
         height: 154px;
         border-radius: 50%;
-        background: conic-gradient(#F0D78C 0deg, #0064FF 250deg, rgba(255,255,255,0.1) 250deg 360deg);
-        box-shadow: 0 0 34px rgba(0, 100, 255,0.2);
+        background: conic-gradient(#8AA4FF 0deg, #5B7CFA 250deg, rgba(255,255,255,0.1) 250deg 360deg);
+        box-shadow: 0 0 34px rgba(91, 124, 250,0.2);
       }
       .prep-assess-ring::before {
         content: "";
@@ -545,7 +545,7 @@ const PREP_CSS = `
       .prep-assess-ring-in span {
         display: block;
         margin-top: 5px;
-        color: #7FB4FF;
+        color: #8AA4FF;
         font-size: 10.5px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -570,7 +570,7 @@ const PREP_CSS = `
         line-height: 1.4;
       }
       .prep-assess-sections b {
-        color: #7FB4FF;
+        color: #8AA4FF;
         font-weight: 600;
         white-space: nowrap;
       }
@@ -628,7 +628,7 @@ function withAssets(html, url) {
 /* Renders either a real logo file (when the rights-holder supplies one) or a
    typographic wordmark tile. No third-party trademark artwork ships by default. */
 function logoMark(id, name) {
-  const logo = PAPERS.COMPANY_LOGO[id] || { mark: name.slice(0, 5).toUpperCase(), tint: '#7FB4FF' };
+  const logo = PAPERS.COMPANY_LOGO[id] || { mark: name.slice(0, 5).toUpperCase(), tint: '#8AA4FF' };
   if (logo.file) {
     return `<span class="logo-tile"><img src="ASSET_PREFIX${esc(logo.file)}" alt="${esc(name)} logo" loading="lazy" width="160" height="42" /></span>`;
   }

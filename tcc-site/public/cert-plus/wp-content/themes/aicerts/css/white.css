@@ -1,13 +1,13 @@
 root {
-  --primary-color: #0064FF;
-  --secondary-color: #0064FF;
+  --primary-color: #5B7CFA;
+  --secondary-color: #5B7CFA;
   --body-font-color: #000000;
   --light-gray-color: #F3F4F6;
   --light-gray-color1: #e4e4e4;
   --black-color: #000000;
   --white-color: #ffffff;
   --darkgrey-color: #F3F3F3;
-  --hover-color: #0057DE;
+  --hover-color: #4A6AE6;
 }
 
 body{
@@ -930,7 +930,7 @@ section.tenx-banner { background: linear-gradient(270deg, rgba(0, 0, 0, 0.00) 0.
 .UCCard, .LCCard, .CCCard {background: var(--light-primary);border-color: var(--primary-color);}
 .rCertiCard a {color: var(--pure-black);background: var(--white-color);}
 .Qcard {color: var(--pure-black);background: var(--white-color);}
-.RoardCard h2{background: #0064FF1c;}
+.RoardCard h2{background: #5B7CFA1c;}
 @media (max-width: 991.5px){
   .rCertiWrapper, .RoardCard h2{background: var(--light-primary);}
   .UCCard, .LCCard, .CCCard{background: transparent;}
@@ -946,7 +946,7 @@ section.tenx-banner { background: linear-gradient(270deg, rgba(0, 0, 0, 0.00) 0.
     position: absolute;
     inset: 0;
     padding: 2px; /* Thickness of border */
-    background: linear-gradient(270deg, #0064FF 0%, #FAF59E 48.9%, #0064FF 99.8%);
+    background: linear-gradient(270deg, #5B7CFA 0%, #DCE5FF 48.9%, #5B7CFA 99.8%);
     border-radius: 10px;
     z-index: -1;
     mask: 
@@ -999,7 +999,7 @@ section.tenx-banner { background: linear-gradient(270deg, rgba(0, 0, 0, 0.00) 0.
 /* ======================================= New Home V4 ======================================= */
 .HomeSlideshow {background: linear-gradient(98deg, #FFF 36.58%, #CCC 113.56%);}
 .Subscribe{background:var(--light-primary);}
-.MyCertiCard{ background: radial-gradient(126.03% 138.68% at 97.96% 1.84%, #FDF9F0 37.5%, #FFF 100%);border-color:#FFCC30;}
+.MyCertiCard{ background: radial-gradient(126.03% 138.68% at 97.96% 1.84%, #FDF9F0 37.5%, #FFF 100%);border-color:#8AA4FF;}
 .h4_partners_logo{background: var(--light-gray-color);border: none;}
 .h4_happy_to_help { background: var(--light-primary); }
 .h4_happy_to_help .happy_to_help_content h2, .h4_happy_to_help .happy_to_help_content p { color: var(--pure-black); }
@@ -1011,7 +1011,7 @@ section.tenx-banner { background: linear-gradient(270deg, rgba(0, 0, 0, 0.00) 0.
 .h4_aicerts_vbanner {background: transparent;}
 .h4_aicerts_lab {background: var(--light-gray-color);border-bottom: none;}
 .h4_why_ai_certs {background: rgba(253, 249, 240, 0.80) !important;}
-.h4_why_ai_certs .h2_why_ai_certs_box .h2_why_innerCard { border-radius: 10px; border: 1px solid var(--new-golden-grad, #FFCC30); background: radial-gradient(126.03% 138.68% at 97.96% 1.84%, #FDF9F0 37.5%, #FFF 100%); box-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.25); padding: 30px; height: 100%; }
+.h4_why_ai_certs .h2_why_ai_certs_box .h2_why_innerCard { border-radius: 10px; border: 1px solid var(--new-golden-grad, #8AA4FF); background: radial-gradient(126.03% 138.68% at 97.96% 1.84%, #FDF9F0 37.5%, #FFF 100%); box-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.25); padding: 30px; height: 100%; }
 .h4_why_ai_certs .h2_why_ai_certs_box h4, .h4_why_ai_certs .h2_why_ai_certs_box p {color: var(--black-color);}
 .h4_why_ai_certs .h2_why_ai_certs_box img{filter: brightness(0) saturate(100%) invert(69%) sepia(74%) saturate(437%) hue-rotate(2deg) brightness(89%) contrast(84%);}
 .h4_why_ai_certs .owl-carousel .owl-stage-outer{padding: 20px;}
@@ -1032,7 +1032,7 @@ New Home UI Bug Fixed
 /* ======================================= Vendor Page ======================================= */
 .white_theme + .hline {background: var(--pure-black);}
 .YCPath {border-color: #BFC0C2;background: var(--grey-color-90);}
-.YCStep {border-color:#BFC0C2;background: #0064FF;}
+.YCStep {border-color:#BFC0C2;background: #5B7CFA;}
 .PartnerWithAICERTs {background: var(--grey-color-90);}
 .BetterIconText{border-color: #BFC0C2;}
 @media (max-width:992.5px){.banner-out-hide{display: none;}}
@@ -1068,7 +1068,7 @@ New Home UI Bug Fixed
 .gtia-banner .video-banner-cnt p{color: var(--black-color);}
 .PointList li::before{background:var(--black-color);}
 .FYBest{background-color: var(--white-color);}
-.FYBest:hover {background: radial-gradient(126.03% 138.68% at 97.96% 1.84%, #FDF9F0 37.5%, #FFF 100%);border-color: #FFCC30;}
+.FYBest:hover {background: radial-gradient(126.03% 138.68% at 97.96% 1.84%, #FDF9F0 37.5%, #FFF 100%);border-color: #8AA4FF;}
 
 /* ======================================= About US VV ======================================= */
 .RealCard{border-color: var(--primary-color);background: var(--white-color)}
@@ -1172,20 +1172,20 @@ New Home UI Bug Fixed
 
 
 /* ======================================= Training Location ======================================= */
-.CertiHeroImageText { background: linear-gradient( 0deg, rgba(0, 100, 255, 0.80) 22.52%, var(--white-color) 112.24%);}
+.CertiHeroImageText { background: linear-gradient( 0deg, rgba(91, 124, 250, 0.80) 22.52%, var(--white-color) 112.24%);}
 .invert-bw { filter: invert(0);}
 .MapCard{background: var(--white-color);}
-.BenefitCard{border-color: #D0A931; background: #FBFBFB;}
+.BenefitCard{border-color: #7C96FF; background: #FBFBFB;}
 .PreCard h3, .ReqItem{border-color: #B0B0B0;}
 .PreCard, .EDCard, .ToolCard{background: var(--white-color);}
 .EOCard{background: var(--light-gray-color);}
-.COCard{border-color: rgba(0, 100, 255, 0.80);background:var(--white-color);}
+.COCard{border-color: rgba(91, 124, 250, 0.80);background:var(--white-color);}
 .NewFaqStyle1 .accordion-button, .NewFaqStyle1 .accordion-button:hover, .NewFaqStyle1 .accordion-collapse{background:var(--white-color);color:var(--pure-black);}
 .NewFaqStyle1 .accordion-button:after{filter: invert(0);}
 
 /* ======================================= Mobile Promotional ======================================= */
 .page-template-tpl-mobile-promotional{background: #F6F6F6;}
-.UnlockHeroImageText {background: linear-gradient(175deg, #F5F5F5 35.02%, rgba(0, 100, 255, 0.50) 103.91%);}
+.UnlockHeroImageText {background: linear-gradient(175deg, #F5F5F5 35.02%, rgba(91, 124, 250, 0.50) 103.91%);}
 .mobileapp_section{background:#FDF9F0;}
 .AICERTsMobileAppScreen, .AppSuccessCard, .BenefitItem{background:var(--white-color);}
 .BenefitsOfAiApp {background-color: #212121;}
@@ -1197,13 +1197,13 @@ New Home UI Bug Fixed
 .ShapeCard {border-color:#BFC0C2;}
 .ShapeCard img, .Self-Paced img, .CardIcon img{filter: invert(0);}
 .ExploreCard, .ExecutiveDetails{border-color:#D1D5DB;background:var(--white-color);}
-.OutcomeBox{border-color:rgba(0, 100, 255, 0.50);background:var(--light-primary);}
+.OutcomeBox{border-color:rgba(91, 124, 250, 0.50);background:var(--light-primary);}
 .GrowthCard{background:var(--white-color);border-color: var(--primary-color);}
 .IconWithTextCard, .Box-ShadowCard{border-color:#BFC0C2;}
 .CardIcon{background-color: #FDFDFD;}
 
 /* ======================================= Advisory Board V4 ======================================= */
-.linear-gradient-golden-gray{background: linear-gradient(1deg, #F4F4F4 -2.7%, #FFE5B9 221.56%);}
+.linear-gradient-golden-gray{background: linear-gradient(1deg, #F4F4F4 -2.7%, #DCE5FF 221.56%);}
 .InitiativesCard{background-color: #FAFAFA;border-color:#E3E3E3;}
 .CIcardIcon{background-color: #FFF8E2;border-color:#E3E3E3;}
 .CurrentInitiatives{background: #F4F4F4; margin-bottom: 50px;}
@@ -1216,9 +1216,9 @@ New Home UI Bug Fixed
 .FeedbackSurvey .option{background:var(--white-color);border-color: var(--primary-color);}
 .form-card{background:var(--white-color);}
 .QuizCover2 .input-group-text, .QuizCover2 .form-control {background:var(--white-color);border-color: #EAE8E8;}
-.option.selected{background: #fffaf0;}
+.option.selected{background: #F2F4F8;}
 .QuizCover5 .form-control{background: #F3F3F3;border-color: #BFC0C2;color:#2A2E36;}
-.step .option.selected{background: #0064FF29;}
+.step .option.selected{background: #5B7CFA29;}
 .QuizCover2 .form-control{color: var(--pure-black);}
 /* ======================================= ATP Feedback Survey ======================================= */
 .feedback-atp-form { background: #FCFBF8; }
@@ -1285,7 +1285,7 @@ New Home UI Bug Fixed
   background-color:var(--Floral-White, #FDF9F0);
 }
 .Form-b2b-mainpage .form-container{background: var(--Grey-90, #F3F3F3);}
-.skill-card-link a:hover{color:#0064FF !important;}
+.skill-card-link a:hover{color:#5B7CFA !important;}
 /* ======================================= TakeQuizBox Section Homepage ======================================= */
 .HomeTakeQuiz{background: var(--light-gray-color);}
 
@@ -1306,7 +1306,7 @@ New Home UI Bug Fixed
 .core-feature-wrapper{background-color: transparent;}
 /* .ai-cert-path-wrapper .ai-cert-card .icon-box{background-color:  var(--secondary-color);} */
 
-.enterprise-card .r2 .badge-list li{background-color: #0064FF33;color: var(--black-color-70);}
+.enterprise-card .r2 .badge-list li{background-color: #5B7CFA33;color: var(--black-color-70);}
 .upskill-team-wrapper{background-color: var(--light-primary);}
 
 .filter-sidebar .accordion-button{color: #171A24;}
@@ -1319,24 +1319,24 @@ New Home UI Bug Fixed
 .roadmap-v3-wrapper .certification-box-row .certification-card, .roadmap-v3-wrapper .filter-box {background-color: var(--white-color);}
 .roadmap-v3-wrapper .label-title {color: #000;}
 .roadmap-v3-wrapper .certification-box-row .certification-card {border-color: #ccc #ccc #ccc #3C83F6;}
-.roadmap-v3-wrapper .certification-box-row .certification-card:nth-child(2){border-color: #ccc #ccc #ccc #0064FF;}
+.roadmap-v3-wrapper .certification-box-row .certification-card:nth-child(2){border-color: #ccc #ccc #ccc #5B7CFA;}
 .roadmap-v3-wrapper .filter-box {border-color:#ccc;}
 
-.roadmap-v3-wrapper .RoardCard {background:#0064FF1A; border-color:#ccc;}
+.roadmap-v3-wrapper .RoardCard {background:#5B7CFA1A; border-color:#ccc;}
 
 /* ======================================= Learning Experience Page Css ======================================= */
 
 .learning-exp-banner{background-image: url(../images/learning-experience-bcg.jpg);}
 
-.our-progress-section .card .icon-box{background: #0064FF1A;}
+.our-progress-section .card .icon-box{background: #5B7CFA1A;}
 
 .ongoing-card-section{background-color: #F9F9F9;}
-.ongoing-card-section .ongoing-box{border: 1px solid #0064FF;}
+.ongoing-card-section .ongoing-box{border: 1px solid #5B7CFA;}
 
-.conformance-report-section .download-box{border: 1px solid #0064FF; background-color: transparent;}
-.conformance-report-section .download-box .download-btn{background-color: #0064FF;color: #ffffff;}
+.conformance-report-section .download-box{border: 1px solid #5B7CFA; background-color: transparent;}
+.conformance-report-section .download-box .download-btn{background-color: #5B7CFA;color: #ffffff;}
 .conformance-report-section .download-box .file-name{color: #5B5A5F;}
 
 .feedback-section .feedback-content{  border: 1px solid #E5E5E5;}
-.feedback-section .feedback-content .left-part{background-color: #0064FF;}
+.feedback-section .feedback-content .left-part{background-color: #5B7CFA;}
 .feedback-section .feedback-content .right-part .inner-card{background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);}

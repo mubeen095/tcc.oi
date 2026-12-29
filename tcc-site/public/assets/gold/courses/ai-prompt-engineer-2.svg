@@ -7,28 +7,28 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="675" fill="#13120e"/>
-  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
+  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
   <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#A3B49B">DEVELOPMENT</text>
-  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">PX-101  ·  STRATEGIST</text>
-  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">PX-101  ·  STRATEGIST</text>
+  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
   <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#A3B49B">ROLE TRACK / PROMPT ENGINEER</text>
-  <text x="56" y="242" class="s" font-size="70" fill="#F4ECDC">Advanced Prompt</text><text x="56" y="305" class="s" font-size="70" fill="#F4ECDC"><tspan font-style="italic">Engineering</tspan></text>
-  <text x="56" y="355" class="t" font-size="29" fill="rgba(244,236,220,0.7)">Design context, tools and prompt</text><text x="56" y="393" class="t" font-size="29" fill="rgba(244,236,220,0.7)">systems for complex products.</text>
+  <text x="56" y="242" class="s" font-size="70" fill="#E8EDFF">Advanced Prompt</text><text x="56" y="305" class="s" font-size="70" fill="#E8EDFF"><tspan font-style="italic">Engineering</tspan></text>
+  <text x="56" y="355" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">Design context, tools and prompt</text><text x="56" y="393" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">systems for complex products.</text>
 
-  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">LEVEL 03 / 04</text>
-  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#A3B49B" fill-opacity="0.4" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#A3B49B" fill-opacity="0.4" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="#A3B49B" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">LEVEL 03 / 04</text>
+  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#A3B49B" fill-opacity="0.4" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#A3B49B" fill-opacity="0.4" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="#A3B49B" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
 
-  <rect x="590" y="100" width="554" height="492" fill="#1d1c17" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <rect x="590" y="100" width="554" height="492" fill="#1d1c17" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
   <rect x="590" y="100" width="554" height="2" fill="#A3B49B"/>
   <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#A3B49B">CURRICULUM / CODE OUTLINE</text>
-  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(244,236,220,0.47)">/curriculum/ai-prompt-engineer-2</text>
-  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <line x1="640" y1="204" x2="640" y2="540" stroke="rgba(244,236,220,0.14)" stroke-width="1"/><text x="616" y="218" class="m" font-size="17" fill="#A3B49B">01</text><text x="666" y="218" class="t" font-size="27" fill="#F4ECDC">AI Systems &amp; Solution</text><text x="666" y="249" class="t" font-size="27" fill="#F4ECDC">Architecture</text><text x="616" y="291" class="m" font-size="17" fill="#A3B49B">02</text><text x="666" y="291" class="t" font-size="27" fill="#F4ECDC">Agents, RAG &amp; Integration</text><text x="666" y="322" class="t" font-size="27" fill="#F4ECDC">Patterns</text><text x="616" y="364" class="m" font-size="17" fill="#A3B49B">03</text><text x="666" y="364" class="t" font-size="27" fill="#F4ECDC">AI Governance, Compliance &amp;</text><text x="666" y="395" class="t" font-size="27" fill="#F4ECDC">Evaluation</text><text x="616" y="437" class="m" font-size="17" fill="#A3B49B">04</text><text x="666" y="437" class="t" font-size="27" fill="#F4ECDC">AI Economics: Cost, ROI &amp;</text><text x="666" y="468" class="t" font-size="27" fill="#F4ECDC">Build-vs-Buy</text><text x="616" y="510" class="m" font-size="17" fill="#A3B49B">05</text><text x="666" y="510" class="t" font-size="27" fill="#F4ECDC">Capstone: AI strategy for a real</text><text x="666" y="541" class="t" font-size="27" fill="#F4ECDC">business unit</text><line x1="616" y1="560" x2="1118" y2="560" stroke="rgba(244,236,220,0.14)" stroke-width="1"/><text x="616" y="582" class="m" font-size="15" fill="rgba(244,236,220,0.47)">5 modules  ·  50 TO 60 HOURS</text>
+  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(220, 229, 255, 0.47)">/curriculum/ai-prompt-engineer-2</text>
+  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <line x1="640" y1="204" x2="640" y2="540" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/><text x="616" y="218" class="m" font-size="17" fill="#A3B49B">01</text><text x="666" y="218" class="t" font-size="27" fill="#E8EDFF">AI Systems &amp; Solution</text><text x="666" y="249" class="t" font-size="27" fill="#E8EDFF">Architecture</text><text x="616" y="291" class="m" font-size="17" fill="#A3B49B">02</text><text x="666" y="291" class="t" font-size="27" fill="#E8EDFF">Agents, RAG &amp; Integration</text><text x="666" y="322" class="t" font-size="27" fill="#E8EDFF">Patterns</text><text x="616" y="364" class="m" font-size="17" fill="#A3B49B">03</text><text x="666" y="364" class="t" font-size="27" fill="#E8EDFF">AI Governance, Compliance &amp;</text><text x="666" y="395" class="t" font-size="27" fill="#E8EDFF">Evaluation</text><text x="616" y="437" class="m" font-size="17" fill="#A3B49B">04</text><text x="666" y="437" class="t" font-size="27" fill="#E8EDFF">AI Economics: Cost, ROI &amp;</text><text x="666" y="468" class="t" font-size="27" fill="#E8EDFF">Build-vs-Buy</text><text x="616" y="510" class="m" font-size="17" fill="#A3B49B">05</text><text x="666" y="510" class="t" font-size="27" fill="#E8EDFF">Capstone: AI strategy for a real</text><text x="666" y="541" class="t" font-size="27" fill="#E8EDFF">business unit</text><line x1="616" y1="560" x2="1118" y2="560" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/><text x="616" y="582" class="m" font-size="15" fill="rgba(220, 229, 255, 0.47)">5 modules  ·  50 TO 60 HOURS</text>
 
-  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">5 MODULES  ·  50 TO 60 HOURS</text>
-  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
+  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">5 MODULES  ·  50 TO 60 HOURS</text>
+  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
 </svg>

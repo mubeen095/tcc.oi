@@ -23,45 +23,44 @@
  * ------------------------------------------------------------------------*/
 
 :root {
-  /* The original site rendered native controls in light mode even on the
-     dark theme; keeping that here preserves the dark-mode pixel baseline. */
-  color-scheme: light;
+  /* Obsidian & Sapphire dark system */
+  color-scheme: dark;
 
-  --tcc-canvas: #000000;
-  --tcc-surface: #0a0a0a;
-  --tcc-surface-2: #101010;
-  --tcc-surface-3: #141414;
-  --tcc-ink: #ffffff;
-  --tcc-ink-2: rgba(255, 255, 255, 0.72);
-  --tcc-ink-3: rgba(255, 255, 255, 0.55);
-  --tcc-line: rgba(255, 255, 255, 0.12);
-  --tcc-line-strong: rgba(255, 255, 255, 0.4);
-  --tcc-accent: #0064FF;
+  --tcc-canvas: #0B0D12;
+  --tcc-surface: #12151D;
+  --tcc-surface-2: #1A1E29;
+  --tcc-surface-3: #222735;
+  --tcc-ink: #F2F4F8;
+  --tcc-ink-2: rgba(242, 244, 248, 0.76);
+  --tcc-ink-3: rgba(242, 244, 248, 0.56);
+  --tcc-line: rgba(255, 255, 255, 0.09);
+  --tcc-line-strong: rgba(91, 124, 250, 0.45);
+  --tcc-accent: #5B7CFA;
   --tcc-accent-ink: #ffffff;
-  --tcc-accent-soft: rgba(0, 100, 255, 0.16);
-  --tcc-done: #0064FF;
+  --tcc-accent-soft: rgba(91, 124, 250, 0.16);
+  --tcc-done: #5B7CFA;
   --tcc-done-ink: #ffffff;
-  --tcc-learning: #3a2c0c;
-  --tcc-learning-ink: #dce9ff;
+  --tcc-learning: #1A1F30;
+  --tcc-learning-ink: #E8EDFF;
   --tcc-skip: #141414;
   --tcc-skip-ink: rgba(255, 255, 255, 0.62);
   --tcc-shadow: rgba(0, 0, 0, 0.45);
 
   /* Diagram palette (SVG + swatches) */
-  --rmg-canvas: #070707;
-  --rmg-section-fill: rgba(255, 255, 255, 0.02);
-  --rmg-section-stroke: rgba(255, 255, 255, 0.35);
-  --rmg-topic: #ffffff;
-  --rmg-topic-ink: #0a0a0a;
-  --rmg-subtopic: #101010;
-  --rmg-subtopic-ink: #e6e6e6;
-  --rmg-subtopic-stroke: rgba(255, 255, 255, 0.4);
-  --rmg-button: #ffffff;
-  --rmg-button-ink: #0a0a0a;
-  --rmg-edge: rgba(0, 100, 255, 0.85);
-  --rmg-focus: #3096FF;
-  --rmg-done-border: #7FB4FF;
-  --rmg-learning-border: #7FB4FF;
+  --rmg-canvas: #0B0D12;
+  --rmg-section-fill: rgba(91, 124, 250, 0.03);
+  --rmg-section-stroke: rgba(255, 255, 255, 0.16);
+  --rmg-topic: #5B7CFA;
+  --rmg-topic-ink: #FFFFFF;
+  --rmg-subtopic: #1A1E29;
+  --rmg-subtopic-ink: #E8EDFF;
+  --rmg-subtopic-stroke: rgba(138, 164, 255, 0.35);
+  --rmg-button: #5B7CFA;
+  --rmg-button-ink: #FFFFFF;
+  --rmg-edge: rgba(91, 124, 250, 0.85);
+  --rmg-focus: #7C96FF;
+  --rmg-done-border: #8AA4FF;
+  --rmg-learning-border: #8AA4FF;
   --rmg-skip-border: rgba(255, 255, 255, 0.4);
 }
 
@@ -72,18 +71,18 @@ html[data-theme="light"] {
   --tcc-surface: #ffffff;
   --tcc-surface-2: #f0efec;
   --tcc-surface-3: #e8e6e1;
-  --tcc-ink: #0a0a0a;
+  --tcc-ink: #12151D;
   --tcc-ink-2: #3d3d3d;
   --tcc-ink-3: #5f5f5f;
   --tcc-line: rgba(0, 0, 0, 0.12);
   --tcc-line-strong: rgba(0, 0, 0, 0.42);
-  --tcc-accent: #0064FF;
+  --tcc-accent: #5B7CFA;
   --tcc-accent-ink: #ffffff;
-  --tcc-accent-soft: #E7F1FF;
-  --tcc-done: #0064FF;
+  --tcc-accent-soft: #1B2032;
+  --tcc-done: #5B7CFA;
   --tcc-done-ink: #ffffff;
-  --tcc-learning: #E7F1FF;
-  --tcc-learning-ink: #0a2a5e;
+  --tcc-learning: #1B2032;
+  --tcc-learning-ink: #1A1F30;
   --tcc-skip: #f0efec;
   --tcc-skip-ink: #5f5f5f;
   --tcc-shadow: rgba(0, 0, 0, 0.18);
@@ -92,26 +91,26 @@ html[data-theme="light"] {
   --rmg-section-fill: rgba(0, 0, 0, 0.02);
   --rmg-section-stroke: rgba(0, 0, 0, 0.35);
   --rmg-topic: #ffffff;
-  --rmg-topic-ink: #0a0a0a;
+  --rmg-topic-ink: #12151D;
   --rmg-subtopic: #f0efec;
-  --rmg-subtopic-ink: #1a1a1a;
+  --rmg-subtopic-ink: #F2F4F8;
   --rmg-subtopic-stroke: rgba(0, 0, 0, 0.4);
-  --rmg-button: #0064FF;
+  --rmg-button: #5B7CFA;
   --rmg-button-ink: #ffffff;
-  --rmg-edge: rgba(0, 100, 255, 0.8);
-  --rmg-focus: #0064FF;
-  --rmg-done-border: #0A63EA;
-  --rmg-learning-border: #0064FF;
+  --rmg-edge: rgba(91, 124, 250, 0.8);
+  --rmg-focus: #5B7CFA;
+  --rmg-done-border: #4A6AE6;
+  --rmg-learning-border: #5B7CFA;
   --rmg-skip-border: rgba(0, 0, 0, 0.5);
 
   /* Legacy one-off pages (legal, contact, cert hub) define their own palette
      variables. Re-point them at the light tokens. */
   --bg: #f7f7f5;
-  --ink: #0a0a0a;
+  --ink: #12151D;
   --line: rgba(0, 0, 0, 0.14);
   --muted: #4f4f4f;
   --muted2: #6b6b6b;
-  --accent: #0064FF;
+  --accent: #5B7CFA;
   --panel: #ffffff;
 }
 
@@ -128,12 +127,12 @@ html[data-theme="light"] body {
 /* Plain anchors inherit the browser's dark-scheme link blue otherwise.
    Component rules with classes still override this. */
 a:not([class]) {
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] ::selection {
-  background: rgba(0, 100, 255, 0.2);
-  color: #0a0a0a;
+  background: rgba(91, 124, 250, 0.2);
+  color: #12151D;
 }
 
 html[data-theme="light"] * {
@@ -175,7 +174,7 @@ html[data-theme="light"] .sidebar-link.active {
 }
 
 html[data-theme="light"] .sidebar-link.active {
-  background: radial-gradient(circle at 20% 50%, rgba(0, 100, 255, 0.12), transparent 70%);
+  background: radial-gradient(circle at 20% 50%, rgba(91, 124, 250, 0.12), transparent 70%);
   mask-image: none;
   -webkit-mask-image: none;
 }
@@ -229,8 +228,8 @@ html[data-theme="light"] .mobile-cta:hover,
 html[data-theme="light"] .btn-primary:hover,
 html[data-theme="light"] .btn.primary:hover,
 html[data-theme="light"] .top-cta:hover {
-  background: #0064FF;
-  border-color: #0064FF;
+  background: #5B7CFA;
+  border-color: #5B7CFA;
   color: #ffffff;
 }
 
@@ -322,10 +321,10 @@ html[data-theme="light"] [style*="color: rgba(255,255,255,0)"][style*="color: rg
   color: rgba(255, 255, 255, 0) !important;
 }
 
-html[data-theme="light"] [style*="color:#7FB4FF"],
-html[data-theme="light"] [style*="color: #7FB4FF"],
-html[data-theme="light"] [style*="color:#7FB4FF"] {
-  color: #7FB4FF !important;
+html[data-theme="light"] [style*="color:#8AA4FF"],
+html[data-theme="light"] [style*="color: #8AA4FF"],
+html[data-theme="light"] [style*="color:#8AA4FF"] {
+  color: #8AA4FF !important;
 }
 
 html[data-theme="light"] [style*="color:#4DDF8D"],
@@ -335,10 +334,10 @@ html[data-theme="light"] [style*="color: #4DDF8D"] {
 }
 
 /* White text on an accent-filled inline badge must stay white. */
-html[data-theme="light"] [style*="background:#0064FF"][style*="color:#fff"],
-html[data-theme="light"] [style*="background:#0064FF"][style*="color:#fff"],
-html[data-theme="light"] [style*="background: #0064FF"][style*="color:#fff"],
-html[data-theme="light"] [style*="background: #0064FF"][style*="color:#fff"] {
+html[data-theme="light"] [style*="background:#5B7CFA"][style*="color:#fff"],
+html[data-theme="light"] [style*="background:#5B7CFA"][style*="color:#fff"],
+html[data-theme="light"] [style*="background: #5B7CFA"][style*="color:#fff"],
+html[data-theme="light"] [style*="background: #5B7CFA"][style*="color:#fff"] {
   color: #ffffff !important;
 }
 
@@ -354,10 +353,10 @@ html[data-theme="light"] .terminal [style*="color"] {
 
 html[data-theme="light"] [style*="background:#000000"],
 html[data-theme="light"] [style*="background: #000000"],
-html[data-theme="light"] [style*="background:#000"],
-html[data-theme="light"] [style*="background: #000"],
-html[data-theme="light"] [style*="background:#0a0a0a"],
-html[data-theme="light"] [style*="background: #0a0a0a"] {
+html[data-theme="light"] [style*="background: #0B0D12"],
+html[data-theme="light"] [style*="background: #0B0D12"],
+html[data-theme="light"] [style*="background:#12151D"],
+html[data-theme="light"] [style*="background: #12151D"] {
   background: var(--tcc-surface) !important;
 }
 
@@ -376,7 +375,7 @@ html[data-theme="light"] .bg-\[\#050505\],
 html[data-theme="light"] .bg-\[\#060707\],
 html[data-theme="light"] .bg-\[\#070505\],
 html[data-theme="light"] .bg-\[\#070707\],
-html[data-theme="light"] .bg-\[\#0a0a0a\],
+html[data-theme="light"] .bg-\[\#12151D\],
 html[data-theme="light"] .bg-\[\#000000\],
 html[data-theme="light"] .bg-black {
   background-color: var(--tcc-canvas) !important;
@@ -410,11 +409,11 @@ html[data-theme="light"] .bg-\[\#3c3c3c\] {
 }
 
 /* Navy CTA keeps its white label. */
-html[data-theme="light"] .bg-\[\#3a2c0c\] {
-  background-color: #3a2c0c !important;
+html[data-theme="light"] .bg-\[\#1A1F30\] {
+  background-color: #1A1F30 !important;
 }
 
-html[data-theme="light"] .bg-\[\#3a2c0c\].text-white {
+html[data-theme="light"] .bg-\[\#1A1F30\].text-white {
   color: #ffffff !important;
 }
 
@@ -593,7 +592,7 @@ html[data-theme="light"] .rmg-reset {
 }
 
 html[data-theme="light"] .rmg-reset:hover {
-  color: #7FB4FF;
+  color: #8AA4FF;
   border-color: var(--tcc-accent);
 }
 
@@ -652,7 +651,7 @@ html[data-theme="light"] .rmg-zoom button {
 
 html[data-theme="light"] .rmg-zoom button:hover {
   border-color: var(--tcc-accent);
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .rmg-canvas {
@@ -711,8 +710,8 @@ html[data-theme="light"] .rmg-svg .rmg-button text {
 }
 
 html[data-theme="light"] .rmg-svg .rmg-button:hover rect {
-  fill: #0A63EA;
-  stroke: #0A63EA;
+  fill: #4A6AE6;
+  stroke: #4A6AE6;
 }
 
 html[data-theme="light"] .rmg-svg path[fill="none"] {
@@ -720,8 +719,8 @@ html[data-theme="light"] .rmg-svg path[fill="none"] {
 }
 
 html[data-theme="light"] .rmg-svg .rmg-linksgroup rect {
-  fill: rgba(0, 100, 255, 0.04);
-  stroke: rgba(0, 100, 255, 0.35);
+  fill: rgba(91, 124, 250, 0.04);
+  stroke: rgba(91, 124, 250, 0.35);
 }
 
 /* Status: colour + shape (solid / dashed / dotted) */
@@ -797,7 +796,7 @@ html[data-theme="light"] .rmg-list-phase-head h3 {
 }
 
 html[data-theme="light"] .rmg-list-num {
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .rmg-list-count,
@@ -814,7 +813,7 @@ html[data-theme="light"] .rmg-list-topic {
 html[data-theme="light"] .rmg-list-sub {
   background: var(--tcc-surface-2);
   border-color: rgba(0, 0, 0, 0.32);
-  color: #1a1a1a;
+  color: #F2F4F8;
 }
 
 html[data-theme="light"] .rmg-list-topic[data-status="done"],
@@ -867,7 +866,7 @@ html[data-theme="light"] .rmg-drawer-title {
 }
 
 html[data-theme="light"] .rmg-drawer-kicker {
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .rmg-drawer-phase,
@@ -894,7 +893,7 @@ html[data-theme="light"] .rmg-drawer-close:hover,
 html[data-theme="light"] .rmg-drawer-nav button:hover {
   background: rgba(0, 0, 0, 0.05);
   border-color: var(--tcc-accent);
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .rmg-status button {
@@ -972,7 +971,7 @@ html[data-theme="light"] .tpr-reset {
 }
 
 html[data-theme="light"] .tpr-reset:hover {
-  color: #7FB4FF;
+  color: #8AA4FF;
   border-color: var(--tcc-accent);
 }
 
@@ -1041,7 +1040,7 @@ html[data-theme="light"] .tpr-zoom button {
 
 html[data-theme="light"] .tpr-zoom button:hover {
   border-color: var(--tcc-accent);
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .tpr-canvas {
@@ -1103,8 +1102,8 @@ html[data-theme="light"] .tpr-svg .tpr-button text {
 }
 
 html[data-theme="light"] .tpr-svg .tpr-button:hover rect {
-  fill: #0A63EA;
-  stroke: #0A63EA;
+  fill: #4A6AE6;
+  stroke: #4A6AE6;
 }
 
 html[data-theme="light"] .tpr-svg path[fill="none"] {
@@ -1112,8 +1111,8 @@ html[data-theme="light"] .tpr-svg path[fill="none"] {
 }
 
 html[data-theme="light"] .tpr-svg .tpr-linksgroup rect {
-  fill: rgba(0, 100, 255, 0.04);
-  stroke: rgba(0, 100, 255, 0.35);
+  fill: rgba(91, 124, 250, 0.04);
+  stroke: rgba(91, 124, 250, 0.35);
 }
 
 html[data-theme="light"] .tpr-svg .tpr-node[data-status="done"] rect {
@@ -1186,7 +1185,7 @@ html[data-theme="light"] .tpr-step-title {
 }
 
 html[data-theme="light"] .tpr-step-num {
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .tpr-step-count,
@@ -1203,7 +1202,7 @@ html[data-theme="light"] .tpr-step-topic {
 html[data-theme="light"] .tpr-step-sub {
   background: var(--tcc-surface-2);
   border-color: rgba(0, 0, 0, 0.32);
-  color: #1a1a1a;
+  color: #F2F4F8;
 }
 
 html[data-theme="light"] .tpr-step-topic[data-status="done"],
@@ -1255,7 +1254,7 @@ html[data-theme="light"] .tpr-drawer-title {
 }
 
 html[data-theme="light"] .tpr-drawer-kicker {
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .tpr-drawer-phase,
@@ -1282,7 +1281,7 @@ html[data-theme="light"] .tpr-drawer-close:hover,
 html[data-theme="light"] .tpr-drawer-nav button:hover {
   background: rgba(0, 0, 0, 0.05);
   border-color: var(--tcc-accent);
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .tpr-status button {
@@ -1373,7 +1372,7 @@ html[data-theme="light"] .tcc-eco-go {
 }
 
 html[data-theme="light"] a.tcc-eco-card:hover .tcc-eco-go {
-  color: #7FB4FF;
+  color: #8AA4FF;
 }
 
 html[data-theme="light"] .tcc-eco-sub strong,
@@ -1387,7 +1386,7 @@ html[data-theme="light"] .tcc-eco-more a {
 }
 
 html[data-theme="light"] .tcc-eco-more a:hover {
-  color: #7FB4FF;
+  color: #8AA4FF;
   border-bottom-color: var(--tcc-accent);
 }
 
@@ -1401,7 +1400,7 @@ html[data-theme="light"] .tcc-eco-btn {
 }
 
 html[data-theme="light"] .tcc-eco-btn:hover {
-  background: #0064FF;
+  background: #5B7CFA;
   color: #ffffff;
 }
 
@@ -1413,7 +1412,7 @@ html[data-theme="light"] .tcc-eco-ghost {
 
 html[data-theme="light"] .tcc-eco-ghost:hover {
   background: rgba(0, 0, 0, 0.05);
-  color: #7FB4FF;
+  color: #8AA4FF;
   border-color: var(--tcc-accent);
 }
 
@@ -1756,7 +1755,7 @@ body.sidebar-collapsed .sidebar .tcc-theme-toggle .tcc-theme-toggle-label {
 }
 
 html[data-theme="light"] :focus-visible {
-  outline-color: #0064FF;
+  outline-color: #5B7CFA;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1833,7 +1832,7 @@ html[data-theme="light"] :focus-visible {
 }
 
 .cohort-line.is-closed .cl-dot {
-  background: #b8761f;
+  background: #5B7CFA;
   box-shadow: 0 0 0 3px rgba(184, 118, 31, 0.22);
 }
 

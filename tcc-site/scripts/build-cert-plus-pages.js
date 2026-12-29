@@ -32,7 +32,7 @@ const DOMAINS = [
   {
     slug: 'essentials', name: 'AI Essentials', short: 'Essentials', initials: 'AE',
     lede: 'The shared language of AI at work — concepts, safe use, prompting and the everyday workflows every professional now needs.',
-    tone: ['#F8F1DE', '#E7CF97'],
+    tone: ['#E8EDFF', '#C7D6FF'],
     cards: ['ai-foundation', 'ai-everyone', 'ai-executive', 'ai-prompt-engineer'],
     benefits: [
       ['Shared vocabulary', 'Give every team the same working definition of AI, agents and automation.'],
@@ -47,7 +47,7 @@ const DOMAINS = [
   {
     slug: 'business', name: 'AI Business', short: 'Business', initials: 'AB',
     lede: 'AI for the functions that run the business: marketing, sales, finance, people, legal, customer experience and delivery.',
-    tone: ['#F5EBDD', '#DFC49B'],
+    tone: ['#F5EBDD', '#DCE5FF'],
     cards: ['ai-marketing', 'ai-sales', 'ai-finance', 'ai-human-resources', 'ai-legal', 'ai-customer-service', 'ai-product-manager', 'ai-project-manager'],
     benefits: [
       ['Faster proposals and campaigns', 'Go from brief to first draft in hours, with a human review loop that protects quality.'],
@@ -62,7 +62,7 @@ const DOMAINS = [
   {
     slug: 'executive', name: 'AI Executive', short: 'Executive', initials: 'EX',
     lede: 'Strategy, governance and investment decisions for the leaders who set AI direction and own the outcome.',
-    tone: ['#F1E6CD', '#CDB174'],
+    tone: ['#F1E6CD', '#8AA4FF'],
     cards: ['ai-executive', 'chief-ai-officer', 'ai-ceo', 'ai-cfo', 'ai-cto', 'ai-board-director'],
     benefits: [
       ['Board-ready AI strategy', 'Turn AI ambition into a funded, sequenced agenda with clear owners.'],
@@ -107,7 +107,7 @@ const DOMAINS = [
   {
     slug: 'development', name: 'AI Development', short: 'Development', initials: 'AD',
     lede: 'Build, ship and maintain AI products — from AI-assisted coding to agents, retrieval and evaluation in production.',
-    tone: ['#F3ECDD', '#D9C8A0'],
+    tone: ['#F3ECDD', '#8AA4FF'],
     cards: ['ai-developer', 'ai-engineer', 'ai-prompt-engineer-2'],
     benefits: [
       ['Agentic product delivery', 'Design agents that can act safely inside real product boundaries.'],
@@ -122,7 +122,7 @@ const DOMAINS = [
   {
     slug: 'specialization', name: 'AI Specialization', short: 'Specialization', initials: 'SP',
     lede: 'Sector-specific AI practice for regulated, physical and public-sector work where generic playbooks are not enough.',
-    tone: ['#F1E9D6', '#D1C199'],
+    tone: ['#E8EDFF', '#2A3142'],
     cards: ['ai-government', 'ai-healthcare', 'ai-manufacturing', 'ai-telecom', 'ai-mining', 'ai-construction'],
     benefits: [
       ['Sector-specific workflows', 'Start from the processes, constraints and vocabulary of your industry.'],
@@ -137,7 +137,7 @@ const DOMAINS = [
   {
     slug: 'healthcare', name: 'AI Healthcare', short: 'Healthcare', initials: 'HC',
     lede: 'Clinical, administrative and life-sciences AI with patient safety, privacy and professional judgement at the centre.',
-    tone: ['#F3EDE5', '#D8C7B4'],
+    tone: ['#F3EDE5', '#2A3142'],
     cards: ['ai-healthcare-practitioner', 'ai-doctor', 'ai-nurse', 'ai-pharma', 'ai-medical-assistant', 'ai-healthcare-administrator'],
     benefits: [
       ['Patient-safe AI use', 'Keep clinical judgement and escalation paths intact.'],
@@ -152,7 +152,7 @@ const DOMAINS = [
   {
     slug: 'data-robotics', name: 'AI Data & Robotics', short: 'Data & Robotics', initials: 'DR',
     lede: 'Data, models, automation and intelligent systems that turn AI ambition into something measurable and repeatable.',
-    tone: ['#F0EBDE', '#D0C4A4'],
+    tone: ['#F0EBDE', '#2A3142'],
     cards: ['ai-data', 'ai-business-intelligence', 'ai-robotics', 'ai-data-agent', 'ai-quantum', 'ai-quality-assurance'],
     benefits: [
       ['Data quality at source', 'Fix the inputs before they become model failures.'],
@@ -167,7 +167,7 @@ const DOMAINS = [
   {
     slug: 'learning-education', name: 'AI Learning & Education', short: 'Learning & Education', initials: 'LE',
     lede: 'Teaching, learning design and institutional AI readiness — with academic integrity and learner outcomes protected.',
-    tone: ['#F5EFE0', '#DECCA8'],
+    tone: ['#F5EFE0', '#8AA4FF'],
     cards: ['ai-educator', 'ai-learning-development'],
     benefits: [
       ['AI-ready teaching', 'Use AI to plan, differentiate and give better feedback.'],
@@ -182,7 +182,7 @@ const DOMAINS = [
   {
     slug: 'design-creative', name: 'AI Design & Creative', short: 'Design & Creative', initials: 'DC',
     lede: 'Creative direction, media production and game craft in an AI-first studio — without losing taste, authorship or brand control.',
-    tone: ['#F5E9E1', '#DDC3B4'],
+    tone: ['#F5E9E1', '#2A3142'],
     cards: ['ai-design', 'ai-ux-designer', 'ai-video', 'ai-audio', 'ai-gaming', 'ai-creative-director'],
     benefits: [
       ['Concept exploration', 'Explore more directions before committing to one.'],
@@ -197,7 +197,7 @@ const DOMAINS = [
   {
     slug: 'blockchain-bitcoin', name: 'Blockchain & Bitcoin', short: 'Blockchain', initials: 'BB',
     lede: 'Decentralised systems, smart contracts and the AI + Web3 overlap — for builders, analysts and leaders who need real fluency.',
-    tone: ['#F0ECE2', '#CEC4AE'],
+    tone: ['#F0ECE2', '#2A3142'],
     cards: ['bitcoin-everyone', 'blockchain-developer', 'bitcoin-developer', 'blockchain-executive', 'bitcoin-security', 'crypto-analyst'],
     benefits: [
       ['On-chain analysis', 'Read network activity and protocol data with AI assistance.'],
@@ -336,18 +336,18 @@ const COVER_FONT = {
 };
 
 const DOMAIN_ACCENT = {
-  essentials: '#D6B166',
-  business: '#D6A35A',
-  executive: '#C8A557',
-  security: '#C98C6A',
+  essentials: '#7C96FF',
+  business: '#7C96FF',
+  executive: '#5B7CFA',
+  security: '#8AA4FF',
   cloud: '#A9B9C3',
   development: '#A3B49B',
-  specialization: '#C7A377',
+  specialization: '#8AA4FF',
   healthcare: '#ACB99E',
-  'data-robotics': '#B6B48D',
-  'learning-education': '#D0B073',
-  'design-creative': '#DD9F87',
-  'blockchain-bitcoin': '#C9A761'
+  'data-robotics': '#8AA4FF',
+  'learning-education': '#8AA4FF',
+  'design-creative': '#9BA8C4',
+  'blockchain-bitcoin': '#7C96FF'
 };
 
 const LEVEL_INDEX = { Foundation: 1, Practitioner: 2, Strategist: 3, Executive: 4 };
@@ -439,19 +439,19 @@ function fitDisplayTitle(title, maxWidth, start = 104, min = 62, maxLines = 2) {
 }
 
 function coverColors(page) {
-  const accent = DOMAIN_ACCENT[page.cat] || '#D6B166';
+  const accent = DOMAIN_ACCENT[page.cat] || '#7C96FF';
   const bg = mixHex('#0d0b08', accent, 0.04);
   const panel = mixHex('#12100c', accent, 0.075);
   return {
     accent,
     bg,
     panel,
-    node: mixHex(panel, '#f4ecdc', 0.035),
-    ink: '#F4ECDC',
-    soft: 'rgba(244,236,220,0.7)',
-    faint: 'rgba(244,236,220,0.47)',
-    rule: 'rgba(244,236,220,0.14)',
-    ruleStrong: 'rgba(244,236,220,0.3)'
+    node: mixHex(panel, '#E8EDFF', 0.035),
+    ink: '#E8EDFF',
+    soft: 'rgba(220, 229, 255, 0.7)',
+    faint: 'rgba(220, 229, 255, 0.47)',
+    rule: 'rgba(220, 229, 255, 0.14)',
+    ruleStrong: 'rgba(220, 229, 255, 0.3)'
   };
 }
 
@@ -997,7 +997,7 @@ function certCard(page, opts = {}) {
   const tone = domain.tone;
   const label = opts.label || domain.name;
   const href = opts.href || page.href;
-  const accent = DOMAIN_ACCENT[page.cat] || '#D6B166';
+  const accent = DOMAIN_ACCENT[page.cat] || '#7C96FF';
   const modules = page.detail && Array.isArray(page.detail.modules) ? page.detail.modules.length : 0;
   const hours = page.detail && page.detail.hours ? page.detail.hours : '';
   return `<a class="cp-card" href="${href}" data-cp-card data-domain="${esc(opts.filterDomain || page.cat)}" data-level="${esc(page.level)}" data-name="${esc(page.title + ' ' + page.role + ' ' + page.tagline)}" style="--cp-accent:${accent}">
@@ -1050,7 +1050,7 @@ function levelsSection(cream = false) {
         <p class="cp-sub">Every role track runs from Foundation to Executive. Start at the level that matches the work you do now.</p>
       </div>
       <div class="cp-levels">
-        ${levels.map(([name, label, text]) => `<div class="cp-level-card" style="--tone:${name === 'Foundation' ? '#D9C58A' : name === 'Practitioner' ? '#7fb4ff' : name === 'Strategist' ? '#0057DE' : '#6B5210'}">
+        ${levels.map(([name, label, text]) => `<div class="cp-level-card" style="--tone:${name === 'Foundation' ? '#C7D6FF' : name === 'Practitioner' ? '#8AA4FF' : name === 'Strategist' ? '#4A6AE6' : '#222735'}">
           <small>${esc(label)}</small><h3>${esc(name)}</h3><p>${esc(text)}</p>
         </div>`).join('')}
       </div>
@@ -1414,12 +1414,12 @@ for (const page of PAGES) {
 write(path.join(COVER_DIR, 'manifest.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   count: PAGES.length,
-  domains: DOMAINS.map(d => ({ slug: d.slug, name: d.name, short: d.short, initials: d.initials, accent: DOMAIN_ACCENT[d.slug] || '#D6B166' })),
+  domains: DOMAINS.map(d => ({ slug: d.slug, name: d.name, short: d.short, initials: d.initials, accent: DOMAIN_ACCENT[d.slug] || '#7C96FF' })),
   levels: ['Foundation', 'Practitioner', 'Strategist', 'Executive'],
   courses: PAGES.map(p => ({
     slug: p.slug, title: p.title, tagline: p.tagline, code: p.code, level: p.level,
     cat: p.cat, domainName: p.domainName, domainShort: p.domainShort, initials: p.initials,
-    role: p.role, industry: p.industry, href: p.href, accent: DOMAIN_ACCENT[p.cat] || '#D6B166',
+    role: p.role, industry: p.industry, href: p.href, accent: DOMAIN_ACCENT[p.cat] || '#7C96FF',
     cover: '/assets/gold/courses/' + p.slug + '.svg',
     thumb: '/assets/gold/courses/thumbs/' + p.slug + '.svg'
   }))

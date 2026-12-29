@@ -7,28 +7,28 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="675" fill="#14110b"/>
-  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
-  <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#C8A557">EXECUTIVE</text>
-  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">BD-101  ·  EXECUTIVE</text>
-  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
+  <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#5B7CFA">EXECUTIVE</text>
+  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">BD-101  ·  EXECUTIVE</text>
+  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#C8A557">ROLE TRACK / BOARD DIRECTOR</text>
-  <text x="56" y="242" class="s" font-size="104" fill="#F4ECDC">AI Board</text><text x="56" y="336" class="s" font-size="104" fill="#F4ECDC"><tspan font-style="italic">Director</tspan></text>
-  <text x="56" y="386" class="t" font-size="29" fill="rgba(244,236,220,0.7)">Ask the right AI questions and</text><text x="56" y="424" class="t" font-size="29" fill="rgba(244,236,220,0.7)">govern risk at board level.</text>
+  <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#5B7CFA">ROLE TRACK / BOARD DIRECTOR</text>
+  <text x="56" y="242" class="s" font-size="104" fill="#E8EDFF">AI Board</text><text x="56" y="336" class="s" font-size="104" fill="#E8EDFF"><tspan font-style="italic">Director</tspan></text>
+  <text x="56" y="386" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">Ask the right AI questions and</text><text x="56" y="424" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">govern risk at board level.</text>
 
-  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">LEVEL 04 / 04</text>
-  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#C8A557" fill-opacity="0.4" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#C8A557" fill-opacity="0.4" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="#C8A557" fill-opacity="0.4" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="#C8A557" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">LEVEL 04 / 04</text>
+  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#5B7CFA" fill-opacity="0.4" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="#5B7CFA" fill-opacity="0.4" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="#5B7CFA" fill-opacity="0.4" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="#5B7CFA" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
 
-  <rect x="590" y="100" width="554" height="492" fill="#201b12" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <rect x="590" y="100" width="554" height="2" fill="#C8A557"/>
-  <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#C8A557">BOARD BRIEF</text>
-  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(244,236,220,0.47)">LEVEL 04 / 04</text>
-  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="616" y="218" class="s" font-size="35" font-style="italic" fill="#C8A557">01</text><text x="678" y="216" class="s" font-size="27.5" fill="#F4ECDC">The AI-Driven Organisation</text><line x1="616" y1="250" x2="1118" y2="250" stroke="rgba(244,236,220,0.14)" stroke-width="1"/><text x="616" y="263" class="s" font-size="35" font-style="italic" fill="#C8A557">02</text><text x="678" y="261" class="s" font-size="27.5" fill="#F4ECDC">AI Investment &amp; Portfolio Strategy</text><line x1="616" y1="295" x2="1118" y2="295" stroke="rgba(244,236,220,0.14)" stroke-width="1"/><text x="616" y="308" class="s" font-size="35" font-style="italic" fill="#C8A557">03</text><text x="678" y="306" class="s" font-size="27.5" fill="#F4ECDC">Regulation, Risk &amp; Responsible AI at</text><text x="678" y="337" class="s" font-size="27.5" fill="#F4ECDC">Scale</text><line x1="616" y1="371" x2="1118" y2="371" stroke="rgba(244,236,220,0.14)" stroke-width="1"/><text x="616" y="384" class="s" font-size="35" font-style="italic" fill="#C8A557">04</text><text x="678" y="382" class="s" font-size="27.5" fill="#F4ECDC">Workforce &amp; Change Transformation</text><line x1="616" y1="416" x2="1118" y2="416" stroke="rgba(244,236,220,0.14)" stroke-width="1"/><text x="616" y="429" class="s" font-size="35" font-style="italic" fill="#C8A557">05</text><text x="678" y="427" class="s" font-size="27.5" fill="#F4ECDC">Capstone: 12-month AI transformation</text><text x="678" y="458" class="s" font-size="27.5" fill="#F4ECDC">plan</text><line x1="616" y1="492" x2="1118" y2="492" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <rect x="590" y="100" width="554" height="492" fill="#201b12" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <rect x="590" y="100" width="554" height="2" fill="#5B7CFA"/>
+  <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#5B7CFA">BOARD BRIEF</text>
+  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(220, 229, 255, 0.47)">LEVEL 04 / 04</text>
+  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="616" y="218" class="s" font-size="35" font-style="italic" fill="#5B7CFA">01</text><text x="678" y="216" class="s" font-size="27.5" fill="#E8EDFF">The AI-Driven Organisation</text><line x1="616" y1="250" x2="1118" y2="250" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/><text x="616" y="263" class="s" font-size="35" font-style="italic" fill="#5B7CFA">02</text><text x="678" y="261" class="s" font-size="27.5" fill="#E8EDFF">AI Investment &amp; Portfolio Strategy</text><line x1="616" y1="295" x2="1118" y2="295" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/><text x="616" y="308" class="s" font-size="35" font-style="italic" fill="#5B7CFA">03</text><text x="678" y="306" class="s" font-size="27.5" fill="#E8EDFF">Regulation, Risk &amp; Responsible AI at</text><text x="678" y="337" class="s" font-size="27.5" fill="#E8EDFF">Scale</text><line x1="616" y1="371" x2="1118" y2="371" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/><text x="616" y="384" class="s" font-size="35" font-style="italic" fill="#5B7CFA">04</text><text x="678" y="382" class="s" font-size="27.5" fill="#E8EDFF">Workforce &amp; Change Transformation</text><line x1="616" y1="416" x2="1118" y2="416" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/><text x="616" y="429" class="s" font-size="35" font-style="italic" fill="#5B7CFA">05</text><text x="678" y="427" class="s" font-size="27.5" fill="#E8EDFF">Capstone: 12-month AI transformation</text><text x="678" y="458" class="s" font-size="27.5" fill="#E8EDFF">plan</text><line x1="616" y1="492" x2="1118" y2="492" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
 
-  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">5 MODULES  ·  20 TO 25 HOURS</text>
-  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
+  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">5 MODULES  ·  20 TO 25 HOURS</text>
+  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
 </svg>

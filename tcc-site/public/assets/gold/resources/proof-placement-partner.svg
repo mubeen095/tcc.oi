@@ -12,8 +12,8 @@
 
   <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
   <text x="184.98000000000002" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#A3B49B">PROOF 01</text>
-  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.72)">TCC / ECOSYSTEM</text>
-  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
+  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.72)">TCC / ECOSYSTEM</text>
+  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
   <text x="1144" y="272" text-anchor="end" class="s" font-size="232" fill="#A3B49B" fill-opacity="0.085">01</text>
   <text x="56" y="122" class="t" font-size="16" font-weight="700" letter-spacing="2.1" fill="#A3B49B">PLACEMENT PARTNER · HOW THE PREPARATION PATH WORKS</text>
   <text x="56" y="202" class="s" font-size="86" fill="#F4ECDC">From practice</text><text x="56" y="278" class="s" font-size="86" fill="#F4ECDC">to <tspan font-style="italic">offer.</tspan></text>
@@ -39,21 +39,21 @@
 
   <text x="190" y="332" class="t" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#A3B49B" text-anchor="middle">PHASE 01 · WEEKS 1–4</text>
   <text x="190" y="365" class="s" font-size="25" letter-spacing="0" fill="#F4ECDC" text-anchor="middle">Learn the role base</text>
-  <text x="190" y="393" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">Complete the CERT+ track for your</text><text x="190" y="414.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">target role and note the gaps you still</text><text x="190" y="436" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">need to close.</text>
+  <text x="190" y="393" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">Complete the CERT+ track for your</text><text x="190" y="414.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">target role and note the gaps you still</text><text x="190" y="436" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">need to close.</text>
   <text x="458" y="476" class="t" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#A3B49B" text-anchor="middle">PHASE 02 · WEEKS 5–8</text>
   <text x="458" y="509" class="s" font-size="25" letter-spacing="0" fill="#F4ECDC" text-anchor="middle">Build two projects</text>
-  <text x="458" y="537" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">Build role-relevant projects you can</text><text x="458" y="558.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">explain, and practise on Prep+.</text>
+  <text x="458" y="537" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">Build role-relevant projects you can</text><text x="458" y="558.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">explain, and practise on Prep+.</text>
   <text x="730" y="332" class="t" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#A3B49B" text-anchor="middle">PHASE 03 · WEEKS 9–12</text>
   <text x="730" y="365" class="s" font-size="25" letter-spacing="0" fill="#F4ECDC" text-anchor="middle">Prepare</text>
-  <text x="730" y="393" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">Sharpen your resume, rehearse mock</text><text x="730" y="414.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">interviews and work through company</text><text x="730" y="436" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">practice editions.</text>
+  <text x="730" y="393" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">Sharpen your resume, rehearse mock</text><text x="730" y="414.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">interviews and work through company</text><text x="730" y="436" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">practice editions.</text>
   <text x="1000" y="476" class="t" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#A3B49B" text-anchor="middle">PHASE 04 · WEEKS 12–24</text>
   <text x="1000" y="509" class="s" font-size="25" letter-spacing="0" fill="#F4ECDC" text-anchor="middle">Apply with support</text>
-  <text x="1000" y="537" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">Apply to matched roles and prepare</text><text x="1000" y="558.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">for interviews with support from the</text><text x="1000" y="580" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)" text-anchor="middle">team.</text>
+  <text x="1000" y="537" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">Apply to matched roles and prepare</text><text x="1000" y="558.5" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">for interviews with support from the</text><text x="1000" y="580" class="t" font-size="14.8" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)" text-anchor="middle">team.</text>
   <g transform="rotate(-1.5 600 622)">
     <rect x="415.58000000000004" y="609.5" width="368.8399999999999" height="25" fill="none" stroke="#A3B49B" stroke-width="1.6"/>
     <text x="600" y="625.74" text-anchor="middle" class="t" font-size="11" font-weight="700" letter-spacing="1.4" fill="#A3B49B">A TYPICAL PREPARATION PATH, NOT A GUARANTEE</text>
   </g>
 
-  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.72)">4 PHASES · 71 COMPANY PRACTICE HUBS IN PREP+ · NOT A JOB GUARANTEE</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(244,236,220,0.72)" text-anchor="end">THE CODING COMPANY</text>
+  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.72)">4 PHASES · 71 COMPANY PRACTICE HUBS IN PREP+ · NOT A JOB GUARANTEE</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(220, 229, 255, 0.72)" text-anchor="end">THE CODING COMPANY</text>
 </svg>

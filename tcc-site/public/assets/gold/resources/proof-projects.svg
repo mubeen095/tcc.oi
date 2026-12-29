@@ -8,29 +8,29 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="750" fill="#14130f"/>
-  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#F4ECDC" stroke-opacity="0.055" stroke-width="1"/>
+  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#E8EDFF" stroke-opacity="0.055" stroke-width="1"/>
 
-  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
+  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
   <text x="184.98000000000002" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#A3B49B">PROOF 02</text>
-  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.72)">TCC / ECOSYSTEM</text>
-  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
+  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.72)">TCC / ECOSYSTEM</text>
+  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
   <text x="1144" y="272" text-anchor="end" class="s" font-size="232" fill="#A3B49B" fill-opacity="0.085">02</text>
   <text x="56" y="122" class="t" font-size="16" font-weight="700" letter-spacing="2.1" fill="#A3B49B">PROJECTS · OPEN-SOURCE WORK FOR YOUR PORTFOLIO</text>
-  <text x="56" y="202" class="s" font-size="86" fill="#F4ECDC">Projects: proof</text><text x="56" y="278" class="s" font-size="86" fill="#F4ECDC">you can <tspan font-style="italic">show.</tspan></text>
+  <text x="56" y="202" class="s" font-size="86" fill="#E8EDFF">Projects: proof</text><text x="56" y="278" class="s" font-size="86" fill="#E8EDFF">you can <tspan font-style="italic">show.</tspan></text>
 
 
 
 
   <rect x="63" y="318" width="568" height="330" fill="#000000" fill-opacity="0.32"/><rect x="56" y="310" width="568" height="330" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <path d="M56 342 V310 H624 V342 Z" fill="#d9d0bc"/>
-  <line x1="56" y1="342" x2="624" y2="342" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <line x1="56" y1="342" x2="624" y2="342" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <circle cx="74" cy="326" r="3.2" fill="#191510" fill-opacity="0.34"/><circle cx="86" cy="326" r="3.2" fill="#191510" fill-opacity="0.2"/><circle cx="98" cy="326" r="3.2" fill="#191510" fill-opacity="0.2"/>
-  <rect x="114" y="317" width="496" height="18" fill="#EFE7D6" fill-opacity="0.72" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
-  <text x="124" y="333" class="m" font-size="10.5" font-weight="400" letter-spacing="0.3" fill="rgba(25,21,16,0.64)">live URL / project</text>
+  <rect x="114" y="317" width="496" height="18" fill="#EFE7D6" fill-opacity="0.72" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
+  <text x="124" y="333" class="m" font-size="10.5" font-weight="400" letter-spacing="0.3" fill="rgba(18, 21, 31, 0.64)">live URL / project</text>
   <text x="78" y="382" class="s" font-size="30" letter-spacing="0" fill="#191510">Filings Risk Reader</text>
-  <text x="602" y="376" class="t" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="rgba(25,21,16,0.42)" text-anchor="end">SPECIMEN ARTEFACT</text>
-  <text x="78" y="401" class="m" font-size="9.2" font-weight="400" letter-spacing="0.5" fill="rgba(25,21,16,0.64)">LIVE URL · PUBLIC REPO · SHORT WRITE-UP</text>
-  <line x1="78" y1="412" x2="602" y2="412" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <text x="602" y="376" class="t" font-size="8.8" font-weight="700" letter-spacing="1.1" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">SPECIMEN ARTEFACT</text>
+  <text x="78" y="401" class="m" font-size="9.2" font-weight="400" letter-spacing="0.5" fill="rgba(18, 21, 31, 0.64)">LIVE URL · PUBLIC REPO · SHORT WRITE-UP</text>
+  <line x1="78" y1="412" x2="602" y2="412" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
 
   <text x="78" y="436" class="t" font-size="9.6" font-weight="700" letter-spacing="1.2" fill="#4d5145">README / WHAT IT DOES</text>
   <rect x="78" y="446" width="272" height="6" fill="#191510" fill-opacity="0.140"/>
@@ -45,11 +45,11 @@
   <rect x="78" y="596" width="182" height="6" fill="#191510" fill-opacity="0.140"/>
 
   <text x="378" y="436" class="t" font-size="9.6" font-weight="700" letter-spacing="1.2" fill="#4d5145">HOW IT WORKS</text>
-  <rect x="378" y="448" width="224" height="36" fill="#e3dfcd" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <rect x="378" y="448" width="224" height="36" fill="#e3dfcd" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="490" y="470.5" class="t" font-size="11.2" font-weight="700" letter-spacing="1" fill="#191510" text-anchor="middle">COMPANY FILINGS</text>
   <line x1="490" y1="490" x2="490" y2="502" stroke="#4d5145" stroke-width="1.4"/>
   <path d="M490 507 L490.00 512.50 L486.71 502.59 L493.29 502.59 Z" fill="#4d5145"/>
-  <rect x="378" y="512" width="224" height="36" fill="#e3dfcd" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <rect x="378" y="512" width="224" height="36" fill="#e3dfcd" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="490" y="534.5" class="t" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#191510" text-anchor="middle">RETRIEVAL OVER SOURCES</text>
   <line x1="490" y1="554" x2="490" y2="566" stroke="#4d5145" stroke-width="1.4"/>
   <path d="M490 571 L490.00 576.50 L486.71 566.59 L493.29 566.59 Z" fill="#4d5145"/>
@@ -60,25 +60,25 @@
 
 
   <text x="650" y="360" class="m" font-size="14" font-weight="400" letter-spacing="0" fill="#A3B49B">01</text>
-  <text x="684" y="362" class="s" font-size="29" letter-spacing="0" fill="#F4ECDC">Decisions</text>
-  <text x="684" y="389" class="t" font-size="15.4" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Why this way — the choices behind the build.</text>
-  <line x1="650" y1="420" x2="1144" y2="420" stroke="rgba(244,236,220,0.15)" stroke-width="1"/>
+  <text x="684" y="362" class="s" font-size="29" letter-spacing="0" fill="#E8EDFF">Decisions</text>
+  <text x="684" y="389" class="t" font-size="15.4" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Why this way — the choices behind the build.</text>
+  <line x1="650" y1="420" x2="1144" y2="420" stroke="rgba(220, 229, 255, 0.15)" stroke-width="1"/>
   <text x="650" y="448" class="m" font-size="14" font-weight="400" letter-spacing="0" fill="#A3B49B">02</text>
-  <text x="684" y="450" class="s" font-size="29" letter-spacing="0" fill="#F4ECDC">Trade-offs</text>
-  <text x="684" y="477" class="t" font-size="15.4" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">What you left out, and why.</text>
-  <line x1="650" y1="508" x2="1144" y2="508" stroke="rgba(244,236,220,0.15)" stroke-width="1"/>
+  <text x="684" y="450" class="s" font-size="29" letter-spacing="0" fill="#E8EDFF">Trade-offs</text>
+  <text x="684" y="477" class="t" font-size="15.4" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">What you left out, and why.</text>
+  <line x1="650" y1="508" x2="1144" y2="508" stroke="rgba(220, 229, 255, 0.15)" stroke-width="1"/>
   <text x="650" y="536" class="m" font-size="14" font-weight="400" letter-spacing="0" fill="#A3B49B">03</text>
-  <text x="684" y="538" class="s" font-size="29" letter-spacing="0" fill="#F4ECDC">Walkthrough</text>
-  <text x="684" y="565" class="t" font-size="15.4" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">Explain it, and its limits, without the code.</text>
-  <line x1="650" y1="600" x2="1144" y2="600" stroke="rgba(244,236,220,0.15)" stroke-width="1"/>
+  <text x="684" y="538" class="s" font-size="29" letter-spacing="0" fill="#E8EDFF">Walkthrough</text>
+  <text x="684" y="565" class="t" font-size="15.4" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">Explain it, and its limits, without the code.</text>
+  <line x1="650" y1="600" x2="1144" y2="600" stroke="rgba(220, 229, 255, 0.15)" stroke-width="1"/>
 
-  <text x="650" y="634" class="t" font-size="34" font-weight="700" letter-spacing="0" fill="#F4ECDC">144</text>
+  <text x="650" y="634" class="t" font-size="34" font-weight="700" letter-spacing="0" fill="#E8EDFF">144</text>
   <text x="716" y="632" class="t" font-size="9.8" font-weight="700" letter-spacing="1.3" fill="#A3B49B">PROJECTS</text>
-  <text x="822" y="634" class="t" font-size="34" font-weight="700" letter-spacing="0" fill="#F4ECDC">12</text>
+  <text x="822" y="634" class="t" font-size="34" font-weight="700" letter-spacing="0" fill="#E8EDFF">12</text>
   <text x="866" y="632" class="t" font-size="9.8" font-weight="700" letter-spacing="1.3" fill="#A3B49B">DISCIPLINES</text>
-  <text x="992" y="634" class="t" font-size="34" font-weight="700" letter-spacing="0" fill="#F4ECDC">24</text>
+  <text x="992" y="634" class="t" font-size="34" font-weight="700" letter-spacing="0" fill="#E8EDFF">24</text>
   <text x="1036" y="632" class="t" font-size="9.8" font-weight="700" letter-spacing="1.3" fill="#A3B49B">LANGUAGES</text>
 
-  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.72)">PICK A PROJECT · RUN IT · EXPLAIN THE DECISIONS AND LIMITS</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(244,236,220,0.72)" text-anchor="end">THE CODING COMPANY</text>
+  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.72)">PICK A PROJECT · RUN IT · EXPLAIN THE DECISIONS AND LIMITS</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(220, 229, 255, 0.72)" text-anchor="end">THE CODING COMPANY</text>
 </svg>

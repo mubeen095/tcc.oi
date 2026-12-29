@@ -8,35 +8,35 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="750" fill="#141310"/>
-  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#F4ECDC" stroke-opacity="0.055" stroke-width="1"/>
+  <rect x="14" y="14" width="1172" height="722" fill="none" stroke="#E8EDFF" stroke-opacity="0.055" stroke-width="1"/>
 
-  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
+  <text x="56" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
   <text x="184.98000000000002" y="64" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#A9B9C3">LIVE SESSION 02</text>
-  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.72)">TCC / LIVE SESSIONS</text>
-  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
+  <text x="1144" y="64" text-anchor="end" class="t" font-size="15" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.72)">TCC / LIVE SESSIONS</text>
+  <line x1="56" y1="86" x2="1144" y2="86" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
   <text x="1144" y="272" text-anchor="end" class="s" font-size="232" fill="#A9B9C3" fill-opacity="0.085">02</text>
   <text x="56" y="122" class="t" font-size="16" font-weight="700" letter-spacing="2.1" fill="#A9B9C3">LIVE SESSION · INTERVIEW EVIDENCE</text>
-  <text x="56" y="202" class="s" font-size="86" fill="#F4ECDC">Proof you can</text><text x="56" y="278" class="s" font-size="86" fill="#F4ECDC">walk <tspan font-style="italic">through.</tspan></text>
+  <text x="56" y="202" class="s" font-size="86" fill="#E8EDFF">Proof you can</text><text x="56" y="278" class="s" font-size="86" fill="#E8EDFF">walk <tspan font-style="italic">through.</tspan></text>
 
 
   <text x="56" y="320" class="t" font-size="12" font-weight="700" letter-spacing="1.6" fill="#A9B9C3">THREE LAYERS OF EVIDENCE</text>
-  <text x="1144" y="320" class="t" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.5)" text-anchor="end">CHECKABLE · SHOWABLE · REVIEWABLE</text>
+  <text x="1144" y="320" class="t" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.5)" text-anchor="end">CHECKABLE · SHOWABLE · REVIEWABLE</text>
 
   <text x="56" y="356" class="t" font-size="13" font-weight="700" letter-spacing="1.4" fill="#A9B9C3">01</text>
   <text x="86" y="356" class="t" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#A9B9C3">CHECKABLE</text>
-  <line x1="44" y1="370" x2="52" y2="370" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="56" y1="358" x2="56" y2="366" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="408" y1="370" x2="416" y2="370" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="404" y1="358" x2="404" y2="366" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="44" y1="558" x2="52" y2="558" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="56" y1="562" x2="56" y2="570" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="408" y1="558" x2="416" y2="558" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="404" y1="562" x2="404" y2="570" stroke="rgba(244,236,220,0.28)" stroke-width="1"/>
+  <line x1="44" y1="370" x2="52" y2="370" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="56" y1="358" x2="56" y2="366" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="408" y1="370" x2="416" y2="370" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="404" y1="358" x2="404" y2="366" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="44" y1="558" x2="52" y2="558" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="56" y1="562" x2="56" y2="570" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="408" y1="558" x2="416" y2="558" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="404" y1="562" x2="404" y2="570" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/>
   <rect x="63" y="378" width="348" height="188" fill="#000000" fill-opacity="0.32"/><rect x="56" y="370" width="348" height="188" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <rect x="56" y="370" width="348" height="5" fill="#A9B9C3"/>
   <text x="76" y="404" class="t" font-size="12" font-weight="700" letter-spacing="1.5" fill="#191510">TCC CERT+</text>
   <text x="384" y="404" class="t" font-size="9.8" font-weight="700" letter-spacing="1.1" fill="#505354" text-anchor="end">VERIFIED CREDENTIAL</text>
-  <line x1="76" y1="416" x2="384" y2="416" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <line x1="76" y1="416" x2="384" y2="416" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="76" y="438" class="t" font-size="10" font-weight="700" letter-spacing="1.4" fill="#505354">ROLE TRACK</text>
   <text x="76" y="468" class="s" font-size="28" letter-spacing="0" fill="#191510">AI Marketing Manager</text>
-  <rect x="76" y="480" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="93" y="480" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="110" y="480" width="11" height="11" fill="none" stroke="rgba(25,21,16,0.64)" stroke-width="1.1"/><rect x="127" y="480" width="11" height="11" fill="none" stroke="rgba(25,21,16,0.64)" stroke-width="1.1"/>
-  <text x="152" y="490" class="t" font-size="10" font-weight="700" letter-spacing="1.1" fill="rgba(25,21,16,0.64)">PRACTITIONER · 02 / 04</text>
-  <line x1="76" y1="504" x2="384" y2="504" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <rect x="76" y="480" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="93" y="480" width="11" height="11" fill="#505354" stroke="#505354" stroke-width="1.1"/><rect x="110" y="480" width="11" height="11" fill="none" stroke="rgba(18, 21, 31, 0.64)" stroke-width="1.1"/><rect x="127" y="480" width="11" height="11" fill="none" stroke="rgba(18, 21, 31, 0.64)" stroke-width="1.1"/>
+  <text x="152" y="490" class="t" font-size="10" font-weight="700" letter-spacing="1.1" fill="rgba(18, 21, 31, 0.64)">PRACTITIONER · 02 / 04</text>
+  <line x1="76" y1="504" x2="384" y2="504" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="76" y="528" class="t" font-size="15.5" font-weight="700" letter-spacing="0" fill="#191510">Verifiable</text>
-  <text x="76" y="545" class="t" font-size="12.4" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">role, level, 3-year validity</text>
+  <text x="76" y="545" class="t" font-size="12.4" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">role, level, 3-year validity</text>
   <circle cx="358" cy="524" r="23" fill="none" stroke="#505354" stroke-width="1.5"/>
   <circle cx="358" cy="524" r="17" fill="none" stroke="#505354" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="2 3"/>
   <path d="M353 524 l3.4 3.4 l6.4 -7.2" fill="none" stroke="#505354" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -46,13 +46,13 @@
 
   <rect x="433" y="378" width="348" height="188" fill="#000000" fill-opacity="0.32"/><rect x="426" y="370" width="348" height="188" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <path d="M426 400 V370 H774 V400 Z" fill="#d9d0bc"/>
-  <line x1="426" y1="400" x2="774" y2="400" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <line x1="426" y1="400" x2="774" y2="400" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <circle cx="444" cy="385" r="3.2" fill="#191510" fill-opacity="0.34"/><circle cx="456" cy="385" r="3.2" fill="#191510" fill-opacity="0.2"/><circle cx="468" cy="385" r="3.2" fill="#191510" fill-opacity="0.2"/>
-  <rect x="484" y="377" width="276" height="16" fill="#EFE7D6" fill-opacity="0.72" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
-  <text x="494" y="391" class="m" font-size="10.5" font-weight="400" letter-spacing="0.3" fill="rgba(25,21,16,0.64)">live URL / project</text>
+  <rect x="484" y="377" width="276" height="16" fill="#EFE7D6" fill-opacity="0.72" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
+  <text x="494" y="391" class="m" font-size="10.5" font-weight="400" letter-spacing="0.3" fill="rgba(18, 21, 31, 0.64)">live URL / project</text>
   <text x="444" y="427" class="t" font-size="15" font-weight="700" letter-spacing="0" fill="#191510">Filings Risk Reader</text>
-  <text x="756" y="426" class="t" font-size="8.8" font-weight="700" letter-spacing="1" fill="rgba(25,21,16,0.42)" text-anchor="end">SPECIMEN ARTEFACT</text>
-  <line x1="444" y1="438" x2="756" y2="438" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <text x="756" y="426" class="t" font-size="8.8" font-weight="700" letter-spacing="1" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">SPECIMEN ARTEFACT</text>
+  <line x1="444" y1="438" x2="756" y2="438" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="444" y="456" class="t" font-size="9.4" font-weight="700" letter-spacing="1.2" fill="#505354">WHAT IT DOES</text>
   <rect x="444" y="466" width="132" height="6" fill="#191510" fill-opacity="0.140"/>
   <rect x="444" y="478" width="110" height="6" fill="#191510" fill-opacity="0.140"/>
@@ -64,44 +64,44 @@
   <rect x="604" y="466" width="150" height="6" fill="#191510" fill-opacity="0.140"/>
   <rect x="604" y="478" width="118" height="6" fill="#191510" fill-opacity="0.140"/>
   <rect x="604" y="490" width="138" height="6" fill="#191510" fill-opacity="0.140"/>
-  <rect x="604" y="510" width="152" height="30" fill="none" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <rect x="604" y="510" width="152" height="30" fill="none" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <circle cx="618" cy="525" r="3.2" fill="#505354"/>
-  <text x="628" y="528.5" class="m" font-size="9.2" font-weight="400" letter-spacing="0.3" fill="rgba(25,21,16,0.64)">LIVE URL · PUBLIC REPO</text>
+  <text x="628" y="528.5" class="m" font-size="9.2" font-weight="400" letter-spacing="0.3" fill="rgba(18, 21, 31, 0.64)">LIVE URL · PUBLIC REPO</text>
 
   <text x="796" y="356" class="t" font-size="13" font-weight="700" letter-spacing="1.4" fill="#A9B9C3">03</text>
   <text x="826" y="356" class="t" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="#A9B9C3">REVIEWABLE</text>
-  <line x1="784" y1="370" x2="792" y2="370" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="796" y1="358" x2="796" y2="366" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="1148" y1="370" x2="1156" y2="370" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="1144" y1="358" x2="1144" y2="366" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="784" y1="558" x2="792" y2="558" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="796" y1="562" x2="796" y2="570" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="1148" y1="558" x2="1156" y2="558" stroke="rgba(244,236,220,0.28)" stroke-width="1"/><line x1="1144" y1="562" x2="1144" y2="570" stroke="rgba(244,236,220,0.28)" stroke-width="1"/>
+  <line x1="784" y1="370" x2="792" y2="370" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="796" y1="358" x2="796" y2="366" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="1148" y1="370" x2="1156" y2="370" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="1144" y1="358" x2="1144" y2="366" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="784" y1="558" x2="792" y2="558" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="796" y1="562" x2="796" y2="570" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="1148" y1="558" x2="1156" y2="558" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/><line x1="1144" y1="562" x2="1144" y2="570" stroke="rgba(220, 229, 255, 0.28)" stroke-width="1"/>
   <rect x="803" y="378" width="348" height="188" fill="#000000" fill-opacity="0.32"/><rect x="796" y="370" width="348" height="188" fill="#EFE7D6" stroke="#aca596" stroke-width="1"/>
   <text x="814" y="400" class="t" font-size="9.8" font-weight="700" letter-spacing="1.1" fill="#505354">WORKSIM / REVIEW RECORD</text>
-  <text x="1126" y="400" class="t" font-size="9.4" font-weight="700" letter-spacing="1.1" fill="rgba(25,21,16,0.42)" text-anchor="end">TASK 01</text>
-  <line x1="814" y1="412" x2="1126" y2="412" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <text x="1126" y="400" class="t" font-size="9.4" font-weight="700" letter-spacing="1.1" fill="rgba(18, 21, 31, 0.42)" text-anchor="end">TASK 01</text>
+  <line x1="814" y1="412" x2="1126" y2="412" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
 
   <text x="814" y="442" class="t" font-size="14.5" font-weight="700" letter-spacing="0" fill="#191510">Scope</text>
-  <text x="888" y="442" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">What the task includes</text>
+  <text x="888" y="442" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">What the task includes</text>
   <circle cx="1114" cy="437" r="9" fill="none" stroke="#505354" stroke-width="1.4"/><path d="M1110.25 437 l2.55 2.55 l4.800000000000001 -5.4" fill="none" stroke="#505354" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="814" y1="456" x2="1126" y2="456" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <line x1="814" y1="456" x2="1126" y2="456" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="814" y="478" class="t" font-size="14.5" font-weight="700" letter-spacing="0" fill="#191510">Build</text>
-  <text x="888" y="478" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">How you approach it</text>
+  <text x="888" y="478" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">How you approach it</text>
   <circle cx="1114" cy="473" r="9" fill="none" stroke="#505354" stroke-width="1.4"/><path d="M1110.25 473 l2.55 2.55 l4.800000000000001 -5.4" fill="none" stroke="#505354" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="814" y1="492" x2="1126" y2="492" stroke="rgba(25,21,16,0.2)" stroke-width="1"/>
+  <line x1="814" y1="492" x2="1126" y2="492" stroke="rgba(18, 21, 31, 0.2)" stroke-width="1"/>
   <text x="814" y="514" class="t" font-size="14.5" font-weight="700" letter-spacing="0" fill="#191510">Explain</text>
-  <text x="888" y="514" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(25,21,16,0.64)">Decisions and limits</text>
+  <text x="888" y="514" class="t" font-size="12" font-weight="400" letter-spacing="0" fill="rgba(18, 21, 31, 0.64)">Decisions and limits</text>
   <circle cx="1114" cy="509" r="9" fill="none" stroke="#505354" stroke-width="1.4"/><path d="M1110.25 509 l2.55 2.55 l4.800000000000001 -5.4" fill="none" stroke="#505354" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
 
   <rect x="796" y="526" width="348" height="32" fill="#d7d7d0"/>
   <text x="814" y="547" class="m" font-size="9.2" font-weight="700" letter-spacing="0.9" fill="#505354">REVIEWABLE RECORD</text>
-  <text x="1126" y="547" class="t" font-size="9" font-weight="700" letter-spacing="0.9" fill="rgba(25,21,16,0.64)" text-anchor="end">SIMULATED WORK</text>
+  <text x="1126" y="547" class="t" font-size="9" font-weight="700" letter-spacing="0.9" fill="rgba(18, 21, 31, 0.64)" text-anchor="end">SIMULATED WORK</text>
 
-  <text x="56" y="592" class="t" font-size="17.5" font-weight="700" letter-spacing="0" fill="#F4ECDC">Verifiable credential</text>
-  <text x="56" y="615" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">What can be checked: role, level</text>
-  <text x="56" y="635" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">and 3-year validity.</text>
-  <text x="426" y="592" class="t" font-size="17.5" font-weight="700" letter-spacing="0" fill="#F4ECDC">Project artefact</text>
-  <text x="426" y="615" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">What you built, the decisions and</text>
-  <text x="426" y="635" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">trade-offs attached.</text>
-  <text x="796" y="592" class="t" font-size="17.5" font-weight="700" letter-spacing="0" fill="#F4ECDC">WorkSim record</text>
-  <text x="796" y="615" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">How you scope, build and explain</text>
-  <text x="796" y="635" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(244,236,220,0.72)">an AI work task.</text>
+  <text x="56" y="592" class="t" font-size="17.5" font-weight="700" letter-spacing="0" fill="#E8EDFF">Verifiable credential</text>
+  <text x="56" y="615" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">What can be checked: role, level</text>
+  <text x="56" y="635" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">and 3-year validity.</text>
+  <text x="426" y="592" class="t" font-size="17.5" font-weight="700" letter-spacing="0" fill="#E8EDFF">Project artefact</text>
+  <text x="426" y="615" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">What you built, the decisions and</text>
+  <text x="426" y="635" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">trade-offs attached.</text>
+  <text x="796" y="592" class="t" font-size="17.5" font-weight="700" letter-spacing="0" fill="#E8EDFF">WorkSim record</text>
+  <text x="796" y="615" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">How you scope, build and explain</text>
+  <text x="796" y="635" class="t" font-size="15.2" font-weight="400" letter-spacing="0" fill="rgba(220, 229, 255, 0.72)">an AI work task.</text>
 
-  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(244,236,220,0.32)" stroke-width="1"/>
-  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.72)">WHAT YOU CAN DO · WHAT YOU CAN SHOW · WHAT CAN BE CHECKED</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(244,236,220,0.72)" text-anchor="end">THE CODING COMPANY</text>
+  <line x1="56" y1="670" x2="1144" y2="670" stroke="rgba(220, 229, 255, 0.32)" stroke-width="1"/>
+  <text x="56" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.72)">WHAT YOU CAN DO · WHAT YOU CAN SHOW · WHAT CAN BE CHECKED</text><text x="1144" y="700" class="t" font-size="13.5" font-weight="700" letter-spacing="1.5" fill="rgba(220, 229, 255, 0.72)" text-anchor="end">THE CODING COMPANY</text>
 </svg>

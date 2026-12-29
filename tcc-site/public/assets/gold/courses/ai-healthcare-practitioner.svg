@@ -7,28 +7,28 @@
     .m{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
   </style>
   <rect width="1200" height="675" fill="#13120e"/>
-  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#F4ECDC">TCC CERT+</text>
+  <text x="56" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.6" fill="#E8EDFF">TCC CERT+</text>
   <text x="184.98000000000002" y="60" class="t" font-size="17" font-weight="700" letter-spacing="2.4" fill="#ACB99E">HEALTHCARE</text>
-  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">HP-101  ·  FOUNDATION</text>
-  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="1144" y="60" text-anchor="end" class="t" font-size="16" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">HP-101  ·  FOUNDATION</text>
+  <line x1="56" y1="84" x2="1144" y2="84" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
   <text x="56" y="148" class="t" font-size="18" font-weight="700" letter-spacing="2" fill="#ACB99E">ROLE TRACK / HEALTHCARE PROFESSIONAL</text>
-  <text x="56" y="242" class="s" font-size="90" fill="#F4ECDC">AI Healthcare</text><text x="56" y="323" class="s" font-size="90" fill="#F4ECDC"><tspan font-style="italic">Practitioner</tspan></text>
-  <text x="56" y="373" class="t" font-size="29" fill="rgba(244,236,220,0.7)">A patient-safe starting point for</text><text x="56" y="411" class="t" font-size="29" fill="rgba(244,236,220,0.7)">clinical and administrative</text><text x="56" y="449" class="t" font-size="29" fill="rgba(244,236,220,0.7)">healthcare staff.</text>
+  <text x="56" y="242" class="s" font-size="90" fill="#E8EDFF">AI Healthcare</text><text x="56" y="323" class="s" font-size="90" fill="#E8EDFF"><tspan font-style="italic">Practitioner</tspan></text>
+  <text x="56" y="373" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">A patient-safe starting point for</text><text x="56" y="411" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">clinical and administrative</text><text x="56" y="449" class="t" font-size="29" fill="rgba(220, 229, 255, 0.7)">healthcare staff.</text>
 
-  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(244,236,220,0.7)">LEVEL 01 / 04</text>
-  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#ACB99E" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(244,236,220,0.3)" stroke-width="1"/>
+  <text x="56" y="560" class="t" font-size="14" font-weight="700" letter-spacing="1.8" fill="rgba(220, 229, 255, 0.7)">LEVEL 01 / 04</text>
+  <rect x="198.44000000000003" y="549" width="12" height="12" fill="#ACB99E" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="219.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="240.44000000000003" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><rect x="261.44000000000005" y="549" width="12" height="12" fill="none" fill-opacity="1" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/>
 
-  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <line x1="566" y1="100" x2="566" y2="592" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
 
-  <rect x="590" y="100" width="554" height="492" fill="#1e1d17" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
+  <rect x="590" y="100" width="554" height="492" fill="#1e1d17" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
   <rect x="590" y="100" width="554" height="2" fill="#ACB99E"/>
   <text x="616" y="137" class="t" font-size="15" font-weight="700" letter-spacing="1.9" fill="#ACB99E">PROTOCOL</text>
-  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(244,236,220,0.47)">ROLE / HEALTHCARE PROFESSIONAL</text>
-  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="616" y="220" class="s" font-size="36" fill="#ACB99E">01</text><text x="674" y="216" class="t" font-size="24" fill="#F4ECDC">AI &amp; Generative AI Foundations</text><text x="616" y="268" class="s" font-size="36" fill="#ACB99E">02</text><text x="674" y="264" class="t" font-size="24" fill="#F4ECDC">Prompting Fundamentals</text><text x="616" y="316" class="s" font-size="36" fill="#ACB99E">03</text><text x="674" y="312" class="t" font-size="24" fill="#F4ECDC">AI Safety, Privacy &amp; Ethics</text><text x="616" y="364" class="s" font-size="36" fill="#ACB99E">04</text><text x="674" y="360" class="t" font-size="24" fill="#F4ECDC">Everyday AI Productivity</text><text x="616" y="412" class="s" font-size="36" fill="#ACB99E">05</text><text x="674" y="408" class="t" font-size="24" fill="#F4ECDC">Capstone: AI workflow for your role</text><line x1="616" y1="536" x2="1118" y2="536" stroke="rgba(244,236,220,0.3)" stroke-width="1"/><text x="616" y="562" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(244,236,220,0.7)">LEVEL 01 / 04  ·  5 MODULES  ·  3-YEAR VALIDITY</text>
+  <text x="1118" y="137" text-anchor="end" class="t" font-size="13.5" font-weight="700" letter-spacing="1.3" fill="rgba(220, 229, 255, 0.47)">ROLE / HEALTHCARE PROFESSIONAL</text>
+  <line x1="616" y1="156" x2="1118" y2="156" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="616" y="220" class="s" font-size="36" fill="#ACB99E">01</text><text x="674" y="216" class="t" font-size="24" fill="#E8EDFF">AI &amp; Generative AI Foundations</text><text x="616" y="268" class="s" font-size="36" fill="#ACB99E">02</text><text x="674" y="264" class="t" font-size="24" fill="#E8EDFF">Prompting Fundamentals</text><text x="616" y="316" class="s" font-size="36" fill="#ACB99E">03</text><text x="674" y="312" class="t" font-size="24" fill="#E8EDFF">AI Safety, Privacy &amp; Ethics</text><text x="616" y="364" class="s" font-size="36" fill="#ACB99E">04</text><text x="674" y="360" class="t" font-size="24" fill="#E8EDFF">Everyday AI Productivity</text><text x="616" y="412" class="s" font-size="36" fill="#ACB99E">05</text><text x="674" y="408" class="t" font-size="24" fill="#E8EDFF">Capstone: AI workflow for your role</text><line x1="616" y1="536" x2="1118" y2="536" stroke="rgba(220, 229, 255, 0.3)" stroke-width="1"/><text x="616" y="562" class="t" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="rgba(220, 229, 255, 0.7)">LEVEL 01 / 04  ·  5 MODULES  ·  3-YEAR VALIDITY</text>
 
-  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(244,236,220,0.14)" stroke-width="1"/>
-  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">5 MODULES  ·  12 TO 16 HOURS</text>
-  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(244,236,220,0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
+  <line x1="56" y1="610" x2="1144" y2="610" stroke="rgba(220, 229, 255, 0.14)" stroke-width="1"/>
+  <text x="56" y="642" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">5 MODULES  ·  12 TO 16 HOURS</text>
+  <text x="1144" y="642" text-anchor="end" class="t" font-size="14.5" font-weight="700" letter-spacing="1.6" fill="rgba(220, 229, 255, 0.7)">3-YEAR VALIDITY  ·  FOUR LEVELS</text>
 </svg>

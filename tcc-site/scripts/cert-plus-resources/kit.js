@@ -19,7 +19,7 @@ const R = 1144;
 const SAFE_W = R - M;
 
 const GROUPS = {
-  guide: { label: 'GUIDE', accent: '#D6B166', mastRight: 'TCC / CAREER GUIDES' },
+  guide: { label: 'GUIDE', accent: '#7C96FF', mastRight: 'TCC / CAREER GUIDES' },
   session: { label: 'LIVE SESSION', accent: '#A9B9C3', mastRight: 'TCC / LIVE SESSIONS' },
   proof: { label: 'PROOF', accent: '#A3B49B', mastRight: 'TCC / ECOSYSTEM' }
 };
@@ -82,22 +82,22 @@ function palette(accent) {
     bg: mixHex('#0d0b08', accent, 0.045),
     panel: mixHex('#14110c', accent, 0.07),
     panelHi: mixHex('#1a160f', accent, 0.08),
-    ink: '#F4ECDC',
-    soft: 'rgba(244,236,220,0.72)',
-    faint: 'rgba(244,236,220,0.5)',
-    ghost: 'rgba(244,236,220,0.28)',
-    rule: 'rgba(244,236,220,0.15)',
-    ruleStrong: 'rgba(244,236,220,0.32)',
-    fill: 'rgba(244,236,220,0.07)',
-    fillSoft: 'rgba(244,236,220,0.045)',
+    ink: '#E8EDFF',
+    soft: 'rgba(220, 229, 255, 0.72)',
+    faint: 'rgba(220, 229, 255, 0.5)',
+    ghost: 'rgba(220, 229, 255, 0.28)',
+    rule: 'rgba(220, 229, 255, 0.15)',
+    ruleStrong: 'rgba(220, 229, 255, 0.32)',
+    fill: 'rgba(220, 229, 255, 0.07)',
+    fillSoft: 'rgba(220, 229, 255, 0.045)',
     dark: '#12100c',
     paper,
     paperChrome: mixHex(paper, '#8d7d5f', 0.22),
     paperEdge: mixHex(paper, '#2a2419', 0.34),
     paperInk: '#191510',
-    paperMuted: 'rgba(25,21,16,0.64)',
-    paperFaint: 'rgba(25,21,16,0.42)',
-    paperRule: 'rgba(25,21,16,0.2)',
+    paperMuted: 'rgba(18, 21, 31, 0.64)',
+    paperFaint: 'rgba(18, 21, 31, 0.42)',
+    paperRule: 'rgba(18, 21, 31, 0.2)',
     paperAccent: mixHex(accent, '#191510', 0.62),
     paperFill: mixHex(paper, accent, 0.34),
     paperFillSoft: mixHex(paper, accent, 0.16)
@@ -107,17 +107,17 @@ function palette(accent) {
 /* ------------------------------------------------------------------ type */
 
 const sans = (x, y, str, opts = {}) => {
-  const { size = 22, fill = '#F4ECDC', weight = 400, ls = 0, anchor = 'start', opacity = 1 } = opts;
+  const { size = 22, fill = '#E8EDFF', weight = 400, ls = 0, anchor = 'start', opacity = 1 } = opts;
   return `<text x="${x}" y="${y}" class="t" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${opacity !== 1 ? ` fill-opacity="${opacity}"` : ''}>${esc(str)}</text>`;
 };
 
 const mono = (x, y, str, opts = {}) => {
-  const { size = 16, fill = '#D6B166', weight = 400, anchor = 'start', ls = 0, opacity = 1 } = opts;
+  const { size = 16, fill = '#7C96FF', weight = 400, anchor = 'start', ls = 0, opacity = 1 } = opts;
   return `<text x="${x}" y="${y}" class="m" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${opacity !== 1 ? ` fill-opacity="${opacity}"` : ''}>${esc(str)}</text>`;
 };
 
 const serif = (x, y, str, opts = {}) => {
-  const { size = 40, fill = '#F4ECDC', italic = false, anchor = 'start', opacity = 1, ls = 0 } = opts;
+  const { size = 40, fill = '#E8EDFF', italic = false, anchor = 'start', opacity = 1, ls = 0 } = opts;
   return `<text x="${x}" y="${y}" class="s" font-size="${size}"${italic ? ' font-style="italic"' : ''} letter-spacing="${ls}" fill="${fill}"${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${opacity !== 1 ? ` fill-opacity="${opacity}"` : ''}>${esc(str)}</text>`;
 };
 
@@ -172,7 +172,7 @@ const arrowRight = (x1, x2, y, color, opts = {}) => {
   return rule(x1, y, x2 - head, y, color, width, dash) + arrowHead(x2, y, 0, color, head);
 };
 
-const cropMarks = (x, y, w, h, color = 'rgba(244,236,220,0.4)', len = 9, gap = 5) => {
+const cropMarks = (x, y, w, h, color = 'rgba(220, 229, 255, 0.4)', len = 9, gap = 5) => {
   const L = (x1, y1, x2, y2) => rule(x1, y1, x2, y2, color, 1);
   return [
     // top-left

@@ -8,16 +8,16 @@
 
 :root{
   --v-bg:var(--tcc-canvas,#000000);
-  --v-surface:var(--tcc-surface,#0a0a0a);
+  --v-surface:var(--tcc-surface,#12151D);
   --v-surface2:var(--tcc-surface-2,#101010);
   --v-ink:var(--tcc-ink,#fff);
   --v-ink2:var(--tcc-ink-2,rgba(255,255,255,.72));
   --v-ink3:var(--tcc-ink-3,rgba(255,255,255,.55));
   --v-line:var(--tcc-line,rgba(255,255,255,.12));
   --v-line-strong:var(--tcc-line-strong,rgba(255,255,255,.4));
-  --v-accent:#0064FF;
+  --v-accent:#5B7CFA;
   --v-good:#2e9e63;
-  --v-warn:#b8761f;
+  --v-warn:#5B7CFA;
 }
 html[data-theme="light"]{--v-good:#1d7a4a;--v-warn:#8a5a12}
 

@@ -42,7 +42,7 @@ plates.push({
     const rx = 852;
     const rcx = rx + 24;
     const right = `
-  ${cropMarks(rx, y, w, h, 'rgba(244,236,220,0.3)', 8, 4)}
+  ${cropMarks(rx, y, w, h, 'rgba(220, 229, 255, 0.3)', 8, 4)}
   ${paper(rx, y, w, h, C)}
   <rect x="${rx}" y="${y}" width="${w}" height="6" fill="${C.accent}"/>
   ${micro(rcx, y + 38, 'TARGET ROLE', C, { fill: C.paperAccent, size: 11.5, ls: 1.6 })}
@@ -110,7 +110,7 @@ plates.push({
     const c1 = `
   ${micro(xs[0], 356, '01', C, { fill: C.accent, size: 13 })}
   ${label(xs[0] + 30, 356, 'CHECKABLE', C, { size: 12.5, ls: 1.6 })}
-  ${cropMarks(xs[0], sy, w, sh, 'rgba(244,236,220,0.28)', 8, 4)}
+  ${cropMarks(xs[0], sy, w, sh, 'rgba(220, 229, 255, 0.28)', 8, 4)}
   ${paper(xs[0], sy, w, sh, C)}
   <rect x="${xs[0]}" y="${sy}" width="${w}" height="5" fill="${C.accent}"/>
   ${sans(xs[0] + 20, sy + 34, 'TCC CERT+', { size: 12, fill: C.paperInk, weight: 700, ls: 1.5 })}
@@ -156,7 +156,7 @@ plates.push({
     const c3 = `
   ${micro(wx, 356, '03', C, { fill: C.accent, size: 13 })}
   ${label(wx + 30, 356, 'REVIEWABLE', C, { size: 12.5, ls: 1.6 })}
-  ${cropMarks(wx, sy, w, sh, 'rgba(244,236,220,0.28)', 8, 4)}
+  ${cropMarks(wx, sy, w, sh, 'rgba(220, 229, 255, 0.28)', 8, 4)}
   ${paper(wx, sy, w, sh, C)}
   ${micro(wx + 18, sy + 30, 'WORKSIM / REVIEW RECORD', C, { fill: C.paperAccent, size: 9.8, ls: 1.1 })}
   ${micro(wx + w - 18, sy + 30, 'TASK 01', C, { fill: C.paperFaint, anchor: 'end', size: 9.4, ls: 1.1 })}
@@ -228,7 +228,7 @@ plates.push({
   ${s.lines.map(([lw, ly]) => paperSkeleton(sx + 24, ly, lw, C, 6.5)).join('')}`).join('');
 
     const sheet = `
-  ${cropMarks(sx, sy, sw, sh, 'rgba(244,236,220,0.3)', 9, 5)}
+  ${cropMarks(sx, sy, sw, sh, 'rgba(220, 229, 255, 0.3)', 9, 5)}
   ${paper(sx, sy, sw, sh, C)}
   <path d="M${sx} ${sy + 34} V${sy} H${sx + sw} V${sy + 34} Z" fill="${C.paperChrome}"/>
   ${rule(sx, sy + 34, sx + sw, sy + 34, C.paperRule)}
