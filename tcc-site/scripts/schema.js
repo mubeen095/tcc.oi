@@ -9,8 +9,17 @@ async function main() {
       email TEXT NOT NULL UNIQUE,
       passkey_hash TEXT NOT NULL,
       role TEXT NOT NULL DEFAULT 'member',
+      phone TEXT,
+      phone_verified_at TIMESTAMPTZ,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
+  `;
+  /* Existing databases get the new columns without a destructive rebuild. */
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS phone TEXT`;
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS phone_verified_at TIMESTAMPTZ`;
+  await sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS members_phone_unique_idx
+    ON members (phone) WHERE phone IS NOT NULL
   `;
   await sql`
     CREATE TABLE IF NOT EXISTS sessions (
@@ -32,16 +41,26 @@ async function main() {
     CREATE TABLE IF NOT EXISTS otp_challenges (
       id UUID PRIMARY KEY,
       phone TEXT NOT NULL,
+      email TEXT,
+      purpose TEXT NOT NULL DEFAULT 'lead',
       code_hash TEXT NOT NULL,
       attempts INT NOT NULL DEFAULT 0,
       verified_at TIMESTAMPTZ,
+      consumed_at TIMESTAMPTZ,
       expires_at TIMESTAMPTZ NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
+  await sql`ALTER TABLE otp_challenges ADD COLUMN IF NOT EXISTS email TEXT`;
+  await sql`ALTER TABLE otp_challenges ADD COLUMN IF NOT EXISTS purpose TEXT NOT NULL DEFAULT 'lead'`;
+  await sql`ALTER TABLE otp_challenges ADD COLUMN IF NOT EXISTS consumed_at TIMESTAMPTZ`;
   await sql`
     CREATE INDEX IF NOT EXISTS otp_challenges_phone_created_idx
     ON otp_challenges (phone, created_at DESC)
+  `;
+  await sql`
+    CREATE INDEX IF NOT EXISTS otp_challenges_phone_purpose_idx
+    ON otp_challenges (phone, purpose, created_at DESC)
   `;
   /* Backs the /api/forms rate limiter (hashed IP + recency). */
   await sql`

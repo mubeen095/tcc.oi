@@ -1,10 +1,11 @@
 const crypto = require('crypto');
-const { sql, json, readJson } = require('../_db');
+const { sql, json, readJson, validIndianMobile } = require('../_db');
 
 const TTL_SECONDS = 5 * 60;
 const RESEND_SECONDS = 30;
 const MAX_ATTEMPTS = 5;
 const MAX_PER_HOUR = 6;
+const PURPOSES = new Set(['signup', 'login', 'lead']);
 
 /* Codes are never stored in plaintext — HMAC with a server-side secret. */
 const SECRET = process.env.OTP_SECRET || 'tcc-otp-dev-only-secret';
@@ -16,16 +17,7 @@ function hashCode(challengeId, code) {
   return crypto.createHmac('sha256', SECRET).update(`${challengeId}:${code}`).digest('hex');
 }
 
-function normalisePhone(value) {
-  const digits = String(value || '').replace(/\D/g, '');
-  if (digits.length === 10) return '+91' + digits;
-  if (digits.length === 12 && digits.startsWith('91')) return '+91' + digits.slice(2);
-  return null;
-}
-
-function validPhone(phone) {
-  return /^\+91[6-9]\d{9}$/.test(phone || '');
-}
+const validPhone = validIndianMobile;
 
 function validEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
@@ -33,7 +25,7 @@ function validEmail(value) {
 
 /* Real SMS to Indian numbers needs TRAI DLT registration, so until MSG91 or
    Twilio is configured we deliver the same code by email. The phone number is
-   still collected and stored on every lead; only the delivery channel differs. */
+   still collected and verified; only the delivery channel differs. */
 function smsReady() {
   return Boolean(
     (process.env.MSG91_AUTH_KEY && process.env.MSG91_TEMPLATE_ID) ||
@@ -54,10 +46,10 @@ async function sendEmail(email, code) {
     body: JSON.stringify({
       from,
       to: [email],
-      subject: `${code} is your TCC Prep+ verification code`,
-      text: `Your TCC Prep+ verification code is ${code}. It expires in 5 minutes. If you did not request this, ignore this email.`,
+      subject: `${code} is your TCC verification code`,
+      text: `Your TCC verification code is ${code}. It expires in 5 minutes. If you did not request this, ignore this email.`,
       html: `<div style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;color:#111">
-  <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#666;margin:0 0 10px">TCC Prep+</p>
+  <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#666;margin:0 0 10px">The Coding Company</p>
   <p style="margin:0 0 10px">Your verification code is</p>
   <p style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:30px;letter-spacing:.28em;font-weight:700;margin:0 0 16px">${code}</p>
   <p style="margin:0;color:#555">It expires in 5 minutes. If you did not request this, you can ignore this email.</p>
@@ -98,7 +90,7 @@ async function sendSms(phone, code) {
       body: new URLSearchParams({
         To: phone,
         From: process.env.TWILIO_FROM,
-        Body: `${code} is your TCC Prep+ verification code. It expires in 5 minutes.`,
+        Body: `${code} is your TCC verification code. It expires in 5 minutes.`,
       }),
     });
     if (!res.ok) throw new Error(`Twilio responded ${res.status}`);
@@ -108,16 +100,59 @@ async function sendSms(phone, code) {
   return null;
 }
 
+/* Atomically mark a verified challenge as used. Returns the row only when the
+   code was verified for this exact phone + purpose and has not been consumed
+   or expired — prevents replay and cross-purpose reuse (e.g. a lead code
+   becoming an account-signup code). */
+async function consumeVerifiedChallenge(challengeId, phone, purpose) {
+  if (!challengeId || !phone || !PURPOSES.has(purpose)) return null;
+  try {
+    const { rows } = await sql`
+      UPDATE otp_challenges
+      SET consumed_at = NOW()
+      WHERE id = ${challengeId}
+        AND phone = ${phone}
+        AND purpose = ${purpose}
+        AND verified_at IS NOT NULL
+        AND verified_at > NOW() - INTERVAL '15 minutes'
+        AND consumed_at IS NULL
+      RETURNING id, phone, email, purpose
+    `;
+    return rows[0] || null;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function handleSend(req, res) {
   let body;
   try { body = await readJson(req); } catch (e) { return json(res, 400, { error: 'Invalid JSON' }); }
 
-  const phone = normalisePhone(body.phone);
-  if (!validPhone(phone)) {
+  const purpose = String(body.purpose || 'lead').trim();
+  if (!PURPOSES.has(purpose)) return json(res, 400, { error: 'Unknown verification purpose.' });
+
+  const phone = validPhone(body.phone);
+  if (!phone) {
     return json(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
   }
 
-  const email = String(body.email || '').trim().toLowerCase();
+  let email = String(body.email || '').trim().toLowerCase();
+  /* For phone-code sign-in, send to the email on the member record so a
+     caller cannot use the login flow to probe arbitrary addresses. */
+  if (purpose === 'login') {
+    try {
+      const { rows } = await sql`SELECT email FROM members WHERE phone = ${phone} LIMIT 1`;
+      if (!rows.length) {
+        return json(res, 400, { error: 'No account with that number. Create an account first.' });
+      }
+      email = rows[0].email;
+    } catch (e) {
+      return json(res, 500, { error: 'Verification is temporarily unavailable.' });
+    }
+  } else if (email && !validEmail(email)) {
+    return json(res, 400, { error: 'Enter a valid email address.' });
+  }
+
   /* Without SMS configured the code goes to email, so a valid address is
      required up front rather than failing after the challenge is created. */
   if (!smsReady() && !validEmail(email)) {
@@ -129,7 +164,7 @@ async function handleSend(req, res) {
   try {
     const { rows } = await sql`
       SELECT created_at FROM otp_challenges
-      WHERE phone = ${phone} AND created_at > NOW() - INTERVAL '30 seconds'
+      WHERE phone = ${phone} AND purpose = ${purpose} AND created_at > NOW() - INTERVAL '30 seconds'
       LIMIT 1
     `;
     recent = rows;
@@ -154,8 +189,8 @@ async function handleSend(req, res) {
 
   try {
     await sql`
-      INSERT INTO otp_challenges (id, phone, code_hash, expires_at)
-      VALUES (${challengeId}, ${phone}, ${hashCode(challengeId, code)}, NOW() + INTERVAL '5 minutes')
+      INSERT INTO otp_challenges (id, phone, email, purpose, code_hash, expires_at)
+      VALUES (${challengeId}, ${phone}, ${email || null}, ${purpose}, ${hashCode(challengeId, code)}, NOW() + INTERVAL '5 minutes')
     `;
   } catch (e) {
     return json(res, 500, { error: 'Verification is temporarily unavailable.' });
@@ -176,7 +211,7 @@ async function handleSend(req, res) {
     return json(res, 503, { error: 'Verification is not configured yet.' });
   }
 
-  const payload = { challengeId, expiresIn: TTL_SECONDS, resendIn: RESEND_SECONDS };
+  const payload = { challengeId, purpose, expiresIn: TTL_SECONDS, resendIn: RESEND_SECONDS };
   if (channel) payload.channel = channel;
   if (!channel && DEV_MODE) payload.devCode = code;
   return json(res, 201, payload);
@@ -195,7 +230,7 @@ async function handleVerify(req, res) {
   let row;
   try {
     const { rows } = await sql`
-      SELECT id, phone, code_hash, attempts, verified_at, expires_at
+      SELECT id, phone, code_hash, attempts, verified_at, consumed_at, expires_at
       FROM otp_challenges
       WHERE id = ${challengeId}
     `;
@@ -204,7 +239,7 @@ async function handleVerify(req, res) {
     return json(res, 400, { error: 'That code has expired. Send a new one.' });
   }
 
-  if (!row) return json(res, 400, { error: 'That code has expired. Send a new one.' });
+  if (!row || row.consumed_at) return json(res, 400, { error: 'That code has expired. Send a new one.' });
   if (row.verified_at) return json(res, 200, { ok: true });
   if (new Date(row.expires_at).getTime() < Date.now()) {
     return json(res, 410, { error: 'That code has expired. Send a new one.' });
@@ -240,4 +275,4 @@ function guard(handler) {
   };
 }
 
-module.exports = { send: guard(handleSend), verify: guard(handleVerify) };
+module.exports = { send: guard(handleSend), verify: guard(handleVerify), consumeVerifiedChallenge };

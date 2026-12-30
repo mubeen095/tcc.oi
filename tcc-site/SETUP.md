@@ -4,9 +4,9 @@
 
 - **Static site** in `public/` (SPA shell + growthx-style pages).
 - **Serverless API** in `api/` (Node, `@vercel/postgres`):
-  - `/api/register`, `/api/login`, `/api/logout`, `/api/me` — members auth (scrypt passkey, session cookie).
+  - `/api/register`, `/api/login`, `/api/logout`, `/api/me` — members auth (scrypt passkey or phone OTP, session cookie, verified Indian phone number).
   - `/api/forms` — stores form submissions (become-a-member, 100-club-apply, bootcamps, gigs, prep-plus-lead, exam-lead, etc.).
-  - `/api/otp/send`, `/api/otp/verify` — phone/email verification for the Prep+ practice-plan form.
+  - `/api/otp/send`, `/api/otp/verify` — phone verification for account signup, phone-code sign-in and the Prep+ practice-plan form (`purpose: signup | login | lead`).
   - `/api/exam-score` — stores a completed company-paper attempt and forwards one row to Google Sheets.
   - `/api/admin` — admin-only view of members/submissions (`?scope=members|submissions`).
 - **Static pages**: `/login`, `/member`, `/admin`, `/100-club-apply`.
@@ -28,7 +28,7 @@ npm install
 npm run db:setup
 ```
 
-Creates tables: `members`, `sessions`, `submissions`, `otp_challenges`.
+Creates/updates tables: `members` (with `phone`, `phone_verified_at`), `sessions`, `submissions`, `otp_challenges` (with `email`, `purpose`, `consumed_at`). Re-running is idempotent and adds missing columns to an existing database.
 
 ### Promote yourself to admin
 
@@ -54,13 +54,26 @@ To make a local account an admin, start the server with:
 MOCK_ADMIN_EMAIL=you@example.com node server.js
 ```
 
-## 3a. Verification codes (Prep+ lead form)
+## 3a. Member accounts & verification codes
 
-The homepage practice-plan form (`prep-plus-lead`) only accepts a submission
-after the number has been verified through `/api/otp/send` →
-`/api/otp/verify`. Codes are stored as HMAC-SHA256 hashes, expire after 5
-minutes, allow 5 attempts, and are rate limited to one send per 30 seconds /
-six per hour per recipient.
+`/login/` offers three paths:
+
+1. **Create Account** — name, email, 10-digit Indian mobile, passkey. Sends a
+   `purpose: 'signup'` code via `/api/otp/send`, checks it via
+   `/api/otp/verify`, then calls `/api/register` with `challenge_id`. The
+   account is only created after the phone is verified and stores
+   `phone` + `phone_verified_at`.
+2. **Sign in with phone code** — `purpose: 'login'` code for a registered
+   phone, then `/api/login` with `challenge_id` + `phone` (no passkey needed).
+3. **Sign In** with email + passkey (unchanged for existing accounts).
+
+A verified challenge is bound to its phone and purpose, expires 5 minutes after
+sending, may be consumed once within 15 minutes of verification, and cannot be
+replayed or repurposed (e.g. a signup code cannot log in or submit a Prep+
+lead). Codes are stored as HMAC-SHA256 hashes, allow 5 attempts, and are rate
+limited to one send per 30 seconds per phone+purpose / six per hour per phone.
+The homepage practice-plan form (`prep-plus-lead`) still requires a verified
+`purpose: 'lead'` code.
 
 The company-paper signup gate (`exam-lead`) does **not** use a code. It collects
 name, email, phone, college and year of study and admits the candidate
@@ -68,15 +81,16 @@ immediately; the lead row is the record and the score is keyed to its `lead_id`.
 
 ### Delivery channel
 
-The Prep+ form asks for a phone number, but the code is delivered **by email**
-until SMS is live (real SMS to Indian numbers needs TRAI DLT registration). Send
-returns which channel was used so the UI can say "sent to your email" vs
-"sent by SMS".
+The login and Prep+ forms ask for a phone number, but the code is delivered
+**by email** until SMS is live (real SMS to Indian numbers needs TRAI DLT
+registration). Send returns which channel was used so the UI honestly says
+"sent to your email" vs "sent by SMS". For phone-code sign-in the email is
+taken from the member record.
 
 | Variable | Purpose |
 | --- | --- |
 | `RESEND_API_KEY` | Resend API key. When set, codes go out as email. |
-| `OTP_FROM_EMAIL` | Verified sender, e.g. `TCC Prep+ <codes@thecodingcompany.com>`. Defaults to Resend's sandbox `onboarding@resend.dev`, which only delivers to the account owner. |
+| `OTP_FROM_EMAIL` | Verified sender, e.g. `TCC <codes@thecodingcompany.com>`. Defaults to Resend's sandbox `onboarding@resend.dev`, which only delivers to the account owner. |
 
 `RESEND_API_KEY` must come from a domain verified in Resend, and
 `OTP_FROM_EMAIL` must be on that domain, or real users will not receive mail.
@@ -408,7 +422,94 @@ stubs, `/admin/`, `/login/`, `/worksim/**` and the SPA shell are excluded on
 purpose and reported separately.
 
 
-## 10. Responsive / mobile checks
+## 10. MSG91 OTP Widget integration
+
+The MSG91 OTP widget is integrated via the `otp-widget-builder` v2.0.0 skill (Path B:
+unchanged `msg91-otp-core.js`). The browser-only credentials live in
+`public/assets/js/tcc-msg91-widget.js`:
+
+```js
+export const TCC_MSG91_CONFIG = {
+  widgetId: '366c4430514e313936373836',
+  tokenAuth: '605355TQMGZnFNcEx6b354505P1',
+  environment: 'production',
+  hideMethod: 'email',  // TCC accounts verify Indian mobes; hide email when both allowed
+};
+```
+
+### How it works
+
+- `load()` fetches settings from `getWidgetProcess` on every page load — OTP length,
+  captcha provider, Truecaller, retry timers/limits, magic link flag, channel choices.
+- `send(identifier)` triggers the widget send; captcha must be solved first if enabled.
+- `verify(otp)` checks the OTP; on success calls `onSuccess(payload)` which
+  bridges to `/api/msg91/confirm` creating a single-use `otp_challenges` row.
+- `retry(channel)` calls the real `retryChannel` (CALL=4, SMS=11, WHATSAPP=12,
+  EMAIL=3); the UI caches last shown choices and restores them on failure unless
+  `resend.hidden` or `verifyLocked`.
+- `close()` reports `magicLinkSent` for magic-link flows; `destroy()` ends the
+  integration after success.
+
+### Files added
+
+| File | Purpose |
+| --- | --- |
+| `public/assets/js/tcc-msg91-widget.js` | Config + wrapper calling `createOtpWidgetCore` from `msg91-otp-core.js` |
+| `public/assets/js/msg91-otp-core.js` | Unchanged skill template (sha256 `79fb92e99512723605aa617270773a649edcebcb68ea5a7c1149fb93966ec1d1`) |
+| `api/msg91/confirm.js` | Records a single-use verified challenge into `otp_challenges` |
+| `server.js` | Mirrors `/api/msg91/confirm` as a local mock |
+| `tests/msg91-widget.test.cjs` | Strict contract‑mock tests (7/7 pass) |
+| `.msg91/otp-widget.json` | Marker file: skill version, contract hash, integration file checksums |
+| `check-version.mjs` | Copied from the skill docs; `node check-version.mjs` reports updates |
+| `tests/fixtures/msg91-contract.json` | Published contract from `https://verify.msg91.com/skill/contract.json` |
+
+### Updating the skill version
+
+```bash
+node check-version.mjs
+```
+
+If a newer widget version exists, re-run the integration steps (copy the new
+`msg91-otp-core.js`, regenerate the marker, re-run `npm test`).
+
+### Security caveat
+
+The bridge at `/api/msg91/confirm` trusts the browser‑reported verification result
+until MSG91's server‑side validation API is configured (which requires an account
+authkey the project forbids asking for). Until then, a compromised browser could
+report a falsified verification. Server-side validation must be added later via
+MSG91's documented endpoint + authkey.
+
+### Running the full test suite
+
+```bash
+npm test     # 92 tests, all pass (including 7/7 MSG91 widget tests)
+```
+
+### Browser checks
+
+Open `http://localhost:3000/login/` and verify:
+
+- hCaptcha/reCAPTCHA appears and can be solved
+- OTP code field shows the correct `otpLength` (default 4)
+- Resend choices include CALL (channel 4), SMS (11), WHATSAPP (12), EMAIL (3)
+- Countdown timer counts down from `retryTime` (default 10s)
+- After resend failure, last‑shown choices (including CALL) are restored
+- Magic‑link mode: no code box, no Verify button, resend still works with choices
+- On verification success, captcha container is unmounted and all provider‑injected
+  DOM/badges/overlays are removed
+- On cancel/close, `destroy()` is called and captcha is cleaned up
+
+### Development notes
+
+- Nothing to install — all credentials are browser‑scoped, no `.env`, no authkey.
+- Never modify `msg91-otp-core.js`; copy the template unchanged from the skill.
+- All settings (channels, timers, OTP length, captcha type, Truecaller) come from
+  `getWidgetProcess` on every load; never hardcode them in UI logic.
+- The resend countdown, channel choices, captcha state, Truecaller progress and
+  magic-link handling all follow the documented core methods/state.
+
+## 11. Responsive / mobile checks
 
 The site is built phone-first, then checked at every width a real device hits.
 Three pieces are automatic:

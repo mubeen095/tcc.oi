@@ -142,17 +142,39 @@ function normaliseIndianMobile(value) {
   return /^\+91[6-9]\d{9}$/.test(phone || '') ? phone : null;
 }
 
+function validMobile(value) {
+  return normaliseIndianMobile(value);
+}
+
 function mockSessionToken(req) {
   const cookie = req.headers.cookie || '';
   const m = cookie.match(/(?:^|;\s*)tcc_session=([^;]+)/);
   return m ? m[1] : null;
 }
 
+function mockMemberView(m) {
+  return {
+    id: m.id,
+    name: m.name,
+    email: m.email,
+    role: m.role,
+    phone: m.phone || null,
+    phone_verified: Boolean(m.phone_verified_at),
+  };
+}
+
+function mockConsumeChallenge(challengeId, phone, purpose) {
+  const c = MOCK.otps[String(challengeId || '')];
+  if (!c || c.purpose !== purpose || c.phone !== phone || !c.verified || c.consumed) return null;
+  if (Date.now() - c.verifiedAt > 15 * 60 * 1000) return null;
+  c.consumed = true;
+  return c;
+}
+
 function mockCurrentMember(req) {
   const token = mockSessionToken(req);
   if (!token || !MOCK.sessions[token]) return null;
-  const m = MOCK.sessions[token];
-  return { id: m.id, name: m.name, email: m.email, role: m.role };
+  return mockMemberView(MOCK.sessions[token]);
 }
 
 const PASS = (pass, salt) => crypto.scryptSync(String(pass), salt, 64).toString('hex');
@@ -183,25 +205,55 @@ async function serveMockApi(req, res, url) {
 
   if (route === 'register' && method === 'POST') {
     const b = await mockBody(req);
+    const name = String(b.name || '').trim();
     const email = String(b.email || '').trim().toLowerCase();
-    if (MOCK.members.some((m) => m.email === email)) return mockJson(res, 409, { error: 'An account with that email already exists' });
-    const member = { id: MOCK.nextId++, name: b.name, email, passkey_hash: PASS(b.passkey, 'mock'), role: 'member', created_at: new Date() };
-    MOCK.members.push(mockPromote(member));
+    const phone = validMobile(b.phone);
+    const challengeId = String(b.challenge_id || b.challengeId || '').trim();
+    if (!name || !email || String(b.passkey || '').length < 6) return mockJson(res, 400, { error: 'name, email and a passkey of at least 6 characters are required' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mockJson(res, 400, { error: 'Invalid email' });
+    if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+    if (!challengeId) return mockJson(res, 400, { error: 'Verify your phone number first.' });
+    const existing = MOCK.members.find((m) => m.email === email || m.phone === phone);
+    if (existing) return mockJson(res, 409, {
+      error: existing.email === email ? 'An account with that email already exists' : 'An account with that phone number already exists',
+    });
+    const challenge = mockConsumeChallenge(challengeId, phone, 'signup');
+    if (!challenge) return mockJson(res, 403, { error: 'Phone not verified. Send a new code.' });
+    if (challenge.email && challenge.email !== email) return mockJson(res, 403, { error: 'Email changed after verification. Send a new code.' });
+    const member = mockPromote({
+      id: MOCK.nextId++, name, email, phone, phone_verified_at: new Date(),
+      passkey_hash: PASS(b.passkey, 'mock'), role: 'member', created_at: new Date(),
+    });
+    MOCK.members.push(member);
     const token = crypto.randomBytes(16).toString('hex');
     MOCK.sessions[token] = member;
     setCookie(token);
-    return mockJson(res, 201, { member: { id: member.id, name: member.name, email: member.email, role: member.role } });
+    return mockJson(res, 201, { member: mockMemberView(member) });
   }
 
   if (route === 'login' && method === 'POST') {
     const b = await mockBody(req);
+    const challengeId = String(b.challenge_id || b.challengeId || '').trim();
+    if (challengeId) {
+      const phone = validMobile(b.phone);
+      if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+      const challenge = mockConsumeChallenge(challengeId, phone, 'login');
+      if (!challenge) return mockJson(res, 403, { error: 'Phone not verified. Send a new code.' });
+      const m = MOCK.members.find((x) => x.phone === phone);
+      if (!m) return mockJson(res, 401, { error: 'No account found for that number.' });
+      if (!m.phone_verified_at) m.phone_verified_at = new Date();
+      const token = crypto.randomBytes(16).toString('hex');
+      MOCK.sessions[token] = mockPromote(m);
+      setCookie(token);
+      return mockJson(res, 200, { member: mockMemberView(m) });
+    }
     const email = String(b.email || '').trim().toLowerCase();
     const m = MOCK.members.find((x) => x.email === email && x.passkey_hash === PASS(b.passkey, 'mock'));
     if (!m) return mockJson(res, 401, { error: 'Invalid email or passkey' });
     const token = crypto.randomBytes(16).toString('hex');
     MOCK.sessions[token] = mockPromote(m);
     setCookie(token);
-    return mockJson(res, 200, { member: { id: m.id, name: m.name, email: m.email, role: m.role } });
+    return mockJson(res, 200, { member: mockMemberView(m) });
   }
 
   if (route === 'logout' && method === 'POST') {
@@ -216,23 +268,55 @@ async function serveMockApi(req, res, url) {
     return m ? mockJson(res, 200, { member: m }) : mockJson(res, 401, { error: 'Not signed in' });
   }
 
+  if (route === 'msg91/confirm' && method === 'POST') {
+    const b = await mockBody(req);
+    const purpose = String(b.purpose || '').trim();
+    if (!['signup', 'login'].includes(purpose)) return mockJson(res, 400, { error: 'Unknown verification purpose.' });
+    const phone = validMobile(b.phone || b.identifier);
+    if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+    const proof = typeof b.proof === 'string' ? b.proof : (b.proof && (b.proof['access-token'] || b.proof.message || b.proof.token));
+    if (!proof) return mockJson(res, 400, { error: 'Verification proof is missing.' });
+    let email = String(b.email || '').trim().toLowerCase();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mockJson(res, 400, { error: 'Enter a valid email address.' });
+    const id = crypto.randomUUID();
+    MOCK.otps[id] = {
+      phone, email, purpose, code: '', attempts: 0, verified: true, consumed: false,
+      created: Date.now(), expires: Date.now() + 900000, verifiedAt: Date.now(), provider: 'msg91',
+    };
+    return mockJson(res, 201, { challengeId: id, phone, purpose, provider: 'msg91' });
+  }
+
   if (route === 'otp/send' && method === 'POST') {
     const b = await mockBody(req);
-    const phone = mockPhone(b.phone);
+    const purpose = String(b.purpose || 'lead').trim();
+    if (!['signup', 'login', 'lead'].includes(purpose)) return mockJson(res, 400, { error: 'Unknown verification purpose.' });
+    const phone = validMobile(b.phone);
     if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+    let email = String(b.email || '').trim().toLowerCase();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mockJson(res, 400, { error: 'Enter a valid email address.' });
+    if (purpose === 'login') {
+      const m = MOCK.members.find((x) => x.phone === phone);
+      if (!m) return mockJson(res, 400, { error: 'No account with that number. Create an account first.' });
+      email = m.email;
+    } else if (!email) {
+      return mockJson(res, 400, { error: 'Enter a valid email address so we can send your code.' });
+    }
     const now = Date.now();
-    const previous = Object.values(MOCK.otps).find((c) => c.phone === phone && now - c.created < 30000);
+    const previous = Object.values(MOCK.otps).find((c) => c.phone === phone && c.purpose === purpose && now - c.created < 30000);
     if (previous) return mockJson(res, 429, { error: 'Wait a few seconds before requesting another code.' });
+    if (Object.values(MOCK.otps).filter((c) => c.phone === phone && now - c.created < 3600000).length >= 6) {
+      return mockJson(res, 429, { error: 'Too many codes requested. Try again in an hour.' });
+    }
     const id = crypto.randomUUID();
     const code = String(crypto.randomInt(100000, 1000000));
-    MOCK.otps[id] = { phone, code, attempts: 0, verified: false, created: now, expires: now + 300000 };
-    return mockJson(res, 201, { challengeId: id, expiresIn: 300, resendIn: 30, devCode: code });
+    MOCK.otps[id] = { phone, email, purpose, code, attempts: 0, verified: false, consumed: false, created: now, expires: now + 300000 };
+    return mockJson(res, 201, { challengeId: id, purpose, channel: 'dev', expiresIn: 300, resendIn: 30, devCode: code });
   }
 
   if (route === 'otp/verify' && method === 'POST') {
     const b = await mockBody(req);
     const c = MOCK.otps[String(b.challengeId || b.challenge_id || '')];
-    if (!c) return mockJson(res, 400, { error: 'That code has expired. Send a new one.' });
+    if (!c || c.consumed) return mockJson(res, 400, { error: 'That code has expired. Send a new one.' });
     if (c.verified) return mockJson(res, 200, { ok: true });
     if (Date.now() > c.expires) return mockJson(res, 410, { error: 'That code has expired. Send a new one.' });
     if (c.attempts >= 5) return mockJson(res, 429, { error: 'Too many attempts. Send a new code.' });
@@ -241,6 +325,7 @@ async function serveMockApi(req, res, url) {
       return mockJson(res, 400, { error: 'That code is incorrect. Check and try again.' });
     }
     c.verified = true;
+    c.verifiedAt = Date.now();
     return mockJson(res, 200, { ok: true });
   }
 
@@ -250,7 +335,7 @@ async function serveMockApi(req, res, url) {
     if (formType === 'prep-plus-lead') {
       const c = MOCK.otps[String(b.challenge_id || '')];
       const phone = String(b.verified_phone || b.phone || '');
-      if (!c || !c.verified || c.phone !== phone) return mockJson(res, 403, { error: 'Phone not verified' });
+      if (!c || !c.verified || c.consumed || c.purpose !== 'lead' || c.phone !== phone) return mockJson(res, 403, { error: 'Phone not verified' });
     }
     if (formType === 'exam-lead') {
       const missing = ['name', 'email', 'phone', 'college', 'study_year'].filter(
@@ -353,7 +438,7 @@ async function serveMockApi(req, res, url) {
     if (!m) return mockJson(res, 401, { error: 'Not signed in' });
     if (m.role !== 'admin') return mockJson(res, 403, { error: 'Admin only' });
     const scope = new URL('http://x' + url).searchParams.get('scope') || 'submissions';
-    if (scope === 'members') return mockJson(res, 200, { members: MOCK.members.map(({ id, name, email, role, created_at }) => ({ id, name, email, role, created_at })) });
+    if (scope === 'members') return mockJson(res, 200, { members: MOCK.members.map(({ id, name, email, phone, phone_verified_at, role, created_at }) => ({ id, name, email, phone, phone_verified_at, role, created_at })) });
     return mockJson(res, 200, { submissions: MOCK.submissions.map(({ id, form_type, email, payload, created_at }) => ({ id, form_type, email, payload, created_at })) });
   }
 

@@ -81,6 +81,35 @@
       .fine { margin-top: 22px; text-align: center; font-size: 12px; color: rgba(255, 255, 255, 0.62); }
       .fine a { color: rgba(255, 255, 255, 0.6); text-decoration: underline; text-underline-offset: 3px; }
 
+      .phone-row { display: flex; align-items: stretch; gap: 0; }
+      .phone-prefix { display: inline-flex; align-items: center; padding: 0 14px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); border-right: 0; border-radius: 14px 0 0 14px; color: rgba(255, 255, 255, 0.72); font-size: 15px; }
+      .phone-row input { border-radius: 0 14px 14px 0 !important; flex: 1; min-width: 0; }
+      .field input:disabled { opacity: 0.65; cursor: not-allowed; }
+
+      .otp-box { margin: 4px 0 6px; padding: 18px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; background: rgba(255, 255, 255, 0.03); }
+      .otp-note { font-size: 13px; line-height: 1.55; color: rgba(255, 255, 255, 0.78); margin-bottom: 14px; }
+      .dev-code { font-size: 12px; color: rgba(255, 255, 255, 0.62); margin: -6px 0 14px; }
+      .dev-code strong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; letter-spacing: 0.16em; color: #fff; }
+      .field input.code-input { letter-spacing: 0.35em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; font-size: 20px; }
+      .otp-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+      .otp-link { background: none; border: 0; padding: 4px 0; cursor: pointer; font-size: 12px; color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-underline-offset: 3px; }
+      .otp-link:disabled { opacity: 0.4; cursor: default; text-decoration: none; }
+
+      .captcha-slot { margin: 4px 0 12px; }
+      .captcha-slot:empty { margin: 0; }
+      .resend-area { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+      .resend-note { font-size: 12px; color: rgba(255, 255, 255, 0.62); margin: 0; line-height: 1.5; }
+      .resend-note.error { color: rgb(229, 53, 43); }
+      .resend-note.sent { color: rgb(77, 223, 141); }
+      .resend-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .resend-choice { min-height: 40px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 9px 15px; color: rgba(255, 255, 255, 0.88); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: border-color 0.25s, background 0.25s; }
+      .resend-choice:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.08); }
+      .resend-choice:disabled { opacity: 0.4; cursor: default; }
+      .btn[hidden], .field[hidden], .otp-box[hidden], .captcha-slot[hidden], .resend-area[hidden] { display: none !important; }
+
+      .alt-btn { display: block; width: 100%; background: none; border: 0; padding: 14px 8px 4px; cursor: pointer; font-size: 12px; color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-underline-offset: 3px; }
+      .alt-btn:hover { color: #fff; }
+
       .bottom { margin-top: 56px; text-align: center; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
 
       /* ── skip link (accessibility) ── */
@@ -205,7 +234,7 @@ html { scroll-behavior: auto !important; }
         <div class="tabs">
           <button class="tab active" id="tabSignin" type="button">Sign In</button>
           <span class="tab-sep">/</span>
-          <button class="tab" id="tabApply" type="button">Apply</button>
+          <button class="tab" id="tabApply" type="button">Create Account</button>
         </div>
 
         <form id="loginForm" novalidate>
@@ -214,101 +243,519 @@ html { scroll-behavior: auto !important; }
             <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" />
             <div class="err" id="err-name" hidden></div>
           </div>
-          <div class="field">
+          <div class="field" id="emailField">
             <label for="f-email">Email Address</label>
             <input type="email" id="f-email" name="email" placeholder="address@domain.com" autocomplete="email" />
             <div class="err" id="err-email" hidden></div>
           </div>
-          <div class="field">
+          <div class="field" id="passField">
             <label for="f-pass">Passkey</label>
             <input type="password" id="f-pass" name="passkey" minlength="6" placeholder="••••••••" autocomplete="current-password" />
             <div class="err" id="err-pass" hidden></div>
           </div>
+          <div class="field" id="phoneField" style="display:none">
+            <label for="f-phone">Mobile Number</label>
+            <div class="phone-row">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="f-phone" name="phone" inputmode="numeric" maxlength="12" placeholder="98765 43210" autocomplete="tel-national" />
+            </div>
+            <div class="err" id="err-phone" hidden></div>
+          </div>
+
+          <div class="otp-box" id="otpBox" hidden>
+            <p class="otp-note" id="otpNote"></p>
+            <div class="field" id="codeField" style="margin-bottom:10px">
+              <label for="f-code" id="codeLabel">Verification Code</label>
+              <input class="code-input" type="text" id="f-code" inputmode="numeric" autocomplete="one-time-code" placeholder="••••" />
+              <div class="err" id="err-code" hidden></div>
+            </div>
+            <div class="otp-links">
+              <button type="button" class="otp-link" id="changeBtn">Change details</button>
+            </div>
+            <div class="resend-area" id="resendArea" hidden>
+              <p class="resend-note" id="resendNote"></p>
+              <div class="resend-choices" id="resendChoices"></div>
+            </div>
+          </div>
+
+          <div class="captcha-slot" id="captchaSlot" hidden></div>
+
           <button type="submit" class="btn primary" id="submitBtn">Sign In</button>
+          <button type="button" class="alt-btn" id="altBtn">Sign in with phone code instead</button>
           <p class="status" id="status"></p>
         </form>
 
-        <p class="fine">Forgot your passkey? <a href="mailto:support@thecodingcompany.io?subject=Passkey reset">Request a reset</a></p>
+        <p class="fine" id="fine">Forgot your passkey? <a href="mailto:support@thecodingcompany.io?subject=Passkey reset">Request a reset</a></p>
       </div>
       <p class="bottom">WARNING: High probability of becoming a Founder</p>
     </main>
 
-    <script>
-      var mode = 'signin';
+    <script type="module">
+      import { createTccMsg91Widget } from '/assets/js/tcc-msg91-widget.js';
+
+      var mode = 'signin'; // 'signin' | 'otp-signin' | 'apply'
+      var widget = null;
+      var widgetPurpose = null; // 'signup' | 'login'
+      var lastResendOptions = [];
+      var resendEnded = false; // set only when the integration reports its retry limit or a verify lock
+      var retry = { status: 'idle', channelName: '', message: '' }; // idle | pending | sent | failed
+      var completing = false;
+
       var tabSignin = document.getElementById('tabSignin');
       var tabApply = document.getElementById('tabApply');
       var nameField = document.getElementById('nameField');
+      var emailField = document.getElementById('emailField');
+      var passField = document.getElementById('passField');
+      var phoneField = document.getElementById('phoneField');
+      var nameInput = document.getElementById('f-name');
       var emailInput = document.getElementById('f-email');
       var passInput = document.getElementById('f-pass');
+      var phoneInput = document.getElementById('f-phone');
+      var codeField = document.getElementById('codeField');
+      var codeLabel = document.getElementById('codeLabel');
+      var codeInput = document.getElementById('f-code');
+      var otpBox = document.getElementById('otpBox');
+      var otpNote = document.getElementById('otpNote');
+      var captchaSlot = document.getElementById('captchaSlot');
+      var resendArea = document.getElementById('resendArea');
+      var resendNote = document.getElementById('resendNote');
+      var resendChoices = document.getElementById('resendChoices');
+      var changeBtn = document.getElementById('changeBtn');
+      var altBtn = document.getElementById('altBtn');
+      var fine = document.getElementById('fine');
       var submitBtn = document.getElementById('submitBtn');
       var status = document.getElementById('status');
       var form = document.getElementById('loginForm');
-
-      function setMode(m) {
-        mode = m;
-        tabSignin.classList.toggle('active', m === 'signin');
-        tabApply.classList.toggle('active', m === 'apply');
-        nameField.style.display = m === 'apply' ? 'block' : 'none';
-        submitBtn.textContent = m === 'signin' ? 'Sign In' : 'Submit Profile';
-      }
-      tabSignin.addEventListener('click', function () { setMode('signin'); });
-      tabApply.addEventListener('click', function () { setMode('apply'); });
 
       function fieldError(id, msg) {
         var el = document.getElementById(id);
         el.textContent = msg;
         el.hidden = !msg;
-        return function clear() { el.textContent = ''; el.hidden = true; };
       }
 
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var ok = true;
-        var email = emailInput.value.trim();
-        var pass = passInput.value;
-        var name = nameField.querySelector('input').value.trim();
-        var clears = [fieldError('err-email',''), fieldError('err-pass',''), fieldError('err-name','')];
+      function clearErrors() {
+        ['err-name', 'err-email', 'err-pass', 'err-phone', 'err-code'].forEach(function (id) { fieldError(id, ''); });
+      }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fieldError('err-email','Enter a valid email'); ok = false; }
-        else clears[0]();
-        if (pass.length < 6) { fieldError('err-pass','Passkey must be at least 6 characters'); ok = false; }
-        else clears[1]();
-        if (mode === 'apply') {
-          if (!name) { fieldError('err-name','Name is required'); if (ok) ok = false; }
-          else clears[2]();
+      function setStatus(cls, msg) {
+        status.className = 'status' + (cls ? ' ' + cls : '');
+        status.textContent = msg || '';
+      }
+
+      function digits(value) {
+        return String(value || '').replace(/\D/g, '');
+      }
+
+      function indianMobile(value) {
+        var d = digits(value);
+        return /^[6-9]\d{9}$/.test(d) ? d : (/^91[6-9]\d{9}$/.test(d) ? d.slice(2) : '');
+      }
+
+      function prettyIdentifier(value) {
+        var v = String(value || '');
+        return /^91[6-9]\d{9}$/.test(v) ? '+91 ' + v.slice(2, 7) + ' ' + v.slice(7) : v;
+      }
+
+      /* Removes the captcha box and anything the provider injected into the
+         page (reCAPTCHA badge / challenge overlay, hCaptcha frames). Called on
+         verified, closed and cancelled — never by skipping the captcha check. */
+      function cleanupCaptcha() {
+        captchaSlot.hidden = true;
+        captchaSlot.replaceChildren();
+        document.querySelectorAll(
+          '.grecaptcha-badge, .grecaptcha-logo, [id^="grecaptcha-"], [id^="hcaptcha-"], .h-captcha, iframe[src*="recaptcha"], iframe[src*="hcaptcha"]'
+        ).forEach(function (el) { el.remove(); });
+      }
+
+      /* Documented way to end the integration: close() for cancellation,
+         destroy() once verification has succeeded. */
+      function cancelWidget() {
+        if (widget) {
+          var s = widget.getState();
+          if (s.phase !== 'verified' && s.phase !== 'closed') widget.close();
+          widget.destroy();
+          widget = null;
         }
-        if (!ok) return;
+        lastResendOptions = [];
+        resendEnded = false;
+        retry = { status: 'idle', channelName: '', message: '' };
+        cleanupCaptcha();
+        otpBox.hidden = true;
+        submitBtn.hidden = false;
+      }
 
-        submitBtn.disabled = true;
-        var original = submitBtn.textContent;
-        submitBtn.textContent = mode === 'signin' ? 'Authenticating…' : 'Submitting…';
-        status.className = 'status';
-        status.textContent = '';
+      function mountWidget() {
+        cancelWidget();
+        widget = createTccMsg91Widget({
+          captchaContainer: function () { return captchaSlot; },
+          onChange: renderWidgetState,
+          onSuccess: onWidgetSuccess,
+          onFailure: onWidgetFailure,
+        });
+        widget.load();
+      }
 
-        var payload = { email: email, passkey: pass };
-        if (mode === 'apply') payload.name = name;
+      function onWidgetFailure(error) {
+        if (error && error.closeByUser) {
+          cleanupCaptcha();
+          return;
+        }
+        var s = widget && widget.getState();
+        var message = (s && s.error) || (error && error.message) || '';
+        if (message && !/user cancelled/i.test(message)) setStatus('err', message);
+      }
 
-        fetch('/api/' + (mode === 'signin' ? 'login' : 'register'), {
+      function onWidgetSuccess(payload) {
+        /* End the integration and clear the captcha in the very same step. */
+        if (widget) { widget.destroy(); widget = null; }
+        cleanupCaptcha();
+        otpBox.hidden = true;
+        captchaSlot.hidden = true;
+        submitBtn.hidden = true;
+        setStatus('ok', 'Phone verified. Finishing up…');
+        completeAccount(payload);
+      }
+
+      function post(path, payload) {
+        return fetch(path, {
           method: 'POST',
+          credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         }).then(function (res) {
-          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
-        }).then(function (r) {
-          if (!r.ok) throw new Error(r.data.error || 'Request failed');
-          status.className = 'status ok';
-          status.textContent = mode === 'signin' ? 'Welcome back.' : 'Account created. Welcome.';
-          var params = new URLSearchParams(window.location.search);
-          var next = params.get('next') || '';
-          var dest = (next.charAt(0) === '/' && next.charAt(1) !== '/') ? next : '/member/';
-          setTimeout(function () { window.location.href = dest; }, 700);
-        }).catch(function (err) {
-          status.className = 'status err';
-          status.textContent = err.message;
-          submitBtn.disabled = false;
-          submitBtn.textContent = original;
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; }, function () {
+            return { ok: res.ok, data: {} };
+          });
         });
+      }
+
+      function redirect() {
+        var params = new URLSearchParams(window.location.search);
+        var next = params.get('next') || '';
+        var dest = (next.charAt(0) === '/' && next.charAt(1) !== '/') ? next : '/member/';
+        setTimeout(function () { window.location.href = dest; }, 700);
+      }
+
+      /* TCC's own account endpoints consume a single-use, purpose-bound
+         verification challenge created by /api/msg91/confirm. */
+      function completeAccount(payload) {
+        if (completing) return;
+        completing = true;
+        var phone = indianMobile(phoneInput.value);
+        var email = emailInput.value.trim().toLowerCase();
+        var proof = typeof payload === 'string' ? { message: payload } : (payload || {});
+        var confirmBody = { purpose: widgetPurpose, phone: phone, proof: proof };
+        if (widgetPurpose === 'signup') confirmBody.email = email;
+
+        post('/api/msg91/confirm', confirmBody)
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.data.error || 'Could not confirm verification');
+            var challengeId = r.data.challengeId;
+            if (widgetPurpose === 'signup') {
+              return post('/api/register', {
+                name: nameInput.value.trim(),
+                email: email,
+                phone: phone,
+                passkey: passInput.value,
+                challenge_id: challengeId
+              });
+            }
+            return post('/api/login', { phone: phone, challenge_id: challengeId });
+          })
+          .then(function (r) {
+            if (!r.ok) throw new Error(r.data.error || 'Request failed');
+            setStatus('ok', widgetPurpose === 'signup' ? 'Account created. Phone verified.' : 'Welcome back.');
+            redirect();
+          })
+          .catch(function (err) {
+            completing = false;
+            setStatus('err', err.message);
+            submitBtn.hidden = false;
+            submitBtn.disabled = false;
+          });
+      }
+
+      function renderChoiceButtons(options, disabled) {
+        resendChoices.replaceChildren();
+        options.forEach(function (opt) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'resend-choice';
+          btn.textContent = 'Resend via ' + opt.name;
+          btn.disabled = Boolean(disabled);
+          btn.addEventListener('click', function () { onResend(opt); });
+          resendChoices.appendChild(btn);
+        });
+      }
+
+      function onResend(opt) {
+        var s = widget && widget.getState();
+        if (!widget || !s || s.busy || s.verifyLocked || s.resend.hidden || resendEnded || completing) return;
+        var shown = s.resend.options.length ? s.resend.options : lastResendOptions;
+        lastResendOptions = shown.slice();
+        retry = { status: 'pending', channelName: opt.name, message: '' };
+        renderWidgetState(s);
+        widget.retry(opt.channel).then(function (result) {
+          var next = widget.getState();
+          if (next.error && /retry limit reached/i.test(next.error)) {
+            resendEnded = true;
+          } else if (result && result.resent) {
+            retry = { status: 'sent', channelName: opt.name, message: '' };
+          } else {
+            retry = { status: 'failed', channelName: opt.name, message: next.error || 'Could not resend code.' };
+          }
+          renderWidgetState(next);
+        });
+      }
+
+      function renderResend(s) {
+        var max = Number(s.settings && s.settings.retryCount);
+        var atLimit = Number.isFinite(max) && max > 0 && Number(s.resend.used || 0) >= max;
+        var left = Number(s.resend.secondsLeft || 0);
+        if (atLimit && (left === 0 || retry.status === 'failed')) resendEnded = true;
+        if (s.resend.hidden || s.verifyLocked || resendEnded || completing) {
+          resendArea.hidden = true;
+          resendChoices.replaceChildren();
+          return;
+        }
+        var options = s.resend.options.length ? s.resend.options : lastResendOptions;
+        if (options.length) lastResendOptions = options.slice();
+
+        resendArea.hidden = false;
+        resendNote.className = 'resend-note';
+
+        if (retry.status === 'pending') {
+          resendNote.textContent = 'Sending via ' + retry.channelName + '…';
+          renderChoiceButtons(lastResendOptions, true);
+          return;
+        }
+        if (retry.status === 'failed') {
+          resendNote.className = 'resend-note error';
+          resendNote.textContent = retry.message;
+          /* The core empties its choices while a resend runs and does not
+             refill them after a failure, so offer the last shown choices
+             (CALL included) unless the integration ended resend. */
+          renderChoiceButtons(lastResendOptions, s.busy);
+          return;
+        }
+        if (left > 0) {
+          resendNote.textContent = retry.status === 'sent'
+            ? 'Sent via ' + retry.channelName + '. Next resend in ' + left + 's.'
+            : 'Resend available in ' + left + 's.';
+          renderChoiceButtons([], true);
+          return;
+        }
+        resendNote.textContent = retry.status === 'sent' ? 'Sent via ' + retry.channelName + '.' : 'Choose how to receive your code:';
+        renderChoiceButtons(options, s.busy);
+      }
+
+      function renderWidgetState(s) {
+        if (!s || mode === 'signin') return;
+        var settings = s.settings;
+        if (settings && !settings.uiAllowed) {
+          otpBox.hidden = true;
+          captchaSlot.hidden = true;
+          submitBtn.hidden = false;
+          submitBtn.disabled = true;
+          setStatus('err', 'Open this page in a normal browser window to verify your number.');
+          return;
+        }
+
+        var phase = s.phase;
+        var isMagic = Boolean(settings && settings.isMagicLink);
+        var otpLength = Number((settings && settings.otpLength) || 4);
+
+        /* Captcha stays visible only while the visitor still has to solve it. */
+        var showCaptcha = phase === 'identifier' && s.captcha && s.captcha.ready && s.captcha.mode === 'visible';
+        captchaSlot.hidden = !showCaptcha;
+
+        submitBtn.hidden = false;
+        submitBtn.disabled = Boolean(s.busy || completing);
+
+        if (phase === 'loading') {
+          otpBox.hidden = true;
+          submitBtn.textContent = 'Loading verification…';
+          setStatus('', '');
+          return;
+        }
+        if (phase === 'load-error') {
+          otpBox.hidden = true;
+          submitBtn.textContent = 'Retry verification';
+          setStatus('err', s.error || 'Failed to load widget. Please try again.');
+          return;
+        }
+        if (phase === 'identifier' || phase === 'idle') {
+          otpBox.hidden = true;
+          submitBtn.textContent = mode === 'apply' ? 'Send Verification Code' : 'Send Sign-In Code';
+          setStatus(s.error ? 'err' : '', s.error || '');
+          return;
+        }
+        if (phase === 'closed' || phase === 'verified') {
+          otpBox.hidden = true;
+          cleanupCaptcha();
+          return;
+        }
+        if (phase !== 'code' && phase !== 'truecaller') return;
+
+        otpBox.hidden = false;
+        submitBtn.textContent = isMagic ? '' : 'Verify & ' + (mode === 'apply' ? 'Create Account' : 'Sign In');
+        submitBtn.hidden = isMagic;
+        codeField.hidden = isMagic || phase === 'truecaller';
+
+        var target = prettyIdentifier(s.identifier || ('91' + indianMobile(phoneInput.value)));
+        if (phase === 'truecaller') {
+          otpNote.textContent = 'Verifying with Truecaller…';
+        } else if (isMagic) {
+          otpNote.textContent = 'We sent a sign-in link to ' + target + '. Open it on this device to finish.';
+        } else {
+          otpNote.textContent = 'We sent a ' + otpLength + '-digit verification code to ' + target + '.';
+          codeLabel.textContent = otpLength + '-Digit Verification Code';
+          codeInput.maxLength = otpLength;
+          codeInput.placeholder = new Array(otpLength + 1).join('•');
+        }
+
+        if (!isMagic && phase === 'code') {
+          submitBtn.disabled = Boolean(s.busy || s.verifyLocked || completing);
+          if (s.verifyLocked) setStatus('err', 'Too many incorrect attempts. Change details to start again.');
+          else if (s.error && retry.status !== 'failed') setStatus('err', s.error);
+          else setStatus('', '');
+        } else {
+          setStatus('', '');
+        }
+        renderResend(s);
+      }
+
+      function validateDetails() {
+        clearErrors();
+        var ok = true;
+        var email = emailInput.value.trim();
+        var pass = passInput.value;
+        var name = nameInput.value.trim();
+        if (mode === 'apply' && !name) { fieldError('err-name', 'Name is required'); ok = false; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          fieldError('err-email', 'Enter a valid email'); ok = false;
+        }
+        if (mode !== 'apply' && pass.length < 6) {
+          fieldError('err-pass', 'Passkey must be at least 6 characters'); ok = false;
+        }
+        if (mode === 'apply' && pass.length < 6) {
+          fieldError('err-pass', 'Choose a passkey of at least 6 characters'); ok = false;
+        }
+        if (mode !== 'signin' && !indianMobile(phoneInput.value)) {
+          fieldError('err-phone', 'Enter a valid 10-digit Indian mobile number'); ok = false;
+        }
+        return ok;
+      }
+
+      function setMode(m) {
+        mode = m;
+        cancelWidget();
+        completing = false;
+        clearErrors();
+        setStatus('', '');
+        codeInput.value = '';
+        otpBox.hidden = true;
+        submitBtn.hidden = false;
+        tabSignin.classList.toggle('active', m !== 'apply');
+        tabApply.classList.toggle('active', m === 'apply');
+        nameField.style.display = m === 'apply' ? 'block' : 'none';
+        emailField.style.display = m === 'otp-signin' ? 'none' : 'block';
+        passField.style.display = m === 'signin' ? 'block' : 'none';
+        phoneField.style.display = m === 'signin' ? 'none' : 'block';
+        if (m === 'apply') {
+          widgetPurpose = 'signup';
+          passInput.autocomplete = 'new-password';
+          altBtn.textContent = 'Already have an account? Sign in with email';
+          fine.textContent = 'We verify your phone with a one-time code before creating your account.';
+          submitBtn.textContent = 'Send Verification Code';
+          mountWidget();
+        } else if (m === 'otp-signin') {
+          widgetPurpose = 'login';
+          altBtn.textContent = 'Use email and passkey instead';
+          fine.innerHTML = 'New here? Choose <a href="#" id="createLink">Create Account</a> above.';
+          document.getElementById('createLink').addEventListener('click', function (e) {
+            e.preventDefault();
+            setMode('apply');
+          });
+          submitBtn.textContent = 'Send Sign-In Code';
+          mountWidget();
+        } else {
+          widgetPurpose = null;
+          passInput.autocomplete = 'current-password';
+          altBtn.textContent = 'Sign in with phone code instead';
+          fine.innerHTML = 'Forgot your passkey? <a href="mailto:support@thecodingcompany.io?subject=Passkey reset">Request a reset</a>';
+          submitBtn.textContent = 'Sign In';
+        }
+      }
+
+      tabSignin.addEventListener('click', function () { setMode('signin'); });
+      tabApply.addEventListener('click', function () { setMode('apply'); });
+      altBtn.addEventListener('click', function () {
+        setMode(mode === 'signin' ? 'otp-signin' : 'signin');
       });
+      changeBtn.addEventListener('click', function () {
+        cancelWidget();
+        clearErrors();
+        setStatus('', '');
+        codeInput.value = '';
+        mountWidget();
+        (mode === 'otp-signin' ? phoneInput : nameInput).focus();
+      });
+      codeInput.addEventListener('input', function () {
+        var s = widget && widget.getState();
+        var len = Number((s && s.settings && s.settings.otpLength) || 4);
+        codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, len);
+        fieldError('err-code', '');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (mode === 'signin') {
+          if (!validateDetails()) return;
+          submitBtn.disabled = true;
+          setStatus('', '');
+          post('/api/login', { email: emailInput.value.trim(), passkey: passInput.value })
+            .then(function (r) {
+              if (!r.ok) throw new Error(r.data.error || 'Sign in failed');
+              setStatus('ok', 'Welcome back.');
+              redirect();
+            })
+            .catch(function (err) {
+              setStatus('err', err.message);
+              submitBtn.disabled = false;
+            });
+          return;
+        }
+
+        var s = widget && widget.getState();
+        if (!s) { mountWidget(); return; }
+        if (s.phase === 'load-error') { widget.load(); return; }
+        if (s.busy || s.verifyLocked || completing) return;
+
+        if (s.phase === 'identifier' || s.phase === 'idle') {
+          if (!validateDetails()) return;
+          setStatus('', '');
+          widget.send('91' + indianMobile(phoneInput.value)).then(function (result) {
+            if (!result.sent && result.reason === 'captcha-pending') {
+              setStatus('err', 'Complete the verification check, then continue.');
+            }
+          });
+          return;
+        }
+
+        if (s.phase === 'code' && !s.settings.isMagicLink) {
+          var len = Number(s.settings.otpLength || 4);
+          var code = digits(codeInput.value);
+          if (code.length !== len) {
+            fieldError('err-code', 'Enter the ' + len + '-digit code');
+            return;
+          }
+          setStatus('', '');
+          widget.verify(code);
+        }
+      });
+
+      setMode('signin');
     </script>
       <!-- TCC theme: toggle, persistence and cross-tab sync -->
     <script src="/assets/js/tcc-theme.js" defer></script>

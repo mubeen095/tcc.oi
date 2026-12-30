@@ -10,7 +10,7 @@ module.exports = async function (req, res) {
   const scope = String(query.scope || 'submissions');
   try {
     if (scope === 'members') {
-      const { rows } = await sql`SELECT id, name, email, role, created_at FROM members ORDER BY created_at DESC`;
+      const { rows } = await sql`SELECT id, name, email, phone, phone_verified_at, role, created_at FROM members ORDER BY created_at DESC`;
       return json(res, 200, { members: rows });
     }
     const { rows } = await sql`SELECT id, form_type, email, payload, created_at FROM submissions ORDER BY created_at DESC LIMIT 500`;

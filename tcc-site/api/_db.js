@@ -44,7 +44,7 @@ async function getSessionMember(req) {
   if (!token) return null;
   try {
     const { rows } = await sql`
-      SELECT m.id, m.name, m.email, m.role
+      SELECT m.id, m.name, m.email, m.role, m.phone, m.phone_verified_at
       FROM sessions s
       JOIN members m ON m.id = s.member_id
       WHERE s.token = ${token} AND s.expires_at > NOW()
@@ -55,19 +55,34 @@ async function getSessionMember(req) {
   }
 }
 
-module.exports = { sql, SESSION_COOKIE, SESSION_DAYS, json, readJson, cookieHeader, clearCookieHeader, getSessionToken, getSessionMember };
+/* Normalise 10-digit Indian mobile or 12-digit 91-prefixed input to E.164. */
+function validIndianMobile(value) {
+  const digits = String(value || '').replace(/\D/g, '');
+  if (digits.length === 10 && /^[6-9]\d{9}$/.test(digits)) return '+91' + digits;
+  if (digits.length === 12 && /^91[6-9]\d{9}$/.test(digits)) return '+91' + digits.slice(2);
+  return null;
+}
+
+module.exports = {
+  sql, SESSION_COOKIE, SESSION_DAYS, json, readJson,
+  cookieHeader, clearCookieHeader, getSessionToken, getSessionMember,
+  validIndianMobile,
+};
 
 /* ─────────────────────────────────────────────
    SCHEMA — run once via `npm run db:setup`
    ─────────────────────────────────────────────
    members(id serial PK, name text, email text UNIQUE,
            passkey_hash text, role text DEFAULT 'member',
+           phone text, phone_verified_at timestamptz,
            created_at timestamptz DEFAULT now())
    sessions(token text PK, member_id int REFERENCES members(id),
             expires_at timestamptz)
    submissions(id serial PK, form_type text, email text,
                payload jsonb, created_at timestamptz DEFAULT now())
-   otp_challenges(id uuid PK, phone text, code_hash text,
+   otp_challenges(id uuid PK, phone text, email text,
+                  purpose text DEFAULT 'lead', code_hash text,
                   attempts int DEFAULT 0, verified_at timestamptz,
-                  expires_at timestamptz, created_at timestamptz DEFAULT now())
+                  consumed_at timestamptz, expires_at timestamptz,
+                  created_at timestamptz DEFAULT now())
                                         ───────────────────────────── */

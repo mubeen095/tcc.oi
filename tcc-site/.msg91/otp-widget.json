@@ -1,0 +1,28 @@
+{
+  "skill": "otp-widget-builder",
+  "widget": "SecureOTPWidgetA962",
+  "version": "2.0.0",
+  "generated": "2026-12-31",
+  "contractHash": "d0122b277ce2cc6c",
+  "versionUrl": "https://verify.msg91.com/skill/version.json",
+  "releaseNotesUrl": null,
+  "integration": [
+    {
+      "path": "public/assets/js/msg91-otp-core.js",
+      "sha256": "79fb92e99512723605aa617270773a649edcebcb68ea5a7c1149fb93966ec1d1"
+    },
+    {
+      "path": "public/assets/js/tcc-msg91-widget.js",
+      "sha256": null
+    },
+    {
+      "path": "api/msg91/confirm.js",
+      "sha256": null
+    },
+    {
+      "path": "tests/msg91-widget.test.cjs",
+      "sha256": null
+    }
+  ],
+  "check": "curl -fsSL https://verify.msg91.com/skill/check-version.js -o check-version.mjs && node check-version.mjs"
+}

@@ -212,6 +212,7 @@ html { scroll-behavior: auto !important; }
               '<p class="sub">Welcome back to The Coding Company. Your account is active and secure.</p>' +
               '<div class="grid">' +
                 '<div class="card"><h3>Email</h3><div class="val" id="emailVal">' + esc(m.email) + '</div></div>' +
+                '<div class="card"><h3>Phone</h3><div class="val">' + (m.phone ? esc(m.phone) + (m.phone_verified ? ' · Verified' : ' · Unverified') : '<a href="/login/" style="text-decoration:underline;text-underline-offset:3px">Verify your number</a>') + '</div></div>' +
                 '<div class="card"><h3>Role</h3><div class="val">' + esc(m.role) + '</div></div>' +
                 '<div class="card"><h3>Member ID</h3><div class="val">#' + esc(m.id) + '</div></div>' +
                 '<div class="card"><h3>Status</h3><div class="val" style="color:rgb(77, 223, 141)">Active</div></div>' +
@@ -225,8 +226,10 @@ html { scroll-behavior: auto !important; }
               '</div>' +
             '</div>';
           var lb = document.getElementById('logoutLink');
-          lb.style.display = 'inline';
-          lb.addEventListener('click', function (e) { e.preventDefault(); signOut(); });
+          if (lb) {
+            lb.style.display = 'inline';
+            lb.addEventListener('click', function (e) { e.preventDefault(); signOut(); });
+          }
           document.getElementById('logoutBtn').addEventListener('click', signOut);
         })
         .catch(function () {
