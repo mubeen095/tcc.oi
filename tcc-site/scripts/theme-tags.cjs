@@ -20,7 +20,7 @@ const boot = `<!-- ${BOOT_MARKER}: dark-only, applied before first paint -->
           meta.setAttribute('name', 'theme-color');
           document.head.appendChild(meta);
         }
-        meta.setAttribute('content', '#000000');
+        meta.setAttribute('content', '#050505');
       })();
     </script>`;
 
@@ -29,11 +29,13 @@ const colorScheme = '<meta name="color-scheme" content="dark" />';
 const ogImage = '<meta property="og:image" content="https://thecodingcompany.io/tcc-og.png" />';
 const twitterCard = '<meta name="twitter:card" content="summary_large_image" />';
 
-const cssMain = '/assets/css/tcc-theme.css?v=20261114a';
+const cssMain = '/assets/css/tcc-theme.css?v=20261229e';
 const cssPages = '/assets/css/tcc-theme-pages.css';
+const cssBundle = '/assets/index-bfd4cdcf.css?v=20261229e';
+const jsBundle = '/assets/index-9c8563fc.js?v=20261229e';
 const cssDesign = '/assets/css/tcc-design-system.css?v=20261227b';
-const cssGold = '/assets/css/tcc-gold-theme.css?v=20261229b';
-const cssSidebar = '/assets/css/tcc-sidebar.css?v=20261227a';
+const cssGold = '/assets/css/tcc-gold-theme.css?v=20261229e';
+const cssSidebar = '/assets/css/tcc-sidebar.css?v=20261229e';
 
 const cssLinks = `<!-- TCC theme: tokens, shell chrome, diagrams and light-mode overrides -->
     <link rel="stylesheet" href="${cssMain}" />
@@ -150,10 +152,16 @@ const jsTag = `<!-- TCC theme: toggle, persistence and cross-tab sync -->
  * Idempotent: pieces already present are left untouched.
  */
 function withTheme(html) {
-  // Keep existing design-system tags on the current cache version.
+  // Normalize theme and shared-asset cache versions.
   html = html
     .replace(/\/assets\/css\/tcc-design-system\.css(?:\?v=[^"'\s>]*)?/g, cssDesign)
-    .replace(/\/assets\/js\/tcc-design-system\.js(?:\?v=[^"'\s>]*)?/g, jsDesign);
+    .replace(/\/assets\/js\/tcc-design-system\.js(?:\?v=[^"'\s>]*)?/g, jsDesign)
+    .replace(/\/assets\/css\/tcc-theme\.css(?:\?v=[^"'\s>]*)?/g, cssMain)
+    .replace(/\/assets\/css\/tcc-gold-theme\.css(?:\?v=[^"'\s>]*)?/g, cssGold)
+    .replace(/\/assets\/css\/tcc-sidebar\.css(?:\?v=[^"'\s>]*)?/g, cssSidebar)
+    .replace(/\/assets\/index-bfd4cdcf\.css(?:\?v=[^"'\s>]*)?/g, cssBundle)
+    .replace(/\/assets\/index-9c8563fc\.js(?:\?v=[^"'\s>]*)?/g, jsBundle)
+    .replace(/<meta name="theme-color" content="(?:#000000|#0B0D12)"\s*\/?\s*>/gi, '<meta name="theme-color" content="#050505" />');
 
   if (!html.includes(BOOT_MARKER)) {
     const vp = /<meta[^>]*name=["']viewport["'][^>]*>/i.exec(html);
@@ -238,6 +246,8 @@ module.exports = {
   cssPages,
   cssDesign,
   cssGold,
+  cssBundle,
+  jsBundle,
   cssLinks,
   jsTheme,
   jsDesign,

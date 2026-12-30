@@ -326,7 +326,7 @@ function page({ title, description, canonical, body, jsonld = [] }) {
   <meta name="twitter:image" content="${SITE}/tcc-og.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="/projects/assets/projects.css" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PW4XP93899"></script>
   <script>
