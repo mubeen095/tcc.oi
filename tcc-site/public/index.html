@@ -237,12 +237,16 @@
      overlay heroes on other pages; this zeroes the inset for the homepage only. */
       #hero-section.hero { padding: 0 0 40px; }
 
-      /* Laptop/tablet landscape: the video is the hero background, so let it
-         fill the full main-screen area instead of a capped 16:9 band. */
+      /* Laptop/desktop: clean full-bleed cover hero with only a soft bottom
+         feather into the page canvas so it blends into the next section (no
+         heavy dark overlay, no blur wings, no side bars), slightly smaller than
+         100vh (92svh), original bottom title placement above the feather.
+         Framing crops top SKY (0-29% of photo) first so heads (start at 33%)
+         are never cut and the bottom stays anchored as low as possible. */
       @media (min-width: 992px) {
         #hero-section.hero {
-          min-height: 100vh;
-          min-height: 100dvh;
+          min-height: 92vh;
+          min-height: 92svh;
           padding: 0;
           justify-content: flex-end;
         }
@@ -255,13 +259,27 @@
           aspect-ratio: auto;
           margin: 0;
         }
-        #hero-section.hero .hero-bg { object-fit: cover; object-position: center; }
-        #hero-section.hero .hero-fade { height: 55%; }
+        #hero-section.hero .hero-bg {
+          object-fit: cover;
+          object-position: center bottom;
+          object-position: center max(100%, calc(29% - 26.68svh));
+          filter: none;
+          opacity: 1;
+        }
+        #hero-section.hero .hero-fade {
+          display: block;
+          height: 26%;
+          background: linear-gradient(180deg, color-mix(in srgb, var(--tcc-canvas) 0%, transparent) 0%, color-mix(in srgb, var(--tcc-canvas) 22%, transparent) 45%, color-mix(in srgb, var(--tcc-canvas) 62%, transparent) 78%, var(--tcc-canvas) 100%);
+        }
+        #hero-section.hero .hero-h1 {
+          text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.5);
+        }
         #hero-section.hero .hero-panel {
           position: relative;
           z-index: 3;
           width: 100%;
-          margin: 0 auto clamp(48px, 8vh, 96px);
+          max-width: 1020px;
+          margin: 0 auto clamp(24px, 4vh, 40px);
         }
       }
 
