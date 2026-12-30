@@ -13,6 +13,7 @@
 
 const { sql, json, readJson } = require('./_db');
 const { notifySlack } = require('./_notify');
+const { computeSkillProfile } = require('../lib/prep-engine.cjs');
 
 const TIME_LIMIT_SECONDS = 15 * 60;
 const MAX_BODY = 32 * 1024;
@@ -271,6 +272,22 @@ module.exports = async function (req, res) {
   const percent = Math.round((score / TOTAL) * 100);
   const band = bandFor(score);
 
+  // Backend-only readiness profile (additive fields; frontend ignores unknown keys).
+  const attempts = QUESTIONS.map((q) => {
+    const raw = answers[q.id];
+    const given = Number.isInteger(raw) ? raw : Number(raw);
+    return {
+      questionId: q.id,
+      topic: q.section,
+      subtopic: q.section,
+      difficulty: q.difficulty || 'medium',
+      correct: given === q.answer,
+      ts: submittedAt || Date.now(),
+    };
+  });
+  const readiness = computeSkillProfile(attempts);
+  const weakSections = readiness.weakTopics.slice(0, 3);
+
   /* Storage is best-effort: the score is the product, the lead is a bonus. */
   const email = String(body.email || '').trim().toLowerCase();
   if (email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
@@ -317,6 +334,16 @@ module.exports = async function (req, res) {
     sections: [...sectionStats.values()],
     review,
     elapsedSeconds: Math.round(elapsedMs / 1000),
+    // additive (optional) - backend brain; existing frontend ignores unknown fields
+    readiness: {
+      score: readiness.readinessScore,
+      band: readiness.readinessBand,
+      weak_topics: weakSections,
+      recent_accuracy: readiness.recentAccuracy,
+      consistency: readiness.consistency,
+      coverage: readiness.coverage,
+      recommended_next: weakSections.length ? `Practice ${weakSections.join(', ')} next (weakest-first).` : 'Keep mixed practice and increase difficulty gradually.',
+    },
   });
 };
 

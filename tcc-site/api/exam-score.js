@@ -14,6 +14,7 @@
  * ========================================================================== */
 const { sql, json, readJson } = require('./_db');
 const { notifySlack } = require('./_notify');
+const { computeSkillProfile } = require('../lib/prep-engine.cjs');
 
 const str = (v, max = 400) => String(v == null ? '' : v).trim().slice(0, max);
 const num = (v) => {
@@ -71,15 +72,26 @@ module.exports = async function (req, res) {
   const attempt = Math.max(1, Math.trunc(Number(body.attempt) || 1));
   const profile = lead.payload || {};
 
+  const overall = num(body.overall_pct);
+  const apt = num(body.apt_pct);
+  const tech = num(body.tech_pct);
+  const code = num(body.code_pct);
+  const sectionAttempts = [
+    { topic: 'aptitude', subtopic: 'aptitude', difficulty: 'medium', correct: apt != null ? apt >= 60 : overall != null ? overall >= 60 : false, ts: Date.now() },
+    { topic: 'technical', subtopic: 'cs-fundamentals', difficulty: 'medium', correct: tech != null ? tech >= 60 : overall != null ? overall >= 60 : false, ts: Date.now() },
+    { topic: 'coding', subtopic: 'coding', difficulty: 'medium', correct: code != null ? code >= 60 : overall != null ? overall >= 60 : false, ts: Date.now() },
+  ].filter((a) => (a.topic === 'aptitude' ? apt != null : a.topic === 'technical' ? tech != null : code != null));
+  const readiness = computeSkillProfile(sectionAttempts.length ? sectionAttempts : [{ topic: 'overall', subtopic: 'overall', difficulty: 'medium', correct: overall != null ? overall >= 60 : false, ts: Date.now() }]);
+
   const score = {
     lead_id: leadId,
     attempt,
     company: str(body.company || profile.company, 80),
     paper_year: str(body.paper_year || profile.paper_year, 8),
-    apt_pct: num(body.apt_pct),
-    tech_pct: num(body.tech_pct),
-    code_pct: num(body.code_pct),
-    overall_pct: num(body.overall_pct),
+    apt_pct: apt,
+    tech_pct: tech,
+    code_pct: code,
+    overall_pct: overall,
     band: str(body.band, 40),
     duration_min: num(body.duration_min),
     page_url: str(body.page_url, 300),
@@ -88,6 +100,10 @@ module.exports = async function (req, res) {
     utm_campaign: str(body.utm_campaign, 120),
     device: str(body.device, 40),
     submitted_at: new Date().toISOString(),
+    // additive, backend-computed (frontend ignores unknown fields)
+    readiness_score: readiness.readinessScore,
+    readiness_band: readiness.readinessBand,
+    weak_topics: readiness.weakTopics,
   };
 
   /* One row per lead per attempt: a retry updates rather than duplicates. */
@@ -152,5 +168,5 @@ module.exports = async function (req, res) {
     },
   }).catch(() => {});
 
-  return json(res, 200, { ok: true, id: rowId, sheet });
+  return json(res, 200, { ok: true, id: rowId, sheet, readiness: { score: score.readiness_score, band: score.readiness_band, weak_topics: score.weak_topics } });
 };
