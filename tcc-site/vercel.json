@@ -69,6 +69,16 @@
       "permanent": true
     },
     {
+      "source": "/careers/accounts-finance",
+      "destination": "/careers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/careers/accounts-finance/",
+      "destination": "/careers/",
+      "statusCode": 301
+    },
+    {
       "source": "/contact",
       "destination": "/contact/",
       "permanent": true
@@ -130,8 +140,13 @@
     },
     {
       "source": "/bootcamps",
-      "destination": "/bootcamps/",
-      "permanent": true
+      "destination": "/cert-plus/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bootcamps/",
+      "destination": "/cert-plus/",
+      "statusCode": 301
     },
     {
       "source": "/vybeclub",
@@ -220,13 +235,13 @@
     },
     {
       "source": "/learn/1-on-1",
-      "destination": "/bootcamps/",
-      "permanent": true
+      "destination": "/cert-plus/",
+      "statusCode": 301
     },
     {
       "source": "/learn/custom-course",
-      "destination": "/bootcamps/",
-      "permanent": true
+      "destination": "/cert-plus/",
+      "statusCode": 301
     },
     {
       "source": "/spa.html",
@@ -258,14 +273,6 @@
     {
       "source": "/become-a-member",
       "destination": "/become-a-member/index.html"
-    },
-    {
-      "source": "/bootcamps/",
-      "destination": "/bootcamps/index.html"
-    },
-    {
-      "source": "/bootcamps",
-      "destination": "/bootcamps/index.html"
     },
     {
       "source": "/bootcamps-loading",

@@ -437,13 +437,13 @@ function renderIssue() {
     <section class="nl-story" id="internships">
       <div class="nl-story-kicker">Career move</div>
       <h2>Internships at TCC are open by email</h2>
-      <p>TCC accepts applications for <strong>2-month college internships and other internships</strong> across five functions: Inside Sales, Marketing, Revenue Operations, Human Resources, and Accounts &amp; Finance.</p>
+      <p>TCC accepts applications for <strong>2-month college internships and other internships</strong> (including summer internship windows) across four functions: Inside Sales, Marketing, Revenue Operations, and Human Resources. TCC does not offer Accounts or Finance jobs or internships.</p>
       <div class="nl-steps">
         <div class="nl-step"><div class="num">01</div><div class="body"><strong>Email <a class="nl-link" href="mailto:${EMAIL}">${EMAIL}</a></strong>Put the function and the word "Internship" in the subject line.</div></div>
         <div class="nl-step"><div class="num">02</div><div class="body"><strong>Attach your CV and one proof of work</strong>Send one link or file that shows something you built, wrote or ran.</div></div>
         <div class="nl-step"><div class="num">03</div><div class="body"><strong>Say which internship fits</strong>Tell us whether you are applying for the 2-month college internship or another internship.</div></div>
       </div>
-      <p>Full-time levels are listed as general applications / talent pool unless a role is explicitly open on its function page. See <a class="nl-link" href="/careers/">careers and internships at TCC</a> for all five functions.</p>
+      <p>Final-year students and freshers can apply for Intern roles, including sales internships in Inside Sales. Full-time levels are listed as general applications / talent pool unless a role is explicitly open on its function page. See <a class="nl-link" href="/careers/">careers and internships at TCC</a> for all four functions.</p>
     </section>
 
     <section class="nl-story" id="whats-new">

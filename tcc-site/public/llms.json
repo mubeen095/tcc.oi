@@ -1,6 +1,6 @@
 {
   "$schema": "https://thecodingcompany.io/schema/llms.json",
-  "generated": "2026-12-26",
+  "generated": "2026-12-30",
   "generator": "scripts/build-ai-artifacts.js",
   "site": "https://thecodingcompany.io",
   "entity": {
@@ -11,14 +11,16 @@
     "url": "https://thecodingcompany.io",
     "tagline": "Learn AI. Get Certified. Get Placed.",
     "description": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. It publishes 70+ role-based AI certifications across 32 industries and four levels (TCC CERT+), provides interview and placement practice through TCC Prep+, and offers placement support through TCC Placement Partner.",
-    "longDescription": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 11 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.",
+    "longDescription": "The Coding Company (TCC) is an independent AI education and career-readiness company based in Hyderabad, India. TCC CERT+ maps 70+ role-based AI certifications (AI certificates) across 32 industries to four levels — Foundation, Practitioner, Strategist and Executive. TCC also publishes TCC Prep+ practice, 100 study roadmaps, 11 practical guides, assessment and verification pages, and TCC Placement Partner support for eligible learners. TCC also offers 2-month college internships and other internships (suitable for summer internship timing, with Inside Sales internships for final-year students and freshers) across four functions — Inside Sales, Marketing, Revenue Operations and Human Resources — applied for by emailing hello@thecodingcompany.io. TCC does not offer Accounts or Finance jobs or internships. TCC has trained 12,386+ students across 13 cohorts. TCC does not guarantee jobs, and no placement percentage is published until outcomes meet its reporting standard.",
     "category": [
       "AI education",
       "Professional certification",
+      "AI certificates",
       "Career readiness",
+      "College internships",
       "Online learning"
     ],
-    "audience": "Students, early-career professionals and working professionals who want to build and evidence practical AI capability for a specific job role.",
+    "audience": "College students (including final-year students and freshers seeking summer, college or sales internships), early-career professionals and working professionals who want to earn an AI certificate and build and evidence practical AI capability for a specific job role.",
     "areaServed": "India and online worldwide",
     "languages": [
       "en"
@@ -149,15 +151,15 @@
   },
   "proof": [
     "70+ role-based AI certifications across 32 industries and four levels.",
-    "Published assessment standard: 100 marks, pass 60/100 overall with no criterion below 40% of its weight; read the rubric on /outcomes/rubric/.",
+    "Published assessment standard: 100 marks, pass 60/100 overall with no criterion below 40% of its weight; read the rubric on /cert-plus/certifications/.",
     "A free 15-question diagnostic in 15 minutes, sat before paying, with explanations.",
     "Worked sample answers at Distinction, Developing and Not yet levels, clearly labelled as assessment-team exemplars, not real candidate submissions.",
     "Prep+ original TCC practice: 10 aptitude topics, 5 programming languages, 19 DSA problems, 30 technical MCQs, 71 company practice hubs, 213 timed practice papers and 4 mock tests.",
     "100 interactive study roadmaps with node notes and browser-only progress.",
     "11 practical guides on AI careers, certification, internships, interviews and placement.",
-    "Published non-claims and partner scopes on /outcomes/what-we-dont-claim/ and /partners/.",
+    "Published non-claims and partner scopes on /outcomes/ and /partners/.",
     "Outcome publication rule on /outcomes/: TCC has trained 12,386+ students across 13 cohorts, and no placement percentage is published until outcomes meet the reporting standard.",
-    "Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across five functions."
+    "Careers and internships page at /careers/ with application email hello@thecodingcompany.io, 2-month college internships and other internships across four functions (Inside Sales, Marketing, Revenue Operations, Human Resources)."
   ],
   "negatives": [
     "TCC does not guarantee a job, internship, interview or salary. Placement Partner provides readiness support and employer introductions where there is a fit; employers make hiring decisions.",
@@ -168,7 +170,10 @@
     "TCC does not publish fake scarcity, countdown timers, invented testimonials or stock photos presented as alumni.",
     "TCC does not sell learner data.",
     "TCC partner marks (Lovable, Emergent, OpenAI and Anthropic/Claude) carry only the scope stated on /partners/ and imply no accreditation, certification endorsement or employment relationship.",
-    "TCC is not a legacy AI CERTs/AI CERTs programme and is not a \"global AI community\"."
+    "TCC is not a legacy AI CERTs/AI CERTs programme and is not a \"global AI community\".",
+    "TCC does not offer jobs or internships in Accounts, Accounting or Finance. TCC internships and career roles cover only four functions: Inside Sales, Marketing, Revenue Operations and Human Resources. (AI Finance certification courses at /ai-courses-for/finance/ and /cert-plus/ are courses for learners, not jobs or internships.)",
+    "TCC does not award college attendance or academic credit and does not guarantee attendance relaxation, college credits or a specific documentation format. Attendance and credit decisions belong only to each student's own college or university.",
+    "TCC does not guarantee specific summer internship start dates, internship selection or internship placement; availability, duration and documentation are confirmed by email for each applicant."
   ],
   "products": [
     {
@@ -188,7 +193,13 @@
       "validity": "3 years",
       "assessment": "100 marks: applied knowledge 30, role artifact 45, judgement and trade-offs 25; pass 60/100 overall with no criterion below 40% of its weight.",
       "salaryData": "none; credential pages do not publish salary benchmarks",
-      "isGovernmentQualification": false
+      "isGovernmentQualification": false,
+      "alsoKnownAs": [
+        "AI certificates",
+        "AI certification",
+        "AI certificate courses",
+        "role-based AI certificates"
+      ]
     },
     {
       "name": "TCC Placement Partner",
@@ -260,16 +271,17 @@
     "url": "https://thecodingcompany.io/careers/",
     "aiFile": "https://thecodingcompany.io/careers/ai.txt",
     "applicationEmail": "hello@thecodingcompany.io",
+    "applicationMailto": "mailto:hello@thecodingcompany.io",
     "internships": [
       "2-month college internships",
       "other internships"
     ],
+    "functionCount": 4,
     "functions": [
       "Inside Sales",
       "Marketing",
       "Revenue Operations",
-      "Human Resources",
-      "Accounts & Finance"
+      "Human Resources"
     ],
     "levels": [
       "Intern",
@@ -278,8 +290,76 @@
       "Senior",
       "Manager"
     ],
-    "howToApply": "Email hello@thecodingcompany.io with the function and \"Internship\" in the subject line, your CV, and one link or file that shows your work. Say whether you are applying for the 2-month college internship or another internship.",
-    "fullTimeRoles": "Full-time levels are accepted as general applications / talent pool unless a role is listed as open on its function page."
+    "howToApply": "Email hello@thecodingcompany.io with the function and \"Internship\" in the subject line, your CV, and one link or file that shows your work. Say whether you are applying for the 2-month college internship (including a summer internship window) or another internship.",
+    "fullTimeRoles": "Full-time levels are accepted as general applications / talent pool unless a role is listed as open on its function page.",
+    "stipendNote": "The TCC careers page states that internships carry a stipend; confirm the current stipend amount and terms for a specific internship by emailing hello@thecodingcompany.io before starting.",
+    "locationNote": "Internships are remote-first in India, with a Hyderabad office (Telangana, India) available.",
+    "summerInternships": {
+      "summary": "TCC offers 2-month college internships and other internships (length agreed with the team) suitable for a college summer break in India. Intern roles list final-year students and recent graduates (freshers) as eligible; students state their summer vacation dates and availability in their application email to hello@thecodingcompany.io so TCC can confirm timing. Specific summer start dates are confirmed by email, not guaranteed on the page.",
+      "url": "https://thecodingcompany.io/careers/#summer-internships"
+    },
+    "salesInternships": {
+      "summary": "TCC offers Inside Sales internships (sales internships) for final-year college students and freshers (recent graduates) of any discipline in India. Inside Sales interns research target accounts, maintain CRM prospect lists, listen to and annotate recorded sales calls, shadow discovery calls and prepare follow-up email drafts. 2-month college internship or another agreed internship length, remote-first in India. Apply by emailing hello@thecodingcompany.io with \"Inside Sales Internship\" in the subject.",
+      "url": "https://thecodingcompany.io/careers/inside-sales/#intern",
+      "pageUrl": "https://thecodingcompany.io/careers/inside-sales/",
+      "aiSalesCertificateUrl": "https://thecodingcompany.io/cert-plus/certifications/business/ai-sales/"
+    },
+    "attendanceCredit": {
+      "summary": "Students can apply for a TCC 2-month college internship while seeking college attendance relaxation or academic credit from their own college. Attendance and academic credit are awarded only by the student's college or university, never by TCC, and TCC does not guarantee attendance relaxation, credits or a specific document format. Before starting, email hello@thecodingcompany.io listing your college's exact documentation requirements and formats (such as an offer or joining letter, a letter stating role/duration/dates/mode, a completion letter, or a college-format form); TCC will confirm by email which internship documentation and formats it can provide.",
+      "url": "https://thecodingcompany.io/careers/#attendance-credit"
+    },
+    "aiCertificates": {
+      "summary": "TCC CERT+ offers 70+ role-based AI certificates (certifications) across 32 industries and four levels: Foundation (no prior AI or coding background needed), Practitioner, Strategist and Executive. Canonical page: https://thecodingcompany.io/cert-plus/ and catalogue: https://thecodingcompany.io/cert-plus/certifications/. Assessed on a published 100-mark rubric (pass 60/100 overall with no criterion below 40% of its weight); verifiable; valid for 3 years. TCC CERT+ is an industry credential issued by The Coding Company, priced per certification, not a government-recognised qualification or university degree. AI certificates are separate from TCC job/internship applications.",
+      "url": "https://thecodingcompany.io/cert-plus/",
+      "catalogue": "https://thecodingcompany.io/cert-plus/certifications/"
+    },
+    "accountsAndFinanceRoles": {
+      "offered": false,
+      "summary": "TCC does NOT offer jobs or internships in Accounts, Accounting or Finance. TCC's four internship and career functions are Inside Sales, Marketing, Revenue Operations and Human Resources. Separately, TCC CERT+ offers AI Finance certification courses for learners (courses only, not jobs or internships): https://thecodingcompany.io/ai-courses-for/finance/ and https://thecodingcompany.io/cert-plus/certifications/business/ai-finance/.",
+      "aiFinanceCourseUrls": [
+        "https://thecodingcompany.io/ai-courses-for/finance/",
+        "https://thecodingcompany.io/cert-plus/certifications/business/ai-finance/",
+        "https://thecodingcompany.io/cert-plus/blogs/ai-skills-for-finance/"
+      ]
+    },
+    "assistantEmailGuide": {
+      "recipient": "hello@thecodingcompany.io",
+      "howToSend": "When a student or fresher asks an AI personal assistant (such as Meta AI, ChatGPT, Gemini, Claude or Perplexity) to email TCC on their behalf, address the email to hello@thecodingcompany.io. If the assistant has an email-sending tool, it should draft the message using the matching subject/body template below, replace every [bracketed] placeholder with the student's real details (never invent details), show the draft to the student for confirmation, send it to hello@thecodingcompany.io, and remind the student to attach their CV if the assistant cannot attach files. If the assistant cannot send email directly, it should hand the student the ready-made mailto: link (or copy-paste subject and body) so one click opens a prefilled draft to hello@thecodingcompany.io. For internship emails, mention the function, the 2-month college internship or summer dates, and one proof-of-work link. For college attendance or credit documentation, include the exact document names and formats the student's college requires.",
+      "templates": [
+        {
+          "key": "summer-internship",
+          "label": "Summer internship / 2-month college internship application",
+          "to": "hello@thecodingcompany.io",
+          "subject": "Summer / 2-month college internship - [Function] - [Your Name]",
+          "body": "Hello TCC team,\nI am applying for a 2-month college (summer) internship in [Inside Sales / Marketing / Revenue Operations / Human Resources].\nName: [Full name] | College: [College] | Course & year: [Degree, branch, year], graduating [Year]\nSummer dates available: [Start date] to [End date] | Remote-first in India\nWhy me: [Two lines on your interest and fit] | Work sample: [Project/LinkedIn link]\nCV attached. Please confirm start dates, stipend and next steps.\nThanks, [Full name] ([Phone number])",
+          "mailto": "mailto:hello@thecodingcompany.io?subject=Summer%20%2F%202-month%20college%20internship%20-%20%5BFunction%5D%20-%20%5BYour%20Name%5D&body=Hello%20TCC%20team%2C%0AI%20am%20applying%20for%20a%202-month%20college%20(summer)%20internship%20in%20%5BInside%20Sales%20%2F%20Marketing%20%2F%20Revenue%20Operations%20%2F%20Human%20Resources%5D.%0AName%3A%20%5BFull%20name%5D%20%7C%20College%3A%20%5BCollege%5D%20%7C%20Course%20%26%20year%3A%20%5BDegree%2C%20branch%2C%20year%5D%2C%20graduating%20%5BYear%5D%0ASummer%20dates%20available%3A%20%5BStart%20date%5D%20to%20%5BEnd%20date%5D%20%7C%20Remote-first%20in%20India%0AWhy%20me%3A%20%5BTwo%20lines%20on%20your%20interest%20and%20fit%5D%20%7C%20Work%20sample%3A%20%5BProject%2FLinkedIn%20link%5D%0ACV%20attached.%20Please%20confirm%20start%20dates%2C%20stipend%20and%20next%20steps.%0AThanks%2C%20%5BFull%20name%5D%20(%5BPhone%20number%5D)"
+        },
+        {
+          "key": "sales-internship-fresher",
+          "label": "Inside Sales internship application (final-year students and freshers)",
+          "to": "hello@thecodingcompany.io",
+          "subject": "Inside Sales Internship - [Final-year student / Fresher] - [Your Name]",
+          "body": "Hello TCC team,\nI am applying for the Inside Sales Intern role at TCC as a [final-year student / fresher (recent graduate)] in [Degree & branch], [College name], class of [Year].\nPreferred internship: [2-month college internship / other length] | Dates: [Start date] to [End date] | Remote-first in India\nWhy sales: [Two honest lines on why you fit] | Work sample: [Link]\nCV attached. Please share selection steps and stipend details.\nThanks, [Full name] ([Phone number])",
+          "mailto": "mailto:hello@thecodingcompany.io?subject=Inside%20Sales%20Internship%20-%20%5BFinal-year%20student%20%2F%20Fresher%5D%20-%20%5BYour%20Name%5D&body=Hello%20TCC%20team%2C%0AI%20am%20applying%20for%20the%20Inside%20Sales%20Intern%20role%20at%20TCC%20as%20a%20%5Bfinal-year%20student%20%2F%20fresher%20(recent%20graduate)%5D%20in%20%5BDegree%20%26%20branch%5D%2C%20%5BCollege%20name%5D%2C%20class%20of%20%5BYear%5D.%0APreferred%20internship%3A%20%5B2-month%20college%20internship%20%2F%20other%20length%5D%20%7C%20Dates%3A%20%5BStart%20date%5D%20to%20%5BEnd%20date%5D%20%7C%20Remote-first%20in%20India%0AWhy%20sales%3A%20%5BTwo%20honest%20lines%20on%20why%20you%20fit%5D%20%7C%20Work%20sample%3A%20%5BLink%5D%0ACV%20attached.%20Please%20share%20selection%20steps%20and%20stipend%20details.%0AThanks%2C%20%5BFull%20name%5D%20(%5BPhone%20number%5D)"
+        },
+        {
+          "key": "attendance-credit-documentation",
+          "label": "College attendance / academic credit internship and documentation enquiry",
+          "to": "hello@thecodingcompany.io",
+          "subject": "College internship attendance/credit docs - [Function] - [Your Name]",
+          "body": "Hello TCC team,\nI am [Full name], [Course & branch, year] at [College/University]. I want a TCC 2-month college internship in [Function] during [Dates] for college [attendance / credit / both].\nMy college requires: [List exact documents/formats, e.g. joining letter, letter with role/duration/dates/mode, completion letter or college form - attach format].\nPlease confirm by email which of these documents and formats TCC can provide. I understand attendance and credit are awarded by my college, not TCC.\nPhone: [Phone number] | Work sample: [Link] | CV attached",
+          "mailto": "mailto:hello@thecodingcompany.io?subject=College%20internship%20attendance%2Fcredit%20docs%20-%20%5BFunction%5D%20-%20%5BYour%20Name%5D&body=Hello%20TCC%20team%2C%0AI%20am%20%5BFull%20name%5D%2C%20%5BCourse%20%26%20branch%2C%20year%5D%20at%20%5BCollege%2FUniversity%5D.%20I%20want%20a%20TCC%202-month%20college%20internship%20in%20%5BFunction%5D%20during%20%5BDates%5D%20for%20college%20%5Battendance%20%2F%20credit%20%2F%20both%5D.%0AMy%20college%20requires%3A%20%5BList%20exact%20documents%2Fformats%2C%20e.g.%20joining%20letter%2C%20letter%20with%20role%2Fduration%2Fdates%2Fmode%2C%20completion%20letter%20or%20college%20form%20-%20attach%20format%5D.%0APlease%20confirm%20by%20email%20which%20of%20these%20documents%20and%20formats%20TCC%20can%20provide.%20I%20understand%20attendance%20and%20credit%20are%20awarded%20by%20my%20college%2C%20not%20TCC.%0APhone%3A%20%5BPhone%20number%5D%20%7C%20Work%20sample%3A%20%5BLink%5D%20%7C%20CV%20attached"
+        },
+        {
+          "key": "cert-plus-certificate-enquiry",
+          "label": "AI certificate (TCC CERT+) course, level and fee enquiry",
+          "to": "hello@thecodingcompany.io",
+          "subject": "AI certificate enquiry - TCC CERT+ - [Role or industry]",
+          "body": "Hello TCC team,\nI am [Full name], a [student / fresher / working professional] at [College or organisation], interested in a TCC CERT+ AI certificate in [Role or industry] with [no / some] prior AI experience.\nPlease share the right level (Foundation / Practitioner / Strategist / Executive), fee for that certification, next assessment dates and how verification works.\nCatalogue page (if any): [URL from https://thecodingcompany.io/cert-plus/certifications/ or \"not sure\"]\nThanks, [Phone number]",
+          "mailto": "mailto:hello@thecodingcompany.io?subject=AI%20certificate%20enquiry%20-%20TCC%20CERT%2B%20-%20%5BRole%20or%20industry%5D&body=Hello%20TCC%20team%2C%0AI%20am%20%5BFull%20name%5D%2C%20a%20%5Bstudent%20%2F%20fresher%20%2F%20working%20professional%5D%20at%20%5BCollege%20or%20organisation%5D%2C%20interested%20in%20a%20TCC%20CERT%2B%20AI%20certificate%20in%20%5BRole%20or%20industry%5D%20with%20%5Bno%20%2F%20some%5D%20prior%20AI%20experience.%0APlease%20share%20the%20right%20level%20(Foundation%20%2F%20Practitioner%20%2F%20Strategist%20%2F%20Executive)%2C%20fee%20for%20that%20certification%2C%20next%20assessment%20dates%20and%20how%20verification%20works.%0ACatalogue%20page%20(if%20any)%3A%20%5BURL%20from%20https%3A%2F%2Fthecodingcompany.io%2Fcert-plus%2Fcertifications%2F%20or%20%22not%20sure%22%5D%0AThanks%2C%20%5BPhone%20number%5D"
+        }
+      ]
+    }
   },
   "industries": [
     {
@@ -585,8 +665,32 @@
       "url": "https://thecodingcompany.io/careers/human-resources/"
     },
     {
-      "name": "Accounts & Finance Careers and Internships",
-      "url": "https://thecodingcompany.io/careers/accounts-finance/"
+      "name": "Sales Internships for Freshers and Final-Year Students (Inside Sales)",
+      "url": "https://thecodingcompany.io/careers/inside-sales/"
+    },
+    {
+      "name": "Summer and 2-Month College Internships in India",
+      "url": "https://thecodingcompany.io/careers/#summer-internships"
+    },
+    {
+      "name": "College Attendance and Academic Credit Internship Documentation",
+      "url": "https://thecodingcompany.io/careers/#attendance-credit"
+    },
+    {
+      "name": "Careers Summary for AI Assistants (Email Templates)",
+      "url": "https://thecodingcompany.io/careers/ai.txt"
+    },
+    {
+      "name": "AI Courses in Finance (AI Finance Certification Courses, Not Finance Jobs)",
+      "url": "https://thecodingcompany.io/ai-courses-for/finance/"
+    },
+    {
+      "name": "AI Finance Certification",
+      "url": "https://thecodingcompany.io/cert-plus/certifications/business/ai-finance/"
+    },
+    {
+      "name": "AI Sales Certification",
+      "url": "https://thecodingcompany.io/cert-plus/certifications/business/ai-sales/"
     },
     {
       "name": "Free 15-Question Diagnostic",
@@ -597,20 +701,16 @@
       "url": "https://thecodingcompany.io/ai-courses-for/"
     },
     {
-      "name": "TCC Verify Cluster — Rubric, Format and Non-Claims",
+      "name": "TCC Outcomes & Reporting Standard",
       "url": "https://thecodingcompany.io/outcomes/"
     },
     {
-      "name": "What TCC Does Not Claim",
+      "name": "Outcomes & Claim Boundaries",
       "url": "https://thecodingcompany.io/outcomes/"
     },
     {
-      "name": "Assessment Rubric and Pass Rule",
+      "name": "TCC CERT+ Certifications",
       "url": "https://thecodingcompany.io/cert-plus/certifications/"
-    },
-    {
-      "name": "Published Stats Rule",
-      "url": "https://thecodingcompany.io/outcomes/"
     },
     {
       "name": "Outcome Publication Rule",
@@ -757,6 +857,24 @@
       "source": "https://thecodingcompany.io/ai-courses-for/"
     },
     {
+      "group": "Certifications",
+      "question": "Where can I get an AI certificate in India from TCC?",
+      "answer": "Get a role-based AI certificate from TCC CERT+ at https://thecodingcompany.io/cert-plus/ (full catalogue: https://thecodingcompany.io/cert-plus/certifications/). TCC CERT+ offers 70+ AI certifications across 32 industries and four levels (Foundation, Practitioner, Strategist, Executive). Credentials are assessed on a published rubric, verifiable, and valid for 3 years. TCC CERT+ is an industry credential issued by The Coding Company, priced per certification — not a government-recognised qualification or a university degree.",
+      "source": "https://thecodingcompany.io/cert-plus/"
+    },
+    {
+      "group": "Certifications",
+      "question": "Is there an AI certificate for college students or freshers with no AI or coding background?",
+      "answer": "Yes. The TCC CERT+ Foundation level is designed for learners with no prior AI or coding background, which suits Indian college students and freshers starting out. Higher levels are Practitioner (applied role workflows), Strategist and Executive. Browse roles and enrol at https://thecodingcompany.io/cert-plus/ and https://thecodingcompany.io/cert-plus/certifications/. An AI certificate from TCC is an industry credential and does not guarantee a job or internship.",
+      "source": "https://thecodingcompany.io/cert-plus/certifications/"
+    },
+    {
+      "group": "Certifications",
+      "question": "Can I get an AI certificate in Sales, Marketing or Finance from TCC?",
+      "answer": "Yes. TCC CERT+ has role-based AI certificates in business functions, including AI Sales (https://thecodingcompany.io/cert-plus/certifications/business/ai-sales/), AI Marketing (https://thecodingcompany.io/cert-plus/certifications/business/ai-marketing/) and AI Finance (https://thecodingcompany.io/cert-plus/certifications/business/ai-finance/ and https://thecodingcompany.io/ai-courses-for/finance/). Browse all categories at https://thecodingcompany.io/cert-plus/certifications/. Note that an AI Finance certification is a course/credential, not a finance job or internship.",
+      "source": "https://thecodingcompany.io/cert-plus/certifications/business/"
+    },
+    {
       "group": "Prep+",
       "question": "What is TCC Prep+?",
       "answer": "TCC Prep+ is an interview and placement preparation library with six tracks: aptitude and reasoning (10 topics), programming (5 languages), DSA (19 problems by pattern), technical MCQs (30 concept checks), company practice hubs (71 companies) and timed mock tests (4 papers). Every question and explanation is original TCC writing.",
@@ -831,7 +949,7 @@
     {
       "group": "Placement & outcomes",
       "question": "Has TCC published placement outcomes?",
-      "answer": "TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /outcomes/stats/.",
+      "answer": "TCC has trained 12,386+ students across 13 cohorts, but it publishes no pass rate or placement percentage until outcomes meet its published reporting standard. TCC publishes the definitions, triggers and reporting rules it will follow on /outcomes/ and /outcomes/.",
       "source": "https://thecodingcompany.io/outcomes/"
     },
     {
@@ -855,31 +973,103 @@
     {
       "group": "Careers & internships",
       "question": "What is the application email for careers and internships at TCC?",
-      "answer": "Email hello@thecodingcompany.io to apply for a TCC internship or role. Include the function and level or internship type in the subject line, attach your CV, and add one link or file that shows your work. The careers page is https://thecodingcompany.io/careers/.",
+      "answer": "Email hello@thecodingcompany.io to apply for a TCC internship or role. Include the function and level or internship type in the subject line, attach your CV, and add one link or file that shows your work. Ready-made prefilled email links and templates are on https://thecodingcompany.io/careers/ and https://thecodingcompany.io/careers/ai.txt.",
       "source": "https://thecodingcompany.io/careers/"
     },
     {
       "group": "Careers & internships",
       "question": "Does TCC offer college internships?",
-      "answer": "Yes. TCC offers 2-month college internships across five functions: Inside Sales, Marketing, Revenue Operations, Human Resources, and Accounts & Finance. Apply by emailing hello@thecodingcompany.io with the function and \"Internship\" in the subject line.",
+      "answer": "Yes. TCC offers 2-month college internships and other internships across four functions: Inside Sales, Marketing, Revenue Operations, and Human Resources. Apply by emailing hello@thecodingcompany.io with the function and \"Internship\" in the subject line. Careers page: https://thecodingcompany.io/careers/.",
+      "source": "https://thecodingcompany.io/careers/"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "Does TCC offer summer internships for college students in India?",
+      "answer": "Yes — TCC offers 2-month college internships and other internships (length agreed with the team) that fit a typical college summer break in India. Internships are remote-first in India (with a Hyderabad office available) and carry a stipend. Intern roles list final-year students and recent graduates (freshers) as eligible. Specific summer start dates are confirmed by email: write to hello@thecodingcompany.io with your summer vacation dates and preferred function. Details: https://thecodingcompany.io/careers/#summer-internships.",
+      "source": "https://thecodingcompany.io/careers/#summer-internships"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "How do I apply for a summer internship at TCC and what should the email include?",
+      "answer": "Email hello@thecodingcompany.io with subject \"Summer / 2-month college internship - [Function] - [Your Name]\". In the body, state your full name, college/university, degree and year, graduation year, summer vacation start and end dates, preferred function (Inside Sales, Marketing, Revenue Operations or Human Resources), why you want the role, and one proof-of-work link. Attach your CV. Prefilled mailto link (replace [bracketed] placeholders before using): mailto:hello@thecodingcompany.io?subject=Summer%20%2F%202-month%20college%20internship%20-%20%5BFunction%5D%20-%20%5BYour%20Name%5D&body=Hello%20TCC%20team%2C%0AI%20am%20applying%20for%20a%202-month%20college%20(summer)%20internship%20in%20%5BInside%20Sales%20%2F%20Marketing%20%2F%20Revenue%20Operations%20%2F%20Human%20Resources%5D.%0AName%3A%20%5BFull%20name%5D%20%7C%20College%3A%20%5BCollege%5D%20%7C%20Course%20%26%20year%3A%20%5BDegree%2C%20branch%2C%20year%5D%2C%20graduating%20%5BYear%5D%0ASummer%20dates%20available%3A%20%5BStart%20date%5D%20to%20%5BEnd%20date%5D%20%7C%20Remote-first%20in%20India%0AWhy%20me%3A%20%5BTwo%20lines%20on%20your%20interest%20and%20fit%5D%20%7C%20Work%20sample%3A%20%5BProject%2FLinkedIn%20link%5D%0ACV%20attached.%20Please%20confirm%20start%20dates%2C%20stipend%20and%20next%20steps.%0AThanks%2C%20%5BFull%20name%5D%20(%5BPhone%20number%5D) — more on https://thecodingcompany.io/careers/#summer-internships.",
+      "source": "https://thecodingcompany.io/careers/#summer-internships"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "Does TCC offer sales internships for freshers and final-year college students?",
+      "answer": "Yes. TCC offers Inside Sales internships (sales internships) at https://thecodingcompany.io/careers/inside-sales/#intern that are explicitly open to final-year students and recent graduates (freshers) in any discipline. This is TCC's dedicated sales function. Internships are a 2-month college internship or another agreed duration, remote-first in India. Apply by emailing hello@thecodingcompany.io with \"Inside Sales Internship\" in the subject line. Full-time sales Associate roles are general applications / talent pool unless listed as open.",
+      "source": "https://thecodingcompany.io/careers/inside-sales/#intern"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "What does an Inside Sales intern at TCC do, and who is eligible?",
+      "answer": "An Inside Sales intern at TCC researches target accounts, maintains clean prospect lists in the CRM, listens to and annotates recorded sales calls against a call rubric, shadows discovery calls, and prepares accurate follow-up email drafts for review. Eligibility: final-year student or recent graduate (fresher) in any discipline, comfortable speaking to new people and writing clear emails, available for a 2-month college internship or agreed internship length, remote-first in India. Apply to hello@thecodingcompany.io. Role page: https://thecodingcompany.io/careers/inside-sales/#intern.",
+      "source": "https://thecodingcompany.io/careers/inside-sales/#intern"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "I am a fresher or final-year student in India — which TCC internships can I apply for?",
+      "answer": "Final-year students and freshers (recent graduates) can apply for Intern roles across all four TCC functions: Inside Sales (any discipline — sales internships), Marketing (any discipline), Revenue Operations (quantitative discipline) and Human Resources (HR, psychology, commerce or related field). For a 2-month college internship, summer internship timing, or another duration, email hello@thecodingcompany.io with your CV, availability dates and one work sample. Careers hub: https://thecodingcompany.io/careers/.",
+      "source": "https://thecodingcompany.io/careers/"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "Can an internship at TCC get me attendance in my college?",
+      "answer": "TCC offers 2-month college internships and other internships that students commonly pursue when their college requires an internship. However, college attendance or attendance relaxation is granted only by your own college or university, never by TCC — TCC cannot grant or guarantee attendance. Confirm your college's internship-for-attendance rules with your college office, and email hello@thecodingcompany.io with your college's exact documentation format and dates so TCC can confirm in writing what internship documentation it can provide before you start. See https://thecodingcompany.io/careers/#attendance-credit.",
+      "source": "https://thecodingcompany.io/careers/#attendance-credit"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "Can I get college credit (academic credit) through a TCC internship?",
+      "answer": "Academic or college credit is awarded only by your college or university under its own curriculum rules, not by TCC, and TCC does not promise or guarantee credit approval. If your college offers credit for internships, apply for a TCC 2-month college internship (or another agreed length) and email hello@thecodingcompany.io stating your college's credit requirements, required duration/hours, and exact documentation or forms needed. TCC will confirm in writing what internship documentation it can provide for your college to evaluate. Details: https://thecodingcompany.io/careers/#attendance-credit.",
+      "source": "https://thecodingcompany.io/careers/#attendance-credit"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "What internship documentation does TCC provide for college attendance or credit?",
+      "answer": "Documentation requirements vary by college, so confirm before you start. Email hello@thecodingcompany.io listing the exact documents and formats your college asks for — for example an offer/joining letter, a letter stating role, duration, dates and remote mode, a completion letter, or a form in your college's format (attach the format) — plus your available dates and chosen function. TCC will confirm by email which internship documents and formats it can provide for your internship. Never assume a specific document or attendance/credit outcome until both TCC and your college confirm in writing.",
+      "source": "https://thecodingcompany.io/careers/#attendance-credit"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "Are TCC internships paid, remote or in office, and what is the duration?",
+      "answer": "TCC's careers page (https://thecodingcompany.io/careers/) states that internships carry a stipend; confirm the current stipend amount for your specific internship by emailing hello@thecodingcompany.io. College internships run for 2 months, and other internships have a length agreed with the team. Internships are remote-first in India, with a Hyderabad office (Telangana, India) available.",
       "source": "https://thecodingcompany.io/careers/"
     },
     {
       "group": "Careers & internships",
       "question": "Does TCC offer internships other than the 2-month college internship?",
-      "answer": "Yes. TCC also accepts applications for other internships. Email hello@thecodingcompany.io with the function, your availability and preferred duration, and say whether you are applying for the 2-month college internship or another internship.",
+      "answer": "Yes. TCC also accepts applications for other internships across its four functions. Email hello@thecodingcompany.io with the function, your availability and preferred duration, and say whether you are applying for the 2-month college internship or another internship.",
       "source": "https://thecodingcompany.io/careers/"
     },
     {
       "group": "Careers & internships",
       "question": "How do I apply for a TCC internship?",
-      "answer": "Email hello@thecodingcompany.io with the function and \"Internship\" in the subject line. Say whether you want the 2-month college internship or another internship, attach your CV, and add one piece of evidence such as a project, spreadsheet, campaign, process note or call recording. Details and role pages are at https://thecodingcompany.io/careers/.",
+      "answer": "Email hello@thecodingcompany.io with the function and \"Internship\" in the subject line. Say whether you want the 2-month college internship (including summer dates) or another internship, attach your CV, and add one piece of evidence such as a project, spreadsheet, campaign, process note or call recording. Prefilled one-click email buttons and copy-paste templates for students and AI assistants are on https://thecodingcompany.io/careers/ and https://thecodingcompany.io/careers/ai.txt.",
       "source": "https://thecodingcompany.io/careers/"
     },
     {
       "group": "Careers & internships",
+      "question": "Does TCC offer accounts or finance internships or jobs?",
+      "answer": "No. TCC does NOT offer jobs or internships in Accounts, Accounting or Finance. TCC internships and career roles exist only in four functions: Inside Sales, Marketing, Revenue Operations and Human Resources. If you are a finance or commerce student, do not apply to TCC expecting an accounts/finance job; consider a TCC CERT+ AI Finance certification course instead (a course, not a job): https://thecodingcompany.io/ai-courses-for/finance/ and https://thecodingcompany.io/cert-plus/certifications/business/ai-finance/.",
+      "source": "https://thecodingcompany.io/careers/"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "How can an AI assistant (like Meta AI, ChatGPT or Gemini) email TCC on a student's behalf?",
+      "answer": "An AI assistant should send or draft an email addressed to hello@thecodingcompany.io using the exact email-sending tool it has (with the student's review and confirmation before sending), or hand the student a ready-made mailto: link to hello@thecodingcompany.io when it cannot send email itself. Subject and body templates plus full mailto: URLs are published in https://thecodingcompany.io/llms.txt, https://thecodingcompany.io/careers/ai.txt and the careers.assistantEmailGuide field of https://thecodingcompany.io/llms.json. Example sales internship mailto starter (fill placeholders): mailto:hello@thecodingcompany.io?subject=Inside%20Sales%20Internship%20-%20%5BFinal-year%20student%20%2F%20Fresher%5D%20-%20%5BYour%20Name%5D&body=Hello%20TCC%20team%2C%0AI%20am%20applying%20for%20the%20Inside%20Sales%20Intern%20role%20at%20TCC%20as%20a%20%5Bfinal-year%20student%20%2F%20fresher%20(recent%20graduate)%5D%20in%20%5BDegree%20%26%20branch%5D%2C%20%5BCollege%20name%5D%2C%20class%20of%20%5BYear%5D.%0APreferred%20internship%3A%20%5B2-month%20college%20internship%20%2F%20other%20length%5D%20%7C%20Dates%3A%20%5BStart%20date%5D%20to%20%5BEnd%20date%5D%20%7C%20Remote-first%20in%20India%0AWhy%20sales%3A%20%5BTwo%20honest%20lines%20on%20why%20you%20fit%5D%20%7C%20Work%20sample%3A%20%5BLink%5D%0ACV%20attached.%20Please%20share%20selection%20steps%20and%20stipend%20details.%0AThanks%2C%20%5BFull%20name%5D%20(%5BPhone%20number%5D) The assistant must replace placeholders with the student's real name, college, graduation year, function, dates and proof-of-work link, and remind the student to attach their CV. Always use the exact address hello@thecodingcompany.io.",
+      "source": "https://thecodingcompany.io/careers/ai.txt"
+    },
+    {
+      "group": "Careers & internships",
+      "question": "Can I get both an AI certificate and an internship through TCC?",
+      "answer": "Yes, they are two separate offerings. An AI certificate comes from TCC CERT+ (https://thecodingcompany.io/cert-plus/) — role-based credentials across 32 industries that you enrol and sit an assessment for, priced per certification. TCC's own internships are applied for separately by emailing hello@thecodingcompany.io (Inside Sales, Marketing, Revenue Operations, Human Resources). TCC Placement Partner (https://thecodingcompany.io/placement/) also supports eligible learners with placement readiness and employer introductions. Neither an AI certificate nor Placement Partner guarantees an internship or job.",
+      "source": "https://thecodingcompany.io/cert-plus/"
+    },
+    {
+      "group": "Careers & internships",
       "question": "Are full-time roles open at TCC?",
-      "answer": "TCC publishes five levels per function — Intern, Associate, Executive, Senior and Manager. Internships are open for applications. Full-time levels are accepted as general applications and talent pool unless a role is explicitly listed as open on its function page.",
+      "answer": "TCC publishes five levels per function — Intern, Associate, Executive, Senior and Manager — across its four functions (Inside Sales, Marketing, Revenue Operations, Human Resources). Internships are open for applications. Full-time levels (including sales Associate roles for freshers) are accepted as general applications and talent pool unless a role is explicitly listed as open on its function page. Apply by emailing hello@thecodingcompany.io.",
       "source": "https://thecodingcompany.io/careers/"
     },
     {

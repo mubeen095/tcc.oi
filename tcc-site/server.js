@@ -42,7 +42,7 @@ const SECURITY_HEADERS = {
    Keys are paths without a trailing slash. Legacy brand routes and the old
    "Moved" stubs both land here so local dev matches production. */
 const REDIRECTS = new Map([
-  ['/bootcamps', '/bootcamps/'],
+  ['/bootcamps', '/cert-plus/'],
   ['/gigs', '/gigs/'],
   ['/domains', '/domains/'],
   ['/100-club', '/100-club/'],
@@ -56,6 +56,7 @@ const REDIRECTS = new Map([
   ['/blog', '/blog/'],
   ['/contact', '/contact/'],
   ['/careers', '/careers/'],
+  ['/careers/accounts-finance', '/careers/'],
   ['/webinars', '/webinars/'],
   ['/worksim', '/worksim/'],
   ['/become-a-member', '/become-a-member/'],
@@ -82,8 +83,8 @@ const REDIRECTS = new Map([
   ['/it', '/domains/it/'],
   ['/mba', '/domains/mba/'],
   ['/mechanical', '/domains/mechanical/'],
-  ['/learn/1-on-1', '/bootcamps/'],
-  ['/learn/custom-course', '/bootcamps/'],
+  ['/learn/1-on-1', '/cert-plus/'],
+  ['/learn/custom-course', '/cert-plus/'],
   ['/spa.html', '/'],
 ]);
 

@@ -9,7 +9,9 @@
    - Private/app routes (admin, member, login, the 100 Club app shell) are
      skipped. They are reachable, just not for search.
    - Query-string URLs are never emitted: one URL per real document.
-   - lastmod comes from the file's mtime, so it is honest rather than stamped.
+   - lastmod preserves the existing sitemap's date for URLs already listed
+     (falling back to file mtime for newly added URLs) so a rebuild does not
+     churn unrelated dates.
    - Machine-readable artifacts are linked from robots.txt and page link tags, not duplicated as non-HTML sitemap entries.
 
      node scripts/build-sitemap.mjs
@@ -62,7 +64,7 @@ function hasNoindex(file) {
 
 function tier(url) {
   if (url === '/') return { changefreq: 'weekly', priority: '1.0' };
-  if (url === '/bootcamps/' || url === '/placement/' || url === '/prep+/') {
+  if (url === '/cert-plus/' || url === '/placement/' || url === '/prep+/') {
     return { changefreq: 'daily', priority: '0.95' };
   }
   if (url === '/outcomes/' || url === '/100-club/' || url === '/roadmaps/') {
@@ -88,15 +90,24 @@ const pages = walk(PUBLIC)
   })
   .sort((a, b) => (a.url === '/' ? -1 : b.url === '/' ? 1 : a.url.localeCompare(b.url)));
 
+const previousLastmod = new Map();
+if (fs.existsSync(OUT)) {
+  const prev = fs.readFileSync(OUT, 'utf8');
+  for (const m of prev.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) {
+    previousLastmod.set(m[1], m[2]);
+  }
+}
+
 const seen = new Set();
 const entries = [];
 
 for (const { file, url } of pages) {
   if (seen.has(url)) continue;
   seen.add(url);
+  const loc = SITE + url;
   const { changefreq, priority } = tier(url);
-  const lastmod = fs.statSync(file).mtime.toISOString().slice(0, 10);
-  entries.push({ loc: SITE + url, lastmod, changefreq, priority });
+  const lastmod = previousLastmod.get(loc) || fs.statSync(file).mtime.toISOString().slice(0, 10);
+  entries.push({ loc, lastmod, changefreq, priority });
 }
 
 const body = entries
