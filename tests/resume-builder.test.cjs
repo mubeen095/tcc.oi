@@ -508,7 +508,10 @@ test('portfolio schema is additive only and setup script is wired', () => {
   assert.ok(!/\bUPDATE\s+tcc_/i.test(schema));
   assert.match(schema, /CREATE UNIQUE INDEX IF NOT EXISTS tcc_portfolios_slug_uidx/);
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  assert.equal(pkg.scripts['db:setup:resume'], 'node scripts/schema-resume.js');
+  assert.equal(
+    pkg.scripts['db:setup:resume'],
+    'node --env-file-if-exists=.env.local --env-file-if-exists=.env.deploy scripts/schema-resume.js'
+  );
   assert.ok(pkg.dependencies['pdf-parse']);
   assert.ok(pkg.dependencies.mammoth);
 });

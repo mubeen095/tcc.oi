@@ -135,7 +135,7 @@ function makeDb(certRow) {
 
 test('Solidity registry compiles and its ABI matches the viem client ABI', () => {
   const solc = requireHere('solc');
-  const { toFunctionSelector } = requireHere('viem');
+  const { getFunctionSelector } = requireHere('viem');
   const { CHAIN_ABI } = requireHere(path.join(ROOT, 'api/_chain.js'));
   const source = fs.readFileSync(path.join(ROOT, 'contracts/TccCertificateRegistry.sol'), 'utf8');
   const input = {
@@ -148,9 +148,12 @@ test('Solidity registry compiles and its ABI matches the viem client ABI', () =>
   assert.equal(errors.length, 0, errors.map((e) => e.formattedMessage).join('\n'));
   const artifact = compiled.contracts['TccCertificateRegistry.sol'].TccCertificateRegistry;
   assert.ok(artifact.evm.bytecode.object.length > 100);
-  const compiledSelectors = new Set(artifact.abi.filter((x) => x.type === 'function').map((x) => toFunctionSelector(x)));
+  const selectorFor = (fn) => getFunctionSelector(
+    `${fn.name}(${(fn.inputs || []).map((input) => input.type).join(',')})`
+  );
+  const compiledSelectors = new Set(artifact.abi.filter((x) => x.type === 'function').map((x) => selectorFor(x)));
   for (const fn of CHAIN_ABI) {
-    assert.ok(compiledSelectors.has(toFunctionSelector(fn)), `missing compiled selector for ${fn.name}`);
+    assert.ok(compiledSelectors.has(selectorFor(fn)), `missing compiled selector for ${fn.name}`);
   }
   assert.doesNotMatch(source, /string|address\s+public\s+\w+\s*=|mapping\(address/i);
 });

@@ -131,15 +131,34 @@ test('production API exports the shared counter contract and helpers', () => {
 });
 
 test('production API degrades to the baseline JSON when storage is unavailable', async () => {
-  const res = fakeRes();
-  const req = fakeReq({ method: 'GET' });
-  await api(req, res);
-  assert.equal(res.statusCode, 200);
-  const body = res.json();
-  assert.equal(body.count, 12386);
-  assert.equal(body.baseline, 12386);
-  assert.equal(body.cohort, '13th cohort');
-  assert.equal(body.incremented, false);
-  assert.equal(body.degraded, true);
-  assert.match(String(res.headers['set-cookie']), /^tcc_visit=/);
+  const pgPath = require.resolve('@vercel/postgres');
+  const apiPath = require.resolve('../api/student-count.js');
+  const savedPg = require.cache[pgPath];
+  const savedApi = require.cache[apiPath];
+  require.cache[pgPath] = {
+    id: pgPath,
+    filename: pgPath,
+    loaded: true,
+    exports: {
+      sql: async () => { throw new Error('storage unavailable'); },
+    },
+  };
+  delete require.cache[apiPath];
+  try {
+    const degradedApi = require(apiPath);
+    const res = fakeRes();
+    const req = fakeReq({ method: 'GET' });
+    await degradedApi(req, res);
+    assert.equal(res.statusCode, 200);
+    const body = res.json();
+    assert.equal(body.count, 12386);
+    assert.equal(body.baseline, 12386);
+    assert.equal(body.cohort, '13th cohort');
+    assert.equal(body.incremented, false);
+    assert.equal(body.degraded, true);
+    assert.match(String(res.headers['set-cookie']), /^tcc_visit=/);
+  } finally {
+    if (savedPg) require.cache[pgPath] = savedPg; else delete require.cache[pgPath];
+    if (savedApi) require.cache[apiPath] = savedApi; else delete require.cache[apiPath];
+  }
 });
