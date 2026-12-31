@@ -30,3 +30,6 @@ public/projects/*
 
 # Local counter state (dev only)
 data/student-count.local.json
+.vercel
+.env*
+.neon
