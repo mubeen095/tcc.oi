@@ -1,5 +1,12 @@
 const { sql } = require('@vercel/postgres');
 
+if (!process.env.POSTGRES_URL) {
+  console.error('Missing POSTGRES_URL.');
+  console.error('Add POSTGRES_URL to .env.deploy (copy from Vercel/Neon) or run:');
+  console.error('  POSTGRES_URL="postgres://..." npm run db:setup');
+  process.exit(1);
+}
+
 async function main() {
   console.log('Creating tables…');
   await sql`

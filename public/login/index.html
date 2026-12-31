@@ -105,7 +105,7 @@
       .resend-choice { min-height: 40px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 9px 15px; color: rgba(255, 255, 255, 0.88); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: border-color 0.25s, background 0.25s; }
       .resend-choice:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.08); }
       .resend-choice:disabled { opacity: 0.4; cursor: default; }
-      .btn[hidden], .field[hidden], .otp-box[hidden], .captcha-slot[hidden], .resend-area[hidden] { display: none !important; }
+      .btn[hidden], .field[hidden], .otp-box[hidden], .captcha-slot[hidden], .resend-area[hidden], .alt-btn[hidden], .fine[hidden] { display: none !important; }
 
       .alt-btn { display: block; width: 100%; background: none; border: 0; padding: 14px 8px 4px; cursor: pointer; font-size: 12px; color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-underline-offset: 3px; }
       .alt-btn:hover { color: #fff; }
@@ -238,22 +238,43 @@ html { scroll-behavior: auto !important; }
         </div>
 
         <form id="loginForm" novalidate>
-          <div class="field">
+          <div class="field" id="identifierField">
             <label for="f-identifier">Email or Phone</label>
-            <input type="text" id="f-identifier" name="identifier" placeholder="address@domain.com or +919876543210" autocomplete="username" />
+            <input type="text" id="f-identifier" name="identifier" placeholder="address@domain.com or 98765 43210" autocomplete="username" />
             <div class="err" id="err-identifier" hidden></div>
           </div>
-          <div class="field">
-            <label for="f-password">Password</label>
+
+          <div class="field" id="nameField" style="display:none">
+            <label for="f-name">Legal Name</label>
+            <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" />
+            <div class="err" id="err-name" hidden></div>
+          </div>
+          <div class="field" id="emailField" style="display:none">
+            <label for="f-email">Email Address</label>
+            <input type="email" id="f-email" name="email" placeholder="address@domain.com" autocomplete="email" />
+            <div class="err" id="err-email" hidden></div>
+          </div>
+          <div class="field" id="phoneField" style="display:none">
+            <label for="f-phone">Mobile Number</label>
+            <div class="phone-row">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="f-phone" name="phone" inputmode="numeric" maxlength="12" placeholder="98765 43210" autocomplete="tel-national" />
+            </div>
+            <div class="err" id="err-phone" hidden></div>
+          </div>
+          <div class="field" id="passwordField">
+            <label for="f-password" id="passwordLabel">Password</label>
             <input type="password" id="f-password" name="password" placeholder="••••••" autocomplete="current-password" />
             <div class="err" id="err-password" hidden></div>
           </div>
+
           <fieldset class="field" id="memberTypeField" style="display:none">
             <legend>I am a:</legend>
             <div class="radio-group">
               <label><input type="radio" name="memberType" value="student" class="radio-input" /> Student</label>
               <label><input type="radio" name="memberType" value="professional" class="radio-input" /> Working professional</label>
             </div>
+            <div class="err" id="err-memberType" hidden></div>
           </fieldset>
           <fieldset class="field" id="studentFields" style="display:none">
             <legend>College / University</legend>
@@ -300,12 +321,12 @@ html { scroll-behavior: auto !important; }
 
           <div class="captcha-slot" id="captchaSlot" hidden></div>
 
-          <button type="submit" class="btn primary" id="submitBtn">Send Verification Code</button>
-          <button type="button" class="alt-btn" id="altBtn">Sign in with password</button>
+          <button type="submit" class="btn primary" id="submitBtn">Sign In</button>
+          <button type="button" class="alt-btn" id="altBtn" hidden>Already have an account? Sign in</button>
           <p class="status" id="status"></p>
         </form>
 
-        <p class="fine" id="fine">Forgot password? <a href="#" id="forgotLink">Request a reset link</a></p>
+        <p class="fine" id="fine">Forgot password? <a href="#" id="forgotLink">Reset your password</a></p>
       </div>
       <p class="bottom">WARNING: High probability of becoming a Founder</p>
     </main>
@@ -313,9 +334,9 @@ html { scroll-behavior: auto !important; }
     <script type="module">
       import { createTccMsg91Widget } from '/assets/js/tcc-msg91-widget.js';
 
-      var mode = 'signin'; // 'signin' | 'otp-signin' | 'apply'
+      var mode = 'signin'; // 'signin' | 'apply' | 'reset'
       var widget = null;
-      var widgetPurpose = null; // 'signup' | 'login'
+      var widgetPurpose = null; // 'signup' | 'password_reset'
       var lastResendOptions = [];
       var resendEnded = false; // set only when the integration reports its retry limit or a verify lock
       var retry = { status: 'idle', channelName: '', message: '' }; // idle | pending | sent | failed
@@ -323,14 +344,19 @@ html { scroll-behavior: auto !important; }
 
       var tabSignin = document.getElementById('tabSignin');
       var tabApply = document.getElementById('tabApply');
+      var identifierField = document.getElementById('identifierField');
+      var identifierInput = document.getElementById('f-identifier');
       var nameField = document.getElementById('nameField');
-      var emailField = document.getElementById('emailField');
-      var passField = document.getElementById('passField');
-      var phoneField = document.getElementById('phoneField');
       var nameInput = document.getElementById('f-name');
+      var emailField = document.getElementById('emailField');
       var emailInput = document.getElementById('f-email');
-      var passInput = document.getElementById('f-pass');
+      var phoneField = document.getElementById('phoneField');
       var phoneInput = document.getElementById('f-phone');
+      var passwordLabel = document.getElementById('passwordLabel');
+      var passwordInput = document.getElementById('f-password');
+      var memberTypeField = document.getElementById('memberTypeField');
+      var studentFields = document.getElementById('studentFields');
+      var professionalFields = document.getElementById('professionalFields');
       var codeField = document.getElementById('codeField');
       var codeLabel = document.getElementById('codeLabel');
       var codeInput = document.getElementById('f-code');
@@ -343,18 +369,22 @@ html { scroll-behavior: auto !important; }
       var changeBtn = document.getElementById('changeBtn');
       var altBtn = document.getElementById('altBtn');
       var fine = document.getElementById('fine');
+      var forgotLink = document.getElementById('forgotLink');
       var submitBtn = document.getElementById('submitBtn');
       var status = document.getElementById('status');
       var form = document.getElementById('loginForm');
 
       function fieldError(id, msg) {
         var el = document.getElementById(id);
+        if (!el) return;
         el.textContent = msg;
         el.hidden = !msg;
       }
 
       function clearErrors() {
-        ['err-name', 'err-email', 'err-pass', 'err-phone', 'err-code'].forEach(function (id) { fieldError(id, ''); });
+        ['err-identifier', 'err-name', 'err-email', 'err-phone', 'err-password', 'err-memberType', 'err-college', 'err-yearOfStudy', 'err-designation', 'err-linkedin', 'err-code'].forEach(function (id) {
+          fieldError(id, '');
+        });
       }
 
       function setStatus(cls, msg) {
@@ -369,6 +399,15 @@ html { scroll-behavior: auto !important; }
       function indianMobile(value) {
         var d = digits(value);
         return /^[6-9]\d{9}$/.test(d) ? d : (/^91[6-9]\d{9}$/.test(d) ? d.slice(2) : '');
+      }
+
+      function validEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || '').trim());
+      }
+
+      function fullPhone(value) {
+        var d = indianMobile(value);
+        return d ? '+91' + d : '';
       }
 
       function prettyIdentifier(value) {
@@ -404,22 +443,22 @@ html { scroll-behavior: auto !important; }
         submitBtn.hidden = false;
       }
 
-      /* Show/hide member type toggle and conditional fields.
-       When show=true the member type field appears and the radio group becomes active;
-       the radio change listeners (setRadioListeners) will then switch between student
-       and professional conditional fields via showStudentFields / showProfessionalFields. */
-      function showMemberTypeFields(show) {
-        var mtField = document.getElementById('memberTypeField');
-        var studentField = document.getElementById('studentFields');
-        var profField = document.getElementById('professionalFields');
-        if (show) {
-          mtField.style.display = 'block';
-          setRadioListeners();
-        } else {
-          mtField.style.display = 'none';
-          studentField.style.display = 'none';
-          profField.style.display = 'none';
+      function hideMemberFields() {
+        memberTypeField.style.display = 'none';
+        studentFields.style.display = 'none';
+        professionalFields.style.display = 'none';
+      }
+
+      function syncMemberFields() {
+        if (mode !== 'apply') {
+          hideMemberFields();
+          return;
         }
+        memberTypeField.style.display = 'block';
+        var checked = document.querySelector('input[name="memberType"]:checked');
+        var value = checked ? checked.value : '';
+        studentFields.style.display = value === 'student' ? 'block' : 'none';
+        professionalFields.style.display = value === 'professional' ? 'block' : 'none';
       }
 
       function mountWidget() {
@@ -479,29 +518,56 @@ html { scroll-behavior: auto !important; }
       function completeAccount(payload) {
         if (completing) return;
         completing = true;
-        var phone = indianMobile(phoneInput.value);
+        var purpose = widgetPurpose;
+        var phone = fullPhone(phoneInput.value);
         var email = emailInput.value.trim().toLowerCase();
         var proof = typeof payload === 'string' ? { message: payload } : (payload || {});
-        var confirmBody = { purpose: widgetPurpose, phone: phone, proof: proof };
-        if (widgetPurpose === 'signup') confirmBody.email = email;
+        var confirmBody = { purpose: purpose, phone: phone, proof: proof };
+        if (purpose === 'signup') confirmBody.email = email;
 
         post('/api/msg91/confirm', confirmBody)
           .then(function (r) {
             if (!r.ok) throw new Error(r.data.error || 'Could not confirm verification');
             var challengeId = r.data.challengeId;
-            if (widgetPurpose === 'signup') {
+            if (purpose === 'signup') {
+              var memberTypeEl = document.querySelector('input[name="memberType"]:checked');
+              var memberType = memberTypeEl ? memberTypeEl.value : '';
+              var college = '';
+              var yearOfStudy = '';
+              var designation = '';
+              var linkedinUrl = '';
+              if (memberType === 'student') {
+                college = document.getElementById('f-college').value.trim();
+                yearOfStudy = document.getElementById('f-yearOfStudy').value.trim();
+              } else if (memberType === 'professional') {
+                designation = document.getElementById('f-designation').value.trim();
+                linkedinUrl = document.getElementById('f-linkedin').value.trim();
+                if (linkedinUrl && !/^https?:\/\//i.test(linkedinUrl)) linkedinUrl = 'https://' + linkedinUrl;
+              }
               return post('/api/register', {
                 name: nameInput.value.trim(),
                 email: email,
                 phone: phone,
-                challenge_id: challengeId
+                password: passwordInput.value,
+                challenge_id: challengeId,
+                member_type: memberType,
+                college: college || null,
+                year_of_study: yearOfStudy || null,
+                designation: designation || null,
+                linkedin_url: linkedinUrl || null,
               });
             }
-            return post('/api/login', { phone: phone, challenge_id: challengeId });
+            if (purpose === 'password_reset') {
+              return post('/api/auth/password-reset', {
+                challenge_id: challengeId,
+                password: passwordInput.value,
+              });
+            }
+            throw new Error('Unsupported verification purpose.');
           })
           .then(function (r) {
             if (!r.ok) throw new Error(r.data.error || 'Request failed');
-            setStatus('ok', widgetPurpose === 'signup' ? 'Account created. Phone verified.' : 'Welcome back.');
+            setStatus('ok', purpose === 'signup' ? 'Account created. Phone verified.' : 'Password updated. Signing you in…');
             redirect();
           })
           .catch(function (err) {
@@ -509,6 +575,7 @@ html { scroll-behavior: auto !important; }
             setStatus('err', err.message);
             submitBtn.hidden = false;
             submitBtn.disabled = false;
+            mountWidget();
           });
       }
 
@@ -587,7 +654,7 @@ html { scroll-behavior: auto !important; }
       }
 
       function renderWidgetState(s) {
-        if (!s || mode === 'signin') return;
+        if (!s || (mode !== 'apply' && mode !== 'reset')) return;
         var settings = s.settings;
         if (settings && !settings.uiAllowed) {
           otpBox.hidden = true;
@@ -612,7 +679,7 @@ html { scroll-behavior: auto !important; }
         if (phase === 'loading') {
           otpBox.hidden = true;
           submitBtn.textContent = 'Loading verification…';
-          setStatus('', '');
+          if (!status.classList.contains('err')) setStatus('', '');
           return;
         }
         if (phase === 'load-error') {
@@ -623,8 +690,8 @@ html { scroll-behavior: auto !important; }
         }
         if (phase === 'identifier' || phase === 'idle') {
           otpBox.hidden = true;
-          submitBtn.textContent = mode === 'apply' ? 'Send Verification Code' : 'Send Sign-In Code';
-          setStatus(s.error ? 'err' : '', s.error || '');
+          submitBtn.textContent = mode === 'apply' ? 'Send Verification Code' : 'Send Reset Code';
+          if (s.error) setStatus('err', s.error);
           return;
         }
         if (phase === 'closed' || phase === 'verified') {
@@ -635,7 +702,8 @@ html { scroll-behavior: auto !important; }
         if (phase !== 'code' && phase !== 'truecaller') return;
 
         otpBox.hidden = false;
-        submitBtn.textContent = isMagic ? '' : 'Verify & ' + (mode === 'apply' ? 'Create Account' : 'Sign In');
+        var actionLabel = mode === 'apply' ? 'Create Account' : 'Reset Password';
+        submitBtn.textContent = isMagic ? '' : 'Verify & ' + actionLabel;
         submitBtn.hidden = isMagic;
         codeField.hidden = isMagic || phase === 'truecaller';
 
@@ -643,7 +711,7 @@ html { scroll-behavior: auto !important; }
         if (phase === 'truecaller') {
           otpNote.textContent = 'Verifying with Truecaller…';
         } else if (isMagic) {
-          otpNote.textContent = 'We sent a sign-in link to ' + target + '. Open it on this device to finish.';
+          otpNote.textContent = 'We sent a verification link to ' + target + '. Open it on this device to finish.';
         } else {
           otpNote.textContent = 'We sent a ' + otpLength + '-digit verification code to ' + target + '.';
           codeLabel.textContent = otpLength + '-Digit Verification Code';
@@ -665,63 +733,59 @@ html { scroll-behavior: auto !important; }
       function validateDetails() {
         clearErrors();
         var ok = true;
-        var name = nameInput.value.trim();
-        var email = emailInput.value.trim();
-        var phone = phoneInput.value.trim();
-        var memberType = document.querySelector('input[name="memberType"]:checked')?.value;
 
-        if (mode === 'apply' && !name) { fieldError('err-name', 'Name is required'); ok = false; }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-          fieldError('err-email', 'Enter a valid email'); ok = false;
-        }
-        if (mode !== 'signin' && !indianMobile(phone)) {
-          fieldError('err-phone', 'Enter a valid 10-digit Indian mobile number'); ok = false;
-        }
-        /* Validate member type and conditional fields for OTP modes. */
-        if (mode === 'otp-signin' || mode === 'apply') {
-          if (!memberType) { fieldError('err-name', 'Select member type'); ok = false; }
-          else {
-            var isStudent = memberType === 'student';
-            var isProfessional = memberType === 'professional';
-            if (isStudent) {
-              if (!document.getElementById('f-college').value.trim()) { fieldError('err-college', 'College is required for students'); ok = false; }
-              if (!document.getElementById('f-yearOfStudy').value.trim()) { fieldError('err-yearOfStudy', 'Year of study is required for students'); ok = false; }
+        if (mode === 'signin') {
+          var identifier = identifierInput.value.trim();
+          if (!identifier) {
+            fieldError('err-identifier', 'Enter your email or phone number');
+            ok = false;
+          } else if (identifier.includes('@')) {
+            if (!validEmail(identifier)) {
+              fieldError('err-identifier', 'Enter a valid email address');
+              ok = false;
             }
-            else if (isProfessional) {
-              if (!document.getElementById('f-designation').value.trim()) { fieldError('err-designation', 'Designation is required for professionals'); ok = false; }
-              var linkedin = document.getElementById('f-linkedin').value.trim();
-              if (linkedin && !/^https?:\/\/.+/.test(linkedin)) {
-                fieldError('err-linkedin', 'LinkedIn URL must start with http:// or https://'); ok = false;
-              }
-            }
+          } else if (!indianMobile(identifier)) {
+            fieldError('err-identifier', 'Enter a valid 10-digit Indian mobile number');
+            ok = false;
           }
+          if (!passwordInput.value) {
+            fieldError('err-password', 'Enter your password');
+            ok = false;
+          }
+          return ok;
+        }
+
+        if (mode === 'reset') {
+          if (!indianMobile(phoneInput.value)) {
+            fieldError('err-phone', 'Enter a valid 10-digit Indian mobile number');
+            ok = false;
+          }
+          if (passwordInput.value.length < 8) {
+            fieldError('err-password', 'New password must be at least 8 characters');
+            ok = false;
+          }
+          return ok;
+        }
+
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim().toLowerCase();
+        var memberTypeEl = document.querySelector('input[name="memberType"]:checked');
+        var memberType = memberTypeEl ? memberTypeEl.value : '';
+
+        if (!name) { fieldError('err-name', 'Name is required'); ok = false; }
+        if (!validEmail(email)) { fieldError('err-email', 'Enter a valid email address'); ok = false; }
+        if (!indianMobile(phoneInput.value)) { fieldError('err-phone', 'Enter a valid 10-digit Indian mobile number'); ok = false; }
+        if (passwordInput.value.length < 8) { fieldError('err-password', 'Password must be at least 8 characters'); ok = false; }
+        if (!memberType) {
+          fieldError('err-memberType', 'Select Student or Working professional');
+          ok = false;
+        } else if (memberType === 'student') {
+          if (!document.getElementById('f-college').value.trim()) { fieldError('err-college', 'College is required for students'); ok = false; }
+          if (!document.getElementById('f-yearOfStudy').value.trim()) { fieldError('err-yearOfStudy', 'Year of study is required for students'); ok = false; }
+        } else if (memberType === 'professional') {
+          if (!document.getElementById('f-designation').value.trim()) { fieldError('err-designation', 'Designation is required for professionals'); ok = false; }
         }
         return ok;
-      }
-
-      function hideMemberFields() {
-        document.getElementById('studentFields').style.display = 'none';
-        document.getElementById('professionalFields').style.display = 'none';
-        document.getElementById('memberTypeField').style.display = 'none';
-      }
-
-      function showStudentFields() {
-        document.getElementById('studentFields').style.display = 'block';
-        document.getElementById('professionalFields').style.display = 'none';
-        document.getElementById('memberTypeField').style.display = 'block';
-      }
-
-      function showProfessionalFields() {
-        document.getElementById('professionalFields').style.display = 'block';
-        document.getElementById('studentFields').style.display = 'none';
-        document.getElementById('memberTypeField').style.display = 'block';
-      }
-
-      function setRadioListeners() {
-        var studentRadios = document.querySelectorAll('input[name="memberType"][value="student"]');
-        var professionalRadios = document.querySelectorAll('input[name="memberType"][value="professional"]');
-        studentRadios.forEach(function (r) { r.addEventListener('change', showStudentFields); });
-        professionalRadios.forEach(function (r) { r.addEventListener('change', showProfessionalFields); });
       }
 
       function setMode(m) {
@@ -731,95 +795,72 @@ html { scroll-behavior: auto !important; }
         clearErrors();
         setStatus('', '');
         codeInput.value = '';
+        passwordInput.value = '';
         otpBox.hidden = true;
         submitBtn.hidden = false;
-        tabSignin.classList.toggle('active', m !== 'apply');
+        submitBtn.disabled = false;
+        tabSignin.classList.toggle('active', m === 'signin');
         tabApply.classList.toggle('active', m === 'apply');
+        identifierField.style.display = m === 'signin' ? 'block' : 'none';
         nameField.style.display = m === 'apply' ? 'block' : 'none';
-        emailField.style.display = m === 'otp-signin' ? 'none' : 'block';
-        passField.style.display = m === 'signin' ? 'block' : 'none';
-        phoneField.style.display = m === 'signin' ? 'none' : 'block';
-        hideMemberFields();
+        emailField.style.display = m === 'apply' ? 'block' : 'none';
+        phoneField.style.display = (m === 'apply' || m === 'reset') ? 'block' : 'none';
+        passwordField.style.display = 'block';
 
         if (m === 'apply') {
           widgetPurpose = 'signup';
-          passInput.autocomplete = 'new-password';
-          altBtn.textContent = 'Already have an account? Sign in with email';
-          fine.textContent = 'We verify your phone with a one-time code before creating your account.';
+          passwordLabel.textContent = 'Password (minimum 8 characters)';
+          passwordInput.autocomplete = 'new-password';
+          altBtn.hidden = false;
+          altBtn.textContent = 'Already have an account? Sign in';
+          fine.hidden = true;
           submitBtn.textContent = 'Send Verification Code';
+          syncMemberFields();
           mountWidget();
-        } else if (m === 'otp-signin') {
-          widgetPurpose = 'login';
-          altBtn.textContent = 'Use email and password instead';
-          fine.innerHTML = 'New here? Choose <a href="#" id="createLink">Create Account</a> above.';
-          document.getElementById('createLink').addEventListener('click', function (e) {
-            e.preventDefault();
-            setMode('apply');
-          });
-          submitBtn.textContent = 'Send Sign-In Code';
-          /* Show member type toggle and conditional fields for phone-code sign-in. */
-          showMemberTypeFields(true);
-          mountWidget();
-        } else if (m === 'apply') {
-          widgetPurpose = 'signup';
-          passInput.autocomplete = 'new-password';
-          altBtn.textContent = 'Already have an account? Sign in with email';
-          fine.textContent = 'We verify your phone with a one-time code before creating your account.';
-          submitBtn.textContent = 'Send Verification Code';
-          showMemberTypeFields(true);
+        } else if (m === 'reset') {
+          widgetPurpose = 'password_reset';
+          passwordLabel.textContent = 'New Password (minimum 8 characters)';
+          passwordInput.autocomplete = 'new-password';
+          altBtn.hidden = false;
+          altBtn.textContent = 'Back to sign in';
+          fine.hidden = true;
+          submitBtn.textContent = 'Send Reset Code';
+          hideMemberFields();
           mountWidget();
         } else {
           widgetPurpose = null;
-          passInput.autocomplete = 'current-password';
-          altBtn.textContent = 'Sign in with password instead';
-          fine.innerHTML = 'Forgot password? <a href="#" id="forgotLink">Request a reset link</a>';
+          passwordLabel.textContent = 'Password';
+          passwordInput.autocomplete = 'current-password';
+          altBtn.hidden = true;
+          altBtn.textContent = '';
+          fine.hidden = false;
           submitBtn.textContent = 'Sign In';
+          hideMemberFields();
         }
       }
 
       tabSignin.addEventListener('click', function () { setMode('signin'); });
       tabApply.addEventListener('click', function () { setMode('apply'); });
       altBtn.addEventListener('click', function () {
-        setMode(mode === 'signin' ? 'otp-signin' : 'signin');
+        if (mode === 'apply' || mode === 'reset') setMode('signin');
       });
-
-      // Forgot password: request MSG91 OTP to registered phone, then reset password.
-      document.getElementById('forgotLink').addEventListener('click', function (e) {
+      forgotLink.addEventListener('click', function (e) {
         e.preventDefault();
-        var identifier = prompt('Enter your email or phone number (e.g. user@example.com or +919876543210)');
-        if (!identifier) return;
-        identifier = identifier.trim();
-        if (identifier.includes('@')) {
-          // Email entered — ask for the registered phone number.
-          var phone = prompt('Enter the phone number associated with this email (e.g. +919876543210)');
-          if (!phone) return;
-          phone = phone.trim();
-          if (!/^\+91[6-9]\d{9}$/.test(phone.replace(/\\s+/g, ''))) {
-            setStatus('err', 'Enter a valid Indian mobile number starting with +91.');
-            return;
-          }
-          // Send widget OTP to the phone (the widget will look up the email→phone mapping server-side).
-          widget.send('91' + phone);
-        } else {
-          // Phone entered — validate format and send widget OTP.
-          if (!/^\+91[6-9]\d{9}$/.test(identifier.replace(/\\s+/g, ''))) {
-            setStatus('err', 'Enter a valid Indian mobile number starting with +91.');
-            return;
-          }
-          widget.send('91' + identifier);
-        }
-        // The widget will call /api/msg91/confirm behind the scenes; after success
-        // the user will be prompted for a new password.
-        setStatus('', 'Check your phone for the verification code.');
+        setMode('reset');
+      });
+      document.querySelectorAll('input[name="memberType"]').forEach(function (radio) {
+        radio.addEventListener('change', syncMemberFields);
       });
 
       changeBtn.addEventListener('click', function () {
+        if (mode === 'signin') return;
         cancelWidget();
         clearErrors();
         setStatus('', '');
         codeInput.value = '';
         mountWidget();
-        (mode === 'otp-signin' ? phoneInput : nameInput).focus();
+        if (mode === 'apply') nameInput.focus();
+        else phoneInput.focus();
       });
       codeInput.addEventListener('input', function () {
         var s = widget && widget.getState();
@@ -834,14 +875,10 @@ html { scroll-behavior: auto !important; }
           if (!validateDetails()) return;
           submitBtn.disabled = true;
           setStatus('', '');
-          var identifier = emailInput.value.trim();
-          var pwd = passInput.value;
-          // If the identifier contains @, treat it as email; otherwise as phone
-          if (identifier.includes('@')) {
-            post('/api/login', { email: identifier, password: pwd })
-          } else {
-            post('/api/login', { phone: validIndianMobile(identifier), password: pwd })
-          }
+          post('/api/login', {
+            identifier: identifierInput.value.trim(),
+            password: passwordInput.value,
+          })
             .then(function (r) {
               if (!r.ok) throw new Error(r.data.error || 'Sign in failed');
               setStatus('ok', 'Welcome back.');
@@ -855,51 +892,35 @@ html { scroll-behavior: auto !important; }
         }
 
         if (!validateDetails()) return;
-        var s = widget && widget.getState();
+        if (!widget) { mountWidget(); return; }
+        var s = widget.getState();
         if (!s) { mountWidget(); return; }
         if (s.phase === 'load-error') { widget.load(); return; }
         if (s.busy || s.verifyLocked || completing) return;
+        setStatus('', '');
 
         if (s.phase === 'identifier' || s.phase === 'idle') {
           var phone = indianMobile(phoneInput.value);
-          var name = nameInput.value.trim();
-          var email = emailInput.value.trim().toLowerCase();
-          var memberType = document.querySelector('input[name="memberType"]:checked')?.value || '';
-          var college = '';
-          var yearOfStudy = '';
-          var designation = '';
-          var linkedin_url = '';
-
-          if (memberType === 'student') {
-            college = document.getElementById('f-college').value.trim();
-            yearOfStudy = document.getElementById('f-yearOfStudy').value.trim();
-          }
-          else if (memberType === 'professional') {
-            designation = document.getElementById('f-designation').value.trim();
-            linkedin_url = document.getElementById('f-linkedin').value.trim();
-            if (linkedin_url && !/^https?:\/\/.+/.test(linkedin_url)) {
-              linkedin_url = 'https://' + linkedin_url;
-            }
-          }
-
-          setStatus('', '');
           widget.send('91' + phone).then(function (result) {
-            if (!result.sent && result.reason === 'captcha-pending') {
+            if (result && !result.sent && result.reason === 'captcha-pending') {
               setStatus('err', 'Complete the verification check, then continue.');
             }
+          }).catch(function (err) {
+            setStatus('err', (err && err.message) || 'Could not send verification code.');
           });
           return;
         }
 
-        if (s.phase === 'code' && !s.settings.isMagicLink) {
-          var len = Number(s.settings.otpLength || 4);
+        if (s.phase === 'code' && !(s.settings && s.settings.isMagicLink)) {
+          var len = Number((s.settings && s.settings.otpLength) || 4);
           var code = digits(codeInput.value);
           if (code.length !== len) {
             fieldError('err-code', 'Enter the ' + len + '-digit code');
             return;
           }
-          setStatus('', '');
-          widget.verify(code);
+          widget.verify(code).catch(function (err) {
+            setStatus('err', (err && err.message) || 'Could not verify that code.');
+          });
         }
       });
 

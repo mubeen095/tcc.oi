@@ -5,7 +5,7 @@ const TTL_SECONDS = 5 * 60;
 const RESEND_SECONDS = 30;
 const MAX_ATTEMPTS = 5;
 const MAX_PER_HOUR = 6;
-const PURPOSES = new Set(['signup', 'login', 'lead']);
+const PURPOSES = new Set(['signup', 'login', 'lead', 'password_reset']);
 
 /* Codes are never stored in plaintext — HMAC with a server-side secret. */
 const SECRET = process.env.OTP_SECRET || 'tcc-otp-dev-only-secret';
@@ -137,9 +137,9 @@ async function handleSend(req, res) {
   }
 
   let email = String(body.email || '').trim().toLowerCase();
-  /* For phone-code sign-in, send to the email on the member record so a
-     caller cannot use the login flow to probe arbitrary addresses. */
-  if (purpose === 'login') {
+  /* For phone-code sign-in and password reset, send to the email on the
+     member record so a caller cannot use the flow to probe arbitrary addresses. */
+  if (purpose === 'login' || purpose === 'password_reset') {
     try {
       const { rows } = await sql`SELECT email FROM members WHERE phone = ${phone} LIMIT 1`;
       if (!rows.length) {

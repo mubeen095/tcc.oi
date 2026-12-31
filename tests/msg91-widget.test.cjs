@@ -77,7 +77,7 @@ function makeMock(getResponse, handlers = {}) {
     for (const q of suffix.query) {
       if (q !== 'requestId') assert.ok(u.searchParams.has(q), `Missing query param "${q}" on ${suffix.key}`);
     }
-    assert.equal(init.headers.tokenAuth, '605355Asdb7JWJ6b3652d1P1');
+    assert.equal(init.headers.tokenAuth, '605355TQMGZnFNcEx6b354505P1');
     assert.equal(init.headers.Accept, 'application/json');
     assert.equal(init.credentials, 'omit');
     const body = init.body ? JSON.parse(init.body) : {};
@@ -372,7 +372,7 @@ test('project config keeps only widget-scoped browser credentials', async () => 
   const { TCC_MSG91_CONFIG } = await loadWrapper();
   assert.deepEqual(TCC_MSG91_CONFIG, {
     widgetId: '366c4430514e313936373836',
-    tokenAuth: '605355Asdb7JWJ6b3652d1P1',
+    tokenAuth: '605355TQMGZnFNcEx6b354505P1',
     environment: 'production',
     hideMethod: 'email',
   });

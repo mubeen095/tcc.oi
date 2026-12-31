@@ -222,7 +222,7 @@ async function serveMockApi(req, res, url) {
   }
 
   /* ── Auth: login ────────────────────────────────────────────────────────── */
-  if (route === 'auth/login' && method === 'POST') {
+  if ((route === 'auth/login' || route === 'login') && method === 'POST') {
     const b = await mockBody(req);
     const identifier = String(b.identifier || '').trim();
     const password = String(b.password || '').trim();

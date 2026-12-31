@@ -11,7 +11,7 @@
 const crypto = require('crypto');
 const { sql, json, readJson, validIndianMobile } = require('../_db');
 
-const PURPOSES = new Set(['signup', 'login']);
+const PURPOSES = new Set(['signup', 'login', 'password_reset']);
 
 function proofToken(proof) {
   if (typeof proof === 'string') return proof.trim();

@@ -26,6 +26,7 @@ module.exports = async function (req, res) {
   if (!name || !email || !password) return json(res, 400, { error: 'name, email and password are required' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(res, 400, { error: 'Invalid email' });
   if (!phone) return json(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+  if (password.length < 8) return json(res, 400, { error: 'Password must be at least 8 characters.' });
 
   /* Validate member_type and conditional fields. */
   const validMemberTypes = new Set(['student', 'professional']);

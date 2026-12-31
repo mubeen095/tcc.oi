@@ -3,9 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "db:setup": "node scripts/schema.js",
-    "db:setup:lms": "node scripts/schema-lms.js",
-    "db:setup:resume": "node scripts/schema-resume.js",
+    "db:setup": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.deploy scripts/schema.js",
+    "db:setup:lms": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.deploy scripts/schema-lms.js",
+    "db:setup:resume": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.deploy scripts/schema-resume.js",
     "lms:sync": "node scripts/lms-sync.mjs",
     "lms:sync:dry": "node scripts/lms-sync.mjs --dry-run",
     "lms:evidence:cleanup": "node scripts/lms-evidence-cleanup.mjs",

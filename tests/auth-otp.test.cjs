@@ -224,3 +224,43 @@ test('logout clears session', async () => {
   const after = await api('/api/me', { cookie: signupCookie });
   assert.equal(after.status, 401);
 });
+test('frontend /api/login alias accepts email/phone identifier and password', async () => {
+  const details = { name: 'Alias Login', email: 'alias@example.com', phone: '+919876543211', password: 'SecurePass123!' };
+  await doSignupWithOtp(api, details);
+
+  const byEmail = await api('/api/login', { method: 'POST', body: { identifier: details.email, password: details.password } });
+  assert.equal(byEmail.status, 200);
+  assert.ok(byEmail.cookie);
+  assert.equal(byEmail.data.member.email, details.email);
+
+  const byPhone = await api('/api/login', { method: 'POST', body: { identifier: details.phone, password: details.password } });
+  assert.equal(byPhone.status, 200);
+  assert.ok(byPhone.cookie);
+  assert.equal(byPhone.data.member.phone, details.phone);
+});
+
+test('forgot-password widget confirm creates a password_reset challenge consumed by reset', async () => {
+  const details = { name: 'Reset Tester', email: 'widgetreset@example.com', phone: '+919876543212', password: 'OldPass123!' };
+  await doSignupWithOtp(api, details);
+
+  const confirm = await api('/api/msg91/confirm', {
+    method: 'POST',
+    body: { purpose: 'password_reset', phone: details.phone, proof: 'widget-proof-token' },
+  });
+  assert.equal(confirm.status, 201);
+  assert.equal(confirm.data.purpose, 'password_reset');
+  assert.deepEqual(confirm.data.challengeId ? true : false, true);
+
+  const newPassword = 'NewSecurePass456!';
+  const reset = await api('/api/auth/password-reset', {
+    method: 'POST',
+    body: { challenge_id: confirm.data.challengeId, password: newPassword },
+  });
+  assert.equal(reset.status, 200);
+  assert.ok(reset.cookie);
+
+  const oldLogin = await api('/api/login', { method: 'POST', body: { identifier: details.email, password: details.password } });
+  assert.equal(oldLogin.status, 401);
+  const newLogin = await api('/api/login', { method: 'POST', body: { identifier: details.email, password: newPassword } });
+  assert.equal(newLogin.status, 200);
+});

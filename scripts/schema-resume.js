@@ -1,5 +1,10 @@
 const { sql } = require('@vercel/postgres');
 
+if (!process.env.POSTGRES_URL) {
+  console.error('Missing POSTGRES_URL. Add it to .env.deploy or pass it inline.');
+  process.exit(1);
+}
+
 /**
  * Additive Resume -> Portfolio schema for TCC.
  * SAFE: creates only new tcc_* tables/indexes. Never alters or drops existing tables.

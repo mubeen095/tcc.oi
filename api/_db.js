@@ -44,7 +44,8 @@ async function getSessionMember(req) {
   if (!token) return null;
   try {
     const { rows } = await sql`
-      SELECT m.id, m.name, m.email, m.role, m.phone, m.phone_verified_at
+      SELECT m.id, m.name, m.email, m.role, m.phone, m.phone_verified_at,
+             m.member_type, m.college, m.year_of_study, m.designation, m.linkedin_url
       FROM sessions s
       JOIN members m ON m.id = s.member_id
       WHERE s.token = ${token} AND s.expires_at > NOW()

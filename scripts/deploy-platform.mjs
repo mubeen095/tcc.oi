@@ -17,7 +17,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = path.join(SITE, '..');
+const REPO = SITE;
 const ENV_FILE = path.join(SITE, '.env.deploy');
 const DRY_RUN = process.argv.includes('--dry-run');
 
