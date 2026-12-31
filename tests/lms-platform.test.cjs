@@ -5,7 +5,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
-const REPO = path.join(ROOT, '..');
+const REPO = ROOT;
 
 function mockRes() {
   return {

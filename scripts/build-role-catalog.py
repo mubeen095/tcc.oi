@@ -17,7 +17,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path('/Users/mubeen/Desktop/tcc.oi/tcc-site')
+ROOT = Path('/Users/mubeen/Desktop/tcc.oi')
 PUBLIC = ROOT / 'public'
 CERT_PLUS = PUBLIC / 'cert-plus'
 SHELL = (ROOT / 'scripts' / 'cert-plus-shell-partial.html').read_text(encoding='utf-8')

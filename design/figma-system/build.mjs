@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
-const PUBLIC = path.join(REPO, 'tcc-site/public');
+const PUBLIC = path.join(REPO, 'public');
 const DIST = path.join(HERE, 'dist');
 
 const SKIP_DIRS = new Set(['projects', 'wp-content', 'wp-includes', 'node_modules', '.git', 'assets', 'images']);

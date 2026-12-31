@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────
    scripts/deploy-platform.mjs
 
-   One-command deployment once credentials exist in tcc-site/.env.deploy
+   One-command deployment once credentials exist in .env.deploy
    (gitignored; copy from .env.deploy.example). Never prints secret values.
 
      node scripts/deploy-platform.mjs --dry-run   # validate + local checks only
@@ -132,6 +132,6 @@ try {
   console.log('\nDeployment complete. Finish Moodle install + proctoring/CustomCert setup per deploy/moodle/README.md.');
 } catch (e) {
   console.error(`\nDeploy stopped: ${mask(e.message)}`);
-  console.error('Fill tcc-site/.env.deploy from .env.deploy.example, then rerun.');
+  console.error('Fill .env.deploy from .env.deploy.example, then rerun.');
   process.exitCode = 1;
 }

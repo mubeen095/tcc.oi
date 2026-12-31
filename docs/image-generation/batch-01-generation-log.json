@@ -1,6 +1,6 @@
 [
   {
-    "path": "tcc-site/public/images/tcc/ai-learning/tcc-ai-learning-floating-seminar-v1.webp",
+    "path": "public/images/tcc/ai-learning/tcc-ai-learning-floating-seminar-v1.webp",
     "concept": "floating-seminar",
     "aspect": "16:9",
     "width": 1280,
@@ -11,7 +11,7 @@
     "model": "black-forest-labs/FLUX.1-schnell (public HF Space)"
   },
   {
-    "path": "tcc-site/public/images/tcc/ai-learning/tcc-ai-learning-knowledge-greenhouse-v1.webp",
+    "path": "public/images/tcc/ai-learning/tcc-ai-learning-knowledge-greenhouse-v1.webp",
     "concept": "knowledge-greenhouse",
     "aspect": "4:5",
     "width": 1024,
@@ -22,7 +22,7 @@
     "model": "black-forest-labs/FLUX.1-schnell (public HF Space)"
   },
   {
-    "path": "tcc-site/public/images/tcc/ai-learning/tcc-ai-learning-chalk-orbit-v1.webp",
+    "path": "public/images/tcc/ai-learning/tcc-ai-learning-chalk-orbit-v1.webp",
     "concept": "chalk-orbit",
     "aspect": "1:1",
     "width": 1024,
@@ -33,7 +33,7 @@
     "model": "black-forest-labs/FLUX.1-schnell (public HF Space)"
   },
   {
-    "path": "tcc-site/public/images/tcc/ai-agents/tcc-ai-agents-many-handed-conductor-v1.webp",
+    "path": "public/images/tcc/ai-agents/tcc-ai-agents-many-handed-conductor-v1.webp",
     "concept": "many-handed-conductor",
     "aspect": "16:9",
     "width": 1280,
@@ -45,7 +45,7 @@
     "guidance": 3.5
   },
   {
-    "path": "tcc-site/public/images/tcc/ai-agents/tcc-ai-agents-agent-constellation-v1.webp",
+    "path": "public/images/tcc/ai-agents/tcc-ai-agents-agent-constellation-v1.webp",
     "concept": "agent-constellation",
     "aspect": "1:1",
     "width": 1024,
@@ -57,7 +57,7 @@
     "guidance": 3.5
   },
   {
-    "path": "tcc-site/public/images/tcc/ai-agents/tcc-ai-agents-lighthouse-of-tasks-v1.webp",
+    "path": "public/images/tcc/ai-agents/tcc-ai-agents-lighthouse-of-tasks-v1.webp",
     "concept": "lighthouse-of-tasks",
     "aspect": "9:16",
     "width": 720,
@@ -69,7 +69,7 @@
     "guidance": 3.5
   },
   {
-    "path": "tcc-site/public/images/tcc/automation/tcc-ai-automation-quiet-assembly-line-v1.webp",
+    "path": "public/images/tcc/automation/tcc-ai-automation-quiet-assembly-line-v1.webp",
     "concept": "quiet-assembly-line",
     "aspect": "16:9",
     "width": 1280,
@@ -81,7 +81,7 @@
     "guidance": 3.5
   },
   {
-    "path": "tcc-site/public/images/tcc/automation/tcc-ai-automation-paper-crane-machine-v1.webp",
+    "path": "public/images/tcc/automation/tcc-ai-automation-paper-crane-machine-v1.webp",
     "concept": "paper-crane-machine",
     "aspect": "4:5",
     "width": 1024,
@@ -93,7 +93,7 @@
     "guidance": 3.5
   },
   {
-    "path": "tcc-site/public/images/tcc/automation/tcc-ai-automation-time-weaver-v1.webp",
+    "path": "public/images/tcc/automation/tcc-ai-automation-time-weaver-v1.webp",
     "concept": "time-weaver",
     "aspect": "9:16",
     "width": 720,

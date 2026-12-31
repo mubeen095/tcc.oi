@@ -2,7 +2,7 @@
 """Build the TCC surreal image contact sheet from generated batch files.
 
 Reads docs/image-generation/prompts/batch-01.json and checks the actual files on
-disk, then writes tcc-site/public/images/tcc/contact-sheet.html (self-contained,
+disk, then writes public/images/tcc/contact-sheet.html (self-contained,
 relative image paths, dark TCC palette).
 
 Usage: python3 scripts/image-generation/build_contact_sheet.py
@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "docs/image-generation/prompts/batch-01.json"
-OUT = ROOT / "tcc-site/public/images/tcc/contact-sheet.html"
+OUT = ROOT / "public/images/tcc/contact-sheet.html"
 
 
 def main() -> None:
@@ -24,8 +24,8 @@ def main() -> None:
     present = 0
     for idx, item in enumerate(spec["images"], start=1):
         abs_path = ROOT / item["path"]
-        rel = Path("../../..") / Path(item["path"]).relative_to("tcc-site/public")  # relative to images/tcc/
-        rel_from_sheet = Path(item["path"]).relative_to("tcc-site/public/images/tcc")
+        rel = Path("../../..") / Path(item["path"]).relative_to("public")  # relative to images/tcc/
+        rel_from_sheet = Path(item["path"]).relative_to("public/images/tcc")
         if abs_path.exists():
             with Image.open(abs_path) as im:
                 w, h = im.size

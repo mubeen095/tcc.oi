@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve('/Users/mubeen/Desktop/tcc.oi/tcc-site');
+const ROOT = path.resolve('/Users/mubeen/Desktop/tcc.oi');
 const files = [];
 
 function walk(d) {
