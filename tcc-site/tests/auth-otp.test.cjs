@@ -201,7 +201,7 @@ test('duplicate email/phone rejected with sign-in/reset guidance', async () => {
   assert.equal(dupEmail.status, 409);
 
   /* Duplicate phone (different email) via register with challenge */
-  const send2 = await api('/api/otp/send', { method: 'POST', body: { phone: '+919876543200', purpose: 'signup' } });
+  const send2 = await api('/api/otp/send', { method: 'POST', body: { phone: '+919876543200', email: 'other@example.com', purpose: 'signup' } });
   const challengeId2 = send2.data.challengeId;
   const dupPhone = await api('/api/register', { method: 'POST', body: { name: 'Duplicate Tester2', email: 'other@example.com', phone: '+919876543210', password: 'SecurePass123!', challenge_id: challengeId2 } });
   assert.equal(dupPhone.status, 409);
