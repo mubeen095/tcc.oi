@@ -21,9 +21,12 @@ module.exports = async function (req, res) {
   const designation = String(body.designation || '').trim() || null;
   const linkedin = String(body.linkedin_url || '').trim() || null;
 
-  if (!name || !email || !passkey) return json(res, 400, { error: 'name, email and passkey are required' });
+  /* Allow registration without passkey when verified via OTP challenge.
+     Traditional email+passkey sign-in still requires passkey. */
+  const hasChallengeId = !!challengeId;
+  if (!hasChallengeId && (!name || !email || !passkey)) return json(res, 400, { error: 'name, email and passkey are required' });
+  if (!hasChallengeId && passkey.length < 6) return json(res, 400, { error: 'Passkey must be at least 6 characters' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(res, 400, { error: 'Invalid email' });
-  if (passkey.length < 6) return json(res, 400, { error: 'Passkey must be at least 6 characters' });
   if (!phone) return json(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
   if (!challengeId) return json(res, 400, { error: 'Verify your phone number first.' });
 
@@ -62,10 +65,10 @@ module.exports = async function (req, res) {
     }
 
     const salt = genSalt();
-    const passkey_hash = hashPass(passkey, salt);
+    const passkey_hash = hasChallengeId ? hashPass(passkey, salt) : null;
     const { rows } = await sql`
       INSERT INTO members (name, email, passkey_hash, phone, phone_verified_at, member_type, college, year_of_study, designation, linkedin_url)
-      VALUES (${name}, ${email}, ${salt + ':' + passkey_hash}, ${phone}, NOW(), ${memberType}, ${college}, ${yearOfStudy}, ${designation}, ${linkedin})
+      VALUES (${name}, ${email}, ${passkey_hash}, ${phone}, NOW(), ${memberType}, ${college}, ${yearOfStudy}, ${designation}, ${linkedin})
       RETURNING id, name, email, role, phone, phone_verified_at, member_type, college, year_of_study, designation, linkedin_url
     `;
     const member = rows[0];

@@ -119,6 +119,11 @@ function worksimJson(req, res, status, body) {
 
 function mockPromote(m) {
   if (process.env.MOCK_ADMIN_EMAIL && m.email === String(process.env.MOCK_ADMIN_EMAIL).toLowerCase()) m.role = 'admin';
+  m.member_type = m.member_type || null;
+  m.college = m.college || null;
+  m.year_of_study = m.year_of_study || null;
+  m.designation = m.designation || null;
+  m.linkedin_url = m.linkedin_url || null;
   return m;
 }
 
@@ -160,6 +165,11 @@ function mockMemberView(m) {
     role: m.role,
     phone: m.phone || null,
     phone_verified: Boolean(m.phone_verified_at),
+    member_type: m.member_type,
+    college: m.college,
+    year_of_study: m.year_of_study,
+    designation: m.designation,
+    linkedin_url: m.linkedin_url,
   };
 }
 
@@ -209,7 +219,9 @@ async function serveMockApi(req, res, url) {
     const email = String(b.email || '').trim().toLowerCase();
     const phone = validMobile(b.phone);
     const challengeId = String(b.challenge_id || b.challengeId || '').trim();
-    if (!name || !email || String(b.passkey || '').length < 6) return mockJson(res, 400, { error: 'name, email and a passkey of at least 6 characters are required' });
+    const hasChallengeId = !!challengeId;
+    if (!hasChallengeId && (!name || !email || !passkey)) return mockJson(res, 400, { error: 'name, email and passkey are required' });
+    if (!hasChallengeId && String(b.passkey || '').length < 6) return mockJson(res, 400, { error: 'Passkey must be at least 6 characters' });
     const memberType = String(b.member_type || '').trim().toLowerCase() || null;
     const college = String(b.college || '').trim() || null;
     const yearOfStudy = String(b.year_of_study || '').trim() || null;
@@ -242,6 +254,8 @@ async function serveMockApi(req, res, url) {
     const member = mockPromote({
       id: MOCK.nextId++, name, email, phone, phone_verified_at: new Date(),
       passkey_hash: PASS(b.passkey, 'mock'), role: 'member', created_at: new Date(),
+      member_type: memberType, college: college, year_of_study: yearOfStudy,
+      designation: designation, linkedin_url: linkedin,
     });
     MOCK.members.push(member);
     const token = crypto.randomBytes(16).toString('hex');

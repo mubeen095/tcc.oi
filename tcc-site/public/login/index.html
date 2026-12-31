@@ -238,22 +238,17 @@ html { scroll-behavior: auto !important; }
         </div>
 
         <form id="loginForm" novalidate>
-          <div class="field" id="nameField" style="display:none">
+          <div class="field">
             <label for="f-name">Legal Name</label>
             <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" />
             <div class="err" id="err-name" hidden></div>
           </div>
-          <div class="field" id="emailField">
+          <div class="field">
             <label for="f-email">Email Address</label>
             <input type="email" id="f-email" name="email" placeholder="address@domain.com" autocomplete="email" />
             <div class="err" id="err-email" hidden></div>
           </div>
-          <div class="field" id="passField">
-            <label for="f-pass">Passkey</label>
-            <input type="password" id="f-pass" name="passkey" minlength="6" placeholder="••••••••" autocomplete="current-password" />
-            <div class="err" id="err-pass" hidden></div>
-          </div>
-          <div class="field" id="phoneField" style="display:none">
+          <div class="field">
             <label for="f-phone">Mobile Number</label>
             <div class="phone-row">
               <span class="phone-prefix">+91</span>
@@ -261,14 +256,15 @@ html { scroll-behavior: auto !important; }
             </div>
             <div class="err" id="err-phone" hidden></div>
           </div>
-          <div class="field" id="memberTypeField" style="display:none">
-            <label>I am a:</label>
+          <fieldset class="field" id="memberTypeField" style="display:none">
+            <legend>I am a:</legend>
             <div class="radio-group">
               <label><input type="radio" name="memberType" value="student" class="radio-input" /> Student</label>
               <label><input type="radio" name="memberType" value="professional" class="radio-input" /> Working professional</label>
             </div>
-          </div>
-          <div class="field" id="studentFields" style="display:none">
+          </fieldset>
+          <fieldset class="field" id="studentFields" style="display:none">
+            <legend>College / University</legend>
             <div class="field">
               <label for="f-college">College / University</label>
               <input type="text" id="f-college" name="college" placeholder="e.g. Indian Institute of Technology" autocomplete="organization" />
@@ -279,8 +275,9 @@ html { scroll-behavior: auto !important; }
               <input type="text" id="f-yearOfStudy" name="year_of_study" placeholder="e.g. 3rd year" autocomplete="year" />
               <div class="err" id="err-yearOfStudy" hidden></div>
             </div>
-          </div>
-          <div class="field" id="professionalFields" style="display:none">
+          </fieldset>
+          <fieldset class="field" id="professionalFields" style="display:none">
+            <legend>Designation</legend>
             <div class="field">
               <label for="f-designation">Designation</label>
               <input type="text" id="f-designation" name="designation" placeholder="e.g. Senior Engineer, Founder" autocomplete="organization-title" />
@@ -291,7 +288,7 @@ html { scroll-behavior: auto !important; }
               <input type="url" id="f-linkedin" name="linkedin_url" placeholder="linkedin.com/in/janedoe" />
               <div class="err" id="err-linkedin" hidden></div>
             </div>
-          </div>
+          </fieldset>
 
           <div class="otp-box" id="otpBox" hidden>
             <p class="otp-note" id="otpNote"></p>
@@ -311,8 +308,8 @@ html { scroll-behavior: auto !important; }
 
           <div class="captcha-slot" id="captchaSlot" hidden></div>
 
-          <button type="submit" class="btn primary" id="submitBtn">Sign In</button>
-          <button type="button" class="alt-btn" id="altBtn">Sign in with phone code instead</button>
+          <button type="submit" class="btn primary" id="submitBtn">Send Verification Code</button>
+          <button type="button" class="alt-btn" id="altBtn">Sign in with email and passkey</button>
           <p class="status" id="status"></p>
         </form>
 
@@ -675,37 +672,63 @@ html { scroll-behavior: auto !important; }
       function validateDetails() {
         clearErrors();
         var ok = true;
-        var email = emailInput.value.trim();
-        var pass = passInput.value;
         var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var phone = phoneInput.value.trim();
         var memberType = document.querySelector('input[name="memberType"]:checked')?.value;
+
         if (mode === 'apply' && !name) { fieldError('err-name', 'Name is required'); ok = false; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
           fieldError('err-email', 'Enter a valid email'); ok = false;
         }
-        if (mode !== 'apply' && pass.length < 6) {
-          fieldError('err-pass', 'Passkey must be at least 6 characters'); ok = false;
-        }
-        if (mode === 'apply' && pass.length < 6) {
-          fieldError('err-pass', 'Choose a passkey of at least 6 characters'); ok = false;
-        }
-        if (mode !== 'signin' && !indianMobile(phoneInput.value)) {
+        if (mode !== 'signin' && !indianMobile(phone)) {
           fieldError('err-phone', 'Enter a valid 10-digit Indian mobile number'); ok = false;
         }
         /* Validate member type and conditional fields for OTP modes. */
         if (mode === 'otp-signin' || mode === 'apply') {
-          var isStudent = memberType === 'student';
-          var isProfessional = memberType === 'professional';
           if (!memberType) { fieldError('err-name', 'Select member type'); ok = false; }
-          else if (isStudent) {
-            if (!document.getElementById('f-college').value.trim()) { fieldError('err-college', 'College is required for students'); ok = false; }
-            if (!document.getElementById('f-yearOfStudy').value.trim()) { fieldError('err-yearOfStudy', 'Year of study is required for students'); ok = false; }
-          }
-          else if (isProfessional) {
-            if (!document.getElementById('f-designation').value.trim()) { fieldError('err-designation', 'Designation is required for professionals'); ok = false; }
+          else {
+            var isStudent = memberType === 'student';
+            var isProfessional = memberType === 'professional';
+            if (isStudent) {
+              if (!document.getElementById('f-college').value.trim()) { fieldError('err-college', 'College is required for students'); ok = false; }
+              if (!document.getElementById('f-yearOfStudy').value.trim()) { fieldError('err-yearOfStudy', 'Year of study is required for students'); ok = false; }
+            }
+            else if (isProfessional) {
+              if (!document.getElementById('f-designation').value.trim()) { fieldError('err-designation', 'Designation is required for professionals'); ok = false; }
+              var linkedin = document.getElementById('f-linkedin').value.trim();
+              if (linkedin && !/^https?:\/\/.+/.test(linkedin)) {
+                fieldError('err-linkedin', 'LinkedIn URL must start with http:// or https://'); ok = false;
+              }
+            }
           }
         }
         return ok;
+      }
+
+      function hideMemberFields() {
+        document.getElementById('studentFields').style.display = 'none';
+        document.getElementById('professionalFields').style.display = 'none';
+        document.getElementById('memberTypeField').style.display = 'none';
+      }
+
+      function showStudentFields() {
+        document.getElementById('studentFields').style.display = 'block';
+        document.getElementById('professionalFields').style.display = 'none';
+        document.getElementById('memberTypeField').style.display = 'block';
+      }
+
+      function showProfessionalFields() {
+        document.getElementById('professionalFields').style.display = 'block';
+        document.getElementById('studentFields').style.display = 'none';
+        document.getElementById('memberTypeField').style.display = 'block';
+      }
+
+      function setRadioListeners() {
+        var studentRadios = document.querySelectorAll('input[name="memberType"][value="student"]');
+        var professionalRadios = document.querySelectorAll('input[name="memberType"][value="professional"]');
+        studentRadios.forEach(function (r) { r.addEventListener('change', showStudentFields); });
+        professionalRadios.forEach(function (r) { r.addEventListener('change', showProfessionalFields); });
       }
 
       function setMode(m) {
@@ -723,6 +746,8 @@ html { scroll-behavior: auto !important; }
         emailField.style.display = m === 'otp-signin' ? 'none' : 'block';
         passField.style.display = m === 'signin' ? 'block' : 'none';
         phoneField.style.display = m === 'signin' ? 'none' : 'block';
+        hideMemberFields();
+
         if (m === 'apply') {
           widgetPurpose = 'signup';
           passInput.autocomplete = 'new-password';
@@ -756,6 +781,22 @@ html { scroll-behavior: auto !important; }
           altBtn.textContent = 'Sign in with phone code instead';
           fine.innerHTML = 'Forgot your passkey? <a href="mailto:support@thecodingcompany.io?subject=Passkey reset">Request a reset</a>';
           submitBtn.textContent = 'Sign In';
+        }
+      }
+
+      function showMemberTypeFields(show) {
+        var mtField = document.getElementById('memberTypeField');
+        var studentField = document.getElementById('studentFields');
+        var profField = document.getElementById('professionalFields');
+        if (show) {
+          mtField.style.display = 'block';
+          studentField.style.display = 'block';
+          profField.style.display = 'block';
+          setRadioListeners();
+        } else {
+          mtField.style.display = 'none';
+          studentField.style.display = 'none';
+          profField.style.display = 'none';
         }
       }
 
@@ -798,15 +839,36 @@ html { scroll-behavior: auto !important; }
           return;
         }
 
+        if (!validateDetails()) return;
         var s = widget && widget.getState();
         if (!s) { mountWidget(); return; }
         if (s.phase === 'load-error') { widget.load(); return; }
         if (s.busy || s.verifyLocked || completing) return;
 
         if (s.phase === 'identifier' || s.phase === 'idle') {
-          if (!validateDetails()) return;
+          var phone = indianMobile(phoneInput.value);
+          var name = nameInput.value.trim();
+          var email = emailInput.value.trim().toLowerCase();
+          var memberType = document.querySelector('input[name="memberType"]:checked')?.value || '';
+          var college = '';
+          var yearOfStudy = '';
+          var designation = '';
+          var linkedin_url = '';
+
+          if (memberType === 'student') {
+            college = document.getElementById('f-college').value.trim();
+            yearOfStudy = document.getElementById('f-yearOfStudy').value.trim();
+          }
+          else if (memberType === 'professional') {
+            designation = document.getElementById('f-designation').value.trim();
+            linkedin_url = document.getElementById('f-linkedin').value.trim();
+            if (linkedin_url && !/^https?:\/\/.+/.test(linkedin_url)) {
+              linkedin_url = 'https://' + linkedin_url;
+            }
+          }
+
           setStatus('', '');
-          widget.send('91' + indianMobile(phoneInput.value)).then(function (result) {
+          widget.send('91' + phone).then(function (result) {
             if (!result.sent && result.reason === 'captcha-pending') {
               setStatus('err', 'Complete the verification check, then continue.');
             }

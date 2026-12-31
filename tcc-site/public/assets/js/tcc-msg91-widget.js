@@ -7,7 +7,7 @@ import { createOtpWidgetCore } from './msg91-otp-core.js';
 
 export const TCC_MSG91_CONFIG = {
   widgetId: '366c4430514e313936373836',
-  tokenAuth: '605355TQMGZnFNcEx6b354505P1',
+  tokenAuth: '605355Asdb7JWJ6b3652d1P1',
   environment: 'production',
   // TCC accounts verify an Indian mobile number: when the dashboard allows both
   // mobile and email, hide the email option.
