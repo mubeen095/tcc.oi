@@ -15,12 +15,33 @@ module.exports = async function (req, res) {
   const passkey = String(body.passkey || '');
   const phone = validIndianMobile(body.phone);
   const challengeId = String(body.challenge_id || body.challengeId || '').trim();
+  const memberType = String(body.member_type || '').trim().toLowerCase() || null;
+  const college = String(body.college || '').trim() || null;
+  const yearOfStudy = String(body.year_of_study || '').trim() || null;
+  const designation = String(body.designation || '').trim() || null;
+  const linkedin = String(body.linkedin_url || '').trim() || null;
 
   if (!name || !email || !passkey) return json(res, 400, { error: 'name, email and passkey are required' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(res, 400, { error: 'Invalid email' });
   if (passkey.length < 6) return json(res, 400, { error: 'Passkey must be at least 6 characters' });
   if (!phone) return json(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
   if (!challengeId) return json(res, 400, { error: 'Verify your phone number first.' });
+
+  /* Validate member_type and conditional fields. */
+  const validMemberTypes = new Set(['student', 'professional']);
+  if (memberType && !validMemberTypes.has(memberType)) {
+    return json(res, 400, { error: 'member_type must be "student" or "professional".' });
+  }
+  if (memberType === 'student') {
+    if (!college) return json(res, 400, { error: 'College is required for student members.' });
+    if (!yearOfStudy) return json(res, 400, { error: 'Year of study is required for student members.' });
+  }
+  if (memberType === 'professional') {
+    if (!designation) return json(res, 400, { error: 'Designation is required for professional members.' });
+  }
+  if (linkedin) {
+    if (!/^https?:\/\/.+/.test(linkedin)) return json(res, 400, { error: 'LinkedIn URL must start with http:// or https://.' });
+  }
 
   try {
     const { rows: existing } = await sql`SELECT id, email, phone FROM members WHERE email = ${email} OR phone = ${phone} LIMIT 1`;
@@ -43,9 +64,9 @@ module.exports = async function (req, res) {
     const salt = genSalt();
     const passkey_hash = hashPass(passkey, salt);
     const { rows } = await sql`
-      INSERT INTO members (name, email, passkey_hash, phone, phone_verified_at)
-      VALUES (${name}, ${email}, ${salt + ':' + passkey_hash}, ${phone}, NOW())
-      RETURNING id, name, email, role, phone, phone_verified_at
+      INSERT INTO members (name, email, passkey_hash, phone, phone_verified_at, member_type, college, year_of_study, designation, linkedin_url)
+      VALUES (${name}, ${email}, ${salt + ':' + passkey_hash}, ${phone}, NOW(), ${memberType}, ${college}, ${yearOfStudy}, ${designation}, ${linkedin})
+      RETURNING id, name, email, role, phone, phone_verified_at, member_type, college, year_of_study, designation, linkedin_url
     `;
     const member = rows[0];
 
@@ -54,7 +75,7 @@ module.exports = async function (req, res) {
     cookieHeader(res, token, 30);
 
     return json(res, 201, {
-      member: { id: member.id, name: member.name, email: member.email, role: member.role, phone: member.phone, phone_verified: true },
+      member: { id: member.id, name: member.name, email: member.email, role: member.role, phone: member.phone, phone_verified: true, member_type: member.member_type, college: member.college, year_of_study: member.year_of_study, designation: member.designation, linkedin_url: member.linkedin_url },
     });
   } catch (e) {
     if (e && (e.code === '23505' || /unique|duplicate/i.test(String(e.message)))) {

@@ -210,9 +210,28 @@ async function serveMockApi(req, res, url) {
     const phone = validMobile(b.phone);
     const challengeId = String(b.challenge_id || b.challengeId || '').trim();
     if (!name || !email || String(b.passkey || '').length < 6) return mockJson(res, 400, { error: 'name, email and a passkey of at least 6 characters are required' });
+    const memberType = String(b.member_type || '').trim().toLowerCase() || null;
+    const college = String(b.college || '').trim() || null;
+    const yearOfStudy = String(b.year_of_study || '').trim() || null;
+    const designation = String(b.designation || '').trim() || null;
+    const linkedin = String(b.linkedin_url || '').trim() || null
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mockJson(res, 400, { error: 'Invalid email' });
     if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
     if (!challengeId) return mockJson(res, 400, { error: 'Verify your phone number first.' });
+    /* Validate member_type and conditional fields. */
+    const validMemberTypes = new Set(['student', 'professional']);
+    if (memberType && !validMemberTypes.has(memberType)) return mockJson(res, 400, { error: 'member_type must be "student" or "professional".' });
+    if (memberType === 'student') {
+      if (!college) return mockJson(res, 400, { error: 'College is required for student members.' });
+      if (!yearOfStudy) return mockJson(res, 400, { error: 'Year of study is required for student members.' });
+    }
+    if (memberType === 'professional') {
+      if (!designation) return mockJson(res, 400, { error: 'Designation is required for professional members.' });
+    }
+    if (linkedin) {
+      if (!linkedin.startsWith('http://') && !linkedin.startsWith('https://')) return mockJson(res, 400, { error: 'LinkedIn URL must start with http:// or https://.' });
+    }
+
     const existing = MOCK.members.find((m) => m.email === email || m.phone === phone);
     if (existing) return mockJson(res, 409, {
       error: existing.email === email ? 'An account with that email already exists' : 'An account with that phone number already exists',

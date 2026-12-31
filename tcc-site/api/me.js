@@ -12,6 +12,11 @@ module.exports = async function (req, res) {
       role: m.role,
       phone: m.phone || null,
       phone_verified: Boolean(m.phone_verified_at),
+      member_type: m.member_type,
+      college: m.college,
+      year_of_study: m.year_of_study,
+      designation: m.designation,
+      linkedin_url: m.linkedin_url,
     },
   });
 };

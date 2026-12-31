@@ -17,6 +17,11 @@ async function main() {
   /* Existing databases get the new columns without a destructive rebuild. */
   await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS phone TEXT`;
   await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS phone_verified_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS member_type TEXT`;
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS college TEXT`;
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS year_of_study TEXT`;
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS designation TEXT`;
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS linkedin_url TEXT`;
   await sql`
     CREATE UNIQUE INDEX IF NOT EXISTS members_phone_unique_idx
     ON members (phone) WHERE phone IS NOT NULL
