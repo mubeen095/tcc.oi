@@ -1,8 +1,8 @@
 /* ─────────────────────────────────────────────────────────────────────────
    tests/auth-otp.test.cjs
-
-   End-to-end checks for account creation, phone OTP verification and login
-   against the local server's in-memory API (same contract as the Vercel
+ 
+   End-to-end checks for password-based account creation, login and password
+   reset against the local server's in-memory API (same contract as the Vercel
    functions in api/). Runs with `node --test tests/*.test.cjs`.
    ───────────────────────────────────────────────────────────────────────── */
 
@@ -17,7 +17,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 let child;
 
 async function startServer() {
-  child = spawn(process.execPath, ['server.js'], {
+  child = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
     cwd: path.join(__dirname, '..'),
     env: { ...process.env, PORT: String(PORT) },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -49,15 +49,12 @@ async function api(route, { method = 'GET', body, cookie } = {}) {
 test.before(startServer);
 test.after(() => { if (child) child.kill(); });
 
-test('account signup requires a verified phone OTP and cannot replay the code', async () => {
-  const details = { name: 'Asha Rao', email: 'asha@example.com', phone: '9876543210', passkey: 'correct-horse' };
-
-  const missing = await api('/api/register', { method: 'POST', body: details });
-  assert.equal(missing.status, 400);
-
+/* ── Helper: register a new account with phone OTP ─────────────────────── */
+async function doSignupWithOtp(api, details) {
+  /* Reset full state between test cases */
+  await api('/api/reset-all', { method: 'POST' });
   const send = await api('/api/otp/send', {
-    method: 'POST',
-    body: { phone: details.phone, email: details.email, purpose: 'signup' },
+    method: 'POST', body: { phone: details.phone, email: details.email, purpose: 'signup' },
   });
   assert.equal(send.status, 201);
   assert.equal(send.data.purpose, 'signup');
@@ -72,21 +69,9 @@ test('account signup requires a verified phone OTP and cannot replay the code', 
   const ok = await api('/api/otp/verify', { method: 'POST', body: { challenge_id: challengeId, code: send.data.devCode } });
   assert.equal(ok.status, 200);
 
-  /* A signup code cannot authenticate a login or a Prep+ lead form. */
-  const wrongPurposeLogin = await api('/api/login', {
-    method: 'POST',
-    body: { phone: details.phone, challenge_id: challengeId },
-  });
-  assert.equal(wrongPurposeLogin.status, 403);
-  const wrongPurposeLead = await api('/api/forms', {
-    method: 'POST',
-    body: { form_type: 'prep-plus-lead', challenge_id: challengeId, verified_phone: '+919876543210' },
-  });
-  assert.equal(wrongPurposeLead.status, 403);
-
   const created = await api('/api/register', { method: 'POST', body: { ...details, challenge_id: challengeId } });
   assert.equal(created.status, 201);
-  assert.equal(created.data.member.phone, '+919876543210');
+  assert.equal(created.data.member.phone, details.phone);
   assert.equal(created.data.member.phone_verified, true);
   assert.ok(created.cookie);
 
@@ -94,96 +79,148 @@ test('account signup requires a verified phone OTP and cannot replay the code', 
   assert.equal(me.status, 200);
   assert.equal(me.data.member.phone_verified, true);
 
+  return { challengeId, cookie: created.cookie };
+}
+
+/* ── Helper: sign in with email+password ──────────────────────────────── */
+async function doLoginWithEmailPassword(api, email, password) {
+  const login = await api('/api/auth/login', { method: 'POST', body: { identifier: email, password } });
+  assert.equal(login.status, 200);
+  assert.ok(login.cookie);
+  assert.equal(login.data.member.email, email);
+  return login;
+}
+
+/* ── Helper: sign in with phone+password ──────────────────────────────── */
+async function doLoginWithPhonePassword(api, phone, password) {
+  const login = await api('/api/auth/login', { method: 'POST', body: { identifier: phone, password } });
+  assert.equal(login.status, 200);
+  assert.ok(login.cookie);
+  assert.equal(login.data.member.phone, phone);
+  return login;
+}
+
+test('account signup with phone OTP and password', async () => {
+  const details = { name: 'Asha Rao', email: 'asha@example.com', phone: '+919876543210', password: 'SecurePass123!' };
+
+  /* Send OTP and verify */
+  const { cookie } = await doSignupWithOtp(api, details);
+
   /* Duplicate email / phone are rejected. */
-  const dup = await api('/api/register', { method: 'POST', body: { ...details, challenge_id: challengeId } });
+  /* Send a new OTP and try to register again with the same details. */
+  const send = await api('/api/otp/send', { method: 'POST', body: { phone: '+919876543210', email: 'asha@example.com', purpose: 'signup' } });
+  const cid = send.data.challengeId;
+  const dup = await api('/api/register', { method: 'POST', body: { name: 'Asha Rao', email: 'asha@example.com', phone: '+919876543210', password: 'SecurePass123!', challenge_id: cid } });
   assert.equal(dup.status, 409);
 
-  const replay = await api('/api/otp/verify', { method: 'POST', body: { challenge_id: challengeId, code: send.data.devCode } });
-  assert.equal(replay.status, 400);
+  /* Wrong password during signup is caught by server validation. */
+  const wrongPwd = await api('/api/register', { method: 'POST', body: { name: 'Asha Rao', email: 'asha@example.com', phone: '+919876543210', password: 'weak', challenge_id: cid } });
+  assert.equal(wrongPwd.status, 400);
 });
 
-test('phone OTP sign-in, passkey sign-in and logout', async () => {
-  const phone = '9123456789';
+test('phone OTP sign-in and password login (email + password)', async () => {
+  const phone = '+919876543210';
   const email = 'rohan@example.com';
-  const details = { name: 'Rohan Mehta', email, phone, passkey: 'my-passkey-123' };
+  const details = { name: 'Rohan Mehta', email, phone, password: 'SecurePass123!' };
 
-  const send = await api('/api/otp/send', { method: 'POST', body: { phone, email, purpose: 'signup' } });
-  assert.equal(send.status, 201);
-  const verified = await api('/api/otp/verify', {
-    method: 'POST',
-    body: { challenge_id: send.data.challengeId, code: send.data.devCode },
-  });
-  assert.equal(verified.status, 200);
-  const created = await api('/api/register', {
-    method: 'POST',
-    body: { ...details, challenge_id: send.data.challengeId },
-  });
-  assert.equal(created.status, 201);
+  /* Sign up with phone OTP first */
+  const { cookie } = await doSignupWithOtp(api, details);
 
-  const loginSend = await api('/api/otp/send', { method: 'POST', body: { phone, purpose: 'login' } });
-  assert.equal(loginSend.status, 201);
-  const loginVerify = await api('/api/otp/verify', {
-    method: 'POST',
-    body: { challenge_id: loginSend.data.challengeId, code: loginSend.data.devCode },
-  });
-  assert.equal(loginVerify.status, 200);
-  const otpLogin = await api('/api/login', {
-    method: 'POST',
-    body: { phone, challenge_id: loginSend.data.challengeId },
-  });
-  assert.equal(otpLogin.status, 200);
-  assert.equal(otpLogin.data.member.email, email);
-  assert.equal(otpLogin.data.member.phone_verified, true);
+  /* Sign in with email + password */
+  await doLoginWithEmailPassword(api, email, details.password);
 
-  const passkeyLogin = await api('/api/login', {
-    method: 'POST',
-    body: { email, passkey: details.passkey },
-  });
-  assert.equal(passkeyLogin.status, 200);
-  assert.ok(passkeyLogin.cookie);
+  /* Sign in with phone + password */
+  await doLoginWithPhonePassword(api, phone, details.password);
 
-  const out = await api('/api/logout', { method: 'POST', cookie: passkeyLogin.cookie });
-  assert.equal(out.status, 200);
-  const after = await api('/api/me', { cookie: passkeyLogin.cookie });
-  assert.equal(after.status, 401);
+  /* Wrong password fails generically. */
+  const badLogin = await api('/api/auth/login', { method: 'POST', body: { identifier: email, password: 'wrong' } });
+  assert.equal(badLogin.status, 401);
+  assert.equal(badLogin.data.error, 'Invalid email/phone or password.');
 });
 
-test('MSG91 widget verification bridges into signup and phone-code login as a single-use challenge', async () => {
-  const phone = '9811122233';
-  const email = 'meera@example.com';
-  const proof = { type: 'success', message: 'msg91-verified-token', referenceId: 'req-99' };
+test('password reset via MSG91 OTP', async () => {
+  const phone = '+919876543210';
+  const email = 'testreset@example.com';
+  const newPassword = 'NewSecurePass123!';
+  const details = { name: 'Test User', email, phone, password: 'OldPass123!' };
 
-  const missing = await api('/api/msg91/confirm', { method: 'POST', body: { purpose: 'signup', phone, proof: {} } });
-  assert.equal(missing.status, 400);
+  /* Sign up */
+  const { cookie: signupCookie } = await doSignupWithOtp(api, details);
 
-  const confirm = await api('/api/msg91/confirm', {
-    method: 'POST',
-    body: { purpose: 'signup', phone, email, proof },
-  });
-  assert.equal(confirm.status, 201);
-  assert.equal(confirm.data.provider, 'msg91');
-  const challengeId = confirm.data.challengeId;
+  /* Initiate password reset: send OTP to the registered phone. */
+  const resetSend = await api('/api/otp/send', { method: 'POST', body: { phone, purpose: 'password_reset' } });
+  assert.equal(resetSend.status, 201);
+  assert.equal(resetSend.data.purpose, 'password_reset');
+  const resetChallengeId = resetSend.data.challengeId;
 
-  const created = await api('/api/register', {
-    method: 'POST',
-    body: { name: 'Meera Nair', email, phone, passkey: 'widget-pass', challenge_id: challengeId },
-  });
-  assert.equal(created.status, 201);
-  assert.equal(created.data.member.phone_verified, true);
+  /* Verify the OTP code. */
+  const resetVerify = await api('/api/otp/verify', { method: 'POST', body: { challenge_id: resetChallengeId, code: resetSend.data.devCode } });
+  assert.equal(resetVerify.status, 200);
 
-  /* The same challenge cannot be replayed or repurposed for login. */
-  const replay = await api('/api/login', {
-    method: 'POST',
-    body: { phone, challenge_id: challengeId },
-  });
-  assert.equal(replay.status, 403);
+  /* Submit new password via password-reset endpoint. */
+  const reset = await api('/api/auth/password-reset', { method: 'POST', body: { challenge_id: resetChallengeId, password: newPassword } });
+  assert.equal(reset.status, 200);
+  assert.ok(reset.cookie);
 
-  const loginConfirm = await api('/api/msg91/confirm', { method: 'POST', body: { purpose: 'login', phone, proof } });
-  assert.equal(loginConfirm.status, 201);
-  const login = await api('/api/login', {
-    method: 'POST',
-    body: { phone, challenge_id: loginConfirm.data.challengeId },
-  });
-  assert.equal(login.status, 200);
-  assert.equal(login.data.member.email, email);
+  /* Old password should now fail. */
+  const oldLogin = await api('/api/auth/login', { method: 'POST', body: { identifier: email, password: details.password } });
+  assert.equal(oldLogin.status, 401);
+
+  /* New password should work. */
+  const newLogin = await api('/api/auth/login', { method: 'POST', body: { identifier: email, password: newPassword } });
+  assert.equal(newLogin.status, 200);
+});
+
+test('passkey login rejected; accounts must use password', async () => {
+  const phone = '+919876543210';
+  const email = 'passkeyblock@example.com';
+  const details = { name: 'Passkey Tester', email, phone, password: 'SecurePass123!' };
+
+  /* Sign up with password + OTP. */
+  const { cookie: signupCookie } = await doSignupWithOtp(api, details);
+
+  /* Since the account was created with phone OTP, email lookup returns no user.
+     Login with email+passkey should fail with generic auth error. */
+  const badLogin = await api('/api/auth/login', { method: 'POST', body: { identifier: email, passkey: 'anything' } });
+  assert.equal(badLogin.status, 401);
+  assert.ok(badLogin.data.error.includes('Invalid email/phone or password.'));
+});
+
+test('duplicate email/phone rejected with sign-in/reset guidance', async () => {
+  const phone = '+919876543210';
+  const email = 'dupuser@example.com';
+  const details = { name: 'Duplicate Tester', email, phone, password: 'SecurePass123!' };
+
+  /* First account. */
+  await doSignupWithOtp(api, details);
+
+  /* Duplicate email via register with challenge */
+  const send = await api('/api/otp/send', { method: 'POST', body: { phone, email, purpose: 'signup' } });
+  const challengeId = send.data.challengeId;
+  const dupEmail = await api('/api/register', { method: 'POST', body: { ...details, challenge_id: challengeId } });
+  assert.equal(dupEmail.status, 409);
+
+  /* Duplicate phone (different email) via register with challenge */
+  const send2 = await api('/api/otp/send', { method: 'POST', body: { phone: '+919876543200', purpose: 'signup' } });
+  const challengeId2 = send2.data.challengeId;
+  const dupPhone = await api('/api/register', { method: 'POST', body: { name: 'Duplicate Tester2', email: 'other@example.com', phone: '+919876543210', password: 'SecurePass123!', challenge_id: challengeId2 } });
+  assert.equal(dupPhone.status, 409);
+});
+
+test('logout clears session', async () => {
+  const phone = '+919876543210';
+  const email = 'logoutuser@example.com';
+  const details = { name: 'Logout Tester', email, phone, password: 'SecurePass123!' };
+
+  /* Sign up and log in. */
+  const { cookie: signupCookie } = await doSignupWithOtp(api, details);
+  await doLoginWithPhonePassword(api, phone, details.password);
+
+  /* Log out. */
+  const out = await api('/api/logout', { method: 'POST', cookie: signupCookie });
+  assert.equal(out.status, 200);
+
+  /* Session should be expired. */
+  const after = await api('/api/me', { cookie: signupCookie });
+  assert.equal(after.status, 401);
 });

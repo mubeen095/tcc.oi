@@ -239,22 +239,14 @@ html { scroll-behavior: auto !important; }
 
         <form id="loginForm" novalidate>
           <div class="field">
-            <label for="f-name">Legal Name</label>
-            <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" />
-            <div class="err" id="err-name" hidden></div>
+            <label for="f-identifier">Email or Phone</label>
+            <input type="text" id="f-identifier" name="identifier" placeholder="address@domain.com or +919876543210" autocomplete="username" />
+            <div class="err" id="err-identifier" hidden></div>
           </div>
           <div class="field">
-            <label for="f-email">Email Address</label>
-            <input type="email" id="f-email" name="email" placeholder="address@domain.com" autocomplete="email" />
-            <div class="err" id="err-email" hidden></div>
-          </div>
-          <div class="field">
-            <label for="f-phone">Mobile Number</label>
-            <div class="phone-row">
-              <span class="phone-prefix">+91</span>
-              <input type="tel" id="f-phone" name="phone" inputmode="numeric" maxlength="12" placeholder="98765 43210" autocomplete="tel-national" />
-            </div>
-            <div class="err" id="err-phone" hidden></div>
+            <label for="f-password">Password</label>
+            <input type="password" id="f-password" name="password" placeholder="••••••" autocomplete="current-password" />
+            <div class="err" id="err-password" hidden></div>
           </div>
           <fieldset class="field" id="memberTypeField" style="display:none">
             <legend>I am a:</legend>
@@ -309,11 +301,11 @@ html { scroll-behavior: auto !important; }
           <div class="captcha-slot" id="captchaSlot" hidden></div>
 
           <button type="submit" class="btn primary" id="submitBtn">Send Verification Code</button>
-          <button type="button" class="alt-btn" id="altBtn">Sign in with email and passkey</button>
+          <button type="button" class="alt-btn" id="altBtn">Sign in with password</button>
           <p class="status" id="status"></p>
         </form>
 
-        <p class="fine" id="fine">Forgot your passkey? <a href="mailto:support@thecodingcompany.io?subject=Passkey reset">Request a reset</a></p>
+        <p class="fine" id="fine">Forgot password? <a href="#" id="forgotLink">Request a reset link</a></p>
       </div>
       <p class="bottom">WARNING: High probability of becoming a Founder</p>
     </main>
@@ -412,15 +404,17 @@ html { scroll-behavior: auto !important; }
         submitBtn.hidden = false;
       }
 
-      /* Show/hide member type toggle and conditional fields. */
+      /* Show/hide member type toggle and conditional fields.
+       When show=true the member type field appears and the radio group becomes active;
+       the radio change listeners (setRadioListeners) will then switch between student
+       and professional conditional fields via showStudentFields / showProfessionalFields. */
       function showMemberTypeFields(show) {
         var mtField = document.getElementById('memberTypeField');
         var studentField = document.getElementById('studentFields');
         var profField = document.getElementById('professionalFields');
         if (show) {
           mtField.style.display = 'block';
-          studentField.style.display = 'block';
-          profField.style.display = 'block';
+          setRadioListeners();
         } else {
           mtField.style.display = 'none';
           studentField.style.display = 'none';
@@ -500,7 +494,6 @@ html { scroll-behavior: auto !important; }
                 name: nameInput.value.trim(),
                 email: email,
                 phone: phone,
-                passkey: passInput.value,
                 challenge_id: challengeId
               });
             }
@@ -757,7 +750,7 @@ html { scroll-behavior: auto !important; }
           mountWidget();
         } else if (m === 'otp-signin') {
           widgetPurpose = 'login';
-          altBtn.textContent = 'Use email and passkey instead';
+          altBtn.textContent = 'Use email and password instead';
           fine.innerHTML = 'New here? Choose <a href="#" id="createLink">Create Account</a> above.';
           document.getElementById('createLink').addEventListener('click', function (e) {
             e.preventDefault();
@@ -778,25 +771,9 @@ html { scroll-behavior: auto !important; }
         } else {
           widgetPurpose = null;
           passInput.autocomplete = 'current-password';
-          altBtn.textContent = 'Sign in with phone code instead';
-          fine.innerHTML = 'Forgot your passkey? <a href="mailto:support@thecodingcompany.io?subject=Passkey reset">Request a reset</a>';
+          altBtn.textContent = 'Sign in with password instead';
+          fine.innerHTML = 'Forgot password? <a href="#" id="forgotLink">Request a reset link</a>';
           submitBtn.textContent = 'Sign In';
-        }
-      }
-
-      function showMemberTypeFields(show) {
-        var mtField = document.getElementById('memberTypeField');
-        var studentField = document.getElementById('studentFields');
-        var profField = document.getElementById('professionalFields');
-        if (show) {
-          mtField.style.display = 'block';
-          studentField.style.display = 'block';
-          profField.style.display = 'block';
-          setRadioListeners();
-        } else {
-          mtField.style.display = 'none';
-          studentField.style.display = 'none';
-          profField.style.display = 'none';
         }
       }
 
@@ -805,6 +782,37 @@ html { scroll-behavior: auto !important; }
       altBtn.addEventListener('click', function () {
         setMode(mode === 'signin' ? 'otp-signin' : 'signin');
       });
+
+      // Forgot password: request MSG91 OTP to registered phone, then reset password.
+      document.getElementById('forgotLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        var identifier = prompt('Enter your email or phone number (e.g. user@example.com or +919876543210)');
+        if (!identifier) return;
+        identifier = identifier.trim();
+        if (identifier.includes('@')) {
+          // Email entered — ask for the registered phone number.
+          var phone = prompt('Enter the phone number associated with this email (e.g. +919876543210)');
+          if (!phone) return;
+          phone = phone.trim();
+          if (!/^\+91[6-9]\d{9}$/.test(phone.replace(/\\s+/g, ''))) {
+            setStatus('err', 'Enter a valid Indian mobile number starting with +91.');
+            return;
+          }
+          // Send widget OTP to the phone (the widget will look up the email→phone mapping server-side).
+          widget.send('91' + phone);
+        } else {
+          // Phone entered — validate format and send widget OTP.
+          if (!/^\+91[6-9]\d{9}$/.test(identifier.replace(/\\s+/g, ''))) {
+            setStatus('err', 'Enter a valid Indian mobile number starting with +91.');
+            return;
+          }
+          widget.send('91' + identifier);
+        }
+        // The widget will call /api/msg91/confirm behind the scenes; after success
+        // the user will be prompted for a new password.
+        setStatus('', 'Check your phone for the verification code.');
+      });
+
       changeBtn.addEventListener('click', function () {
         cancelWidget();
         clearErrors();
@@ -826,7 +834,14 @@ html { scroll-behavior: auto !important; }
           if (!validateDetails()) return;
           submitBtn.disabled = true;
           setStatus('', '');
-          post('/api/login', { email: emailInput.value.trim(), passkey: passInput.value })
+          var identifier = emailInput.value.trim();
+          var pwd = passInput.value;
+          // If the identifier contains @, treat it as email; otherwise as phone
+          if (identifier.includes('@')) {
+            post('/api/login', { email: identifier, password: pwd })
+          } else {
+            post('/api/login', { phone: validIndianMobile(identifier), password: pwd })
+          }
             .then(function (r) {
               if (!r.ok) throw new Error(r.data.error || 'Sign in failed');
               setStatus('ok', 'Welcome back.');

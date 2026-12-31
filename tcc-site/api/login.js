@@ -2,8 +2,9 @@ const crypto = require('crypto');
 const { sql, json, readJson, cookieHeader, validIndianMobile } = require('./_db');
 const { consumeVerifiedChallenge } = require('./otp/_lib');
 
-const verify = (pass, stored) => {
-  const [salt, hash] = String(stored).split(':');
+const verifyPassword = (pass, stored) => {
+  if (!stored || !stored.password_hash) return false;
+  const [salt, hash] = stored.password_hash.split(':');
   if (!salt || !hash) return false;
   const candidate = crypto.scryptSync(String(pass), salt, 64).toString('hex');
   const expected = Buffer.from(hash, 'hex');
@@ -22,6 +23,11 @@ async function issueSession(member, res) {
     role: member.role,
     phone: member.phone || null,
     phone_verified: Boolean(member.phone_verified_at),
+    member_type: member.member_type,
+    college: member.college,
+    year_of_study: member.year_of_study,
+    designation: member.designation,
+    linkedin_url: member.linkedin_url,
   };
 }
 
@@ -30,37 +36,36 @@ module.exports = async function (req, res) {
   let body;
   try { body = await readJson(req); } catch (e) { return json(res, 400, { error: 'Invalid JSON' }); }
 
-  /* Phone-code sign-in: a verified login OTP replaces the passkey. */
-  const challengeId = String(body.challenge_id || body.challengeId || '').trim();
-  if (challengeId) {
-    const phone = validIndianMobile(body.phone);
-    if (!phone) return json(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
-    try {
-      const challenge = await consumeVerifiedChallenge(challengeId, phone, 'login');
-      if (!challenge) return json(res, 403, { error: 'Phone not verified. Send a new code.' });
-      const { rows } = await sql`SELECT * FROM members WHERE phone = ${phone} LIMIT 1`;
-      const member = rows[0];
-      if (!member) return json(res, 401, { error: 'No account found for that number.' });
-      if (!member.phone_verified_at) {
-        await sql`UPDATE members SET phone_verified_at = NOW() WHERE id = ${member.id}`;
-        member.phone_verified_at = new Date();
-      }
-      return json(res, 200, { member: await issueSession(member, res) });
-    } catch (e) {
-      return json(res, 500, { error: 'Failed to sign in' });
-    }
+  const identifier = String(body.identifier || '').trim();
+  const password = String(body.password || '').trim();
+
+  /* Accept email or Indian phone as identifier. */
+  let email, phone;
+  if (identifier.includes('@')) {
+    email = identifier.toLowerCase();
+  } else {
+    phone = validIndianMobile(identifier);
+    if (!phone) return json(res, 400, { error: 'Enter a valid Indian mobile number or email address.' });
   }
 
-  const email = String(body.email || '').trim().toLowerCase();
-  const passkey = String(body.passkey || '');
-  if (!email || !passkey) return json(res, 400, { error: 'email and passkey are required' });
-
   try {
-    const { rows } = await sql`SELECT * FROM members WHERE email = ${email}`;
-    const member = rows[0];
-    if (!member || !verify(passkey, member.passkey_hash)) {
-      return json(res, 401, { error: 'Invalid email or passkey' });
+    let member;
+    if (phone) {
+      const { rows } = await sql`SELECT * FROM members WHERE phone = ${phone} LIMIT 1`;
+      member = rows[0];
+    } else {
+      const { rows } = await sql`SELECT * FROM members WHERE email = ${email} LIMIT 1`;
+      member = rows[0];
     }
+
+    if (!member) {
+      return json(res, 401, { error: 'Invalid email/phone or password.' });
+    }
+
+    if (!verifyPassword(password, member)) {
+      return json(res, 401, { error: 'Invalid email/phone or password.' });
+    }
+
     return json(res, 200, { member: await issueSession(member, res) });
   } catch (e) {
     return json(res, 500, { error: 'Failed to sign in' });

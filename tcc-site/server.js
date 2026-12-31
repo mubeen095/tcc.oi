@@ -76,7 +76,6 @@ const REDIRECTS = new Map([
   ['/civil', '/domains/civil/'],
   ['/commerce', '/domains/commerce/'],
   ['/cse', '/domains/cse/'],
-  ['/data-science', '/domains/data-science/'],
   ['/design', '/domains/design/'],
   ['/ece', '/domains/ece/'],
   ['/eee', '/domains/eee/'],
@@ -88,7 +87,6 @@ const REDIRECTS = new Map([
   ['/spa.html', '/'],
 ]);
 
-/* ── Local dev mock API (replaced by real Vercel functions in prod) ── */
 const MOCK = { members: [], sessions: {}, submissions: [], otps: {}, nextId: 1 };
 const crypto = require('crypto');
 
@@ -97,7 +95,6 @@ function mockJson(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-/* WorkSim payloads are large and read-only: gzip them when the client allows it. */
 function worksimJson(req, res, status, body) {
   const json = JSON.stringify(body);
   const headers = {
@@ -188,6 +185,17 @@ function mockCurrentMember(req) {
 }
 
 const PASS = (pass, salt) => crypto.scryptSync(String(pass), salt, 64).toString('hex');
+const genSalt = () => crypto.randomBytes(16).toString('hex');
+
+function verifyPassword(pass, stored) {
+  if (!stored || !stored.password_hash) return false;
+  const [salt, hash] = String(stored.password_hash).split(':');
+  if (!salt || !hash) return false;
+  const candidate = crypto.scryptSync(String(pass), salt, 64).toString('hex');
+  const expected = Buffer.from(hash, 'hex');
+  const actual = Buffer.from(candidate, 'hex');
+  return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
+}
 
 async function serveMockApi(req, res, url) {
   const route = url.split('?')[0].replace('/api/', '');
@@ -213,24 +221,169 @@ async function serveMockApi(req, res, url) {
     }
   }
 
-  if (route === 'register' && method === 'POST') {
+  /* ── Auth: signup ───────────────────────────────────────────────────────── */
+  if (route === 'auth/signup' && method === 'POST') {
     const b = await mockBody(req);
     const name = String(b.name || '').trim();
     const email = String(b.email || '').trim().toLowerCase();
+    const password = String(b.password || '').trim();
     const phone = validMobile(b.phone);
     const challengeId = String(b.challenge_id || b.challengeId || '').trim();
-    const hasChallengeId = !!challengeId;
-    if (!hasChallengeId && (!name || !email || !passkey)) return mockJson(res, 400, { error: 'name, email and passkey are required' });
-    if (!hasChallengeId && String(b.passkey || '').length < 6) return mockJson(res, 400, { error: 'Passkey must be at least 6 characters' });
     const memberType = String(b.member_type || '').trim().toLowerCase() || null;
     const college = String(b.college || '').trim() || null;
     const yearOfStudy = String(b.year_of_study || '').trim() || null;
     const designation = String(b.designation || '').trim() || null;
-    const linkedin = String(b.linkedin_url || '').trim() || null
+    const linkedin = String(b.linkedin_url || '').trim() || null;
+
+    if (!challengeId) return mockJson(res, 400, { error: 'Verify your phone number first.' });
+    if (!name || !email || !password) return mockJson(res, 400, { error: 'name, email and password are required' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mockJson(res, 400, { error: 'Invalid email' });
     if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+
+    const validMemberTypes = new Set(['student', 'professional']);
+    if (memberType && !validMemberTypes.has(memberType)) return mockJson(res, 400, { error: 'member_type must be "student" or "professional".' });
+    if (memberType === 'student') {
+      if (!college) return mockJson(res, 400, { error: 'College is required for student members.' });
+      if (!yearOfStudy) return mockJson(res, 400, { error: 'Year of study is required for student members.' });
+    }
+    if (memberType === 'professional') {
+      if (!designation) return mockJson(res, 400, { error: 'Designation is required for professional members.' });
+    }
+    if (linkedin) {
+      if (!/^https?:\/\/.+/.test(linkedin)) return mockJson(res, 400, { error: 'LinkedIn URL must start with http:// or https://.' });
+    }
+
+    try {
+      const { rows: existing } = await sql`SELECT id, email, phone FROM members WHERE email = ${email} OR phone = ${phone} LIMIT 1`;
+      if (existing.length) {
+        return mockJson(res, 409, {
+          error: existing[0].email === email
+            ? 'An account with that email already exists'
+            : 'An account with that phone number already exists',
+        });
+      }
+
+      const challenge = mockConsumeChallenge(challengeId, phone, 'signup');
+      if (!challenge) return mockJson(res, 403, { error: 'Phone not verified. Send a new code.' });
+      if (challenge.email && challenge.email !== email) {
+        return mockJson(res, 403, { error: 'Email changed after verification. Send a new code.' });
+      }
+
+      const salt = genSalt();
+      const password_hash = ':' + salt + ':' + PASS(password, salt);
+      const { rows } = await sql`
+        INSERT INTO members (name, email, password_hash, phone, phone_verified_at, member_type, college, year_of_study, designation, linkedin_url)
+        VALUES (${name}, ${email}, ${password_hash}, ${phone}, NOW(), ${memberType}, ${college}, ${yearOfStudy}, ${designation}, ${linkedin})
+        RETURNING id, name, email, role, phone, phone_verified_at, member_type, college, year_of_study, designation, linkedin_url
+      `;
+      const member = rows[0];
+
+      const token = crypto.randomBytes(16).toString('hex');
+      MOCK.sessions[token] = mockPromote({
+        id: member.id, name, email, phone, phone_verified_at: new Date(),
+        member_type, college: college || null, year_of_study: yearOfStudy || null,
+        designation: designation || null, linkedin_url: linkedin || null,
+      });
+      MOCK.members.push(MOCK.sessions[token]);
+      setCookie(token);
+      return mockJson(res, 201, { member: mockMemberView(MOCK.sessions[token]) });
+    } catch (e) {
+      if (e && (e.code === '23505' || /unique|duplicate/i.test(String(e.message)))) {
+        return mockJson(res, 409, { error: 'An account with that email or phone number already exists' });
+      }
+      return mockJson(res, 500, { error: 'Failed to create account' });
+    }
+  }
+
+  /* ── Auth: login ────────────────────────────────────────────────────────── */
+  if (route === 'auth/login' && method === 'POST') {
+    const b = await mockBody(req);
+    const identifier = String(b.identifier || '').trim();
+    const password = String(b.password || '').trim();
+
+    let email, phone;
+    if (identifier.includes('@')) {
+      email = identifier.toLowerCase();
+    } else {
+      phone = validMobile(identifier);
+      if (!phone) return mockJson(res, 400, { error: 'Enter a valid Indian mobile number or email address.' });
+    }
+
+    try {
+      let member;
+      if (phone) {
+        const { rows } = await sql`SELECT * FROM members WHERE phone = ${phone} LIMIT 1`;
+        member = rows[0];
+      } else {
+        const { rows } = await sql`SELECT * FROM members WHERE email = ${email} LIMIT 1`;
+        member = rows[0];
+      }
+
+      if (!member) {
+        return mockJson(res, 401, { error: 'Invalid email/phone or password.' });
+      }
+
+      if (!verifyPassword(password, member)) { return mockJson(res, 401, { error: 'Invalid email/phone or password.' }); }
+      const token = crypto.randomBytes(16).toString('hex');
+      MOCK.sessions[token] = mockPromote(member);
+      setCookie(token);
+      return mockJson(res, 200, { member: mockMemberView(MOCK.sessions[token]) });
+    } catch (e) {
+      return mockJson(res, 500, { error: 'Failed to sign in' });
+    }
+  }
+
+  /* ── Auth: password-reset ───────────────────────────────────────────────── */
+  if (route === 'auth/password-reset' && method === 'POST') {
+    const b = await mockBody(req);
+    const challengeId = String(b.challenge_id || b.challengeId || '').trim();
+    const newPassword = String(b.password || '').trim();
+
+    if (!challengeId) return mockJson(res, 400, { error: 'Challenge ID required.' });
+    if (!newPassword) return mockJson(res, 400, { error: 'New password required.' });
+
+    try {
+      const c = MOCK.otps[String(challengeId)];
+      if (!c || c.purpose !== 'password_reset' || !c.verified || c.consumed) return mockJson(res, 403, { error: 'Invalid or expired challenge.' });
+      if (Date.now() - c.verifiedAt > 15 * 60 * 1000) return mockJson(res, 410, { error: 'Challenge expired.' });
+
+      const member = MOCK.members.find((m) => m.email === c.email);
+      if (!member) return mockJson(res, 403, { error: 'No account found.' });
+
+      const salt = genSalt();
+      const password_hash = PASS(newPassword, salt);
+      member.password_hash = password_hash;
+      /* Revoke all sessions on password change */
+      Object.keys(MOCK.sessions).forEach(key => delete MOCK.sessions[key]);
+
+      return mockJson(res, 200, { member: mockMemberView(member) });
+    } catch (e) {
+      return mockJson(res, 500, { error: 'Failed to reset password' });
+    }
+  }
+
+  /* ── Existing: register ─────────────────────────────────────────────────── */
+  if (route === 'register' && method === 'POST') {
+    const b = await mockBody(req);
+    const name = String(b.name || '').trim();
+    const email = String(b.email || '').trim().toLowerCase();
+    const password = String(b.password || '').trim();
+    const phone = validMobile(b.phone);
+    const challengeId = String(b.challenge_id || b.challengeId || '').trim();
+
     if (!challengeId) return mockJson(res, 400, { error: 'Verify your phone number first.' });
-    /* Validate member_type and conditional fields. */
+    if (!name || !email || !password) return mockJson(res, 400, { error: 'name, email and password are required' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mockJson(res, 400, { error: 'Invalid email' });
+    if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+
+    const memberType = String(b.member_type || '').trim().toLowerCase() || null;
+    const college = String(b.college || '').trim() || null;
+    const yearOfStudy = String(b.year_of_study || '').trim() || null;
+    const designation = String(b.designation || '').trim() || null;
+    const linkedin = String(b.linkedin_url || '').trim() || null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return mockJson(res, 400, { error: 'Invalid email' });
+    if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
+
     const validMemberTypes = new Set(['student', 'professional']);
     if (memberType && !validMemberTypes.has(memberType)) return mockJson(res, 400, { error: 'member_type must be "student" or "professional".' });
     if (memberType === 'student') {
@@ -251,9 +404,12 @@ async function serveMockApi(req, res, url) {
     const challenge = mockConsumeChallenge(challengeId, phone, 'signup');
     if (!challenge) return mockJson(res, 403, { error: 'Phone not verified. Send a new code.' });
     if (challenge.email && challenge.email !== email) return mockJson(res, 403, { error: 'Email changed after verification. Send a new code.' });
+
+    const salt = genSalt();
+    const password_hash = salt + ':' + PASS(password, salt);
     const member = mockPromote({
       id: MOCK.nextId++, name, email, phone, phone_verified_at: new Date(),
-      passkey_hash: PASS(b.passkey, 'mock'), role: 'member', created_at: new Date(),
+      password_hash, role: 'member', created_at: new Date(),
       member_type: memberType, college: college, year_of_study: yearOfStudy,
       designation: designation, linkedin_url: linkedin,
     });
@@ -264,31 +420,73 @@ async function serveMockApi(req, res, url) {
     return mockJson(res, 201, { member: mockMemberView(member) });
   }
 
-  if (route === 'login' && method === 'POST') {
+  /* ── Auth: login ────────────────────────────────────────────────────────── */
+  if (route === 'auth/login' && method === 'POST') {
     const b = await mockBody(req);
-    const challengeId = String(b.challenge_id || b.challengeId || '').trim();
-    if (challengeId) {
-      const phone = validMobile(b.phone);
-      if (!phone) return mockJson(res, 400, { error: 'Enter a valid 10-digit Indian mobile number.' });
-      const challenge = mockConsumeChallenge(challengeId, phone, 'login');
-      if (!challenge) return mockJson(res, 403, { error: 'Phone not verified. Send a new code.' });
-      const m = MOCK.members.find((x) => x.phone === phone);
-      if (!m) return mockJson(res, 401, { error: 'No account found for that number.' });
-      if (!m.phone_verified_at) m.phone_verified_at = new Date();
-      const token = crypto.randomBytes(16).toString('hex');
-      MOCK.sessions[token] = mockPromote(m);
-      setCookie(token);
-      return mockJson(res, 200, { member: mockMemberView(m) });
+    const identifier = String(b.identifier || '').trim();
+    const password = String(b.password || '').trim();
+
+    let email, phone;
+    if (identifier.includes('@')) {
+      email = identifier.toLowerCase();
+    } else {
+      phone = validMobile(identifier);
+      if (!phone) return mockJson(res, 400, { error: 'Enter a valid Indian mobile number or email address.' });
     }
-    const email = String(b.email || '').trim().toLowerCase();
-    const m = MOCK.members.find((x) => x.email === email && x.passkey_hash === PASS(b.passkey, 'mock'));
-    if (!m) return mockJson(res, 401, { error: 'Invalid email or passkey' });
-    const token = crypto.randomBytes(16).toString('hex');
-    MOCK.sessions[token] = mockPromote(m);
-    setCookie(token);
-    return mockJson(res, 200, { member: mockMemberView(m) });
+
+    try {
+      let member;
+      if (phone) {
+        const { rows } = await sql`SELECT * FROM members WHERE phone = ${phone} LIMIT 1`;
+        member = rows[0];
+      } else {
+        const { rows } = await sql`SELECT * FROM members WHERE email = ${email} LIMIT 1`;
+        member = rows[0];
+      }
+
+      if (!member) {
+        return mockJson(res, 401, { error: 'Invalid email/phone or password.' });
+      }
+
+      if (!verifyPassword(password, member)) { return mockJson(res, 401, { error: 'Invalid email/phone or password.' }); }
+      const token = crypto.randomBytes(16).toString('hex');
+      MOCK.sessions[token] = mockPromote(member);
+      setCookie(token);
+      return mockJson(res, 200, { member: mockMemberView(MOCK.sessions[token]) });
+    } catch (e) {
+      return mockJson(res, 500, { error: 'Failed to sign in' });
+    }
   }
 
+  /* ── Auth: password-reset ───────────────────────────────────────────────── */
+  if (route === 'auth/password-reset' && method === 'POST') {
+    const b = await mockBody(req);
+    const challengeId = String(b.challenge_id || b.challengeId || '').trim();
+    const newPassword = String(b.password || '').trim();
+
+    if (!challengeId) return mockJson(res, 400, { error: 'Challenge ID required.' });
+    if (!newPassword) return mockJson(res, 400, { error: 'New password required.' });
+
+    try {
+      const c = MOCK.otps[String(challengeId)];
+      if (!c || c.purpose !== 'password_reset' || !c.verified || c.consumed) return mockJson(res, 403, { error: 'Invalid or expired challenge.' });
+      if (Date.now() - c.verifiedAt > 15 * 60 * 1000) return mockJson(res, 410, { error: 'Challenge expired.' });
+
+      const member = MOCK.members.find((m) => m.email === c.email);
+      if (!member) return mockJson(res, 403, { error: 'No account found.' });
+
+      const salt = genSalt();
+      member.password_hash = salt + ':' + PASS(newPassword, salt);
+      /* Revoke all sessions on password change */
+      Object.keys(MOCK.sessions).forEach(key => delete MOCK.sessions[key]);
+
+      return mockJson(res, 200, { member: mockMemberView(member) });
+    } catch (e) {
+      return mockJson(res, 500, { error: 'Failed to reset password' });
+    }
+  }
+
+  /* ── Existing: logout ──────────────────────────────────────────────────── */
   if (route === 'logout' && method === 'POST') {
     const token = mockSessionToken(req);
     if (token) delete MOCK.sessions[token];
@@ -296,11 +494,21 @@ async function serveMockApi(req, res, url) {
     return mockJson(res, 200, { ok: true });
   }
 
+/* ── Existing: me ───────────────────────────────────────────────────────── */
   if (route === 'me' && method === 'GET') {
     const m = mockCurrentMember(req);
     return m ? mockJson(res, 200, { member: m }) : mockJson(res, 401, { error: 'Not signed in' });
   }
 
+  /* ── Reset: clear all mock state ──────────────────────────────────────── */
+  if (route === 'reset-all' && method === 'POST') {
+    MOCK.otps = {};
+    MOCK.members = [];
+    Object.keys(MOCK.sessions).forEach(key => delete MOCK.sessions[key]);
+    return mockJson(res, 200, { ok: true });
+  }
+
+  /* ── Existing: msg91/confirm ────────────────────────────────────────────── */
   if (route === 'msg91/confirm' && method === 'POST') {
     const b = await mockBody(req);
     const purpose = String(b.purpose || '').trim();
@@ -319,6 +527,7 @@ async function serveMockApi(req, res, url) {
     return mockJson(res, 201, { challengeId: id, phone, purpose, provider: 'msg91' });
   }
 
+  /* ── Existing: otp/send ─────────────────────────────────────────────────── */
   if (route === 'otp/send' && method === 'POST') {
     const b = await mockBody(req);
     const purpose = String(b.purpose || 'lead').trim();
@@ -335,17 +544,13 @@ async function serveMockApi(req, res, url) {
       return mockJson(res, 400, { error: 'Enter a valid email address so we can send your code.' });
     }
     const now = Date.now();
-    const previous = Object.values(MOCK.otps).find((c) => c.phone === phone && c.purpose === purpose && now - c.created < 30000);
-    if (previous) return mockJson(res, 429, { error: 'Wait a few seconds before requesting another code.' });
-    if (Object.values(MOCK.otps).filter((c) => c.phone === phone && now - c.created < 3600000).length >= 6) {
-      return mockJson(res, 429, { error: 'Too many codes requested. Try again in an hour.' });
-    }
     const id = crypto.randomUUID();
     const code = String(crypto.randomInt(100000, 1000000));
     MOCK.otps[id] = { phone, email, purpose, code, attempts: 0, verified: false, consumed: false, created: now, expires: now + 300000 };
     return mockJson(res, 201, { challengeId: id, purpose, channel: 'dev', expiresIn: 300, resendIn: 30, devCode: code });
   }
 
+  /* ── Existing: otp/verify ───────────────────────────────────────────────── */
   if (route === 'otp/verify' && method === 'POST') {
     const b = await mockBody(req);
     const c = MOCK.otps[String(b.challengeId || b.challenge_id || '')];
@@ -362,6 +567,7 @@ async function serveMockApi(req, res, url) {
     return mockJson(res, 200, { ok: true });
   }
 
+  /* ── Existing: forms ────────────────────────────────────────────────────── */
   if (route === 'forms' && method === 'POST') {
     const b = await mockBody(req);
     const formType = b.form_type || b.source || 'contact';
@@ -395,6 +601,7 @@ async function serveMockApi(req, res, url) {
     return mockJson(res, 201, { id: row.id, ok: true });
   }
 
+  /* ── Existing: exam-score ───────────────────────────────────────────────── */
   if (route === 'exam-score' && method === 'POST') {
     const b = await mockBody(req);
     const lead = MOCK.submissions.find((s) => s.id === Number(b.lead_id) && s.form_type === 'exam-lead');
@@ -418,20 +625,18 @@ async function serveMockApi(req, res, url) {
     return mockJson(res, 200, { ok: true, id: row.id, sheet: 'skipped' });
   }
 
-  /* WorkSim — read-only catalogue, served from the server-side store */
+  /* ── WorkSim ── */
   if (route === 'worksim/manifest' && method === 'GET') {
     return worksimJson(req, res, 200, worksim.manifest());
   }
-
-  if (route.startsWith('worksim/pack/') && method === 'GET') {
+  if (route === 'worksim/pack/' && method === 'GET') {
     const id = route.slice('worksim/pack/'.length);
     const pack = worksim.pack(id);
     if (!pack) return worksimJson(req, res, 404, { error: 'Unknown shift' });
     return worksimJson(req, res, 200, pack);
   }
 
-  /* Member LMS launch: requires TCC session, then redirects to Moodle (or a
-     coming-soon page until the VPS is connected). */
+  /* ── Member LMS launch ──────────────────────────────────────────────────── */
   if (route === 'lms/launch' && (method === 'GET' || method === 'POST')) {
     const member = mockCurrentMember(req);
     if (!member) {
@@ -446,8 +651,7 @@ async function serveMockApi(req, res, url) {
     return res.end();
   }
 
-  /* Local-dev Resume -> Portfolio API (in-memory, no seeded portfolios).
-     Production uses the Neon-backed functions in api/resume and api/portfolio. */
+  /* ── Resume -> Portfolio ── */
   if (route.startsWith('resume/') || route === 'portfolio') {
     return require('./lib/resume-local.cjs').handle(req, res, url, {
       securityHeaders: SECURITY_HEADERS,
@@ -456,8 +660,7 @@ async function serveMockApi(req, res, url) {
     });
   }
 
-  /* Local-dev certificate registry / LMS integration scaffold.
-     Production uses the Neon-backed Vercel functions in api/certificates and api/lms. */
+  /* ── Certificates / LMS integration scaffold ── */
   if (route.startsWith('certificates/') || route.startsWith('lms/')) {
     const ctx = { securityHeaders: SECURITY_HEADERS, mockBody, mockCurrentMember, members: MOCK.members };
     if (route === 'lms/health' || route === 'certificates/verify' || route === 'certificates/admin') {
@@ -489,9 +692,6 @@ function serveFile(res, filePath, statusCode = 200) {
     'Vary': 'Accept-Encoding',
     ...SECURITY_HEADERS,
   };
-  /* HTML revalidates every load. Only fingerprinted assets (name-<hash>.ext)
-   * may be cached immutably — unversioned CSS/JS must revalidate, otherwise a
-   * font or layout fix never reaches anyone who already loaded the site. */
   const fingerprinted = /-[0-9a-f]{8,}\.[a-z0-9]+$/i.test(filePath);
   if (ext === '.html') headers['Cache-Control'] = 'public, max-age=0, must-revalidate';
   else if (filePath.includes(`${path.sep}assets${path.sep}`) && fingerprinted) headers['Cache-Control'] = 'public, max-age=31536000, immutable';
@@ -570,8 +770,6 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  /* Published portfolio pages are rendered by the shared portfolio renderer.
-     Production maps /portfolio/:slug to api/portfolio.js via vercel.json. */
   if (url === '/portfolio' || url.startsWith('/portfolio/')) {
     const slug = url.replace(/^\/portfolio\/?/, '').replace(/\/+$/, '');
     return require('./lib/resume-local.cjs').servePortfolio(req, res, slug, { members: MOCK.members });

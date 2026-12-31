@@ -7,7 +7,7 @@ async function main() {
       id SERIAL PRIMARY KEY,
       name TEXT NOT NULL,
       email TEXT NOT NULL UNIQUE,
-      passkey_hash TEXT NOT NULL,
+      password_hash TEXT,
       role TEXT NOT NULL DEFAULT 'member',
       phone TEXT,
       phone_verified_at TIMESTAMPTZ,
@@ -22,6 +22,13 @@ async function main() {
   await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS year_of_study TEXT`;
   await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS designation TEXT`;
   await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS linkedin_url TEXT`;
+  /* If the old passkey_hash column still exists, rename it to password_hash. */
+  await sql`ALTER TABLE members ADD COLUMN IF NOT EXISTS password_hash TEXT`;
+  /* Only migrate data from passkey_hash if the old column exists (existing databases). */
+  await sql`DO $$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'members' AND column_name = 'passkey_hash') THEN
+    UPDATE members SET password_hash = passkey_hash WHERE passkey_hash IS NOT NULL;
+    ALTER TABLE members DROP COLUMN passkey_hash;
+  END IF; END $$`;
   await sql`
     CREATE UNIQUE INDEX IF NOT EXISTS members_phone_unique_idx
     ON members (phone) WHERE phone IS NOT NULL

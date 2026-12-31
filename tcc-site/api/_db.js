@@ -73,8 +73,10 @@ module.exports = {
    SCHEMA — run once via `npm run db:setup`
    ─────────────────────────────────────────────
    members(id serial PK, name text, email text UNIQUE,
-           passkey_hash text, role text DEFAULT 'member',
+           password_hash text, role text DEFAULT 'member',
            phone text, phone_verified_at timestamptz,
+           member_type text, college text, year_of_study text,
+           designation text, linkedin_url text,
            created_at timestamptz DEFAULT now())
    sessions(token text PK, member_id int REFERENCES members(id),
             expires_at timestamptz)
